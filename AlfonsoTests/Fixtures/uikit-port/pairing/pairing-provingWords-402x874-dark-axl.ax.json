@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        140
+      ],
+      [
+        320.66666666666663,
+        102.33333333333331
+      ]
+    ],
+    "label" : "Type these four words on Studio.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        266.3333435058594
+      ],
+      [
+        168,
+        240.66665649414062
+      ]
+    ],
+    "label" : "Words: cable, fern, orbit, stone",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        557.3333333333333
+      ],
+      [
+        43.66666666666666,
+        43.66666666666674
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        77.66666666666666,
+        531
+      ],
+      [
+        187.33333333333334,
+        96
+      ]
+    ],
+    "label" : "Waiting for Studio…",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20.000000000000004,
+        66
+      ],
+      [
+        87.66666666666666,
+        36
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        133,
+        71.33333333333334
+      ],
+      [
+        135.66666666666663,
+        25.33333333333333
+      ]
+    ],
+    "label" : "Prove this app",
+    "readingOrder" : 5,
+    "traits" : 65536
+  }
+]

@@ -1,0 +1,507 @@
+import CryptoKit
+import Foundation
+import SubcFed
+
+/// Immutable file and route context for the library's ordered upload slots.
+/// Each builder reads one chunk. Once SubcFed records a slot for dispatch, it
+/// replays its own immutable payload file rather than calling the builder again.
+struct SharePhotoUpload: Codable, Equatable, Sendable {
+    typealias Session = @Sendable (String, FedShareDirectoryEntry, @escaping @Sendable (Int, FedShareUploadRecord) throws -> FedShareUploadCall) async throws -> FedShareUploadReport
+
+    struct Attachment: Codable, Equatable, Sendable {
+        var source: SharePhoto? = nil
+        var size: Int
+        var digest: String
+        var begin: Int
+        var chunks: Int
+        var retained: Reference? = nil
+        var promptEncoded: Bool? = nil
+        var file: ShareFile? = nil
+        var finish: Int { begin + chunks + 1 }
+
+        func url(in root: URL) throws -> URL {
+            if let file { return try file.url(in: root) }
+            guard let source else { throw CocoaError(.fileReadCorruptFile) }
+            return try source.url(in: root)
+        }
+    }
+
+    var id: String
+    var route: ShareTargets.Route
+    var caller: ShareCaller
+    var chunkBytes: Int
+    // Keep the existing ledger key so pending photo shares survive an update.
+    var photos: [Attachment]
+    var requestsPrompt: Bool? = nil
+    var clientMessageID: String? = nil
+    var placement: [Reference]? = nil
+    var memberCount: Int {
+        if let placement { return placement.filter { $0.path == nil }.count + 1 }
+        return (photos.filter { $0.retained == nil }.map(\.finish).max() ?? -1) + 2
+    }
+
+    struct Reference: Codable, Equatable, Sendable {
+        var uploadID: String
+        var attachmentID: String?
+        var path: String?
+        var size: Int
+        var mediaOnly: Bool?
+    }
+
+    static func prepare(item: ShareInboxItem, caller: ShareCaller, limit: Int, root: URL) throws -> Self {
+        guard case .agent = item.target, let route = item.route, !route.module.isEmpty, !route.harness.isEmpty,
+              (1...SharePhoto.maximumCount).contains(item.attachmentCount),
+              limit > 0 else { throw CocoaError(.fileReadCorruptFile) }
+        let piece = min(1_048_576, limit)
+        var photos: [Attachment] = []
+        var slot = 0
+        for source in item.photos ?? [] {
+            let url = try source.url(in: root)
+            let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+            guard size > 0, size <= SharePhoto.maximumBytes else { throw CocoaError(.fileReadCorruptFile) }
+            let handle = try FileHandle(forReadingFrom: url)
+            defer { try? handle.close() }
+            var hash = SHA256()
+            var read = 0
+            while let bytes = try handle.read(upToCount: 1_048_576), !bytes.isEmpty {
+                hash.update(data: bytes)
+                read += bytes.count
+            }
+            guard read == size else { throw CocoaError(.fileReadCorruptFile) }
+            let digest = hash.finalize().map { String(format: "%02x", $0) }.joined()
+            let photo = Attachment(source: source, size: size, digest: digest, begin: slot,
+                                   chunks: (size + piece - 1) / piece)
+            photos.append(photo)
+            slot = photo.finish + 1
+        }
+        for file in item.files ?? [] {
+            _ = try file.checkedURL(in: root)
+            let member = Attachment(size: file.byteCount, digest: file.sha256, begin: slot,
+                                    chunks: (file.byteCount + piece - 1) / piece, file: file)
+            photos.append(member)
+            slot = member.finish + 1
+        }
+        return Self(id: "", route: route, caller: caller, chunkBytes: piece, photos: photos, requestsPrompt: true)
+    }
+
+    func member(_ index: Int, record: FedShareUploadRecord, item: ShareInboxItem, root: URL) throws -> FedShareUploadCall {
+        guard record.members.count == memberCount, record.id == id else { throw CocoaError(.fileReadCorruptFile) }
+        if let placement, index != record.visibleMember {
+            let unplaced = placement.filter { $0.path == nil }
+            return try call("upload.place", params: ["upload_id": unplaced[index].uploadID])
+        }
+        if index == record.visibleMember {
+            let references = try references(record)
+            if let placement {
+                for (slot, reference) in placement.filter({ $0.path == nil }).enumerated() {
+                    let placed = try Self.reply(record.members[slot].outcomeBody)
+                    guard let path = placed["path"] as? String, !path.isEmpty,
+                          placed["size"] as? Int == reference.size else { throw CocoaError(.fileReadCorruptFile) }
+                }
+            } else if item.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                      references.contains(where: { $0.path == nil && $0.mediaOnly == false }) {
+                throw NeedsPlacement(references: references)
+            }
+            var params = ShareCall.params(for: item, caller: caller)
+            params["clientMessageId"] = wireMessageID(for: item)
+            params["text"] = ShareUploadText.messageText(item.text, uploadedPaths: Self.uploadedPaths(in: references))
+            let parts: [[String: any Sendable]] = try references.enumerated().compactMap { index, reference in
+                guard reference.path == nil, let id = reference.attachmentID else { return nil }
+                return ["type": "file", "attachment_id": id, "mime": "image/jpeg", "filename": try Self.filename(shareID: item.id, index: index)]
+            }
+            if !parts.isEmpty { params["parts"] = parts }
+            return try call(ShareCall.enqueueMethod, params: params)
+        }
+        guard let photoIndex = photos.firstIndex(where: { $0.retained == nil && ($0.begin...$0.finish).contains(index) }) else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        let photo = photos[photoIndex]
+        if index == photo.begin {
+            guard case let .agent(_, session, _, _) = item.target else { throw CocoaError(.fileReadCorruptFile) }
+            var params: [String: any Sendable] = [
+                "session": session, "harness": route.harness,
+                "name": try photo.file?.name ?? Self.filename(shareID: item.id, index: photoIndex),
+                "mime": photo.file?.mime ?? "image/jpeg",
+                "size": photo.size, "sha256": photo.digest,
+            ]
+            if photo.file == nil, requestsPrompt == true { params["prompt"] = true }
+            return try call("upload.begin", params: params)
+        }
+        let reply = try Self.reply(record.members[photo.begin].outcomeBody)
+        guard let uploadID = reply["upload_id"] as? String, !uploadID.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
+        if index == photo.finish { return try call("upload.finish", params: ["upload_id": uploadID]) }
+        if reply["destination"] as? String == "prompt", photo.promptEncoded != true, let source = photo.source {
+            let bytes = try source.read(in: root)
+            let encoded = try PromptImageEncoder.encode(bytes, maxBytes: reply["max_image_bytes"] as? Int,
+                                                         maxDimension: reply["max_image_dimension"] as? Int)
+            if encoded != bytes { throw NeedsEncoding(index: photoIndex, bytes: encoded) }
+        }
+        let offset = (index - photo.begin - 1) * chunkBytes
+        let length = min(chunkBytes, photo.size - offset)
+        let handle = try FileHandle(forReadingFrom: photo.url(in: root))
+        defer { try? handle.close() }
+        try handle.seek(toOffset: UInt64(offset))
+        guard let payload = try handle.read(upToCount: length), payload.count == length else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        return try call("upload.chunk", params: ["upload_id": uploadID, "offset": offset], payload: payload)
+    }
+
+    func wireMessageID(for item: ShareInboxItem) -> String { clientMessageID ?? item.id }
+
+    static func uploadedPaths(in references: [Reference]) -> [String] { references.compactMap(\.path) }
+
+    func references(_ record: FedShareUploadRecord) throws -> [Reference] {
+        if let placement {
+            var resolved = placement
+            var slot = 0
+            for index in placement.indices where placement[index].path == nil {
+                if let placed = try? Self.reply(record.members[slot].outcomeBody),
+                   let path = placed["path"] as? String, !path.isEmpty,
+                   placed["size"] as? Int == placement[index].size {
+                    resolved[index].path = path
+                }
+                slot += 1
+            }
+            return resolved
+        }
+        return try photos.map { try reference($0, record: record) }
+    }
+
+    func reference(_ photo: Attachment, record: FedShareUploadRecord) throws -> Reference {
+        if let retained = photo.retained { return retained }
+        let begin = try Self.reply(record.members[photo.begin].outcomeBody)
+        let finish = try Self.reply(record.members[photo.finish].outcomeBody)
+        guard let id = begin["upload_id"] as? String, finish["size"] as? Int == photo.size else { throw CocoaError(.fileReadCorruptFile) }
+        let path = finish["path"] as? String
+        let attachment = finish["attachment_id"] as? String
+        if photo.file != nil {
+            guard let path, !path.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
+            return Reference(uploadID: id, attachmentID: nil, path: path, size: photo.size, mediaOnly: false)
+        }
+        guard path?.isEmpty == false || attachment?.isEmpty == false else { throw CocoaError(.fileReadCorruptFile) }
+        return Reference(uploadID: id, attachmentID: attachment, path: path, size: photo.size, mediaOnly: begin["media_only"] as? Bool)
+    }
+
+    struct NeedsPlacement: Error { let references: [Reference] }
+    struct NeedsEncoding: Error { let index: Int; let bytes: Data }
+
+    mutating func reindex() {
+        var slot = 0
+        for index in photos.indices where photos[index].retained == nil {
+            photos[index].begin = slot
+            slot = photos[index].finish + 1
+        }
+    }
+
+    static func filename(shareID: String, index: Int) throws -> String {
+        // UUIDv7's tail is random; its timestamp prefix repeats for nearby shares.
+        // Admit only hex digits so the generated name cannot become a path.
+        let tail = String(shareID.suffix(8))
+        guard tail.utf8.count == 8,
+              tail.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
+              (0..<SharePhoto.maximumCount).contains(index) else { throw CocoaError(.fileReadInvalidFileName) }
+        return "Shared photo \(tail)-\(index + 1).jpg"
+    }
+
+    private func call(_ method: String, params: [String: any Sendable], payload: Data? = nil) throws -> FedShareUploadCall {
+        try FedShareUploadCall(module: route.module,
+            head: FedJSONObject(jsonData: FedManagementCallBody.encode(method: method, workerParams: params)), payload: payload)
+    }
+
+    static func reply(_ data: Data?) throws -> [String: Any] {
+        guard let data, let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        if let code = object["code"] as? String { throw Refusal(code: code) }
+        if let error = object["error"] as? [String: Any], let code = error["code"] as? String { throw Refusal(code: code) }
+        return object["result"] as? [String: Any] ?? object
+    }
+
+    struct Refusal: Error { let code: String }
+}
+
+extension ShareSender {
+    static func live(
+        root: URL, connectionLog: ConnectionLog? = nil, computerNames: [String: String] = [:],
+        keyStore: any FedPrivateKeyStore = FedKeychainPrivateKeyStore()
+    ) -> ShareSender? {
+        guard let policy = try? FedHelloPolicy(deviceName: "Phone") else { return nil }
+        let ledger = FedShareLedger(directoryURL: root)
+        let client = FedShareClient(keyStore: keyStore, ledger: ledger,
+                                    helloPolicy: policy, dialPolicy: PhoneDialPolicy.live)
+        return ShareSender(root: root, ledger: ledger, directory: FedShareDirectory(directoryURL: root),
+            session: { requests, entry in
+                try await logAttempt(.send, log: connectionLog, name: computerNames[HexEncoding.encode(entry.publicKey)], entry: entry) {
+                    let report = try await client.send(requests, to: entry)
+                    let result = sendLogCause(notSupportedByComputer: report.notSupportedByComputer,
+                                              outcomes: report.calls.map(\.outcome), byeCode: report.byeCode)
+                    return (report.calls.map(ShareCallAnswer.init), result)
+                }
+            },
+            uploadSession: { id, entry, member in
+                try await logAttempt(.uploadSend, log: connectionLog, name: computerNames[HexEncoding.encode(entry.publicKey)], entry: entry) {
+                    let report = try await client.sendUpload(id: id, to: entry, member: member)
+                    let result: ConnectionLog.Cause
+                    if report.upload.visibleSent { result = .success }
+                    else if report.upload.abandoned { result = .uploadAbandoned }
+                    else if report.upload.members.allSatisfy({ $0.shareID == nil }) { result = .noSession }
+                    else if report.calls.last?.outcome.kind == "error" { result = .refused }
+                    else { result = .deferred }
+                    return (report, result)
+                }
+            }, connectionLog: connectionLog, computerNames: computerNames)
+    }
+
+    static func sendLogCause(
+        notSupportedByComputer: Bool, outcomes: [FedShareOutcome], byeCode: String?
+    ) -> ConnectionLog.Cause {
+        if notSupportedByComputer { return .unsupported }
+        if outcomes.contains(where: { $0.disposition == .sent && $0.kind != nil && $0.kind != "error" }) {
+            return .success
+        }
+        if outcomes.contains(where: { $0.disposition == .refused || $0.kind == "error" }) { return .refused }
+        // The normal close ends the session without saying whether a call got a reply.
+        if let byeCode, byeCode != FedShareByeCode.done.rawValue { return .refused }
+        return .noReply
+    }
+
+    // The SDK keeps socket opens private. These times cover the public send
+    // call; the offered routes do not claim that a socket was opened to each.
+    private static func logAttempt<T>(
+        _ stage: ConnectionLog.ShareStage, log: ConnectionLog?, name: String?, entry: FedShareDirectoryEntry,
+        _ send: () async throws -> (T, ConnectionLog.Cause)
+    ) async throws -> T {
+        guard let log else { return try await send().0 }
+        var offered: [ConnectionLog.Kind] = []
+        if !entry.lanCandidates.isEmpty { offered.append(.lan) }
+        if !entry.publicCandidates.isEmpty { offered.append(.public) }
+        let start = DispatchTime.now()
+        var result: ConnectionLog.Cause = .failed
+        log.record(.share(stage, edge: .start, computer: name, offered: offered))
+        defer {
+            log.record(.share(stage, edge: .end, computer: name, offered: offered,
+                              milliseconds: ConnectionLog.milliseconds(since: start), result: result))
+        }
+        do {
+            let (value, cause) = try await send()
+            result = cause
+            return value
+        } catch {
+            result = ConnectionLog.Cause(error)
+            throw error
+        }
+    }
+
+    /// Never puts a member id into the ordinary send path, including when the
+    /// app resumes an upload after the share extension has exited.
+    func resumeUpload(_ pending: SharePending, depth: Int = 0) async throws -> ShareSendResult {
+        guard depth < 8 else { return .willSend }
+        guard let upload = pending.upload else { return .willSend }
+        if let record = try await ledger.upload(id: upload.id) {
+            if let code = Self.promptRefusal(record.members[record.visibleMember].outcomeBody) {
+                return try await recoverPrompt(pending, record: record, code: code, depth: depth)
+            }
+            if record.visibleSent { return await resolveUpload(pending, result: .sent) }
+            if record.abandoned { return try await handOffUpload(pending, reason: .uploadAbandoned) }
+            if let created = record.createdAtMs,
+               now().timeIntervalSince1970 * 1_000 > Double(created) + Double(FedShareLedger.uploadResendHorizonMilliseconds) {
+                // SubcFed no longer retains replay payloads past this horizon.
+                // The original photo copies still allow a safe app hand-off.
+                try await ledger.abandonUpload(id: upload.id)
+                return try await handOffUpload(pending, reason: .expired)
+            }
+        } else {
+            // Missing ledger evidence cannot authorize a fresh upload or outbox send.
+            return .mayHaveArrived
+        }
+        guard let uploadSession, let key = HexEncoding.decode(pending.item.target.computer),
+              let computer = await ShareStoreWork.run({ try? directory.entry(forComputerKey: key) }) else { return .willSend }
+        do {
+            let report = try await uploadSession(upload.id, computer) { index, record in
+                try upload.member(index, record: record, item: pending.item, root: root)
+            }
+            if let code = Self.promptRefusal(report.upload.members[report.upload.visibleMember].outcomeBody) {
+                return try await recoverPrompt(pending, record: report.upload, code: code, depth: depth)
+            }
+            if report.upload.visibleSent { return await resolveUpload(pending, result: .sent) }
+            if report.upload.abandoned { return try await handOffUpload(pending, reason: .uploadAbandoned) }
+            if report.upload.members.allSatisfy({ $0.shareID == nil }) {
+                // No direct connection admitted a member. The app can use its
+                // ordinary connection, including relay, after abandonment.
+                try await ledger.abandonUpload(id: upload.id)
+                return try await handOffUpload(pending, reason: .noSession)
+            }
+            if let code = report.calls.last?.outcome.code {
+                if Self.uploadHandOffCodes.contains(code) {
+                    try await ledger.abandonUpload(id: upload.id)
+                    return try await handOffUpload(pending, reason: .refused)
+                }
+                if report.calls.last?.outcome.disposition == .sent {
+                    // Module errors are sent outcomes in the share protocol, but
+                    // they do not supply the prerequisites for a visible message.
+                    try await ledger.abandonUpload(id: upload.id)
+                    return await resolveUpload(pending, result: .refused)
+                }
+            }
+            return .willSend
+        } catch is CancellationError {
+            return .willSend
+        } catch let request as SharePhotoUpload.NeedsPlacement {
+            var replacement = upload
+            replacement.placement = request.references
+            return try await replaceUpload(pending, with: replacement, depth: depth)
+        } catch let request as SharePhotoUpload.NeedsEncoding {
+            var replacement = upload
+            if let record = try await ledger.upload(id: upload.id) {
+                for index in replacement.photos.indices where index != request.index {
+                    replacement.photos[index].retained = try? upload.reference(upload.photos[index], record: record)
+                }
+            }
+            let source = SharePhoto(file: pending.id + "-prompt-" + UUID().uuidString + ".jpg")
+            try ShareFolder.writeDurably(request.bytes, to: source.url(in: root))
+            replacement.photos[request.index].source = source
+            replacement.photos[request.index].size = request.bytes.count
+            replacement.photos[request.index].digest = SHA256.hash(data: request.bytes).map { String(format: "%02x", $0) }.joined()
+            replacement.photos[request.index].chunks = (request.bytes.count + replacement.chunkBytes - 1) / replacement.chunkBytes
+            replacement.photos[request.index].promptEncoded = true
+            replacement.reindex()
+            return try await replaceUpload(pending, with: replacement, depth: depth, discardingPhoto: request.index)
+        } catch let error as SharePhotoUpload.Refusal {
+            if Self.promptRecoveryCodes.contains(error.code), let record = try await ledger.upload(id: upload.id) {
+                return try await recoverPrompt(pending, record: record, code: error.code, depth: depth)
+            }
+            try await ledger.abandonUpload(id: upload.id)
+            if Self.uploadHandOffCodes.contains(error.code) { return try await handOffUpload(pending, reason: .refused) }
+            return await resolveUpload(pending, result: .refused)
+        } catch let error as FedFramedCallError {
+            switch error {
+            case .payloadNotAccepted, .payloadTooLarge:
+                try await ledger.abandonUpload(id: upload.id)
+                return try await handOffUpload(pending, reason: .refused)
+            default: return .willSend
+            }
+        }
+    }
+
+    private static let promptPlacementCodes: Set<String> = ["media_unsupported", "media_too_large", "files_need_text"]
+    private static let promptRecoveryCodes = promptPlacementCodes.union([
+        "upload_expired", "upload_sent", "upload_not_finished",
+        "upload_not_for_prompt", "upload_not_yours", "upload_gone",
+    ])
+
+    private static func promptRefusal(_ body: Data?) -> String? {
+        guard let body else { return nil }
+        do { _ = try SharePhotoUpload.reply(body); return nil }
+        catch let error as SharePhotoUpload.Refusal { return promptRecoveryCodes.contains(error.code) ? error.code : nil }
+        catch { return nil }
+    }
+
+    private func recoverPrompt(_ pending: SharePending, record: FedShareUploadRecord, code: String, depth: Int) async throws -> ShareSendResult {
+        guard var replacement = pending.upload else { return .willSend }
+        let references = try replacement.references(record)
+        // A module admission refusal is final even though share-v1 records the
+        // completed call as sent. Never replay that member or reuse its message id.
+        replacement.clientMessageID = FedShareCodec.mintShareID()
+        if Self.promptPlacementCodes.contains(code), replacement.placement == nil {
+            replacement.placement = references
+        } else {
+            let wireID = replacement.clientMessageID
+            replacement = try SharePhotoUpload.prepare(item: pending.item, caller: replacement.caller, limit: replacement.chunkBytes, root: root)
+            replacement.clientMessageID = wireID
+            replacement.requestsPrompt = code == "upload_expired"
+            for index in replacement.photos.indices {
+                replacement.photos[index].retained = references[index].path != nil ? references[index] : nil
+            }
+            replacement.reindex()
+        }
+        return try await replaceUpload(pending, with: replacement, depth: depth)
+    }
+
+    private func replaceUpload(_ pending: SharePending, with plan: SharePhotoUpload, depth: Int, discardingPhoto: Int? = nil) async throws -> ShareSendResult {
+        var updated = pending
+        var plan = plan
+        plan.id = try ledger.withLedgerLock { try $0.createUpload(memberCount: plan.memberCount).id }
+        updated.upload = plan
+        // The pending record points at the new ledger before any new dispatch.
+        // Old sent members stay settled. Abandoning an old upload whose visible
+        // member has not started prevents it from dispatching that message later.
+        try updated.save(to: root)
+        if let old = pending.upload, let record = try await ledger.upload(id: old.id), !record.visibleSent {
+            try await ledger.abandonUpload(id: old.id)
+            if let discardingPhoto,
+               let reply = try? SharePhotoUpload.reply(record.members[old.photos[discardingPhoto].begin].outcomeBody),
+               let uploadID = reply["upload_id"] as? String, !uploadID.isEmpty {
+                await abortReplacedPhoto(uploadID, module: old.route.module, computer: pending.item.target.computer)
+            }
+        }
+        return try await resumeUpload(updated, depth: depth + 1)
+    }
+
+    private func abortReplacedPhoto(_ uploadID: String, module: String, computer: String) async {
+        // Only the photo re-encoded before its first chunk is discarded. Other
+        // photos and placement retries can still use their completed uploads.
+        guard let key = HexEncoding.decode(computer),
+              let entry = await ShareStoreWork.run({ try? directory.entry(forComputerKey: key) }),
+              let body = try? FedManagementCallBody.encode(method: "upload.abort", workerParams: ["upload_id": uploadID]),
+              let request = try? FedShareRequest(shareID: FedShareCodec.mintShareID(), module: module, body: body) else { return }
+        let cleanup = Task { try await session([request], entry) }
+        // Cleanup is best effort: a failed or unresponsive abort must leave time
+        // for the replacement send. The unused upload will otherwise expire.
+        _ = await Self.within(.seconds(1), cleanup)
+        cleanup.cancel()
+    }
+
+    private static let uploadHandOffCodes: Set<String> = [
+        "session_unknown", "session_not_found", "not_found", "runner_unavailable", "runner_refused",
+        "route_refused", "route_changed", "session_moved", "harness_mismatch",
+        "fed_unknown_module", "fed_not_exposed", "fed_target_unavailable",
+        "fed_payload_not_accepted", "fed_payload_too_large",
+    ]
+
+    private func handOffUpload(_ pending: SharePending, reason: ConnectionLog.Cause) async throws -> ShareSendResult {
+        guard let upload = pending.upload, try await ledger.upload(id: upload.id)?.abandoned == true else { return .willSend }
+        // The root share id has never been a member. Successful abandonment
+        // permanently disables retries and outbox moves for every member id
+        // before the root share id can move to the outbox.
+        return try await ShareStoreWork.runThrowing {
+            guard try ShareHandOff.moveToInbox(pending.item, claim: nil, ledger: ledger, root: root) else { return .mayHaveArrived }
+            logShare(.handToApp, computer: pending.item.target.computer, result: reason)
+            SharePending.remove(id: pending.id, from: root)
+            return .willSend
+        }
+    }
+
+    private func resolveUpload(_ pending: SharePending, result: ShareSendResult) async -> ShareSendResult {
+        if result == .sent, let upload = pending.upload,
+           let record = try? await ledger.upload(id: upload.id) {
+            let files = pending.item.files ?? []
+            let references = try? upload.references(record)
+            if !files.isEmpty || upload.placement != nil || upload.clientMessageID != nil
+                || references?.contains(where: { $0.attachmentID != nil }) == true {
+                // The app still needs the photo copies for its private store,
+                // but only the names, types and sizes of the project files.
+                var item = pending.item
+                item.files = nil
+                let confirmed = record.members[record.visibleMember].outcome?.disposition == .sent
+                var delivered = ShareDeliveredPhotos(item: item, clientMessageID: upload.wireMessageID(for: item),
+                                                      confirmed: confirmed)
+                if !files.isEmpty {
+                    guard let references else { return .willSend }
+                    delivered.files = files.map { .init(name: $0.name, mime: $0.mime, byteCount: $0.byteCount) }
+                    delivered.uploadedPaths = SharePhotoUpload.uploadedPaths(in: references)
+                }
+                guard (try? delivered.save(to: root)) != nil else { return .willSend }
+                SharePending.remove(id: pending.id, from: root)
+                ShareFile.remove(share: pending.id, root: root)
+                return result
+            }
+        }
+        return await ShareStoreWork.run {
+            SharePending.remove(id: pending.id, from: root)
+            SharePhoto.remove(share: pending.id, root: root)
+            ShareFile.remove(share: pending.id, root: root)
+            return result
+        }
+    }
+}

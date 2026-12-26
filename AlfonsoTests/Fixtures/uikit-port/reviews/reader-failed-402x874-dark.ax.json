@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        18
+      ],
+      [
+        269.66666666666663,
+        28.666666666666664
+      ]
+    ],
+    "label" : "Couldn't check for earlier notes on this file. The connection dropped. Try again.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        297.66666666666663,
+        25.333333333333332
+      ],
+      [
+        53,
+        14.333333333333332
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        56.666666666666664
+      ],
+      [
+        173.92626953125,
+        20.287109374999993
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 64,
+    "value" : "We ship in two phases."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        87.66666666666666
+      ],
+      [
+        93.39208984375,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 64,
+    "value" : "Fix the typo."
+  }
+]

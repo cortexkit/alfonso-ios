@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        186.33333333333331,
+        192.66666666666666
+      ],
+      [
+        29.666667938232422,
+        29.666667938232422
+      ]
+    ],
+    "label" : "gauge.with.dots.needle.33percent",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        237
+      ],
+      [
+        337,
+        18
+      ]
+    ],
+    "label" : "These computers don't share quota readings yet.",
+    "readingOrder" : 1,
+    "traits" : 64
+  }
+]

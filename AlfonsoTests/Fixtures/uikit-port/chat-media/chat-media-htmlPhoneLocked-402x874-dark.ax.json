@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        73.66666666666667
+      ],
+      [
+        98,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Harbour.html",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        94
+      ],
+      [
+        103,
+        14.333333333333329
+      ]
+    ],
+    "label" : "~/Reports • HTML",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        120
+      ],
+      [
+        59,
+        31.666666666666657
+      ]
+    ],
+    "label" : "Page",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        85,
+        120
+      ],
+      [
+        72,
+        31.666666666666657
+      ]
+    ],
+    "label" : "Source",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        752.6666666666667
+      ],
+      [
+        304,
+        28.66666666666663
+      ]
+    ],
+    "label" : "Your phone is in Lockdown Mode, so 3D graphics and WebAssembly are off.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        801.3333333333334
+      ],
+      [
+        366,
+        28.66666666666663
+      ]
+    ],
+    "label" : "2 files were left out: ../secret.txt (not a file in the page's folder), x (left out).",
+    "readingOrder" : 6,
+    "traits" : 64
+  }
+]

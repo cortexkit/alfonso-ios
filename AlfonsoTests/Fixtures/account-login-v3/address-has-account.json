@@ -1,0 +1,128 @@
+[
+  {
+    "name": "verify-address-has-account",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<email_code>\"}"
+    },
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"address_has_account\",\"methods\":[\"github\"]}"
+  },
+  {
+    "name": "email-start-account-delete",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/email/start",
+      "body": "{\"email\":\"known-address@example.com\",\"intent\":\"account_delete\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"status\":\"sent\",\"expires_in\":600}"
+  },
+  {
+    "name": "verify-account-delete-address-has-account",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<email_code>\"}"
+    },
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"address_has_account\",\"methods\":[\"github\"]}"
+  },
+  {
+    "name": "poll-address-has-account",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/poll",
+      "body": "{\"login_handle\":\"<login_handle>\"}"
+    },
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"address_has_account\",\"methods\":[\"github\"]}"
+  },
+  {
+    "name": "poll-address-has-account-again",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/poll",
+      "body": "{\"login_handle\":\"<login_handle>\"}"
+    },
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"address_has_account\",\"methods\":[\"github\"]}"
+  },
+  {
+    "name": "apple-native-address-has-account",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"<authorization_code>\"}"
+    },
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"address_has_account\",\"methods\":[\"github\"]}"
+  },
+  {
+    "name": "verify-second-account-not-a-boolean",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<email_code>\",\"second_account\":\"yes\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "verify-second-account",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<email_code>\",\"second_account\":true}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"signin_context\":\"<signin_context>\"}"
+  },
+  {
+    "name": "google-native-address-has-account",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"address_has_account\",\"methods\":[\"github\",\"email\"]}"
+  }
+]

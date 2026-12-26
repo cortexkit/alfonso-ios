@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        73.66666666666667
+      ],
+      [
+        88,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Report.html",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        94
+      ],
+      [
+        34.33333333333334,
+        14.333333333333329
+      ]
+    ],
+    "label" : "HTML",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        41,
+        413.66666666666663
+      ],
+      [
+        176.794921875,
+        15.513671875
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 64,
+    "value" : "We ship in two phases."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        41,
+        444.69401041666663
+      ],
+      [
+        104.4697265625,
+        15.513671875
+      ]
+    ],
+    "readingOrder" : 4,
+    "traits" : 64,
+    "value" : "Fix the typo."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        786
+      ],
+      [
+        207,
+        36
+      ]
+    ],
+    "label" : "1 note not sent · 3 open · 2 on changed text",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        255,
+        789
+      ],
+      [
+        115,
+        30
+      ]
+    ],
+    "label" : "Send to Ada",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

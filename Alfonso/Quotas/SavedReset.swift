@@ -1,0 +1,465 @@
+import Foundation
+import os
+import SubcFed
+import UIKit
+
+/// What pressing an account's saved reset came to.
+///
+/// insula's `usage.use_saved_reset` answers with an outcome or refuses with a
+/// code. Only a lost or unreadable reply leaves it unknown whether a reset was
+/// used.
+enum SavedResetOutcome: Equatable, Sendable {
+    /// The account's usage starts over, or an older reply has no decision time.
+    case reset
+    /// The request repeats an earlier reset; no saved reset was used by this hold.
+    case replayedReset(redeemedAt: Date)
+    /// The account had no saved reset left.
+    case noCredit
+    /// No limit was reached, so no saved reset was used.
+    case nothingToReset
+    /// An outcome this build doesn't know. The computer did answer, so the
+    /// request is settled.
+    case unknownOutcome(String)
+    /// The computer refused, with insula's code.
+    case refused(code: String)
+    /// The account was reset less than 30 minutes ago, at `lastResetAt` when
+    /// insula's refusal says (`recently_reset`).
+    case recentlyReset(lastResetAt: Date?, cooldownUntil: Date? = nil)
+    /// The provider turned the reset down. Codex keeps its existing excerpt;
+    /// Claude uses only the result and reason codes to choose local wording.
+    case providerRefused(said: String?, result: String? = nil, reason: String? = nil)
+    /// The request never reached the computer, so nothing was used.
+    case notSent
+    /// The reply was lost or couldn't be read: the reset may have been used.
+    case unconfirmed
+
+    init(outcome: String) {
+        switch outcome {
+        case "reset", "already_redeemed": self = .reset
+        case "no_credit": self = .noCredit
+        case "nothing_to_reset": self = .nothingToReset
+        default:
+            QuotasModel.log.info("Unknown saved reset outcome: \(outcome, privacy: .private)")
+            self = .unknownOutcome(outcome)
+        }
+    }
+
+    /// Compares the computer's decision time with this hold, allowing two minutes of clock skew.
+    init(reply: Data, sentAt: Date? = nil, expectedPersonId: String? = nil) {
+        struct Reply: Decodable {
+            let outcome: String
+            let redeemedAt: String?
+            let personId: String?
+
+            enum CodingKeys: String, CodingKey {
+                case outcome, redeemedAt, personId
+            }
+
+            init(from decoder: any Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+                outcome = try container.decode(String.self, forKey: .outcome)
+                redeemedAt = try? container.decode(String.self, forKey: .redeemedAt)
+                personId = try? container.decode(String.self, forKey: .personId)
+            }
+        }
+        guard let reply = try? JSONDecoder().decode(Reply.self, from: reply) else {
+            self = .unconfirmed
+            return
+        }
+        if let expectedPersonId, reply.personId?.utf8.elementsEqual(expectedPersonId.utf8) != true {
+            self = .unconfirmed
+            return
+        }
+        self.init(outcome: reply.outcome)
+        if reply.outcome == "reset", let sentAt, let text = reply.redeemedAt,
+           let redeemedAt = Self.decisionDate(text),
+           sentAt.timeIntervalSince(redeemedAt) > 120 {
+            self = .replayedReset(redeemedAt: redeemedAt)
+        }
+    }
+
+    /// Sorts a failed call by its error's type and code, never its wording.
+    /// Two refusals carry facts in their detail, which the sentence uses.
+    init(failure error: Error) {
+        if let code = error.managementCode {
+            QuotasModel.log.info("Saved reset refused: \(code, privacy: .private)")
+            let detail = error.managementDetail.flatMap { value -> FedJSONObject? in
+                if case let .object(object) = value { return object }
+                return nil
+            }
+            switch code {
+            case "recently_reset":
+                self = .recentlyReset(lastResetAt: Self.text(detail?["last_reset_at"]).flatMap(Self.date(rfc3339:)),
+                                      cooldownUntil: Self.text(detail?["cooldown_until"]).flatMap(Self.date(rfc3339:)))
+            case "provider_refused":
+                self = .providerRefused(said: Self.text(detail?["excerpt"]),
+                                        result: Self.text(detail?["result"]), reason: Self.text(detail?["reason"]))
+            default:
+                self = .refused(code: code)
+            }
+        } else if SendFailureDisposition(error) == .notEnqueued {
+            self = .notSent
+        } else {
+            self = .unconfirmed
+        }
+    }
+
+    /// Whether the computer settled the request, so a later press is a new
+    /// request with a new id. A lost reply and a request that never left keep
+    /// it open, and so does `provider_unavailable`, which insula's contract
+    /// says to repeat under the same request id.
+    var settlesRequest: Bool {
+        switch self {
+        case .reset, .replayedReset, .noCredit, .nothingToReset, .unknownOutcome, .recentlyReset, .providerRefused: true
+        case let .refused(code): code != "provider_unavailable"
+        case .notSent, .unconfirmed: false
+        }
+    }
+
+    /// Whether the account sheet still offers the button afterwards. A used
+    /// reset, an account with none left, or a refusal another press can't
+    /// change takes it away until the sheet opens again.
+    var allowsAnotherPress: Bool {
+        switch self {
+        case .reset, .noCredit: false
+        case let .refused(code): !["forbidden", "unknown_account", "unsupported_provider", "person_required"].contains(code)
+        default: true
+        }
+    }
+
+    /// The sentence the account sheet shows for the outcome.
+    var message: String { message(locale: .current, timeZone: .current) }
+
+    /// The sentence, with times written for `locale` and `timeZone`.
+    func message(locale: Locale, timeZone: TimeZone, computerName: String? = nil, provider: String = "codex") -> String {
+        let company = provider == "claude" ? "Anthropic" : "OpenAI"
+        let login = provider == "claude" ? "Claude" : "Codex"
+        return switch self {
+        case .reset:
+            "Reset. This account's usage starts over now."
+        case let .replayedReset(redeemedAt):
+            "An earlier reset from \(Self.day(redeemedAt, locale, timeZone)) finished. No saved reset was used now. Hold again to use one."
+        case .noCredit:
+            "This account had no saved reset left, so nothing was used."
+        case .nothingToReset:
+            "Nothing to reset: no limit was reached, so no saved reset was used."
+        case .unknownOutcome:
+            "\(computerName ?? "The computer") answered with a result this version of Alfonso doesn't know. Check this account's saved resets."
+        case let .recentlyReset(_, until?):
+            "Saved resets for this account are cooling down until \(Self.clock(until, locale, timeZone, paddedHour: true))."
+        case let .recentlyReset(at?, nil):
+            "This account was reset at \(Self.clock(at, locale, timeZone)). Try again after "
+                + "\(Self.clock(at.addingTimeInterval(30 * 60), locale, timeZone))."
+        case .recentlyReset(nil, nil), .refused(code: "recently_reset"):
+            "This account was reset less than 30 minutes ago. Try again later."
+        case let .providerRefused(_, result, reason) where provider == "claude":
+            result == "ineligible"
+                ? (reason == "tier" ? "Anthropic didn't allow this reset for this account's plan." : "Anthropic didn't allow this reset.")
+                : "Anthropic refused the reset."
+        case let .providerRefused(said?, _, _):
+            "OpenAI refused the reset: “\(said)”"
+        case .providerRefused(nil, _, _), .refused(code: "provider_refused"):
+            "\(company) refused the reset."
+        case .refused(code: "provider_unavailable"):
+            "\(company) isn't answering right now. Hold again to retry: a repeat can't use a second reset."
+        case .refused(code: "forbidden"):
+            "Only a paired phone can use saved resets."
+        case .refused(code: "unknown_account"):
+            "\(computerName ?? "The computer") no longer has a \(login) login for this account."
+        case .refused(code: "unsupported_provider"):
+            provider == "claude" ? "This account's saved resets can't be used here." : "Only a Codex account's saved resets can be used."
+        case .refused:
+            "\(computerName ?? "The computer") refused the reset."
+        case .notSent:
+            "Couldn't reach \(computerName ?? "the computer"). No saved reset was used."
+        case .unconfirmed:
+            "The reply was lost, so the reset may have gone through. Hold again to find out: a repeat can't use a second reset."
+        }
+    }
+
+    /// A detail member's text, on one line and trimmed; nil when it's absent,
+    /// empty or not text.
+    private static func text(_ value: FedJSONValue?) -> String? {
+        guard case let .string(text)? = value else { return nil }
+        let line = text.split(whereSeparator: \.isNewline).joined(separator: " ")
+            .trimmingCharacters(in: .whitespaces)
+        return line.isEmpty ? nil : line
+    }
+
+    /// The whole timestamp must be readable, not just a valid prefix before trailing text.
+    private static func decisionDate(_ text: String) -> Date? {
+        guard text.range(of: #"\A[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{1,9}(?:Z|[+-][0-9]{2}:[0-9]{2})\z"#,
+                         options: .regularExpression) != nil else { return nil }
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter.date(from: text)
+    }
+
+    /// An RFC 3339 time, such as insula's `2026-07-14T11:48:00.000000000+00:00`.
+    /// Its fraction of a second is dropped, which the sentence doesn't show.
+    static func date(rfc3339 text: String) -> Date? {
+        let whole = text.replacingOccurrences(of: #"\.[0-9]+"#, with: "", options: .regularExpression)
+        return ISO8601DateFormatter().date(from: whole)
+    }
+
+    private static func day(_ date: Date, _ locale: Locale, _ timeZone: TimeZone) -> String {
+        var style = Date.FormatStyle().day().month(.abbreviated)
+        style.locale = locale
+        style.timeZone = timeZone
+        return date.formatted(style)
+    }
+
+    private static func clock(_ date: Date, _ locale: Locale, _ timeZone: TimeZone, paddedHour: Bool = false) -> String {
+        var style = paddedHour
+            ? Date.FormatStyle().hour(.twoDigits(amPM: .abbreviated)).minute(.twoDigits)
+            : Date.FormatStyle(date: .omitted, time: .shortened)
+        style.locale = locale
+        style.timeZone = timeZone
+        return date.formatted(style)
+    }
+}
+
+/// A reset request ID is only safe to repeat on the computer it was sent to.
+enum SavedResetRouting {
+    struct ComputerState {
+        let id: String
+        let hasOpenRequest: Bool
+        let inFlight: Bool
+    }
+
+    /// States are in pairing order. Leftover open requests take their turns in that order:
+    /// the request's send time can change on each retry and can't give a stable order.
+    static func computerID(reading: String, states: [ComputerState]) -> String {
+        states.first(where: \.inFlight)?.id ?? states.first(where: \.hasOpenRequest)?.id ?? reading
+    }
+}
+
+/// The request id of each saved-reset press its computer hasn't settled,
+/// kept across launches.
+///
+/// The computer's quota service records each request ID's outcome and answers a fresh repeat with it,
+/// so another hold can recover a lost reply instead of spending a new reset.
+/// The ID and time are written before sending, so a relaunch mid-hold can't lose them.
+/// The record is dropped when settled or after a day, when a restored computer may no longer know it.
+struct SavedResetRequests {
+    static let defaultsKey = "quotas.savedResetOpenRequests"
+    static let effectsKey = "quotas.savedResetOpenEffects"
+    let defaults: UserDefaults
+    var now: () -> Date = Date.init
+
+    struct Request: Equatable {
+        let id: String
+        let kind: String?
+        let sentAt: Date
+
+        func params(provider: String, account: String, personId: String? = nil) -> [String: any Sendable] {
+            var params: [String: any Sendable] = ["provider": provider, "account": account, "request_id": id]
+            if let personId { params["person_id"] = personId }
+            if provider == "claude", let kind { params["kind"] = kind }
+            return params
+        }
+    }
+
+    func openRequest(for account: String, at date: Date? = nil, exactKey: Bool = false) -> Request? {
+        let open = defaults.dictionary(forKey: Self.defaultsKey)
+        let value = exactKey ? open?.first(where: { $0.key.utf8.elementsEqual(account.utf8) })?.value : open?[account]
+        guard let value else { return nil }
+        let time = date ?? now()
+        // A restored computer might have forgotten the ID. Don't offer to replay a day-old request.
+        guard let record = value as? [String: Any], let id = record["id"] as? String,
+              let text = record["sentAt"] as? String, let seconds = Double(text), seconds.isFinite,
+              time.timeIntervalSince1970 - seconds < 24 * 60 * 60 else {
+            settle(account)
+            return nil
+        }
+        return Request(id: id, kind: record["kind"] as? String, sentAt: Date(timeIntervalSince1970: seconds))
+    }
+
+    /// The accounts whose reset was sent and never answered.
+    var openAccounts: [String] {
+        (defaults.dictionary(forKey: Self.defaultsKey) ?? [:]).keys.sorted().filter { openRequest(for: $0) != nil }
+    }
+
+    /// A different kind must wait for the account's open request to settle.
+    func request(for account: String, kind: String?, sendingAt: Date? = nil) -> Request? {
+        let time = sendingAt ?? now()
+        let existing = openRequest(for: account, at: time)
+        if let existing {
+            guard existing.kind == kind else { return nil }
+            if sendingAt == nil { return existing }
+        } else {
+            forgetEffect(for: account)
+        }
+        var open = defaults.dictionary(forKey: Self.defaultsKey) ?? [:]
+        // insula takes 8 to 128 ASCII letters, digits or hyphens.
+        let id = existing?.id ?? "ckios-" + UUID().uuidString.lowercased()
+        // Write the ID and hold time together; a record without the time is expired.
+        var record = ["id": id, "sentAt": String(time.timeIntervalSince1970)]
+        record["kind"] = kind
+        open[account] = record
+        defaults.set(open, forKey: Self.defaultsKey)
+        // The time as a later launch reads it: the seconds that were written, not the ones that were rounded.
+        return Request(id: id, kind: kind, sentAt: Date(timeIntervalSince1970: time.timeIntervalSince1970))
+    }
+
+    func requestID(for account: String) -> String {
+        request(for: account, kind: nil)!.id
+    }
+
+    func effect(for account: String, at date: Date? = nil) -> String? {
+        guard openRequest(for: account, at: date) != nil else { return nil }
+        return (defaults.dictionary(forKey: Self.effectsKey) as? [String: String])?[account]
+    }
+
+    func rememberEffect(_ effect: String, for account: String) {
+        var effects = defaults.dictionary(forKey: Self.effectsKey) as? [String: String] ?? [:]
+        effects[account] = effect
+        defaults.set(effects, forKey: Self.effectsKey)
+    }
+
+    func settle(_ account: String) {
+        var open = defaults.dictionary(forKey: Self.defaultsKey) ?? [:]
+        open.removeValue(forKey: account)
+        defaults.set(open, forKey: Self.defaultsKey)
+        forgetEffect(for: account)
+    }
+
+    private func forgetEffect(for account: String) {
+        var effects = defaults.dictionary(forKey: Self.effectsKey) as? [String: String] ?? [:]
+        if effects.removeValue(forKey: account) != nil { defaults.set(effects, forKey: Self.effectsKey) }
+    }
+}
+
+/// Builds the account's press-and-hold using the same tracking and haptics as other paper controls.
+@MainActor
+enum SavedResetControl {
+    static let holdSeconds = HoldToConfirm.duration
+
+    static func rows(remaining: Int, provider: String = "codex", kindName: String? = nil,
+                     computerName: String? = nil, enabled: Bool, checking: Bool = false, working: Bool = false,
+                     blocked: Bool = false, showsFootnote: Bool = true, outcome: SavedResetOutcome?,
+                     width: CGFloat, action: @escaping () -> Void) -> [MenuBox] {
+        var rows: [MenuBox] = []
+        if enabled && (outcome?.allowsAnotherPress ?? true) {
+            rows.append(button(width: width, provider: provider, kindName: kindName,
+                               checking: checking, working: working, blocked: blocked, action: action))
+            if showsFootnote {
+                rows.append(.text(footnote(remaining: remaining), MenuFurnitureLayout.meta, PaperPalette.inkSoft, width: width))
+            }
+        }
+        if let outcome {
+            let success = outcome == .reset
+            let color = success ? PaperPalette.moss : PaperPalette.ink
+            let message = outcome.message(locale: .current, timeZone: .current, computerName: computerName, provider: provider)
+            let symbol = MenuBox.icon(success ? "checkmark.circle.fill" : "info.circle", size: 14, color: color)
+            let inset = MenuFurnitureLayout.align(1.25)
+            let text = MenuBox.text(message, .systemFont(ofSize: 14), color, width: width - symbol.size.width - 6 - inset)
+            rows.append(MenuBox.line([symbol, text], gap: 6).combined(message).inset(x: inset, width: width))
+        }
+        return rows
+    }
+
+    static func button(width: CGFloat, provider: String = "codex", kindName: String? = nil,
+                       checking: Bool = false, working: Bool = false, blocked: Bool = false,
+                       action: @escaping () -> Void) -> MenuBox {
+        let busy = checking || working
+        let title = checking ? "Checking the last reset…" : working ? "Resetting…" : "Hold to reset now"
+        let label = provider == "claude" ? "Use \(kindName ?? "saved reset") for this Claude account" : "Reset this Codex account's usage limit now"
+        let hint = "Hold for a second and a half. Uses one saved reset, and can't be undone."
+        return MenuBox(size: CGSize(width: width, height: PaperHoldButton.height(width: width, category: .large))) {
+            if busy || blocked {
+                return SavedResetDisabledButton(title: title, label: label, hint: hint, busy: busy, blocked: blocked)
+            }
+            return PaperHoldButton(title, symbol: "arrow.counterclockwise", accessibilityLabel: label, hint: hint, action: action)
+        }
+    }
+
+    static func playFeedback(_ outcome: SavedResetOutcome) {
+        Haptics.play(outcome == .reset ? .success : .warning)
+    }
+
+    static func footnote(remaining: Int) -> String {
+        let spend = remaining == 1 ? "your last saved reset" : "1 of your \(remaining) saved resets"
+        return "Resets this Codex account's usage limit now, using \(spend). This can't be undone."
+    }
+}
+
+private final class SavedResetDisabledButton: UIView {
+    private let title: String
+    private let text: UILabel
+    private let mark: UIView
+    private let font = MenuFurnitureLayout.rounded(15, .semibold)
+
+    init(title: String, label: String, hint: String, busy: Bool, blocked: Bool) {
+        self.title = title
+        text = PaperText.label(title)
+        if busy {
+            let spinner = UIActivityIndicatorView(style: .medium)
+            spinner.startAnimating()
+            mark = spinner
+        } else {
+            let image = UIImageView(image: UIImage(systemName: "arrow.counterclockwise", withConfiguration: UIImage.SymbolConfiguration(font: font)))
+            image.tintColor = PaperPalette.ink
+            mark = image
+        }
+        super.init(frame: .zero)
+        text.font = font
+        text.numberOfLines = 1
+        backgroundColor = PaperPalette.amberWash
+        addSubview(mark)
+        addSubview(text)
+        alpha = blocked ? 0.45 : 1
+        isUserInteractionEnabled = false
+        isAccessibilityElement = true
+        accessibilityLabel = label
+        accessibilityHint = hint
+        accessibilityTraits = .button
+        registerForTraitChanges(UITraitCollection.systemTraitsAffectingColorAppearance) { (view: SavedResetDisabledButton, _) in
+            PaperHoldButton.border.apply(to: view.layer, traits: view.traitCollection)
+        }
+        PaperHoldButton.border.apply(to: layer, traits: traitCollection)
+    }
+    required init?(coder: NSCoder) { nil }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        layer.cornerRadius = bounds.height / 2
+        let markSize = mark.intrinsicContentSize
+        let width = max(1, bounds.width - markSize.width - 24)
+        let size = PaperText.size(title, font: font, width: width, wraps: false)
+        let drawnWidth = PaperText.drawingWidth(size.width)
+        let x = (bounds.width - markSize.width - 8 - drawnWidth) / 2
+        mark.frame = CGRect(x: x, y: (bounds.height - markSize.height) / 2, width: markSize.width, height: markSize.height)
+        text.frame = CGRect(x: x + markSize.width + 8, y: (bounds.height - size.height) / 2, width: drawnWidth, height: size.height)
+    }
+}
+
+/// Only the active kind shows progress; another kind cannot be spent while its request is unsettled.
+@MainActor
+enum ClaudeSavedResetRows {
+    static let footnote = "Each hold uses one saved reset of that kind. This can't be undone."
+
+    struct ControlState: Equatable {
+        let checking: Bool
+        let blocked: Bool
+    }
+
+    static func controlState(kind: String, checkingKind: String?, workingKind: String?, canUse: Bool) -> ControlState {
+        let active = checkingKind == kind || workingKind == kind
+        return ControlState(checking: checkingKind == kind,
+                            blocked: !active && (checkingKind != nil || workingKind != nil || !canUse))
+    }
+
+    static func kinds(saved: QuotaSavedResets, outcomes: [String: SavedResetOutcome]) -> [QuotaSavedResets.Kind] {
+        var rows = saved.availableKinds
+        // A refresh can remove the spent kind; leave its outcome beside that kind in Saved Resets.
+        for kind in outcomes.keys where !rows.contains(where: { $0.kind == kind }) {
+            rows.append(.init(kind: kind, availableCount: 0))
+        }
+        return rows.sorted {
+            let left = QuotaSavedResets.Kind.order.firstIndex(of: $0.kind) ?? QuotaSavedResets.Kind.order.count
+            let right = QuotaSavedResets.Kind.order.firstIndex(of: $1.kind) ?? QuotaSavedResets.Kind.order.count
+            return left == right ? $0.kind < $1.kind : left < right
+        }
+    }
+}

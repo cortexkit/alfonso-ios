@@ -1,0 +1,452 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        66
+      ],
+      [
+        284.5,
+        19.5
+      ]
+    ],
+    "label" : "A computer wants to join your account",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        97.5
+      ],
+      [
+        200,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Office computer”",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        130.3564453125
+      ],
+      [
+        41.5,
+        14.5
+      ]
+    ],
+    "label" : "Sign-in",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        127.5
+      ],
+      [
+        37,
+        18
+      ]
+    ],
+    "label" : "Email",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        152.3564453125
+      ],
+      [
+        48.5,
+        14.5
+      ]
+    ],
+    "label" : "Platform",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        149.5
+      ],
+      [
+        36.5,
+        18
+      ]
+    ],
+    "label" : "Linux",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        174.3564453125
+      ],
+      [
+        35.5,
+        14.5
+      ]
+    ],
+    "label" : "Asked",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        171.5
+      ],
+      [
+        41,
+        18
+      ]
+    ],
+    "label" : "04:32",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        201.5
+      ],
+      [
+        355.17,
+        18.5
+      ]
+    ],
+    "label" : "Joins on Wednesday at 03:44 unless cancelled",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        232
+      ],
+      [
+        610.17,
+        18.5
+      ]
+    ],
+    "label" : "Your answer may not have reached your account. Check again to see what happened.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        264.5
+      ],
+      [
+        119.5,
+        38
+      ]
+    ],
+    "label" : "Check again",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        348.5
+      ],
+      [
+        355,
+        19.5
+      ]
+    ],
+    "label" : "A computer is being removed from your account",
+    "readingOrder" : 11,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        380
+      ],
+      [
+        200,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Office computer”",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        410
+      ],
+      [
+        39.5,
+        14.333333333333314
+      ]
+    ],
+    "label" : "CODE",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        426.33333333333337
+      ],
+      [
+        208,
+        29
+      ]
+    ],
+    "label" : "8 7 7 0 , 3 7 8 5 , 4 7 9 4",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        470.18977864583337
+      ],
+      [
+        41.5,
+        14.5
+      ]
+    ],
+    "label" : "Sign-in",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        467.33333333333337
+      ],
+      [
+        37,
+        18
+      ]
+    ],
+    "label" : "Email",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        492.18977864583337
+      ],
+      [
+        48.5,
+        14.5
+      ]
+    ],
+    "label" : "Platform",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        489.33333333333337
+      ],
+      [
+        36.5,
+        18
+      ]
+    ],
+    "label" : "Linux",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        514.1897786458334
+      ],
+      [
+        35.5,
+        14.5
+      ]
+    ],
+    "label" : "Asked",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        511.33333333333337
+      ],
+      [
+        41,
+        18
+      ]
+    ],
+    "label" : "04:32",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        541.3333333333334
+      ],
+      [
+        455.17,
+        18.5
+      ]
+    ],
+    "label" : "Removes its access on Wednesday at 03:44 unless cancelled",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        571.8333333333334
+      ],
+      [
+        410.67,
+        18.5
+      ]
+    ],
+    "label" : "This request changed. Check it again before you decide.",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        604.3333333333334
+      ],
+      [
+        140.5,
+        38
+      ]
+    ],
+    "label" : "Cancel removal",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        184.5,
+        604.3333333333334
+      ],
+      [
+        121.5,
+        38
+      ]
+    ],
+    "label" : "Remove now",
+    "readingOrder" : 24,
+    "traits" : 1
+  }
+]

@@ -1,0 +1,326 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        46
+      ],
+      [
+        129,
+        67
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        161,
+        53
+      ],
+      [
+        558,
+        53
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:40",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        137
+      ],
+      [
+        160.5,
+        55.5
+      ]
+    ],
+    "label" : "As it was",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        186.5,
+        137
+      ],
+      [
+        248.5,
+        55.5
+      ]
+    ],
+    "label" : "Changes since",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        7.25,
+        220
+      ],
+      [
+        7.5,
+        14.5
+      ]
+    ],
+    "label" : "−",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        221
+      ],
+      [
+        7,
+        13.5
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        219
+      ],
+      [
+        193,
+        16
+      ]
+    ],
+    "label" : "We ship in three phases.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        7.25,
+        239
+      ],
+      [
+        7.5,
+        14.5
+      ]
+    ],
+    "label" : "+",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        240
+      ],
+      [
+        7,
+        13.5
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        238
+      ],
+      [
+        177,
+        16
+      ]
+    ],
+    "label" : "We ship in two phases.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        259
+      ],
+      [
+        7,
+        13.5
+      ]
+    ],
+    "label" : "2",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        257
+      ],
+      [
+        8.5,
+        16
+      ]
+    ],
+    "label" : " ",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        7.25,
+        277
+      ],
+      [
+        7.5,
+        14.5
+      ]
+    ],
+    "label" : "−",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        278
+      ],
+      [
+        7,
+        13.5
+      ]
+    ],
+    "label" : "3",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        276
+      ],
+      [
+        104.5,
+        16
+      ]
+    ],
+    "label" : "Fix teh typo.",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        7.25,
+        296
+      ],
+      [
+        7.5,
+        14.5
+      ]
+    ],
+    "label" : "+",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        297
+      ],
+      [
+        7,
+        13.5
+      ]
+    ],
+    "label" : "3",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        295
+      ],
+      [
+        104.5,
+        16
+      ]
+    ],
+    "label" : "Fix the typo.",
+    "readingOrder" : 17,
+    "traits" : 64
+  }
+]

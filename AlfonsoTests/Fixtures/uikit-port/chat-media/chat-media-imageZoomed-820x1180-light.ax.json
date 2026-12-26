@@ -1,0 +1,59 @@
+[
+  {
+    "accessibilityIdentifier" : "transcript-image-viewer-image",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        -410,
+        -25
+      ],
+      [
+        1639.9999999999998,
+        1230
+      ]
+    ],
+    "label" : "Full-screen image",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "accessibilityIdentifier" : "transcript-image-viewer-close",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        0
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Close image",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "transcript-image-viewer-share",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        760,
+        0
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Share image",
+    "readingOrder" : 2,
+    "traits" : 1
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        161.99624407291412,
+        77.83333333333333
+      ],
+      [
+        78.00751185417175,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Signing in",
+    "readingOrder" : 0,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        172.83333333333334
+      ],
+      [
+        43.66666666666666,
+        43.66666666666666
+      ]
+    ],
+    "readingOrder" : 1,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        83.66666666666666,
+        156
+      ],
+      [
+        286.33333333333337,
+        77.33333333333334
+      ]
+    ],
+    "label" : "Adding this phone to your account…",
+    "readingOrder" : 2,
+    "traits" : 64
+  }
+]

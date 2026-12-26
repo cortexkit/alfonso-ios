@@ -1,0 +1,309 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        141
+      ],
+      [
+        896,
+        52
+      ]
+    ],
+    "label" : "Alfonso 1.1 (47)",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        251
+      ],
+      [
+        896,
+        52
+      ]
+    ],
+    "label" : "Keeps the last 30 minutes of connection attempts on this phone. No message text, secrets or addresses.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        303
+      ],
+      [
+        896,
+        52
+      ]
+    ],
+    "label" : "Share connection log",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        162,
+        428
+      ],
+      [
+        52,
+        20.5
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        162,
+        456.5
+      ],
+      [
+        856,
+        14.5
+      ]
+    ],
+    "label" : "Key, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        162,
+        559
+      ],
+      [
+        514.5,
+        16
+      ]
+    ],
+    "label" : "8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        163,
+        580
+      ],
+      [
+        160,
+        27
+      ]
+    ],
+    "label" : "Copy public key",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        689
+      ],
+      [
+        896,
+        52
+      ]
+    ],
+    "label" : "Show push sealing key",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        788.5
+      ],
+      [
+        896,
+        52
+      ]
+    ],
+    "label" : "Live account login",
+    "readingOrder" : 8,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        210.5
+      ],
+      [
+        896,
+        40.5
+      ]
+    ],
+    "label" : "Connection log",
+    "readingOrder" : 9,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        372.5
+      ],
+      [
+        896,
+        40.5
+      ]
+    ],
+    "label" : "Computers",
+    "readingOrder" : 10,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        503.5
+      ],
+      [
+        896,
+        40.5
+      ]
+    ],
+    "label" : "This device's identity",
+    "readingOrder" : 11,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        618.5
+      ],
+      [
+        896,
+        30
+      ]
+    ],
+    "label" : "The X25519 public key paired computers pin for this phone. The private key never leaves the Keychain.",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        648.5
+      ],
+      [
+        896,
+        40.5
+      ]
+    ],
+    "label" : "Push sealing key",
+    "readingOrder" : 13,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        741
+      ],
+      [
+        896,
+        30
+      ]
+    ],
+    "label" : "Notifications are sealed to this key. It is registered during enrollment, so it must match what the account holds for this device.",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        543,
+        63.5
+      ],
+      [
+        94,
+        21
+      ]
+    ],
+    "label" : "Diagnostics",
+    "readingOrder" : 15,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        978,
+        56.00000000000001
+      ],
+      [
+        66,
+        35.99999999999999
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 16,
+    "traits" : 1
+  }
+]

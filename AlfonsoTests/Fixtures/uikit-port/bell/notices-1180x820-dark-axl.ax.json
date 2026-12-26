@@ -1,0 +1,453 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        494.5,
+        100
+      ],
+      [
+        191,
+        48
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        820,
+        104
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        267,
+        160
+      ],
+      [
+        94.5,
+        55.5
+      ]
+    ],
+    "label" : "All 4",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        369.5,
+        160
+      ],
+      [
+        201,
+        55.5
+      ]
+    ],
+    "label" : "Approvals 1",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        578.5,
+        160
+      ],
+      [
+        128,
+        55.5
+      ]
+    ],
+    "label" : "Asks 2",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        714.5,
+        160
+      ],
+      [
+        165.5,
+        55.5
+      ]
+    ],
+    "label" : "Notices 1",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        328,
+        245.5
+      ],
+      [
+        26.5,
+        17
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        363.5,
+        248
+      ],
+      [
+        12,
+        12
+      ]
+    ],
+    "label" : "Urgent",
+    "readingOrder" : 7,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        792,
+        251.5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "label" : "Unread",
+    "readingOrder" : 8,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        805,
+        247.25
+      ],
+      [
+        47,
+        13.5
+      ]
+    ],
+    "label" : "Just now",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        328,
+        270.5
+      ],
+      [
+        191.5,
+        20.5
+      ]
+    ],
+    "label" : "Release validation failed",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        328,
+        299
+      ],
+      [
+        494.5,
+        35.5
+      ]
+    ],
+    "label" : "The release has not been published. The payment retry needs review before work can continue. The build results are available to read.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        328,
+        342.5
+      ],
+      [
+        112,
+        24.5
+      ]
+    ],
+    "label" : "Build results, https://builds.example.test/releases/1",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        446,
+        342.5
+      ],
+      [
+        142,
+        25
+      ]
+    ],
+    "label" : "Release notes.txt",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        323,
+        398.5
+      ],
+      [
+        38.5,
+        38.5
+      ]
+    ],
+    "label" : "sparkle",
+    "readingOrder" : 14,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        364,
+        409
+      ],
+      [
+        51.5,
+        17
+      ]
+    ],
+    "label" : "Alfonso",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        805,
+        410.75
+      ],
+      [
+        47,
+        13.5
+      ]
+    ],
+    "label" : "Just now",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        328,
+        439.5
+      ],
+      [
+        204,
+        20.5
+      ]
+    ],
+    "label" : "Nightly backup recovered",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        328,
+        468
+      ],
+      [
+        70,
+        16
+      ]
+    ],
+    "label" : "✓ Resolved",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        328,
+        520
+      ],
+      [
+        26.5,
+        17
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        805,
+        521.75
+      ],
+      [
+        47,
+        13.5
+      ]
+    ],
+    "label" : "Just now",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        328,
+        545
+      ],
+      [
+        184.5,
+        20.5
+      ]
+    ],
+    "label" : "Review notes are ready",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        589.5
+      ],
+      [
+        221,
+        48
+      ]
+    ],
+    "label" : "More notices",
+    "readingOrder" : 22,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        661.5
+      ],
+      [
+        548,
+        43
+      ]
+    ],
+    "label" : "Muted (1)",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        552,
+        75
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 24,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

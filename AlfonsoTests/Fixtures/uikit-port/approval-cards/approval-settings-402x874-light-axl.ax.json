@@ -1,0 +1,236 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        77.33333333333333
+      ],
+      [
+        90,
+        19.33333333333333
+      ]
+    ],
+    "label" : "From Studio",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        68
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        148
+      ],
+      [
+        188,
+        104.66666666666666
+      ]
+    ],
+    "label" : "Settings on Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37,
+        265.0608825683594
+      ],
+      [
+        118.66667175292969,
+        14.333343505859375
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        319.39420572916663
+      ],
+      [
+        91.66666666666666,
+        14.333333333333371
+      ]
+    ],
+    "label" : "THE CHANGE",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        355.7275390625
+      ],
+      [
+        122.33333333333331,
+        19.33333333333337
+      ]
+    ],
+    "label" : "Example module",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        379.06087239583337
+      ],
+      [
+        140,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Project: example-project",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        397.3942057291667
+      ],
+      [
+        282,
+        91.66666666666669
+      ]
+    ],
+    "label" : "settings.enabled",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        493.06087239583337
+      ],
+      [
+        81.66666666666666,
+        18
+      ]
+    ],
+    "label" : "false → true",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        515.0608723958334
+      ],
+      [
+        141.33333333333331,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Default → Project setting",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        533.3942057291667
+      ],
+      [
+        104.66666666666666,
+        14.333333333333258
+      ]
+    ],
+    "label" : "Applies right away",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        583.7275390625
+      ],
+      [
+        350.66666666666663,
+        28.666666666666742
+      ]
+    ],
+    "label" : "This phone isn't set up to approve settings changes on Studio yet. You can still decline.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        622.3333333333333
+      ],
+      [
+        366,
+        67
+      ]
+    ],
+    "label" : "Decline",
+    "readingOrder" : 12,
+    "traits" : 1
+  }
+]

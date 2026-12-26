@@ -1,0 +1,147 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        99.33333333333336,
+        82
+      ],
+      [
+        190.66666666666663,
+        48
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        342,
+        86
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        -223.6666717529297,
+        142
+      ],
+      [
+        94.66667175292969,
+        55.66667175292969
+      ]
+    ],
+    "label" : "All 0",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        -121,
+        142
+      ],
+      [
+        206.6666717529297,
+        55.66667175292969
+      ]
+    ],
+    "label" : "Approvals 0",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        93.66666412353516,
+        142
+      ],
+      [
+        129.33334350585938,
+        55.66667175292969
+      ]
+    ],
+    "label" : "Asks 0",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        231,
+        142
+      ],
+      [
+        171,
+        55.66667175292969
+      ]
+    ],
+    "label" : "Notices 0",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        229.66666666666666
+      ],
+      [
+        173.33333333333331,
+        42.99999999999997
+      ]
+    ],
+    "label" : "No notices.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        163,
+        57
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

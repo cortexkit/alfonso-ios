@@ -1,0 +1,257 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        75.99999999999999
+      ],
+      [
+        160.34996938705444,
+        67.00000000000001
+      ]
+    ],
+    "label" : "Discard",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        151
+      ],
+      [
+        95.23755931854248,
+        52.66666666666666
+      ]
+    ],
+    "label" : "Note",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        259.968373298645,
+        75.99999999999999
+      ],
+      [
+        122.03162670135498,
+        67.00000000000001
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        249.66666666666669
+      ],
+      [
+        88.8427734375,
+        18
+      ]
+    ],
+    "label" : "three phases",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        295.6666666666667
+      ],
+      [
+        175.00682479143143,
+        55.333333333333314
+      ]
+    ],
+    "label" : "Comment",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        203.00682479143143,
+        295.6666666666667
+      ],
+      [
+        84.58203887939453,
+        55.333333333333314
+      ]
+    ],
+    "label" : "Ask",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        359
+      ],
+      [
+        270.9348765015602,
+        55.333333333333314
+      ]
+    ],
+    "label" : "Suggest change",
+    "readingOrder" : 6,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        430.33333333333337
+      ],
+      [
+        85.1508858203888,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Replace it with",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        472.6666666666667
+      ],
+      [
+        294,
+        61.00000000000006
+      ]
+    ],
+    "readingOrder" : 8,
+    "traits" : 0,
+    "value" : "two phases"
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        326,
+        472.6666666666667
+      ],
+      [
+        44,
+        44.00000000000006
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        561.6666666666667
+      ],
+      [
+        270.55656480789185,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Leave it empty to suggest deleting the passage.",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        592
+      ],
+      [
+        85.91861200332642,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Why (optional)",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "review-note-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        634.3333333333333
+      ],
+      [
+        294,
+        61
+      ]
+    ],
+    "label" : "Why this change",
+    "readingOrder" : 12,
+    "traits" : 0
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        326,
+        634.3333333333333
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 13,
+    "traits" : 1
+  }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        122
+      ],
+      [
+        377.5,
+        110.8720703125
+      ]
+    ],
+    "label" : "Waiting for Studio…",
+    "readingOrder" : 1,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        244.8720703125
+      ],
+      [
+        554.5,
+        43
+      ]
+    ],
+    "label" : "Confirm on Workshop if you haven't.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        300
+      ],
+      [
+        149.5,
+        67
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 3,
+    "traits" : 1
+  }
+]

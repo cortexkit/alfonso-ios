@@ -1,0 +1,5 @@
+# Layout rehearsal only — not a shipping contract
+
+The three cases are synthetic. Mail options came from the private choices handler at a18a12884 with test accounts; All chats comes from its Messages recording. The review requests are offline projections, **not** captured grant calls. Neither the review text nor the final service contract is frozen. No live device, approval or save was used. Never send these sample bodies or treat them as receipts.
+
+`selected` is the independent list of input options, not a wire field. Compare all names and full addresses against it: a unique name has an address in `detail`, while duplicate names include the address in the label. The long case has 64 accounts; the multiple and long cases also select All chats. The first entry in each ability section identifies the package, not an additional selection. `canonical` is a synthetic daemon envelope using the tagged operator-review-v1-v1.0 header shape and a fixed expired deadline. Use a fixture clock and check complete visibility before approval, including the final item at large text sizes.

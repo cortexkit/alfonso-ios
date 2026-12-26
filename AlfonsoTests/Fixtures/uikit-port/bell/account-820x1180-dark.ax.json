@@ -1,0 +1,382 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        367.75,
+        289.75
+      ],
+      [
+        84.5,
+        20.5
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        596,
+        280
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Order",
+    "readingOrder" : 1,
+    "traits" : 1,
+    "value" : "Oldest first"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        640,
+        280
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        332
+      ],
+      [
+        56,
+        32
+      ]
+    ],
+    "label" : "All 5",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        200,
+        332
+      ],
+      [
+        100.5,
+        32
+      ]
+    ],
+    "label" : "Approvals 1",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        308.5,
+        332
+      ],
+      [
+        69.5,
+        32
+      ]
+    ],
+    "label" : "Asks 2",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        386,
+        332
+      ],
+      [
+        85.5,
+        32
+      ]
+    ],
+    "label" : "Notices 1",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        138,
+        382
+      ],
+      [
+        83.5,
+        14.5
+      ]
+    ],
+    "label" : "ACCOUNT, 1",
+    "readingOrder" : 7,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        154,
+        424.5
+      ],
+      [
+        186.5,
+        19.5
+      ]
+    ],
+    "label" : "This phone can't approve",
+    "readingOrder" : 8,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        154,
+        456
+      ],
+      [
+        486,
+        36
+      ]
+    ],
+    "label" : "Your account holds a different approval key for this phone. This phone can't approve or cancel requests until it's added to your account again.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        138,
+        536
+      ],
+      [
+        97.5,
+        14.5
+      ]
+    ],
+    "label" : "APPROVALS, 1",
+    "readingOrder" : 10,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        560.5
+      ],
+      [
+        548,
+        97.5
+      ]
+    ],
+    "label" : "Ada · Releases, Allow access to the release repository?",
+    "readingOrder" : 11,
+    "traits" : 65
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        684
+      ],
+      [
+        38,
+        14.5
+      ]
+    ],
+    "label" : "ASKS",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        180,
+        684
+      ],
+      [
+        9,
+        14.5
+      ]
+    ],
+    "label" : "2",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        710.5
+      ],
+      [
+        49.5,
+        19.5
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 14,
+    "traits" : 65537
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        740
+      ],
+      [
+        548,
+        107.5
+      ]
+    ],
+    "label" : "Ada asks, Ship the release today, or wait for the last review?, Blocking, Hard to undo, now",
+    "readingOrder" : 15,
+    "traits" : 65
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        873.5
+      ],
+      [
+        111.5,
+        19.5
+      ]
+    ],
+    "label" : "Other requests",
+    "readingOrder" : 16,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        903
+      ],
+      [
+        548,
+        77
+      ]
+    ],
+    "label" : "An ask this app can't read, This version of Alfonso can’t show the details.",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        138,
+        1006
+      ],
+      [
+        138,
+        14.5
+      ]
+    ],
+    "label" : "UNREAD NOTICES, 1",
+    "readingOrder" : 18,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        1194.667
+      ],
+      [
+        71,
+        18
+      ]
+    ],
+    "label" : "All notices",
+    "readingOrder" : 19,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        372,
+        255
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 20,
+    "traits" : 1,
+    "value" : "Half screen"
+  }
+]

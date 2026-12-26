@@ -1,0 +1,529 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        98,
+        19.5
+      ]
+    ],
+    "label" : "A Fonso asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        118
+      ],
+      [
+        260.5,
+        27.5
+      ]
+    ],
+    "label" : "Review the release plan?",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        760,
+        157.5
+      ],
+      [
+        24,
+        14.5
+      ]
+    ],
+    "label" : "now",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        212
+      ],
+      [
+        104,
+        14.5
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        234.5
+      ],
+      [
+        784,
+        47.5
+      ]
+    ],
+    "label" : "Proceed",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        290
+      ],
+      [
+        784,
+        47.5
+      ]
+    ],
+    "label" : "Wait",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        359.5
+      ],
+      [
+        241,
+        14.5
+      ]
+    ],
+    "label" : "OR ANSWER IN YOUR OWN WORDS",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-free-answer-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        396
+      ],
+      [
+        756,
+        18
+      ]
+    ],
+    "label" : "Type an answer",
+    "readingOrder" : 8,
+    "traits" : 0
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        621,
+        424
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        665,
+        428
+      ],
+      [
+        123,
+        36
+      ]
+    ],
+    "label" : "Send answer",
+    "readingOrder" : 10,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        504
+      ],
+      [
+        109,
+        14.5
+      ]
+    ],
+    "label" : "CLARIFICATION",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        768.5,
+        538.5
+      ],
+      [
+        21.5,
+        14.5
+      ]
+    ],
+    "label" : "You",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        653,
+        558
+      ],
+      [
+        137,
+        18
+      ]
+    ],
+    "label" : "Has QA reviewed it?",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-clarification-receipt",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        719,
+        563.5
+      ],
+      [
+        83,
+        44
+      ]
+    ],
+    "label" : "1:00 AM, sent",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        627.5
+      ],
+      [
+        34,
+        14.5
+      ]
+    ],
+    "label" : "Fonso",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        647
+      ],
+      [
+        195,
+        18
+      ]
+    ],
+    "label" : "Yes, including the examples.",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        670
+      ],
+      [
+        50,
+        14.5
+      ]
+    ],
+    "label" : "1:01 AM",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        716.5
+      ],
+      [
+        32.5,
+        14.5
+      ]
+    ],
+    "label" : "Other",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        736
+      ],
+      [
+        127,
+        18
+      ]
+    ],
+    "label" : "Review confirmed.",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        759
+      ],
+      [
+        50,
+        14.5
+      ]
+    ],
+    "label" : "1:02 AM",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        797.5
+      ],
+      [
+        204.5,
+        14.5
+      ]
+    ],
+    "label" : "ASK THE FONSO A QUESTION",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-clarification-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        834
+      ],
+      [
+        756,
+        18
+      ]
+    ],
+    "label" : "Ask for clarification",
+    "readingOrder" : 22,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        862
+      ],
+      [
+        432,
+        14.5
+      ]
+    ],
+    "label" : "This asks for more information without sending an answer or closing the ask.",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        896.5
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 24,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        611,
+        896.5
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 25,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        655,
+        900.5
+      ],
+      [
+        133,
+        36
+      ]
+    ],
+    "label" : "Send question",
+    "readingOrder" : 26,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        982.5
+      ],
+      [
+        139.5,
+        18
+      ]
+    ],
+    "label" : "Dismiss this ask",
+    "readingOrder" : 27,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        1006.5
+      ],
+      [
+        471,
+        14.5
+      ]
+    ],
+    "label" : "Dismissing ends the request without an answer. Use it when the ask has gone stale.",
+    "readingOrder" : 28,
+    "traits" : 64
+  }
+]

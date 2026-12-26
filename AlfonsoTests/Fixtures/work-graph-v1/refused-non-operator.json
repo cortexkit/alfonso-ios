@@ -1,0 +1,16 @@
+{
+  "reply": {
+    "code": "operator_carrier_required",
+    "message": "work.graph requires an attested operator app route"
+  },
+  "request": {
+    "method": "work.graph",
+    "params": {
+      "id": "ct_wg_live"
+    }
+  },
+  "route": {
+    "harness": "fed-phone:spoof",
+    "principal": "direct"
+  }
+}

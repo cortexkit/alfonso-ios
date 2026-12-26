@@ -1,0 +1,983 @@
+[
+  {
+    "accessibilityIdentifier" : "chat-detail.title",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        109
+      ],
+      [
+        348,
+        44
+      ]
+    ],
+    "label" : "Chat detail",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        -148.5
+      ],
+      [
+        340,
+        18
+      ]
+    ],
+    "label" : "How much of CKIOS's work the chat shows.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.level.conversation",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        -118.5
+      ],
+      [
+        80,
+        44
+      ]
+    ],
+    "label" : "Conversation",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.level.activity",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        556.5,
+        -118.5
+      ],
+      [
+        45.5,
+        44
+      ]
+    ],
+    "label" : "Activity",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.level.work",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        637,
+        -118.5
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Work",
+    "readingOrder" : 4,
+    "traits" : 9
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.level.everything",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        716.5,
+        -118.5
+      ],
+      [
+        64.5,
+        44
+      ]
+    ],
+    "label" : "Everything",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        -62.5
+      ],
+      [
+        340,
+        54
+      ]
+    ],
+    "label" : "Work: The newest stretch open, call by call, with thinking and the mark of what is to be dropped. Older stretches are one line.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.advanced",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        77.5
+      ],
+      [
+        340,
+        44
+      ]
+    ],
+    "label" : "Advanced",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "Expanded"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        29.5
+      ],
+      [
+        43,
+        18
+      ]
+    ],
+    "label" : "Width",
+    "readingOrder" : 8,
+    "traits" : 65600
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.width.focused",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        496,
+        16.5
+      ],
+      [
+        93,
+        44
+      ]
+    ],
+    "label" : "Focused",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : "560 pt"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.width.comfortable",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        589,
+        16.5
+      ],
+      [
+        131,
+        44
+      ]
+    ],
+    "label" : "Comfortable",
+    "readingOrder" : 10,
+    "traits" : 9,
+    "value" : "720 pt"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.width.wide",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        720,
+        16.5
+      ],
+      [
+        61,
+        44
+      ]
+    ],
+    "label" : "Wide",
+    "readingOrder" : 11,
+    "traits" : 1,
+    "value" : "960 pt"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        121.5
+      ],
+      [
+        340,
+        16
+      ]
+    ],
+    "label" : "These change what Work shows, in every chat.",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.thinking.show",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        181
+      ],
+      [
+        41,
+        40
+      ]
+    ],
+    "label" : "Thinking",
+    "readingOrder" : 13,
+    "traits" : 1,
+    "value" : "Shown"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.thinking.group",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        658,
+        190.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Group: Thinking",
+    "readingOrder" : 14,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.thinking.collapse",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        721,
+        190.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Collapse: Thinking",
+    "readingOrder" : 15,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.commentary.show",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        224
+      ],
+      [
+        41,
+        40
+      ]
+    ],
+    "label" : "Commentary",
+    "readingOrder" : 16,
+    "traits" : 1,
+    "value" : "Shown"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.commentary.group",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        658,
+        233.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Group: Commentary",
+    "readingOrder" : 17,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.commentary.collapse",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        721,
+        233.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Collapse: Commentary",
+    "readingOrder" : 18,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.commands.show",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        267
+      ],
+      [
+        41,
+        40
+      ]
+    ],
+    "label" : "Commands",
+    "readingOrder" : 19,
+    "traits" : 1,
+    "value" : "Shown"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.commands.group",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        658,
+        276.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Group: Commands",
+    "readingOrder" : 20,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.commands.collapse",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        721,
+        276.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Collapse: Commands",
+    "readingOrder" : 21,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.edits.show",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        310
+      ],
+      [
+        41,
+        40
+      ]
+    ],
+    "label" : "Edits",
+    "readingOrder" : 22,
+    "traits" : 1,
+    "value" : "Shown"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.edits.group",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        658,
+        319.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Group: Edits",
+    "readingOrder" : 23,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.reads.show",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        353
+      ],
+      [
+        41,
+        40
+      ]
+    ],
+    "label" : "Reading and searching",
+    "readingOrder" : 24,
+    "traits" : 1,
+    "value" : "Shown"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.reads.group",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        658,
+        362.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Group: Reading and searching",
+    "readingOrder" : 25,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.workers.show",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        396
+      ],
+      [
+        41,
+        40
+      ]
+    ],
+    "label" : "Workers",
+    "readingOrder" : 26,
+    "traits" : 1,
+    "value" : "Shown"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.workers.group",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        658,
+        405.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Group: Workers",
+    "readingOrder" : 27,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.sent.show",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        439
+      ],
+      [
+        41,
+        40
+      ]
+    ],
+    "label" : "Messages to other Fonsos",
+    "readingOrder" : 28,
+    "traits" : 1,
+    "value" : "Shown"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.sent.group",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        658,
+        448.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Group: Messages to other Fonsos",
+    "readingOrder" : 29,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.sent.collapse",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        721,
+        448.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Collapse: Messages to other Fonsos",
+    "readingOrder" : 30,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.arrivals.show",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        482
+      ],
+      [
+        41,
+        40
+      ]
+    ],
+    "label" : "What arrives from others",
+    "readingOrder" : 31,
+    "traits" : 1,
+    "value" : "Shown"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.arrivals.group",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        658,
+        491.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Group: What arrives from others",
+    "readingOrder" : 32,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.arrivals.collapse",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        721,
+        491.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Collapse: What arrives from others",
+    "readingOrder" : 33,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.rides.show",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        525
+      ],
+      [
+        41,
+        40
+      ]
+    ],
+    "label" : "What comes with a result",
+    "readingOrder" : 34,
+    "traits" : 1,
+    "value" : "Shown"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.rides.collapse",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        721,
+        534.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Collapse: What comes with a result",
+    "readingOrder" : 35,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.housekeeping.show",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        568
+      ],
+      [
+        41,
+        40
+      ]
+    ],
+    "label" : "Housekeeping",
+    "readingOrder" : 36,
+    "traits" : 1,
+    "value" : "Hidden"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.housekeeping.group",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        658,
+        577.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Group: Housekeeping",
+    "readingOrder" : 37,
+    "traits" : 9007199254741249,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.other.show",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        611
+      ],
+      [
+        41,
+        40
+      ]
+    ],
+    "label" : "Other tools",
+    "readingOrder" : 38,
+    "traits" : 1,
+    "value" : "Shown"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.kind.other.group",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        658,
+        620.5
+      ],
+      [
+        48,
+        21
+      ]
+    ],
+    "label" : "Group: Other tools",
+    "readingOrder" : 39,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        664
+      ],
+      [
+        340,
+        18
+      ]
+    ],
+    "label" : "Stretches of work",
+    "readingOrder" : 40,
+    "traits" : 65600
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.stretch.hidden",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        688
+      ],
+      [
+        340,
+        44
+      ]
+    ],
+    "label" : "Not shown",
+    "readingOrder" : 41,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.stretch.collapsed",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        733
+      ],
+      [
+        340,
+        44
+      ]
+    ],
+    "label" : "One line each",
+    "readingOrder" : 42,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.stretch.older",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        778
+      ],
+      [
+        340,
+        44
+      ]
+    ],
+    "label" : "Newest open, older one line",
+    "readingOrder" : 43,
+    "traits" : 9
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.stretch.open",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        441,
+        823
+      ],
+      [
+        340,
+        44
+      ]
+    ],
+    "label" : "All open",
+    "readingOrder" : 44,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.bubbles",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        708,
+        887
+      ],
+      [
+        63,
+        28
+      ]
+    ],
+    "label" : "Messages in bubbles",
+    "readingOrder" : 45,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.time",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        708,
+        932
+      ],
+      [
+        63,
+        28
+      ]
+    ],
+    "label" : "How long each call took",
+    "readingOrder" : 46,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.tokens",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        708,
+        979.5
+      ],
+      [
+        63,
+        28
+      ]
+    ],
+    "label" : "What each result costs, in tokens",
+    "readingOrder" : 47,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.seal",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        708,
+        1029.5
+      ],
+      [
+        63,
+        28
+      ]
+    ],
+    "label" : "The mark of what is to be dropped",
+    "readingOrder" : 48,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.lines",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        708,
+        1077
+      ],
+      [
+        63,
+        28
+      ]
+    ],
+    "label" : "Lines between calls",
+    "readingOrder" : 49,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  }
+]

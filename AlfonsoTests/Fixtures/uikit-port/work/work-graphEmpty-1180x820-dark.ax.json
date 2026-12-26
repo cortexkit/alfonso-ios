@@ -1,0 +1,57 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        98
+      ],
+      [
+        148.5,
+        18
+      ]
+    ],
+    "label" : "0 of 0 done · finished",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "BackButton",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        32
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        528.5,
+        43.5
+      ],
+      [
+        123,
+        21
+      ]
+    ],
+    "label" : "Harbour survey",
+    "readingOrder" : 2,
+    "traits" : 65536
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        25.333333333333332,
+        442.99999999999994
+      ],
+      [
+        15.333333969116207,
+        15.333333969116211
+      ]
+    ],
+    "label" : "questionmark.circle.fill",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        50,
+        421.6666666666667
+      ],
+      [
+        289,
+        86
+      ]
+    ],
+    "label" : "A share may already be posted",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        515.6666666666667
+      ],
+      [
+        351,
+        79.66666666666663
+      ]
+    ],
+    "label" : "Check the release notes before sending the next update. The final review is ready.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        603.3333333333334
+      ],
+      [
+        354,
+        159.66666666666663
+      ]
+    ],
+    "label" : "The share sheet couldn't confirm it reached the room. Check the room before posting it again.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        773
+      ],
+      [
+        63.33333333333333,
+        43
+      ]
+    ],
+    "label" : "Edit",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        105.33333333333333,
+        773
+      ],
+      [
+        105.33333333333333,
+        43
+      ]
+    ],
+    "label" : "Delete",
+    "readingOrder" : 5,
+    "traits" : 1
+  }
+]

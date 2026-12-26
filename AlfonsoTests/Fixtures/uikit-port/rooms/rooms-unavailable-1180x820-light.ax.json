@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        493.75,
+        333.5
+      ],
+      [
+        192.5,
+        93.25
+      ]
+    ],
+    "label" : "Rooms unavailable",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        299.75,
+        429.75
+      ],
+      [
+        580.5,
+        18
+      ]
+    ],
+    "label" : "Your rooms could not be read just now. They will fill in when the connection recovers.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        411.75,
+        467.75
+      ],
+      [
+        356.5,
+        14.5
+      ]
+    ],
+    "label" : "The computer couldn't complete this room action.",
+    "readingOrder" : 2,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,255 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        80.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        176.99931037425995,
+        77.83333333333333
+      ],
+      [
+        48.0013792514801,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Cedar",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        156
+      ],
+      [
+        201,
+        48
+      ]
+    ],
+    "label" : "Report 001",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        208
+      ],
+      [
+        211,
+        38.33333333333334
+      ]
+    ],
+    "label" : "Only this report",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        233,
+        256.33333333333337
+      ],
+      [
+        133,
+        51.666666666666686
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        350
+      ],
+      [
+        206,
+        48
+      ]
+    ],
+    "label" : "Report 002",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        402
+      ],
+      [
+        211,
+        38.333333333333314
+      ]
+    ],
+    "label" : "Only this report",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        233,
+        450.33333333333337
+      ],
+      [
+        133,
+        51.666666666666686
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        538
+      ],
+      [
+        362,
+        137
+      ]
+    ],
+    "label" : "Workers' access · 2",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        420.4676616915423
+      ],
+      [
+        233.32835820895525,
+        100.83589863184079
+      ]
+    ],
+    "label" : "Revoke Report 001?",
+    "readingOrder" : 9,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        534.7463463930349
+      ],
+      [
+        326.4676616915423,
+        123.75314832089555
+      ]
+    ],
+    "label" : "Revoke on Studio. Cedar will have to ask again.",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        679.6238728233831
+      ],
+      [
+        347.592039800995,
+        64.33333333333337
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        753.5591962064677
+      ],
+      [
+        347.592039800995,
+        64.33333333333337
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        164.51243781094527,
+        388.7810945273632
+      ],
+      [
+        72.97512437810943,
+        24.00497512437812
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 13,
+    "traits" : 1,
+    "value" : "Half screen"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        73.66666666666667
+      ],
+      [
+        98,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Harbour.html",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        94
+      ],
+      [
+        103,
+        14.333333333333329
+      ]
+    ],
+    "label" : "~/Reports • HTML",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        120
+      ],
+      [
+        102.66666666666666,
+        55.66666666666666
+      ]
+    ],
+    "label" : "Page",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        128.66666666666666,
+        120
+      ],
+      [
+        133.66666666666666,
+        55.66666666666666
+      ]
+    ],
+    "label" : "Source",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        188,
+        473.6666666666667
+      ],
+      [
+        26,
+        26
+      ]
+    ],
+    "label" : "Stop",
+    "readingOrder" : 5,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        104.66666666666667,
+        509.3333333333333
+      ],
+      [
+        192.66666666666663,
+        19.333333333333314
+      ]
+    ],
+    "label" : "This page can't be shown.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        93,
+        536.6666666666666
+      ],
+      [
+        216,
+        18
+      ]
+    ],
+    "label" : "The Fonso can't read this page.",
+    "readingOrder" : 7,
+    "traits" : 64
+  }
+]

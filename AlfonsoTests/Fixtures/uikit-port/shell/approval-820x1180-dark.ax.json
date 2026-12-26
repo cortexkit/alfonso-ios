@@ -1,0 +1,182 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        77.5,
+        19.5
+      ]
+    ],
+    "label" : "PLEX asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        100
+      ],
+      [
+        56.5,
+        14.5
+      ]
+    ],
+    "label" : "On Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        154.5
+      ],
+      [
+        285,
+        27.5
+      ]
+    ],
+    "label" : "Read the release checklist?",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        194
+      ],
+      [
+        102,
+        18
+      ]
+    ],
+    "label" : "github.com",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37,
+        224
+      ],
+      [
+        111,
+        14.5
+      ]
+    ],
+    "label" : "Expires in 5 min",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        278.5224609375
+      ],
+      [
+        104,
+        14.5
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        301
+      ],
+      [
+        784,
+        47.5
+      ]
+    ],
+    "label" : "Allow",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        356.5
+      ],
+      [
+        784,
+        48
+      ]
+    ],
+    "label" : "Don't allow",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        412.2958984375
+      ],
+      [
+        177,
+        14.5
+      ]
+    ],
+    "label" : "If you don't answer: Don't allow",
+    "readingOrder" : 9,
+    "traits" : 64
+  }
+]

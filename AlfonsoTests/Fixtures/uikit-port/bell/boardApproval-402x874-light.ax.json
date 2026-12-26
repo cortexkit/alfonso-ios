@@ -1,0 +1,20 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        78
+      ],
+      [
+        370,
+        101
+      ]
+    ],
+    "label" : "Ada · Releases, Allow access to the release repository?, now",
+    "readingOrder" : 0,
+    "traits" : 65
+  }
+]

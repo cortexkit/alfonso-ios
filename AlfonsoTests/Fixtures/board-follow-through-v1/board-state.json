@@ -1,0 +1,110 @@
+{
+  "roomId": "rm_board_ses_00000000000000000000000001",
+  "servedBlocks": 9,
+  "servedSeq": 6913,
+  "sessionId": "ses_00000000000000000000000001",
+  "totalBlocks": 9,
+  "vocabulary": "board-wire-v1",
+  "laneBlocks": [
+    {
+      "id": "ln_b1419ddac65a13ed",
+      "items": [
+        {
+          "changed_at_ms": 1791908489137,
+          "id": "d8143fa6",
+          "state": "done",
+          "text": "Design agreed: waits end on events, commitments live on the committer's board, per-item nudges"
+        },
+        {
+          "changed_at_ms": 1791908489137,
+          "id": "ff5c9ed6",
+          "state": "done",
+          "text": "Core: item waits, ETAs, changed time, refuse waits that name nothing real (merged on main)"
+        },
+        {
+          "changed_at_ms": 1791932906373,
+          "id": "79d420ac",
+          "state": "done",
+          "text": "Core deploy carries the board change (gate after the e2e fix)"
+        },
+        {
+          "changed_at_ms": 1791908489137,
+          "id": "ca943539",
+          "state": "done",
+          "text": "Core: flow digest replace_key and per-item nudge rendering"
+        },
+        {
+          "changed_at_ms": 1791908489137,
+          "id": "b7affa70",
+          "state": "active",
+          "text": "Basal builds the board-hygiene flow (nudges every 30 min / 2 h / 6 h)"
+        },
+        {
+          "changed_at_ms": 1791932906373,
+          "id": "bca30c58",
+          "state": "active",
+          "text": "Tag a served board.state fixture for the phone after the deploy"
+        },
+        {
+          "changed_at_ms": 1791908489137,
+          "id": "dd5c1dc9",
+          "state": "pending",
+          "text": "Phone shows item ETA, last change and follow-up (CKIOS builds after the fixture)"
+        },
+        {
+          "changed_at_ms": 1791908489137,
+          "id": "8243cda1",
+          "state": "pending",
+          "text": "Head persona and board tool text carry the convention (next cache-busting restart)"
+        },
+        {
+          "changed_at_ms": 1791908489137,
+          "id": "c3f6eadd",
+          "state": "done",
+          "text": "Fleet told to commit on their own boards with an ETA"
+        },
+        {
+          "changed_at_ms": 1791932929208,
+          "eta_ms": 1791940129206,
+          "follow_up": "Check the phone renders due in and updated ago.",
+          "id": "21af4108",
+          "state": "active",
+          "text": "Fixture target item another item waits on"
+        },
+        {
+          "changed_at_ms": 1791932929219,
+          "eta_ms": 1791940129206,
+          "id": "31b89dfd",
+          "note_ref": "note:4615",
+          "state": "blocked",
+          "text": "Fixture item waiting on another board item",
+          "wait": {
+            "agent_id": "agent_00000000000000b2",
+            "on": "ALF",
+            "ref": "item:agent_00000000000000b2/21af4108",
+            "ref_state": "pending",
+            "since_ms": 1791932929219
+          }
+        },
+        {
+          "changed_at_ms": 1791932929219,
+          "eta_ms": 1791954529219,
+          "id": "5481488b",
+          "state": "blocked",
+          "text": "Fixture item waiting on a peer with the default ETA",
+          "wait": {
+            "agent_id": "agent_00000000000000a1",
+            "display_name": "CKIOS",
+            "on": "CKIOS",
+            "ref": "peer:agent_00000000000000a1",
+            "ref_state": "pending",
+            "since_ms": 1791932929219
+          }
+        }
+      ],
+      "status": "Core and Basal halves live; phone fixture captured; Basal flow next.",
+      "title": "Board follow-through",
+      "updated_at_ms": 1791932929219
+    }
+  ]
+}

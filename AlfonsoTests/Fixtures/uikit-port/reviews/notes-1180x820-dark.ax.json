@@ -1,0 +1,146 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        53.75
+      ],
+      [
+        60,
+        26.5
+      ]
+    ],
+    "label" : "Notes",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1087,
+        46
+      ],
+      [
+        73,
+        42
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        122
+      ],
+      [
+        59.5,
+        14.5
+      ]
+    ],
+    "label" : "Not sent",
+    "readingOrder" : 2,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        148.5
+      ],
+      [
+        1140,
+        69
+      ]
+    ],
+    "label" : "Note 4, Comment, new, not sent yet",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        229.5
+      ],
+      [
+        81,
+        14.5
+      ]
+    ],
+    "label" : "Sent to Ada",
+    "readingOrder" : 4,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        256
+      ],
+      [
+        1140,
+        86.5
+      ]
+    ],
+    "label" : "Note 1, Comment",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        354.5
+      ],
+      [
+        1140,
+        106.5
+      ]
+    ],
+    "label" : "Note 2, Ask, its passage changed",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        473
+      ],
+      [
+        1140,
+        84
+      ]
+    ],
+    "label" : "Note 3, Suggest change, its passage changed",
+    "readingOrder" : 7,
+    "traits" : 1
+  }
+]

@@ -1,0 +1,180 @@
+import Observation
+import UIKit
+
+@MainActor
+final class OperatorPresencePresentation {
+    private let computers: () -> [OperatorPresenceService.Computer]
+    private let approvals: OperatorPresenceService.Approvals
+    private weak var root: UIViewController?
+    private var phase: UIScene.ActivationState = .unattached
+    private var running = true
+    private var transitioning = false
+    private var retry: Task<Void, Never>?
+    private var sheet: OperatorPresenceSheet?
+    private let toasts = ToastCenter()
+    private var toastHost: ToastHostView?
+    private var queuedToast: String?
+    private let closedDefaults: UserDefaults
+    private let timing: OperatorPresenceService.Timing
+    private let confirmationTaps: PendingLink<ConfirmationTap>?
+    private let machineIDs: () -> [String: String]
+    private lazy var service = OperatorPresenceService(approvals: approvals, timing: timing, closedDefaults: closedDefaults,
+                                                       machineIDs: machineIDs) { [weak self] in
+        self?.showToast($0)
+    }
+
+    convenience init(environment: AppEnvironment, root: UIViewController,
+                     confirmationTaps: PendingLink<ConfirmationTap>? = nil) {
+        self.init(root: root, approvals: .registry(.shared), confirmationTaps: confirmationTaps, computers: {
+            environment.computerClients.map(OperatorPresenceService.Computer.init)
+        })
+    }
+
+    init(root: UIViewController, approvals: OperatorPresenceService.Approvals, closedDefaults: UserDefaults = AppStores.current.settings,
+         timing: OperatorPresenceService.Timing = .init(),
+         confirmationTaps: PendingLink<ConfirmationTap>? = nil,
+         machineIDs: @escaping () -> [String: String] = { ComputerMachineIDs.load() },
+         computers: @escaping () -> [OperatorPresenceService.Computer]) {
+        self.closedDefaults = closedDefaults
+        self.timing = timing
+        self.machineIDs = machineIDs
+        self.computers = computers
+        self.approvals = approvals
+        self.root = root
+        self.confirmationTaps = confirmationTaps
+        // A withdrawal can arrive while a tap still waits in the link.
+        if let confirmationTaps { ConfirmationWithdrawals.shared.register(confirmationTaps) }
+        observe()
+        observeConfirmationTaps()
+    }
+
+    func updateState(_ state: UIScene.ActivationState) {
+        phase = state
+        let foreground = state == .foregroundInactive || state == .foregroundActive
+        if !foreground {
+            // Do not leave a request in the system's background snapshot.
+            sheet?.viewIfLoaded?.isHidden = true
+            sheet?.stopCountdown()
+            retry?.cancel()
+            retry = nil
+            toasts.dismiss()
+        }
+        service.setForeground(foreground)
+        refresh()
+        if let message = queuedToast, state == .foregroundActive { showToast(message) }
+    }
+
+    func stop() {
+        updateState(.background)
+        running = false
+        service.stop()
+        toastHost?.removeFromSuperview()
+        toastHost = nil
+    }
+
+    private func observe() {
+        guard running else { return }
+        let visibleComputers = withObservationTracking {
+            if service.current != nil { _ = machineIDs() }
+            return computers()
+        } onChange: { [weak self] in
+            Task { @MainActor in
+                self?.observe()
+                self?.refresh()
+            }
+        }
+        service.setComputers(visibleComputers)
+    }
+
+    /// Hands this scene's newest verified alert tap to the service. The tap
+    /// changes no tab and pops no screen; it only marks which request the
+    /// live watch should bring forward.
+    private func observeConfirmationTaps() {
+        guard running, let confirmationTaps else { return }
+        let tap = withObservationTracking {
+            confirmationTaps.value
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.observeConfirmationTaps() }
+        }
+        guard let tap else { return }
+        confirmationTaps.value = nil
+        service.expect(tap)
+    }
+
+    private func refresh() {
+        guard running, !transitioning else { return }
+        let inBackground = phase == .background || phase == .unattached
+        let current = inBackground ? nil : service.current
+        if let sheet {
+            if current === sheet.prompt, sheet.presentingViewController != nil {
+                sheet.viewIfLoaded?.isHidden = false
+                return
+            }
+            guard sheet.presentingViewController != nil else {
+                self.sheet = nil
+                refresh()
+                return
+            }
+            transitioning = true
+            sheet.dismiss(animated: !inBackground) { [weak self] in
+                self?.sheet = nil
+                self?.transitioning = false
+                self?.refresh()
+            }
+            return
+        }
+        guard phase == .foregroundActive, let current, let root else {
+            retry?.cancel()
+            retry = nil
+            return
+        }
+        guard let presenter = RootPairingBatchPresentation.topPresenter(from: root) else {
+            retryPresentation()
+            return
+        }
+        retry?.cancel()
+        retry = nil
+        current.wasPresented = true
+        let sheet = OperatorPresenceSheet(prompt: current, category: presenter.traitCollection.preferredContentSizeCategory,
+                                          window: presenter.view.window) { [weak self, weak current] in
+            guard let current else { return }
+            self?.service.perform($0, on: current)
+        }
+        self.sheet = sheet
+        transitioning = true
+        presenter.present(sheet, animated: true) { [weak self] in
+            self?.transitioning = false
+            self?.refresh()
+        }
+    }
+
+    private func retryPresentation() {
+        guard retry == nil else { return }
+        // A system picker or a transition can briefly leave no presenter.
+        retry = Task { [weak self] in
+            do { try await Task.sleep(for: .milliseconds(200)) } catch { return }
+            self?.retry = nil
+            self?.refresh()
+        }
+    }
+
+    private func showToast(_ message: String) {
+        guard phase == .foregroundActive, let window = root?.viewIfLoaded?.window else {
+            queuedToast = message
+            return
+        }
+        queuedToast = nil
+        // A presence sheet can end above a modal, where the root's ordinary
+        // toast host would be covered. Use the same card above the stack.
+        let host = toastHost ?? ToastHostView(toasts: toasts, onOpen: { _ in })
+        if host.superview !== window {
+            host.frame = window.bounds
+            host.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            window.addSubview(host)
+            toastHost = host
+        } else {
+            window.bringSubviewToFront(host)
+        }
+        toasts.show(message)
+    }
+}

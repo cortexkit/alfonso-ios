@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.33333333333333,
+        80.66666666666666
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        151.728546,
+        77.833333
+      ],
+      [
+        98.54290770859893,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Finch and Kite",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        145.0,
+        100.333333
+      ],
+      [
+        112.33333333333331,
+        15.666666666666671
+      ]
+    ],
+    "label" : "Their conversation",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        350.6666666666667,
+        79.5
+      ],
+      [
+        26.666666666666686,
+        17
+      ]
+    ],
+    "label" : "Kite",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        21.166666666666686,
+        458
+      ],
+      [
+        359.66666666666663,
+        18
+      ]
+    ],
+    "label" : "The computer didn’t allow this conversation to open.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        169.66666666666666,
+        484
+      ],
+      [
+        62.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 5,
+    "traits" : 1
+  }
+]

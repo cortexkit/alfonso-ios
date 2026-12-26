@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        140
+      ],
+      [
+        256.3333333333333,
+        52.66666666666666
+      ]
+    ],
+    "label" : "Your account is changing its settings",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        228.66666666666663
+      ],
+      [
+        320.6666666666667,
+        54
+      ]
+    ],
+    "label" : "Your account is changing how it approves new devices, so it can't add this phone right now. Alfonso will try again shortly.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        318.66666666666663
+      ],
+      [
+        362,
+        38
+      ]
+    ],
+    "label" : "Stop and sign in later",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        141,
+        73.66666666666666
+      ],
+      [
+        119.66666666666669,
+        20.66666666666667
+      ]
+    ],
+    "label" : "Add this phone",
+    "readingOrder" : 3,
+    "traits" : 65536
+  }
+]

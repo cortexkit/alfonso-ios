@@ -1,0 +1,132 @@
+[
+  {
+    "customActions" : [
+      "Previous attachment",
+      "Next attachment"
+    ],
+    "frame" : [
+      [
+        51.6666666666667,
+        73.66666666666667
+      ],
+      [
+        131.66666666666669,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Build photo 2.png",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+      "Previous attachment",
+      "Next attachment"
+    ],
+    "frame" : [
+      [
+        302.33333333333337,
+        83.83333333333333
+      ],
+      [
+        33.666666666666686,
+        14.333333333333329
+      ]
+    ],
+    "label" : "Attachment 2 of 4",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Previous attachment",
+      "Next attachment"
+    ],
+    "frame" : [
+      [
+        51.6666666666667,
+        94
+      ],
+      [
+        76,
+        14.333333333333329
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Previous attachment",
+      "Next attachment"
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        -418,
+        120.33333333333331
+      ],
+      [
+        402,
+        719.6666666666667
+      ]
+    ],
+    "label" : "Build photo 1.png",
+    "readingOrder" : 4,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        120.33333333333331
+      ],
+      [
+        402,
+        719.6666666666667
+      ]
+    ],
+    "label" : "Build photo 2.png",
+    "readingOrder" : 5,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        418,
+        120.33333333333331
+      ],
+      [
+        402,
+        719.6666666666667
+      ]
+    ],
+    "label" : "Build photo 3.png",
+    "readingOrder" : 6,
+    "traits" : 4
+  }
+]

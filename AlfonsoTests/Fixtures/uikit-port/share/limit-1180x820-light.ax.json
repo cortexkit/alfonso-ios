@@ -1,0 +1,564 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        98
+      ],
+      [
+        1148,
+        64
+      ]
+    ],
+    "label" : "A little inspiration for the next chapter.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "share-note",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        192
+      ],
+      [
+        1120,
+        22
+      ]
+    ],
+    "readingOrder" : 1,
+    "traits" : 0,
+    "value" : "Add a note"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        257
+      ],
+      [
+        16.5,
+        16.5
+      ]
+    ],
+    "label" : "Search",
+    "readingOrder" : 2,
+    "traits" : 4
+  },
+  {
+    "accessibilityIdentifier" : "share-search",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        58.5,
+        254
+      ],
+      [
+        1091.5,
+        22
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 0,
+    "value" : "Search"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        304
+      ],
+      [
+        58.5,
+        14.5
+      ]
+    ],
+    "label" : "FONSOS",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        326.5
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "CKIOS",
+    "readingOrder" : 5,
+    "traits" : 9,
+    "value" : "Selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        386.5
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Alfonso",
+    "readingOrder" : 6,
+    "traits" : 9,
+    "value" : "Selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        446.5
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Clover",
+    "readingOrder" : 7,
+    "traits" : 9,
+    "value" : "Selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        506.5
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Fern",
+    "readingOrder" : 8,
+    "traits" : 9,
+    "value" : "Selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        566.5
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Agent 5",
+    "readingOrder" : 9,
+    "traits" : 9,
+    "value" : "Selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        626.5
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Agent 6",
+    "readingOrder" : 10,
+    "traits" : 9,
+    "value" : "Selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        686.5
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Agent 7",
+    "readingOrder" : 11,
+    "traits" : 9,
+    "value" : "Selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        746.5
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Agent 8",
+    "readingOrder" : 12,
+    "traits" : 9,
+    "value" : "Selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        806.5
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Agent 9",
+    "readingOrder" : 13,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        866.5
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Agent 10",
+    "readingOrder" : 14,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        926.5
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Agent 11",
+    "readingOrder" : 15,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        986.5
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Agent 12",
+    "readingOrder" : 16,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1064.5
+      ],
+      [
+        52,
+        14.5
+      ]
+    ],
+    "label" : "ROOMS",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        1087
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Notes",
+    "readingOrder" : 18,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        1147
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Room 2",
+    "readingOrder" : 19,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        1207
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Room 3",
+    "readingOrder" : 20,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        1267
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Room 4",
+    "readingOrder" : 21,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        1327
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Room 5",
+    "readingOrder" : 22,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        1387
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Room 6",
+    "readingOrder" : 23,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        1447
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Room 7",
+    "readingOrder" : 24,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        1507
+      ],
+      [
+        1148,
+        60
+      ]
+    ],
+    "label" : "Room 8",
+    "readingOrder" : 25,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        486,
+        1585
+      ],
+      [
+        208,
+        16
+      ]
+    ],
+    "label" : "A share goes to at most 8 at once.",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        19,
+        36
+      ],
+      [
+        26.5,
+        36
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 27,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        559.5,
+        43.5
+      ],
+      [
+        61,
+        21
+      ]
+    ],
+    "label" : "Send to",
+    "readingOrder" : 28,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1112,
+        36
+      ],
+      [
+        54,
+        36
+      ]
+    ],
+    "label" : "Send",
+    "readingOrder" : 29,
+    "traits" : 1
+  }
+]

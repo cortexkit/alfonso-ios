@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        18
+      ],
+      [
+        173.92626953125,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 0,
+    "traits" : 64,
+    "value" : "We ship in two phases."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        49
+      ],
+      [
+        93.39208984375,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 1,
+    "traits" : 64,
+    "value" : "Fix the typo."
+  }
+]

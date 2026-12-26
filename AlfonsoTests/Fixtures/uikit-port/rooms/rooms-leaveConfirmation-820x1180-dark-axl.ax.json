@@ -1,0 +1,93 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        140,
+        532
+      ],
+      [
+        248,
+        53
+      ]
+    ],
+    "label" : "Leave Fleet?",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        140,
+        599
+      ],
+      [
+        520.5,
+        129
+      ]
+    ],
+    "label" : "You stop taking part in this room. Its conversation stays available to read.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        140,
+        750
+      ],
+      [
+        540,
+        67
+      ]
+    ],
+    "label" : "Leave room",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        140,
+        827
+      ],
+      [
+        540,
+        67
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        372,
+        499
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 4,
+    "traits" : 1,
+    "value" : "Half screen"
+  }
+]

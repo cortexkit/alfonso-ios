@@ -1,0 +1,272 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        540.728546,
+        47.833333
+      ],
+      [
+        98.54290770859893,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Finch and Kite",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        534.0,
+        70.416667
+      ],
+      [
+        112.33333333333331,
+        15.666666666666671
+      ]
+    ],
+    "label" : "Their conversation",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1128.5,
+        49.5
+      ],
+      [
+        27,
+        17
+      ]
+    ],
+    "label" : "Kite",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        65,
+        113
+      ],
+      [
+        180.09375,
+        19.09375
+      ]
+    ],
+    "readingOrder" : 4,
+    "traits" : 64,
+    "value" : "Conversation message 1."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        65,
+        141
+      ],
+      [
+        34,
+        14.5
+      ]
+    ],
+    "label" : "22:27",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        112,
+        141
+      ],
+      [
+        89,
+        14.5
+      ]
+    ],
+    "label" : "Normal priority",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        75,
+        191.5
+      ],
+      [
+        182.484375,
+        19.09375
+      ]
+    ],
+    "readingOrder" : 7,
+    "traits" : 64,
+    "value" : "Conversation message 2."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        991,
+        219.5
+      ],
+      [
+        34,
+        14.5
+      ]
+    ],
+    "label" : "22:28",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1038,
+        219.5
+      ],
+      [
+        70,
+        14.5
+      ]
+    ],
+    "label" : "Low priority",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        65,
+        270
+      ],
+      [
+        182.546875,
+        19.09375
+      ]
+    ],
+    "readingOrder" : 10,
+    "traits" : 64,
+    "value" : "Conversation message 3."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        65,
+        296
+      ],
+      [
+        34,
+        14.5
+      ]
+    ],
+    "label" : "22:29",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        75,
+        344.5
+      ],
+      [
+        182.8125,
+        19.09375
+      ]
+    ],
+    "readingOrder" : 12,
+    "traits" : 64,
+    "value" : "Conversation message 4."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1020,
+        372.5
+      ],
+      [
+        34,
+        14.5
+      ]
+    ],
+    "label" : "22:30",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1067,
+        372.5
+      ],
+      [
+        41,
+        14.5
+      ]
+    ],
+    "label" : "Urgent",
+    "readingOrder" : 14,
+    "traits" : 64
+  }
+]

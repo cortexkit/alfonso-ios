@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        568.5,
+        390.5
+      ],
+      [
+        43.5,
+        43.5
+      ]
+    ],
+    "readingOrder" : 0,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        402.5,
+        447.75
+      ],
+      [
+        375,
+        48
+      ]
+    ],
+    "label" : "Saving the computer…",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        13.999999999999998,
+        36
+      ],
+      [
+        87.5,
+        36
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 2,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        513.5,
+        41
+      ],
+      [
+        153,
+        26
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 3,
+    "traits" : 65536
+  }
+]

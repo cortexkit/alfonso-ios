@@ -1,0 +1,182 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        80.33333333333333
+      ],
+      [
+        56,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        88,
+        76
+      ],
+      [
+        108.66666666666666,
+        52.66666666666666
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        162.66666666666669
+      ],
+      [
+        312.3333333333333,
+        67
+      ]
+    ],
+    "label" : "Earlier messages",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        72,
+        261.6666666666667
+      ],
+      [
+        61,
+        43
+      ]
+    ],
+    "label" : "You",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        72,
+        312.66666666666663
+      ],
+      [
+        200.4140625,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 4,
+    "traits" : 64,
+    "value" : "Can you check the report?"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        381.66666666666663
+      ],
+      [
+        89.33333333333333,
+        42.99999999999994
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        432.66666666666663
+      ],
+      [
+        134.6529712677002,
+        24.48710937499999
+      ]
+    ],
+    "readingOrder" : 6,
+    "traits" : 64,
+    "value" : "The plan is ready."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        468.6537760416666
+      ],
+      [
+        294,
+        44.77421874999999
+      ]
+    ],
+    "readingOrder" : 7,
+    "traits" : 64,
+    "value" : "The next report includes the totals and the notes."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        545.6666666666666
+      ],
+      [
+        293.3333333333333,
+        67
+      ]
+    ],
+    "label" : "Later messages",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        55.666666666666664,
+        714
+      ],
+      [
+        291,
+        110
+      ]
+    ],
+    "label" : "Back to newest messages",
+    "readingOrder" : 9,
+    "traits" : 1
+  }
+]

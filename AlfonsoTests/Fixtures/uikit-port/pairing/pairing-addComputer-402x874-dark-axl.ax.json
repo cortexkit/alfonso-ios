@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        151
+      ],
+      [
+        370,
+        126.16666412353516
+      ]
+    ],
+    "label" : "Scan or paste a pairing code",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        748.1666666666666
+      ],
+      [
+        370,
+        119.66666412353516
+      ]
+    ],
+    "label" : "Studio, Online",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        867.8333307902018
+      ],
+      [
+        370,
+        119.66666412353516
+      ]
+    ],
+    "label" : "Workshop, Not online now",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        277.1666666666667
+      ],
+      [
+        370,
+        403.00000000000006
+      ]
+    ],
+    "label" : "On the computer you're adding, open Alfonso and choose Computers, then Add a phone. Then scan the code, or copy and paste it here.\n\nNo Alfonso app there? Run ck callosum pair --qr",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        680.1666666666666
+      ],
+      [
+        370,
+        68
+      ]
+    ],
+    "label" : "On your account",
+    "readingOrder" : 4,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        124.66666666666669,
+        71.33333333333334
+      ],
+      [
+        152.66666666666669,
+        25.33333333333333
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 5,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        308,
+        66
+      ],
+      [
+        74,
+        36
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

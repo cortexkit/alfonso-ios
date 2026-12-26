@@ -1,0 +1,164 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        73.66666666666667
+      ],
+      [
+        98,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Harbour.html",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        94
+      ],
+      [
+        103,
+        14.333333333333329
+      ]
+    ],
+    "label" : "~/Reports • HTML",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        120
+      ],
+      [
+        59,
+        31.666666666666657
+      ]
+    ],
+    "label" : "Page",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        85,
+        120
+      ],
+      [
+        72,
+        31.666666666666657
+      ]
+    ],
+    "label" : "Source",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        187.66666666666666,
+        437.3333333333333
+      ],
+      [
+        26.666667938232422,
+        24.33333396911621
+      ]
+    ],
+    "label" : "Warning",
+    "readingOrder" : 5,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        131.5,
+        471.1666666666667
+      ],
+      [
+        139,
+        19.333333333333314
+      ]
+    ],
+    "label" : "The page stopped.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        111.83333333333334,
+        498.5
+      ],
+      [
+        178.3333333333333,
+        18
+      ]
+    ],
+    "label" : "Try again to show it again.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        153,
+        530.6666666666666
+      ],
+      [
+        96,
+        36
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 8,
+    "traits" : 1
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        46
+      ],
+      [
+        56,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        88,
+        54.75
+      ],
+      [
+        55.5,
+        26.5
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        124
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        301,
+        1102
+      ],
+      [
+        218,
+        42
+      ]
+    ],
+    "label" : "Back to newest messages",
+    "readingOrder" : 3,
+    "traits" : 1
+  }
+]

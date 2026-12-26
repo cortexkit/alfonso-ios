@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        52
+      ],
+      [
+        74,
+        14.5
+      ]
+    ],
+    "label" : "PAIRED · 0",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        84.5
+      ],
+      [
+        788,
+        51.5
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 1,
+    "traits" : 1
+  }
+]

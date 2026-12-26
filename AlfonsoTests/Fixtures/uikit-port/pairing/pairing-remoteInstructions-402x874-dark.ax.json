@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        80.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        137.71510922908783,
+        77.83333333333333
+      ],
+      [
+        126.56978154182434,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        136
+      ],
+      [
+        269.6666666666667,
+        24
+      ]
+    ],
+    "label" : "Confirm on another computer",
+    "readingOrder" : 2,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        186
+      ],
+      [
+        338,
+        77.66666666666669
+      ]
+    ],
+    "label" : "First, on a computer you're at, open Computers and choose Add a phone or app on Studio's card, or run the command below. When it says Ready, tap Continue and compare the codes.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        44,
+        279.6666666666667
+      ],
+      [
+        265.3333333333333,
+        51.666666666666686
+      ]
+    ],
+    "label" : "ck callosum remote-pair add deb0e38ced1e41de6f92e70e80c418d2 aa:bb:cc:dd",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        326,
+        283.5
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Copy command",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        347.33333333333337
+      ],
+      [
+        338,
+        42
+      ]
+    ],
+    "label" : "Continue",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        18
+      ],
+      [
+        173.92626953125,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 0,
+    "traits" : 64,
+    "value" : "We ship in two phases."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        49
+      ],
+      [
+        93.39208984375,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 1,
+    "traits" : 64,
+    "value" : "Fix the typo."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        777
+      ],
+      [
+        331,
+        18
+      ]
+    ],
+    "label" : "1 note not sent · 3 open · 2 on changed text",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1033,
+        771
+      ],
+      [
+        115,
+        30
+      ]
+    ],
+    "label" : "Send to Ada",
+    "readingOrder" : 3,
+    "traits" : 1
+  }
+]

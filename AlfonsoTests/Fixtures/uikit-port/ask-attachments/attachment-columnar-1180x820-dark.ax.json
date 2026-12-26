@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        43.5
+      ],
+      [
+        134.5,
+        19.5
+      ]
+    ],
+    "label" : "Build changes.diff",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        64
+      ],
+      [
+        76,
+        14.5
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        537.5,
+        406
+      ],
+      [
+        104.5,
+        78
+      ]
+    ],
+    "label" : "--- before\n+++ after\n@@ -1 +1 @@\n- old release\n+ new release",
+    "readingOrder" : 3,
+    "traits" : 64
+  }
+]

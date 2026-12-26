@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        66
+      ],
+      [
+        224,
+        19.5
+      ]
+    ],
+    "label" : "Two accounts are being linked",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        97.5
+      ],
+      [
+        507.5,
+        18
+      ]
+    ],
+    "label" : "Someone asked to link another account with yours. If it wasn't you, stop it.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        130.3564453125
+      ],
+      [
+        35.5,
+        14.5
+      ]
+    ],
+    "label" : "Asked",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        83.5,
+        127.5
+      ],
+      [
+        41.5,
+        18
+      ]
+    ],
+    "label" : "04:34",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        157.5
+      ],
+      [
+        383.67,
+        18.5
+      ]
+    ],
+    "label" : "Links them on Wednesday at 03:46 unless stopped",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        190
+      ],
+      [
+        115,
+        38
+      ]
+    ],
+    "label" : "Stop linking",
+    "readingOrder" : 5,
+    "traits" : 1
+  }
+]

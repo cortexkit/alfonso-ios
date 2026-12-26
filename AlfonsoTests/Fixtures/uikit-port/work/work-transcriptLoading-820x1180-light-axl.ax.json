@@ -1,0 +1,77 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        391.5,
+        604.5
+      ],
+      [
+        37,
+        37
+      ]
+    ],
+    "label" : "In progress",
+    "readingOrder" : 0,
+    "traits" : 0,
+    "value" : "1"
+  },
+  {
+    "accessibilityIdentifier" : "BackButton",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        32
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        321.5,
+        41.25
+      ],
+      [
+        177,
+        25.5
+      ]
+    ],
+    "label" : "Harbour transcript",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.gear",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        769,
+        36
+      ],
+      [
+        38,
+        36
+      ]
+    ],
+    "label" : "Chat detail",
+    "readingOrder" : 3,
+    "traits" : 257
+  }
+]

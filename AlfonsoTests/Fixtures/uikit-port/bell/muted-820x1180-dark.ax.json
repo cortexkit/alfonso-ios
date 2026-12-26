@@ -1,0 +1,201 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        367.75,
+        289.75
+      ],
+      [
+        84.5,
+        20.5
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        640,
+        280
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        332
+      ],
+      [
+        56,
+        32
+      ]
+    ],
+    "label" : "All 4",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        200,
+        332
+      ],
+      [
+        100.5,
+        32
+      ]
+    ],
+    "label" : "Approvals 1",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        308.5,
+        332
+      ],
+      [
+        69.5,
+        32
+      ]
+    ],
+    "label" : "Asks 2",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        386,
+        332
+      ],
+      [
+        85.5,
+        32
+      ]
+    ],
+    "label" : "Notices 1",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        137,
+        388
+      ],
+      [
+        72.5,
+        18
+      ]
+    ],
+    "label" : "Notices",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        424
+      ],
+      [
+        76.5,
+        20.5
+      ]
+    ],
+    "label" : "Muted (1)",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        152,
+        476.5
+      ],
+      [
+        302.5,
+        20.5
+      ]
+    ],
+    "label" : "Notices about Release checks from Ada",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        152,
+        509
+      ],
+      [
+        92,
+        42
+      ]
+    ],
+    "label" : "Unmute",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        372,
+        255
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 10,
+    "traits" : 1,
+    "value" : "Half screen"
+  }
+]

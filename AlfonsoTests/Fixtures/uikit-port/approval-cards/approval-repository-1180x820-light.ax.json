@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        98,
+        19.5
+      ]
+    ],
+    "label" : "A Fonso asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        118
+      ],
+      [
+        200,
+        26.5
+      ]
+    ],
+    "label" : "Repository approval",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.95,
+        156.94
+      ],
+      [
+        118.99999999999999,
+        14.5
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        33.5,
+        225.44
+      ],
+      [
+        395,
+        18
+      ]
+    ],
+    "label" : "This request can't be read here, so it can't be allowed.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        279.44
+      ],
+      [
+        1144,
+        42
+      ]
+    ],
+    "label" : "Verify it’s you to approve",
+    "readingOrder" : 5,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        331.44
+      ],
+      [
+        1144,
+        42
+      ]
+    ],
+    "label" : "Decline",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

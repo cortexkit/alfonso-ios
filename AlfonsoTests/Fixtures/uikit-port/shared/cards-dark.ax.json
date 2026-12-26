@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        78
+      ],
+      [
+        79,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Warm card",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        145.33333333333331
+      ],
+      [
+        78.66666666666666,
+        19.333333333333343
+      ]
+    ],
+    "label" : "Paper card",
+    "readingOrder" : 1,
+    "traits" : 64
+  }
+]

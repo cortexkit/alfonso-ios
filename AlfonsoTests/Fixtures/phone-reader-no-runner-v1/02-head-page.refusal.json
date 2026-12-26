@@ -1,0 +1,1 @@
+{"detail":{"runner":null},"message":"session ses_00000000000000000000000002 (opencode) is not hosted by a runner this reader serves","kind":"moduleError","code":"session_unknown"}

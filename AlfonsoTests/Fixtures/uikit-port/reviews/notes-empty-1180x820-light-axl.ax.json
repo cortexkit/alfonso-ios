@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        53
+      ],
+      [
+        117.5,
+        53
+      ]
+    ],
+    "label" : "Notes",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1037.5,
+        46
+      ],
+      [
+        122.5,
+        67
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  }
+]

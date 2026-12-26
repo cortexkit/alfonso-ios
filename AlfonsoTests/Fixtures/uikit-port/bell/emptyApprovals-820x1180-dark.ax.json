@@ -1,0 +1,166 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        367.75,
+        289.75
+      ],
+      [
+        84.5,
+        20.5
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        596,
+        280
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Order",
+    "readingOrder" : 1,
+    "traits" : 1,
+    "value" : "Oldest first"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        640,
+        280
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        332
+      ],
+      [
+        56.5,
+        32
+      ]
+    ],
+    "label" : "All 0",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        200.5,
+        332
+      ],
+      [
+        102.5,
+        32
+      ]
+    ],
+    "label" : "Approvals 0",
+    "readingOrder" : 4,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        311,
+        332
+      ],
+      [
+        70.5,
+        32
+      ]
+    ],
+    "label" : "Asks 0",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        389.5,
+        332
+      ],
+      [
+        88,
+        32
+      ]
+    ],
+    "label" : "Notices 0",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        396
+      ],
+      [
+        147,
+        18
+      ]
+    ],
+    "label" : "No approvals waiting.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        372,
+        255
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "Half screen"
+  }
+]

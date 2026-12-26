@@ -1,0 +1,582 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        98,
+        19.5
+      ]
+    ],
+    "label" : "A Fonso asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        118
+      ],
+      [
+        260.5,
+        27.5
+      ]
+    ],
+    "label" : "Review the release plan?",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        157.5
+      ],
+      [
+        202.5,
+        18
+      ]
+    ],
+    "label" : "Stopped until you answer",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        44,
+        190.5
+      ],
+      [
+        27,
+        14.5
+      ]
+    ],
+    "label" : "High",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        93,
+        190.5
+      ],
+      [
+        94.5,
+        14.5
+      ]
+    ],
+    "label" : "Material damage",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        209.5,
+        190.5
+      ],
+      [
+        73.5,
+        14.5
+      ]
+    ],
+    "label" : "Hard to undo",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        760,
+        190.5
+      ],
+      [
+        24,
+        14.5
+      ]
+    ],
+    "label" : "now",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        248
+      ],
+      [
+        67.5,
+        14.5
+      ]
+    ],
+    "label" : "CONTEXT",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        284.5
+      ],
+      [
+        197.5,
+        18
+      ]
+    ],
+    "label" : "The release notes are ready.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        338.5
+      ],
+      [
+        120.5,
+        14.5
+      ]
+    ],
+    "label" : "WHY IT MATTERS",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        375
+      ],
+      [
+        226,
+        18
+      ]
+    ],
+    "label" : "QA relies on the published notes.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        429
+      ],
+      [
+        48,
+        14.5
+      ]
+    ],
+    "label" : "SCOPE",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        465.5
+      ],
+      [
+        196.5,
+        18
+      ]
+    ],
+    "label" : "Release documentation only.",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        519.5
+      ],
+      [
+        159.5,
+        14.5
+      ]
+    ],
+    "label" : "IF YOU DON'T ANSWER",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        556
+      ],
+      [
+        30.5,
+        18
+      ]
+    ],
+    "label" : "Wait",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34.5,
+        585.5
+      ],
+      [
+        332.5,
+        14.5
+      ]
+    ],
+    "label" : "Waits for you — material damage never auto-proceeds.",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        636
+      ],
+      [
+        104,
+        14.5
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        658.5
+      ],
+      [
+        784,
+        47.5
+      ]
+    ],
+    "label" : "Proceed",
+    "readingOrder" : 18,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        714
+      ],
+      [
+        784,
+        47.5
+      ]
+    ],
+    "label" : "Wait",
+    "readingOrder" : 19,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        783.5
+      ],
+      [
+        241,
+        14.5
+      ]
+    ],
+    "label" : "OR ANSWER IN YOUR OWN WORDS",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-free-answer-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        820
+      ],
+      [
+        756,
+        18
+      ]
+    ],
+    "label" : "Type an answer",
+    "readingOrder" : 21,
+    "traits" : 0
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        621,
+        848
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 22,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        665,
+        852
+      ],
+      [
+        123,
+        36
+      ]
+    ],
+    "label" : "Send answer",
+    "readingOrder" : 23,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        928
+      ],
+      [
+        204.5,
+        14.5
+      ]
+    ],
+    "label" : "ASK THE FONSO A QUESTION",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-clarification-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        964.5
+      ],
+      [
+        756,
+        18
+      ]
+    ],
+    "label" : "Ask for clarification",
+    "readingOrder" : 25,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        992.5
+      ],
+      [
+        432,
+        14.5
+      ]
+    ],
+    "label" : "This asks for more information without sending an answer or closing the ask.",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1027
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 27,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        611,
+        1027
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 28,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        655,
+        1031
+      ],
+      [
+        133,
+        36
+      ]
+    ],
+    "label" : "Send question",
+    "readingOrder" : 29,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        1113
+      ],
+      [
+        139.5,
+        18
+      ]
+    ],
+    "label" : "Dismiss this ask",
+    "readingOrder" : 30,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        1137
+      ],
+      [
+        471,
+        14.5
+      ]
+    ],
+    "label" : "Dismissing ends the request without an answer. Use it when the ask has gone stale.",
+    "readingOrder" : 31,
+    "traits" : 64
+  }
+]

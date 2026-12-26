@@ -1,0 +1,164 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        43.5
+      ],
+      [
+        98,
+        19.5
+      ]
+    ],
+    "label" : "Harbour.html",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        64
+      ],
+      [
+        103,
+        14.5
+      ]
+    ],
+    "label" : "~/Reports • HTML",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        90
+      ],
+      [
+        102.5,
+        55.5
+      ]
+    ],
+    "label" : "Page",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        128.5,
+        90
+      ],
+      [
+        133.5,
+        55.5
+      ]
+    ],
+    "label" : "Source",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        396.5,
+        594.5
+      ],
+      [
+        27,
+        24.5
+      ]
+    ],
+    "label" : "Warning",
+    "readingOrder" : 5,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        309.5,
+        628.75
+      ],
+      [
+        201,
+        19.5
+      ]
+    ],
+    "label" : "Couldn't prepare this page.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        221.25,
+        656.25
+      ],
+      [
+        377.5,
+        18
+      ]
+    ],
+    "label" : "Error Domain=NSURLErrorDomain Code=-1005 \"(null)\"",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        362,
+        688.5
+      ],
+      [
+        96,
+        36
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 8,
+    "traits" : 1
+  }
+]

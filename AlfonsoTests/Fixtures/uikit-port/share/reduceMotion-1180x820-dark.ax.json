@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        0
+      ],
+      [
+        1180,
+        820
+      ]
+    ],
+    "label" : "Sent to 2 destinations",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1112,
+        36
+      ],
+      [
+        54,
+        36
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  }
+]

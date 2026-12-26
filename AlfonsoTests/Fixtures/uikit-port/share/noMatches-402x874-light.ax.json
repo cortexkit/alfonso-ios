@@ -1,0 +1,148 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        128
+      ],
+      [
+        370,
+        64
+      ]
+    ],
+    "label" : "A little inspiration for the next chapter.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "share-note",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        222
+      ],
+      [
+        342,
+        22
+      ]
+    ],
+    "readingOrder" : 1,
+    "traits" : 0,
+    "value" : "Add a note"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        286.66666666666663
+      ],
+      [
+        16.33333396911621,
+        16.666667938232422
+      ]
+    ],
+    "label" : "Search",
+    "readingOrder" : 2,
+    "traits" : 4
+  },
+  {
+    "accessibilityIdentifier" : "share-search",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        58.33333333333333,
+        284
+      ],
+      [
+        313.66666666666663,
+        22
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 0,
+    "value" : "unknown"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        102.5,
+        346
+      ],
+      [
+        197,
+        18
+      ]
+    ],
+    "label" : "Nothing matches “unknown”.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24.666666666666664,
+        66
+      ],
+      [
+        26.666666666666664,
+        36
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        170.33333333333334,
+        73.66666666666666
+      ],
+      [
+        61,
+        20.66666666666667
+      ]
+    ],
+    "label" : "Send to",
+    "readingOrder" : 6,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        328.3333333333333,
+        66
+      ],
+      [
+        53.666666666666686,
+        36
+      ]
+    ],
+    "label" : "Send",
+    "readingOrder" : 7,
+    "traits" : 257
+  }
+]

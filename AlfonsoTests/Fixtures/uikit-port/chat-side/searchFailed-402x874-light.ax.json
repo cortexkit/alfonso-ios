@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        83.83333333333333
+      ],
+      [
+        130.33333333333331,
+        26.33333333333333
+      ]
+    ],
+    "label" : "Search Finch",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        309,
+        76
+      ],
+      [
+        73,
+        42
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62.33333333333333,
+        158
+      ],
+      [
+        269.66666666666663,
+        20
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 0,
+    "value" : "plan"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        345.66666666666663,
+        159.66666666666666
+      ],
+      [
+        17,
+        17
+      ]
+    ],
+    "label" : "Clear search",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        240
+      ],
+      [
+        175.33333333333331,
+        18
+      ]
+    ],
+    "label" : "Couldn't search this chat.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        270
+      ],
+      [
+        100,
+        42
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 5,
+    "traits" : 1
+  }
+]

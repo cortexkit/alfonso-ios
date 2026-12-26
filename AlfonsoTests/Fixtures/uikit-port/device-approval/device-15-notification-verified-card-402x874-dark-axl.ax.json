@@ -1,0 +1,236 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        86
+      ],
+      [
+        295.6666666666667,
+        48
+      ]
+    ],
+    "label" : "Security request",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        348,
+        91
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        170
+      ],
+      [
+        284.6666666666667,
+        19.333333333333343
+      ]
+    ],
+    "label" : "A computer wants to join your account",
+    "readingOrder" : 2,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        201.33333333333331
+      ],
+      [
+        200,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Office computer”",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        234.18977864583331
+      ],
+      [
+        41.33333333333334,
+        14.333333333333343
+      ]
+    ],
+    "label" : "Sign-in",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.33333333333334,
+        231.33333333333331
+      ],
+      [
+        36.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Email",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        256.1897786458333
+      ],
+      [
+        48.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Platform",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.33333333333334,
+        253.33333333333331
+      ],
+      [
+        36.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Linux",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        278.1897786458333
+      ],
+      [
+        35.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Asked",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.33333333333334,
+        275.3333333333333
+      ],
+      [
+        41,
+        18
+      ]
+    ],
+    "label" : "04:24",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        305.3333333333333
+      ],
+      [
+        237.33666666666664,
+        36
+      ]
+    ],
+    "label" : "Joins on Wednesday at 03:36 unless cancelled",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        355.3333333333333
+      ],
+      [
+        138.33333333333331,
+        38
+      ]
+    ],
+    "label" : "Cancel request",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        182.33333333333331,
+        355.3333333333333
+      ],
+      [
+        91,
+        38
+      ]
+    ],
+    "label" : "Approve",
+    "readingOrder" : 12,
+    "traits" : 1
+  }
+]

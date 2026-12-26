@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        64.75
+      ],
+      [
+        131.5,
+        20.5
+      ]
+    ],
+    "label" : "Security request",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        766,
+        56
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        130
+      ],
+      [
+        362,
+        18
+      ]
+    ],
+    "label" : "This request is no longer waiting. Nothing to do here.",
+    "readingOrder" : 2,
+    "traits" : 64
+  }
+]

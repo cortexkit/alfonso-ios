@@ -1,0 +1,147 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        110
+      ],
+      [
+        98,
+        26.5
+      ]
+    ],
+    "label" : "Approved",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        172.5
+      ],
+      [
+        239,
+        18
+      ]
+    ],
+    "label" : "Your account approved this phone.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        202.5
+      ],
+      [
+        265,
+        18
+      ]
+    ],
+    "label" : "This phone is listed as “Vector iPhone”",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        232.5
+      ],
+      [
+        39.5,
+        14.5
+      ]
+    ],
+    "label" : "CODE",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        245.5,
+        267
+      ],
+      [
+        329,
+        45.5
+      ]
+    ],
+    "label" : "0 8 2 3 , 1 3 6 8 , 7 4 3 0",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        338.5
+      ],
+      [
+        253,
+        43.5
+      ]
+    ],
+    "label" : "Finishing adding this phone…",
+    "readingOrder" : 5,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        418
+      ],
+      [
+        780,
+        38
+      ]
+    ],
+    "label" : "Withdraw request",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        337.5,
+        41
+      ],
+      [
+        144.5,
+        26
+      ]
+    ],
+    "label" : "Add this phone",
+    "readingOrder" : 7,
+    "traits" : 65536
+  }
+]

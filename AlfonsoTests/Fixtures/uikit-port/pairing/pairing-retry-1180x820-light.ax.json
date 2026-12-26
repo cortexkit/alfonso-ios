@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        122
+      ],
+      [
+        539,
+        18
+      ]
+    ],
+    "label" : "Studio didn't add this phone. It was declined, ran out of time, or was cancelled.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        152
+      ],
+      [
+        100,
+        42
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 2,
+    "traits" : 1
+  }
+]

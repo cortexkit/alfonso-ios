@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46.00000000000001,
+        73.66666666666667
+      ],
+      [
+        125.66666666666669,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Design notes.md",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        94
+      ],
+      [
+        59,
+        14.333333333333329
+      ]
+    ],
+    "label" : "Markdown",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        138.33333333333331
+      ],
+      [
+        66.71569914696738,
+        25.060546875
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 64,
+    "value" : "Design"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        174.33333333333331
+      ],
+      [
+        88.24560546875,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 4,
+    "traits" : 64,
+    "value" : "First phase."
+  }
+]

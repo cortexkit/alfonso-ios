@@ -1,0 +1,273 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        76
+      ],
+      [
+        76.06967604160309,
+        42
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        108.06967604160309,
+        83.83333333333334
+      ],
+      [
+        38.01139831542969,
+        26.33333333333333
+      ]
+    ],
+    "label" : "Ask",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        272.03107422590256,
+        76
+      ],
+      [
+        109.96892577409744,
+        42
+      ]
+    ],
+    "label" : "Mark done",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        164
+      ],
+      [
+        88.8427734375,
+        18
+      ]
+    ],
+    "label" : "three phases",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        204
+      ],
+      [
+        98.63063871860504,
+        14.333333333333343
+      ]
+    ],
+    "label" : "Open · 2 answers",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        240.33333333333334
+      ],
+      [
+        21.100875735282898,
+        14.333333333333343
+      ]
+    ],
+    "label" : "You",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        258.6666666666667
+      ],
+      [
+        82.21875,
+        19.333333333333314
+      ]
+    ],
+    "label" : "Why three?",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        316
+      ],
+      [
+        22.326772928237915,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        334.33333333333337
+      ],
+      [
+        319,
+        38.333333333333314
+      ]
+    ],
+    "label" : "The first phase checks the harbour lighting. We can combine the other two.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        410.6666666666667
+      ],
+      [
+        21.100875735282898,
+        14.333333333333314
+      ]
+    ],
+    "label" : "You",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        429
+      ],
+      [
+        297.3125,
+        19.333333333333314
+      ]
+    ],
+    "label" : "Yes, two phases would read more clearly.",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        484.33333333333337
+      ],
+      [
+        257,
+        24
+      ]
+    ],
+    "readingOrder" : 11,
+    "traits" : 0,
+    "value" : "Answer"
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        302,
+        474.33333333333337
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        349,
+        486.33333333333337
+      ],
+      [
+        33,
+        32
+      ]
+    ],
+    "label" : "Add reply",
+    "readingOrder" : 13,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        532.3333333333334
+      ],
+      [
+        289.6176677942276,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Answers and marks go with the next “Send to Ada”.",
+    "readingOrder" : 14,
+    "traits" : 64
+  }
+]

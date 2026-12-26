@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "request": {
+        "method": "plan.prices",
+        "params": {
+          "provider_id": 42
+        }
+      },
+      "error": {
+        "code": "bad_request"
+      }
+    },
+    {
+      "request": {
+        "method": "plan.prices",
+        "params": {
+          "provider_id": "no-such-provider"
+        }
+      },
+      "error": {
+        "code": "no_coverage"
+      }
+    },
+    {
+      "request": {
+        "method": "catalog.get",
+        "params": {}
+      },
+      "error": {
+        "code": "bad_request",
+        "message": "unknown management operation \"catalog.get\"; Model Catalog serves plan.prices"
+      }
+    },
+    {
+      "why": "while a new computer loads its first model list; ask again later",
+      "request": {
+        "method": "plan.prices",
+        "params": {}
+      },
+      "error": {
+        "code": "unavailable"
+      }
+    }
+  ]
+}

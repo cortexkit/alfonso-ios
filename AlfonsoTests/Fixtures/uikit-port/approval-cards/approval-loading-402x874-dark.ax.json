@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        416
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        191,
+        472
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "readingOrder" : 1,
+    "traits" : 512,
+    "value" : "1"
+  }
+]

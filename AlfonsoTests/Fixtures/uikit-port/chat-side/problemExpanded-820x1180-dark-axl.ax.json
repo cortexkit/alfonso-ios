@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35,
+        81.33333333333333
+      ],
+      [
+        268,
+        147.33541666666667
+      ]
+    ],
+    "label" : "Waiting for the Fonso",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35,
+        240.66875
+      ],
+      [
+        268,
+        172
+      ]
+    ],
+    "label" : "The connection ended before the message could be confirmed.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35,
+        424.66875
+      ],
+      [
+        268,
+        62
+      ]
+    ],
+    "label" : "Try now",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35,
+        494.66875
+      ],
+      [
+        268,
+        62.00000000000006
+      ]
+    ],
+    "label" : "Delete",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35,
+        568.66875
+      ],
+      [
+        268,
+        47.5
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35,
+        616.16875
+      ],
+      [
+        257.5,
+        233.5
+      ]
+    ],
+    "label" : "Confirmation was not returned before the connection closed.",
+    "readingOrder" : 5,
+    "traits" : 64
+  }
+]

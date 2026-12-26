@@ -1,0 +1,64 @@
+{
+  "allowed_actions": [
+    "pause"
+  ],
+  "approval": {
+    "card_id": "card:example--flow-watch_fa0c99df808d3088:v1:692f562745b87e95:a1",
+    "kind": "flow_install"
+  },
+  "audience": {
+    "id": "agent_0123456789abcdef",
+    "kind": "agent"
+  },
+  "disabled": null,
+  "flow_id": "example--flow-watch_fa0c99df808d3088",
+  "installs": [
+    {
+      "approval": {
+        "card_id": "card:example--flow-watch_fa0c99df808d3088:v1:692f562745b87e95:a1",
+        "kind": "flow_install"
+      },
+      "code_hash": "692f562745b87e954e5a5eafd13bfd7bb0b29bd820a35105330310156b4e1e82",
+      "decided_at_ms": 22000,
+      "requested_at_ms": 21000,
+      "requested_by": "agent_0123456789abcdef",
+      "state": "approved",
+      "version": 1
+    }
+  ],
+  "last_run": null,
+  "made_by": {
+    "kind": "module",
+    "module": "prefrontal"
+  },
+  "manifest": {
+    "audience": {
+      "id": "agent_0123456789abcdef",
+      "kind": "agent"
+    },
+    "explanation": "An automation for checking the install target. It does not run when installed.",
+    "id": "example--flow-watch",
+    "purpose": "Review or install a catalog flow",
+    "title": "Catalog fixture",
+    "trigger": {
+      "schedule": {
+        "interval": "1m"
+      }
+    },
+    "version": 1
+  },
+  "owner": "agent_0123456789abcdef",
+  "params": {},
+  "purpose": "Review or install a catalog flow",
+  "runs": [],
+  "state": "enabled",
+  "title": "Catalog fixture",
+  "trigger": "every 1 minute",
+  "version": 1,
+  "when": {
+    "repeats": true,
+    "schedule": {
+      "interval": "1m"
+    }
+  }
+}

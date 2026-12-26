@@ -1,0 +1,1226 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        18
+      ],
+      [
+        52,
+        27.666664123535156
+      ]
+    ],
+    "label" : "Now",
+    "readingOrder" : 0,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        80,
+        18
+      ],
+      [
+        196.33331298828125,
+        27.666664123535156
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:59",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        284.3333435058594,
+        18
+      ],
+      [
+        196.33334350585938,
+        27.666664123535156
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:58",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        488.6666564941406,
+        18
+      ],
+      [
+        195.66665649414062,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:57",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        692.3333129882812,
+        18
+      ],
+      [
+        196.3333740234375,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:56",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        896.6666870117188,
+        18
+      ],
+      [
+        196.33331298828125,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:55",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1101,
+        18
+      ],
+      [
+        196.3333740234375,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:54",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1305.3333740234375,
+        18
+      ],
+      [
+        196.333251953125,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:53",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1509.6666259765625,
+        18
+      ],
+      [
+        196,
+        27.666664123535156
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:52",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1713.6666259765625,
+        18
+      ],
+      [
+        194.3333740234375,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:51",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1916,
+        18
+      ],
+      [
+        196.666748046875,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:50",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2120.666748046875,
+        18
+      ],
+      [
+        196.66650390625,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:49",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2325.333251953125,
+        18
+      ],
+      [
+        196.666748046875,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:48",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2530,
+        18
+      ],
+      [
+        195.666748046875,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:47",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2733.666748046875,
+        18
+      ],
+      [
+        196.66650390625,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:46",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2938.333251953125,
+        18
+      ],
+      [
+        196.33349609375,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:45",
+    "readingOrder" : 15,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        3142.666748046875,
+        18
+      ],
+      [
+        196.66650390625,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:44",
+    "readingOrder" : 16,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        3347.333251953125,
+        18
+      ],
+      [
+        196.666748046875,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:43",
+    "readingOrder" : 17,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        3552,
+        18
+      ],
+      [
+        196.333251953125,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:42",
+    "readingOrder" : 18,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        3756.333251953125,
+        18
+      ],
+      [
+        194.666748046875,
+        27.666667938232422
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:41",
+    "readingOrder" : 19,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        55.666666666666664
+      ],
+      [
+        147.69160772964824,
+        25.060546874999993
+      ]
+    ],
+    "readingOrder" : 20,
+    "traits" : 64,
+    "value" : "Harbour survey"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        93.66666412353516
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 1, Comment",
+    "readingOrder" : 21,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        91.66666666666666
+      ],
+      [
+        338.24853515625,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 22,
+    "traits" : 64,
+    "value" : "Harbour survey section 1. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        146.6666717529297
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 2, Comment",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        144.66666666666666
+      ],
+      [
+        340.78857421875,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 24,
+    "traits" : 64,
+    "value" : "Harbour survey section 2. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        199.6666717529297
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 3, Comment",
+    "readingOrder" : 25,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        197.66666666666666
+      ],
+      [
+        340.85498046875,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 26,
+    "traits" : 64,
+    "value" : "Harbour survey section 3. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        252.6666717529297
+      ],
+      [
+        16,
+        15.999984741210938
+      ]
+    ],
+    "label" : "Note 4, Comment",
+    "readingOrder" : 27,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        250.66666666666666
+      ],
+      [
+        341.13720703125,
+        42.57421874999997
+      ]
+    ],
+    "readingOrder" : 28,
+    "traits" : 64,
+    "value" : "Harbour survey section 4. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        305.6666564941406
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 5, Comment",
+    "readingOrder" : 29,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        303.66666666666663
+      ],
+      [
+        340.70556640625,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 30,
+    "traits" : 64,
+    "value" : "Harbour survey section 5. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        358.6666564941406
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 6, Comment",
+    "readingOrder" : 31,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        356.66666666666663
+      ],
+      [
+        341.02099609375,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 32,
+    "traits" : 64,
+    "value" : "Harbour survey section 6. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        411.6666564941406
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 7, Comment",
+    "readingOrder" : 33,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        409.66666666666663
+      ],
+      [
+        338.63037109375,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 34,
+    "traits" : 64,
+    "value" : "Harbour survey section 7. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        464.6666564941406
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 8, Comment",
+    "readingOrder" : 35,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        462.66666666666663
+      ],
+      [
+        341.05419921875,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 36,
+    "traits" : 64,
+    "value" : "Harbour survey section 8. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        517.6666870117188
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 9, Comment",
+    "readingOrder" : 37,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        515.6666666666666
+      ],
+      [
+        340.93798828125,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 38,
+    "traits" : 64,
+    "value" : "Harbour survey section 9. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        570.6666870117188
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 10, Comment",
+    "readingOrder" : 39,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        568.6666666666666
+      ],
+      [
+        348.27587890625,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 40,
+    "traits" : 64,
+    "value" : "Harbour survey section 10. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        623.6666870117188
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 11, Comment",
+    "readingOrder" : 41,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        621.6666666666666
+      ],
+      [
+        345.70263671875,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 42,
+    "traits" : 64,
+    "value" : "Harbour survey section 11. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        676.6666870117188
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 12, Comment",
+    "readingOrder" : 43,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        674.6666666666666
+      ],
+      [
+        348.24267578125,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 44,
+    "traits" : 64,
+    "value" : "Harbour survey section 12. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        729.6666870117188
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 13, Comment",
+    "readingOrder" : 45,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        727.6666666666666
+      ],
+      [
+        348.30908203125,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 46,
+    "traits" : 64,
+    "value" : "Harbour survey section 13. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        782.6666870117188
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 14, Comment",
+    "readingOrder" : 47,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        780.6666666666666
+      ],
+      [
+        348.59130859375,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 48,
+    "traits" : 64,
+    "value" : "Harbour survey section 14. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        835.6666870117188
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 15, Comment",
+    "readingOrder" : 49,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        833.6666666666666
+      ],
+      [
+        348.15966796875,
+        42.57421875
+      ]
+    ],
+    "readingOrder" : 50,
+    "traits" : 64,
+    "value" : "Harbour survey section 15. The lights and the charts must agree."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 31, Comment",
+    "readingOrder" : 51,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 30, Comment",
+    "readingOrder" : 52,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 29, Comment",
+    "readingOrder" : 53,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 28, Comment",
+    "readingOrder" : 54,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 27, Comment",
+    "readingOrder" : 55,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 26, Comment",
+    "readingOrder" : 56,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 25, Comment",
+    "readingOrder" : 57,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 24, Comment",
+    "readingOrder" : 58,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 23, Comment",
+    "readingOrder" : 59,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 22, Comment",
+    "readingOrder" : 60,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 21, Comment",
+    "readingOrder" : 61,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 20, Comment",
+    "readingOrder" : 62,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 19, Comment",
+    "readingOrder" : 63,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 18, Comment",
+    "readingOrder" : 64,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 17, Comment",
+    "readingOrder" : 65,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        2,
+        3369
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "label" : "Note 16, Comment",
+    "readingOrder" : 66,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        836.8333129882812
+      ],
+      [
+        134.6666717529297,
+        18
+      ]
+    ],
+    "label" : "100 open notes",
+    "readingOrder" : 67,
+    "traits" : 1
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "_comment": "Derived from pinned Occipital phone-reader-tool-display-v12 files 01-page-with-call-keys, 02-views, 04-template and 05-records. The corpus contains no catalog input schema, so input_schema is intentionally unconstrained. The long command is the real row projection, including its trailing ellipsis.",
+  "input_schema": {},
+  "view": {
+    "record_schema": {
+      "fields": {
+        "exitCode": "integer"
+      },
+      "name": "aft.bash",
+      "revision": 1
+    },
+    "reads": [],
+    "template": {
+      "row": {
+        "catalog": {
+          "digest": "sha256:91c70fc8da7937f8c1acfa4d7b41c0ac4a716fde3a224d14124b65bcaaedc0e1",
+          "version": "1.1"
+        },
+        "executionDialect": "1.0",
+        "profile": "tool_row",
+        "reads": [],
+        "schema": "occipital.template/1",
+        "source": "<ToolHeader icon=\"terminal\" title={input.command}>\n<Slot width=\"short\" needs={view.completion ?? view.record}>\n<Badge text={(view.completion ?? view.record).outcome == \"held\" ? \"Running\" : (view.completion ?? view.record).exitCode == 0 ? \"Done\" : \"Failed\"} />\n</Slot>\n</ToolHeader>\n"
+      }
+    }
+  },
+  "samples": [
+    {
+      "input": {
+        "command": "ls -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l -l …"
+      },
+      "record": {
+        "durationMs": 40,
+        "outcome": "held"
+      },
+      "completion": {
+        "durationMs": 40,
+        "exitCode": 0,
+        "outcome": "success"
+      }
+    }
+  ]
+}

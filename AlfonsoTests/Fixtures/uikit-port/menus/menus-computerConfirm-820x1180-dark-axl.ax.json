@@ -1,0 +1,220 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        384,
+        47.75
+      ],
+      [
+        52,
+        20.5
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        122
+      ],
+      [
+        324,
+        43
+      ]
+    ],
+    "label" : "Connected · 1 Fonso",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        177
+      ],
+      [
+        654.5,
+        39.5
+      ]
+    ],
+    "label" : "Through the relay · local network didn't answer",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        264.5
+      ],
+      [
+        756,
+        43
+      ]
+    ],
+    "label" : "Alert me when it isn't answering",
+    "readingOrder" : 4,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        319.5
+      ],
+      [
+        749,
+        79.5
+      ]
+    ],
+    "label" : "When this is off, the bell never lists Studio, even while it isn't answering.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        431
+      ],
+      [
+        788,
+        99
+      ]
+    ],
+    "label" : "Remove from this phone",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        140,
+        480
+      ],
+      [
+        408.5,
+        105
+      ]
+    ],
+    "label" : "Remove Studio from this phone?",
+    "readingOrder" : 7,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        140,
+        599
+      ],
+      [
+        500.33333333333326,
+        129
+      ]
+    ],
+    "label" : "Its Fonsos, asks, approval cards and rooms leave this phone until you pair it again.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        140,
+        750
+      ],
+      [
+        540,
+        67
+      ]
+    ],
+    "label" : "Remove",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        140,
+        827
+      ],
+      [
+        540,
+        67
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        372,
+        447
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 11,
+    "traits" : 1,
+    "value" : "Half screen"
+  }
+]

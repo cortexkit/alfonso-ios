@@ -1,0 +1,231 @@
+[
+  {
+    "accessibilityIdentifier" : "chat-detail.title",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        801,
+        113
+      ],
+      [
+        348,
+        62.5
+      ]
+    ],
+    "label" : "Chat detail",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        801,
+        206.5
+      ],
+      [
+        340,
+        64.5
+      ]
+    ],
+    "label" : "How much of CKIOS's work the chat shows.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.level.conversation",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        801,
+        283
+      ],
+      [
+        122,
+        44
+      ]
+    ],
+    "label" : "Conversation",
+    "readingOrder" : 2,
+    "traits" : 9
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.level.activity",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        927.5,
+        283
+      ],
+      [
+        65,
+        44
+      ]
+    ],
+    "label" : "Activity",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.level.work",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        997,
+        283
+      ],
+      [
+        46,
+        44
+      ]
+    ],
+    "label" : "Work",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.level.everything",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1047.5,
+        283
+      ],
+      [
+        93.5,
+        44
+      ]
+    ],
+    "label" : "Everything",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        801,
+        339
+      ],
+      [
+        340,
+        97
+      ]
+    ],
+    "label" : "Conversation: Messages only. While CKIOS works, one line says what it is doing.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.advanced",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        801,
+        566.5
+      ],
+      [
+        340,
+        44
+      ]
+    ],
+    "label" : "Advanced",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "Collapsed"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        801,
+        461
+      ],
+      [
+        340,
+        32.5
+      ]
+    ],
+    "label" : "Width",
+    "readingOrder" : 8,
+    "traits" : 65600
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.width.focused",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        801,
+        505.5
+      ],
+      [
+        111.5,
+        44
+      ]
+    ],
+    "label" : "Focused",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : "560 pt"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.width.comfortable",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        912.5,
+        505.5
+      ],
+      [
+        157,
+        44
+      ]
+    ],
+    "label" : "Comfortable",
+    "readingOrder" : 10,
+    "traits" : 9,
+    "value" : "720 pt"
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.width.wide",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1069.5,
+        505.5
+      ],
+      [
+        71.5,
+        44
+      ]
+    ],
+    "label" : "Wide",
+    "readingOrder" : 11,
+    "traits" : 1,
+    "value" : "960 pt"
+  }
+]

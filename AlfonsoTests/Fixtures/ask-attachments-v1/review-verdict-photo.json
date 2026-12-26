@@ -1,0 +1,98 @@
+{
+  "reply": {
+    "result": {
+      "alreadyAnswered": false,
+      "clientNoteIds": {
+        "c1": "n1"
+      },
+      "ok": true,
+      "request": {
+        "answer": "revise",
+        "answerArtifactIds": [
+          "<review-artifact>"
+        ],
+        "answerAttachments": [
+          {
+            "artifactId": "<review-artifact>",
+            "byteCount": 125,
+            "height": 3,
+            "kind": "file",
+            "mime": "image/png",
+            "sealed": true,
+            "title": "margin.png",
+            "width": 6
+          }
+        ],
+        "answerKind": "single",
+        "answerPhotos": true,
+        "answeredAt": 3000,
+        "answeredAtMs": 3000,
+        "askedAt": 1000,
+        "askerAgentID": "<asking-agent>",
+        "askerSessionID": "<asking-session>",
+        "attachments": [
+          {
+            "artifactId": "<review-artifact>",
+            "attachedAtMs": 1000,
+            "byteCount": 125,
+            "height": 3,
+            "kind": "file",
+            "mime": "image/png",
+            "sealed": true,
+            "sha256": "2ffd6bb876a117a880d85ac4d208fb2a4d39e1b33467cde0eba28a6fc424d715",
+            "title": "margin.png",
+            "width": 6
+          }
+        ],
+        "blocking": false,
+        "defaultDecision": "revise",
+        "deliver": "phone",
+        "materialDamage": false,
+        "options": [
+          {
+            "label": "approve"
+          },
+          {
+            "label": "revise"
+          }
+        ],
+        "purpose": "general",
+        "question": "Is the reviewed file ready to approve?",
+        "recipientKind": "user",
+        "renudgeAttempts": 0,
+        "requestID": "<review-ask>",
+        "review": "rv_photo_vector",
+        "silencePolicy": {
+          "effectiveAutonomy": 0.0,
+          "mode": "block"
+        },
+        "urgency": "normal"
+      },
+      "review": "rv_photo_vector",
+      "reviewRound": 2
+    }
+  },
+  "request": {
+    "method": "ask.persist_answer",
+    "params": {
+      "answer": "revise",
+      "answeredAt": 3000,
+      "attachments": [
+        {
+          "attachment_id": "<review-photo>",
+          "filename": "margin.png"
+        }
+      ],
+      "requestID": "<review-ask>",
+      "reviewRound": {
+        "notes": [
+          {
+            "clientNoteId": "c1",
+            "kind": "comment",
+            "text": "The photo shows the wrong margin."
+          }
+        ]
+      }
+    }
+  }
+}

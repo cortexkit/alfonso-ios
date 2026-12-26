@@ -1,0 +1,77 @@
+[
+  {
+    "accessibilityIdentifier" : "transcript-image-viewer-image",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        43.5,
+        0
+      ],
+      [
+        1093.3333333333333,
+        820
+      ]
+    ],
+    "label" : "Full-screen image",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "accessibilityIdentifier" : "transcript-image-viewer-close",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        0
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Close image",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "transcript-image-viewer-share",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1120,
+        0
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Share image",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        760
+      ],
+      [
+        1132,
+        16
+      ]
+    ],
+    "label" : "Showing a preview. The full photo isn't available.",
+    "readingOrder" : 3,
+    "traits" : 64
+  }
+]

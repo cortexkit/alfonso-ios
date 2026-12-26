@@ -1,0 +1,168 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        541.6001396775246,
+        47.833333333333336
+      ],
+      [
+        96.79972064495087,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Permissions",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        61.83000000000004,
+        123
+      ],
+      [
+        1084.17,
+        22
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 0,
+    "value" : "Search permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        190
+      ],
+      [
+        304,
+        14.5
+      ]
+    ],
+    "label" : "Studio isn't answering, so its grants aren't listed here.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        240.5
+      ],
+      [
+        40,
+        14.333333333333343
+      ]
+    ],
+    "label" : "Other",
+    "readingOrder" : 4,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        264.83333333333337
+      ],
+      [
+        1140,
+        45
+      ]
+    ],
+    "label" : "Modules",
+    "readingOrder" : 5,
+    "traits" : 1,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        309.83333333333337
+      ],
+      [
+        1140,
+        45
+      ]
+    ],
+    "label" : "Programs",
+    "readingOrder" : 6,
+    "traits" : 1,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        354.83333333333337
+      ],
+      [
+        1140,
+        45
+      ]
+    ],
+    "label" : "Flows",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        399.83333333333337
+      ],
+      [
+        1140,
+        44.5
+      ]
+    ],
+    "label" : "Yours",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "0"
+  }
+]

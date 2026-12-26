@@ -1,0 +1,75 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        51,
+        463
+      ],
+      [
+        300,
+        20.333333333333314
+      ]
+    ],
+    "label" : "Connecting…",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        62
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Menu",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        342,
+        62
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Filter",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "live-update-toast",
+    "customActions" : [
+      "Dismiss"
+    ],
+    "frame" : [
+      [
+        12,
+        110
+      ],
+      [
+        378,
+        60
+      ]
+    ],
+    "label" : "A short update from the computer.",
+    "readingOrder" : 3,
+    "traits" : 1
+  }
+]

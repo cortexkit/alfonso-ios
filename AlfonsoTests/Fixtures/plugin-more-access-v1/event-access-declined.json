@@ -1,0 +1,21 @@
+{
+  "body": {
+    "agent_id": "agent-cedar",
+    "cause": "access_declined",
+    "grant_instance": "0000000000000000",
+    "package": "@cortexkit/plugin-cloudflare",
+    "permissions": [
+      "workers:write"
+    ],
+    "request_id": "access-0000000000000000",
+    "state": "granted",
+    "summary": "Manages what runs at Cloudflare.",
+    "title": "Cloudflare"
+  },
+  "event": "plugin_access_changed",
+  "headers": {
+    "agent": "agent-cedar",
+    "package": "@cortexkit/plugin-cloudflare"
+  },
+  "version": 1
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        83.16666666666667
+      ],
+      [
+        117.66666666666666,
+        52.66666666666667
+      ]
+    ],
+    "label" : "Notes",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        259.66666666666663,
+        76
+      ],
+      [
+        122.33333333333331,
+        67
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        177
+      ],
+      [
+        184.33333333333331,
+        38.333333333333314
+      ]
+    ],
+    "label" : "Sent to Ada",
+    "readingOrder" : 2,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        227.3333282470703
+      ],
+      [
+        362,
+        106.00001525878906
+      ]
+    ],
+    "label" : "Note 1, Comment",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        345.3333435058594
+      ],
+      [
+        362,
+        106
+      ]
+    ],
+    "label" : "Note 2, Comment",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        463.3333435058594
+      ],
+      [
+        362,
+        105.99996948242188
+      ]
+    ],
+    "label" : "Note 3, Comment",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        581.3333129882812
+      ],
+      [
+        362,
+        106
+      ]
+    ],
+    "label" : "Note 4, Comment",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        699.3333129882812
+      ],
+      [
+        362,
+        106
+      ]
+    ],
+    "label" : "Note 5, Comment",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        817.3333129882812
+      ],
+      [
+        362,
+        106
+      ]
+    ],
+    "label" : "Note 6, Comment",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2909
+      ],
+      [
+        362,
+        106
+      ]
+    ],
+    "label" : "Note 12, Comment",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2909
+      ],
+      [
+        362,
+        106
+      ]
+    ],
+    "label" : "Note 11, Comment",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2909
+      ],
+      [
+        362,
+        106
+      ]
+    ],
+    "label" : "Note 10, Comment",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2909
+      ],
+      [
+        362,
+        106
+      ]
+    ],
+    "label" : "Note 9, Comment",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2909
+      ],
+      [
+        362,
+        106
+      ]
+    ],
+    "label" : "Note 8, Comment",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2909
+      ],
+      [
+        362,
+        106
+      ]
+    ],
+    "label" : "Note 7, Comment",
+    "readingOrder" : 14,
+    "traits" : 1
+  }
+]

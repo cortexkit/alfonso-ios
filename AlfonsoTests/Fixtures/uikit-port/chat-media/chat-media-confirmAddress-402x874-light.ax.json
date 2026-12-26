@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        31.044776119402986,
+        625.6301824212271
+      ],
+      [
+        250.93200663349918,
+        18.563847429519114
+      ]
+    ],
+    "label" : "Open this address in your browser?",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        31.044776119402986,
+        659.5572139303482
+      ],
+      [
+        102.10116086235489,
+        19.524046434494153
+      ]
+    ],
+    "label" : "example.com",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        31.044776119402986,
+        684.8424543946932
+      ],
+      [
+        316.54560530679936,
+        15.0431177446103
+      ]
+    ],
+    "label" : "https://example.com/harbour?report=latest",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        31.044776119402986,
+        715.2487562189054
+      ],
+      [
+        319.106135986733,
+        27.52570480928682
+      ]
+    ],
+    "label" : "The page asked to open it. Your browser opens it with your usual sign-ins.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        31.044776119402986,
+        761.9784411276949
+      ],
+      [
+        164.19402985074626,
+        48.33001658374792
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        206.76119402985077,
+        761.9784411276949
+      ],
+      [
+        164.19402985074626,
+        48.33001658374792
+      ]
+    ],
+    "label" : "Open",
+    "readingOrder" : 5,
+    "traits" : 1
+  }
+]

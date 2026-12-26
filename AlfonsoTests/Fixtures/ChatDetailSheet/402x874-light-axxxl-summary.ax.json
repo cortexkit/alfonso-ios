@@ -1,0 +1,190 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        70
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Show chat detail",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.title",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        430.3897180762852
+      ],
+      [
+        355.27363184079604,
+        59.852404643449404
+      ]
+    ],
+    "label" : "Chat detail",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        520.0082918739635
+      ],
+      [
+        347.592039800995,
+        62.09286898839139
+      ]
+    ],
+    "label" : "How much of CKIOS's work the chat shows.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.level.conversation",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        593.6235489220563
+      ],
+      [
+        116.82421227197348,
+        42.24875621890544
+      ]
+    ],
+    "label" : "Conversation",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.level.activity",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        155.55058043117742,
+        593.6235489220563
+      ],
+      [
+        62.412935323383095,
+        42.24875621890544
+      ]
+    ],
+    "label" : "Activity",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.level.work",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        229.485903814262,
+        593.6235489220563
+      ],
+      [
+        44.16915422885572,
+        42.24875621890544
+      ]
+    ],
+    "label" : "Work",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.level.everything",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        285.17744610281926,
+        593.6235489220563
+      ],
+      [
+        89.61857379767827,
+        42.24875621890544
+      ]
+    ],
+    "label" : "Everything",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        647.3946932006634
+      ],
+      [
+        344.07131011608624,
+        92.81923714759535
+      ]
+    ],
+    "label" : "Conversation: Messages only. While CKIOS works, one line says what it is doing.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.advanced",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        764.2189054726368
+      ],
+      [
+        347.592039800995,
+        42.24875621890544
+      ]
+    ],
+    "label" : "Advanced",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "Collapsed"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        164.51243781094527,
+        410.2255389718076
+      ],
+      [
+        72.97512437810943,
+        24.00497512437812
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : "Half screen"
+  }
+]

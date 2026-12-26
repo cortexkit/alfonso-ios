@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        345.75,
+        456.5
+      ],
+      [
+        128.5,
+        176
+      ]
+    ],
+    "label" : "Paired",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        31.5,
+        635.5
+      ],
+      [
+        757,
+        86
+      ]
+    ],
+    "label" : "This phone and Studio now trust each other. Your asks are on the way.",
+    "readingOrder" : 1,
+    "traits" : 64
+  }
+]

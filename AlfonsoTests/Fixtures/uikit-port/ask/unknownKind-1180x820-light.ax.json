@@ -1,0 +1,420 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        98,
+        19.5
+      ]
+    ],
+    "label" : "A Fonso asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        8.5
+      ],
+      [
+        227,
+        27.5
+      ]
+    ],
+    "label" : "Style the release card",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1096.5,
+        48
+      ],
+      [
+        47.5,
+        14.5
+      ]
+    ],
+    "label" : "20784d",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        102.5
+      ],
+      [
+        120.5,
+        14.5
+      ]
+    ],
+    "label" : "WHY IT MATTERS",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        139
+      ],
+      [
+        258,
+        18
+      ]
+    ],
+    "label" : "The release plan sets what ships first.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        193
+      ],
+      [
+        113,
+        14.5
+      ]
+    ],
+    "label" : "YOUR ANSWERS",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        235.5
+      ],
+      [
+        161.5,
+        20.5
+      ]
+    ],
+    "label" : "Pick the card colour",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        268
+      ],
+      [
+        742,
+        18
+      ]
+    ],
+    "label" : "This question needs a newer version of the app. When you send the form, the recommended answer is used.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        292
+      ],
+      [
+        132,
+        18
+      ]
+    ],
+    "label" : "{\"hex\":\"#336699\"}",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        352
+      ],
+      [
+        87,
+        20.5
+      ]
+    ],
+    "label" : "Add a note",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-form-answer",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        42,
+        407.5
+      ],
+      [
+        1052,
+        18
+      ]
+    ],
+    "label" : "Type an answer",
+    "readingOrder" : 11,
+    "traits" : 0
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1094,
+        394.5
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        490.5
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1031,
+        490.5
+      ],
+      [
+        131,
+        36
+      ]
+    ],
+    "label" : "Send answers",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        548.5
+      ],
+      [
+        204.5,
+        14.5
+      ]
+    ],
+    "label" : "ASK THE FONSO A QUESTION",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-clarification-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        585
+      ],
+      [
+        1116,
+        18
+      ]
+    ],
+    "label" : "Ask for clarification",
+    "readingOrder" : 16,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        613
+      ],
+      [
+        432,
+        14.5
+      ]
+    ],
+    "label" : "This asks for more information without sending an answer or closing the ask.",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        647.5
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 18,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        971,
+        647.5
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 19,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1015,
+        651.5
+      ],
+      [
+        133,
+        36
+      ]
+    ],
+    "label" : "Send question",
+    "readingOrder" : 20,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        733.5
+      ],
+      [
+        139.5,
+        18
+      ]
+    ],
+    "label" : "Dismiss this ask",
+    "readingOrder" : 21,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        757.5
+      ],
+      [
+        471,
+        14.5
+      ]
+    ],
+    "label" : "Dismissing ends the request without an answer. Use it when the ask has gone stale.",
+    "readingOrder" : 22,
+    "traits" : 64
+  }
+]

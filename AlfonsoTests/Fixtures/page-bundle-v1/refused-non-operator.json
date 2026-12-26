@@ -1,0 +1,19 @@
+{
+  "provider_frames": [],
+  "reply": {
+    "code": "operator_carrier_required",
+    "message": "page.bundle requires an attested operator app route"
+  },
+  "request": {
+    "method": "page.bundle",
+    "params": {
+      "harness": "opencode",
+      "path": "site/index.html",
+      "session": "<head-session>"
+    }
+  },
+  "route": {
+    "harness": "opencode",
+    "principal": "direct"
+  }
+}

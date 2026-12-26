@@ -1,0 +1,344 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        121
+      ],
+      [
+        129,
+        67
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        161,
+        76
+      ],
+      [
+        219,
+        156.66666666666666
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:40",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        185.33333333333334,
+        288.3333333333333
+      ],
+      [
+        28.666667938232422,
+        26
+      ]
+    ],
+    "label" : "clock.arrow.circlepath",
+    "readingOrder" : 2,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        41.5,
+        324
+      ],
+      [
+        319,
+        19.333333333333314
+      ]
+    ],
+    "label" : "This version didn't finish loading. Try again.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        153.00000000000003,
+        357.3333333333333
+      ],
+      [
+        96,
+        36
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        411.33333333333337
+      ],
+      [
+        243.66666666666663,
+        14.333333333333314
+      ]
+    ],
+    "label" : "NOTES WRITTEN ON THIS VERSION",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        448.83333333333337
+      ],
+      [
+        6,
+        13.333333333333314
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        56,
+        447.6666666666667
+      ],
+      [
+        60.66666666666666,
+        15.666666666666686
+      ]
+    ],
+    "label" : "Comment",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        315.33333333333337,
+        448.33333333333337
+      ],
+      [
+        56.66666666666663,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Whole file",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        469.33333333333337
+      ],
+      [
+        105.33333333333331,
+        18
+      ]
+    ],
+    "label" : "Good overview.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.333333333333336,
+        522.5
+      ],
+      [
+        7.333333333333336,
+        13.333333333333371
+      ]
+    ],
+    "label" : "2",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        56,
+        521.3333333333334
+      ],
+      [
+        23.666666666666657,
+        15.666666666666629
+      ]
+    ],
+    "label" : "Ask",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        522
+      ],
+      [
+        56,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Lines 3–5",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        543
+      ],
+      [
+        84,
+        17
+      ]
+    ],
+    "label" : "three phases",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        566
+      ],
+      [
+        77.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Why three?",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.166666666666664,
+        619.1666666666667
+      ],
+      [
+        7.666666666666664,
+        13.333333333333258
+      ]
+    ],
+    "label" : "3",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        56,
+        618
+      ],
+      [
+        101,
+        15.666666666666742
+      ]
+    ],
+    "label" : "Suggest change",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        337,
+        618.6666666666667
+      ],
+      [
+        35,
+        14.333333333333258
+      ]
+    ],
+    "label" : "Line 7",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        639.6666666666667
+      ],
+      [
+        21,
+        17
+      ]
+    ],
+    "label" : "teh",
+    "readingOrder" : 18,
+    "traits" : 64
+  }
+]

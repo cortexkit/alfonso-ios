@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.33333396911621,
+        273
+      ],
+      [
+        195.64333333333335,
+        20.333343505859375
+      ]
+    ],
+    "label" : "Waiting for the Fonso",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        305.3333333333333
+      ],
+      [
+        232.33333333333331,
+        38
+      ]
+    ],
+    "label" : "The connection ended before the message could be confirmed.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        355.3333333333333
+      ],
+      [
+        84,
+        34.333333333333314
+      ]
+    ],
+    "label" : "Try now",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        118,
+        355.3333333333333
+      ],
+      [
+        73.33333333333331,
+        34.333333333333314
+      ]
+    ],
+    "label" : "Delete",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        401.66666666666663
+      ],
+      [
+        268,
+        23.666666666666686
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 4,
+    "traits" : 1
+  }
+]

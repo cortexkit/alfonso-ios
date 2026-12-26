@@ -1,0 +1,184 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        314.5,
+        280
+      ],
+      [
+        191,
+        48
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        596,
+        284
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Order",
+    "readingOrder" : 1,
+    "traits" : 1,
+    "value" : "Oldest first"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        640,
+        284
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        340
+      ],
+      [
+        94.5,
+        55.5
+      ]
+    ],
+    "label" : "All 4",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        238.5,
+        340
+      ],
+      [
+        201,
+        55.5
+      ]
+    ],
+    "label" : "Approvals 1",
+    "readingOrder" : 4,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        447.5,
+        340
+      ],
+      [
+        128,
+        55.5
+      ]
+    ],
+    "label" : "Asks 2",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        583.5,
+        340
+      ],
+      [
+        165.5,
+        55.5
+      ]
+    ],
+    "label" : "Notices 1",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        138,
+        413.5
+      ],
+      [
+        97.5,
+        14.5
+      ]
+    ],
+    "label" : "APPROVALS, 1",
+    "readingOrder" : 7,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        136,
+        438
+      ],
+      [
+        548,
+        97.5
+      ]
+    ],
+    "label" : "Ada · Releases, Allow access to the release repository?",
+    "readingOrder" : 8,
+    "traits" : 65
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        372,
+        255
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : "Half screen"
+  }
+]

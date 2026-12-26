@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        122
+      ],
+      [
+        43.5,
+        43.5
+      ]
+    ],
+    "readingOrder" : 1,
+    "traits" : 512,
+    "value" : "1"
+  }
+]

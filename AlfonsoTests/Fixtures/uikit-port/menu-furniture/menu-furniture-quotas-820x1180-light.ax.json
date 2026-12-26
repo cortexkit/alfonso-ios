@@ -1,0 +1,542 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        44
+      ],
+      [
+        108,
+        123.5
+      ]
+    ],
+    "label" : "Codex, 63 percent of 5 hours left",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        138,
+        44
+      ],
+      [
+        108,
+        123.5
+      ]
+    ],
+    "label" : "Claude, 63 percent of 5 hours left",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        205.5
+      ],
+      [
+        56.5,
+        23
+      ]
+    ],
+    "label" : "Codex",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        714.5,
+        212
+      ],
+      [
+        71.5,
+        14.5
+      ]
+    ],
+    "label" : "16 accounts",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        240.5
+      ],
+      [
+        752,
+        30
+      ]
+    ],
+    "label" : "5 hours, 9,4 of 15 left",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        280.5
+      ],
+      [
+        752,
+        30
+      ]
+    ],
+    "label" : "Week, 13,5 of 15 left",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        325
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-01@example.com, Pro, +2 resets, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        449
+      ],
+      [
+        784,
+        72
+      ]
+    ],
+    "label" : "quota-02@example.com, Pro, No reading · credential rejected",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        521.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "reports-and-financial-operations-with-a-very-long-name@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        645.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-04@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        769.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-06@example.com, Pro, +2 resets, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        893.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-07@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1017.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-08@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1141.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-09@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1265.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-11@example.com, Pro, +2 resets, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1389.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-12@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 15,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1513.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-13@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 16,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1637.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-14@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 17,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1761.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-16@example.com, Pro, +2 resets, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 18,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1885.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-17@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 19,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        2009.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-18@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 20,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        2133.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-19@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 21,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        2291.0224609375
+      ],
+      [
+        62,
+        23
+      ]
+    ],
+    "label" : "Claude",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        722.5,
+        2297.5224609375
+      ],
+      [
+        63.5,
+        14.5
+      ]
+    ],
+    "label" : "4 accounts",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        2326.0224609375
+      ],
+      [
+        752,
+        29.9775390625
+      ]
+    ],
+    "label" : "5 hours, 2,5 of 4 left",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        2366.0224609375
+      ],
+      [
+        752,
+        29.9775390625
+      ]
+    ],
+    "label" : "Week, 3,6 of 4 left",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        2410.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-05@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 26,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        2534.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-10@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 27,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        2658.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-15@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 28,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        2782.5
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-20@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 29,
+    "traits" : 1
+  }
+]

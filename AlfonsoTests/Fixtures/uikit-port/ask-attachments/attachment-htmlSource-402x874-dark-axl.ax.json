@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        73.66666666666667
+      ],
+      [
+        124.66666666666666,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Build report.html",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        94
+      ],
+      [
+        76,
+        14.333333333333329
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        120
+      ],
+      [
+        102.66666666666666,
+        55.66666666666666
+      ]
+    ],
+    "label" : "Page",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        128.66666666666666,
+        120
+      ],
+      [
+        133.66666666666666,
+        55.66666666666666
+      ]
+    ],
+    "label" : "Source",
+    "readingOrder" : 4,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        126.66666666666666,
+        497.66666666666663
+      ],
+      [
+        168.99999999999997,
+        31.33333333333337
+      ]
+    ],
+    "label" : "<!doctype html>\n<p>Literal report</p>",
+    "readingOrder" : 5,
+    "traits" : 64
+  }
+]

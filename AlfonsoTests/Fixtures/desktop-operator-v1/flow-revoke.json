@@ -1,0 +1,21 @@
+{
+  "frame": "response",
+  "reply": {
+    "result": {
+      "revoked": 1
+    }
+  },
+  "request": {
+    "method": "flow.revoke",
+    "params": {
+      "flow_id": "flow-desktop",
+      "version": 1
+    }
+  },
+  "route": {
+    "harness": "ck-desktop",
+    "principal": "direct",
+    "scope": null,
+    "session": "ckdesk-install"
+  }
+}

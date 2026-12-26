@@ -1,0 +1,20 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        78
+      ],
+      [
+        370,
+        76.66666666666666
+      ]
+    ],
+    "label" : "An ask this app can't read, This version of Alfonso can’t show the details.",
+    "readingOrder" : 0,
+    "traits" : 64
+  }
+]

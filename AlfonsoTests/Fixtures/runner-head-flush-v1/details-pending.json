@@ -1,0 +1,43 @@
+{
+  "operator": true,
+  "reply": {
+    "activeCounts": {},
+    "closedAsks": [],
+    "paused": [],
+    "pausedCounts": {},
+    "pendingPlanChanges": 1,
+    "pendingPlanChangesSince": 3,
+    "persona": {
+      "id": "swe-head",
+      "source": {
+        "kind": "builtin"
+      },
+      "title": "SWE head"
+    },
+    "project": {
+      "id": "project-runner",
+      "working_root": "$FIXTURE_ROOT"
+    },
+    "runnerHarness": "opencode2",
+    "runnerHeadModel": {
+      "model": "claude-sonnet-4-6",
+      "provider": "anthropic",
+      "service_tier": "standard"
+    },
+    "runnerModule": "thalamus-harness",
+    "running": [],
+    "runningCounts": {},
+    "statusHistory": [],
+    "timeline": {
+      "events": []
+    },
+    "work": [],
+    "workCounts": {}
+  },
+  "request": {
+    "method": "agent.details",
+    "params": {
+      "agentId": "agent_00000011"
+    }
+  }
+}

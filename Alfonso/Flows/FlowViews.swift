@@ -1,0 +1,668 @@
+import UIKit
+
+extension FlowPresentation.Tone {
+    var color: UIColor {
+        switch self {
+        case .working: PaperPalette.moss
+        case .attention: PaperPalette.amber
+        case .problem: PaperPalette.brick
+        case .paused, .removed: PaperPalette.inkFaint
+        case .other: PaperPalette.inkSoft
+        }
+    }
+}
+
+@MainActor
+enum FlowRow {
+    static var meta: UIFont { PaperText.font(12, weight: .medium, design: .rounded, monoDigits: true) }
+
+    static func box(flow: FlowSummary, audience: String, lastRun: String, computerName: String? = nil, width: CGFloat,
+                    open: @escaping () -> Void) -> MenuBox {
+        let tone = FlowPresentation.tone(flow.state)
+        let arrow = MenuBox.icon("chevron.right", size: 12, weight: .semibold)
+        let inner = width - 32 - 8 - 36 - arrow.size.width
+        let title = MenuBox.text(flow.title, PaperText.font(16, weight: .semibold, design: .rounded),
+                                 tone == .removed ? PaperPalette.inkSoft : PaperPalette.ink, width: inner, lines: 2)
+        var lines = [title]
+        var copy = [flow.title]
+        if let purpose = trimmed(flow.purpose) {
+            lines.append(.text(purpose, PaperText.font(14), PaperPalette.inkSoft, width: inner, lines: 2))
+            copy.append(purpose)
+        }
+        let state = FlowPresentation.stateLabel(flow.state)
+        let status = MenuBox.text(state, meta, tone.color, width: inner)
+        let bullet = MenuBox.text("·", meta, PaperPalette.inkFaint, width: inner)
+        let reaches = MenuBox.text(audience, meta, PaperPalette.inkFaint,
+                                   width: inner - status.size.width - bullet.size.width - 10, lines: 1, middle: true)
+        lines.append(.line([status, bullet, reaches], gap: 5))
+        lines.append(.text(lastRun, meta, flow.lastRun?.outcome == "failed" ? PaperPalette.brick : PaperPalette.inkFaint, width: inner))
+        copy += [state, "·", audience, lastRun]
+        if let hold = flow.installHold {
+            let line = FlowPresentation.holdLine(hold, computerName: computerName)
+            lines.append(.text(line, meta, PaperPalette.inkFaint, width: inner))
+            copy.append(line)
+        }
+        let text = MenuBox.column(lines, gap: 4)
+        let dot = MenuBox.dot(8, color: tone.color)
+        return MenuBox.positioned([(dot, CGPoint(x: 16, y: 20)), (text, CGPoint(x: 36, y: 13)),
+                                   (arrow, CGPoint(x: width - 16 - arrow.size.width, y: 18))],
+                                  width: width, height: text.size.height + 26).action(copy.joined(separator: ", "), perform: open)
+    }
+
+    static func separated(_ boxes: [MenuBox], width: CGFloat, dividerInset: CGFloat = 36) -> [MenuBox] {
+        let pixel = 1 / max(1, UITraitCollection.current.displayScale)
+        let divider = MenuBox(size: CGSize(width: width - dividerInset, height: pixel)) {
+            let line = UIView()
+            line.backgroundColor = PaperPalette.hairline
+            return line
+        }.inset(x: dividerInset, width: width)
+        return boxes.enumerated().map { index, box in
+            index == 0 ? box : .column([divider, box], gap: 0)
+        }
+    }
+
+    static func card(_ boxes: [MenuBox], width: CGFloat, radius: CGFloat = 22, dividerInset: CGFloat = 36) -> MenuBox {
+        .column(separated(boxes, width: width, dividerInset: dividerInset), gap: 0, width: width).card(.warm(radius: radius))
+    }
+
+    nonisolated static func trimmed(_ text: String?) -> String? {
+        guard let text = text?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty else { return nil }
+        return text
+    }
+}
+
+/// The list summary stays visible while the flow's details are read.
+final class FlowSheet: MenuScrollPage {
+    private struct RenderToken: Equatable {
+        let summary: FlowSummary
+        let details: FlowDetails?
+        let buttons: [FlowAction]
+        let underway: FlowAction?
+        let switchNotice: FlowActionLedger.Notice?
+        let keyNotice: String?
+        let keyNeedsVisible: [FlowKeyNeed]
+        let keyBindingIsLive: Bool
+        let loadFailed: Bool
+        let outcome: String?
+        let manifestOpen: Bool
+        let ages: [String]
+        let zone: String?
+        let minute: Double
+        let creatures: [ObjectIdentifier?]
+    }
+
+    private let flow: FlowSummary
+    private let audience: String
+    private let computerName: String?
+    private let showsComputer: Bool
+    private let ownerName: String?
+    private let agentName: (String) -> String?
+    private let creature: (String) -> UIImage?
+    private let template: FlowTemplate?
+    private let personaName: (String) -> String
+    private let zoneID: () -> String?
+    private let showsClose: Bool
+    private let loadDetails: () async throws -> FlowDetails
+    private let uninstall: (() async -> FlowUninstallOutcome)?
+    private var details: FlowDetails?
+    private var loadFailed = false
+    private var uninstalling = false
+    private var outcome: FlowUninstallOutcome?
+    private var manifestOpen = false
+    private var read: Task<Void, Never>?
+    private var readAgain: Task<Void, Never>?
+    private var lastRead: ContinuousClock.Instant?
+    /// The newest description of the flow, from its details or from a list,
+    /// and the ledger's moment when it was asked for.
+    private var latest: (flow: FlowSummary, asked: Int)?
+    private var seenRow: FlowSummary?
+    /// What the details were last read again for, so one change starts one read.
+    private var readFor: DetailsStamp?
+    private var openingKey: Task<Void, Never>?
+    private weak var keyForm: CatalogKeyPage?
+    private var keyStatusMissing = false
+    private var withdrawnNeed: FlowKeyNeed?
+    private var keyNotice: String?
+    var keyRoute: FlowKeyRoute?
+    /// The model's side of the buttons. Without it, as in fixtures, the page
+    /// can only uninstall.
+    var controls: FlowControls? { didSet { seenRow = controls?.row() } }
+    var onDismiss: (() -> Void)?
+    var configurationTarget: ((FlowSummary) -> (ConfigurationClient, ConfigurationModel.Agent)?)?
+
+    init(flow: FlowSummary, audience: String, computerName: String? = nil, showsComputer: Bool = true,
+         ownerName: String? = nil, agentName: @escaping (String) -> String? = { _ in nil },
+         creature: @escaping (String) -> UIImage? = { _ in nil },
+         template: FlowTemplate? = nil, personaName: @escaping (String) -> String = { $0 },
+         zoneID: @escaping () -> String? = { nil }, showsClose: Bool = false,
+         loadDetails: @escaping () async throws -> FlowDetails, uninstall: (() async -> FlowUninstallOutcome)?,
+         clock: MenuPageClock = MenuPageClock()) {
+        self.flow = flow
+        self.audience = audience
+        self.computerName = computerName
+        self.showsComputer = showsComputer
+        self.ownerName = ownerName
+        self.agentName = agentName
+        self.creature = creature
+        self.template = template
+        self.personaName = personaName
+        self.zoneID = zoneID
+        self.showsClose = showsClose
+        self.loadDetails = loadDetails
+        self.uninstall = uninstall
+        super.init(clock: clock, cadence: .minuteBoundary)
+    }
+
+    required init?(coder: NSCoder) { nil }
+    override var sides: CGFloat { 20 }
+    override var topPadding: CGFloat { 28 }
+    override var bottomPadding: CGFloat { 40 }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        scroll.rowGap = 24
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        load()
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        read?.cancel()
+        read = nil
+        readAgain?.cancel()
+        readAgain = nil
+        openingKey?.cancel()
+        openingKey = nil
+        guard isBeingDismissed || presentingViewController == nil else { return }
+        controls?.forgetNotice()
+        let callback = onDismiss
+        onDismiss = nil
+        callback?()
+    }
+
+    private var summary: FlowSummary {
+        let (flow, asked) = latest ?? (flow, 0)
+        return controls?.corrected(flow, asked: asked) ?? flow
+    }
+    private var underway: FlowAction? { uninstalling ? .uninstall : controls?.underway }
+    private var offered: [FlowAction] {
+        guard !isRemoved else { return [] }
+        // An older computer doesn't say what it allows, and would put a persona's flow back.
+        if summary.allowedActions == nil, summary.persona != nil { return [] }
+        let offered = controls?.offered(summary) ?? [.uninstall]
+        return uninstall == nil ? offered.filter { $0 != .uninstall } : offered
+    }
+    /// Pause or Resume, then Uninstall. A list can already show the new state
+    /// while the answer is still awaited; the button that was tapped stays
+    /// until then.
+    private var shownButtons: [FlowAction] {
+        let change = [underway, offered.first].compactMap { $0 }.first { $0 != .uninstall }
+        return [change].compactMap { $0 } + offered.filter { $0 == .uninstall }
+    }
+    private var visibleKeyNeeds: [FlowKeyNeed] {
+        guard let route = keyRoute, !isRemoved, !keyStatusMissing else { return [] }
+        return summary.keyNeeds.filter { withdrawnNeed?.matches($0) != true || !route.namesVault($0.vault) }
+    }
+    private var isRemoved: Bool { outcome?.changedTheList == true || summary.state == FlowState.removed }
+    /// Which rows need new details: a finished run, another version or another state.
+    private struct DetailsStamp: Equatable {
+        let state: String
+        let version: Int?
+        let lastRun: FlowLastRun?
+
+        init(_ flow: FlowSummary) { (state, version, lastRun) = (flow.state, flow.version, flow.lastRun) }
+    }
+
+    /// Runs whenever the model's lists change, since drawing the page reads them.
+    override func refresh() {
+        followRow()
+        super.refresh()
+    }
+
+    private func followRow() {
+        guard let controls else { return }
+        if let row = controls.row(), row != seenRow {
+            seenRow = row
+            latest = (row, controls.moment)
+        }
+        let stamp = DetailsStamp(summary)
+        guard let details, stamp != DetailsStamp(details.flow), stamp != readFor, readAgain == nil,
+              viewIfLoaded?.window != nil else { return }
+        readFor = stamp
+        readAgain = Task { [weak self] in
+            // A flow that runs all the time must not have its details read all the time.
+            if let last = self?.lastRead { try? await Task.sleep(until: last + .seconds(3)) }
+            await self?.read?.value
+            guard !Task.isCancelled else { return }
+            self?.readAgain = nil
+            self?.load()
+        }
+    }
+
+    private var dates: FlowDateText { FlowDateText(now: now, zoneID: zoneID()) }
+    /// The Fonso the audience names. The audience was worded from the flow the page opened with.
+    private var audienceAgent: String? {
+        audience == FlowPresentation.thisAgent ? nil : FlowPresentation.agentReached(flow)
+    }
+    private var displayName: String { FlowPresentation.name(summary, template: template, dates: dates) }
+
+    override func renderToken() -> MenuRenderToken {
+        let times = (details?.runs.compactMap { $0.endedAtMs ?? $0.admittedAtMs } ?? [])
+            + (details?.installs.compactMap { $0.decidedAtMs ?? $0.requestedAtMs } ?? [])
+        // A creature can arrive after the page opened, so it counts as a change to redraw for.
+        let named = [audienceAgent, summary.owner, summary.madeBy?.agentID] + (details?.installs.map(\.requestedBy) ?? [])
+        return MenuRenderToken(RenderToken(summary: summary, details: details, buttons: shownButtons, underway: underway,
+            switchNotice: controls?.notice, keyNotice: keyNotice, keyNeedsVisible: visibleKeyNeeds,
+            keyBindingIsLive: keyRoute?.bindingIsLive == true, loadFailed: loadFailed,
+            outcome: outcome?.message(computerName: computerName), manifestOpen: manifestOpen,
+            ages: times.map { FlowPresentation.age(of: $0, now: now) }, zone: zoneID(), minute: floor(now.timeIntervalSince1970 / 60),
+            creatures: named.map { $0.flatMap(creature).map(ObjectIdentifier.init) }))
+    }
+
+    override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
+        let layout = FlowBrowserLayout(width: width, category: category)
+        var sections = [header(layout), facts(layout)]
+        if summary.waitingOn != "keys", let keys = keyRows(layout) { sections.append(keys) }
+        if let persona = summary.persona, let (client, target) = configurationTarget?(summary) {
+            let title = "Open \(target.name)’s flow settings"
+            let link = MenuBox.text(title, layout.bodyFont, PaperPalette.info, width: width)
+            let padding = max(0, (44 - link.size.height) / 2)
+            sections.append(link.inset(top: padding, bottom: padding, width: width).action(title) { [weak self] in
+                self?.openConfiguration(client, target: target, persona: persona)
+            })
+        } else if let persona = summary.persona {
+            let module = ModuleNames.name(for: persona.module ?? "prefrontal")
+            sections.append(layout.note("\(module) puts this flow back if it's removed."))
+        }
+        if let changes = details?.changes { sections.append(authorText("WHAT CHANGED", changes, width)) }
+        if let explanation = details?.explanation { sections.append(authorText("WHAT IT DOES", explanation, width)) }
+        sections.append(runs(width))
+        if let installs = details?.installs, !installs.isEmpty {
+            sections.append(.column([section("INSTALLS", width),
+                FlowRow.card(installs.map { installRow($0, width) }, width: width, radius: 20, dividerInset: 0)], gap: 10))
+        }
+        if let text = details?.manifestText { sections.append(manifest(text, width)) }
+        if let buttons = buttons(width) { sections.append(buttons) }
+        return sections
+    }
+
+    private func openConfiguration(_ client: ConfigurationClient, target: ConfigurationModel.Agent, persona: FlowPersona) {
+        let currentTarget = { [weak self] in self.flatMap { $0.configurationTarget?($0.summary) } }
+        guard presentedViewController == nil, ConfigurationModel.TargetBinding(client, target).matches(currentTarget()) else { return }
+        var target = target
+        target.persona = persona.title
+        ConfigurationPage.open(.init(client: client, agent: target, currentTarget: currentTarget),
+                               from: self, initialTab: .flows, flowZoneID: zoneID)
+    }
+
+    private func header(_ layout: FlowBrowserLayout) -> MenuBox {
+        let width = layout.width
+        let value = summary
+        let font = layout.font(22, .title2, weight: .semibold, rounded: true)
+        let title = MenuBox.text(displayName, font, PaperPalette.ink, width: width - (showsClose ? 48 : 0))
+        let tone = if value.persona?.off == true { PaperPalette.inkFaint }
+            else if FlowPresentation.isWaiting(value) { PaperPalette.amber }
+            else { FlowPresentation.tone(value.state).color }
+        let state = AgentNameLine.write(agentName: agentName) { names in
+            FlowPresentation.cardStatus(value, audience: names.mark(audience, as: audienceAgent), agentName: names.name)
+        }
+        let status = MenuBox.line([.dot(6, color: tone), layout.meta(state, width: width - 13, creature: creature)], gap: 7)
+        let idFont = UIFont.monospacedSystemFont(ofSize: layout.metaFont.pointSize, weight: .regular)
+        let identifier = MenuBox.text(value.flowId, idFont, PaperPalette.inkSoft, width: width, selectable: true)
+        let headline: MenuBox
+        if showsClose {
+            let close = MenuBox.icon("xmark", size: 12, weight: .semibold, color: PaperPalette.inkSoft)
+                .inset(top: 15, bottom: 15, width: 44, centered: true).action("Close") { [weak self] in
+                    self?.dismiss(animated: true)
+                }
+            headline = .positioned([(title, .zero), (close, CGPoint(x: width - 44, y: 0))],
+                                    width: width, height: max(title.size.height, close.size.height))
+        } else {
+            headline = title
+        }
+        var items = [headline, identifier, status]
+        if value.waitingOn == "keys", let keys = keyRows(layout) { items.append(keys) }
+        if let hold = value.installHold {
+            items.append(.text(FlowPresentation.holdDetail(hold, computerName: computerName), FlowRow.meta, PaperPalette.inkSoft, width: width))
+        }
+        if let purpose = FlowRow.trimmed(FlowPresentation.purposeBelowTitle(value)) {
+            items.append(.text(purpose, layout.bodyFont, PaperPalette.inkSoft, width: width).inset(top: 2))
+        }
+        return .column(items, gap: 8)
+    }
+
+    private func facts(_ layout: FlowBrowserLayout) -> MenuBox {
+        var facts: [(String, [AgentNameLine])] = []
+        let (summary, ownerName, agentName) = (summary, ownerName, agentName)
+        let named: (String) -> String? = { $0 == summary.owner ? ownerName ?? agentName($0) : agentName($0) }
+        if let origin = AgentNameLine.writeIfAny(agentName: named, { names in
+            FlowPresentation.cameFrom(summary, template: template, personaName: personaName, agentName: names.name,
+                                      installs: details?.installs ?? [], dates: dates)
+        }) { facts.append(("Came from", [origin])) }
+        facts.append(("Reaches", [AgentNameLine(name: audience, agentID: audienceAgent)]))
+        if let trigger = FlowPresentation.scheduleText(summary, dates: dates) {
+            facts.append((summary.when?.singleTime != nil ? "Fires" : "Runs on", [AgentNameLine(trigger)]))
+        }
+        if let stop = FlowPresentation.stopText(summary) { facts.append(("Stops", [AgentNameLine(stop)])) }
+        if let computerName, showsComputer { facts.append(("Computer", [AgentNameLine(computerName)])) }
+        if isRemoved {
+            if let version = summary.version { facts.append(("Version", [AgentNameLine("\(version)")])) }
+            return layout.facts(facts, creature: creature)
+        }
+        return layout.facts(facts, currentVersion: FlowPresentation.currentVersion(summary),
+                            update: FlowPresentation.updateNotice(summary), creature: creature)
+    }
+
+    private func authorText(_ title: String, _ text: String, _ width: CGFloat) -> MenuBox {
+        // Author-provided text is literal, including punctuation that looks like markup.
+        let body = MenuBox.text(text, PaperText.font(15), PaperPalette.ink, width: width - 28, selectable: true)
+            .inset(x: 14, top: 14, bottom: 14, width: width).card(.warm(radius: 18))
+        return .column([section(title, width), body], gap: 8)
+    }
+}
+
+private extension FlowSheet {
+    func keyRows(_ layout: FlowBrowserLayout) -> MenuBox? {
+        guard let route = keyRoute else { return nil }
+        var boxes: [MenuBox] = []
+        if let keyNotice { boxes.append(layout.note(keyNotice)) }
+        let bindingIsLive = route.bindingIsLive
+        let rows = visibleKeyNeeds.map { need in
+            let open: (() -> Void)? = bindingIsLive && route.namesVault(need.vault) ? { [weak self] in self?.openKey(need) } : nil
+            return layout.keyNeed(need, computer: route.displayName, open: open)
+        }
+        if !rows.isEmpty {
+            boxes.append(.section("Key needed", width: layout.width, category: layout.category, scales: true, header: true))
+            boxes.append(FlowRow.card(rows, width: layout.width, radius: 18, dividerInset: 14))
+        }
+        return boxes.isEmpty ? nil : .column(boxes, gap: 8, width: layout.width)
+    }
+
+    func canOpenKey(_ need: FlowKeyNeed, on route: FlowKeyRoute) -> Bool {
+        route.bindingIsLive && route.namesVault(need.vault)
+            && visibleKeyNeeds.contains { $0.matches(need) && route.namesVault($0.vault) }
+    }
+
+    func openKey(_ need: FlowKeyNeed) {
+        guard let route = keyRoute, openingKey == nil, view.window != nil, presentedViewController == nil,
+              canOpenKey(need, on: route) else { return }
+        openingKey = Task { [weak self, clock] in
+            let provider: CatalogSignIns.Provider?
+            let failure: CatalogKeySave.Failure?
+            let milliseconds = Int64(clock.now().timeIntervalSince1970 * 1000)
+            if FlowKeyDeposits.current(on: route)?.deposit(for: need, at: milliseconds) != nil {
+                // An unsettled save opens as itself, even when the computer can't be reached.
+                provider = nil
+                failure = nil
+            } else {
+                do { provider = try await route.provider(need.provider); failure = nil }
+                catch { provider = nil; failure = FlowKeySave.isTransport(error) ? .connectionUnavailable : .setupRequired }
+            }
+            guard !Task.isCancelled, let self else { return }
+            openingKey = nil
+            guard view.window != nil, presentedViewController == nil, canOpenKey(need, on: route) else { return }
+            keyNotice = nil
+            refresh()
+            let save = FlowKeySave(route: route, need: need, provider: provider, originName: displayName, failure: failure,
+                changed: { [weak self] in self?.keyRequestChanged(need) }, saved: { [weak self] in self?.reloadKeyStatus() })
+            let page = CatalogKeyPage(flow: save)
+            let navigation = UINavigationController(rootViewController: page)
+            navigation.setNavigationBarHidden(true, animated: false)
+            PaperSheetStyle.apply(to: navigation, detents: [.large()])
+            keyForm = page
+            present(navigation, animated: true)
+        }
+    }
+
+    func keyRequestChanged(_ need: FlowKeyNeed) {
+        let message = "This key request changed. Check the flow again."
+        withdrawnNeed = need
+        keyNotice = message
+        refresh()
+        let navigation = keyForm?.navigationController
+        keyForm?.hide()
+        keyForm = nil
+        navigation?.dismiss(animated: true) { UIAccessibility.post(notification: .announcement, argument: message) }
+        reloadKeyStatus()
+    }
+
+    func reloadKeyStatus() {
+        read?.cancel()
+        read = nil
+        load()
+    }
+
+    func section(_ title: String, _ width: CGFloat) -> MenuBox {
+        MenuBox.section(title, width: width - 4).inset(x: 2)
+    }
+
+    func note(_ text: String, _ width: CGFloat) -> MenuBox {
+        .text(text, PaperText.font(14), PaperPalette.inkSoft, width: width - 4).inset(x: 2)
+    }
+
+    func runs(_ width: CGFloat) -> MenuBox {
+        var rows = [section("RECENT RUNS", width)]
+        if let details {
+            rows.append(details.runs.isEmpty ? note("No runs yet.", width) :
+                FlowRow.card(details.runs.map { runRow($0, width) }, width: width, radius: 20, dividerInset: 0))
+        } else if loadFailed {
+            let retry = MenuBox.text("Try again", PaperText.font(15, weight: .semibold, design: .rounded), PaperPalette.ink, width: width)
+                .action("Try again") { [weak self] in self?.load() }
+            rows.append(.column([note("The flow's details could not be read.", width), retry], gap: 8))
+        } else {
+            rows.append(MenuBox.line([.spinner(), .text("Reading the flow…", FlowRow.meta, PaperPalette.inkSoft, width: width - 30)], gap: 8).inset(x: 2))
+        }
+        return .column(rows, gap: 10)
+    }
+
+    func runRow(_ run: FlowRun, _ width: CGFloat) -> MenuBox {
+        let visibleWidth = width - 32
+        let label = run.outcome.map(FlowPresentation.runOutcomeLabel) ?? "Running"
+        let age = (run.endedAtMs ?? run.admittedAtMs).map { FlowPresentation.age(of: $0, now: now) }
+        let tint: UIColor = switch run.outcome {
+        case "succeeded": PaperPalette.moss
+        case "failed", "needs_reconcile": PaperPalette.brick
+        case nil: PaperPalette.amber
+        default: PaperPalette.inkSoft
+        }
+        let left = MenuBox.text(label, PaperText.font(15, weight: .semibold, design: .rounded), tint, width: visibleWidth)
+        var pieces = [heading(left, age: age, width: visibleWidth)]
+        var copy = [label, age].compactMap { $0 }
+        if let trigger = FlowRow.trimmed(run.trigger) {
+            pieces.append(.text(trigger, PaperText.font(12, design: .monospaced), PaperPalette.inkSoft, width: visibleWidth, lines: 1))
+            copy.append(trigger)
+        }
+        if let error = FlowPresentation.runError(run.error) {
+            pieces.append(.text(error, PaperText.font(13), run.outcome == "failed" ? PaperPalette.brick : PaperPalette.inkSoft,
+                                width: visibleWidth, lines: 3))
+            copy.append(error)
+        }
+        return MenuBox.column(pieces, gap: 4).inset(x: 16, top: 12, bottom: 12, width: width).combined(copy.joined(separator: ", "))
+    }
+
+    func installRow(_ install: FlowInstall, _ width: CGFloat) -> MenuBox {
+        let visibleWidth = width - 32
+        let version = "Version \(install.version)"
+        let state = FlowPresentation.installStateLabel(install)
+        let age = (install.decidedAtMs ?? install.requestedAtMs).map { FlowPresentation.age(of: $0, now: now) }
+        let left = MenuBox.line([.text(version, PaperText.font(15, weight: .semibold, design: .rounded), PaperPalette.ink, width: visibleWidth),
+            .text("·", PaperText.font(17), PaperPalette.inkFaint, width: 16),
+            .text(state, PaperText.font(14), PaperPalette.inkSoft, width: visibleWidth - 100)], gap: 6)
+        var pieces = [heading(left, age: age, width: visibleWidth)]
+        var copy = [version, "·", state, age].compactMap { $0 }
+        if let line = AgentNameLine.writeIfAny(agentName: agentName, { names in
+            FlowPresentation.installLine(install, requestedBy: FlowPresentation.requester(install.requestedBy, agentName: names.name))
+        }) {
+            // This row's text keeps its size at every text size, so the creature does too.
+            pieces.append(.text(line, PaperText.font(13), PaperPalette.inkSoft, width: visibleWidth,
+                                side: InlineCreature.side, creature: creature))
+            copy.append(line.text)
+        }
+        return MenuBox.column(pieces, gap: 4).inset(x: 16, top: 12, bottom: 12, width: width).combined(copy.joined(separator: ", "))
+    }
+
+    func heading(_ leading: MenuBox, age: String?, width: CGFloat) -> MenuBox {
+        guard let age else { return leading }
+        let ageBox = MenuBox.text(age, FlowRow.meta, PaperPalette.inkFaint, width: width)
+        let height = max(leading.size.height, ageBox.size.height)
+        return .positioned([(leading, CGPoint(x: 0, y: (height - leading.size.height) / 2)),
+            (ageBox, CGPoint(x: width - ageBox.size.width, y: (height - ageBox.size.height) / 2))], width: width, height: height)
+    }
+
+    func manifest(_ text: String, _ width: CGFloat) -> MenuBox {
+        let inside = width - 32
+        let layout = FlowBrowserLayout(width: width, category: traitCollection.preferredContentSizeCategory)
+        let title = MenuBox.text("Manifest", layout.font(15, .headline, weight: .semibold, rounded: true), PaperPalette.ink, width: inside - 28)
+        let icon = MenuBox.icon(manifestOpen ? "chevron.down" : "chevron.right", size: 12, weight: .semibold)
+        let line = MenuBox.line([title, icon], gap: 8)
+        let padding = max(0, (26 - line.size.height) / 2)
+        let header = line.inset(top: padding, bottom: padding, width: inside)
+            .action("Manifest") { [weak self] in
+                guard let self else { return }
+                manifestOpen.toggle()
+                refresh()
+            }
+        var rows = [header]
+        if manifestOpen {
+            let font = PaperText.font(12, design: .monospaced)
+            let longest = text.split(separator: "\n").map { (String($0) as NSString).size(withAttributes: [.font: font]).width }.max() ?? inside
+            let prose = MenuBox.text(text, font, PaperPalette.ink, width: max(inside, PaperText.drawingWidth(longest)), selectable: true)
+            rows.append(MenuBox(size: CGSize(width: inside, height: prose.size.height + 16)) {
+                let scroll = UIScrollView()
+                scroll.showsHorizontalScrollIndicator = false
+                let view = prose.make()
+                view.frame = CGRect(origin: CGPoint(x: 0, y: 8), size: prose.size)
+                scroll.addSubview(view)
+                scroll.contentSize = CGSize(width: prose.size.width, height: prose.size.height + 16)
+                return scroll
+            })
+        }
+        return .column(rows, gap: 0).inset(x: 16, top: 8, bottom: 8, width: width).card(.warm(radius: 20))
+    }
+
+    /// Each button with its line. While one of them is under way, none can be tapped.
+    func buttons(_ width: CGFloat) -> MenuBox? {
+        let shown = shownButtons
+        var rows = shown.map { action in
+            let button = button(action, width)
+            guard let note = action.note else { return button }
+            // VoiceOver reads the line with its button, so it is no element of its own.
+            let line = MenuBox.text(note, PaperText.font(13), PaperPalette.inkSoft, width: width - 4)
+            let silent = MenuBox(size: line.size) {
+                let view = line.make()
+                view.isAccessibilityElement = false
+                return view
+            }
+            return .column([button, silent.inset(x: 2, bottom: 6)], gap: 8)
+        }
+        if let notice = controls?.notice {
+            let text = MenuBox.text(notice.message(computerName: computerName), PaperText.font(14), PaperPalette.brick, width: width - 4)
+            // It is about Pause or Resume, which stand first.
+            rows.insert(text.inset(x: 2, bottom: 6), at: shown.first.map { $0 == .uninstall ? 0 : 1 } ?? 0)
+        }
+        if let outcome {
+            rows.append(MenuBox.text(outcome.message(computerName: computerName), PaperText.font(14),
+                outcome.changedTheList ? PaperPalette.inkSoft : PaperPalette.brick, width: width - 4).inset(x: 2))
+        }
+        return rows.isEmpty ? nil : .column(rows, gap: 10)
+    }
+
+    func button(_ action: FlowAction, _ width: CGFloat) -> MenuBox {
+        let isUnderway = underway == action
+        let title = isUnderway ? action.underwayTitle : action.title
+        let label = MenuBox.text(title, PaperText.font(16, weight: .semibold, design: .rounded),
+                                 action == .uninstall ? PaperPalette.brick : PaperPalette.ink, width: width - 44)
+        let content = isUnderway ? MenuBox.line([.spinner(), label], gap: 8) : label
+        let button = content.inset(top: 13, bottom: 13, width: width, centered: true).card(.warm(radius: 16))
+            .action(title, enabled: underway == nil) { [weak self] in
+                if action == .uninstall { self?.confirmUninstall() } else { self?.change(action) }
+            }
+        return MenuBox(size: button.size) {
+            let view = button.make()
+            view.accessibilityHint = action.note
+            return view
+        }
+    }
+
+    func change(_ action: FlowAction) {
+        guard let controls, underway == nil else { return }
+        outcome = nil
+        // The button that VoiceOver was on is drawn anew, so what it says now is spoken.
+        UIAccessibility.post(notification: .announcement, argument: action.underwayTitle)
+        Task { await controls.change(action) }
+    }
+
+    func load() {
+        guard read == nil else { return }
+        loadFailed = false
+        refresh()
+        let loadDetails = loadDetails
+        let keyRoute = keyRoute
+        let clock = clock
+        let asked = controls?.moment ?? 0
+        let rowWhenAsked = seenRow
+        lastRead = .now
+        read = Task { [weak self] in
+            do {
+                let result: FlowDetails?
+                if let keyRoute {
+                    result = try await keyRoute.read()
+                    let milliseconds = Int64(clock.now().timeIntervalSince1970 * 1000)
+                    FlowKeyDeposits.current(on: keyRoute)?.receive(result, on: keyRoute, at: milliseconds)
+                } else {
+                    result = try await loadDetails()
+                }
+                guard !Task.isCancelled else { return }
+                if let self, let result {
+                    details = result
+                    // A row that came meanwhile is the newer one.
+                    if seenRow == rowWhenAsked { latest = (result.flow, asked) }
+                }
+                self?.keyStatusMissing = result == nil
+            } catch is CancellationError {
+            } catch {
+                if !Task.isCancelled { self?.loadFailed = true }
+            }
+            guard !Task.isCancelled else { return }
+            self?.read = nil
+            self?.refresh()
+        }
+    }
+
+    func confirmUninstall() {
+        guard presentedViewController == nil, underway == nil, offered.contains(.uninstall) else { return }
+        let confirmation = PaperConfirmationController(Self.uninstallPrompt(title: displayName, computerName: computerName, isGlobal: summary.audience?.kind == FlowAudience.global), regularForm: Self.confirmationForm) { [weak self] in
+            self?.runUninstall()
+        }
+        confirmation.present(from: self)
+    }
+
+    func runUninstall() {
+        guard let uninstall, underway == nil, offered.contains(.uninstall) else { return }
+        uninstalling = true
+        refresh()
+        Task { [weak self] in
+            let result = await uninstall()
+            self?.outcome = result
+            self?.uninstalling = false
+            self?.refresh()
+        }
+    }
+}
+
+extension FlowSheet {
+    static func uninstallPrompt(title: String, computerName: String?, isGlobal: Bool = false) -> PaperConfirmationContent.Prompt {
+        let message = isGlobal
+            ? "It stops for every Fonso on \(computerName ?? HiringWords.unnamedComputer). Its history stays."
+            : "It stops running on \(computerName ?? "the computer"). Its history stays."
+        return .init(title: "Uninstall \u{201C}\(title)\u{201D}?",
+            message: message, confirmTitle: "Uninstall")
+    }
+
+    static func date(_ epochMs: Int64) -> String {
+        Date(timeIntervalSince1970: Double(epochMs) / 1_000).formatted(date: .abbreviated, time: .shortened)
+    }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.33333333333333,
+        80.66666666666666
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        152
+      ],
+      [
+        194.66666666666666,
+        104.66666666666663
+      ]
+    ],
+    "label" : "Compare the codes",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        268.66666666666663
+      ],
+      [
+        287.66666666666663,
+        86
+      ]
+    ],
+    "label" : "Studio · confirmed on Workshop",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        366.66666666666663
+      ],
+      [
+        338,
+        86.33333333333337
+      ]
+    ],
+    "label" : "1 2 3, 4 5 6",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        465
+      ],
+      [
+        338,
+        172
+      ]
+    ],
+    "label" : "Check that Workshop shows the same code, and confirm it there.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        649
+      ],
+      [
+        338,
+        67
+      ]
+    ],
+    "label" : "The codes match",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        728
+      ],
+      [
+        338,
+        110
+      ]
+    ],
+    "label" : "The codes don't match",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

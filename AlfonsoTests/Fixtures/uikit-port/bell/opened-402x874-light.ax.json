@@ -1,0 +1,345 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158.83333333333334,
+        91.83333333333334
+      ],
+      [
+        84.33333333333334,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        342,
+        82
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        134
+      ],
+      [
+        56,
+        31.666671752929688
+      ]
+    ],
+    "label" : "All 4",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        80,
+        134
+      ],
+      [
+        100.33334350585938,
+        31.666671752929688
+      ]
+    ],
+    "label" : "Approvals 1",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        188.3333282470703,
+        134
+      ],
+      [
+        69.66667175292969,
+        31.666671752929688
+      ]
+    ],
+    "label" : "Asks 2",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        266,
+        134
+      ],
+      [
+        85.66665649414062,
+        31.666671752929688
+      ]
+    ],
+    "label" : "Notices 1",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        17,
+        189.6666717529297
+      ],
+      [
+        72.66667175292969,
+        18
+      ]
+    ],
+    "label" : "Notices",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        243.66666666666666
+      ],
+      [
+        26.33333333333333,
+        16.99999999999997
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        69.33333333333333,
+        246.33333333333331
+      ],
+      [
+        12,
+        12
+      ]
+    ],
+    "label" : "Urgent",
+    "readingOrder" : 8,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        321,
+        245.5
+      ],
+      [
+        47,
+        13.333333333333314
+      ]
+    ],
+    "label" : "Just now",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        278.66666666666663
+      ],
+      [
+        240,
+        26.33333333333337
+      ]
+    ],
+    "label" : "Release validation failed",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        323
+      ],
+      [
+        307,
+        121.66666666666663
+      ]
+    ],
+    "label" : "The release has not been published.\n\nThe payment retry needs review before work can continue. The build results are available to read.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        462.6666564941406
+      ],
+      [
+        111.66667175292969,
+        24.333343505859375
+      ]
+    ],
+    "label" : "Build results, https://builds.example.test/releases/1",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        151.6666717529297,
+        462.6666564941406
+      ],
+      [
+        141.3333282470703,
+        25
+      ]
+    ],
+    "label" : "Release notes.txt",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        505.7275390625
+      ],
+      [
+        196.66666666666666,
+        13.333333333333258
+      ]
+    ],
+    "label" : "Created Just now · Updated Just now",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        559.3333333333333
+      ],
+      [
+        334,
+        42
+      ]
+    ],
+    "label" : "Dismiss",
+    "readingOrder" : 15,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        611.3333333333333
+      ],
+      [
+        334,
+        43.66666666666674
+      ]
+    ],
+    "label" : "Mute notices like this",
+    "readingOrder" : 16,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        110.66666666666667,
+        665.0608723958333
+      ],
+      [
+        180.66666666666663,
+        14.333333333333371
+      ]
+    ],
+    "label" : "From Ada about Release checks",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        163,
+        57
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 18,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

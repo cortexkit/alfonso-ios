@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        140
+      ],
+      [
+        275.3333333333333,
+        26.333333333333314
+      ]
+    ],
+    "label" : "Request no longer available",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        202.33333333333331
+      ],
+      [
+        280.66666666666663,
+        36
+      ]
+    ],
+    "label" : "Your account no longer has this phone's request. Sign in again to send a new one.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        274.3333333333333
+      ],
+      [
+        362,
+        38
+      ]
+    ],
+    "label" : "Sign in again",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        141,
+        73.66666666666666
+      ],
+      [
+        119.66666666666669,
+        20.66666666666667
+      ]
+    ],
+    "label" : "Add this phone",
+    "readingOrder" : 3,
+    "traits" : 65536
+  }
+]

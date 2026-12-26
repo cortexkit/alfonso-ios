@@ -1,0 +1,146 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        562.5891636013985,
+        47.833333333333336
+      ],
+      [
+        54.821672797203064,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        98
+      ],
+      [
+        60,
+        29
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        153
+      ],
+      [
+        377.3333333333333,
+        35
+      ]
+    ],
+    "label" : "Team",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        401.33333333333337,
+        153
+      ],
+      [
+        377.33333333333337,
+        35
+      ]
+    ],
+    "label" : "Setup",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        780.6666666666666,
+        153
+      ],
+      [
+        377.33333333333337,
+        35
+      ]
+    ],
+    "label" : "Context",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        499.10829389095306,
+        274
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "readingOrder" : 6,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        529.1082938909531,
+        276.75
+      ],
+      [
+        152,
+        14.5
+      ]
+    ],
+    "label" : "Reading this chat's steps…",
+    "readingOrder" : 7,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.33333396911621,
+        246
+      ],
+      [
+        157.33334350585938,
+        20.333343505859375
+      ]
+    ],
+    "label" : "Couldn't be sent",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        278.33333333333337
+      ],
+      [
+        232.33333333333331,
+        38
+      ]
+    ],
+    "label" : "The connection ended before the message could be confirmed.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        328.33333333333337
+      ],
+      [
+        229.33333333333331,
+        15.666666666666629
+      ]
+    ],
+    "label" : "Sending again makes a new message.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        356
+      ],
+      [
+        108.66666666666666,
+        34.333333333333314
+      ]
+    ],
+    "label" : "Send again",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142.66666666666666,
+        356
+      ],
+      [
+        53.33333333333334,
+        34.333333333333314
+      ]
+    ],
+    "label" : "Edit",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        204,
+        356
+      ],
+      [
+        73.33333333333331,
+        34.333333333333314
+      ]
+    ],
+    "label" : "Delete",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        402.3333333333333
+      ],
+      [
+        268,
+        23.666666666666686
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

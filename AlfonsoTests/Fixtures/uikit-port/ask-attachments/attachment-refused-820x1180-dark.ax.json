@@ -1,0 +1,111 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        43.5
+      ],
+      [
+        110.5,
+        19.5
+      ]
+    ],
+    "label" : "Build report.txt",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        64
+      ],
+      [
+        76,
+        14.5
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "doc.text",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        383,
+        565
+      ],
+      [
+        54,
+        54
+      ]
+    ],
+    "label" : "File",
+    "readingOrder" : 3,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        294.5,
+        633
+      ],
+      [
+        231,
+        27.5
+      ]
+    ],
+    "label" : "Couldn't load this file",
+    "readingOrder" : 4,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        251.75,
+        667.5
+      ],
+      [
+        316.5,
+        18
+      ]
+    ],
+    "label" : "The computer doesn't share it with the phone.",
+    "readingOrder" : 5,
+    "traits" : 64
+  }
+]

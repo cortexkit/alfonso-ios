@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        51.66666666666667,
+        73.66666666666667
+      ],
+      [
+        99.00000000000001,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Harbour.mp4",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        51.66666666666667,
+        94
+      ],
+      [
+        32.66666666666667,
+        14.333333333333329
+      ]
+    ],
+    "label" : "Video",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        191,
+        458
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        141.83333333333334,
+        487.99999999999994
+      ],
+      [
+        118.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Fetching from Studio",
+    "readingOrder" : 4,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        148.7086306810379,
+        77.83333333333333
+      ],
+      [
+        104.5827386379242,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Phone added",
+    "readingOrder" : 0,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        57.66666666666666,
+        156
+      ],
+      [
+        285.33333333333337,
+        77.33333333333334
+      ]
+    ],
+    "label" : "Robin's phone is now on your account.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        269.33333333333337
+      ],
+      [
+        370,
+        67
+      ]
+    ],
+    "label" : "Continue to pairing",
+    "readingOrder" : 2,
+    "traits" : 1
+  }
+]

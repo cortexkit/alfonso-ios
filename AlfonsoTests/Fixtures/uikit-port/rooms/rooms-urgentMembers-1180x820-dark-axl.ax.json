@@ -1,0 +1,75 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        25.5,
+        726.5
+      ],
+      [
+        15,
+        16
+      ]
+    ],
+    "label" : "Notifications",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        56,
+        692.5
+      ],
+      [
+        112,
+        43
+      ]
+    ],
+    "label" : "Urgent",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1095,
+        720.5
+      ],
+      [
+        61,
+        28
+      ]
+    ],
+    "label" : "Urgent",
+    "readingOrder" : 2,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        56,
+        736.5
+      ],
+      [
+        459.5,
+        39.5
+      ]
+    ],
+    "label" : "Wakes them outside quiet hours.",
+    "readingOrder" : 3,
+    "traits" : 64
+  }
+]

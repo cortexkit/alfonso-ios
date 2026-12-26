@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        151.5
+      ],
+      [
+        780,
+        126
+      ]
+    ],
+    "label" : "This device was removed — re-add to continue.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        312.5
+      ],
+      [
+        780,
+        92
+      ]
+    ],
+    "label" : "Re-add this phone",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        86
+      ],
+      [
+        383.5,
+        62.5
+      ]
+    ],
+    "label" : "Device removed",
+    "readingOrder" : 2,
+    "traits" : 65536
+  }
+]

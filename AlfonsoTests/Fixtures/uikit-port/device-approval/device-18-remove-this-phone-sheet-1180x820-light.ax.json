@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        60
+      ],
+      [
+        390,
+        26.5
+      ]
+    ],
+    "label" : "Remove this phone from your account?",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        102.5
+      ],
+      [
+        406.5,
+        18
+      ]
+    ],
+    "label" : "It stops getting asks and notifications until it's added again.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        698
+      ],
+      [
+        1140,
+        38
+      ]
+    ],
+    "label" : "Remove this phone",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        746
+      ],
+      [
+        1140,
+        38
+      ]
+    ],
+    "label" : "Keep it",
+    "readingOrder" : 3,
+    "traits" : 1
+  }
+]

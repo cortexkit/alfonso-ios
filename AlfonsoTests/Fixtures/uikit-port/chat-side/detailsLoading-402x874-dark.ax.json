@@ -1,0 +1,146 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        80.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        173.58916360139847,
+        77.83333333333333
+      ],
+      [
+        54.821672797203064,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        128
+      ],
+      [
+        60,
+        28.666666666666657
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        182.66666666666666
+      ],
+      [
+        118,
+        35
+      ]
+    ],
+    "label" : "Team",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        182.66666666666666
+      ],
+      [
+        118,
+        35
+      ]
+    ],
+    "label" : "Setup",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        262,
+        182.66666666666666
+      ],
+      [
+        118,
+        35
+      ]
+    ],
+    "label" : "Context",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        110.10829389095306,
+        303.6666666666667
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "readingOrder" : 6,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        140.10829389095306,
+        306.5
+      ],
+      [
+        152,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Reading this chat's steps…",
+    "readingOrder" : 7,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        73.66666666666667
+      ],
+      [
+        110.66666666666666,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Build report.txt",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        94
+      ],
+      [
+        76,
+        14.333333333333329
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        187.66666666666666,
+        454.3333333333333
+      ],
+      [
+        26.666667938232422,
+        24.33333396911621
+      ]
+    ],
+    "label" : "Warning",
+    "readingOrder" : 3,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        39.666666666666686,
+        488.3333333333333
+      ],
+      [
+        322.66666666666663,
+        19.333333333333314
+      ]
+    ],
+    "label" : "This text attachment could not be decoded.",
+    "readingOrder" : 4,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "accessibilityIdentifier" : "mention-text-box",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        62
+      ],
+      [
+        370,
+        18
+      ]
+    ],
+    "label" : "Add a note",
+    "readingOrder" : 0,
+    "traits" : 0
+  }
+]

@@ -1,0 +1,291 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        70
+      ],
+      [
+        46,
+        46
+      ]
+    ],
+    "label" : "Mason",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        202,
+        75.75
+      ],
+      [
+        41.5,
+        16
+      ]
+    ],
+    "label" : "Mason",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        203,
+        99
+      ],
+      [
+        6.5,
+        8
+      ]
+    ],
+    "label" : "Pause",
+    "readingOrder" : 2,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        214.5,
+        95.75
+      ],
+      [
+        42,
+        14.5
+      ]
+    ],
+    "label" : "Paused",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        138
+      ],
+      [
+        226,
+        25.5
+      ]
+    ],
+    "label" : "Review the sync history",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        185.5
+      ],
+      [
+        892,
+        43
+      ]
+    ],
+    "label" : "Open live transcript",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        146,
+        250.5
+      ],
+      [
+        40.5,
+        14.5
+      ]
+    ],
+    "label" : "BRIEF",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        287
+      ],
+      [
+        294,
+        107.5
+      ]
+    ],
+    "label" : "Check how the sync history presents work.\n\nRead the running entry.\nInspect the model fields.\nCheck the usage rows.\nOpen the transcript.\nReview the summary.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        416.5
+      ],
+      [
+        55.5,
+        17
+      ]
+    ],
+    "label" : "Show all",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        455.5
+      ],
+      [
+        77.5,
+        14.5
+      ]
+    ],
+    "label" : "Owner review",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        146,
+        492
+      ],
+      [
+        49.5,
+        14.5
+      ]
+    ],
+    "label" : "MODEL",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        527.5
+      ],
+      [
+        864,
+        17
+      ]
+    ],
+    "label" : "Provider, OpenAI",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        567
+      ],
+      [
+        864,
+        17
+      ]
+    ],
+    "label" : "Model, GPT-6.1 Sol",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        606.5
+      ],
+      [
+        864,
+        17
+      ]
+    ],
+    "label" : "Variant, high",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        656.5
+      ],
+      [
+        82,
+        13.5
+      ]
+    ],
+    "label" : "wi_work_card",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        552,
+        37
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 15,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

@@ -1,0 +1,398 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        52
+      ],
+      [
+        57,
+        14.5
+      ]
+    ],
+    "label" : "CLAUDE",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        70.5
+      ],
+      [
+        226,
+        26.5
+      ]
+    ],
+    "label" : "reports@example.com",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        101
+      ],
+      [
+        63.5,
+        17
+      ]
+    ],
+    "label" : "Reporting",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        140
+      ],
+      [
+        104.5,
+        14.5
+      ]
+    ],
+    "label" : "SAVED RESETS",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        184.5
+      ],
+      [
+        90,
+        18
+      ]
+    ],
+    "label" : "5-hour reset",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1136,
+        187.5
+      ],
+      [
+        8,
+        14.5
+      ]
+    ],
+    "label" : "0",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37,
+        212.5
+      ],
+      [
+        310.5,
+        17
+      ]
+    ],
+    "label" : "Reset. This account's usage starts over now.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        249.5
+      ],
+      [
+        92.5,
+        18
+      ]
+    ],
+    "label" : "Weekly reset",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1136,
+        252.5
+      ],
+      [
+        8,
+        14.5
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        277.5
+      ],
+      [
+        1108,
+        48
+      ]
+    ],
+    "label" : "Use Weekly reset for this Claude account",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        345.5
+      ],
+      [
+        138.5,
+        18
+      ]
+    ],
+    "label" : "Model weekly reset",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1136,
+        348.5
+      ],
+      [
+        8,
+        14.5
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        373.5
+      ],
+      [
+        210,
+        14.5
+      ]
+    ],
+    "label" : "Resets one model's own weekly limit.",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        398
+      ],
+      [
+        1108,
+        48
+      ]
+    ],
+    "label" : "Use Model weekly reset for this Claude account",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        466
+      ],
+      [
+        144,
+        18
+      ]
+    ],
+    "label" : "Another saved reset",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1136,
+        469
+      ],
+      [
+        8,
+        14.5
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        500
+      ],
+      [
+        372.5,
+        14.5
+      ]
+    ],
+    "label" : "Each hold uses one saved reset of that kind. This can't be undone.",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        552.5
+      ],
+      [
+        63.5,
+        14.5
+      ]
+    ],
+    "label" : "READING",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        593
+      ],
+      [
+        28,
+        17
+      ]
+    ],
+    "label" : "Plan",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1122,
+        593
+      ],
+      [
+        22,
+        17
+      ]
+    ],
+    "label" : "Pro",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        622
+      ],
+      [
+        64.5,
+        17
+      ]
+    ],
+    "label" : "Computer",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1102,
+        622
+      ],
+      [
+        42,
+        17
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 21,
+    "traits" : 64
+  }
+]

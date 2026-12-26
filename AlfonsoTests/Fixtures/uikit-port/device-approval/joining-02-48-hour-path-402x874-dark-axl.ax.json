@@ -1,0 +1,164 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        140
+      ],
+      [
+        200,
+        26.333333333333314
+      ]
+    ],
+    "label" : "Waiting for approval",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        202.33333333333331
+      ],
+      [
+        318.66666666666663,
+        54
+      ]
+    ],
+    "label" : "Your account needs another of its devices to approve this phone before it can join. Approve the request on that device.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        268.3333333333333
+      ],
+      [
+        317.66666666666663,
+        18
+      ]
+    ],
+    "label" : "This phone is listed as “Vector waiting iPhone”",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        298.3333333333333
+      ],
+      [
+        39.66666666666666,
+        14.333333333333314
+      ]
+    ],
+    "label" : "CODE",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        54.83333333333334,
+        332.66666666666663
+      ],
+      [
+        292.33333333333326,
+        40.33333333333337
+      ]
+    ],
+    "label" : "3 1 3 4 , 3 6 1 1 , 3 1 6 9",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        393
+      ],
+      [
+        308.6666666666667,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Type this code on the device that approves this phone.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        39.33333206176758,
+        419.33332316080725
+      ],
+      [
+        324.6666564941406,
+        36
+      ]
+    ],
+    "label" : "If nobody approves or cancels it, this phone joins by itself at 5:46 PM.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        491.33333333333326
+      ],
+      [
+        362,
+        38
+      ]
+    ],
+    "label" : "Withdraw request",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        128.66666666666669,
+        71.33333333333334
+      ],
+      [
+        144.33333333333331,
+        25.33333333333333
+      ]
+    ],
+    "label" : "Add this phone",
+    "readingOrder" : 8,
+    "traits" : 65536
+  }
+]

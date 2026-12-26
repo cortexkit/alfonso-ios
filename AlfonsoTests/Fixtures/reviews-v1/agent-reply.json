@@ -1,0 +1,82 @@
+{
+  "reply": {
+    "arguments": {
+      "action": "reply",
+      "note": "n2",
+      "review": "<review-1>",
+      "text": "Three is the minimum we need."
+    },
+    "result": {
+      "note": {
+        "anchor": {
+          "end": 22,
+          "endLine": 5,
+          "exact": "three phases",
+          "prefix": "in ",
+          "start": 10,
+          "startLine": 3,
+          "suffix": "."
+        },
+        "attachments": [],
+        "author": {
+          "kind": "user"
+        },
+        "clientNoteId": "c2",
+        "createdAtMs": "<served-at>",
+        "id": "n2",
+        "kind": "question",
+        "reason": null,
+        "replacement": null,
+        "replies": [
+          {
+            "author": {
+              "id": "<head-agent-id>",
+              "kind": "agent"
+            },
+            "createdAtMs": "<served-at>",
+            "id": "r1",
+            "text": "Three is the minimum we need."
+          }
+        ],
+        "round": 1,
+        "severity": null,
+        "state": "open",
+        "stateAtMs": null,
+        "stateBy": null,
+        "text": "Why three?"
+      },
+      "review": "<review-1>"
+    },
+    "tool": "review"
+  },
+  "watch": {
+    "reply": {
+      "cursor": "<review-1>:2",
+      "events": [
+        {
+          "atMs": "<served-at>",
+          "body": {
+            "author": {
+              "id": "<head-agent-id>",
+              "kind": "agent"
+            },
+            "createdAtMs": "<served-at>",
+            "note": "n2",
+            "reply": "r1",
+            "text": "Three is the minimum we need."
+          },
+          "kind": "reply"
+        }
+      ],
+      "more": false,
+      "review": "<review-1>"
+    },
+    "request": {
+      "method": "review.watch",
+      "params": {
+        "cursor": "<review-1>:1",
+        "review": "<review-1>"
+      }
+    }
+  }
+}

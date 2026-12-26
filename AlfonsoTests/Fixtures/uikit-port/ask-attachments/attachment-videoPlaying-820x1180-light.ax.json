@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        43.5
+      ],
+      [
+        106.5,
+        19.5
+      ]
+    ],
+    "label" : "Build clip.mp4",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        64
+      ],
+      [
+        76,
+        14.5
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        90.5
+      ],
+      [
+        820,
+        1069.5
+      ]
+    ],
+    "label" : "Video",
+    "readingOrder" : 3,
+    "traits" : 0
+  }
+]

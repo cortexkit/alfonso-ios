@@ -1,0 +1,165 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        91.83333333333333
+      ],
+      [
+        157.66666666666666,
+        26.33333333333333
+      ]
+    ],
+    "label" : "Remove it now?",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        344,
+        86
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        142
+      ],
+      [
+        310.66666666666663,
+        18
+      ]
+    ],
+    "label" : "Retype the code below for “Office computer”.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38.666666666666686,
+        196
+      ],
+      [
+        324.66666666666663,
+        45
+      ]
+    ],
+    "label" : "8 7 7 0 , 3 7 8 5 , 4 7 9 4",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        293
+      ],
+      [
+        330,
+        30.33333333333337
+      ]
+    ],
+    "label" : "Retype the code below for “Office computer”.",
+    "readingOrder" : 4,
+    "traits" : 0,
+    "value" : "8770-3785-4794"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        357.3333333333333
+      ],
+      [
+        200,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Office computer”",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        21.33333396911621,
+        393.3333435058594
+      ],
+      [
+        354.6666564941406,
+        36
+      ]
+    ],
+    "label" : "If you didn't ask for this, cancel the request instead. Removing it stops its access right away.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        738
+      ],
+      [
+        362,
+        38
+      ]
+    ],
+    "label" : "Remove now",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        786
+      ],
+      [
+        362,
+        38
+      ]
+    ],
+    "label" : "Not now",
+    "readingOrder" : 8,
+    "traits" : 1
+  }
+]

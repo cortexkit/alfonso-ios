@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        51.66666666666667,
+        73.66666666666667
+      ],
+      [
+        99.00000000000001,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Harbour.mp4",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        51.66666666666667,
+        94
+      ],
+      [
+        32.66666666666667,
+        14.333333333333329
+      ]
+    ],
+    "label" : "Video",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        187.66666666666666,
+        416.3333333333333
+      ],
+      [
+        26.666667938232422,
+        24.33333396911621
+      ]
+    ],
+    "label" : "Warning",
+    "readingOrder" : 3,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        112,
+        450.3333333333333
+      ],
+      [
+        178,
+        19.333333333333314
+      ]
+    ],
+    "label" : "Couldn't play this video.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        107.83333333333334,
+        477.66666666666663
+      ],
+      [
+        186.3333333333333,
+        18
+      ]
+    ],
+    "label" : "The video stopped loading.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        153,
+        509.66666666666663
+      ],
+      [
+        96,
+        36
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

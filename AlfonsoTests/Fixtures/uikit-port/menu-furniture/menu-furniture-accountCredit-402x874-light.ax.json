@@ -1,0 +1,182 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        82
+      ],
+      [
+        72,
+        14.333333333333329
+      ]
+    ],
+    "label" : "DEEPSEEK",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        100.33333333333333
+      ],
+      [
+        226,
+        26.33333333333333
+      ]
+    ],
+    "label" : "reports@example.com",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        130.66666666666666
+      ],
+      [
+        63.33333333333333,
+        17
+      ]
+    ],
+    "label" : "Reporting",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        169.66666666666666
+      ],
+      [
+        52,
+        14.333333333333343
+      ]
+    ],
+    "label" : "CREDIT",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        210
+      ],
+      [
+        330,
+        35
+      ]
+    ],
+    "label" : "Purchased credit, –, Bought",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        283
+      ],
+      [
+        63.33333333333333,
+        14.333333333333371
+      ]
+    ],
+    "label" : "READING",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        323.33333333333337
+      ],
+      [
+        28,
+        17
+      ]
+    ],
+    "label" : "Plan",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        344,
+        323.33333333333337
+      ],
+      [
+        22,
+        17
+      ]
+    ],
+    "label" : "Pro",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        352.33333333333337
+      ],
+      [
+        64.33333333333333,
+        17
+      ]
+    ],
+    "label" : "Computer",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        324.3333333333333,
+        352.33333333333337
+      ],
+      [
+        41.666666666666686,
+        17
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 9,
+    "traits" : 64
+  }
+]

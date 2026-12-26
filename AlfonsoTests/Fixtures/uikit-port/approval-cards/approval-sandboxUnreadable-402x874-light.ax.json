@@ -1,0 +1,308 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        61.99999999999999,
+        77.33333333333333
+      ],
+      [
+        70.33333333333331,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Lark asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        68
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        148
+      ],
+      [
+        271,
+        54.33333333333334
+      ]
+    ],
+    "label" : "Run one command outside the sandbox?",
+    "readingOrder" : 2,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        214.33333333333334
+      ],
+      [
+        109.33333333333331,
+        18
+      ]
+    ],
+    "label" : "A worker asked.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        244.33333333333334
+      ],
+      [
+        307.3333333333333,
+        36.00000000000003
+      ]
+    ],
+    "label" : "Runs outside the standard sandbox, with full access to your logins and files.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        316.3333333333333
+      ],
+      [
+        58.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Command",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        350.66666666666663
+      ],
+      [
+        338,
+        18
+      ]
+    ],
+    "label" : "1: echo 'Mark⟨U+200B⟩down'",
+    "readingOrder" : 6,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        414.6666666666667
+      ],
+      [
+        36,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Folder",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        435
+      ],
+      [
+        148.359375,
+        17.900390625
+      ]
+    ],
+    "readingOrder" : 8,
+    "traits" : 64,
+    "value" : "/example/orchard"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        465
+      ],
+      [
+        28.33333333333333,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Shell",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        485.33333333333337
+      ],
+      [
+        139.0869140625,
+        17.900390625
+      ]
+    ],
+    "readingOrder" : 10,
+    "traits" : 64,
+    "value" : "/example/bin/sh"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        535.3333333333334
+      ],
+      [
+        219.33333333333334,
+        18
+      ]
+    ],
+    "label" : "Keeps running after you answer.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        585.3333333333334
+      ],
+      [
+        81.33333333333333,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Fonso's words",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        605.6666666666667
+      ],
+      [
+        327.6666666666667,
+        18
+      ]
+    ],
+    "label" : "Show the inventory report in the example folder.",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        19.43333333333333,
+        655.6666666666667
+      ],
+      [
+        118.33333333333334,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Expires at 09:10.",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        688.0000000000001
+      ],
+      [
+        364.6666666666667,
+        36
+      ]
+    ],
+    "label" : "This command has characters the phone can't show, so it can't be run from here.",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        742.0000000000001
+      ],
+      [
+        366,
+        42
+      ]
+    ],
+    "label" : "Don't run",
+    "readingOrder" : 16,
+    "traits" : 1
+  }
+]

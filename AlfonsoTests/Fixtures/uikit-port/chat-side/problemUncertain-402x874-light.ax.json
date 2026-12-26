@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.33333396911621,
+        309
+      ],
+      [
+        171.00001525878906,
+        20.333343505859375
+      ]
+    ],
+    "label" : "Delivery uncertain",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        341.3333333333333
+      ],
+      [
+        232.33333333333331,
+        38
+      ]
+    ],
+    "label" : "The connection ended before the message could be confirmed.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        391.3333333333333
+      ],
+      [
+        108.66666666666666,
+        34.333333333333314
+      ]
+    ],
+    "label" : "Send again",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142.66666666666666,
+        391.3333333333333
+      ],
+      [
+        73.33333333333334,
+        34.333333333333314
+      ]
+    ],
+    "label" : "Delete",
+    "readingOrder" : 3,
+    "traits" : 1
+  }
+]

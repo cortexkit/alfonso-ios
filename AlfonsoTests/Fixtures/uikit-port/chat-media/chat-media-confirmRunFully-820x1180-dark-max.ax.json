@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        652.5
+      ],
+      [
+        145.5,
+        19.5
+      ]
+    ],
+    "label" : "Run this page fully?",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        688
+      ],
+      [
+        511,
+        54
+      ]
+    ],
+    "label" : "This turns on 3D graphics, WebAssembly and faster scripts. These are the parts of the browser most often used to attack phones, so run fully only pages you trust.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        758
+      ],
+      [
+        423,
+        14.5
+      ]
+    ],
+    "label" : "The phone remembers this for this page. If the page changes, it asks again.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        792.5
+      ],
+      [
+        260,
+        93.5
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        416,
+        792.5
+      ],
+      [
+        260,
+        93.5
+      ]
+    ],
+    "label" : "Run fully",
+    "readingOrder" : 4,
+    "traits" : 1
+  }
+]

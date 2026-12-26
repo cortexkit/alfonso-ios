@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        0
+      ],
+      [
+        402,
+        874
+      ]
+    ],
+    "label" : "Sent to 4 Fonsos",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        319.3333333333333,
+        66
+      ],
+      [
+        62.666666666666686,
+        36
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  }
+]

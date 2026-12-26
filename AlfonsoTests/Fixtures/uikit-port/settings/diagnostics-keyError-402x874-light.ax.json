@@ -1,0 +1,290 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.33333333333333,
+        80.66666666666666
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        154.16666666666669,
+        77.83333333333333
+      ],
+      [
+        93.66666666666666,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Diagnostics",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        155
+      ],
+      [
+        370,
+        52
+      ]
+    ],
+    "label" : "Alfonso 1.1 (47)",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        265
+      ],
+      [
+        370,
+        63.666666666666686
+      ]
+    ],
+    "label" : "Keeps the last 30 minutes of connection attempts on this phone. No message text, secrets or addresses.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        328.66666666666663
+      ],
+      [
+        370,
+        52
+      ]
+    ],
+    "label" : "Share connection log",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        453.3333333333333
+      ],
+      [
+        51.66666666666666,
+        20.333333333333314
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        481.6666564941406
+      ],
+      [
+        245,
+        48.666656494140625
+      ]
+    ],
+    "label" : "Key, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        603.3333333333333
+      ],
+      [
+        370,
+        52
+      ]
+    ],
+    "label" : "Keychain unavailable: fixture",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        741.3333333333334
+      ],
+      [
+        370,
+        52
+      ]
+    ],
+    "label" : "Show push sealing key",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        224.66666666666669
+      ],
+      [
+        370,
+        40.333333333333314
+      ]
+    ],
+    "label" : "Connection log",
+    "readingOrder" : 9,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        398
+      ],
+      [
+        370,
+        40.333333333333314
+      ]
+    ],
+    "label" : "Computers",
+    "readingOrder" : 10,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        563
+      ],
+      [
+        370,
+        40.33333333333337
+      ]
+    ],
+    "label" : "This device's identity",
+    "readingOrder" : 11,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        655.3333333333334
+      ],
+      [
+        370,
+        45.66666666666663
+      ]
+    ],
+    "label" : "The X25519 public key paired computers pin for this phone. The private key never leaves the Keychain.",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        701
+      ],
+      [
+        370,
+        40.33333333333337
+      ]
+    ],
+    "label" : "Push sealing key",
+    "readingOrder" : 13,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        793.3333333333334
+      ],
+      [
+        370,
+        61.66666666666663
+      ]
+    ],
+    "label" : "Notifications are sealed to this key. It is registered during enrollment, so it must match what the account holds for this device.",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        855
+      ],
+      [
+        370,
+        40.33333333333337
+      ]
+    ],
+    "label" : "Account pins (dev provisioning)",
+    "readingOrder" : 15,
+    "traits" : 65600
+  }
+]

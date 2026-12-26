@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        122
+      ],
+      [
+        1115,
+        62
+      ]
+    ],
+    "label" : "Studio doesn't let other computers add phones yet. On Studio, open Computers and turn on Add phones to this computer for the computer you're at, or run ck callosum remote-pair allow <that computer> --classes phone there. Use --classes phone,app if it should keep adding desktop apps too.",
+    "readingOrder" : 1,
+    "traits" : 64
+  }
+]

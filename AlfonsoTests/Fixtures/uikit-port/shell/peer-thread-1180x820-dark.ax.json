@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        540.728546,
+        47.833333
+      ],
+      [
+        98.54290770859893,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Kite and Finch",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        534.0,
+        70.416667
+      ],
+      [
+        112.33333333333331,
+        15.666666666666671
+      ]
+    ],
+    "label" : "Their conversation",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1123.5,
+        49.5
+      ],
+      [
+        37,
+        17
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        483.25,
+        423
+      ],
+      [
+        213.5,
+        18
+      ]
+    ],
+    "label" : "Couldn’t load the conversation.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        558.5,
+        449
+      ],
+      [
+        63,
+        18
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 5,
+    "traits" : 1
+  }
+]

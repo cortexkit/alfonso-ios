@@ -1,0 +1,434 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        77.33333333333333
+      ],
+      [
+        90,
+        19.33333333333333
+      ]
+    ],
+    "label" : "From Studio",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        68
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        148
+      ],
+      [
+        184,
+        26.333333333333314
+      ]
+    ],
+    "label" : "Settings on Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37,
+        186.7275390625
+      ],
+      [
+        118.66667175292969,
+        14.333328247070312
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        241.06087239583331
+      ],
+      [
+        91.66666666666666,
+        14.333333333333343
+      ]
+    ],
+    "label" : "THE CHANGE",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        277.39420572916663
+      ],
+      [
+        122.33333333333331,
+        19.33333333333337
+      ]
+    ],
+    "label" : "Example module",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        300.7275390625
+      ],
+      [
+        140,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Project: example-project",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        319.06087239583337
+      ],
+      [
+        158.33333333333331,
+        19.333333333333314
+      ]
+    ],
+    "label" : "settings.enabled",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        342.3942057291667
+      ],
+      [
+        81.66666666666666,
+        18
+      ]
+    ],
+    "label" : "false → true",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        364.3942057291667
+      ],
+      [
+        141.33333333333331,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Default → Project setting",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        382.7733333333333
+      ],
+      [
+        189.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Applies when the module restarts",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        433.0608723958333
+      ],
+      [
+        114.66666666666666,
+        14.333333333333314
+      ]
+    ],
+    "label" : "HOW IT APPLIES",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        469.3941955566406
+      ],
+      [
+        298.3333435058594,
+        77.99996948242188
+      ]
+    ],
+    "label" : "Example module\nRestarts the module\nAll of the module's new settings take effect together.\nHeld until then: settings.enabled",
+    "readingOrder" : 12,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        563.3942057291666
+      ],
+      [
+        335.66666666666663,
+        28.66666666666663
+      ]
+    ],
+    "label" : "Afterwards, the computer applies the new module settings. Modules may start, stop or restart to match them.",
+    "readingOrder" : 13,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        628.0608723958333
+      ],
+      [
+        150.33333333333331,
+        14.333333333333371
+      ]
+    ],
+    "label" : "PROJECTS AFFECTED",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        664.3942057291666
+      ],
+      [
+        112.33333333333331,
+        18
+      ]
+    ],
+    "label" : "example-project",
+    "readingOrder" : 15,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        718.3942057291666
+      ],
+      [
+        215.33333333333331,
+        14.333333333333371
+      ]
+    ],
+    "label" : "PERMISSIONS AND PROGRAMS",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        754.7275390625
+      ],
+      [
+        216.33333333333334,
+        41.33331298828125
+      ]
+    ],
+    "label" : "Example module permissions\nread: not set → true",
+    "readingOrder" : 17,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        812.0608520507812
+      ],
+      [
+        326.3333435058594,
+        59.3333740234375
+      ]
+    ],
+    "label" : "CortexKit's own settings\nChanges. Its contents are hidden, so they can't be shown here.",
+    "readingOrder" : 18,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        887.3942260742188
+      ],
+      [
+        262.3333333333333,
+        42.6666259765625
+      ]
+    ],
+    "label" : "Example module approved program\nnone → bin/tool",
+    "readingOrder" : 19,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        966.0608723958333
+      ],
+      [
+        156,
+        14.333333333333371
+      ]
+    ],
+    "label" : "HOW MODULES START",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1002.3942260742188
+      ],
+      [
+        287,
+        63.66668701171875
+      ]
+    ],
+    "label" : "Example module, from Project setting\nbin/tool: not set → bin/tool --safe",
+    "readingOrder" : 21,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        1102.0608723958333
+      ],
+      [
+        354.66666666666663,
+        28.666666666666742
+      ]
+    ],
+    "label" : "This change can't be shown in full on this phone, so it can only be declined here.",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1140.6666666666665
+      ],
+      [
+        366,
+        42
+      ]
+    ],
+    "label" : "Decline",
+    "readingOrder" : 23,
+    "traits" : 1
+  }
+]

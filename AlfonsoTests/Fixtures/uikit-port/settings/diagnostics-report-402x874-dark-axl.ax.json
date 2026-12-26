@@ -1,0 +1,201 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.33333333333333,
+        80.66666666666666
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        154.16666666666669,
+        77.83333333333333
+      ],
+      [
+        93.66666666666666,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Diagnostics",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        27.666666666666515
+      ],
+      [
+        370,
+        126
+      ]
+    ],
+    "label" : "Live account login",
+    "readingOrder" : 2,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        168.66666666666652
+      ],
+      [
+        338,
+        40
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 0,
+    "value" : "Account signing key ID"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        238.66666666666652
+      ],
+      [
+        338,
+        40
+      ]
+    ],
+    "readingOrder" : 4,
+    "traits" : 0,
+    "value" : "Account signing pubkey (64 hex)"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        293.6666666666665
+      ],
+      [
+        370,
+        174
+      ]
+    ],
+    "label" : "Restore account key (dev recovery)",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        553
+      ],
+      [
+        370,
+        126
+      ]
+    ],
+    "label" : "Show last connection timing",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        679
+      ],
+      [
+        370,
+        126
+      ]
+    ],
+    "label" : "Test current direct connection",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        805
+      ],
+      [
+        370,
+        99.66666666666663
+      ]
+    ],
+    "label" : "127.0.0.1:4242 — connected (12ms)",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        -88.33333333333348
+      ],
+      [
+        370,
+        116
+      ]
+    ],
+    "label" : "Account pins (dev provisioning)",
+    "readingOrder" : 9,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        485
+      ],
+      [
+        370,
+        68
+      ]
+    ],
+    "label" : "Connection timing",
+    "readingOrder" : 10,
+    "traits" : 65600
+  }
+]

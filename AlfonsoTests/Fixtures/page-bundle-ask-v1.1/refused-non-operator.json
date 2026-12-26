@@ -1,0 +1,14 @@
+{
+  "reply": {
+    "code": "operator_carrier_required",
+    "message": "page.bundle requires an attested operator app route"
+  },
+  "request": {
+    "method": "page.bundle",
+    "params": {
+      "artifact": "0",
+      "ask": "ask-never-filed"
+    }
+  },
+  "tag": "page-bundle-vectors-v1.1"
+}

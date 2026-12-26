@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        90
+      ],
+      [
+        357,
+        156.66666666666666
+      ]
+    ],
+    "label" : "Forget the recorded account key?",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        260.66666666666663
+      ],
+      [
+        362,
+        258
+      ]
+    ],
+    "label" : "Do this only if you know your account's signing key was changed. This phone then trusts the key the account sends next.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        540.6666666666666
+      ],
+      [
+        362,
+        67
+      ]
+    ],
+    "label" : "Forget the key",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        617.6666666666666
+      ],
+      [
+        362,
+        67
+      ]
+    ],
+    "label" : "Keep it",
+    "readingOrder" : 3,
+    "traits" : 1
+  }
+]

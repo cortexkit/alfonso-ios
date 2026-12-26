@@ -1,0 +1,254 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        82
+      ],
+      [
+        49.33333333333333,
+        14.333333333333329
+      ]
+    ],
+    "label" : "CODEX",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        100.33333333333333
+      ],
+      [
+        226,
+        26.33333333333333
+      ]
+    ],
+    "label" : "reports@example.com",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        130.66666666666666
+      ],
+      [
+        63.33333333333333,
+        17
+      ]
+    ],
+    "label" : "Reporting",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        169.66666666666666
+      ],
+      [
+        48,
+        14.333333333333343
+      ]
+    ],
+    "label" : "LIMITS",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        210
+      ],
+      [
+        330,
+        27.666671752929688
+      ]
+    ],
+    "label" : "5 hours, Used up",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        275.66666666666663
+      ],
+      [
+        104.33333333333333,
+        14.333333333333371
+      ]
+    ],
+    "label" : "SAVED RESETS",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        316
+      ],
+      [
+        102,
+        18
+      ]
+    ],
+    "label" : "4 resets to use",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        350
+      ],
+      [
+        330,
+        48
+      ]
+    ],
+    "label" : "Reset this Codex account's usage limit now",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        408
+      ],
+      [
+        316.3333333333333,
+        28.666666666666686
+      ]
+    ],
+    "label" : "Resets this Codex account's usage limit now, using 1 of your 4 saved resets. This can't be undone.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        474.66666666666663
+      ],
+      [
+        63.33333333333333,
+        14.333333333333314
+      ]
+    ],
+    "label" : "READING",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        515
+      ],
+      [
+        28,
+        17
+      ]
+    ],
+    "label" : "Plan",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        344,
+        515
+      ],
+      [
+        22,
+        17
+      ]
+    ],
+    "label" : "Pro",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        544
+      ],
+      [
+        64.33333333333333,
+        17
+      ]
+    ],
+    "label" : "Computer",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        324.3333333333333,
+        544
+      ],
+      [
+        41.666666666666686,
+        17
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 13,
+    "traits" : 64
+  }
+]

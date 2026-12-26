@@ -1,0 +1,11 @@
+# These tests exercise the on-screen keyboard, which a connected hardware
+# keyboard suppresses. The suite runner runs them separately with it disconnected.
+-only-testing:AlfonsoTests/AskSendProgressTests/pendingQuestionKeepsTheEditorAndPageInPlace()
+-only-testing:AlfonsoTests/AskSendProgressTests/clarificationMentionsStayAboveNewReplies()
+-only-testing:AlfonsoTests/AskSendProgressTests/sentQuestionSettlesAboveTheBottomSafeArea(turns:)
+-only-testing:AlfonsoTests/AskSendProgressTests/liveRefreshKeepsTheAnswerKeyboardOpen()
+-only-testing:AlfonsoTests/ThinkingMotionHostedTests/focusedThreeLineSendHidesThePlaceholderThroughLanding()
+-only-testing:AlfonsoTests/ThinkingMotionHostedTests/aWaitingCloudClearsTheNextDraftAndItsPhoto()
+-only-testing:AlfonsoTests/FlowBrowserTests/typingSearchKeepsTheSoftwareKeyboardWhileMatchingCopiesChange()
+-only-testing:AlfonsoTests/HiringPhoneFormRenderTests/renderTyping()
+-only-testing:AlfonsoTests/CatalogKeyPageTests/keyboardKeepsTheEditorAndFooterReachable()

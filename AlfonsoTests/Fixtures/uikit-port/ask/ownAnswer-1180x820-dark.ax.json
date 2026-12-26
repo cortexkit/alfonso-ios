@@ -1,0 +1,385 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        98,
+        19.5
+      ]
+    ],
+    "label" : "A Fonso asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        24
+      ],
+      [
+        135.5,
+        27.5
+      ]
+    ],
+    "label" : "Release plan",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1096.5,
+        63.5
+      ],
+      [
+        47.5,
+        14.5
+      ]
+    ],
+    "label" : "20784d",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        118
+      ],
+      [
+        113,
+        14.5
+      ]
+    ],
+    "label" : "YOUR ANSWERS",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        160.5
+      ],
+      [
+        220.5,
+        20.5
+      ]
+    ],
+    "label" : "Which platforms ship first?",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        193
+      ],
+      [
+        1116,
+        44
+      ]
+    ],
+    "label" : "A, Recommended",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        245
+      ],
+      [
+        1116,
+        44
+      ]
+    ],
+    "label" : "B",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        297
+      ],
+      [
+        1116,
+        43.5
+      ]
+    ],
+    "label" : "Write my own",
+    "readingOrder" : 8,
+    "traits" : 9
+  },
+  {
+    "accessibilityIdentifier" : "ask-form-answer",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        42,
+        371.5
+      ],
+      [
+        1052,
+        18
+      ]
+    ],
+    "label" : "Type an answer",
+    "readingOrder" : 9,
+    "traits" : 0,
+    "value" : "Ship the web build alone"
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1094,
+        358.5
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        454.5
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1031,
+        454.5
+      ],
+      [
+        131,
+        36
+      ]
+    ],
+    "label" : "Send answers",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        512.5
+      ],
+      [
+        204.5,
+        14.5
+      ]
+    ],
+    "label" : "ASK THE FONSO A QUESTION",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-clarification-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        549
+      ],
+      [
+        1116,
+        18
+      ]
+    ],
+    "label" : "Ask for clarification",
+    "readingOrder" : 14,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        577
+      ],
+      [
+        432,
+        14.5
+      ]
+    ],
+    "label" : "This asks for more information without sending an answer or closing the ask.",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        611.5
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 16,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        971,
+        611.5
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 17,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1015,
+        615.5
+      ],
+      [
+        133,
+        36
+      ]
+    ],
+    "label" : "Send question",
+    "readingOrder" : 18,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        697.5
+      ],
+      [
+        139.5,
+        18
+      ]
+    ],
+    "label" : "Dismiss this ask",
+    "readingOrder" : 19,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        721.5
+      ],
+      [
+        471,
+        14.5
+      ]
+    ],
+    "label" : "Dismissing ends the request without an answer. Use it when the ask has gone stale.",
+    "readingOrder" : 20,
+    "traits" : 64
+  }
+]

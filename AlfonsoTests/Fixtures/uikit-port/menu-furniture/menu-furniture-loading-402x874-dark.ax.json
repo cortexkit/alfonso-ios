@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        191,
+        190
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "readingOrder" : 0,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        152,
+        222
+      ],
+      [
+        98,
+        14.333333333333343
+      ]
+    ],
+    "label" : "Reading quotas…",
+    "readingOrder" : 1,
+    "traits" : 64
+  }
+]

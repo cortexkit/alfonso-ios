@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        80,
+        80
+      ],
+      [
+        66.66666666666666,
+        33.66666666666666
+      ]
+    ],
+    "label" : "Filter",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        356,
+        82
+      ],
+      [
+        30,
+        30
+      ]
+    ],
+    "label" : "Close filter",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        88,
+        151.66666666666666
+      ],
+      [
+        105.66666666666669,
+        23
+      ]
+    ],
+    "label" : "All 0 Fonsos",
+    "readingOrder" : 2,
+    "traits" : 64
+  }
+]

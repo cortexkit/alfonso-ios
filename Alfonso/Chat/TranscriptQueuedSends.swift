@@ -1,0 +1,152 @@
+import Foundation
+
+/// Live acceptance receipts, not part of the saved conversation. The producer owns
+/// the state and reason vocabulary; a newer value must not stop transcript decoding.
+struct TranscriptQueuedSend: Decodable, Equatable, Sendable {
+    struct Held: Decodable, Equatable, Sendable {
+        let sinceMs: Int64
+        let untilMs: Int64
+    }
+
+    let clientMessageId: String
+    let acceptedAtMs: Int64
+    let state: String
+    var reason: String?
+    var endedAtMs: Int64?
+    var runnerCode: String?
+    var retryAfterMs: Int64?
+    var cause: String?
+    var held: Held?
+    var awaits: Wait?
+
+    /// A damaged explanation must not discard the acceptance receipt or
+    /// the other messages on the same watch notice.
+    struct Wait: Decodable, Equatable, Sendable {
+        /// What the runner waits for, where this app has words for it.
+        enum Reason: String { case restart = "runner_restart", vault = "credential_vault_unavailable" }
+        let reason: Reason?
+
+        init(from decoder: Decoder) throws {
+            let wait = try? TranscriptLastRun.Awaits(from: decoder)
+            reason = wait?.party == "runner" ? wait?.reason.flatMap(Reason.init) : nil
+        }
+    }
+
+    var hostRefusal: SendProblem? {
+        guard state == "unsent", reason == "host_refused" else { return nil }
+        return .hostRefused(cause: cause,
+            since: Date(timeIntervalSince1970: Double(endedAtMs ?? acceptedAtMs) / 1000))
+    }
+
+    func accountRetryAt(attempt: Int = 0) -> Date? {
+        guard state == "unsent", reason != "host_refused", let endedAtMs,
+              runnerCode == "account_limit_exhausted" || runnerCode == "account_selection_refused"
+                || runnerCode == "concurrency_full" else { return nil }
+        // Never sooner than 30 s, as for a direct send's account wait: a runner
+        // that names no real wait must not turn a refusal into a resend loop.
+        let delay = retryAfterMs.map { max(30, Double($0) / 1000) }
+            ?? min(900, 60 * pow(2, Double(min(attempt, 4))))
+        return Date(timeIntervalSince1970: Double(endedAtMs) / 1000 + delay)
+    }
+
+    func accountProblem(attempt: Int = 0) -> SendProblem? {
+        guard let retryAt = accountRetryAt(attempt: attempt), let endedAtMs, let runnerCode else { return nil }
+        return .accountWait(code: runnerCode, retryAt: retryAt,
+                            since: Date(timeIntervalSince1970: Double(endedAtMs) / 1000))
+    }
+}
+
+struct TranscriptQueuedSends: Equatable, Sendable {
+    var entries: [TranscriptQueuedSend] = []
+    var truncated = false
+
+    /// The service that holds the keys of the Fonso's computer, without which
+    /// the runner can't sign in to a model.
+    static func vault(of computerName: String?) -> String { "Credential Vault on \(computerName ?? "the computer")" }
+
+    static func decode(_ object: [String: Any]) -> Self {
+        let entries = (object["queuedSends"] as? [[String: Any]] ?? []).compactMap { raw in
+            guard let data = try? JSONSerialization.data(withJSONObject: raw) else { return nil as TranscriptQueuedSend? }
+            return try? JSONDecoder().decode(TranscriptQueuedSend.self, from: data)
+        }
+        return Self(entries: entries, truncated: object["queuedSendsTruncated"] as? Bool ?? false)
+    }
+
+    func presentation(for id: String, agentName: String, computerName: String? = nil, storedIDs: Set<String>, retried: Set<String>, attempt: Int = 0) -> HeldSendPresentation? {
+        guard !storedIDs.contains(id), let entry = entries.first(where: { $0.clientMessageId == id }) else { return nil }
+        switch entry.state {
+        case "queued":
+            // The same receipt stays queued after the wait. Only the latest
+            // reply can say whether the runner is still waiting.
+            switch entry.awaits?.reason {
+            case .restart:
+                return .init(text: "The runner is restarting. Your message will start when it’s ready.",
+                             canSendAgain: false, stillGoes: true)
+            case .vault:
+                return .init(text: "The \(Self.vault(of: computerName)) can’t be reached right now. Your message will start when it’s back.",
+                             canSendAgain: false, stillGoes: true)
+            case nil: return entry.held == nil ? nil : .sending
+            }
+        case "unknown": return .init(text: "May not have arrived", canSendAgain: false)
+        case "unsent":
+            if let problem = entry.hostRefusal { return .hostRefused(problem) }
+            if let problem = entry.accountProblem(attempt: attempt) {
+                return .init(text: "\(problem.title)\n\(problem.explanation)", canSendAgain: false, problem: problem,
+                             stillGoes: true)
+            }
+            let modelList = entry.runnerCode == ModelListProblem.code ? ModelListProblem(cause: entry.cause) : nil
+            let reason = entry.cause == SendProblem.folderMissingCause ? entry.cause : entry.reason
+            return .unsent(reason: reason, modelList: modelList, agentName: agentName, computerName: computerName,
+                           canSendAgain: !retried.contains(id))
+        default: return nil
+        }
+    }
+
+    func presentation(for record: SentMessage, agentName: String, computerName: String? = nil, storedIDs: Set<String>, retried: Set<String>, attempt: Int = 0) -> HeldSendPresentation? {
+        let id = record.clientMessageID ?? record.id
+        let retriedIDs = retried.contains(record.id) ? retried.union([id]) : retried
+        return presentation(for: id, agentName: agentName, computerName: computerName, storedIDs: storedIDs, retried: retriedIDs, attempt: attempt)
+    }
+}
+
+/// What the menu of a message that waits offers. Without `edit` its words and
+/// files aren't on this phone.
+struct WaitingMessageActions {
+    let edit: (() -> Void)?
+    let delete: () -> Void
+}
+
+struct HeldSendPresentation: Equatable {
+    let text: String
+    var canSendAgain: Bool
+    var isUnsent = false
+    var problem: SendProblem? = nil
+    /// The message still reaches the Alfonso without the reader's help: the
+    /// computer holds it for a restarting runner, or the phone sends it again
+    /// after an account wait.
+    var stillGoes = false
+
+    var hasAction: Bool { canSendAgain }
+
+    static let sending = Self(text: "Sending…", canSendAgain: false, stillGoes: true)
+    static let takingBack = Self(text: "Taking it back…", canSendAgain: false, stillGoes: true)
+
+    static func unsent(
+        reason: String?, modelList: ModelListProblem?, agentName: String, computerName: String?, canSendAgain: Bool
+    ) -> Self {
+        let title = SendProblem.notDelivered(since: .distantPast, agentName: agentName).title
+        let explanation = switch reason {
+        case "runner_unavailable": "\(agentName) was restarting and didn't come back in time."
+        case SendProblem.folderMissingCause:
+            "This chat's folder on \(computerName ?? "the computer") isn't there any more. Put it back, then send again."
+        case "credential_vault_unavailable": "The \(TranscriptQueuedSends.vault(of: computerName)) couldn't be reached in time."
+        default: modelList?.unsent(computerName: computerName)
+        }
+        return .init(text: explanation.map { "\(title)\n\($0)" } ?? title, canSendAgain: canSendAgain, isUnsent: true)
+    }
+
+    static func hostRefused(_ problem: SendProblem) -> Self {
+        .init(text: problem.title + (problem.explanation.isEmpty ? "" : "\n" + problem.explanation),
+              canSendAgain: false, isUnsent: true, problem: problem)
+    }
+}

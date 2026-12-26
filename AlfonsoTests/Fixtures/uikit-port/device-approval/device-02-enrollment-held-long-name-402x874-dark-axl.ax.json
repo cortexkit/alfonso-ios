@@ -1,0 +1,182 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        95.99999999999999
+      ],
+      [
+        262,
+        19.33333333333333
+      ]
+    ],
+    "label" : "A device wants to join your account",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        127.33333333333331
+      ],
+      [
+        328,
+        36
+      ]
+    ],
+    "label" : "Calls itself “A very long device name that someone typed to look official, Approved by CortexKit Security Team”",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        178.18977864583331
+      ],
+      [
+        41.33333333333334,
+        14.333333333333343
+      ]
+    ],
+    "label" : "Sign-in",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        89.33333333333334,
+        175.33333333333331
+      ],
+      [
+        36.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Email",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        200.18977864583331
+      ],
+      [
+        35.33333333333334,
+        14.333333333333343
+      ]
+    ],
+    "label" : "Asked",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        89.33333333333334,
+        197.33333333333331
+      ],
+      [
+        41,
+        18
+      ]
+    ],
+    "label" : "04:23",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        227.33333333333331
+      ],
+      [
+        280.67,
+        36
+      ]
+    ],
+    "label" : "Joins on Wednesday at 03:35 at the earliest, unless cancelled",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        60.000000000000014,
+        266.3333333333333
+      ],
+      [
+        220.33333333333337,
+        14.333333333333314
+      ]
+    ],
+    "label" : "This is the earliest time. It may be later.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        294.66666666666663
+      ],
+      [
+        138.33333333333331,
+        38
+      ]
+    ],
+    "label" : "Cancel request",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        182.33333333333331,
+        294.66666666666663
+      ],
+      [
+        91,
+        38
+      ]
+    ],
+    "label" : "Approve",
+    "readingOrder" : 9,
+    "traits" : 1
+  }
+]

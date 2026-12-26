@@ -1,0 +1,164 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        66
+      ],
+      [
+        306,
+        19.5
+      ]
+    ],
+    "label" : "This phone is waiting to join your account",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        97.5
+      ],
+      [
+        181.5,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Kate's iPhone”",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        130.3564453125
+      ],
+      [
+        41.5,
+        14.5
+      ]
+    ],
+    "label" : "Sign-in",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        89.5,
+        127.5
+      ],
+      [
+        37,
+        18
+      ]
+    ],
+    "label" : "Email",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        152.3564453125
+      ],
+      [
+        35.5,
+        14.5
+      ]
+    ],
+    "label" : "Asked",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        89.5,
+        149.5
+      ],
+      [
+        41.5,
+        18
+      ]
+    ],
+    "label" : "04:34",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        179.5
+      ],
+      [
+        355.17,
+        18.5
+      ]
+    ],
+    "label" : "Joins on Wednesday at 03:46 unless cancelled",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        210
+      ],
+      [
+        548.17,
+        18.5
+      ]
+    ],
+    "label" : "Another device has to approve this phone. If you didn't ask for this, cancel it.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        242.5
+      ],
+      [
+        138.5,
+        38
+      ]
+    ],
+    "label" : "Cancel request",
+    "readingOrder" : 8,
+    "traits" : 1
+  }
+]

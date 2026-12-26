@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        140
+      ],
+      [
+        272.3333333333333,
+        42.333333333333314
+      ]
+    ],
+    "label" : "That code isn't from a computer on your account.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        202.33333333333331
+      ],
+      [
+        107.66666666666666,
+        34.333333333333314
+      ]
+    ],
+    "label" : "Scan again",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        66
+      ],
+      [
+        76.66666666666666,
+        36
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        137.66666666666669,
+        73.66666666666666
+      ],
+      [
+        126.66666666666669,
+        20.66666666666667
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 3,
+    "traits" : 65536
+  }
+]

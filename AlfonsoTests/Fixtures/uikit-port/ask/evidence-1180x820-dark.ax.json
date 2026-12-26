@@ -1,0 +1,492 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        98,
+        19.5
+      ]
+    ],
+    "label" : "A Fonso asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        118
+      ],
+      [
+        260.5,
+        27.5
+      ]
+    ],
+    "label" : "Review the release plan?",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1120,
+        157.5
+      ],
+      [
+        24,
+        14.5
+      ]
+    ],
+    "label" : "now",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        212
+      ],
+      [
+        104.5,
+        14.5
+      ]
+    ],
+    "label" : "ATTACHMENTS",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        248.5
+      ],
+      [
+        1116,
+        37
+      ]
+    ],
+    "label" : "Open Documentation in the browser",
+    "readingOrder" : 5,
+    "traits" : 3
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        33.5,
+        308
+      ],
+      [
+        151.5,
+        20.5
+      ]
+    ],
+    "label" : "Missing address",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        332.5
+      ],
+      [
+        387.5,
+        14.5
+      ]
+    ],
+    "label" : "This link can't be opened here: the ask didn't include a web address.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        371.5
+      ],
+      [
+        1116,
+        37
+      ]
+    ],
+    "label" : "Open Release notes.md",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        433
+      ],
+      [
+        1116,
+        37
+      ]
+    ],
+    "label" : "Open Missing identity",
+    "readingOrder" : 9,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        478
+      ],
+      [
+        392,
+        14.5
+      ]
+    ],
+    "label" : "This attachment cannot be opened: the ask did not say where it lives.",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        530.5
+      ],
+      [
+        104,
+        14.5
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        553
+      ],
+      [
+        1144,
+        47.5
+      ]
+    ],
+    "label" : "Proceed",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        608.5
+      ],
+      [
+        1144,
+        47.5
+      ]
+    ],
+    "label" : "Wait",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        678
+      ],
+      [
+        241,
+        14.5
+      ]
+    ],
+    "label" : "OR ANSWER IN YOUR OWN WORDS",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-free-answer-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        714.5
+      ],
+      [
+        1116,
+        18
+      ]
+    ],
+    "label" : "Type an answer",
+    "readingOrder" : 15,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        752.5
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 16,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        981,
+        752.5
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 17,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1025,
+        756.5
+      ],
+      [
+        123,
+        36
+      ]
+    ],
+    "label" : "Send answer",
+    "readingOrder" : 18,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        832.5
+      ],
+      [
+        204.5,
+        14.5
+      ]
+    ],
+    "label" : "ASK THE FONSO A QUESTION",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-clarification-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        869
+      ],
+      [
+        1116,
+        18
+      ]
+    ],
+    "label" : "Ask for clarification",
+    "readingOrder" : 20,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        897
+      ],
+      [
+        432,
+        14.5
+      ]
+    ],
+    "label" : "This asks for more information without sending an answer or closing the ask.",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        931.5
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 22,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        971,
+        931.5
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1015,
+        935.5
+      ],
+      [
+        133,
+        36
+      ]
+    ],
+    "label" : "Send question",
+    "readingOrder" : 24,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        1017.5
+      ],
+      [
+        139.5,
+        18
+      ]
+    ],
+    "label" : "Dismiss this ask",
+    "readingOrder" : 25,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        1041.5
+      ],
+      [
+        471,
+        14.5
+      ]
+    ],
+    "label" : "Dismissing ends the request without an answer. Use it when the ask has gone stale.",
+    "readingOrder" : 26,
+    "traits" : 64
+  }
+]

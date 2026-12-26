@@ -1,0 +1,492 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62.00000000000001,
+        77.33333333333333
+      ],
+      [
+        97.66666666666669,
+        19.33333333333333
+      ]
+    ],
+    "label" : "A Fonso asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        68
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        148
+      ],
+      [
+        260.3333333333333,
+        27.666666666666657
+      ]
+    ],
+    "label" : "Review the release plan?",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        342.3333333333333,
+        187.66666666666669
+      ],
+      [
+        23.666666666666686,
+        14.333333333333343
+      ]
+    ],
+    "label" : "now",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        241.99999999999997
+      ],
+      [
+        104.33333333333333,
+        14.333333333333343
+      ]
+    ],
+    "label" : "ATTACHMENTS",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        278.3333333333333
+      ],
+      [
+        338,
+        36.666666666666686
+      ]
+    ],
+    "label" : "Open Documentation in the browser",
+    "readingOrder" : 5,
+    "traits" : 3
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        33.5,
+        337.3333333333333
+      ],
+      [
+        150.66666666666666,
+        20.333333333333314
+      ]
+    ],
+    "label" : "Missing address",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        361.66666666666663
+      ],
+      [
+        312.3333333333333,
+        30.333333333333314
+      ]
+    ],
+    "label" : "This link can't be opened here: the ask didn't include a web address.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        416.3333333333333
+      ],
+      [
+        338,
+        36.666666666666686
+      ]
+    ],
+    "label" : "Open Release notes.md",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        477.3333333333333
+      ],
+      [
+        338,
+        36.666666666666686
+      ]
+    ],
+    "label" : "Open Missing identity",
+    "readingOrder" : 9,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        522
+      ],
+      [
+        314.3333333333333,
+        30.33333333333337
+      ]
+    ],
+    "label" : "This attachment cannot be opened: the ask did not say where it lives.",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        590.3333333333333
+      ],
+      [
+        103.66666666666667,
+        14.333333333333371
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        612.6666666666665
+      ],
+      [
+        366,
+        47.33333333333337
+      ]
+    ],
+    "label" : "Proceed",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        667.9999999999999
+      ],
+      [
+        366,
+        47.33333333333337
+      ]
+    ],
+    "label" : "Wait",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        737.3333333333333
+      ],
+      [
+        240.66666666666663,
+        14.333333333333371
+      ]
+    ],
+    "label" : "OR ANSWER IN YOUR OWN WORDS",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-free-answer-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        773.6666666666666
+      ],
+      [
+        338,
+        18
+      ]
+    ],
+    "label" : "Type an answer",
+    "readingOrder" : 15,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        811.6666666666666
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 16,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        203.33333333333331,
+        811.6666666666666
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 17,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        247.33333333333331,
+        815.6666666666666
+      ],
+      [
+        122.66666666666669,
+        36
+      ]
+    ],
+    "label" : "Send answer",
+    "readingOrder" : 18,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        891.6666666666666
+      ],
+      [
+        204.33333333333334,
+        14.333333333333371
+      ]
+    ],
+    "label" : "ASK THE FONSO A QUESTION",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-clarification-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        928
+      ],
+      [
+        338,
+        18
+      ]
+    ],
+    "label" : "Ask for clarification",
+    "readingOrder" : 20,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        956
+      ],
+      [
+        328.6666666666667,
+        28.66666666666663
+      ]
+    ],
+    "label" : "This asks for more information without sending an answer or closing the ask.",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1004.6666666666666
+      ],
+      [
+        36,
+        35.999999999999886
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 22,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        193,
+        1004.6666666666666
+      ],
+      [
+        44,
+        43.999999999999886
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        237,
+        1008.6666666666666
+      ],
+      [
+        133,
+        35.999999999999886
+      ]
+    ],
+    "label" : "Send question",
+    "readingOrder" : 24,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        1090.6666666666665
+      ],
+      [
+        139,
+        18
+      ]
+    ],
+    "label" : "Dismiss this ask",
+    "readingOrder" : 25,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        1114.6666666666665
+      ],
+      [
+        341.3333333333333,
+        28.666666666666742
+      ]
+    ],
+    "label" : "Dismissing ends the request without an answer. Use it when the ask has gone stale.",
+    "readingOrder" : 26,
+    "traits" : 64
+  }
+]

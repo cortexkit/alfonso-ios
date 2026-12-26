@@ -1,0 +1,256 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        494.5,
+        100
+      ],
+      [
+        191,
+        48
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        776,
+        104
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Order",
+    "readingOrder" : 1,
+    "traits" : 1,
+    "value" : "Oldest first"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        820,
+        104
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        160
+      ],
+      [
+        94.5,
+        55.5
+      ]
+    ],
+    "label" : "All 4",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        418.5,
+        160
+      ],
+      [
+        201,
+        55.5
+      ]
+    ],
+    "label" : "Approvals 1",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        627.5,
+        160
+      ],
+      [
+        128,
+        55.5
+      ]
+    ],
+    "label" : "Asks 2",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        763.5,
+        160
+      ],
+      [
+        165.5,
+        55.5
+      ]
+    ],
+    "label" : "Notices 1",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        233.5
+      ],
+      [
+        38,
+        14.5
+      ]
+    ],
+    "label" : "ASKS",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        360,
+        233.5
+      ],
+      [
+        9,
+        14.5
+      ]
+    ],
+    "label" : "2",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        260
+      ],
+      [
+        49.5,
+        19.5
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 9,
+    "traits" : 65537
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        289.5
+      ],
+      [
+        548,
+        107.5
+      ]
+    ],
+    "label" : "Ada asks, Ship the release today, or wait for the last review?, Blocking, Hard to undo, now",
+    "readingOrder" : 10,
+    "traits" : 65
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        423
+      ],
+      [
+        111.5,
+        19.5
+      ]
+    ],
+    "label" : "Other requests",
+    "readingOrder" : 11,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        452.5
+      ],
+      [
+        548,
+        77
+      ]
+    ],
+    "label" : "An ask this app can't read, This version of Alfonso can’t show the details.",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        552,
+        75
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 13,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

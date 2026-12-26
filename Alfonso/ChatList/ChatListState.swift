@@ -1,0 +1,53 @@
+import Foundation
+
+/// The chat's own state, which Chat Views serves as one more entry in the form
+/// of `session.details`: what the line at the end, Stop, the countdown and the
+/// message field go by.
+struct ChatListState: Equatable, Sendable {
+    /// Whether the Fonso works. Nil when nobody can say.
+    let activity: SessionActivity?
+    var lastRun: TranscriptLastRun?
+    /// What may go with a message, by the chat's model, and how much of it.
+    let attachable: AttachmentCapability
+    let attachments: ChatAttachmentLimits?
+    let nextSendModel: SessionNextSendModel?
+    let fallback: ModelFallbackRound?
+    /// The call that runs, for the line that says what the Fonso does.
+    let running: ChatFold.Call?
+    /// The tool with which the Fonso speaks to the person, if it has one. Its
+    /// plain text is then a part of its work.
+    let messageTool: String?
+    let harness: String?
+    /// The chat's history is still being taken in.
+    let takesInHistory: Bool
+    /// Nobody can tell whether the chat's program still runs.
+    let hostIsUnknown: Bool
+    /// The module in which the chat runs, while it's stopped or still starting.
+    /// The chat goes on by itself once it's back.
+    let awayRunner: String?
+    /// Whether the chat's program can give back a message that still waits.
+    let givesBackWaiting: Bool
+
+    init(_ raw: [String: Any]) {
+        let content = raw["content"] as? [String: Any] ?? [:]
+        activity = (content["activity"] as? [String: Any]).map { $0["state"] as? String == "busy" ? .busy : .idle }
+        lastRun = AgentTranscriptDecoder.lastRun(from: content["lastRun"])
+        attachable = AttachmentCapability.from(content)
+        attachments = (content["attachments"] as? [String: Any]).flatMap(ChatAttachmentLimits.decode)
+        nextSendModel = SessionNextSendModel.decode(content["model"])
+        fallback = ModelFallbackRound.decode(content["fallback"])
+        running = (content["running"] as? [String: Any]).flatMap { call in
+            ChatListEntry(["id": call["id"] as? String ?? "", "kind": "call", "state": "running", "content": call]).flatMap { entry in
+                entry.message.toolCalls.first.map { ChatFold.Call(id: entry.id, source: $0, messageID: entry.message.messageID) }
+            }
+        }
+        messageTool = content["messageTool"] as? String
+        harness = content["harness"] as? String
+        takesInHistory = content["historyIntake"] as? String == "running"
+        hostIsUnknown = content["host"] as? String == "unknown"
+        // `trouble` without a detail only says that nothing new comes at the moment, not why.
+        let why = content["trouble"] == nil ? nil : content["troubleDetail"] as? [String: Any]
+        awayRunner = why?["cause"] as? String == "runner_away" ? why?["runner"] as? String ?? "" : nil
+        givesBackWaiting = (content["sender"] as? [String: Any])?["takeBack"] as? Bool == true
+    }
+}

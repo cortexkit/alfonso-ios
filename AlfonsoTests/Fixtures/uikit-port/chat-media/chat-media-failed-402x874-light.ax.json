@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        73.66666666666667
+      ],
+      [
+        109.66666666666666,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Harbour report",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        94
+      ],
+      [
+        103.66666666666666,
+        14.333333333333329
+      ]
+    ],
+    "label" : "~/Reports • 60 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        187.66666666666666,
+        416.3333333333333
+      ],
+      [
+        26.666667938232422,
+        24.33333396911621
+      ]
+    ],
+    "label" : "Warning",
+    "readingOrder" : 3,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        117.16666666666667,
+        450.3333333333333
+      ],
+      [
+        167.66666666666663,
+        19.333333333333314
+      ]
+    ],
+    "label" : "Couldn't fetch this file.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64.16666666666669,
+        477.66666666666663
+      ],
+      [
+        273.66666666666663,
+        18
+      ]
+    ],
+    "label" : "The file kept changing while it was read.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        153,
+        509.66666666666663
+      ],
+      [
+        96,
+        36
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

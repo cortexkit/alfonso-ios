@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        179.33333333333331,
+        377.3333333333333
+      ],
+      [
+        43.66666666666666,
+        43.666666666666686
+      ]
+    ],
+    "readingOrder" : 0,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.166666666666686,
+        434.83333333333337
+      ],
+      [
+        329.66666666666663,
+        144
+      ]
+    ],
+    "label" : "Checking the code against your account…",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20.000000000000004,
+        66
+      ],
+      [
+        87.66666666666666,
+        36
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        124.66666666666669,
+        71.33333333333334
+      ],
+      [
+        152.66666666666669,
+        25.33333333333333
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 3,
+    "traits" : 65536
+  }
+]

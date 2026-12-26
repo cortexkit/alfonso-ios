@@ -1,0 +1,903 @@
+{
+ "now": 1800100000500,
+ "plays": [
+  {
+   "at": 0,
+   "watch": "session.transcript_watch",
+   "params": {
+    "session": "oak"
+   },
+   "gives": [
+    {
+     "version": 1,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      }
+     ]
+    },
+    {
+     "version": 2,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      },
+      {
+       "messageId": "demo-2",
+       "ordinal": 3,
+       "createdAtMs": 1800100001500,
+       "text": "Is the \"dry\" hay in? 🌾 Look in C:\\loft",
+       "clientMessageId": "c-1",
+       "where": [
+        "loft",
+        2,
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "version": 7,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      },
+      {
+       "messageId": "demo-2",
+       "ordinal": 3,
+       "createdAtMs": 1800100001500,
+       "text": "Is the \"dry\" hay in? 🌾 Look in C:\\loft",
+       "clientMessageId": "c-1",
+       "where": [
+        "loft",
+        2,
+        true
+       ]
+      },
+      {
+       "messageId": "demo-3",
+       "ordinal": 4,
+       "createdAtMs": 1800100002500,
+       "text": "@now",
+       "clientMessageId": "c-2",
+       "where": null
+      },
+      {
+       "messageId": "demo-4",
+       "ordinal": 5,
+       "createdAtMs": 1800100006700,
+       "text": "The hay is dry.",
+       "answers": "c-1",
+       "changes": 7
+      }
+     ]
+    },
+    {
+     "version": 8,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      },
+      {
+       "messageId": "demo-2",
+       "ordinal": 3,
+       "createdAtMs": 1800100001500,
+       "text": "Is the \"dry\" hay in? 🌾 Look in C:\\loft",
+       "clientMessageId": "c-1",
+       "where": [
+        "loft",
+        2,
+        true
+       ]
+      },
+      {
+       "messageId": "demo-3",
+       "ordinal": 4,
+       "createdAtMs": 1800100002500,
+       "text": "@now",
+       "clientMessageId": "c-2",
+       "where": null
+      },
+      {
+       "messageId": "demo-4",
+       "ordinal": 5,
+       "createdAtMs": 1800100006700,
+       "text": "The hay is dry.",
+       "answers": "c-1",
+       "changes": 7
+      },
+      {
+       "messageId": "demo-5",
+       "ordinal": 6,
+       "createdAtMs": 1800100007700,
+       "text": "The barn is full.",
+       "answers": "c-2",
+       "changes": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "at": 0,
+   "watch": "session.display_watch",
+   "params": {
+    "session": "oak"
+   },
+   "gives": [
+    {
+     "seq": 3,
+     "words": "The hay"
+    },
+    {
+     "seq": 4,
+     "words": "The hay is",
+     "answers": "c-1"
+    }
+   ]
+  },
+  {
+   "at": 0,
+   "watch": "fleet.status_watch",
+   "params": {},
+   "gives": [
+    {
+     "seq": 1,
+     "asOf": 1800100000500
+    },
+    {
+     "seq": 6,
+     "asOf": 1800100004500
+    }
+   ]
+  },
+  {
+   "at": 0,
+   "call": "fleet.status",
+   "params": {},
+   "gives": {
+    "result": {
+     "seq": 1,
+     "agent": {
+      "asOf": 1800099940500,
+      "budget": 1800000000001
+     },
+     "history": [
+      {
+       "seenAt": "2027-01-16T10:46:40Z"
+      },
+      {
+       "seenAt": "2027-01-16T11:16:40.750Z"
+      },
+      {
+       "seenAt": "2027-01-16T11:16:41.499999Z"
+      },
+      {
+       "seenAt": null
+      }
+     ],
+     "asOf": [
+      1800100000500,
+      1800100001500
+     ],
+     "said": [
+      "@oak, look here",
+      "On 2027-01-15T07:00:00Z",
+      "a \"@count\" of \\ sheaves"
+     ]
+    }
+   }
+  },
+  {
+   "at": 0,
+   "call": "session.transcript_page",
+   "params": {
+    "session": "oak"
+   },
+   "gives": {
+    "result": {
+     "version": 1,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "at": 0,
+   "call": "session.transcript_page",
+   "params": {
+    "session": "oak",
+    "claim": {
+     "sinceMessageId": "demo-1",
+     "heldFloorMessageId": "m-hello",
+     "heldVersion": "1"
+    }
+   },
+   "gives": {
+    "result": {
+     "version": 1,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "at": 0,
+   "call": "session.transcript_page",
+   "params": {
+    "session": "elm"
+   },
+   "gives": {
+    "result": {
+     "version": 1,
+     "messages": []
+    }
+   }
+  },
+  {
+   "at": 0,
+   "call": "rooms.list_for_user",
+   "params": {},
+   "fails": "not offered"
+  },
+  {
+   "at": 0,
+   "call": "session.transcript_page",
+   "params": {
+    "session": "ash"
+   },
+   "fails": "not offered"
+  },
+  {
+   "at": 0,
+   "call": "session.enqueue_user_message",
+   "params": {
+    "session": "elm",
+    "text": "Hello?"
+   },
+   "fails": "not ready"
+  },
+  {
+   "at": 0,
+   "call": "agent.where_many",
+   "params": {
+    "agentIds": [
+     "agent_hay"
+    ]
+   },
+   "gives": {
+    "result": {
+     "places": [
+      "loft"
+     ]
+    }
+   }
+  },
+  {
+   "at": 0,
+   "call": "agent.where_many",
+   "params": {
+    "agentIds": [
+     "agent_hay",
+     "agent_straw"
+    ]
+   },
+   "fails": "not offered"
+  },
+  {
+   "at": 1000,
+   "call": "session.enqueue_user_message",
+   "params": {
+    "session": "oak",
+    "text": "Is the \"dry\" hay in? 🌾 Look in C:\\loft",
+    "extra": {
+     "place": [
+      "loft",
+      2,
+      true
+     ]
+    },
+    "clientMessageId": "c-1"
+   },
+   "gives": {
+    "result": {
+     "accepted": "c-1",
+     "acceptedAtMs": 1800100001500
+    }
+   }
+  },
+  {
+   "at": 1000,
+   "call": "session.transcript_page",
+   "params": {
+    "session": "oak"
+   },
+   "gives": {
+    "result": {
+     "version": 2,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      },
+      {
+       "messageId": "demo-2",
+       "ordinal": 3,
+       "createdAtMs": 1800100001500,
+       "text": "Is the \"dry\" hay in? 🌾 Look in C:\\loft",
+       "clientMessageId": "c-1",
+       "where": [
+        "loft",
+        2,
+        true
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "at": 2000,
+   "call": "session.enqueue_user_message",
+   "params": {
+    "session": "oak",
+    "text": "@now",
+    "clientMessageId": "c-2"
+   },
+   "gives": {
+    "result": {
+     "accepted": "c-2",
+     "acceptedAtMs": 1800100002500
+    }
+   }
+  },
+  {
+   "at": 2000,
+   "call": "session.transcript_page",
+   "params": {
+    "session": "oak"
+   },
+   "gives": {
+    "result": {
+     "version": 5,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      },
+      {
+       "messageId": "demo-2",
+       "ordinal": 3,
+       "createdAtMs": 1800100001500,
+       "text": "Is the \"dry\" hay in? 🌾 Look in C:\\loft",
+       "clientMessageId": "c-1",
+       "where": [
+        "loft",
+        2,
+        true
+       ]
+      },
+      {
+       "messageId": "demo-3",
+       "ordinal": 4,
+       "createdAtMs": 1800100002500,
+       "text": "@now",
+       "clientMessageId": "c-2",
+       "where": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "at": 4000,
+   "call": "fleet.status",
+   "params": {},
+   "gives": {
+    "result": {
+     "seq": 6,
+     "agent": {
+      "asOf": 1800100004500
+     }
+    }
+   }
+  },
+  {
+   "at": 6199,
+   "call": "session.transcript_page",
+   "params": {
+    "session": "oak"
+   },
+   "gives": {
+    "result": {
+     "version": 6,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      },
+      {
+       "messageId": "demo-2",
+       "ordinal": 3,
+       "createdAtMs": 1800100001500,
+       "text": "Is the \"dry\" hay in? 🌾 Look in C:\\loft",
+       "clientMessageId": "c-1",
+       "where": [
+        "loft",
+        2,
+        true
+       ]
+      },
+      {
+       "messageId": "demo-3",
+       "ordinal": 4,
+       "createdAtMs": 1800100002500,
+       "text": "@now",
+       "clientMessageId": "c-2",
+       "where": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "at": 6200,
+   "call": "session.transcript_page",
+   "params": {
+    "session": "oak"
+   },
+   "gives": {
+    "result": {
+     "version": 7,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      },
+      {
+       "messageId": "demo-2",
+       "ordinal": 3,
+       "createdAtMs": 1800100001500,
+       "text": "Is the \"dry\" hay in? 🌾 Look in C:\\loft",
+       "clientMessageId": "c-1",
+       "where": [
+        "loft",
+        2,
+        true
+       ]
+      },
+      {
+       "messageId": "demo-3",
+       "ordinal": 4,
+       "createdAtMs": 1800100002500,
+       "text": "@now",
+       "clientMessageId": "c-2",
+       "where": null
+      },
+      {
+       "messageId": "demo-4",
+       "ordinal": 5,
+       "createdAtMs": 1800100006700,
+       "text": "The hay is dry.",
+       "answers": "c-1",
+       "changes": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "at": 7199,
+   "call": "session.transcript_page",
+   "params": {
+    "session": "oak"
+   },
+   "gives": {
+    "result": {
+     "version": 7,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      },
+      {
+       "messageId": "demo-2",
+       "ordinal": 3,
+       "createdAtMs": 1800100001500,
+       "text": "Is the \"dry\" hay in? 🌾 Look in C:\\loft",
+       "clientMessageId": "c-1",
+       "where": [
+        "loft",
+        2,
+        true
+       ]
+      },
+      {
+       "messageId": "demo-3",
+       "ordinal": 4,
+       "createdAtMs": 1800100002500,
+       "text": "@now",
+       "clientMessageId": "c-2",
+       "where": null
+      },
+      {
+       "messageId": "demo-4",
+       "ordinal": 5,
+       "createdAtMs": 1800100006700,
+       "text": "The hay is dry.",
+       "answers": "c-1",
+       "changes": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "at": 7300,
+   "call": "session.transcript_page",
+   "params": {
+    "session": "oak"
+   },
+   "gives": {
+    "result": {
+     "version": 8,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      },
+      {
+       "messageId": "demo-2",
+       "ordinal": 3,
+       "createdAtMs": 1800100001500,
+       "text": "Is the \"dry\" hay in? 🌾 Look in C:\\loft",
+       "clientMessageId": "c-1",
+       "where": [
+        "loft",
+        2,
+        true
+       ]
+      },
+      {
+       "messageId": "demo-3",
+       "ordinal": 4,
+       "createdAtMs": 1800100002500,
+       "text": "@now",
+       "clientMessageId": "c-2",
+       "where": null
+      },
+      {
+       "messageId": "demo-4",
+       "ordinal": 5,
+       "createdAtMs": 1800100006700,
+       "text": "The hay is dry.",
+       "answers": "c-1",
+       "changes": 7
+      },
+      {
+       "messageId": "demo-5",
+       "ordinal": 6,
+       "createdAtMs": 1800100007700,
+       "text": "The barn is full.",
+       "answers": "c-2",
+       "changes": 8
+      }
+     ]
+    }
+   }
+  },
+  {
+   "at": 8000,
+   "call": "session.enqueue_user_message",
+   "params": {
+    "session": "oak",
+    "text": "Good."
+   },
+   "gives": {
+    "result": {
+     "accepted": null,
+     "acceptedAtMs": 1800100008500
+    }
+   }
+  },
+  {
+   "at": 8000,
+   "call": "session.enqueue_user_message",
+   "params": {
+    "session": "oak",
+    "text": "Good."
+   },
+   "gives": {
+    "result": {
+     "accepted": null,
+     "acceptedAtMs": 1800100008500
+    }
+   }
+  },
+  {
+   "at": 8000,
+   "call": "session.transcript_page",
+   "params": {
+    "session": "oak"
+   },
+   "gives": {
+    "result": {
+     "version": 10,
+     "messages": [
+      {
+       "messageId": "m-hello",
+       "ordinal": 1,
+       "createdAtMs": 1800099940500,
+       "text": "Good morning!"
+      },
+      {
+       "messageId": "demo-1",
+       "ordinal": 2,
+       "createdAtMs": 1800100000500,
+       "text": "I'm ready.",
+       "tag": "demo-1"
+      },
+      {
+       "messageId": "demo-2",
+       "ordinal": 3,
+       "createdAtMs": 1800100001500,
+       "text": "Is the \"dry\" hay in? 🌾 Look in C:\\loft",
+       "clientMessageId": "c-1",
+       "where": [
+        "loft",
+        2,
+        true
+       ]
+      },
+      {
+       "messageId": "demo-3",
+       "ordinal": 4,
+       "createdAtMs": 1800100002500,
+       "text": "@now",
+       "clientMessageId": "c-2",
+       "where": null
+      },
+      {
+       "messageId": "demo-4",
+       "ordinal": 5,
+       "createdAtMs": 1800100006700,
+       "text": "The hay is dry.",
+       "answers": "c-1",
+       "changes": 7
+      },
+      {
+       "messageId": "demo-5",
+       "ordinal": 6,
+       "createdAtMs": 1800100007700,
+       "text": "The barn is full.",
+       "answers": "c-2",
+       "changes": 8
+      },
+      {
+       "messageId": "demo-6",
+       "ordinal": 7,
+       "createdAtMs": 1800100008500,
+       "text": "Good.",
+       "clientMessageId": null,
+       "where": null
+      },
+      {
+       "messageId": "demo-7",
+       "ordinal": 8,
+       "createdAtMs": 1800100008500,
+       "text": "Good.",
+       "clientMessageId": null,
+       "where": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "at": 9000,
+   "call": "ask.keep_for_later",
+   "params": {
+    "id": "ask_gate",
+    "note": "Tomorrow"
+   },
+   "gives": {
+    "result": {
+     "kept": false,
+     "id": null
+    }
+   }
+  },
+  {
+   "at": 9000,
+   "call": "ask.keep_for_later",
+   "params": {
+    "id": "ask_gate",
+    "note": "Tonight"
+   },
+   "gives": {
+    "result": {
+     "id": "ask_gate",
+     "kept": true,
+     "at": 1800100009500
+    }
+   }
+  },
+  {
+   "at": 9000,
+   "call": "ask.get",
+   "params": {
+    "requestID": "ask_gate"
+   },
+   "gives": {
+    "result": {
+     "requestID": "ask_gate",
+     "question": "Shall the gate stay open?"
+    }
+   }
+  },
+  {
+   "at": 9500,
+   "call": "ask.persist_answer",
+   "params": {
+    "requestID": "ask_gate",
+    "answer": "Only by day"
+   },
+   "gives": {
+    "result": {
+     "ok": true,
+     "answer": "Only by day"
+    }
+   }
+  },
+  {
+   "at": 9500,
+   "call": "ask.get",
+   "params": {
+    "requestID": "ask_gate"
+   },
+   "gives": {
+    "result": {
+     "requestID": "ask_gate",
+     "question": "Shall the gate stay open?",
+     "answer": "Only by day",
+     "state": "answered"
+    }
+   }
+  },
+  {
+   "at": 9500,
+   "call": "ask.keep_for_later",
+   "params": {
+    "id": "ask_gate",
+    "note": "Tonight"
+   },
+   "gives": {
+    "result": {
+     "id": "ask_gate",
+     "kept": false,
+     "answer": "Only by day"
+    }
+   }
+  }
+ ]
+}

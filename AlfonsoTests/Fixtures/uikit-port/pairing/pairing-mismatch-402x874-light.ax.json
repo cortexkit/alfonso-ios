@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.33333333333333,
+        80.66666666666666
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        152
+      ],
+      [
+        306.66666666666663,
+        18
+      ]
+    ],
+    "label" : "Nothing was paired. The codes didn't match.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        182
+      ],
+      [
+        71,
+        42
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 2,
+    "traits" : 1
+  }
+]

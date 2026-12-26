@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        42
+      ],
+      [
+        570,
+        36
+      ]
+    ],
+    "label" : "Flows",
+    "readingOrder" : 0,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        590,
+        42
+      ],
+      [
+        570,
+        36
+      ]
+    ],
+    "label" : "Templates",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        57.829999999999984,
+        101
+      ],
+      [
+        961.1700000000001,
+        22
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 0,
+    "value" : "Search flows"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1041,
+        90
+      ],
+      [
+        121,
+        44
+      ]
+    ],
+    "label" : "Filter: All flows",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492.75,
+        252
+      ],
+      [
+        194.5,
+        18
+      ]
+    ],
+    "label" : "The flows could not be read.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        558,
+        282
+      ],
+      [
+        64,
+        18
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 5,
+    "traits" : 1
+  }
+]

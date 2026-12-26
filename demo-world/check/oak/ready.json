@@ -1,0 +1,7 @@
+{
+ "messageId": "@id",
+ "ordinal": "@n",
+ "createdAtMs": "@now",
+ "text": "I'm ready.",
+ "tag": "@id"
+}

@@ -1,0 +1,111 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        105,
+        92
+      ],
+      [
+        269,
+        40.57421875
+      ]
+    ],
+    "readingOrder" : 0,
+    "traits" : 64,
+    "value" : "Can you compare the two versions before we share them?"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        171
+      ],
+      [
+        284,
+        93.74843750000002
+      ]
+    ],
+    "readingOrder" : 1,
+    "traits" : 64,
+    "value" : "The shorter draft retains the examples and removes details that already live in the notes. It should be easier to read at a glance."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        171,
+        303
+      ],
+      [
+        202.771484375,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 64,
+    "value" : "What still needs checking?"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        362
+      ],
+      [
+        284,
+        69.26132812499998
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 64,
+    "value" : "The layout in a narrow window. Once that’s checked, I’ll share the draft for review."
+  },
+  {
+    "accessibilityIdentifier" : "message-composer-attach",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        786
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Fonso",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "message-composer-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        106,
+        797.6666666666666
+      ],
+      [
+        242,
+        21
+      ]
+    ],
+    "readingOrder" : 5,
+    "traits" : 0
+  }
+]

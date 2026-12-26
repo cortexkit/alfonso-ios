@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        53
+      ],
+      [
+        257,
+        53
+      ]
+    ],
+    "label" : "Search Finch",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        677.5,
+        46
+      ],
+      [
+        122.5,
+        67
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        89.5,
+        141
+      ],
+      [
+        641.5,
+        44.5
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 0,
+    "value" : "plan"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        742.5,
+        143
+      ],
+      [
+        40,
+        40
+      ]
+    ],
+    "label" : "Clear search",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        388.5,
+        235
+      ],
+      [
+        43.5,
+        43.5
+      ]
+    ],
+    "readingOrder" : 4,
+    "traits" : 512,
+    "value" : "1"
+  }
+]

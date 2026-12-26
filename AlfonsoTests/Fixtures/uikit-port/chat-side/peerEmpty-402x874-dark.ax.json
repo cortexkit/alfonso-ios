@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.33333333333333,
+        80.66666666666666
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        151.728546,
+        77.833333
+      ],
+      [
+        98.54290770859893,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Finch and Kite",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        145.0,
+        100.333333
+      ],
+      [
+        112.33333333333331,
+        15.666666666666671
+      ]
+    ],
+    "label" : "Their conversation",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        350.6666666666667,
+        79.5
+      ],
+      [
+        26.666666666666686,
+        17
+      ]
+    ],
+    "label" : "Kite",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        135.33333333333334,
+        469.8333333333333
+      ],
+      [
+        131.3333333333333,
+        20.333333333333314
+      ]
+    ],
+    "label" : "No messages yet",
+    "readingOrder" : 4,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,2811 @@
+[
+  {
+    "name": "off /v1/login/apple/native/start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{}"
+    },
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"not_found\"}"
+  },
+  {
+    "name": "rate limit /v1/login/apple/native/start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{}"
+    },
+    "status": 429,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "retry-after": "900"
+    },
+    "body": "{\"error\":\"rate_limited\"}"
+  },
+  {
+    "name": "off /v1/login/apple/native/complete",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{}"
+    },
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"not_found\"}"
+  },
+  {
+    "name": "rate limit /v1/login/apple/native/complete",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{}"
+    },
+    "status": 429,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "retry-after": "900"
+    },
+    "body": "{\"error\":\"rate_limited\"}"
+  },
+  {
+    "name": "off /v1/login/apple/app/start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{}"
+    },
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"not_found\"}"
+  },
+  {
+    "name": "rate limit /v1/login/apple/app/start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{}"
+    },
+    "status": 429,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "retry-after": "900"
+    },
+    "body": "{\"error\":\"rate_limited\"}"
+  },
+  {
+    "name": "off /v1/login/google/native/start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"not_found\"}"
+  },
+  {
+    "name": "rate limit /v1/login/google/native/start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 429,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "retry-after": "900"
+    },
+    "body": "{\"error\":\"rate_limited\"}"
+  },
+  {
+    "name": "off /v1/login/google/native/complete",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{}"
+    },
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"not_found\"}"
+  },
+  {
+    "name": "rate limit /v1/login/google/native/complete",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{}"
+    },
+    "status": 429,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "retry-after": "900"
+    },
+    "body": "{\"error\":\"rate_limited\"}"
+  },
+  {
+    "name": "off /v1/login/github/app/start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/github/app/start",
+      "body": "{}"
+    },
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"not_found\"}"
+  },
+  {
+    "name": "rate limit /v1/login/github/app/start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/github/app/start",
+      "body": "{}"
+    },
+    "status": 429,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "retry-after": "900"
+    },
+    "body": "{\"error\":\"rate_limited\"}"
+  },
+  {
+    "name": "off /v1/login/github/app/callback",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/github/app/callback",
+      "body": null
+    },
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"not_found\"}"
+  },
+  {
+    "name": "rate limit /v1/login/github/app/callback",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/github/app/callback",
+      "body": null
+    },
+    "status": 429,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "retry-after": "900"
+    },
+    "body": "{\"error\":\"rate_limited\"}"
+  },
+  {
+    "name": "off /v1/login/app-return",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/app-return",
+      "body": null
+    },
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"not_found\"}"
+  },
+  {
+    "name": "rate limit /v1/login/app-return",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/app-return",
+      "body": null
+    },
+    "status": 429,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "retry-after": "900"
+    },
+    "body": "{\"error\":\"rate_limited\"}"
+  },
+  {
+    "name": "off /.well-known/apple-app-site-association",
+    "request": {
+      "method": "GET",
+      "path": "/.well-known/apple-app-site-association",
+      "body": null
+    },
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"not_found\"}"
+  },
+  {
+    "name": "off /.well-known/assetlinks.json",
+    "request": {
+      "method": "GET",
+      "path": "/.well-known/assetlinks.json",
+      "body": null
+    },
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"not_found\"}"
+  },
+  {
+    "name": "association file",
+    "request": {
+      "method": "GET",
+      "path": "/.well-known/apple-app-site-association",
+      "body": null
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": "{\"webcredentials\":{\"apps\":[\"0123456789.com.example.alfonso\",\"ABCDEFGHIJ.com.example.beta\"]}}"
+  },
+  {
+    "name": "Android association file",
+    "request": {
+      "method": "GET",
+      "path": "/.well-known/assetlinks.json",
+      "body": null
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": "[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"android_app\",\"package_name\":\"com.example.alfonso\",\"sha256_cert_fingerprints\":[\"34:2C:61:27:5F:6B:FA:E5:3C:85:72:01:4B:22:59:BE:EB:FF:B1:35:00:3C:EC:E9:F2:74:AC:6A:1C:67:3C:0D\"]}},{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"android_app\",\"package_name\":\"com.example.beta\",\"sha256_cert_fingerprints\":[\"0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A:0A\"]}}]"
+  },
+  {
+    "name": "browser fallback",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/app-return?login_handle=not-echoed&code=not-echoed",
+      "body": null
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer"
+    },
+    "body": "Return to the Alfonso app on the device where you started."
+  },
+  {
+    "name": "Apple unsupported intent machine_enroll",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{\"intent\":\"machine_enroll\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Apple unsupported intent link",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{\"intent\":\"link\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Apple unsupported intent unknown",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{\"intent\":\"unknown\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Apple unsupported intent null",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{\"intent\":null}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Apple incomplete request",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Apple start before audience refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple wrong audience",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"apple-fixture-authorization\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Apple start before nonce refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple wrong nonce",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"apple-fixture-authorization\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Apple start before issuer refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple wrong issuer",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"apple-fixture-authorization\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Apple start before expiry refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple wrong expiry",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"apple-fixture-authorization\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Apple start before exchange subject refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple wrong exchange subject",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"apple-fixture-authorization\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Apple start before exchange grant refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple wrong exchange grant",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"apple-fixture-authorization\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Apple start before exchange outage refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple wrong exchange outage",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"apple-fixture-authorization\"}"
+    },
+    "status": 503,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Apple start before missing refresh refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{\"intent\":\"account_delete\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple wrong missing refresh",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"apple-fixture-authorization\"}"
+    },
+    "status": 503,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Apple native start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple consumed handle",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"apple-fixture-authorization\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Apple returning start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple phone sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"apple-fixture-authorization\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"signin_context\":\"<signin_context>\"}"
+  },
+  {
+    "name": "Apple deletion start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{\"intent\":\"account_delete\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple deletion sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"apple-fixture-authorization\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"attestation\":\"<attestation>\"}"
+  },
+  {
+    "name": "Apple expiring start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple expired handle",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"identity_token\":\"<identity_token>\",\"authorization_code\":\"apple-fixture-authorization\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Google unknown intent",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{\"intent\":\"link_primary\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Google malformed complete",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Google start before audience refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google wrong audience",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google start before nonce refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google wrong nonce",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google start before issuer refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google wrong issuer",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google start before expiry refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google wrong expiry",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google native start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google phone sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"signin_context\":\"<signin_context>\"}"
+  },
+  {
+    "name": "Google consumed handle",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Google start without verified address",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google phone sign-in without a verified address",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"signin_context\":\"<signin_context>\"}"
+  },
+  {
+    "name": "Google deletion start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{\"intent\":\"account_delete\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google deletion sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"attestation\":\"<attestation>\"}"
+  },
+  {
+    "name": "Google expiring start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google expired handle",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Google start before a token without azp",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google Android token without azp",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google start before a token with the browser client as azp",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google Android token with the browser client as azp",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google start before a token with the iPhone client as azp",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google Android token with the iPhone client as azp",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google start before a token of the iPhone client with the Android client as azp",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google Android token of the iPhone client with the Android client as azp",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google start before a token with the Android client as audience",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google Android token with the Android client as audience",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google start before a token from another issuer",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google Android token from another issuer",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google start before a token after its expiry",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google Android token after its expiry",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google start before a token while the Android client is not configured",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google Android token while the Android client is not configured",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google start before a token of the iPhone client while only Android is configured",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google Android token of the iPhone client while only Android is configured",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google start before an Android token with another nonce",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google Android token with another nonce",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Google Android start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google Android sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"signin_context\":\"<signin_context>\"}"
+  },
+  {
+    "name": "Google Android consumed handle",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Google Android deletion start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/start",
+      "body": "{\"intent\":\"account_delete\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"nonce\":\"<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Google Android deletion sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/google/native/complete",
+      "body": "{\"login_handle\":\"<login_handle>\",\"id_token\":\"<id_token>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"attestation\":\"<attestation>\"}"
+  },
+  {
+    "name": "GitHub requires S256 challenge",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/github/app/start",
+      "body": "{\"code_challenge\":\"not-a-challenge\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "GitHub unknown intent",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/github/app/start",
+      "body": "{\"code_challenge\":\"079nc5FDNF809aI3OtS_VFdMrV_UEBploRWjSkP1ibQ\",\"intent\":\"engram_enable\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "GitHub start before cancellation",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/github/app/start",
+      "body": "{\"code_challenge\":\"079nc5FDNF809aI3OtS_VFdMrV_UEBploRWjSkP1ibQ\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://github.com/login/oauth/authorize?client_id=Iv23liYJYQDHNotesltr&redirect_uri=https%3A%2F%2Faccount.cortexkit.io%2Fv1%2Flogin%2Fgithub%2Fapp%2Fcallback&state=<login_handle>\",\"expires_in\":600}"
+  },
+  {
+    "name": "GitHub cancelled return",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/github/app/callback?state=<login_handle>&error=access_denied",
+      "body": null
+    },
+    "status": 302,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=cancelled"
+    },
+    "body": ""
+  },
+  {
+    "name": "GitHub unknown handle return",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/github/app/callback?state=<login_handle>&code=<github_authorization_code>",
+      "body": null
+    },
+    "status": 302,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=expired"
+    },
+    "body": ""
+  },
+  {
+    "name": "GitHub expiring start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/github/app/start",
+      "body": "{\"code_challenge\":\"079nc5FDNF809aI3OtS_VFdMrV_UEBploRWjSkP1ibQ\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://github.com/login/oauth/authorize?client_id=Iv23liYJYQDHNotesltr&redirect_uri=https%3A%2F%2Faccount.cortexkit.io%2Fv1%2Flogin%2Fgithub%2Fapp%2Fcallback&state=<login_handle>\",\"expires_in\":600}"
+  },
+  {
+    "name": "GitHub expired handle return",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/github/app/callback?state=<login_handle>&code=<github_authorization_code>",
+      "body": null
+    },
+    "status": 302,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=expired"
+    },
+    "body": ""
+  },
+  {
+    "name": "GitHub start before missing upstream code",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/github/app/start",
+      "body": "{\"code_challenge\":\"079nc5FDNF809aI3OtS_VFdMrV_UEBploRWjSkP1ibQ\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://github.com/login/oauth/authorize?client_id=Iv23liYJYQDHNotesltr&redirect_uri=https%3A%2F%2Faccount.cortexkit.io%2Fv1%2Flogin%2Fgithub%2Fapp%2Fcallback&state=<login_handle>\",\"expires_in\":600}"
+  },
+  {
+    "name": "GitHub callback missing code",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/github/app/callback?state=<login_handle>&",
+      "body": null
+    },
+    "status": 302,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=refused"
+    },
+    "body": ""
+  },
+  {
+    "name": "GitHub start before failed exchange",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/github/app/start",
+      "body": "{\"code_challenge\":\"079nc5FDNF809aI3OtS_VFdMrV_UEBploRWjSkP1ibQ\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://github.com/login/oauth/authorize?client_id=Iv23liYJYQDHNotesltr&redirect_uri=https%3A%2F%2Faccount.cortexkit.io%2Fv1%2Flogin%2Fgithub%2Fapp%2Fcallback&state=<login_handle>\",\"expires_in\":600}"
+  },
+  {
+    "name": "GitHub refused return",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/github/app/callback?state=<login_handle>&code=<github_authorization_code>",
+      "body": null
+    },
+    "status": 302,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=refused"
+    },
+    "body": ""
+  },
+  {
+    "name": "GitHub phone start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/github/app/start",
+      "body": "{\"code_challenge\":\"079nc5FDNF809aI3OtS_VFdMrV_UEBploRWjSkP1ibQ\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://github.com/login/oauth/authorize?client_id=Iv23liYJYQDHNotesltr&redirect_uri=https%3A%2F%2Faccount.cortexkit.io%2Fv1%2Flogin%2Fgithub%2Fapp%2Fcallback&state=<login_handle>\",\"expires_in\":600}"
+  },
+  {
+    "name": "GitHub success return",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/github/app/callback?state=<login_handle>&code=<github_authorization_code>",
+      "body": null
+    },
+    "status": 302,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&code=<code>"
+    },
+    "body": ""
+  },
+  {
+    "name": "GitHub consumed callback",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/github/app/callback?state=<login_handle>&code=<github_authorization_code>",
+      "body": null
+    },
+    "status": 302,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=expired"
+    },
+    "body": ""
+  },
+  {
+    "name": "GitHub missing verifier",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"invalid\"}"
+  },
+  {
+    "name": "GitHub wrong verifier",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"invalid\"}"
+  },
+  {
+    "name": "GitHub verifier outside RFC 7636 grammar",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"invalid\"}"
+  },
+  {
+    "name": "GitHub phone sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"signin_context\":\"<signin_context>\"}"
+  },
+  {
+    "name": "GitHub consumed code",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"expired\"}"
+  },
+  {
+    "name": "GitHub deletion start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/github/app/start",
+      "body": "{\"intent\":\"account_delete\",\"code_challenge\":\"079nc5FDNF809aI3OtS_VFdMrV_UEBploRWjSkP1ibQ\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://github.com/login/oauth/authorize?client_id=Iv23liYJYQDHNotesltr&redirect_uri=https%3A%2F%2Faccount.cortexkit.io%2Fv1%2Flogin%2Fgithub%2Fapp%2Fcallback&state=<login_handle>\",\"expires_in\":600}"
+  },
+  {
+    "name": "GitHub deletion return",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/github/app/callback?state=<login_handle>&code=<github_authorization_code>",
+      "body": null
+    },
+    "status": 302,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&code=<code>"
+    },
+    "body": ""
+  },
+  {
+    "name": "GitHub deletion sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"attestation\":\"<attestation>\"}"
+  },
+  {
+    "name": "GitHub start with expiring return code",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/github/app/start",
+      "body": "{\"code_challenge\":\"079nc5FDNF809aI3OtS_VFdMrV_UEBploRWjSkP1ibQ\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://github.com/login/oauth/authorize?client_id=Iv23liYJYQDHNotesltr&redirect_uri=https%3A%2F%2Faccount.cortexkit.io%2Fv1%2Flogin%2Fgithub%2Fapp%2Fcallback&state=<login_handle>\",\"expires_in\":600}"
+  },
+  {
+    "name": "GitHub expiring code return",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/github/app/callback?state=<login_handle>&code=<github_authorization_code>",
+      "body": null
+    },
+    "status": 302,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&code=<code>"
+    },
+    "body": ""
+  },
+  {
+    "name": "GitHub expired code",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"expired\"}"
+  },
+  {
+    "name": "GitHub start before verifier attempts are exhausted",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/github/app/start",
+      "body": "{\"code_challenge\":\"079nc5FDNF809aI3OtS_VFdMrV_UEBploRWjSkP1ibQ\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://github.com/login/oauth/authorize?client_id=Iv23liYJYQDHNotesltr&redirect_uri=https%3A%2F%2Faccount.cortexkit.io%2Fv1%2Flogin%2Fgithub%2Fapp%2Fcallback&state=<login_handle>\",\"expires_in\":600}"
+  },
+  {
+    "name": "GitHub return before verifier attempts are exhausted",
+    "request": {
+      "method": "GET",
+      "path": "/v1/login/github/app/callback?state=<login_handle>&code=<github_authorization_code>",
+      "body": null
+    },
+    "status": 302,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&code=<code>"
+    },
+    "body": ""
+  },
+  {
+    "name": "GitHub fifth failed attempt",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"too_many_attempts\"}"
+  },
+  {
+    "name": "GitHub exhausted code",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"expired\"}"
+  },
+  {
+    "name": "Apple app requires S256 challenge",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"not-a-challenge\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Apple app unsupported intent machine_enroll",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\",\"intent\":\"machine_enroll\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Apple app unsupported intent link_primary",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\",\"intent\":\"link_primary\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Apple app start before cancellation",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app cancelled return",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&error=user_cancelled_authorize"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=cancelled"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app unknown handle return",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=expired"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app expiring start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app expired handle return",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=expired"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app start before another Apple error",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app refused return for another Apple error",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&error=server_error"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=refused"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app start before no identity token",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app refused return for no identity token",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=refused"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app start before a token for the iPhone app",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app refused return for a token for the iPhone app",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=refused"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app start before a token with another nonce",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app refused return for a token with another nonce",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=refused"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app start before a token from another issuer",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app refused return for a token from another issuer",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=refused"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app start before an expired token",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app refused return for an expired token",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=refused"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app return while switched off",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=refused"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app success return",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&code=<code>"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app consumed callback",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=expired"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app missing verifier",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"invalid\"}"
+  },
+  {
+    "name": "Apple app wrong verifier",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"invalid\"}"
+  },
+  {
+    "name": "Apple app sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"signin_context\":\"<signin_context>\"}"
+  },
+  {
+    "name": "Apple app consumed code",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"expired\"}"
+  },
+  {
+    "name": "Apple app start with expiring return code",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app expiring code return",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&code=<code>"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app expired code",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"expired\"}"
+  },
+  {
+    "name": "Apple app start without an address in the token",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app return with an address only in the unsigned user field",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>&id_token=<id_token>&user=%7B%22email%22%3A%22unsigned%40example.test%22%7D"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&code=<code>"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app sign-in without an address",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"signin_context\":\"<signin_context>\"}"
+  },
+  {
+    "name": "Apple app deletion start before a missing authorization code",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"intent\":\"account_delete\",\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app deletion refused without an authorization code",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=refused"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app deletion start before a failed exchange",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"intent\":\"account_delete\",\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app deletion refused after a failed exchange",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=refused"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app deletion start before cancellation",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"intent\":\"account_delete\",\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app deletion cancelled return",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&error=user_cancelled_authorize"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=cancelled"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app expiring deletion start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"intent\":\"account_delete\",\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app deletion expired handle return",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=expired"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app deletion start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/app/start",
+      "body": "{\"intent\":\"account_delete\",\"code_challenge\":\"zjPHfi6TPhOP1dihJ1qCWanLbVhsAysTTx-sCdYFebk\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"authorize_url\":\"https://appleid.apple.com/auth/authorize?client_id=io.cortexkit.account.test&redirect_uri=https%3A%2F%2Faccount.example.test%2Fv1%2Flogin%2Fapple%2Fcallback&response_type=code+id_token&scope=name+email&response_mode=form_post&state=app.<login_handle>&nonce=<nonce>\",\"expires_in\":600}"
+  },
+  {
+    "name": "Apple app deletion return",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&code=<apple_authorization_code>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&code=<code>"
+    },
+    "body": ""
+  },
+  {
+    "name": "Apple app deletion sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"attestation\":\"<attestation>\"}"
+  },
+  {
+    "name": "Apple app return with a terminal's handle",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/apple/callback",
+      "body": "state=app.<login_handle>&id_token=<id_token>"
+    },
+    "status": 303,
+    "headers": {
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "location": "https://account.cortexkit.io/v1/login/app-return?login_handle=<login_handle>&error=expired"
+    },
+    "body": ""
+  },
+  {
+    "name": "Passkey start without an app origin configured",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"mode\":\"authenticate\",\"options\":{\"rpId\":\"cortexkit.io\",\"challenge\":\"<webauthn_challenge>\",\"timeout\":60000,\"userVerification\":\"required\"}}"
+  },
+  {
+    "name": "Passkey app origin not configured",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Passkey start before unlisted origin refusal",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"mode\":\"authenticate\",\"options\":{\"rpId\":\"cortexkit.io\",\"challenge\":\"<webauthn_challenge>\",\"timeout\":60000,\"userVerification\":\"required\"}}"
+  },
+  {
+    "name": "Passkey app origin not listed",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Passkey phone start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"mode\":\"authenticate\",\"options\":{\"rpId\":\"cortexkit.io\",\"challenge\":\"<webauthn_challenge>\",\"timeout\":60000,\"userVerification\":\"required\"}}"
+  },
+  {
+    "name": "Passkey phone callback",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"code_ready\",\"login_handle\":\"<login_handle>\",\"code\":\"<code>\"}"
+  },
+  {
+    "name": "Passkey consumed ceremony",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Unexpected verifier on a passkey code",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\",\"code_verifier\":\"<code_verifier>\"}"
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"bad_request\"}"
+  },
+  {
+    "name": "Passkey phone sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"signin_context\":\"<signin_context>\"}"
+  },
+  {
+    "name": "Passkey consumed code",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"expired\"}"
+  },
+  {
+    "name": "Passkey deletion start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/start",
+      "body": "{\"intent\":\"account_delete\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"mode\":\"authenticate\",\"options\":{\"rpId\":\"cortexkit.io\",\"challenge\":\"<webauthn_challenge>\",\"timeout\":60000,\"userVerification\":\"required\"}}"
+  },
+  {
+    "name": "Passkey deletion callback",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"code_ready\",\"login_handle\":\"<login_handle>\",\"code\":\"<code>\"}"
+  },
+  {
+    "name": "Passkey deletion sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"attestation\":\"<attestation>\"}"
+  },
+  {
+    "name": "Passkey start before an Android origin switched off",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"mode\":\"authenticate\",\"options\":{\"rpId\":\"cortexkit.io\",\"challenge\":\"<webauthn_challenge>\",\"timeout\":60000,\"userVerification\":\"required\"}}"
+  },
+  {
+    "name": "Passkey Android origin switched off",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Passkey start before an Android origin switched on without its apps",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"mode\":\"authenticate\",\"options\":{\"rpId\":\"cortexkit.io\",\"challenge\":\"<webauthn_challenge>\",\"timeout\":60000,\"userVerification\":\"required\"}}"
+  },
+  {
+    "name": "Passkey Android origin switched on without its apps",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Passkey start before an unlisted Android origin",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"mode\":\"authenticate\",\"options\":{\"rpId\":\"cortexkit.io\",\"challenge\":\"<webauthn_challenge>\",\"timeout\":60000,\"userVerification\":\"required\"}}"
+  },
+  {
+    "name": "Passkey Android origin not listed",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Passkey Android start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"mode\":\"authenticate\",\"options\":{\"rpId\":\"cortexkit.io\",\"challenge\":\"<webauthn_challenge>\",\"timeout\":60000,\"userVerification\":\"required\"}}"
+  },
+  {
+    "name": "Passkey Android callback",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"code_ready\",\"login_handle\":\"<login_handle>\",\"code\":\"<code>\"}"
+  },
+  {
+    "name": "Passkey Android sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"signin_context\":\"<signin_context>\"}"
+  },
+  {
+    "name": "Passkey Android deletion start",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/start",
+      "body": "{\"intent\":\"account_delete\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"mode\":\"authenticate\",\"options\":{\"rpId\":\"cortexkit.io\",\"challenge\":\"<webauthn_challenge>\",\"timeout\":60000,\"userVerification\":\"required\"}}"
+  },
+  {
+    "name": "Passkey Android deletion callback",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"code_ready\",\"login_handle\":\"<login_handle>\",\"code\":\"<code>\"}"
+  },
+  {
+    "name": "Passkey Android deletion sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/verify",
+      "body": "{\"login_handle\":\"<login_handle>\",\"code\":\"<code>\"}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"complete\",\"account_jwt\":\"<account_jwt>\",\"attestation\":\"<attestation>\"}"
+  },
+  {
+    "name": "Passkey Android origin on an account link",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  },
+  {
+    "name": "Passkey web origin on an account link",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"status\":\"code_ready\",\"login_handle\":\"<login_handle>\",\"code\":\"<code>\"}"
+  },
+  {
+    "name": "Passkey start before a link's second sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/start",
+      "body": "{}"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"login_handle\":\"<login_handle>\",\"mode\":\"authenticate\",\"options\":{\"rpId\":\"cortexkit.io\",\"challenge\":\"<webauthn_challenge>\",\"timeout\":60000,\"userVerification\":\"required\"}}"
+  },
+  {
+    "name": "Passkey Android origin on a link's second sign-in",
+    "request": {
+      "method": "POST",
+      "path": "/v1/login/passkey/callback",
+      "body": "{\"login_handle\":\"<login_handle>\",\"response\":{\"id\":\"<credential_id>\",\"rawId\":\"<credential_id>\",\"type\":\"public-key\",\"clientExtensionResults\":{},\"response\":{\"clientDataJSON\":\"<clientDataJSON>\",\"authenticatorData\":\"<authenticatorData>\",\"signature\":\"<signature>\"}}}"
+    },
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-store"
+    },
+    "body": "{\"error\":\"provider_error\"}"
+  }
+]

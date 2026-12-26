@@ -1,0 +1,550 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        98
+      ],
+      [
+        231,
+        18
+      ]
+    ],
+    "label" : "4 of 25 done · 3 paused · running",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        122
+      ],
+      [
+        135.5,
+        14.5
+      ]
+    ],
+    "label" : "Showing 25 of 27 steps",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        321,
+        168.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "First survey, Done",
+    "readingOrder" : 2,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        125,
+        300.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Check the condition of the west harbour approach lights, Running",
+    "readingOrder" : 3,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        321,
+        300.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 2, Paused",
+    "readingOrder" : 4,
+    "traits" : 64,
+    "value" : "Waiting for the survey report"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        517,
+        300.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 3, Failed",
+    "readingOrder" : 5,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        125,
+        432.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 4, Waiting for review",
+    "readingOrder" : 6,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        321,
+        432.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 5, Not started",
+    "readingOrder" : 7,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        517,
+        432.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 6, Cancelled",
+    "readingOrder" : 8,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        125,
+        564.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 7, Unknown",
+    "readingOrder" : 9,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        321,
+        564.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 8, Done",
+    "readingOrder" : 10,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        517,
+        564.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 9, Running",
+    "readingOrder" : 11,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        125,
+        696.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 10, Paused",
+    "readingOrder" : 12,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        321,
+        696.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 11, Failed",
+    "readingOrder" : 13,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        517,
+        696.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 12, Waiting for review",
+    "readingOrder" : 14,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        125,
+        828.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 13, Not started",
+    "readingOrder" : 15,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        321,
+        828.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 14, Cancelled",
+    "readingOrder" : 16,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        517,
+        828.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 15, Unknown",
+    "readingOrder" : 17,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        125,
+        960.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 16, Done",
+    "readingOrder" : 18,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        321,
+        960.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 17, Running",
+    "readingOrder" : 19,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        517,
+        960.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 18, Paused",
+    "readingOrder" : 20,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        125,
+        1092.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 19, Failed",
+    "readingOrder" : 21,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        321,
+        1092.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 20, Waiting for review",
+    "readingOrder" : 22,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        517,
+        1092.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 21, Not started",
+    "readingOrder" : 23,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        125,
+        1224.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 22, Cancelled",
+    "readingOrder" : 24,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        321,
+        1224.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 23, Unknown",
+    "readingOrder" : 25,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        517,
+        1224.5
+      ],
+      [
+        178,
+        92
+      ]
+    ],
+    "label" : "Survey step 24, Done",
+    "readingOrder" : 26,
+    "traits" : 64,
+    "value" : ""
+  },
+  {
+    "accessibilityIdentifier" : "BackButton",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        32
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 27,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        348.5,
+        43.5
+      ],
+      [
+        123,
+        21
+      ]
+    ],
+    "label" : "Harbour survey",
+    "readingOrder" : 28,
+    "traits" : 65536
+  }
+]

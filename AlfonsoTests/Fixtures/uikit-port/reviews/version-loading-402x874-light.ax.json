@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        82.33333333333333
+      ],
+      [
+        76.33333333333333,
+        42
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        108.33333333333333,
+        76
+      ],
+      [
+        221.33333333333331,
+        54.333333333333314
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:40",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        191,
+        482.3333333333333
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 512,
+    "value" : "1"
+  }
+]

@@ -1,0 +1,111 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        384,
+        47.75
+      ],
+      [
+        52,
+        20.5
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        122
+      ],
+      [
+        142.5,
+        18
+      ]
+    ],
+    "label" : "Connected · 1 Fonso",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        152
+      ],
+      [
+        84.5,
+        16
+      ]
+    ],
+    "label" : "Local network",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        216
+      ],
+      [
+        756,
+        28
+      ]
+    ],
+    "label" : "Alert me when it isn't answering",
+    "readingOrder" : 4,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        256
+      ],
+      [
+        434.5,
+        16
+      ]
+    ],
+    "label" : "When this is off, the bell never lists Studio, even while it isn't answering.",
+    "readingOrder" : 5,
+    "traits" : 64
+  }
+]

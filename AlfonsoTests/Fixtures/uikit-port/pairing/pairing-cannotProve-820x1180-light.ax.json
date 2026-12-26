@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1076
+      ],
+      [
+        527,
+        24
+      ]
+    ],
+    "label" : "This device can't prove that it runs the official Alfonso app",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1110
+      ],
+      [
+        754.5,
+        18
+      ]
+    ],
+    "label" : "Studio is already paired with it, and stays paired. Only the check that this is the official app can't be done here.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        44.16666666666667
+      ],
+      [
+        56.53963255882263,
+        27.66666666666667
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        353.5588875412941,
+        47.833333333333336
+      ],
+      [
+        112.8822249174118,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Prove this app",
+    "readingOrder" : 3,
+    "traits" : 65536
+  }
+]

@@ -1,0 +1,453 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158.83333333333334,
+        91.83333333333334
+      ],
+      [
+        84.33333333333334,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        342,
+        82
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        134
+      ],
+      [
+        56,
+        31.666671752929688
+      ]
+    ],
+    "label" : "All 4",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        80,
+        134
+      ],
+      [
+        100.33334350585938,
+        31.666671752929688
+      ]
+    ],
+    "label" : "Approvals 1",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        188.3333282470703,
+        134
+      ],
+      [
+        69.66667175292969,
+        31.666671752929688
+      ]
+    ],
+    "label" : "Asks 2",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        266,
+        134
+      ],
+      [
+        85.66665649414062,
+        31.666671752929688
+      ]
+    ],
+    "label" : "Notices 1",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        28,
+        195.66666666666666
+      ],
+      [
+        26.33333333333333,
+        17
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        63.33333333333333,
+        198.33333333333331
+      ],
+      [
+        12,
+        12
+      ]
+    ],
+    "label" : "Urgent",
+    "readingOrder" : 7,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        314,
+        201.66666666666666
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "label" : "Unread",
+    "readingOrder" : 8,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        327,
+        197.5
+      ],
+      [
+        47,
+        13.333333333333314
+      ]
+    ],
+    "label" : "Just now",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        28,
+        220.66666666666666
+      ],
+      [
+        191.33333333333331,
+        20.333333333333343
+      ]
+    ],
+    "label" : "Release validation failed",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        28,
+        249
+      ],
+      [
+        342.66666666666663,
+        35.66666666666663
+      ]
+    ],
+    "label" : "The release has not been published. The payment retry needs review before work can continue. The build results are available to read.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        28,
+        292.6666564941406
+      ],
+      [
+        111.66667175292969,
+        24.333343505859375
+      ]
+    ],
+    "label" : "Build results, https://builds.example.test/releases/1",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        145.6666717529297,
+        292.6666564941406
+      ],
+      [
+        141.3333282470703,
+        25
+      ]
+    ],
+    "label" : "Release notes.txt",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        33.66666666666667,
+        359.66666666666663
+      ],
+      [
+        16.33333396911621,
+        16.33333396911621
+      ]
+    ],
+    "label" : "sparkle",
+    "readingOrder" : 14,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        64,
+        359.2275390625
+      ],
+      [
+        51.33333333333333,
+        17
+      ]
+    ],
+    "label" : "Alfonso",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        327,
+        361.0608723958333
+      ],
+      [
+        47,
+        13.333333333333314
+      ]
+    ],
+    "label" : "Just now",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        28,
+        389.7275390625
+      ],
+      [
+        204,
+        20.333333333333258
+      ]
+    ],
+    "label" : "Nightly backup recovered",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        28,
+        418.0608723958333
+      ],
+      [
+        70,
+        15.666666666666686
+      ]
+    ],
+    "label" : "✓ Resolved",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        28,
+        469.7275390625
+      ],
+      [
+        26.33333333333333,
+        17
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        327,
+        471.56087239583326
+      ],
+      [
+        47,
+        13.333333333333371
+      ]
+    ],
+    "label" : "Just now",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Open notice"
+    ],
+    "frame" : [
+      [
+        28,
+        494.7275390625
+      ],
+      [
+        184.33333333333331,
+        20.333333333333258
+      ]
+    ],
+    "label" : "Review notes are ready",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        539.6666666666666
+      ],
+      [
+        99,
+        20.33333333333337
+      ]
+    ],
+    "label" : "More notices",
+    "readingOrder" : 22,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        584
+      ],
+      [
+        370,
+        18
+      ]
+    ],
+    "label" : "Muted (1)",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        163,
+        57
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 24,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

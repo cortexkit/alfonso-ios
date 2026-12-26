@@ -1,0 +1,21 @@
+[
+  {
+    "accessibilityIdentifier" : "transcript-system-prompt",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        58
+      ],
+      [
+        788,
+        56
+      ]
+    ],
+    "label" : "System prompt, 1 word",
+    "readingOrder" : 0,
+    "traits" : 1
+  }
+]

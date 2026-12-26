@@ -1,0 +1,208 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        80.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        152.60013967752457,
+        77.83333333333333
+      ],
+      [
+        96.79972064495087,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Permissions",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        -396.9999999999982
+      ],
+      [
+        362,
+        170.66666666666669
+      ]
+    ],
+    "label" : "Zia",
+    "readingOrder" : 2,
+    "traits" : 1,
+    "value" : "3 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        -226.3333333333312
+      ],
+      [
+        362,
+        170.66666666666669
+      ]
+    ],
+    "label" : "Zinn",
+    "readingOrder" : 3,
+    "traits" : 1,
+    "value" : "6 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        -55.66666666666424
+      ],
+      [
+        362,
+        170.66666666666669
+      ]
+    ],
+    "label" : "Zora",
+    "readingOrder" : 4,
+    "traits" : 1,
+    "value" : "4 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        115.00000000000273
+      ],
+      [
+        362,
+        170.33333333333337
+      ]
+    ],
+    "label" : "Zuri",
+    "readingOrder" : 5,
+    "traits" : 1,
+    "value" : "2 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        305.33333333333485
+      ],
+      [
+        91,
+        38.333333333333314
+      ]
+    ],
+    "label" : "Other",
+    "readingOrder" : 6,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        353.6666666666679
+      ],
+      [
+        362,
+        116.66666666666669
+      ]
+    ],
+    "label" : "Modules",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "6"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        470.33333333333485
+      ],
+      [
+        362,
+        116.66666666666663
+      ]
+    ],
+    "label" : "Programs",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "2"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        587.0000000000018
+      ],
+      [
+        362,
+        116.66666666666663
+      ]
+    ],
+    "label" : "Flows",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : "4"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        703.6666666666688
+      ],
+      [
+        362,
+        116.33333333333337
+      ]
+    ],
+    "label" : "Yours",
+    "readingOrder" : 10,
+    "traits" : 1,
+    "value" : "3"
+  }
+]

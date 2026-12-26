@@ -1,0 +1,182 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        110
+      ],
+      [
+        200,
+        26.5
+      ]
+    ],
+    "label" : "Waiting for approval",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        172.5
+      ],
+      [
+        731,
+        36
+      ]
+    ],
+    "label" : "Your account needs another of its devices to approve this phone before it can join. Approve the request on that device.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        220.5
+      ],
+      [
+        265,
+        18
+      ]
+    ],
+    "label" : "This phone is listed as “Vector iPhone”",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        250.50000000000003
+      ],
+      [
+        39.5,
+        14.333333333333343
+      ]
+    ],
+    "label" : "CODE",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        245.5,
+        284.83333333333337
+      ],
+      [
+        329,
+        45.5
+      ]
+    ],
+    "label" : "0 8 2 3 , 1 3 6 8 , 7 4 3 0",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        350.33333333333337
+      ],
+      [
+        308.5,
+        14.5
+      ]
+    ],
+    "label" : "Type this code on the device that approves this phone.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        39.33,
+        376.83333333333337
+      ],
+      [
+        581.17,
+        18.5
+      ]
+    ],
+    "label" : "If nobody approves or cancels it, this phone joins by itself on Tuesday at 5:46 PM.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        39.33,
+        407.33333333333337
+      ],
+      [
+        495.67,
+        18.5
+      ]
+    ],
+    "label" : "Couldn't withdraw the request. Check your connection and try again.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        461.83333333333337
+      ],
+      [
+        780,
+        38
+      ]
+    ],
+    "label" : "Withdraw request",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        337.5,
+        41
+      ],
+      [
+        144.5,
+        26
+      ]
+    ],
+    "label" : "Add this phone",
+    "readingOrder" : 9,
+    "traits" : 65536
+  }
+]

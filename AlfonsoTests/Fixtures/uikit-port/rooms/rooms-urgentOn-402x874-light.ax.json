@@ -1,0 +1,75 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        25.666666666666668,
+        790.3333333333334
+      ],
+      [
+        14.666666984558109,
+        16.666667938232422
+      ]
+    ],
+    "label" : "bell.badge.fill",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        56,
+        781.3333333333334
+      ],
+      [
+        49.33333333333333,
+        18
+      ]
+    ],
+    "label" : "Urgent",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        56,
+        800.3333333333334
+      ],
+      [
+        227.66666666666663,
+        15.666666666666629
+      ]
+    ],
+    "label" : "Wakes them now, even in quiet hours.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        317,
+        784.6666666666666
+      ],
+      [
+        61,
+        28
+      ]
+    ],
+    "label" : "Urgent",
+    "readingOrder" : 3,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  }
+]

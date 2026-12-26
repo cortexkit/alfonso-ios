@@ -1,0 +1,362 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        66
+      ],
+      [
+        211.5,
+        19.5
+      ]
+    ],
+    "label" : "Request to join your account",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        97.5
+      ],
+      [
+        200,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Office computer”",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        130.3564453125
+      ],
+      [
+        41.5,
+        14.5
+      ]
+    ],
+    "label" : "Sign-in",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        127.5
+      ],
+      [
+        37,
+        18
+      ]
+    ],
+    "label" : "Email",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        152.3564453125
+      ],
+      [
+        48.5,
+        14.5
+      ]
+    ],
+    "label" : "Platform",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        149.5
+      ],
+      [
+        36.5,
+        18
+      ]
+    ],
+    "label" : "Linux",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        174.3564453125
+      ],
+      [
+        35.5,
+        14.5
+      ]
+    ],
+    "label" : "Asked",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        171.5
+      ],
+      [
+        41,
+        18
+      ]
+    ],
+    "label" : "04:32",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        201.5
+      ],
+      [
+        523.5,
+        18
+      ]
+    ],
+    "label" : "You approved it. This computer is being added. That can take some minutes.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        265.5
+      ],
+      [
+        114,
+        19.5
+      ]
+    ],
+    "label" : "Device removal",
+    "readingOrder" : 9,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        297
+      ],
+      [
+        200,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Office computer”",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        327
+      ],
+      [
+        39.5,
+        14.333333333333314
+      ]
+    ],
+    "label" : "CODE",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        343.33333333333337
+      ],
+      [
+        208,
+        29
+      ]
+    ],
+    "label" : "8 7 7 0 , 3 7 8 5 , 4 7 9 4",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        387.18977864583337
+      ],
+      [
+        41.5,
+        14.5
+      ]
+    ],
+    "label" : "Sign-in",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        384.33333333333337
+      ],
+      [
+        37,
+        18
+      ]
+    ],
+    "label" : "Email",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        409.18977864583337
+      ],
+      [
+        48.5,
+        14.5
+      ]
+    ],
+    "label" : "Platform",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        406.33333333333337
+      ],
+      [
+        36.5,
+        18
+      ]
+    ],
+    "label" : "Linux",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        431.18977864583337
+      ],
+      [
+        35.5,
+        14.5
+      ]
+    ],
+    "label" : "Asked",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        428.33333333333337
+      ],
+      [
+        41,
+        18
+      ]
+    ],
+    "label" : "04:32",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        458.33333333333337
+      ],
+      [
+        234,
+        18
+      ]
+    ],
+    "label" : "Removed. It no longer has access.",
+    "readingOrder" : 19,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# The full suite on GitHub's machines: one builds, the others test what it built.
+#
+# A free macOS machine there has 3 processors and 7 GB of memory, so one alone would take hours. GitHub starts many
+# at once. .github/workflows/tests.yml calls this script; on a computer use scripts/run-suite.sh.
+#
+#   scripts/ci-suite.sh build <file>            builds the app and its tests, and packs them into <file>
+#   scripts/ci-suite.sh part <n> <of> <file>    runs one part of the tests from that file
+#   scripts/ci-suite.sh keyboard <file>         runs the tests that need the on-screen keyboard
+#
+# Every machine needs this checkout at the same path: many tests read their samples from the source folder.
+# ALFONSO_SIM_RUNTIME picks the iOS version, 26.5 unless it is set, because the recorded pages come from it.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+. scripts/lib/check-tests.sh
+
+DATA="$PWD/DerivedData/suite"
+LOGS="$PWD/DerivedData/suite-logs"
+mkdir -p "$DATA" "$LOGS"
+# The same two settings as in scripts/run-suite.sh, which says why.
+export TEST_RUNNER_ALFONSO_FRAME_PNGS=0 TEST_RUNNER_ALFONSO_ON_DEVICE_SPEECH=1
+
+build() {
+  xcodegen generate
+  # One processor architecture, no index and no separate debug files: nothing here reads them, and disk is short.
+  local status=0
+  xcodebuild -project Alfonso.xcodeproj -scheme Alfonso -sdk iphonesimulator -configuration Debug \
+    -destination 'generic/platform=iOS Simulator' -derivedDataPath "$DATA" \
+    ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO DEBUG_INFORMATION_FORMAT=dwarf \
+    build-for-testing > "$LOGS/build.log" 2>&1 || status=$?
+  if [ "$status" != 0 ]; then
+    grep -E "error:|Killed|signal" "$LOGS/build.log" | sort -u | head -40 >&2 || tail -40 "$LOGS/build.log" >&2
+    exit "$status"
+  fi
+  # The tests need what was built, not what the compiler read to build it.
+  tar --zstd -cf "$1" --exclude '*.swiftmodule' --exclude '*.a' --exclude '*.o' -C "$DATA/Build/Products" .
+  ls -lh "$1"
+}
+
+unpack() {
+  mkdir -p "$DATA/Build/Products"
+  tar --zstd -xf "$1" -C "$DATA/Build/Products"
+  RUN="$(ls "$DATA"/Build/Products/*.xctestrun)"
+}
+
+# The iPhone that the recorded pages were taken on.
+simulator() {
+  local wanted="${ALFONSO_SIM_RUNTIME:-26.5}"
+  SIM_UDID="$(xcrun simctl list devices available -j | WANTED="$wanted" python3 -c '
+import json, os, sys
+devices = json.load(sys.stdin)["devices"]
+runtime = "iOS-" + os.environ["WANTED"].replace(".", "-")
+found = [device["udid"] for name, listed in devices.items() if name.endswith(runtime)
+         for device in listed if device["name"] == "iPhone 17 Pro"]
+print(found[0] if found else "")
+')"
+  if [ -z "$SIM_UDID" ]; then
+    SIM_UDID="$(xcrun simctl create 'Suite iPhone' com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro \
+      "com.apple.CoreSimulator.SimRuntime.iOS-${wanted//./-}")"
+  fi
+  xcrun simctl boot "$SIM_UDID" 2>/dev/null || true
+  xcrun simctl bootstatus "$SIM_UDID" -b >/dev/null
+}
+
+run() {
+  local name="$1" bundle="$LOGS/$1.xcresult" log="$LOGS/$1.log" status=0
+  shift
+  xcodebuild test-without-building -xctestrun "$RUN" -destination "platform=iOS Simulator,id=$SIM_UDID" \
+    -derivedDataPath "$DATA/run" -collect-test-diagnostics never -parallel-testing-enabled NO \
+    -resultBundlePath "$bundle" "$@" > "$log" 2>&1 || status=$?
+  check_tests "$log" "$name" "$bundle" "$status"
+}
+
+case "${1:-}" in
+  build) build "${2:?the file to write}" ;;
+  part)
+    unpack "${4:?the file from the build}"
+    simulator
+    plan="$(mktemp -d)"
+    python3 -B scripts/test-shards.py plan "$3" "$plan" >/dev/null
+    filters=()
+    while IFS= read -r filter; do filters+=("$filter"); done < "$plan/$(($2 - 1)).args"
+    run "part-$2-of-$3" "${filters[@]}"
+    ;;
+  keyboard)
+    unpack "${2:?the file from the build}"
+    simulator
+    filters=()
+    while IFS= read -r filter; do filters+=("$filter"); done < <(grep '^-only-testing:' scripts/software-keyboard-tests.txt)
+    scripts/hardware-keyboard.sh "$SIM_UDID" disconnect
+    export TEST_RUNNER_ALFONSO_SOFTWARE_KEYBOARD_TESTS=1
+    run keyboard "${filters[@]}"
+    python3 -B scripts/check-software-keyboard-results.py "$LOGS/keyboard.log" "${filters[@]}"
+    ;;
+  *) sed -n '2,14p' "$0" >&2; exit 2 ;;
+esac

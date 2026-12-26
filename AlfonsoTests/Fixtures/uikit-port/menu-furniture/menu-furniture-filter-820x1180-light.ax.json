@@ -1,0 +1,632 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        484,
+        50
+      ],
+      [
+        66.5,
+        33.5
+      ]
+    ],
+    "label" : "Filter",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        774,
+        52
+      ],
+      [
+        30,
+        30
+      ]
+    ],
+    "label" : "Close filter",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        121.5
+      ],
+      [
+        117,
+        23
+      ]
+    ],
+    "label" : "All 40 Fonsos",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        230.5
+      ],
+      [
+        88.5,
+        14.5
+      ]
+    ],
+    "label" : "WORKSPACE",
+    "readingOrder" : 3,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        765.5,
+        230.5
+      ],
+      [
+        22.5,
+        14.5
+      ]
+    ],
+    "label" : "Any",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        257
+      ],
+      [
+        128,
+        34
+      ]
+    ],
+    "label" : "Workspace 1, 4 Fonsos",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        628,
+        257
+      ],
+      [
+        137.5,
+        34
+      ]
+    ],
+    "label" : "Workspace 10, 3 Fonsos",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        299
+      ],
+      [
+        135,
+        34
+      ]
+    ],
+    "label" : "Workspace 11, 3 Fonsos",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        635,
+        299
+      ],
+      [
+        129.5,
+        34
+      ]
+    ],
+    "label" : "Workspace 2, 4 Fonsos",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        341
+      ],
+      [
+        130,
+        34
+      ]
+    ],
+    "label" : "Workspace 3, 4 Fonsos",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        630,
+        341
+      ],
+      [
+        130.5,
+        34
+      ]
+    ],
+    "label" : "Workspace 4, 4 Fonsos",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        383
+      ],
+      [
+        130,
+        34
+      ]
+    ],
+    "label" : "Workspace 5, 4 Fonsos",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        630,
+        383
+      ],
+      [
+        130,
+        34
+      ]
+    ],
+    "label" : "Workspace 6, 4 Fonsos",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        425
+      ],
+      [
+        129.5,
+        34
+      ]
+    ],
+    "label" : "Workspace 7, 4 Fonsos",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        629.5,
+        425
+      ],
+      [
+        130,
+        34
+      ]
+    ],
+    "label" : "Workspace 8, 3 Fonsos",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        467
+      ],
+      [
+        130,
+        34
+      ]
+    ],
+    "label" : "Workspace 9, 3 Fonsos",
+    "readingOrder" : 15,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        545
+      ],
+      [
+        67,
+        14.5
+      ]
+    ],
+    "label" : "HARNESS",
+    "readingOrder" : 16,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        765.5,
+        545
+      ],
+      [
+        22.5,
+        14.5
+      ]
+    ],
+    "label" : "Any",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        571.3333333333334
+      ],
+      [
+        143.5,
+        34
+      ]
+    ],
+    "label" : "Model Runner, 20 Fonsos",
+    "readingOrder" : 18,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        643.5,
+        571.3333333333334
+      ],
+      [
+        117,
+        34
+      ]
+    ],
+    "label" : "opencode, 20 Fonsos",
+    "readingOrder" : 19,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        649.5
+      ],
+      [
+        44.5,
+        14.5
+      ]
+    ],
+    "label" : "LABEL",
+    "readingOrder" : 20,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        765.5,
+        649.5
+      ],
+      [
+        22.5,
+        14.5
+      ]
+    ],
+    "label" : "Any",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        676
+      ],
+      [
+        108,
+        34
+      ]
+    ],
+    "label" : "Personal, 20 Fonsos",
+    "readingOrder" : 22,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        608,
+        676
+      ],
+      [
+        112.5,
+        34
+      ]
+    ],
+    "label" : "Research, 20 Fonsos",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        718
+      ],
+      [
+        84,
+        34
+      ]
+    ],
+    "label" : "Work, 20 Fonsos",
+    "readingOrder" : 24,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        796
+      ],
+      [
+        52,
+        14.5
+      ]
+    ],
+    "label" : "DEVICE",
+    "readingOrder" : 25,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        765.5,
+        796
+      ],
+      [
+        22.5,
+        14.5
+      ]
+    ],
+    "label" : "Any",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        822.5
+      ],
+      [
+        103.5,
+        34
+      ]
+    ],
+    "label" : "Studio 1, 14 Fonsos",
+    "readingOrder" : 27,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        603.5,
+        822.5
+      ],
+      [
+        105.5,
+        34
+      ]
+    ],
+    "label" : "Studio 2, 13 Fonsos",
+    "readingOrder" : 28,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        864.5
+      ],
+      [
+        106,
+        34
+      ]
+    ],
+    "label" : "Studio 3, 13 Fonsos",
+    "readingOrder" : 29,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        942.5
+      ],
+      [
+        65,
+        14.5
+      ]
+    ],
+    "label" : "PROJECT",
+    "readingOrder" : 30,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        765.5,
+        942.5
+      ],
+      [
+        22.5,
+        14.5
+      ]
+    ],
+    "label" : "Any",
+    "readingOrder" : 31,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        969
+      ],
+      [
+        96,
+        34
+      ]
+    ],
+    "label" : "Design, 13 Fonsos",
+    "readingOrder" : 32,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        1011
+      ],
+      [
+        295.5,
+        34
+      ]
+    ],
+    "label" : "Quarterly operations planning with a long project name, 13 Fonsos",
+    "readingOrder" : 33,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        1053
+      ],
+      [
+        115.5,
+        34
+      ]
+    ],
+    "label" : "Reporting, 14 Fonsos",
+    "readingOrder" : 34,
+    "traits" : 1
+  }
+]

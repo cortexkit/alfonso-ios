@@ -1,0 +1,218 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        80.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        173.58916360139847,
+        77.83333333333333
+      ],
+      [
+        54.821672797203064,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        128
+      ],
+      [
+        60,
+        28.666666666666657
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        160.66666666666669
+      ],
+      [
+        122.33333333333331,
+        14.333333333333343
+      ]
+    ],
+    "label" : "GPT-6.1 Sol · OpenAI",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        201
+      ],
+      [
+        118,
+        35
+      ]
+    ],
+    "label" : "Team",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        201
+      ],
+      [
+        118,
+        35
+      ]
+    ],
+    "label" : "Setup",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        262,
+        201
+      ],
+      [
+        118,
+        35
+      ]
+    ],
+    "label" : "Context",
+    "readingOrder" : 6,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        262
+      ],
+      [
+        67.33333333333333,
+        14.333333333333314
+      ]
+    ],
+    "label" : "CONTEXT",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34.00000000000001,
+        300.33333333333337
+      ],
+      [
+        97.66666666666669,
+        36
+      ]
+    ],
+    "label" : "596,7k",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        137.554692029953,
+        314.61555989583337
+      ],
+      [
+        169,
+        18
+      ]
+    ],
+    "label" : "tokens in the last prompt",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        350.33333333333337
+      ],
+      [
+        329,
+        33.666666666666686
+      ]
+    ],
+    "label" : "Magic Context doesn't manage this chat, so this is the provider's total alone.",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        94.33333333333333,
+        462
+      ],
+      [
+        213.33333333333337,
+        18
+      ]
+    ],
+    "label" : "Couldn't read this chat's steps.",
+    "readingOrder" : 11,
+    "traits" : 64
+  }
+]

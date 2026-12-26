@@ -1,0 +1,9 @@
+# Ignored files engram backs up (one path per line, relative to this root).
+# Design notes, investigations, research and audits: git doesn't keep them.
+.cortexkit/internal-docs/
+# Maintainer scripts.
+.cortexkit/scripts/
+# Spec campaign drafts, Athena consult verdicts, and salvaged worker output.
+.cortexkit/prefrontal/drafts/
+.cortexkit/prefrontal/task-outputs/
+.cortexkit/prefrontal/salvage/

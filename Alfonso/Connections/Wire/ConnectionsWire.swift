@@ -1,0 +1,147 @@
+import Foundation
+
+enum ConnectionsWire {
+    static let moduleID = "plexus"
+    static let operationNames: Set<String> = [
+        FedOperation.connectionsOverview.rawValue,
+        FedOperation.policiesList.rawValue,
+        FedOperation.auditList.rawValue,
+        FedOperation.policiesSet.rawValue,
+        FedOperation.rulesAdd.rawValue,
+        FedOperation.connectionsTools.rawValue,
+        FedOperation.connectionsToolsApprove.rawValue,
+        FedOperation.connectionsAskForAccessSet.rawValue,
+    ]
+    static let moduleOverrides = Dictionary(uniqueKeysWithValues: operationNames.map { ($0, moduleID) })
+
+    /// Resolve against the current pairing list each time. Connection IDs can
+    /// collide across computers, so an unavailable key must never use another client.
+    static func client(
+        forComputerKey key: String, among paired: [(id: String, client: any ManagementClient)]
+    ) -> (any ManagementClient)? {
+        paired.first { $0.id == key }?.client
+    }
+
+    enum PolicyEffect: String, Sendable {
+        case askFirst = "ask_first"
+        case allow, block
+    }
+
+    enum RuleEffect: String, Sendable { case allow, deny }
+    enum TargetKind: String, Sendable {
+        case email
+        case webHost = "web.host"
+    }
+    enum TargetScope: String, Sendable { case exact, domain }
+
+    struct Target: Equatable, Sendable {
+        let kind: TargetKind
+        let scope: TargetScope
+        let value: String
+
+        // A stored value proves a lost write only if it matches the sent bytes.
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.kind == rhs.kind && lhs.scope == rhs.scope && lhs.value.utf8.elementsEqual(rhs.value.utf8)
+        }
+    }
+
+    enum AuditLimit: UInt64, Sendable { case recent = 5, full = 50 }
+    enum AddHolder: Equatable, Sendable { case agent(String), anyLocal }
+    enum InvalidRequest: Error, Equatable { case blankConnection, blankAction, blankAgent, wildcardTarget, tools }
+
+    struct RuleAdd: Equatable, Sendable {
+        let connectionID: String
+        let action: String
+        let holder: AddHolder
+        let target: Target?
+        let effect: RuleEffect
+
+        init(connectionID: String, action: String, holder: AddHolder, target: Target?, effect: RuleEffect) throws {
+            try check(connectionID: connectionID, action: action)
+            if case .agent(let id) = holder, id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                throw InvalidRequest.blankAgent
+            }
+            if action == "*", target != nil { throw InvalidRequest.wildcardTarget }
+            self.connectionID = connectionID
+            self.action = action
+            self.holder = holder
+            self.effect = effect
+            if let target {
+                let value = target.value.trimmingCharacters(in: .whitespacesAndNewlines)
+                self.target = value.isEmpty ? nil : Target(kind: target.kind, scope: target.scope, value: value)
+            } else {
+                self.target = nil
+            }
+        }
+    }
+
+    enum Request: Sendable {
+        case overview
+        case policies(connectionID: String)
+        case audit(connectionID: String, limit: AuditLimit, cursor: UInt64?)
+        case setPolicy(connectionID: String, action: String, effect: PolicyEffect)
+        case addRule(RuleAdd)
+        case tools(connectionID: String)
+        case approveTools(connectionID: String, tools: [WaitingTool])
+        case setAskForAccess(connectionID: String, on: Bool)
+
+        var method: String {
+            switch self {
+            case .overview: FedOperation.connectionsOverview.rawValue
+            case .policies: FedOperation.policiesList.rawValue
+            case .audit: FedOperation.auditList.rawValue
+            case .setPolicy: FedOperation.policiesSet.rawValue
+            case .addRule: FedOperation.rulesAdd.rawValue
+            case .tools: FedOperation.connectionsTools.rawValue
+            case .approveTools: FedOperation.connectionsToolsApprove.rawValue
+            case .setAskForAccess: FedOperation.connectionsAskForAccessSet.rawValue
+            }
+        }
+
+        func checkedParams() throws -> [String: any Sendable] {
+            switch self {
+            case .overview:
+                return [:]
+            case .policies(let id), .tools(let id):
+                try check(connectionID: id)
+                return ["connection_id": id]
+            case .audit(let id, let limit, let cursor):
+                try check(connectionID: id)
+                var params: [String: any Sendable] = ["connection_id": id, "limit": limit.rawValue]
+                if let cursor { params["cursor"] = cursor }
+                return params
+            case .setPolicy(let id, let action, let effect):
+                try check(connectionID: id, action: action)
+                return ["connection_id": id, "action": action, "effect": effect.rawValue]
+            case .addRule(let rule):
+                let holder: [String: String] = switch rule.holder {
+                case .agent(let id): ["kind": "agent", "agent_id": id]
+                case .anyLocal: ["kind": "any_local"]
+                }
+                var params: [String: any Sendable] = ["connection_id": rule.connectionID, "action": rule.action,
+                                                      "effect": rule.effect.rawValue, "holder": holder]
+                if let target = rule.target {
+                    params["target"] = ["kind": target.kind.rawValue, "scope": target.scope.rawValue, "value": target.value]
+                }
+                return params
+            case .approveTools(let id, let tools):
+                try check(connectionID: id)
+                guard (1...WaitingTool.mostAtOnce).contains(tools.count),
+                      Set(tools.map { Data($0.name.utf8) }).count == tools.count else { throw InvalidRequest.tools }
+                return ["connection_id": id, "tools": tools.map { ["name": $0.name, "revision": $0.revision] }]
+            case .setAskForAccess(let id, let on):
+                try check(connectionID: id)
+                return ["connection_id": id, "on": on]
+            }
+        }
+    }
+
+    private static func check(connectionID: String, action: String? = nil) throws {
+        guard !connectionID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw InvalidRequest.blankConnection
+        }
+        if let action, action.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            throw InvalidRequest.blankAction
+        }
+    }
+}

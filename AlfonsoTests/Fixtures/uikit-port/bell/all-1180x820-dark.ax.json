@@ -1,0 +1,454 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        547.75,
+        109.75
+      ],
+      [
+        84.5,
+        20.5
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        776,
+        100
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Order",
+    "readingOrder" : 1,
+    "traits" : 1,
+    "value" : "Oldest first"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        820,
+        100
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        152
+      ],
+      [
+        56,
+        32
+      ]
+    ],
+    "label" : "All 5",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        380,
+        152
+      ],
+      [
+        100.5,
+        32
+      ]
+    ],
+    "label" : "Approvals 1",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        488.5,
+        152
+      ],
+      [
+        69.5,
+        32
+      ]
+    ],
+    "label" : "Asks 2",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        566,
+        152
+      ],
+      [
+        85.5,
+        32
+      ]
+    ],
+    "label" : "Notices 1",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        202
+      ],
+      [
+        264,
+        18
+      ]
+    ],
+    "label" : "Couldn't dismiss this notice. Try again.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        318,
+        232
+      ],
+      [
+        101.5,
+        14.5
+      ]
+    ],
+    "label" : "COMPUTERS, 1",
+    "readingOrder" : 8,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        333,
+        274.16700000000003
+      ],
+      [
+        18,
+        16
+      ]
+    ],
+    "label" : "Wi-Fi Error",
+    "readingOrder" : 9,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        362,
+        272.5
+      ],
+      [
+        164,
+        19.5
+      ]
+    ],
+    "label" : "Studio isn't answering",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        362,
+        296
+      ],
+      [
+        263.5,
+        14.5
+      ]
+    ],
+    "label" : "Its Fonsos show what it last sent. Since 01:00.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        332,
+        322.5
+      ],
+      [
+        76,
+        28.5
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        418,
+        322.5
+      ],
+      [
+        129,
+        28.5
+      ]
+    ],
+    "label" : "Hide until it's back",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        318,
+        393
+      ],
+      [
+        97.5,
+        14.5
+      ]
+    ],
+    "label" : "APPROVALS, 1",
+    "readingOrder" : 14,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        417.5
+      ],
+      [
+        548,
+        97.5
+      ]
+    ],
+    "label" : "Ada · Releases, Allow access to the release repository?",
+    "readingOrder" : 15,
+    "traits" : 65
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        541
+      ],
+      [
+        38,
+        14.5
+      ]
+    ],
+    "label" : "ASKS",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        360,
+        541
+      ],
+      [
+        9,
+        14.5
+      ]
+    ],
+    "label" : "2",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        567.5
+      ],
+      [
+        49.5,
+        19.5
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 18,
+    "traits" : 65537
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        597
+      ],
+      [
+        548,
+        107.5
+      ]
+    ],
+    "label" : "Ada asks, Ship the release today, or wait for the last review?, Blocking, Hard to undo, now",
+    "readingOrder" : 19,
+    "traits" : 65
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        730.5
+      ],
+      [
+        111.5,
+        19.5
+      ]
+    ],
+    "label" : "Other requests",
+    "readingOrder" : 20,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        760
+      ],
+      [
+        548,
+        77
+      ]
+    ],
+    "label" : "An ask this app can't read, This version of Alfonso can’t show the details.",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        318,
+        863
+      ],
+      [
+        138,
+        14.5
+      ]
+    ],
+    "label" : "UNREAD NOTICES, 1",
+    "readingOrder" : 22,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1051.667
+      ],
+      [
+        71,
+        18
+      ]
+    ],
+    "label" : "All notices",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        552,
+        75
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 24,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

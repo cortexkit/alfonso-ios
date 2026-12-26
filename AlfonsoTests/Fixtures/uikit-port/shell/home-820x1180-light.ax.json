@@ -1,0 +1,661 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14,
+        40
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Menu",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14,
+        92
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "All Fonsos",
+    "readingOrder" : 1,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        146
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Alfonso 10",
+    "readingOrder" : 2,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        203
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Alfonso 2",
+    "readingOrder" : 3,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        260
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Alfonso 9",
+    "readingOrder" : 4,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        317
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Alfonso 7",
+    "readingOrder" : 5,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        374
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Alfonso 8",
+    "readingOrder" : 6,
+    "traits" : 1,
+    "value" : "2 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        431
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Alfonso 0",
+    "readingOrder" : 7,
+    "traits" : 9,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        488
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Alfonso 3",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "1 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        545
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Alfonso 4",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : "1 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        602
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Alfonso 6",
+    "readingOrder" : 10,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        659
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Alfonso 1",
+    "readingOrder" : 11,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        716
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Alfonso 5",
+    "readingOrder" : 12,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        773
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Alfonso 11",
+    "readingOrder" : 13,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14,
+        1056
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 14,
+    "traits" : 1,
+    "value" : "2"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14,
+        1108
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Settings",
+    "readingOrder" : 15,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        92,
+        50.75
+      ],
+      [
+        73.5,
+        26.5
+      ]
+    ],
+    "label" : "Fonsos",
+    "readingOrder" : 16,
+    "traits" : 65600
+  },
+  {
+    "accessibilityIdentifier" : "pad-filter-All",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        179.5,
+        48
+      ],
+      [
+        62,
+        32
+      ]
+    ],
+    "label" : "All 12",
+    "readingOrder" : 17,
+    "traits" : 9
+  },
+  {
+    "accessibilityIdentifier" : "pad-filter-Needs you",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        247.5,
+        48
+      ],
+      [
+        112,
+        32
+      ]
+    ],
+    "label" : "Needs you 3",
+    "readingOrder" : 18,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-filter-Working",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        365.5,
+        48
+      ],
+      [
+        96,
+        32
+      ]
+    ],
+    "label" : "Working 4",
+    "readingOrder" : 19,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-filter-Idle",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        467.5,
+        48
+      ],
+      [
+        63.5,
+        32
+      ]
+    ],
+    "label" : "Idle 8",
+    "readingOrder" : 20,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        712,
+        42
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Search Fonsos",
+    "readingOrder" : 21,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        756,
+        42
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Filter Fonsos",
+    "readingOrder" : 22,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-card-agent-10",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        92,
+        96
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Alfonso 10, Idle, Comparing the two drafts. The shorter one keeps the important details.",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-card-agent-2",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        453,
+        96
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Alfonso 2, Idle, Comparing the two drafts. The shorter one keeps the important details.",
+    "readingOrder" : 24,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-card-agent-9",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        92,
+        256
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Alfonso 9, Working, The review is complete. The next step can start when you’re ready.",
+    "readingOrder" : 25,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-card-agent-7",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        453,
+        256
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Alfonso 7, Idle, Waiting on your answer before I update the shared notes.",
+    "readingOrder" : 26,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-card-agent-8",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        92,
+        416
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Alfonso 8, Idle, 2 waiting, The first layout is ready. I’m checking the smaller window next.",
+    "readingOrder" : 27,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-card-agent-0",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        453,
+        416
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Alfonso 0, Working, The first layout is ready. I’m checking the smaller window next.",
+    "readingOrder" : 28,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-card-agent-3",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        92,
+        576
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Alfonso 3, Working, 1 waiting, Waiting on your answer before I update the shared notes.",
+    "readingOrder" : 29,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-card-agent-4",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        453,
+        576
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Alfonso 4, Idle, 1 waiting, The first layout is ready. I’m checking the smaller window next.",
+    "readingOrder" : 30,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-card-agent-6",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        92,
+        736
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Alfonso 6, Working, Comparing the two drafts. The shorter one keeps the important details.",
+    "readingOrder" : 31,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-card-agent-1",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        453,
+        736
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Alfonso 1, Idle, The review is complete. The next step can start when you’re ready.",
+    "readingOrder" : 32,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-card-agent-5",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        92,
+        896
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Alfonso 5, Idle, The review is complete. The next step can start when you’re ready.",
+    "readingOrder" : 33,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "pad-card-agent-11",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        453,
+        896
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Alfonso 11, Idle, Waiting on your answer before I update the shared notes.",
+    "readingOrder" : 34,
+    "traits" : 1
+  }
+]

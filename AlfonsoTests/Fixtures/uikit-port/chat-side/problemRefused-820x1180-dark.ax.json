@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.5,
+        273
+      ],
+      [
+        157.5,
+        20.5
+      ]
+    ],
+    "label" : "Couldn't be sent",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35,
+        305.5
+      ],
+      [
+        232.5,
+        38
+      ]
+    ],
+    "label" : "The connection ended before the message could be confirmed.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35,
+        355.5
+      ],
+      [
+        53.5,
+        34.5
+      ]
+    ],
+    "label" : "Edit",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        355.5
+      ],
+      [
+        73.5,
+        34.5
+      ]
+    ],
+    "label" : "Delete",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35,
+        402
+      ],
+      [
+        268,
+        24
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 4,
+    "traits" : 1
+  }
+]

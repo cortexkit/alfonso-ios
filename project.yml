@@ -1,0 +1,3894 @@
+name: Alfonso
+options:
+  bundleIdPrefix: io.cortexkit
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    # Must never sort BELOW a version already uploaded: TestFlight groups builds
+    # by this string and presents the highest group as current, so a lower value
+    # strands every later build in an older-looking group the tester has to go
+    # looking for. The first upload used 1.0.
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "47"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: 5R5846NBPW
+# Producer sample pins are verified by scripts/check-sample-pins.py before Swift builds.
+samplePins:
+  operator-review-v1-v1.0:
+    repository: subconscious
+    commit: b4d550f72e2ae960c36ef7f2c258391bc16e3a0b
+    tag: subc-daemon-v0.68.22
+    tagObject: aea3a9fd4d62525bc45fa178ed22fd3a8c2764d9
+    directory: vectors/operator-review-v1
+    fixtures: operator-review-v1-v1.0
+  connectors-local-mcp-v1-v1.0:
+    repository: subconscious
+    commit: f9f3ec2df7cd5f4f43744c6e7d7673f18c2bb7df
+    tagObject: f9f3ec2df7cd5f4f43744c6e7d7673f18c2bb7df
+    directory: vectors/connectors-local-mcp-v1
+    fixtures: connectors-local-mcp-v1
+  project-pack-v1.3:
+    repository: entorhinal
+    commit: d48946fcfce323c55221cceda263a82c0a4c921a
+    tagObject: 24eea565ad2b13f0c9a0044d4c53d0aa62798b6f
+    directory: test-vectors/project-pack-v1
+    fixtures: project-pack-v1.3
+  memory-pack-v1.6:
+    repository: entorhinal
+    commit: f6679b39c1f0a78446b360552eb13eba1c4c7196
+    tagObject: 5bbf8191234385ebc624cf2a63c4a195f84f0e08
+    directory: test-vectors/memory-pack-v1
+    fixtures: memory-pack-v1.6
+  catalog-browse-icon-v1:
+    repository: cortexkit-cloud
+    commit: 7278a5adc43b0fd5526acbb6a01731acf07c6753
+    tagObject: 49ab4de77956ce44eab8d2ef72f2694ab6a8e8ea
+    directory: test-vectors/catalog-browse-v1
+    fixtures: catalog-browse-icon-v1
+  connectors-directory-vectors-v1.1:
+    repository: cortexkit-cloud
+    commit: fe4b50782b68a34d25e3eef1ce5e3a85375a8d64
+    tagObject: fe4b50782b68a34d25e3eef1ce5e3a85375a8d64
+    directory: test-vectors/connectors-directory-v1
+    fixtures: connectors-directory-vectors-v1.1
+  catalog-auto-updates-v1:
+    repository: entorhinal
+    commit: 1e0233b5690b1a300ac2abd4168124c67036a4e7
+    tagObject: ef22212d20deda2a53fc496f9428d50a2a4453ed
+    directory: test-vectors/catalog-auto-updates-v1
+    fixtures: catalog-auto-updates-v1
+  catalog-installed-v1.11:
+    repository: entorhinal
+    commit: dfc15de74cc171f700a0c966e1205942afb8de96
+    tagObject: 2d4730ccc7b411550bcab54906e7ca658eebc452
+    directory: test-vectors/catalog-installed-v1
+    fixtures: catalog-installed-v1.11
+  catalog-review-v2.21:
+    repository: entorhinal
+    commit: 03a28a911fff45bec13e2b7755cff43b3b0d5748
+    tagObject: 7a07d8dacf2f5f0268a6f11827e804bc6b848fad
+    directory: test-vectors/catalog-review-v2
+    fixtures: catalog-review-v2
+  catalog-flow-asks-v1.1:
+    repository: entorhinal
+    commit: 3f32af5a7d3ca20946f2af598e1d7faf92797be6
+    tagObject: 96ef6c6758c98c4be47d86fb22d18e3b40e9b08c
+    directory: test-vectors/catalog-flow-asks-v1
+    fixtures: catalog-flow-asks-v1.1
+  project-folder-v1.4:
+    repository: entorhinal
+    commit: 5e00787775cef150be0ae5894ba5c4698ddd1a88
+    tagObject: 566aa5d9b1f39e9c9e3c27490ebc7321dafbf6a9
+    directory: test-vectors/project-folder-v1
+    fixtures: project-folder-v1.4
+  catalog-consumer-replaces-v1.1:
+    repository: entorhinal
+    commit: 7834efc076d9d5318bbd991334f9681fd5c4d824
+    tagObject: fb970f665b74193651f438f524b4457da0bfed66
+    directory: test-vectors/catalog-consumer-replaces-v1
+    fixtures: catalog-consumer-replaces-v1.1
+  key-deposit-v1:
+    repository: claustrum
+    commit: e6f2e7ba2b9172add88a18d9e65f8891e9651ea7
+    tagObject: 54135a86fd77e525afa931e4fd9a4515aa2dcee0
+    directory: crates/credentials-module/tests/vectors/key-deposit-v1
+    fixtures: key-deposit-v1
+  connect-flow-v1.2:
+    repository: claustrum
+    commit: 0dfa07935eeb48da14b28f0b8bb81571a0a0c295
+    tagObject: 92c957c675817e9c99a2a4c6d1074d746f442cd8
+    directory: crates/credentials-module/tests/fixtures/connect-flow-v1
+    fixtures: connect-flow-v1
+  connect-flow-v1.4:
+    repository: claustrum
+    commit: 19f9ea0d0c1a089a0dd59c7a2babf0f555ddae0e
+    tagObject: 89f135383488fb34e32d1f2d22e119152fba0618
+    directory: crates/credentials-module/tests/fixtures/connect-flow-v1.4
+    fixtures: connect-flow-v1.4
+  project-kinds-v1.1:
+    repository: entorhinal
+    commit: 2a648b8be564c9276ac3c0fab5ffc798e91eb996
+    tagObject: 2b2571cd6fdea37028195e72c948d2d3613c2ccb
+    directory: test-vectors/project-kinds-v1
+    fixtures: project-kinds-v1.1
+  project-computers-v1.1:
+    repository: entorhinal
+    commit: 0bca4c6baa1557cf8831999a7192101131555644
+    tagObject: e57396fe08aa13485928c7d1b55ced8af598fbf8
+    directory: test-vectors/project-computers-v1
+    fixtures: project-computers-v1
+  projects-place-v1.13:
+    repository: entorhinal
+    commit: e7ea070f801764b0b3f58099680ea8b445fcf050
+    tagObject: ce49223867c47ae8d011d5b470c1f55a15ecbde4
+    directory: test-vectors/projects-place-v1
+    fixtures: projects-place-v1.13
+  projects-place-v1.17:
+    repository: entorhinal
+    commit: 37b5cf5eec11409dd77b7dfd49665b6ada4b8244
+    tagObject: c353afb758cc6991fcd7fb1bee62bd3e54ab3647
+    directory: test-vectors/projects-place-v1
+    fixtures: projects-place-v1.17
+  worker-roles-v1:
+    repository: prefrontal-archive
+    commit: 2f2eaf2d8798fdabb4fc05e766d0ba1ac0dde224
+    tagObject: 779b6cddabd9dac6a70c7f3e0b852d1e69841e28
+    directory: test-vectors/worker-roles-v1
+    fixtures: worker-roles-v1
+  agent-configuration-v1.10:
+    repository: prefrontal-archive
+    commit: f948191d45ce69d89f450ea65d253b75c74eebd2
+    tagObject: d5f0d87965fc6c83eef21ef067b259ca2873d843
+    directory: test-vectors/agent-configuration-v1
+    fixtures: agent-configuration-v1
+  agent-configuration-v1.13:
+    repository: prefrontal
+    commit: 6d45e3edfa20c2bd634e4b0ab54c3fec7470f600
+    tagObject: a87a1459679a6f59b78dc04e4967ff1853d02f6b
+    directory: test-vectors/agent-configuration-v1
+    fixtures: agent-configuration-v1.13
+  operator-file-read-vectors-v1.1:
+    repository: prefrontal
+    commit: e7595c0ff109c15c2ef3c1fdd2677a50ae48ee37
+    tagObject: 70ea8839c527048aca4b57499dbc04b6d6a29694
+    directory: test-vectors/operator-file-read-v1
+    fixtures: operator-file-read-v1.1
+  reviews-vectors-v1.7:
+    repository: prefrontal
+    commit: e7595c0ff109c15c2ef3c1fdd2677a50ae48ee37
+    tagObject: d5955ec55b0300bbe8f9680d3519d2fb54bd9906
+    directory: test-vectors/reviews-v1
+    fixtures: reviews-v1.7
+  attachment-upload-vectors-v1.1:
+    repository: prefrontal
+    commit: e7595c0ff109c15c2ef3c1fdd2677a50ae48ee37
+    tagObject: cb4f9f5f3fe56f3408b442d461600191c8799486
+    directory: test-vectors/attachment-upload-v1
+    fixtures: attachment-upload-v1.1
+  agent-configuration-skills-v1:
+    repository: prefrontal
+    commit: 6d45e3edfa20c2bd634e4b0ab54c3fec7470f600
+    tagObject: b29a7d2554e34f1c50b2f77a2c64290dc34e0c4b
+    directory: test-vectors/agent-configuration-skills-v1
+    fixtures: agent-configuration-skills-v1
+  awaited-work-approvals-v1.1:
+    repository: prefrontal-archive
+    commit: f948191d45ce69d89f450ea65d253b75c74eebd2
+    tagObject: 358dc2515cc9049ecaa29b72448068ed7fe242dd
+    directory: test-vectors/awaited-work-approvals-v1.1
+    fixtures: awaited-work-approvals-v1.1
+  email-send-v1.3:
+    repository: plexus
+    commit: f8812a6964d80ea632fa5c7f1a363707f2191770
+    tagObject: 328599ea18d6cc756932737468a65a5705d3da06
+    directory: crates/plexus-module/tests/fixtures/email-send-v1
+    fixtures: email-send-v1
+  plugin-access-v1.11:
+    repository: plexus
+    commit: f8812a6964d80ea632fa5c7f1a363707f2191770
+    tagObject: b07fee9458e00a50b4a96712cfa467c058f73059
+    directory: crates/plexus-module/tests/fixtures/plugin-access-v1
+    fixtures: plugin-access-v1
+  plugin-review-v2.6:
+    repository: plexus
+    commit: c527afe94911eaf795e73ba3ef2299cd50a406d0
+    tagObject: 7bc05ebe1631994a7ad02cbf4ab6bbddeab94093
+    directory: crates/plexus-module/tests/fixtures/plugin-review-v2
+    fixtures: plugin-review-v2
+  plugin-review-v3.2:
+    repository: plexus
+    commit: 0d95bd5528134e5192a5f1a149fd3962fd1287ee
+    tagObject: d1004f1a4e3820b4e0fa8762fb0792a0fcabb712
+    directory: crates/plexus-module/tests/fixtures/plugin-review-v3.2
+    fixtures: plugin-review-v3.2
+  ability-access-vectors-9:
+    repository: cerebellum
+    commit: 8a63f13643a2f7f49c601287abf8711e977b0036
+    tagObject: e0b888360d5ba5e6b4d61142d4e96fcd3634827a
+    directory: crates/cerebellum/tests/vectors/ability-access-v1
+    fixtures: ability-access-v1
+  ask-keep-for-later-v1:
+    repository: prefrontal-archive
+    commit: cf4c7f838f92cb9d81ecf4c570e6de4049e489f7
+    tagObject: 259985d37b9d5f37b33577279b7769199b3a4ac8
+    directory: test-vectors/ask-keep-for-later-v1
+    fixtures: ask-keep-for-later-v1
+  board-wait-root-v1.1:
+    repository: prefrontal-archive
+    commit: 893b1b84d86f4c57836712d982291cee79cb590a
+    tagObject: 3a0bc58ade129a3c4000b1c284d931263c01cfb1
+    directory: test-vectors/board-wait-root-v1
+    fixtures: board-wait-root-v1
+  account-deletion-vectors-v1:
+    repository: cortexkit-cloud
+    commit: 51eddf11efc4d7cec8e1296e8ada23a6ec99dd6a
+    tagObject: 51eddf11efc4d7cec8e1296e8ada23a6ec99dd6a
+    directory: test-vectors/account-deletion
+    fixtures: account-deletion-v1
+  account-login-vectors-v3:
+    repository: cortexkit-cloud
+    commit: 97d05110733480c275efe55d7c004a2e266d18d3
+    tagObject: 97d05110733480c275efe55d7c004a2e266d18d3
+    directory: test-vectors/account-login
+    fixtures: account-login-v3
+  board-versions-v2.1:
+    repository: prefrontal-archive
+    commit: 597d74812b9ea44b061a299e4a54345b61b01fce
+    tagObject: f575b7a3e23bfd6916de3a799589a3fd7b217b1e
+    directory: test-vectors/board-versions-v2.1
+    fixtures: board-versions-v2.1
+  board-versions-v3:
+    repository: prefrontal-archive
+    commit: d4ac7dc00d6f467743ca262653fe1b4281f8e451
+    tagObject: c09af28835021b4a8b2be8e88116e716422b5b5a
+    directory: test-vectors/board-versions-v3
+    fixtures: board-versions-v3
+  board-versions-v3.1:
+    repository: prefrontal-archive
+    commit: c2bd2f594c14101190f9cd0d537d51fad5877253
+    tagObject: afd1ba510928e11f64150a8e3b4041eb92452495
+    directory: test-vectors/board-versions-v3.1
+    fixtures: board-versions-v3.1
+  agent-identity-reads-v1.3:
+    repository: entorhinal
+    commit: c1f8d0d9bd4153d6de9acae32891eef1503ddba1
+    tagObject: 4f8dc7863862a639e067581fd3085e9c652cf2ce
+    directory: test-vectors/agent-identity-reads-v1
+    fixtures: agent-identity-reads-v1
+  agent-sessions-v1.23:
+    repository: entorhinal
+    commit: 37b5cf5eec11409dd77b7dfd49665b6ada4b8244
+    tagObject: 5a2470a4fcb922465b3b339548d6051f1e52a47c
+    directory: test-vectors/agent-sessions-v1
+    fixtures: agent-sessions-v1
+  fleet-watch-v1.3:
+    repository: entorhinal
+    commit: d81923a090525c80c98721bfb69e578ce7866221
+    tagObject: 94bb953449f45a0b56a37f69a386cdc6d8730a04
+    directory: test-vectors/fleet-watch-v1
+    fixtures: fleet-watch-v1
+  phone-reader-simple-v1:
+    repository: occipital
+    commit: e1402b1e6488a5507c69910bbb8537c0e13813b2
+    tagObject: 9510be38a3a830276fa843dad7800a7ad78a6f99
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-simple-v1
+    fixtures: phone-reader-simple-v1
+  project-resolve-v1.3:
+    repository: entorhinal
+    commit: 0137b652b20e6de894f04f2c49d7b78fee0ed1d2
+    tagObject: 22d5e90a79d614e2c33593904529dc1b2a0fdc42
+    directory: test-vectors/project-resolve-v1
+    fixtures: project-resolve-v1
+  projects-place-v1.7:
+    repository: entorhinal
+    commit: c72d29f9a6edbe2f34b37709a82780240fcf43df
+    tagObject: 04f9eda49c9c1b005146d6834b64e1a6555113d3
+    directory: test-vectors/projects-place-v1
+    fixtures: projects-place-v1
+  phone-reader-request-context-v2:
+    repository: occipital
+    commit: f528033d8b9ef9543191617395198b86e4027fb9
+    tagObject: f528033d8b9ef9543191617395198b86e4027fb9
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-request-context-v2
+    fixtures: phone-reader-request-context-v2
+  phone-reader-run-stopped-v1:
+    repository: occipital
+    commit: 9ba8a594a27aef2fc3af96c8127ed20ae5b83804
+    tagObject: 9ba8a594a27aef2fc3af96c8127ed20ae5b83804
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-run-stopped-v1
+    fixtures: phone-reader-run-stopped-v1
+  phone-reader-wake-records-v1:
+    repository: occipital
+    commit: 533bd0f89323edd61c0ffedbc1824630d5fe6527
+    tagObject: a61f5b80bc216cb68905e640727611afedc46625
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-wake-records-v1
+    fixtures: phone-reader-wake-records-v1
+  phone-reader-wake-ask-answer-v1:
+    repository: occipital
+    commit: dafc7e69480015a5ab7ea28538f5377891280821
+    tagObject: 7185a70a936e72ac00fbff762521de773f2d1bcc
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-wake-ask-answer-v1
+    fixtures: phone-reader-wake-ask-answer-v1
+  phone-reader-view-halves-v1:
+    repository: occipital
+    commit: dafc7e69480015a5ab7ea28538f5377891280821
+    tagObject: 519182f4f5a83dc06b0b977f89d8a8943b80fb50
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-view-halves-v1
+    fixtures: phone-reader-view-halves-v1
+  phone-reader-watch-continues-v2:
+    repository: occipital
+    commit: ab4b7af6073624f6fc0f805c1acda03881ea22ad
+    tagObject: ab4b7af6073624f6fc0f805c1acda03881ea22ad
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-watch-continues-v2
+    fixtures: phone-reader-watch-continues-v2
+  phone-reader-live-reattach-v2:
+    repository: occipital
+    commit: 15a1813ab85c90a3cefe8a59cef56ea99af42970
+    tagObject: da6311d8657af635c68ba6caa59c0fe28b4cfad8
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-live-reattach-v2
+    fixtures: phone-reader-live-reattach-v2
+  phone-reader-read-cause-v1:
+    repository: occipital
+    commit: f764180fe48cdbf435dc0ec502103e50f9efb064
+    tagObject: f764180fe48cdbf435dc0ec502103e50f9efb064
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-read-cause-v1
+    fixtures: phone-reader-read-cause-v1
+  phone-reader-events-v2:
+    repository: occipital
+    commit: 2a770a9178c9c9944e32f9a3036cf8967342f6e5
+    tagObject: b92d505fe8e3900b6a085571360479c053b854a5
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-events-v2
+    fixtures: phone-reader-events-v2
+  phone-reader-claim-retry-v3:
+    repository: occipital
+    commit: 9a80e901f8beddfe8ede77765d04c50fbbfc3942
+    tagObject: b7f64ebe7310227e2a944729a66ee4518c72cf4e
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-claim-retry-v3
+    fixtures: phone-reader-claim-retry-v3
+  phone-reader-read-moved-v1:
+    repository: occipital
+    commit: 0128855889ae50c481c703ec3f3f85c9dccb7c81
+    tagObject: a19d6fc58d20fd750a2cdd158ce4eaba0d5d5d0f
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-read-moved-v1
+    fixtures: phone-reader-read-moved-v1
+  phone-reader-send-moved-v1:
+    repository: occipital
+    commit: bd128ca9525d300f9deab3839a4d894ccee0d5ea
+    tagObject: 1cdd451f28522131d582358d83b3afecd54ab257
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-send-moved-v1
+    fixtures: phone-reader-send-moved-v1
+  phone-reader-send-released-v1:
+    repository: occipital
+    commit: cd2fc2dc7ca916b293cd6ad93cfe04177da7abbc
+    tagObject: cd2fc2dc7ca916b293cd6ad93cfe04177da7abbc
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-send-released-v1
+    fixtures: phone-reader-send-released-v1
+  phone-reader-send-runner-moving-v2:
+    repository: occipital
+    commit: e8c75ced65139560f3a4d11313de971b0439e1b5
+    tagObject: 8a9d14ac1b21feb11a413f7f4885339ca4d51cb4
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-send-runner-moving-v2
+    fixtures: phone-reader-send-runner-moving-v2
+  phone-reader-harness-not-installed-v1:
+    repository: occipital
+    commit: 0c8e6496ceb7d0cddd31abfadee8542f77ec17c4
+    tagObject: 7b27844d66427fdd0b0b4d7dc403d0b30a60c503
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-harness-not-installed-v1
+    fixtures: phone-reader-harness-not-installed-v1
+  chat-list-played-draft-6:
+    repository: occipital
+    tag: chat-list-voice-call-v2
+    commit: e41e3c0707da83df2f904f40fb71b37b162e6a63
+    tagObject: e41e3c0707da83df2f904f40fb71b37b162e6a63
+    directory: crates/occipital-app-reader/test-vectors/chat-list-played-draft-6
+    fixtures: chat-list-played-draft-6
+  chat-list-draft-6:
+    repository: occipital
+    tag: chat-list-voice-call-v2
+    commit: e41e3c0707da83df2f904f40fb71b37b162e6a63
+    tagObject: e41e3c0707da83df2f904f40fb71b37b162e6a63
+    directory: crates/occipital-app-reader/test-vectors/chat-list-draft-6
+    fixtures: chat-list-draft-6
+  chat-list-voice-call-v2:
+    repository: occipital
+    commit: e41e3c0707da83df2f904f40fb71b37b162e6a63
+    tagObject: e41e3c0707da83df2f904f40fb71b37b162e6a63
+    directory: crates/occipital-app-reader/test-vectors/chat-list-voice-call-v2
+    fixtures: chat-list-voice-call-v2
+  chat-list-vault-wait-v1:
+    repository: occipital
+    commit: 47508b733476e71b5e81f4a496e446f9546f8fc6
+    tagObject: 47508b733476e71b5e81f4a496e446f9546f8fc6
+    directory: crates/occipital-app-reader/test-vectors/chat-list-vault-wait-v1
+    fixtures: chat-list-vault-wait-v1
+  chat-list-stopped-call-v2:
+    repository: occipital
+    commit: 3e7e34f2491b80a42521d1c3850c092d91058702
+    tagObject: 3e7e34f2491b80a42521d1c3850c092d91058702
+    directory: crates/occipital-app-reader/test-vectors/chat-list-stopped-call-v2
+    fixtures: chat-list-stopped-call-v2
+  chat-list-switched-v2:
+    repository: occipital
+    commit: 55310fdb7751ac868dd7e3df3d43d18002f0d548
+    tagObject: 55310fdb7751ac868dd7e3df3d43d18002f0d548
+    directory: crates/occipital-app-reader/test-vectors/chat-list-switched-v2
+    fixtures: chat-list-switched-v2
+  chat-list-stopped-v2:
+    repository: occipital
+    commit: e053467a4cbe244ab2ba6a705c10d33a01313367
+    tagObject: e053467a4cbe244ab2ba6a705c10d33a01313367
+    directory: crates/occipital-app-reader/test-vectors/chat-list-stopped-v2
+    fixtures: chat-list-stopped-v2
+  chat-list-runner-away-v1:
+    repository: occipital
+    commit: 43f3670ef743aa77c4325aa4577b80a16084a25f
+    tagObject: 43f3670ef743aa77c4325aa4577b80a16084a25f
+    directory: crates/occipital-app-reader/test-vectors/chat-list-runner-away-v1
+    fixtures: chat-list-runner-away-v1
+  phone-reader-send-host-refused-v1:
+    repository: occipital
+    commit: 1d69a8571e66766676a713098a4df15f332246d1
+    tagObject: bd9d76027c6b2252c1e0792afea23d72769ea775
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-send-host-refused-v1
+    fixtures: phone-reader-send-host-refused-v1
+  phone-reader-send-modes-v1:
+    repository: occipital
+    commit: c0fbf299dab526b7cee675c47fde89423e3f61bf
+    tagObject: 6eb405dc6b1d58cad27a04875f0b75c412d9f1fe
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-send-modes-v1
+    fixtures: phone-reader-send-modes-v1
+  flow-card-structure-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/flow-card-structure-v1
+    fixtures: flow-card-structure-v1
+  cerebellum-agent-permission-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/cerebellum-agent-permission-v1
+    fixtures: cerebellum-agent-permission-v1
+  consent-card-text-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/consent-card-text-v1
+    fixtures: consent-card-text-v1
+  consent-phone-settled-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/consent-phone-settled-v1
+    fixtures: consent-phone-settled-v1
+  consent-phone-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/consent-phone-v1
+    fixtures: consent-phone-v1
+  consent-requester-astrocyte-card-wait-v1:
+    repository: cingulate
+    commit: 6e699673bc400f789b0a30890555473db4229906
+    tagObject: 4f73aaca01e2440e9c76006253187ecc02674502
+    directory: test-vectors/consent-requester-astrocyte-card-wait-v1
+    fixtures: consent-requester-astrocyte-card-wait-v1
+  transient-preview-v1:
+    repository: cingulate
+    commit: d2c01ac121654a1d2a39dfe633c953ab8d6b7d66
+    tagObject: ba8faea71f60bfe47fc48f5e4e05946160617145
+    directory: test-vectors/transient-preview-v1
+    fixtures: transient-preview-v1
+  transient-preview-once-v1:
+    repository: cingulate
+    commit: 5f07e1a71a5941998bafa9f0b1af8234938bfcfe
+    tagObject: ec80dc55910a5402f52c731289a77a52540c79fa
+    directory: test-vectors/transient-preview-once-v1
+    fixtures: transient-preview-once-v1
+  consent-requester-astrocyte-v1:
+    repository: cingulate
+    tag: consent-requester-astrocyte-v1
+    commit: e9a7dc1dea30639ba1cb984c327e208981a4eed8
+    tagObject: 03e64da1d2b7754d0eff14221d8dae7f8754bc6e
+    directory: test-vectors/consent-requester-astrocyte-v1
+    fixtures: consent-requester-astrocyte-v1
+  answer-any-device-v1:
+    repository: cingulate
+    commit: fc4634c3d3cb5661fa8da5a81b2322a1faa23751
+    tagObject: 6c6f2be68d44d8b2bb6fbd35f9a4b98397b2a694
+    directory: test-vectors/answer-any-device-v1
+    fixtures: answer-any-device-v1
+  consent-requester-astrocyte-media-v1.3:
+    repository: cingulate
+    commit: 27cc991d8f4ef1e2275b781bc6cf91edb080ea3f
+    tagObject: a9945107cc4586626315392cd6a9b55c922931fb
+    directory: test-vectors/consent-requester-astrocyte-media-v1.3
+    fixtures: consent-requester-astrocyte-media-v1.3
+  awaited-work-media-v1.1:
+    repository: cingulate
+    commit: c39b90738dec7c87d17b347be3c487e27876193f
+    tagObject: e232cf707aec1e1b322ac6c867b4b0da934b9e10
+    directory: test-vectors/awaited-work-media-v1.1
+    fixtures: awaited-work-media-v1.1
+  consent-session-ended-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/consent-session-ended-v1
+    fixtures: consent-session-ended-v1
+  danger-option-group-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/danger-option-group-v1
+    fixtures: danger-option-group-v1
+  flow-decision-phone-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/flow-decision-phone-v1
+    fixtures: flow-decision-phone-v1
+  flow-install-secrets-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/flow-install-secrets-v1
+    fixtures: flow-install-secrets-v1
+  flow-install-secrets-v2:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/flow-install-secrets-v2
+    fixtures: flow-install-secrets-v2
+  flow-install-entry-statements-v1:
+    repository: cingulate
+    commit: 7bd88a31a206d1d6a2c4ada40267ce65ed279467
+    tagObject: f8ae3b157c2f1879fe7ad9d712555dc8b4ba73b3
+    directory: test-vectors/flow-install-entry-statements-v1
+    fixtures: flow-install-entry-statements-v1
+  secret-use-approval-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/secret-use-approval-v1
+    fixtures: secret-use-approval-v1
+  secret-use-approval-v2:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/secret-use-approval-v2
+    fixtures: secret-use-approval-v2
+  consent-card-no-answer-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/consent-card-no-answer-v1
+    fixtures: consent-card-no-answer-v1
+  session-cards-v1.1:
+    repository: cingulate
+    commit: 84439fed3c7e22d69a09b8f32229f2dba81530ee
+    tagObject: 5ac736e78223ce58103f9905355cceef3bfa767b
+    directory: test-vectors/session-cards-v1
+    fixtures: session-cards-v1
+  consent-card-applies-to-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/consent-card-applies-to-v1
+    fixtures: consent-card-applies-to-v1
+  consent-sign-in-v1:
+    repository: cingulate
+    commit: 7b2da66ddf154afb4c73b4101d16d849f7dadf7e
+    tagObject: 28da695a426f1dad23bbf2e11227df8d3c979665
+    directory: test-vectors/consent-sign-in-v1
+    fixtures: consent-sign-in-v1
+  consent-sign-in-v2:
+    repository: cingulate
+    commit: 4f776dcc1c81e25ae1c06beb371bd5c1bde89726
+    tagObject: 845d565a6a87709c6352199e8f888f11d3994d6e
+    directory: test-vectors/consent-sign-in-v2
+    fixtures: consent-sign-in-v2
+  card-check-setting-v1.1:
+    repository: cingulate
+    commit: 84439fed3c7e22d69a09b8f32229f2dba81530ee
+    tagObject: 5e233b60b91d0e6ff61ee88fc3f83b8a445e75e8
+    directory: test-vectors/card-check-setting-v1
+    fixtures: card-check-setting-v1
+  secret-rule-port-v1:
+    repository: cingulate
+    commit: 84439fed3c7e22d69a09b8f32229f2dba81530ee
+    tagObject: 8867c920eea6312dc3d2379531b0e7931bef3a1f
+    directory: test-vectors/secret-rule-port-v1
+    fixtures: secret-rule-port-v1
+  push-secret-v1:
+    repository: claustrum
+    commit: a32b9b83c805e680e5b9556222e58fdf739724dc
+    tagObject: 2c6e650bc31c0a49a2ba005d9e44d27b90e65b7c
+    directory: crates/credentials-module/tests/fixtures/push-secret-v1
+    fixtures: push-secret-v1
+  mc-app-read-waiting-v1:
+    repository: magic-context
+    commit: ea9c73cd45909aaf70cf868f65023c189b55fd36
+    tagObject: ea9c73cd45909aaf70cf868f65023c189b55fd36
+    directory: crates/mc-module/testdata/mc-app-read-waiting-v1
+    fixtures: mc-app-read-waiting-v1
+  secret-rule-port-vault-v1:
+    repository: claustrum
+    commit: a32b9b83c805e680e5b9556222e58fdf739724dc
+    tagObject: aac639904fe75a0521debf4352c8dac169af56ae
+    directory: crates/credentials-module/tests/fixtures/secret-rule-port-v1
+    fixtures: secret-rule-port-vault-v1
+  option-grant-v1.1:
+    repository: cingulate
+    commit: b31c671bd0c12deacd62fa3a83b76c9af66b5b0d
+    tagObject: d5fe9b07e09898816ac3a66fb9397566069baa0c
+    directory: test-vectors/option-grant-v1
+    fixtures: option-grant-v1
+  consent-sign-in-asked-by-v1:
+    repository: cingulate
+    commit: 84439fed3c7e22d69a09b8f32229f2dba81530ee
+    tagObject: b00f154009341ecfc9d5ab57c07e636d222bb042
+    directory: test-vectors/consent-sign-in-asked-by-v1
+    fixtures: consent-sign-in-asked-by-v1
+  config-plan-texts-v1:
+    repository: cingulate
+    commit: 84439fed3c7e22d69a09b8f32229f2dba81530ee
+    tagObject: 1b2bfa99e57709e518514d66e33043f4b61e50a1
+    directory: test-vectors/config-plan-texts-v1
+    fixtures: config-plan-texts-v1
+  permissions-sign-v1.4:
+    repository: cingulate
+    commit: bcfc7d15b76bc78b2ecf744855570495541b85a6
+    tagObject: 5a5140f5449531416506fe4710a6cb1bb6ee8d19
+    directory: test-vectors/permissions-sign-v1
+    fixtures: permissions-sign-v1
+  answer-history-v1.1:
+    repository: cingulate
+    commit: 92d351ebe3b3f835e1449282cb1ca9066074b295
+    tagObject: 60ab6b8f8cea2d1380b6ee5c69e3256c3b25173a
+    directory: test-vectors/answer-history-v1
+    fixtures: answer-history-v1
+  config-plan-waiting-v1:
+    repository: cingulate
+    commit: 4f776dcc1c81e25ae1c06beb371bd5c1bde89726
+    tagObject: 287273ccecc38847a3829ad4719c38a2ebc6ca54
+    directory: test-vectors/config-plan-waiting-v1
+    fixtures: config-plan-waiting-v1
+  consent-requester-prefrontal-v1:
+    repository: cingulate
+    commit: 4f776dcc1c81e25ae1c06beb371bd5c1bde89726
+    tagObject: 642db37fef16c9235396e427f4db423560bb11b8
+    directory: test-vectors/consent-requester-prefrontal-v1
+    fixtures: consent-requester-prefrontal-v1
+  permissions-installed-module-v1:
+    repository: cingulate
+    commit: 4f776dcc1c81e25ae1c06beb371bd5c1bde89726
+    tagObject: 7911cfc05e959bc7319a9a86ead1f0ff8c79aaa4
+    directory: test-vectors/permissions-installed-module-v1
+    fixtures: permissions-installed-module-v1
+  basal-flow-install-cards-served-v1.2:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/basal-flow-install-cards-served-v1.2
+    fixtures: basal-flow-install-cards-served-v1.2
+  phone-reader-in-place-v1:
+    repository: occipital
+    commit: 91db1c05abfa11d1810868747171d52f4865e76e
+    tagObject: cacecd7210515d52c0329e5f9563cddc0ba3aa8f
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-in-place-v1
+    fixtures: phone-reader-in-place-v1
+  phone-reader-say-v1:
+    repository: occipital
+    commit: fb8a7752c8cba6252f456abc89da8eecf772e490
+    tagObject: 3ee4a823e7c7d3934f721ebd18ecf192dd310b3b
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-say-v1
+    fixtures: phone-reader-say-v1
+  phone-reader-say-v2:
+    repository: occipital
+    commit: a316cd65b7b7df8fcdf34118628de0ca586cf5cf
+    tagObject: 99e04ef54084decb52689865a950c942ae696ced
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-say-v2
+    fixtures: phone-reader-say-v2
+  phone-reader-say-diff-v1:
+    repository: occipital
+    commit: b860821fa85eb0201b4bd022bbdcc7c77c1bd93b
+    tagObject: 2fb640a5953d0d73ff318ec5504b8223c05ffc1d
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-say-diff-v1
+    fixtures: phone-reader-say-diff-v1
+  phone-reader-say-live-v3:
+    repository: occipital
+    commit: 15a1813ab85c90a3cefe8a59cef56ea99af42970
+    tagObject: cc34c1da3889fedb6edf8d2f4974cf1b963191be
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-say-live-v3
+    fixtures: phone-reader-say-live-v3
+  phone-reader-say-pending-v1:
+    repository: occipital
+    commit: 15a1813ab85c90a3cefe8a59cef56ea99af42970
+    tagObject: 60515761e1ea68abb8171731cfd530511a53637d
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-say-pending-v1
+    fixtures: phone-reader-say-pending-v1
+  phone-reader-mc-tool-views-v1:
+    repository: occipital
+    commit: c830234e64b7a976774b4fa4b33844c62e08487e
+    tagObject: 4426adfd47219ce3d02eae43530691222d573afa
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-mc-tool-views-v1
+    fixtures: phone-reader-mc-tool-views-v1
+  phone-reader-call-outcomes-v1:
+    repository: occipital
+    commit: 15a1813ab85c90a3cefe8a59cef56ea99af42970
+    tagObject: 09a7cea52a2383b45d4d48e65fe634b653e1e779
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-call-outcomes-v1
+    fixtures: phone-reader-call-outcomes-v1
+  phone-reader-live-ids-v1:
+    repository: occipital
+    commit: 2ad39b0c431af1d57230fa9ca4935b0de360cc76
+    tagObject: 052c7277791a27ae5008a32f840328c7494e3a3c
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-live-ids-v1
+    fixtures: phone-reader-live-ids-v1
+  phone-reader-live-ids-v3:
+    repository: occipital
+    commit: 916d1effd04e1176d811b1c46e39fd895ec4f858
+    tagObject: 916d1effd04e1176d811b1c46e39fd895ec4f858
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-live-ids-v3
+    fixtures: phone-reader-live-ids-v3
+  phone-reader-basal-tool-views-v2:
+    repository: occipital
+    commit: 8ab369ca3015fbbc29607113263bd18e12181d92
+    tagObject: 8ab369ca3015fbbc29607113263bd18e12181d92
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-basal-tool-views-v2
+    fixtures: phone-reader-basal-tool-views-v2
+  phone-reader-basal-tool-views-v3:
+    repository: occipital
+    commit: 065a6aff29893e4bbc43c46c07c7db800ec5774a
+    tagObject: 4de29466416a2d99e9c8976d114b6c798cc2bdfd
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-basal-tool-views-v3
+    fixtures: phone-reader-basal-tool-views-v3
+  phone-reader-running-call-v1:
+    repository: occipital
+    commit: d90de18bae993cf1380b956060eeee450516f960
+    tagObject: d90de18bae993cf1380b956060eeee450516f960
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-running-call-v1
+    fixtures: phone-reader-running-call-v1
+  phone-reader-fallback-round-v2:
+    repository: occipital
+    commit: 5f30b3953fdf2d300f31d942276af3fd38801003
+    tagObject: 84aec9665474cd7a7849ca21cab5ba67045df101
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-fallback-round-v2
+    fixtures: phone-reader-fallback-round-v2
+  phone-reader-ordered-v9:
+    repository: occipital
+    commit: 15a1813ab85c90a3cefe8a59cef56ea99af42970
+    tagObject: b05c6d5032052ecd7e3eec280f898225d371fc75
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-ordered-v9
+    fixtures: phone-reader-ordered-v9
+  phone-reader-ordered-v7:
+    repository: occipital
+    commit: 5f30b3953fdf2d300f31d942276af3fd38801003
+    tagObject: 28e39d6da937aa6a0b6bc070807a99308b93cd88
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-ordered-v7
+    fixtures: phone-reader-ordered-v7
+  phone-reader-ordered-declared-v1:
+    repository: occipital
+    commit: 6db3a6566161eb378ab891c586eded24f79444d7
+    tagObject: 6db3a6566161eb378ab891c586eded24f79444d7
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-ordered-declared-v1
+    fixtures: phone-reader-ordered-declared-v1
+  phone-reader-ordered-v6:
+    repository: occipital
+    commit: 6b1cc20565545bbf67eafe6deb282f50278d486d
+    tagObject: b8eab7dd2486a9cac208ad6e67f915160e8ef9b0
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-ordered-v6
+    fixtures: phone-reader-ordered-v6
+  phone-reader-chat-arrival-v3:
+    repository: occipital
+    commit: b7ee239693c64084404771d74a49ff3784144d21
+    tagObject: b7ee239693c64084404771d74a49ff3784144d21
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-chat-arrival-v3
+    fixtures: phone-reader-chat-arrival-v3
+  phone-reader-catalog-withdrawn-v1:
+    repository: occipital
+    commit: b186e8a75a7c0f30ead5844ce83e817a44a66903
+    tagObject: bf18fbfa7e18b972f636286ceca0ae0ad0af8ebe
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-catalog-withdrawn-v1
+    fixtures: phone-reader-catalog-withdrawn-v1
+  phone-reader-steer-stored-v1:
+    repository: occipital
+    commit: 9f74875fca624e0d2f0306f71bbbf9120bf4751a
+    tagObject: a5321052311253cba6dc970bcd26cda7e65b7197
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-steer-stored-v1
+    fixtures: phone-reader-steer-stored-v1
+  phone-reader-antigravity-v5:
+    repository: occipital
+    commit: ebe7b0cd3cb5eea4dd441eb9bfd502f3ffcab782
+    tagObject: d9ea13b3db3b67098107f8cbe33a92ad06e25caa
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-antigravity-v5
+    fixtures: phone-reader-antigravity-v5
+  phone-reader-antigravity-v4:
+    repository: occipital
+    commit: 09a70ac9ad8fab8489769d7a00c6cbc6a7b8f441
+    tagObject: c1e7916d8fad5cda735d1edee6a143cddebb7b48
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-antigravity-v4
+    fixtures: phone-reader-antigravity-v4
+  phone-reader-aft-read-side-v1:
+    repository: occipital
+    commit: 6086d5f266852129de9f64405b40e6d4173b4855
+    tagObject: 1fb26a12fd09ce5ee642ab0e529a6407930a5be6
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-aft-read-side-v1
+    fixtures: phone-reader-aft-read-side-v1
+  phone-reader-aft-read-side-v2:
+    repository: occipital
+    commit: fbbdba339001a01b148a3539511ce710fe6e9d60
+    tagObject: ce6a8d0a82b3d32aaf2245d9853aeacd2dbe2471
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-aft-read-side-v2
+    fixtures: phone-reader-aft-read-side-v2
+  phone-reader-carried-cards-v1:
+    repository: occipital
+    commit: 2b9ef8145e5c390e92318b2752fecfc2ee446918
+    tagObject: 9ecf3808c255abaa72a949cf3d70372e03353f8e
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-carried-cards-v1
+    fixtures: phone-reader-carried-cards-v1
+  phone-reader-reply-method-v5:
+    repository: occipital
+    commit: 013bac0d5a57884345391b9a63bef235f8a69360
+    tagObject: 013bac0d5a57884345391b9a63bef235f8a69360
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-reply-method-v5
+    fixtures: phone-reader-reply-method-v5
+  phone-reader-simple-v9:
+    repository: occipital
+    commit: 15a1813ab85c90a3cefe8a59cef56ea99af42970
+    tagObject: fb15b08c549469333518e184257e11069cb2c38f
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-simple-v9
+    fixtures: phone-reader-simple-v9
+  phone-reader-server-fallback-v1:
+    repository: occipital
+    commit: 9c9afba12ad8520e7ba6cc5904a2d7cec9ee9f1c
+    tagObject: 815032aff2b5db859c29ff8345f392294641d9df
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-server-fallback-v1
+    fixtures: phone-reader-server-fallback-v1
+  phone-reader-closing-word-v4:
+    repository: occipital
+    commit: 013bac0d5a57884345391b9a63bef235f8a69360
+    tagObject: 013bac0d5a57884345391b9a63bef235f8a69360
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-closing-word-v4
+    fixtures: phone-reader-closing-word-v4
+  phone-reader-turn-ends-v1:
+    repository: occipital
+    commit: edd9e6455b3c837b55801a1a80da6c11956f48cb
+    tagObject: 67e2f187c048c7ed4c8674e78cf7030f8ced83f3
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-turn-ends-v1
+    fixtures: phone-reader-turn-ends-v1
+  phone-reader-running-v1:
+    repository: occipital
+    commit: 5d5608b5822da5151a8e8cb6394f25f1aca17bca
+    tagObject: 68d7a55da295a79158b68a465fc2b8831f0e6503
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-running-v1
+    fixtures: phone-reader-running-v1
+  phone-reader-running-v4:
+    repository: occipital
+    commit: 013bac0d5a57884345391b9a63bef235f8a69360
+    tagObject: 013bac0d5a57884345391b9a63bef235f8a69360
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-running-v4
+    fixtures: phone-reader-running-v4
+  phone-reader-empty-claim-v2:
+    repository: occipital
+    commit: 2718d3e98a1b5e5a516540856ceeff9cd0d37506
+    tagObject: 2718d3e98a1b5e5a516540856ceeff9cd0d37506
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-empty-claim-v2
+    fixtures: phone-reader-empty-claim-v2
+  phone-reader-view-summary-v1:
+    repository: occipital
+    commit: b0dc556c92cfba1d674be58106ccd6eedd1f2e69
+    tagObject: 1fd1cc74deb0e1855fc9e2a46045ece8a6430e0a
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-view-summary-v1
+    fixtures: phone-reader-view-summary-v1
+  local-secret-cards-served-v1.3:
+    repository: cingulate
+    commit: 3c32f8ca3fc423674e1d88637c62d7e28c77e412
+    tagObject: 689513f4923ad75509637bfc0bd02e6cdac09528
+    directory: test-vectors/local-secret-cards-served-v1.3
+    fixtures: local-secret-cards-served-v1.3
+  sandbox-escape-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/sandbox-escape-v1
+    fixtures: sandbox-escape-v1
+  local-secret-cards-served-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/local-secret-cards-served-v1
+    fixtures: local-secret-cards-served-v1
+  secret-basic-auth-vectors-v1:
+    repository: claustrum
+    commit: d8c204775c6de1576e78e4bcf20eb16fb7200ef5
+    tagObject: b40b3499abb04541e14fb751ed0714cd9ce5d5df
+    directory: crates/credentials-core/tests/vectors/secret-basic-auth-vectors-v1
+    fixtures: secret-basic-auth-vectors-v1
+  secret-local-use-vectors-v1.2:
+    repository: claustrum
+    commit: 54535076690efbb116bedead5f3a8ac5970c15bc
+    tagObject: 589b750cd9ba9d0dcfc246aa3feb807f2c8ce391
+    directory: crates/credentials-core/tests/vectors/secret-local-use-vectors-v1.2
+    fixtures: secret-local-use-vectors-v1.2
+  sealed-text-v1.1:
+    repository: cingulate
+    commit: 68fb13917dda875f00cf9756b7191790c326608c
+    tagObject: 8fafabd8bbfd7b03c1e5d933774372221a4dbd3d
+    directory: test-vectors/sealed-text-v1.1
+    fixtures: sealed-text-v1.1
+  usage-cache-causes-v1.1:
+    repository: astrocyte
+    commit: 6897c734f0577b26e1af7c56705b044e833b6f45
+    tagObject: 707ef47cd27cb3bc076968596b7f6cc71635b41b
+    directory: crates/astrocyte-module/test-vectors/usage-cache-causes-v1.1
+    fixtures: usage-cache-causes-v1.1
+  usage-cache-steps-antigravity-v1:
+    repository: astrocyte
+    commit: 1bcd6af1fdba5e9bf8c0f3e4b15fdc1d15267a91
+    tagObject: 1bcd6af1fdba5e9bf8c0f3e4b15fdc1d15267a91
+    directory: crates/astrocyte-module/test-vectors/usage-cache-steps-antigravity-v1
+    fixtures: usage-cache-steps-antigravity-v1
+  usage-cache-steps-history-v1:
+    repository: astrocyte
+    commit: 9ccc879ea44b4cde9978bde46bbfc8d159d965ba
+    tagObject: cdd044783ab7073765e30a5c70112317d4815001
+    directory: crates/astrocyte-module/test-vectors/usage-cache-steps-history-v1
+    fixtures: usage-cache-steps-history-v1
+  usage-steps-estimated-v1:
+    repository: astrocyte
+    commit: 4b4df9a0d9778c13dac82b5272e7aa5d1bab6855
+    tagObject: 50372849678196fa145fa6a4bd8414c02152355e
+    directory: crates/astrocyte-module/test-vectors/usage-steps-estimated-v1
+    fixtures: usage-steps-estimated-v1
+  budget-fleet-v1.3:
+    repository: astrocyte
+    commit: bb303b9a92047fb5dd32d275fb5454343222b18b
+    tagObject: bb303b9a92047fb5dd32d275fb5454343222b18b
+    directory: crates/astrocyte-module/test-vectors/budget-fleet-v1.3
+    fixtures: budget-fleet-v1.3
+  budget-fleet-v1.4:
+    repository: astrocyte
+    commit: eb8aed05ad1b901f2df7fd438f65d676b624117c
+    tagObject: eb8aed05ad1b901f2df7fd438f65d676b624117c
+    directory: crates/astrocyte-module/test-vectors/budget-fleet-v1.4
+    fixtures: budget-fleet-v1.4
+  budget-card-wait-v1:
+    repository: astrocyte
+    commit: 730c9861105f68c76d53714279b9ce3ff6716775
+    tagObject: 730c9861105f68c76d53714279b9ce3ff6716775
+    directory: crates/astrocyte-module/test-vectors/budget-card-wait-v1
+    fixtures: budget-card-wait-v1
+  budget-owner-v1.4:
+    repository: astrocyte
+    commit: 712a7ded9d1e346bda2d7815b40831b7af3d2699
+    tagObject: 93e88b47352c68f2051f88e23b52296cedeeb0e5
+    directory: crates/astrocyte-module/test-vectors/budget-owner-v1.4
+    fixtures: budget-owner-v1.4
+  budget-media-v1.6:
+    repository: astrocyte
+    commit: bb303b9a92047fb5dd32d275fb5454343222b18b
+    tagObject: bb303b9a92047fb5dd32d275fb5454343222b18b
+    directory: crates/astrocyte-module/test-vectors/budget-media-v1.6
+    fixtures: budget-media-v1.6
+  budget-unknown-payer-v1:
+    repository: astrocyte
+    commit: fc5996e981be5ae64ea52d54e02a9026c7e5db19
+    tagObject: fc5996e981be5ae64ea52d54e02a9026c7e5db19
+    directory: crates/astrocyte-module/test-vectors/budget-unknown-payer-v1
+    fixtures: budget-unknown-payer-v1
+  usage-cache-causes-v1:
+    repository: astrocyte
+    commit: 33440b2abe70cae0d415e27fb9019235d677f59d
+    tagObject: d68387c8776404324307a6df2856e6280745ae14
+    directory: crates/astrocyte-module/test-vectors/usage-cache-causes-v1
+    fixtures: usage-cache-causes-v1
+  config-consent-vectors-v3.1:
+    repository: callosum
+    commit: ab9f68d9401a3745d456328098e6878a50abdb79
+    tagObject: 9161f0fd85bb3399bfedecbde4e81af11395fb50
+    directory: test-vectors/config-consent-v3
+    fixtures: config-consent-v3
+  config-consent-vectors-v5.0:
+    repository: callosum
+    commit: bef7e62172cc5ecf0c79795a6529893b90c96d45
+    tagObject: e384056565fc34bbfb5785ed269a0ccaaad891a0
+    directory: test-vectors/config-consent-v5
+    fixtures: config-consent-v5
+  config-consent-vectors-v6.1:
+    repository: callosum
+    commit: 47a6678a08c684a777c16c2e47603001aa9e1e94
+    tagObject: 0e39a8041a995cd977b03822d504c3e372514d0e
+    directory: test-vectors/config-consent-v6.1
+    fixtures: config-consent-v6.1
+  device-access-v1.0:
+    repository: callosum
+    commit: e2f313a1b6b904f95279b7b444b380119da57e30
+    tagObject: 38e747d724ae67961a8e6800d6b7e4b1dc76c331
+    directory: test-vectors/device-access-v1
+    fixtures: device-access-v1
+  device-access-v1.1:
+    repository: callosum
+    commit: 271dd682cac40a4ac038c727c9f528ef21e51077
+    tagObject: 271dd682cac40a4ac038c727c9f528ef21e51077
+    directory: test-vectors/device-access-v1.1
+    fixtures: device-access-v1.1
+  tap-key-vectors-v1.0:
+    repository: callosum
+    commit: 04621f309b2718e4810211c44a8e07902524a862
+    tagObject: d6da41600fc6c70d7975ca7da29f0df745181d70
+    directory: test-vectors/tap-key-v1
+    fixtures: tap-key-vectors-v1.0
+  app-version-vectors-v1.0:
+    repository: callosum
+    commit: 23627cdacd5b9ea1fa345668d57b4b2ccf61869f
+    tagObject: d95f1d6e68ab5cbdd49fa81b4d0002942443d73c
+    directory: test-vectors/app-version-v1
+    fixtures: app-version-v1
+  android-proof-vectors-v1.1:
+    repository: callosum
+    commit: 7c9d10f716717bffd964b4e40bd498e4d44b3dd6
+    tagObject: 049a2673371eb92cdac8bffef41ff95e927e5514
+    directory: test-vectors/android-proof-v1.1
+    fixtures: android-proof-vectors-v1.1
+  remote-pairing-batch-v1.0:
+    repository: callosum
+    commit: 17ea332a561ffcaeab06638db189ed843a2bbf91
+    tagObject: b88dc44c842fb6274b9056ca0aa2cf2e1c8629c4
+    directory: test-vectors/remote-pairing-batch-v1
+    fixtures: remote-pairing-batch-v1
+  presence-vectors-v1.0:
+    repository: callosum
+    commit: 59ffb9cfadfe50bc0406b6838894ed899dfa3355
+    tagObject: d65ecd43a8183f51df04838300321f6f316c6819
+    directory: test-vectors/presence-v1
+    fixtures: callosum-presence-v1
+  presence-any-vectors-v1.0:
+    repository: callosum
+    commit: 66597eb46a7fa5c6a222f4c5cd9b539e12dfb069
+    tagObject: 981d1d2d00c6598d703a92b0a2f4a221d491944e
+    directory: test-vectors/presence-any-v1
+    fixtures: callosum-presence-any-v1
+  presence-any-vectors-v1.1:
+    repository: callosum
+    commit: 4d8cae0c85cbb4346ade2adfc291c2bfd4e69672
+    tagObject: d2503b9fe7dd7c5fd7545c84a446dfad70d2e810
+    directory: test-vectors/presence-any-v1.1
+    fixtures: callosum-presence-any-v1.1
+  presence-review-vectors-v1.0:
+    repository: callosum
+    commit: 65ffda19e58852a04ecc8c37d2eded310c15d49a
+    tagObject: 7a66187b815a182f804a5703d21e703be7f7373b
+    directory: test-vectors/presence-review-vectors-v1.0
+    fixtures: presence-review-vectors-v1.0
+  presence-marks-vectors-v1.0:
+    repository: callosum
+    commit: b48ed07aa3599a910561c306ee49ae2f159cde70
+    tagObject: 8cf475f7a111585221cb83d1d3834cb20c50cc82
+    directory: test-vectors/presence-marks-v1
+    fixtures: presence-marks-v1
+  config-consent-vectors-v2.0:
+    repository: callosum
+    commit: 63a95e29cd3e9f65445a5bc8975f3618d882b411
+    tagObject: 6fff771fcfcfc271cbdb66d4f0e966d7bd23ccb6
+    directory: test-vectors/config-consent-v2
+    fixtures: config-consent-v2
+  config-plan-vectors-v1:
+    repository: cingulate
+    commit: 482799a7287764f1a431fb413ce23f84574a94a5
+    tagObject: 894df58d27f6e5192885d369772abedf4de69dc7
+    directory: test-vectors/config-plan-v1
+    fixtures: config-plan-v1
+  config-plan-vectors-v2:
+    repository: cingulate
+    commit: de6443d5712fc4f314fe921d6dcb75265874bad3
+    tagObject: 8db69f272990fbc42013c4037c971461085e0c5a
+    directory: test-vectors/config-plan-v2
+    fixtures: config-plan-v2
+  config-plan-vectors-v4:
+    repository: cingulate
+    commit: 5f4214780505010518e7ff1836753c69ef57990d
+    tagObject: b35486154212bbc669e042c54929099dc23896bb
+    directory: test-vectors/config-plan-v4
+    fixtures: config-plan-v4
+  config-plan-local-v1.1:
+    repository: cingulate
+    tag: config-plan-local-v1.1
+    commit: 1edc93cfae616a34a20d0fc99936bbc8a9d165fd
+    tagObject: eb2ad96a4adf3e5627d22df8a5723ea498e78950
+    directory: test-vectors/config-plan-local-v1
+    fixtures: config-plan-local-v1.1
+  push-plaintext-vectors-v1.9:
+    repository: prefrontal
+    commit: ad741a731094db21a7da41bc8b07aaecc71988d1
+    tagObject: 5802b2e88ee698d4d9178f3c4fe1ef62217953a3
+    directory: test-vectors/push-plaintext-v1
+    fixtures: push-plaintext-v1
+  push-sender-keys-v2:
+    repository: prefrontal
+    commit: ad741a731094db21a7da41bc8b07aaecc71988d1
+    tagObject: ef955c166bdcc6bd0ae06922a7d4bbd6111e5700
+    directory: test-vectors/push-sender-keys-v2
+    fixtures: push-sender-keys-v2
+  push-sender-keys-v3:
+    repository: prefrontal
+    commit: 1f8cc27899b50b7844584104b76f4048cccff487
+    tagObject: b1196817f0136644028c3f788d9589de375a88fb
+    directory: test-vectors/push-sender-keys-v3
+    fixtures: push-sender-keys-v3
+  push-auth-vectors-v1.4:
+    repository: prefrontal-archive
+    commit: c85c3ed2d33772f5eac7fbe66bbcc164bac9014c
+    tagObject: c85c3ed2d33772f5eac7fbe66bbcc164bac9014c
+    directory: test-vectors/push-auth-v1
+    fixtures: push-auth-v1
+  elicitation-push-scope-v1:
+    repository: prefrontal-archive
+    commit: e7f587d8cceb2a262aee27c07e38638006a052d0
+    tagObject: e0a40cc55761aba90c8ca83bd227d2faff6c31cc
+    directory: test-vectors/elicitation-push-scope-v1
+    fixtures: elicitation-push-scope-v1
+  module-notice-vectors-v1.1:
+    repository: prefrontal
+    commit: 6d45e3edfa20c2bd634e4b0ab54c3fec7470f600
+    tagObject: 252b3f46a1688eb2c377cde30e197a8ad9eded10
+    directory: test-vectors/module-notice-v1
+    fixtures: module-notice-v1
+  artifacts-list-v1:
+    repository: prefrontal-archive
+    commit: 60ab3b13959b48658a56b39d9b8373eeba4f1f1c
+    tagObject: 57560ee1a895d5c528d785e974a2881b7729e7a0
+    directory: test-vectors/artifacts-list-v1
+    fixtures: artifacts-list-v1
+  say-notice-app-v1:
+    repository: prefrontal-archive
+    commit: ac0e9adea0dc58b21ae9341557630245e46cb100
+    tagObject: 80177d210c1c4fdc66612375ed2b0d82f64000ff
+    directory: test-vectors/say-notice-app-v1
+    fixtures: say-notice-app-v1
+  # The same tag publishes the request and row fields of the operator lists.
+  content-list-for-user-v1:
+    repository: prefrontal-archive
+    tag: artifacts-list-v1
+    commit: 60ab3b13959b48658a56b39d9b8373eeba4f1f1c
+    tagObject: 57560ee1a895d5c528d785e974a2881b7729e7a0
+    directory: test-vectors/content-list-for-user-v1
+    fixtures: content-list-for-user-v1
+  shells-v1-samples-3:
+    repository: aft
+    commit: 5df41a8c6aac5d6997b627dcc227242823701ba4
+    tagObject: 5df41a8c6aac5d6997b627dcc227242823701ba4
+    directory: test-vectors/shells-v1
+    fixtures: shells-v1
+  phone-voice-message-v3:
+    repository: colliculus
+    commit: 5b61609bfc3c55496e4943ac39d573791b77b3ff
+    tagObject: d7bee987746c35f5af13543d4a48b692df085046
+    directory: samples/phone-voice-message
+    fixtures: phone-voice-message-v3
+  phone-gemini-live-v1.4:
+    repository: colliculus
+    commit: dd8e6fa52ff992b8abcda9d12bddfa989a26c502
+    tagObject: c441df2e57ca97e7c7540373c330afa87635bdf3
+    directory: samples/phone-gemini-live-v1
+    fixtures: phone-gemini-live-v1
+  call-card-v1:
+    repository: colliculus
+    commit: 819624c2b9b126714cec1f40a48e42663b089444
+    tagObject: 819624c2b9b126714cec1f40a48e42663b089444
+    directory: samples/call-card-v1
+    fixtures: call-card-v1
+  phone-gpt-live-v1:
+    repository: colliculus
+    commit: c67f5992d6a8251ab94ec83f785d209b397ca481
+    tagObject: 5eb815ae8dd627d1fcac58e108ad38413a233c57
+    directory: samples/phone-gpt-live-v1
+    fixtures: phone-gpt-live-v1
+  colliculus-spend-limit-v1:
+    repository: colliculus
+    commit: 95d4ba010c1b3d95552cacb7dbc6b0a0ddb0a582
+    tagObject: 7852aa041006d32cc09a94aa78a98c08ed9414fc
+    directory: samples/spend-limit-v1
+    fixtures: colliculus-spend-limit-v1
+  route-select-media-v1.4:
+    repository: striatum
+    commit: a5444b2420f38978cf8329b86be013462356df8e
+    tagObject: 55e4b3259315723fc15e932c2e1364740894a8a4
+    directory: test-vectors/route-select-media-v1
+    fixtures: route-select-media-v1.3
+  route-head-choices-empty-v1:
+    repository: striatum
+    commit: d039749a87e88a33609653a0ee633209394ad0b7
+    tagObject: d039749a87e88a33609653a0ee633209394ad0b7
+    directory: test-vectors/route-head-choices-empty-v1
+    fixtures: route-head-choices-empty-v1
+  route-select-media-v1.5:
+    repository: striatum
+    commit: 94abac2e476b7b7902157e5b5cd0d5d2fbc98b7d
+    tagObject: 6311b603e1bc0139892d38f7ed3da0694cfbd326
+    directory: test-vectors/route-select-media-v1.5
+    fixtures: route-select-media-v1.5
+  phone-dictation-v1.1:
+    repository: colliculus
+    commit: 08466cafcf9d4c6aba391faef5c545f72bd5e891
+    tagObject: 4f81f0a29fc40b337382334c637629e4d944b8e4
+    directory: samples/phone-dictation-v1
+    fixtures: phone-dictation-v1
+  phone-voice-front-v1:
+    repository: colliculus
+    commit: 08466cafcf9d4c6aba391faef5c545f72bd5e891
+    tagObject: 77a399a012034f87e3a58e20aff4739a1622cd9e
+    directory: samples/phone-voice-front-v1
+    fixtures: phone-voice-front-v1
+  head-reader-vectors-v3:
+    repository: prefrontal-archive
+    commit: 6b947f3d0ff465505e31a9148a9c92f7757d0758
+    tagObject: 697ea8f51407d73628b5ca16b6114250df554edc
+    directory: test-vectors/head-reader-v3
+    fixtures: head-reader-v3
+  voice-handoff-v1:
+    repository: prefrontal-archive
+    commit: 557bd88e923bdda6558e5340612ec9e3f71b59b8
+    tagObject: d05879b78b3c895bd2c25451580540d0b7fb04d9
+    directory: test-vectors/voice-handoff-v1
+    fixtures: voice-handoff-v1
+  quota-phone-v3.1:
+    repository: insula
+    commit: b4c37fc314eec2fbccdd95184a0050bd15513f48
+    tagObject: 499cb4db1111e10e0331fa01000596452c02c572
+    directory: test-vectors/quota-wire-v3
+    fixtures: quota-phone-v3.1
+  quota-wire-v4:
+    repository: insula
+    commit: 8c42b78a93c77ba0a0b708c2f552f57973312da5
+    tagObject: 2823ae3f7395a587e1c181feea70198c4318eade
+    directory: test-vectors/quota-wire-v4
+    fixtures: quota-wire-v4
+  quota-wire-v5:
+    repository: insula
+    commit: 36924d787ec94b89f0ae622bd6954b0bc6e44beb
+    tagObject: 32814d53a97ad61bc51cb47e0b5f3ac4182c72d4
+    directory: test-vectors/quota-wire-v5
+    fixtures: quota-wire-v5
+  phone-reader-out-of-credit-v1:
+    repository: occipital
+    commit: b80228ab0656fac48a50498046879c768b908299
+    tagObject: 8b28194c3e633979afce5ab2527dc90f94a290f2
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-out-of-credit-v1
+    fixtures: phone-reader-out-of-credit-v1
+  phone-reader-account-pause-v1:
+    repository: occipital
+    commit: 459b01e79cd1a45b112354e6deb854e3e1892a88
+    tagObject: 036241a3a13e55749907cc3fb3776d3593f06bf5
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-account-pause-v1
+    fixtures: phone-reader-account-pause-v1
+  phone-session-default-effort-v1:
+    repository: occipital
+    commit: ec6722e2697fb3a561f9e4769f8720b4fc22b1a8
+    tagObject: eda1228f820ac1cd0f1a3ac08af1431829ef03f2
+    directory: crates/occipital-app-reader/test-vectors/phone-session-default-effort-v1
+    fixtures: phone-session-default-effort-v1
+  phone-reader-stop-held-v1:
+    repository: occipital
+    commit: 113d04baea1f44d1156755697baafa4cf2e42215
+    tagObject: f9b72ef50aafe9dae35f7524354477ca17e5e5e0
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-stop-held-v1
+    fixtures: phone-reader-stop-held-v1
+  phone-reader-run-awaits-v3:
+    repository: occipital
+    commit: a0b63c32a5e1794cacd4149d7d964b42cbb729d8
+    tagObject: a0b63c32a5e1794cacd4149d7d964b42cbb729d8
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-run-awaits-v3
+    fixtures: phone-reader-run-awaits-v3
+  phone-reader-media-limit-v1:
+    repository: occipital
+    commit: a26553170a71cdfa16c607e8c913b478fcb09d7b
+    tagObject: a26553170a71cdfa16c607e8c913b478fcb09d7b
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-media-limit-v1
+    fixtures: phone-reader-media-limit-v1
+  phone-reader-media-video-v3:
+    repository: occipital
+    commit: 9c085f0eb0c48b2c218a99356772217f8bc605b7
+    tagObject: 9c085f0eb0c48b2c218a99356772217f8bc605b7
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-media-video-v3
+    fixtures: phone-reader-media-video-v3
+  phone-reader-say-video-v1:
+    repository: occipital
+    commit: c31689b461c96d20c350171db3d75c7fa9b61a92
+    tagObject: c31689b461c96d20c350171db3d75c7fa9b61a92
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-say-video-v1
+    fixtures: phone-reader-say-video-v1
+  phone-reader-say-picture-v1:
+    repository: occipital
+    commit: cf7fcc62ebeaef1106590520796e3de7901371e9
+    tagObject: 8927554b47bd3e6151baee43ebb7e45688906869
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-say-picture-v1
+    fixtures: phone-reader-say-picture-v1
+  phone-reader-restart-resume-v1:
+    repository: occipital
+    commit: 4ab60103b8a4eaf8ef76ebc05e0caa40d5ffe327
+    tagObject: 4ab60103b8a4eaf8ef76ebc05e0caa40d5ffe327
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-restart-resume-v1
+    fixtures: phone-reader-restart-resume-v1
+  phone-reader-switch-v1:
+    repository: occipital
+    commit: 0fdb5444cb01e73587b985d964d81cf881a29e9b
+    tagObject: a61419871b2c9edff7359667b3a0910d2aa596e0
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-switch-v1
+    fixtures: phone-reader-switch-v1
+  manifest-binding-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/manifest-binding-v1
+    fixtures: manifest-binding-v1
+  vault-app-approval-vectors-v2.1:
+    repository: claustrum
+    commit: 5fe6d0654b1c5da0b75f2d8673e9ed28766b8f38
+    tagObject: 242ddb87a88f0b3e82f7d77339bf9a62cd17ca11
+    directory: crates/credentials-module/tests/vectors/vault-app-approval-vectors-v2.1
+    fixtures: vault-app-approval-vectors-v2.1
+  vault-access-approval-vectors-v1.1:
+    repository: claustrum
+    commit: c792650be5a3779fcbe472fe926c4fe8ab338a2c
+    tagObject: d0be4a76e2f991d1bce8216c2a1e07108beabbea
+    directory: crates/credentials-module/tests/vectors/vault-access-approval-vectors-v1
+    fixtures: vault-access-approval-vectors-v1
+  connect-flow-v2:
+    repository: claustrum
+    commit: a8b259b40b02923f4020db8029017801960fdc9a
+    tagObject: 0257f9f2a521c4e20eeaed74ef394c02ce4ac4cf
+    directory: crates/credentials-module/tests/fixtures/connect-flow-v2
+    fixtures: connect-flow-v2
+  connect-flow-v2.2:
+    repository: claustrum
+    commit: ab0dfcfa623f9bf5340d06bd726867a87c840f41
+    tagObject: ea2a06cc69600cba0e060d51faa91ec2be9101c2
+    directory: crates/credentials-module/tests/fixtures/connect-flow-v2.1
+    fixtures: connect-flow-v2.2
+  connect-ref-bound-v1:
+    repository: claustrum
+    commit: ab0dfcfa623f9bf5340d06bd726867a87c840f41
+    tagObject: dce410ec0e1a66c33ca6cb443fd60ab9f1f40c6d
+    directory: crates/credentials-module/tests/fixtures/connect-ref-bound-v1
+    fixtures: connect-ref-bound-v1
+  login-connect-label-v1:
+    repository: claustrum
+    commit: ab0dfcfa623f9bf5340d06bd726867a87c840f41
+    tagObject: 0119b91a1df32a22e745cbd83b21cf6e281677cf
+    directory: crates/credentials-module/tests/fixtures/login-connect-label-v1
+    fixtures: login-connect-label-v1
+  manage-phone-v1.1:
+    repository: claustrum
+    commit: b75087bbef89efecc6380264ea5169db1435089c
+    tagObject: 0a5b1d348763897c48dec08050e356eaf719d239
+    directory: crates/credentials-module/tests/fixtures/manage-phone-v1
+    fixtures: manage-phone-v1
+  manage-resolve-after-v1:
+    repository: claustrum
+    commit: cc2a9d1e2e1c28e0c1935b0b97933c8989aca4b2
+    tagObject: 95ea32e81dfe322d056f64dc4ebdfebd2964bfad
+    directory: crates/credentials-module/tests/fixtures/manage-resolve-after-v1
+    fixtures: manage-resolve-after-v1
+  connect-flow-v1.7:
+    repository: claustrum
+    commit: b75087bbef89efecc6380264ea5169db1435089c
+    tagObject: 43db83583b2a8330f24db0f3b56da68af3b27e8b
+    directory: crates/credentials-module/tests/fixtures/connect-flow-v1.7
+    fixtures: connect-flow-v1.7
+  secret-key-unusable-v1:
+    repository: claustrum
+    commit: b75087bbef89efecc6380264ea5169db1435089c
+    tagObject: a6740fd643cc29bf38afd82db5412eb521202056
+    directory: crates/credentials-module/tests/vectors/secret-key-unusable-v1
+    fixtures: secret-key-unusable-v1
+  flow-approval-grant-replies-v1.1:
+    repository: claustrum
+    commit: 4ceeb2626787b41e00b55e771f39b014ba8c06e4
+    tagObject: 2c9b938521b7f1916eaa588cd467bbffa938192d
+    directory: crates/credentials-module/tests/fixtures/flow-approval-grant-replies-v1.1
+    fixtures: flow-approval-grant-replies-v1.1
+  phone-fleet-connect-v1:
+    repository: claustrum
+    commit: 4d2b8fc346f07ac2a9e9be3f31edb146215f0ce6
+    tagObject: fc59bdb6b7538b9e96179e8b990139959facd214
+    directory: crates/credentials-module/tests/fixtures/phone-fleet-connect-v1
+    fixtures: phone-fleet-connect-v1
+  vault-access-cards-served-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/vault-access-cards-served-v1
+    fixtures: vault-access-cards-served-v1
+  vault-recovery-passkey-served-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/vault-recovery-passkey-served-v1
+    fixtures: vault-recovery-passkey-served-v1
+  phone-attachments-v2:
+    repository: occipital
+    commit: 3e90188ee31e94319250f5bb718491000c1c0346
+    tagObject: 2b6f814bc6d45a3f7c2e63b60d687de87596a918
+    directory: crates/occipital-app-reader/test-vectors/phone-attachments-v2
+    fixtures: phone-attachments-v2
+  phone-attachments-v3:
+    repository: occipital
+    commit: 6134dde3cf909aadeca8eef654a5b470ce7e2d0d
+    tagObject: 6134dde3cf909aadeca8eef654a5b470ce7e2d0d
+    directory: crates/occipital-app-reader/test-vectors/phone-attachments-v3
+    fixtures: phone-attachments-v3
+  phone-reader-peer-send-record-v3:
+    repository: occipital
+    commit: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    tagObject: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-peer-send-record-v3
+    fixtures: phone-reader-peer-send-record-v3
+  phone-reader-persistent-reasoning-v1:
+    repository: occipital
+    commit: 62cef0f2f4cb0b046e343bac4270a00bb71704d2
+    tagObject: 62cef0f2f4cb0b046e343bac4270a00bb71704d2
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-persistent-reasoning-v1
+    fixtures: phone-reader-persistent-reasoning-v1
+  flows-phone-v1.11:
+    repository: basal
+    commit: d1a31ce83a4a0e58ad12a5277090df3ed3c285db
+    tagObject: ad270b067bb8012e0f9e67f653ce7f005db19287
+    directory: test-vectors/flows-phone-v1
+    fixtures: flows-phone-v1
+  flows-overview-watch-v2:
+    repository: basal
+    commit: 7c3596685d55b9cbab1eaf4d3455850163391e97
+    tagObject: 5b55423376146834907fe2e0d7ad3c7d7ff44715
+    directory: test-vectors/flows-overview-watch-v2
+    fixtures: flows-overview-watch-v2
+  flows-phone-v1.13:
+    repository: basal
+    commit: 7c3596685d55b9cbab1eaf4d3455850163391e97
+    tagObject: 4ed82b1bab5755bb6555f06f9261e3c3a8bf67ce
+    directory: test-vectors/flows-phone-v1
+    fixtures: flows-phone-v1.13
+  flows-phone-v1-key-wait:
+    repository: basal
+    tag: flows-phone-v1.12
+    commit: 612ac0e954e2b3d4666b9422703b9c39c8cc27ae
+    tagObject: 18f7b59566322cf599a71e95a2d84536364f2774
+    directory: test-vectors/flows-phone-v1-key-wait-pretag
+    fixtures: flows-phone-v1-key-wait
+  flows-phone-v1-connect-needed:
+    repository: basal
+    tag: flows-phone-v1.12
+    commit: 612ac0e954e2b3d4666b9422703b9c39c8cc27ae
+    tagObject: 18f7b59566322cf599a71e95a2d84536364f2774
+    directory: test-vectors/flows-phone-v1-connect-needed-pretag
+    fixtures: flows-phone-v1-connect-needed
+  catalog-flow-view-v2.2:
+    repository: basal
+    commit: 6c40bb5f7449b3d64c52b1d1db56edd876f6734e
+    tagObject: d8b59f083c6a523952fa7cf1b29da65a2361f664
+    directory: test-vectors/catalog-flow-view-v2
+    fixtures: catalog-flow-view-v2
+  consent-card-explanations-v1:
+    repository: cingulate
+    tag: consent-plain-names-v1
+    commit: 4647a01bad585dbe5b04955dd2308223466bc2c5
+    tagObject: 175afba3683452932be487e1057101b32a447308
+    directory: test-vectors/consent-card-explanations-v1
+    fixtures: consent-card-explanations-v1
+  consent-card-picks-v1:
+    repository: cingulate
+    tag: consent-card-picks-v1.1
+    commit: 3c32f8ca3fc423674e1d88637c62d7e28c77e412
+    tagObject: 1523db4acd5c6072cf389709b75e4e63e8a09883
+    directory: test-vectors/consent-card-picks-v1
+    fixtures: consent-card-picks-v1
+  consent-card-picks-v2:
+    repository: cingulate
+    tag: consent-card-picks-v2.1
+    commit: 3c32f8ca3fc423674e1d88637c62d7e28c77e412
+    tagObject: cddcb19e7acc5796e257d100d84bd484334206d6
+    directory: test-vectors/consent-card-picks-v2
+    fixtures: consent-card-picks-v2
+  consent-requester-engram-v1:
+    repository: cingulate
+    commit: 3c32f8ca3fc423674e1d88637c62d7e28c77e412
+    tagObject: e9e2b1750e7a5eb45a3bd8a4793e35db724f61af
+    directory: test-vectors/consent-requester-engram-v1
+    fixtures: consent-requester-engram-v1
+  gmail-send-card-served-v2:
+    repository: cingulate
+    commit: 62cd72ae9b71b7e1ef549efe2143b31e05492d47
+    tagObject: cb1a528be9a2ec47e85878f0d5f6abcc6ea94708
+    directory: test-vectors/gmail-send-card-served-v2
+    fixtures: gmail-send-card-served-v2
+  tool-permission-v1:
+    repository: cingulate
+    tag: tool-permission-v1.2
+    commit: 3c32f8ca3fc423674e1d88637c62d7e28c77e412
+    tagObject: ea79ff769b628e3abff9e36488b30bed9d0c2712
+    directory: test-vectors/tool-permission-v1.1
+    fixtures: tool-permission-v1
+  phone-fleet-mixed-v1:
+    repository: claustrum
+    commit: 5728ef5c392d1391b43ceb1e8d4f0cdcc6a9343d
+    tagObject: 5d172afa9c577f24375c5192c73d3301f7269dfb
+    directory: crates/credentials-module/tests/fixtures/phone-fleet-mixed-v1
+    fixtures: phone-fleet-mixed-v1
+  phone-synced-change-v1.1:
+    repository: claustrum
+    commit: 75fa06f22e0ac2cb72e98f4f093673332fbd04f1
+    tagObject: ae929dc7ed7d4c435ed58c24f000bac983a6defd
+    directory: crates/credentials-module/tests/fixtures/phone-synced-change-v1
+    fixtures: phone-synced-change-v1
+  manage-this-computer-only-v1:
+    repository: claustrum
+    commit: 75fa06f22e0ac2cb72e98f4f093673332fbd04f1
+    tagObject: 9fe19dbb993798b979b1344f8749ed0b55e91897
+    directory: crates/credentials-module/tests/fixtures/manage-this-computer-only-v1
+    fixtures: manage-this-computer-only-v1
+  secret-fleet-readers-v1:
+    repository: claustrum
+    commit: 6bbe77aed781ae31616ed52bcc6150b0a0d9911e
+    tagObject: 0afb2cf63c290cd581e463d6e3e928323a83318c
+    directory: crates/credentials-module/tests/fixtures/secret-fleet-readers-v1
+    fixtures: secret-fleet-readers-v1
+  secret-fleet-readers-v1.2:
+    repository: claustrum
+    commit: 860c5fe3aece9192a618c10e0cb7fa0e8b5cb9e0
+    tagObject: 860c5fe3aece9192a618c10e0cb7fa0e8b5cb9e0
+    directory: crates/credentials-module/tests/fixtures/secret-fleet-readers-v1.1
+    fixtures: secret-fleet-readers-v1.1
+  charge-allowance-v1:
+    repository: claustrum
+    commit: 0754d643ae6a97692b4057222ea720513d217d28
+    tagObject: 689039fa2ed1ca301d4bed9ecdaf9db09765ca50
+    directory: crates/credentials-module/tests/fixtures/charge-allowance-v1
+    fixtures: charge-allowance-v1
+  secrets-page-fleet-v1.2:
+    repository: claustrum
+    commit: b75087bbef89efecc6380264ea5169db1435089c
+    tagObject: 6e47c8e118a864b4184974d342dd6a4e070be576
+    directory: crates/credentials-module/tests/fixtures/secrets-page-fleet-v1
+    fixtures: secrets-page-fleet-v1
+  secret-multi-host-vectors-v1:
+    repository: claustrum
+    commit: cc7544d78c8c6a97b6be78f4b76cfed86651ddc7
+    tagObject: 3f9db51144a5c6b53124a68253edb851f4beb2cd
+    directory: crates/credentials-core/tests/vectors/multi-host
+    fixtures: secret-multi-host-vectors-v1
+  recovery-passkey-vectors-v1:
+    repository: claustrum
+    commit: cb05bd8b604ba2edcdf1fe5124d338458166c77d
+    tagObject: 0c28c0c93babd22b360a5e50c212259ce3e77e8b
+    directory: crates/credentials-core/tests/vectors/recovery-passkey-v1
+    fixtures: recovery-passkey-v1
+  recovery-key-v1:
+    repository: claustrum
+    tag: recovery-passkey-vectors-v1
+    commit: cb05bd8b604ba2edcdf1fe5124d338458166c77d
+    tagObject: 0c28c0c93babd22b360a5e50c212259ce3e77e8b
+    directory: crates/credentials-core/tests/vectors/recovery-key-v1
+    fixtures: recovery-key-v1
+  recovery-passkey-phone-vectors-v2:
+    repository: claustrum
+    commit: f1ba8c890e3993f24955974d059e69bad530f4b2
+    tagObject: e536f62a2c45b6fa1f3b76d5e47d5cee59d170e6
+    directory: crates/credentials-module/tests/fixtures/recovery-passkey-phone-v2
+    fixtures: recovery-passkey-phone-v2
+  phone-reader-host-notes-v1:
+    repository: occipital
+    commit: db469d157fb8be092e4bd92fdf9ecc332051c974
+    tagObject: 9a336e2dac9e87b6d554f5af793b6d95abb772f8
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-host-notes-v1
+    fixtures: phone-reader-host-notes-v1
+  phone-reader-host-notes-v2:
+    repository: occipital
+    commit: 9d17e5e0fbbe7ad3cf8a116669ebb816562b70ca
+    tagObject: 7a67c0a63b0eeeffa00ddceb7ea1a2f5c322d94e
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-host-notes-v2
+    fixtures: phone-reader-host-notes-v2
+  phone-reader-host-notes-v3:
+    repository: occipital
+    commit: 0e573699d180b8f62c5411de040417b922a81a3e
+    tagObject: c44684f04d26fa08395db8cbdf6fbe51584ee4a9
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-host-notes-v3
+    fixtures: phone-reader-host-notes-v3
+  phone-reader-claude-code-v1:
+    repository: occipital
+    commit: d32d585c4c9702cda7d3e481f8640c784c4a1be2
+    tagObject: 7340ec667b45a7eaa7f50d90d3887bb2c5944b97
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-claude-code-v1
+    fixtures: phone-reader-claude-code-v1
+  permissions-project-holder-v1:
+    repository: cingulate
+    commit: a4e8c0afb4c71802fea4e11840d330af394eb92b
+    tagObject: 0f22b2eca5318774a4e90b1b940125bc87050bc8
+    directory: test-vectors/permissions-v1
+    fixtures: permissions-v1
+  permissions-fleet-v1.6:
+    repository: cingulate
+    commit: 937ce9dd303685d43c07c25c7896a5434fd89a29
+    tagObject: ca827fc39535ea38ae6b2eb662d3adacc2a3c5ce
+    directory: test-vectors/permissions-fleet-v1
+    fixtures: permissions-fleet-v1
+  permissions-save-unconfirmed-v1.1:
+    repository: cingulate
+    commit: 5859155eb04ca4ddadff59c67c8a95a40ed90309
+    tagObject: 330e339cea785c173e338f649c66d6de85fe8d2b
+    directory: test-vectors/permissions-save-unconfirmed-v1
+    fixtures: permissions-save-unconfirmed-v1
+  permissions-deny-revoke-v1.3:
+    repository: cingulate
+    commit: 5859155eb04ca4ddadff59c67c8a95a40ed90309
+    tagObject: a68f53ed706aabc2076ff806c2f80dc4d22fb34e
+    directory: test-vectors/permissions-deny-revoke-v1
+    fixtures: permissions-deny-revoke-v1
+  permissions-email-scope-v1.2:
+    repository: cingulate
+    commit: 5859155eb04ca4ddadff59c67c8a95a40ed90309
+    tagObject: 9855cd490d56604ba66a2e7a23a0a0f7d9c4d96e
+    directory: test-vectors/permissions-email-scope-v1
+    fixtures: permissions-email-scope-v1
+  permissions-module-search-v1:
+    repository: plexus
+    commit: 31154925b8407283ce850ba89ac0f246a2a259d2
+    tagObject: bad31d570319f94009b5dc0aed29ac10118367f4
+    directory: crates/plexus-module/tests/fixtures/permissions-v1
+    fixtures: PlexusModuleSearch
+  connections-app-v1.23:
+    repository: plexus
+    commit: 9b8bf45fe918b49f5a65ad996b4aaa8083c19ac6
+    tagObject: 9b8bf45fe918b49f5a65ad996b4aaa8083c19ac6
+    directory: crates/plexus-module/tests/fixtures/connections-app-v1
+    fixtures: connections-app-v1
+  connections-missing-scopes-v1:
+    repository: plexus
+    commit: 91cf3a156e2abb90c448e41d4cbae8c8a4c72e47
+    tagObject: 91cf3a156e2abb90c448e41d4cbae8c8a4c72e47
+    directory: crates/plexus-module/tests/fixtures/connections-missing-scopes-v1
+    fixtures: connections-missing-scopes-v1
+  plugin-more-access-v1.1:
+    repository: plexus
+    commit: 9b8bf45fe918b49f5a65ad996b4aaa8083c19ac6
+    tagObject: 9b8bf45fe918b49f5a65ad996b4aaa8083c19ac6
+    directory: crates/plexus-module/tests/fixtures/plugin-more-access-v1
+    fixtures: plugin-more-access-v1
+  person-action-rules-v1.10:
+    repository: plexus
+    commit: 91cf3a156e2abb90c448e41d4cbae8c8a4c72e47
+    tagObject: 91cf3a156e2abb90c448e41d4cbae8c8a4c72e47
+    directory: crates/plexus-module/tests/fixtures/person-action-rules-v1
+    fixtures: person-action-rules-v1
+  connections-local-mcp-v1.4:
+    repository: plexus
+    commit: f648bc2d853dfaf168d4a4c499103b4dfa9dd2ad
+    tagObject: f648bc2d853dfaf168d4a4c499103b4dfa9dd2ad
+    directory: crates/plexus-module/tests/fixtures/connections-local-mcp-v1
+    fixtures: connections-local-mcp-v1
+  keep-permissions-v1:
+    repository: plexus
+    commit: ad8715dc58325ca7f210df974c1af09fc1f11679
+    tagObject: ad8715dc58325ca7f210df974c1af09fc1f11679
+    directory: crates/plexus-module/tests/fixtures/keep-permissions-v1
+    fixtures: keep-permissions-v1
+  room-verified-words-vectors-v1.1:
+    repository: prefrontal-archive
+    commit: 48713e83e7d06fed21321746183b86040d343d82
+    tagObject: b173f5c6492c1663a5bc46695118a38a668d1efd
+    directory: test-vectors/room-verified-words-v1
+    fixtures: room-verified-words-v1
+  phone-reader-unreadable-part-v1:
+    repository: occipital
+    commit: eef54de5eaa2b628e820e0a3f2c52cd3149e1079
+    tagObject: 73b9dd9e66838ae2a6b2385d1e29984e9f218f98
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-unreadable-part-v1
+    fixtures: phone-reader-unreadable-part-v1
+  phone-reader-unreadable-v1:
+    repository: occipital
+    commit: d269f23038d98c4f988cb5bc397d460422884246
+    tagObject: 5f36cd877d645824274da6341889200e90d877d0
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-unreadable-v1
+    fixtures: phone-reader-unreadable-v1
+  ask-attachments-v1:
+    repository: prefrontal
+    commit: ad741a731094db21a7da41bc8b07aaecc71988d1
+    tagObject: 715f318ad9e1a7053473ce5b3a12752222c4ea5f
+    directory: test-vectors/ask-attachments-v1
+    fixtures: ask-attachments-v1
+  ask-form-v1.4:
+    repository: prefrontal-archive
+    commit: 914bbce6d6072fc76e9f46957fcb2b6979377097
+    tagObject: 2b145a666fc1c4072babdc4747010e4cd989f1f6
+    directory: test-vectors/ask-form-v1
+    fixtures: ask-form-v1
+  ask-closed-v1:
+    repository: prefrontal-archive
+    commit: ec0ca6d667d41e7e50bf79eea4e8a1eb261f2a49
+    tagObject: 5ba6c558004908d65ee4b353fc5b63b8b463fbc4
+    directory: test-vectors/ask-closed-v1
+    fixtures: ask-closed-v1
+  ask-thread-delivered-vectors-v1:
+    repository: prefrontal-archive
+    commit: 38dfcdb235d3db276771fb43873567ad1823f9e1
+    tagObject: 38dfcdb235d3db276771fb43873567ad1823f9e1
+    directory: test-vectors/ask-thread-delivered-v1
+    fixtures: ask-thread-delivered-v1
+  harness-switch-targets-v1:
+    repository: prefrontal-archive
+    commit: daf537aab631f98d0f8f48f2ba25f35b0b321d8d
+    tagObject: 4a97e7e8ae1c42803937b64a739b9cc2ef460e13
+    directory: test-vectors/harness-switch-targets-v1
+    fixtures: harness-switch-targets-v1
+  harness-switch-app-v1.8:
+    repository: prefrontal
+    commit: 6d45e3edfa20c2bd634e4b0ab54c3fec7470f600
+    tagObject: dd65a02a6903e12839c03aca099510100ac5e9f1
+    directory: test-vectors/harness-switch-app-v1
+    fixtures: harness-switch-app-v1
+  harness-switch-app-v2.2:
+    repository: prefrontal
+    commit: 843681b51b60ad588f218d81a43fba49c0f13a42
+    tagObject: 78ce1dbf05d909c74d0b730e42d83a884d8eaf25
+    directory: test-vectors/harness-switch-app-v2
+    fixtures: harness-switch-app-v2
+  agent-persona-v1.3:
+    repository: prefrontal-archive
+    commit: 8c1e9ca1d2b945c5e558780f4ab25d6f25a1f479
+    tagObject: 335e0ef0293d7cd5095a01e97b21a9a8b12a8720
+    directory: test-vectors/agent-persona-v1
+    fixtures: agent-persona-v1
+  hire-app-v1.12:
+    repository: prefrontal
+    commit: ad741a731094db21a7da41bc8b07aaecc71988d1
+    tagObject: 2b0d69e401482849503aea05c76603b79cddf911
+    directory: test-vectors/hire-app-v1
+    fixtures: hire-app-v1
+  hire-persona-v1.7:
+    repository: prefrontal-archive
+    commit: 893b1b84d86f4c57836712d982291cee79cb590a
+    tagObject: fb3cfe64676ca4cccaf83b70035d41bbe51af648
+    directory: test-vectors/hire-persona-v1
+    fixtures: hire-persona-v1
+  held-for-module-v1:
+    repository: prefrontal
+    commit: ad7e0ca293506ed418803b1e40f4cda92b46473d
+    tagObject: b4f80e716839a9f8dd1dcda2b039c0c2034ac6db
+    directory: test-vectors/held-for-module-v1
+    fixtures: held-for-module-v1
+  module-hooks-permission-v1:
+    repository: prefrontal
+    commit: ad7e0ca293506ed418803b1e40f4cda92b46473d
+    tagObject: 29a6e7539e475a35663aed6783ff715115368f12
+    directory: test-vectors/module-hooks-permission-v1
+    fixtures: module-hooks-permission-v1
+  ask-dismiss-checked-v1.0:
+    repository: prefrontal-archive
+    commit: 5423f4526333210c7013fc655d837d03291307a7
+    tagObject: 45aa94312d93bf2d79efa98804a3a90626dcdc95
+    directory: test-vectors/ask-dismiss-checked-v1
+    fixtures: ask-dismiss-checked-v1
+  push-confirmation-waiting-v1.0:
+    repository: prefrontal-archive
+    commit: 5423f4526333210c7013fc655d837d03291307a7
+    tagObject: 5254f2f4e4cdea338b0d9d32056ca9d53b74b34d
+    directory: test-vectors/push-confirmation-waiting-v1
+    fixtures: push-confirmation-waiting-v1
+  ask-head-agent-v1.3:
+    repository: prefrontal-archive
+    commit: 3777a6ef9ca790325fbdbd4730b58c26606a54d7
+    tagObject: 3777a6ef9ca790325fbdbd4730b58c26606a54d7
+    directory: test-vectors/ask-head-agent-v1
+    fixtures: ask-head-agent-v1
+  user-send-refusals-vectors-v1:
+    repository: prefrontal-archive
+    commit: ba26ccdccdd0da4495384d6c0ca89571ce90674b
+    tagObject: 0d695591d01671e768e73b796664c8a22c0e0a4f
+    directory: test-vectors/user-send-refusals-v1
+    fixtures: user-send-refusals-v1
+  notice-app-vectors-v1.4:
+    repository: prefrontal-archive
+    commit: 8685445ee924a97166307e498e9a8ee976f9f91c
+    tagObject: 3949682af6837c25f56390fcc199db148c226bc4
+    directory: test-vectors/notice-app-v1
+    fixtures: notice-app-v1
+  spend-limit-notice-v1.1:
+    repository: prefrontal-archive
+    commit: 2a967c4f7a3f769a5525a46d6f82d1465c7dc05c
+    tagObject: 2a967c4f7a3f769a5525a46d6f82d1465c7dc05c
+    directory: test-vectors/spend-limit-notice-v1
+    fixtures: spend-limit-notice-v1
+  wake-records-vectors-v1.4:
+    repository: prefrontal-archive
+    commit: 3777a6ef9ca790325fbdbd4730b58c26606a54d7
+    tagObject: 3777a6ef9ca790325fbdbd4730b58c26606a54d7
+    directory: test-vectors/wake-records-v1
+    fixtures: wake-records-v1
+  flow-notice-vectors-v1:
+    repository: prefrontal-archive
+    commit: caf93c59c7ac20a62fa680499620903d9e4110d6
+    tagObject: 76b1c8a7d5daadc7bc38d6f46a628951c87e1ac7
+    directory: test-vectors/flow-notice-v1
+    fixtures: flow-notice-v1
+  user-notice-push-vectors-v4:
+    repository: prefrontal
+    commit: 6d45e3edfa20c2bd634e4b0ab54c3fec7470f600
+    tagObject: 0a991d11d5b4afe520f251edc0fd9236bfa93fe9
+    directory: test-vectors/user-notice-push-v1
+    fixtures: user-notice-push-v1
+  agent-message-push-v1.2:
+    repository: prefrontal
+    commit: 6d45e3edfa20c2bd634e4b0ab54c3fec7470f600
+    tagObject: fa46344ee0632229e5a67b93a348faacd196bc51
+    directory: test-vectors/agent-message-push-v1
+    fixtures: agent-message-push-v1
+  tool-views-peer-send-v1.0:
+    repository: prefrontal-archive
+    commit: 8c1e9ca1d2b945c5e558780f4ab25d6f25a1f479
+    tagObject: ed71d061da9c53793495f94cc0272c95b42cd6a9
+    directory: test-vectors/tool-views-peer-send-v1
+    fixtures: tool-views-peer-send-v1
+  rooms-operator-vectors-v1.18:
+    repository: prefrontal-archive
+    commit: 7bd4e8f6aa5370fa290ffb8523cc9dca93ef363a
+    tagObject: 1043020f75cbceeffab14b0eadcb8ac6b39631fd
+    directory: test-vectors/rooms-operator-v1
+    fixtures: rooms-operator-v1
+  rooms-operator-hub-v1:
+    repository: prefrontal-archive
+    commit: de73a5b934cc0b06edb3da5d5b9729d72e14f55b
+    tagObject: e6b8151024178264a54159be3ad7f0971ef23ca9
+    directory: test-vectors/rooms-operator-hub-v1
+    fixtures: rooms-operator-hub-v1
+  room-repair-vectors-v1:
+    repository: prefrontal-archive
+    commit: 4d8a4c8f0fb4a0c3e60818525717dfb7410987d7
+    tagObject: 7e93fffb2619f3a258d789a1f224401faf37a8f3
+    directory: test-vectors/room-repair-v1
+    fixtures: room-repair-v1
+  phone-reader-notices-v1:
+    repository: occipital
+    commit: 386e08f1cf582a9a64044932d46e752d2654f0e5
+    tagObject: a24a6d4570cfa9ab6179c0ac65e5b4aa67f295e0
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-notices-v1
+    fixtures: phone-reader-notices-v1
+  phone-reader-run-endings-v1:
+    repository: occipital
+    commit: e5c2ef532d4bc010fa32aaf99c5ff4ba89022131
+    tagObject: 7f9e6fe80d984b49af9f2fce0c5522d32d9e2acf
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-run-endings-v1
+    fixtures: phone-reader-run-endings-v1
+  work-graph-vectors-v1.9:
+    repository: prefrontal-archive
+    commit: ac11eb6178cce4d7ed3b9e2f08f1b9a1cca33885
+    tagObject: f8fa9950ae3fe885909981ffaf4fa630f20a3864
+    directory: test-vectors/work-graph-v1
+    fixtures: work-graph-v1
+  agent-details-vectors-v1.20:
+    repository: prefrontal
+    commit: 6d45e3edfa20c2bd634e4b0ab54c3fec7470f600
+    tagObject: 581ba20bae2f8e1a4f7ecdec0625e389c88763ad
+    directory: test-vectors/agent-details-v1
+    fixtures: agent-details-v1
+  peer-thread-vectors-v2:
+    repository: prefrontal
+    commit: 26e8fe7a61f3628dcad17b844b7a730c2a7daa65
+    tagObject: f4f35dd2d1959e32aa850b75df4496b1b1124b7a
+    directory: test-vectors/peer-thread-v2
+    fixtures: peer-thread-v2
+  phone-reader-broca-renumber-v1:
+    repository: occipital
+    commit: 61be55022abb847f87bde5b4f4bbdb08e303d056
+    tagObject: 69f9fcce42f8846b12d23724511957f0c3195c6f
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-broca-renumber-v1
+    fixtures: phone-reader-broca-renumber-v1
+  phone-uploads-prompt-v3:
+    repository: occipital
+    commit: 94c35a4deabc723fca3a93a0831b853747c6ba74
+    tagObject: 94c35a4deabc723fca3a93a0831b853747c6ba74
+    directory: crates/occipital-app-reader/test-vectors/phone-uploads-prompt-v3
+    fixtures: phone-uploads-prompt-v3
+  phone-uploads-video-v1:
+    repository: occipital
+    commit: c4563077b991518a21e23d041cdacc7091c6fe12
+    tagObject: 2c785291a0c11004070856c33f8307439245af2b
+    directory: crates/occipital-app-reader/test-vectors/phone-uploads-video-v1
+    fixtures: phone-uploads-video-v1
+  phone-reader-files-v2:
+    repository: occipital
+    commit: f33c2141b3433bd18930341c5a10f845a450571f
+    tagObject: f966928b0b54dfcf967437dfa4c0755b36aa714e
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-files-v2
+    fixtures: phone-reader-files-v2
+  phone-uploads-prompt-v1:
+    repository: occipital
+    commit: 0f66f19e70b0e1f45f1cc4762a02460cf5798e4f
+    tagObject: 4c343ef32e13ab94a97959d6f872f3664587faf2
+    directory: crates/occipital-app-reader/test-vectors/phone-uploads-prompt-v1
+    fixtures: phone-uploads-prompt-v1
+  phone-reader-files-v1:
+    repository: occipital
+    commit: d5d6cde71cfbfaf475d854bd07431cc42644f08e
+    tagObject: 2727be3610e3a043a8d2a836ae0e99bb522abc45
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-files-v1
+    fixtures: phone-reader-files-v1
+  mc-app-read-samples-v42:
+    repository: magic-context
+    commit: b66b4a96d10b24596f679050d92b7353d813d6cb
+    tagObject: 63b06daacdde3bfca33a85ee44dc7d504b9fa278
+    directory: crates/mc-module/testdata/mc-app-read-samples-v42
+    fixtures: mc-app-read-samples-v42
+  mc-user-commands-samples-v8:
+    repository: magic-context
+    commit: 8d2ec8ba8d5d95b54b06aa575d4b27c936763fc6
+    tagObject: 26a6c962c22b37ddffa2ce91fe613f2536779688
+    directory: crates/mc-module/testdata/mc-user-commands-samples-v8
+    fixtures: mc-user-commands-samples-v8
+  share-v2-vectors-v1.1:
+    repository: callosum
+    commit: 2351beb1e191a0e704d0db873571b1a74f68a0b5
+    tagObject: e4f690b759b1a3fb448ba1e45d2cb594e7d02071
+    directory: test-vectors/share-v2
+    fixtures: share-v2-vectors-v1.1
+  catalog-option-grants-v1:
+    repository: entorhinal
+    commit: 94df0195b24572bddf0cbadcfa0ce426c7aa8f8d
+    tagObject: bdf64d545cc3ceaf6cdf7026c35b60eec5574698
+    directory: test-vectors/catalog-option-grants-v1
+    fixtures: catalog-option-grants-v1
+  catalog-hire-v1.8:
+    repository: entorhinal
+    commit: 2e7a54c504ce7dde5c5c370e552c626bf4f41e4e
+    tagObject: f98e6d2df229ac96ad77d3b3268291fcce2d4864
+    directory: test-vectors/catalog-hire-v1
+    fixtures: catalog-hire-v1
+  user-profile-v1.2:
+    repository: entorhinal
+    commit: 06bf7f10fe934cd78798e938f77c4b3dafee642e
+    tagObject: 94c96b13980bb5dca0674b2c4cf1db96291d69e4
+    directory: test-vectors/user-profile-v1
+    fixtures: user-profile-v1
+  text-references-v2:
+    repository: occipital
+    commit: 4b9afc5d80389dfd272dfec57a5654360f6f4988
+    tagObject: 1834fc9573f50cf780e6fe48fb776fb9346f09b9
+    directory: crates/occipital-refs/vectors/text-references-v2
+    fixtures: text-references-v2
+  occipital-ffi-vectors-v17:
+    repository: occipital
+    commit: 025685343605e00a7770f1b923304012295f2946
+    tagObject: 2a20a45d34fc74074cf85000233f9509380bdd28
+    directory: crates/occipital-ffi/vectors/ffi
+    fixtures: occipital-ffi-vectors-v17
+  chat-fold-v6:
+    repository: occipital
+    commit: 013bac0d5a57884345391b9a63bef235f8a69360
+    tagObject: 013bac0d5a57884345391b9a63bef235f8a69360
+    directory: crates/occipital-lang/vectors/chat-fold-v6
+    fixtures: chat-fold-v6
+  occipital-ffi-vectors-v36:
+    repository: occipital
+    commit: 294b5b08ea14a7eda6ca67107b9014c357b9cc7d
+    tagObject: 294b5b08ea14a7eda6ca67107b9014c357b9cc7d
+    directory: crates/occipital-ffi/vectors/ffi
+    fixtures: occipital-ffi-vectors-v36
+  text-references-v4:
+    repository: occipital
+    commit: 39b1c5835bc888a6fdc88cbb4494fe5cc9d84ba5
+    tagObject: 39b1c5835bc888a6fdc88cbb4494fe5cc9d84ba5
+    directory: crates/occipital-refs/vectors/text-references-v4
+    fixtures: text-references-v4
+  # SHA256SUMS: 62c0ddacfaf4ac857b519c9f306162bd4f96fa6f7fcb59aa9b0273200d3a196a
+  phone-reader-held-copy-v5:
+    repository: occipital
+    commit: 013bac0d5a57884345391b9a63bef235f8a69360
+    tagObject: 013bac0d5a57884345391b9a63bef235f8a69360
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-held-copy-v5
+    fixtures: phone-reader-held-copy-v5
+  phone-reader-chat-not-readable-v1:
+    repository: occipital
+    commit: 0eb5f3c2be7213856b9db87742586d0aa8d7ab9c
+    tagObject: 0eb5f3c2be7213856b9db87742586d0aa8d7ab9c
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-chat-not-readable-v1
+    fixtures: phone-reader-chat-not-readable-v1
+  # SHA256SUMS: d1907c70cad0b5d7c3fcde9e4677e851c27a6d0938821ab8b057a5f63d977da4
+  phone-reader-simple-v5:
+    repository: occipital
+    commit: 1697f3ef2580b171c6fc7c7dd6fd0d701188cda3
+    tagObject: 1697f3ef2580b171c6fc7c7dd6fd0d701188cda3
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-simple-v5
+    fixtures: phone-reader-simple-v5
+  phone-reader-simple-hand-off-v8:
+    repository: occipital
+    commit: 013bac0d5a57884345391b9a63bef235f8a69360
+    tagObject: 013bac0d5a57884345391b9a63bef235f8a69360
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-simple-hand-off-v8
+    fixtures: phone-reader-simple-hand-off-v8
+  phone-session-facts-v4:
+    repository: occipital
+    commit: 3826e5160b30614657eeb0ef66b7f60e41aa375d
+    tagObject: 706c3598ead7be3460fd0a31362dae967d5e2f75
+    directory: crates/occipital-app-reader/test-vectors/phone-session-facts-v4
+    fixtures: phone-session-facts-v4
+  phone-reader-unrecorded-v2:
+    repository: occipital
+    commit: 3826e5160b30614657eeb0ef66b7f60e41aa375d
+    tagObject: f800ce5eecdb2b19f8a8a58bdb6f68ebae8d009f
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-unrecorded-v2
+    fixtures: phone-reader-unrecorded-v2
+  phone-reader-say-v5:
+    repository: occipital
+    commit: 15a1813ab85c90a3cefe8a59cef56ea99af42970
+    tagObject: ce99718528fd50e6fcda6ae6bdd6e03154c9069a
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-say-v5
+    fixtures: phone-reader-say-v5
+  phone-reader-say-diff-v2:
+    repository: occipital
+    commit: 3826e5160b30614657eeb0ef66b7f60e41aa375d
+    tagObject: b0339d899e9d577850c81b2baa35e0ccd3018fed
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-say-diff-v2
+    fixtures: phone-reader-say-diff-v2
+  phone-reader-recovery-v2:
+    repository: occipital
+    commit: 6fa9d3b93cfa5b807c0d1958cf357bd966885609
+    tagObject: 6fa9d3b93cfa5b807c0d1958cf357bd966885609
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-recovery-v2
+    fixtures: phone-reader-recovery-v2
+  phone-uploads-held-v1:
+    repository: occipital
+    commit: 6fa9d3b93cfa5b807c0d1958cf357bd966885609
+    tagObject: 6fa9d3b93cfa5b807c0d1958cf357bd966885609
+    directory: crates/occipital-app-reader/test-vectors/phone-uploads-held-v1
+    fixtures: phone-uploads-held-v1
+  phone-uploads-files-need-text-v1:
+    repository: occipital
+    commit: 94c35a4deabc723fca3a93a0831b853747c6ba74
+    tagObject: 94c35a4deabc723fca3a93a0831b853747c6ba74
+    directory: crates/occipital-app-reader/test-vectors/phone-uploads-files-need-text-v1
+    fixtures: phone-uploads-files-need-text-v1
+  phone-uploads-not-permitted-v1:
+    repository: occipital
+    commit: fdd350cbc13d6350148e05fd8989f9fe8582905c
+    tagObject: ecd80c73639ca2cedd67171f7a1c401d89478282
+    directory: crates/occipital-app-reader/test-vectors/phone-uploads-not-permitted-v1
+    fixtures: phone-uploads-not-permitted-v1
+  phone-uploads-folder-check-v1:
+    repository: occipital
+    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
+    tagObject: b026bb47aa25fc32dfdc3619019711904a8a33c2
+    directory: crates/occipital-app-reader/test-vectors/phone-uploads-folder-check-v1
+    fixtures: phone-uploads-folder-check-v1
+  phone-uploads-prompt-v4:
+    repository: occipital
+    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
+    tagObject: a470cd8d73af0a4bee493261093ab607b2563c4b
+    directory: crates/occipital-app-reader/test-vectors/phone-uploads-prompt-v4
+    fixtures: phone-uploads-prompt-v4
+  phone-uploads-held-v2:
+    repository: occipital
+    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
+    tagObject: daacf8677f06c946ed636d45babc29e678b8a1cc
+    directory: crates/occipital-app-reader/test-vectors/phone-uploads-held-v2
+    fixtures: phone-uploads-held-v2
+  phone-uploads-files-need-text-v2:
+    repository: occipital
+    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
+    tagObject: d2b06c302fd057bed8655dad2e3155a83f987343
+    directory: crates/occipital-app-reader/test-vectors/phone-uploads-files-need-text-v2
+    fixtures: phone-uploads-files-need-text-v2
+  phone-uploads-not-permitted-v2:
+    repository: occipital
+    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
+    tagObject: 11b91443920f3966f803dc3d9465f9ae2b647993
+    directory: crates/occipital-app-reader/test-vectors/phone-uploads-not-permitted-v2
+    fixtures: phone-uploads-not-permitted-v2
+  phone-uploads-video-v2:
+    repository: occipital
+    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
+    tagObject: 69cdfe6346e141d255a08f64803f66d496ad07d2
+    directory: crates/occipital-app-reader/test-vectors/phone-uploads-video-v2
+    fixtures: phone-uploads-video-v2
+  phone-reader-quick-session-v3:
+    repository: occipital
+    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
+    tagObject: bbbf24b198bc1c65b7665dc94341507c0c7f9038
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-quick-session-v3
+    fixtures: phone-reader-quick-session-v3
+  presence-v1-v1.0:
+    repository: cingulate
+    commit: 84b057d6fbaf308e941ae519303c9020cbf93a91
+    tagObject: 36f89e26fcde66c3f945ddb5fbb552c7088a3025
+    directory: crates/cingulate-vectors/presence-v1
+    fixtures: presence-v1
+  phone-reader-runner-refused-v1:
+    repository: thalamus
+    commit: eda3b1d9f9358b786e28dca8b93b2f56947aa82d
+    tagObject: 45d3514e242eede118f35a8279dd0af48249c42e
+    directory: crates/thalamus-app-reader/test-vectors/phone-reader-runner-refused-v1
+    fixtures: phone-reader-runner-refused-v1
+  phone-reader-send-unknown-v1:
+    repository: occipital
+    commit: 6d0f439d8a82eed0029d95057cabced8f8e8c417
+    tagObject: bab1af57f144402ed0e94e9f2cdfc0cacc75d12b
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-send-unknown-v1
+    fixtures: phone-reader-send-unknown-v1
+  phone-reader-send-not-delivered-v1:
+    repository: occipital
+    commit: a6ef1175c14a3ddf5fef70b9137faedea6584866
+    tagObject: a10949e72a47f4b9b53e8f3846bc457a437ce5da
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-send-not-delivered-v1
+    fixtures: phone-reader-send-not-delivered-v1
+  phone-reader-send-held-v1:
+    repository: occipital
+    commit: c4c3bfbf89517ff4da0fc50c3d630f80648a0617
+    tagObject: c4c3bfbf89517ff4da0fc50c3d630f80648a0617
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-send-held-v1
+    fixtures: phone-reader-send-held-v1
+  phone-chat-take-back-v1:
+    repository: occipital
+    commit: b2745111bf275a133cabfe422c646ef86e6a2cd0
+    tagObject: f59b1224f2ca5f1435a1103eb1a583a019e38238
+    directory: crates/occipital-app-reader/test-vectors/phone-chat-take-back-v1
+    fixtures: phone-chat-take-back-v1
+  phone-reader-account-wait-v2:
+    repository: occipital
+    commit: 2965a404a39a987150ca6752a2acd430a8438fb7
+    tagObject: 5cc20f8610a6ebd85e6c501172b380dad339b060
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-account-wait-v2
+    fixtures: phone-reader-account-wait-v2
+  phone-reader-capacity-wait-v1:
+    repository: occipital
+    commit: dc55a91a6b28c08def47fffe5cb4c334c1fc8dc7
+    tagObject: 7d4e4c33d5bff179cc46bc9c25902d8f3811b92d
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-capacity-wait-v1
+    fixtures: phone-reader-capacity-wait-v1
+  phone-reader-limit-window-v3:
+    repository: occipital
+    commit: 64105d5942832d83c4851ecad828f029aa8e844b
+    tagObject: 64105d5942832d83c4851ecad828f029aa8e844b
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-limit-window-v3
+    fixtures: phone-reader-limit-window-v3
+  phone-reader-send-awaits-v2:
+    repository: occipital
+    commit: 905dbce246ce2a34ccaa209fa96a80926b0c34d9
+    tagObject: 905dbce246ce2a34ccaa209fa96a80926b0c34d9
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-send-awaits-v2
+    fixtures: phone-reader-send-awaits-v2
+  phone-reader-spend-limit-v1:
+    repository: occipital
+    commit: 2bf3596b08eb5d072889c41918dd81d2a25584a0
+    tagObject: 2bf3596b08eb5d072889c41918dd81d2a25584a0
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-spend-limit-v1
+    fixtures: phone-reader-spend-limit-v1
+  phone-reader-host-frames-v4:
+    repository: occipital
+    commit: 013bac0d5a57884345391b9a63bef235f8a69360
+    tagObject: 013bac0d5a57884345391b9a63bef235f8a69360
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-host-frames-v4
+    fixtures: phone-reader-host-frames-v4
+  phone-reader-host-frames-recorded-v1:
+    repository: occipital
+    commit: 9613786386ff0dfab48a457adcdb0557829f36a7
+    tagObject: dd530bfad02bfeebd0b35ec7f658151fd8e5a54f
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-host-frames-recorded-v1
+    fixtures: phone-reader-host-frames-recorded-v1
+  phone-reader-runner-entry-v1:
+    repository: occipital
+    commit: 1d516302e7c498cc4509b23683fa42b899ee740f
+    tagObject: 42bc7f82780c037c717659a997d43a72fac18e71
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-runner-entry-v1
+    fixtures: phone-reader-runner-entry-v1
+  phone-reader-fallback-reason-v2:
+    repository: occipital
+    commit: 8d126b35709c372e13c91269f90cb257ca9158d9
+    tagObject: 8d126b35709c372e13c91269f90cb257ca9158d9
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-fallback-reason-v2
+    fixtures: phone-reader-fallback-reason-v2
+  phone-reader-display-end-v1:
+    repository: thalamus
+    commit: 6379796b2c962afcb3596630201e90c631655ced
+    tagObject: 954edf715d6aaa34dd42c8d3e2f3a9f9987aa848
+    directory: crates/thalamus-app-reader/test-vectors/phone-reader-display-end-v1
+    fixtures: phone-reader-display-end-v1
+  phone-reader-relayed-v1:
+    repository: occipital
+    commit: 5dcb0d43e0a3d2eb276f763aff0839fe255e0d59
+    tagObject: 79e52bbc96470a1b999b6101486003cab6047e11
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-relayed-v1
+    fixtures: phone-reader-relayed-v1
+  phone-reader-notices-v2:
+    repository: occipital
+    commit: 1980060abbb64618a93ef21f65779d09fd8c0a9e
+    tagObject: 11b68be3f7d3ef18caad678ec0cced8fde07ca6e
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-notices-v2
+    fixtures: phone-reader-notices-v2
+  phone-reader-head-rich-v1:
+    repository: thalamus
+    commit: 91e61d7867f9babd47723b9b18b2291dd148ae04
+    tagObject: d83ec6faa8cf38023c0a26362f7d31248ca55484
+    directory: crates/thalamus-app-reader/test-vectors/phone-reader-head-rich-v1
+    fixtures: phone-reader-head-rich-v1
+  phone-reader-head-rich-v3:
+    repository: occipital
+    commit: 0c5d6c57754db76c6026e93249fc733164022678
+    tagObject: d87f71fdbb4b8159b86213a8a7d4383cf7247d50
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-head-rich-v3
+    fixtures: phone-reader-head-rich-v3
+  phone-reader-head-rich-v4:
+    repository: occipital
+    commit: 56ac04ffe3783e16e6954b43692230775adc814d
+    tagObject: 00563ae49a35c216fa6da81eb76028def586460f
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-head-rich-v4
+    fixtures: phone-reader-head-rich-v4
+  phone-reader-view-read-v2:
+    repository: occipital
+    commit: 493ac48dfcf781235cca82963f8a46af1e620597
+    tagObject: 5f0d42368115773a3dabab14d4a0dc4442b27b39
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-view-read-v2
+    fixtures: phone-reader-view-read-v2
+  phone-reader-tool-display-v12:
+    repository: occipital
+    commit: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    tagObject: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-display-v12
+    fixtures: phone-reader-tool-display-v12
+  phone-reader-tool-live-v2:
+    repository: occipital
+    commit: 99d9dc8f3342d13304185c5836d1d354d2f17e90
+    tagObject: 157ed3c916284272c2c7128f19679cd7488ae24d
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-live-v2
+    fixtures: phone-reader-tool-live-v2
+  phone-reader-tool-picture-v1:
+    repository: occipital
+    commit: 91ac22b2ba0b9269fdfeea44749f47abe8dca342
+    tagObject: 4847171f9217fd8611f9a2222f720bc79dd38702
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-picture-v1
+    fixtures: phone-reader-tool-picture-v1
+  phone-reader-tool-output-v1:
+    repository: occipital
+    commit: 02f8d80269759be1bee6713610640701146581be
+    tagObject: 70331956af3f011d11e1f4cd8347a97b5e7965f7
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-output-v1
+    fixtures: phone-reader-tool-output-v1
+  phone-reader-provider-views-v1:
+    repository: occipital
+    commit: afe7fdec1355bde4a3d21643b816fee7224c4b48
+    tagObject: b1dbb73630e0fbace6d36cdbac490babab56d1b5
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-provider-views-v1
+    fixtures: phone-reader-provider-views-v1
+  phone-reader-search-views-v3:
+    repository: occipital
+    commit: b5aef4b5d913167a3a9836ff80d56a389d8aaa22
+    tagObject: b5aef4b5d913167a3a9836ff80d56a389d8aaa22
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-search-views-v3
+    fixtures: phone-reader-search-views-v3
+  phone-reader-tool-tail-v7:
+    repository: occipital
+    commit: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    tagObject: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-tail-v7
+    fixtures: phone-reader-tool-tail-v7
+  phone-reader-tool-versions-v6:
+    repository: occipital
+    commit: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    tagObject: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-versions-v6
+    fixtures: phone-reader-tool-versions-v6
+  phone-reader-notice-records-v6:
+    repository: occipital
+    commit: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    tagObject: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-notice-records-v6
+    fixtures: phone-reader-notice-records-v6
+  phone-reader-notice-records-aft-v6:
+    repository: occipital
+    commit: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    tagObject: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-notice-records-aft-v6
+    fixtures: phone-reader-notice-records-aft-v6
+  phone-reader-wake-notice-record-v2:
+    repository: occipital
+    commit: 9ba8a594a27aef2fc3af96c8127ed20ae5b83804
+    tagObject: 9ba8a594a27aef2fc3af96c8127ed20ae5b83804
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-wake-notice-record-v2
+    fixtures: phone-reader-wake-notice-record-v2
+  occipital-reader-samples-v3:
+    repository: occipital
+    commit: 8745905435b4fda5e3034b828997c4b4b4b33833
+    tagObject: 4de953dbc858916493ca4c8bc7e65389b39657f1
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-pi-v1
+    fixtures: phone-reader-pi-v1
+  phone-reader-model-names-v1:
+    repository: occipital
+    commit: f67814a0fffd50036f133b278c5264f139143c1b
+    tagObject: e0d7e3c1d5652602e8a79d6a6b1f5464eeed1b65
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-model-names-v1
+    fixtures: phone-reader-model-names-v1
+  phone-reader-tool-result-cut-hosts-v2:
+    repository: occipital
+    commit: e93bbee93687c8f948c0ef7e57a91c7206a275bd
+    tagObject: e93bbee93687c8f948c0ef7e57a91c7206a275bd
+    directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-result-cut-hosts-v2
+    fixtures: phone-reader-tool-result-cut-hosts-v2
+  fleet-status-vectors-v1.6:
+    repository: prefrontal-archive
+    commit: 893b1b84d86f4c57836712d982291cee79cb590a
+    tagObject: b8e0df2ded0b591931298cdb7da6e72fb9d21125
+    directory: test-vectors/fleet-status-v1
+    fixtures: fleet-status-v1
+  plan-change-view-v1.6:
+    repository: prefrontal-archive
+    commit: 893b1b84d86f4c57836712d982291cee79cb590a
+    tagObject: 4c74305b3146557fb6032779027f310821cf5617
+    directory: test-vectors/plan-change-view-v1
+    fixtures: plan-change-view-v1
+  runner-head-flush-vectors-v1.3:
+    repository: prefrontal-archive
+    commit: 8c1e9ca1d2b945c5e558780f4ab25d6f25a1f479
+    tagObject: 737425b944147261faadd868e1a587739eb9dd6c
+    directory: test-vectors/runner-head-flush-v1
+    fixtures: runner-head-flush-v1
+  agent-dnd-v1.5:
+    repository: prefrontal-archive
+    commit: a1bce574356ccc1f3f4e1708be38a43142536784
+    tagObject: 45b66cb6683a20a92b6b22261e711360864a31be
+    directory: test-vectors/agent-dnd-v1
+    fixtures: agent-dnd-v1
+  session-ended-v1.1:
+    repository: prefrontal-archive
+    commit: b06f517bbb9340806e00460b3b23b8586eaffac6
+    tagObject: b06f517bbb9340806e00460b3b23b8586eaffac6
+    directory: test-vectors/session-ended-v1
+    fixtures: session-ended-v1
+  artifact-module-maker-v1:
+    repository: prefrontal-archive
+    commit: b06f517bbb9340806e00460b3b23b8586eaffac6
+    tagObject: b06f517bbb9340806e00460b3b23b8586eaffac6
+    directory: test-vectors/artifact-module-maker-v1
+    fixtures: artifact-module-maker-v1
+  phone-watch-v1.11:
+    repository: prefrontal-archive
+    commit: 021e2fc34204e3fc318dd6f15985e861ebf0e8cb
+    tagObject: e543c8bc38ff44f634527c370dd5e7cad4a490ab
+    directory: test-vectors/phone-watch-v1
+    fixtures: phone-watch-v1
+  reviews-round-send-v1:
+    repository: prefrontal-archive
+    commit: ce9a131b6a41a7d11d447c4982c882e95cb93ec7
+    tagObject: 6c0ba25d47cbe49699fd00e9a4c2a7f5e0a00f9d
+    directory: test-vectors/reviews-round-send-v1
+    fixtures: reviews-round-send-v1
+  board-wire-v3-dated-waits-v1.1:
+    repository: prefrontal-archive
+    commit: 1fcefc8938d4b259cb549c85b6d6cc25385c8771
+    tagObject: ab6330325a1ca06384f2f195d5bbad21dbfdfd16
+    directory: test-vectors/board-wire-v3-dated-waits-v1
+    fixtures: board-wire-v3-dated-waits-v1
+  # The commands a person runs from a chat's message bar: Occipital's recorded
+  # relay replies (the app's sample set), and the contract's own samples.
+  phone-commands-v1:
+    repository: occipital
+    commit: cdfce522fe04ac5b12dee6c695ea7038e37fdf93
+    tagObject: ca06a7f9a2ae56e1cc274700668ebaaa07852d0a
+    directory: crates/occipital-app-reader/test-vectors/phone-commands-v1
+    fixtures: phone-commands-v1
+  phone-commands-v2:
+    repository: occipital
+    commit: fb3f865815b409cfdf48c0a3736316216a2d31de
+    tagObject: c49c2eb48456b3d0733d9e8fe6e8020122ebc89f
+    directory: crates/occipital-app-reader/test-vectors/phone-commands-v2
+    fixtures: phone-commands-v2
+  phone-commands-v3:
+    repository: occipital
+    commit: 2cea71550c47011d1857a3868042373c3975a821
+    tagObject: e6016fd280641ed704a687b5aad44f0a23fc21bd
+    directory: crates/occipital-app-reader/test-vectors/phone-commands-v3
+    fixtures: phone-commands-v3
+  user-commands-v1:
+    repository: commons
+    commit: 0dcc5163ece9fbc458dbd0a8d725bd8f4641244a
+    tagObject: ffd6da91b3babfe6b89d51bbd63c8fa8526cca04
+    directory: crates/cortexkit-role-user-commands/test-vectors/user-commands-v1
+    fixtures: user-commands-v1
+  # The model picker in the creature panel: routing's list of the models an
+  # agent's head may switch to, and core's read-back of the head's current
+  # model with the set_model request and reply samples.
+  route-head-choices-vectors-v1.4:
+    repository: striatum
+    commit: 5ed23af82abe04b3512c0dc499832212b890d500
+    tagObject: bd9b5e4bf53f314f33929ac1cfb56b4143cf1bab
+    directory: test-vectors/route-head-choices-v1
+    fixtures: route-head-choices-v1
+  runner-head-set-model-vectors-v1.4:
+    repository: prefrontal-archive
+    commit: 5409bd20b8449952fd5d768e5b6ca4786a853ead
+    tagObject: b2f9717c43d36471b033225a625625b64fe2c8c3
+    directory: test-vectors/runner-head-set-model-v1
+    fixtures: runner-head-set-model-v1
+  avatar-identity-colour-v1:
+    repository: avatar
+    commit: 28001d6eba8c7250392cbfbf7afea143a01dc52b
+    tagObject: 2a5c3631448d2da1b57fd243de77310e00ba606c
+    directory: vectors/identity-colour
+    fixtures: avatar-identity-colour-v1
+  avatar-dark-colours-v2:
+    repository: avatar
+    commit: fae99234637acc159f7567d945f40e844f234c50
+    tagObject: db6c823f267c41cf88a7bd34e1787e61506d8f86
+    directory: vectors/dark-colours
+    fixtures: avatar-dark-colours-v2
+  chat-levels-v1.3:
+    repository: alfonso-desktop
+    commit: 9e71f9159c8d562e06758947caebea0286126cb5
+    tagObject: 9e71f9159c8d562e06758947caebea0286126cb5
+    directory: fixtures/chat-levels-v1
+    fixtures: chat-levels-v1
+  grant-card-v1:
+    repository: cingulate
+    commit: 633ecb898a7b1ec1830ac5e13916073ba848d67c
+    tagObject: 8e74789588cc2f365dc63fa16d467e7886ef42a5
+    directory: test-vectors/grant-card-v1
+    fixtures: grant-card-v1
+  grant-payload-v1:
+    repository: cingulate
+    commit: 9a34ca4e9a380bccd27a76f0275909130a160baa
+    tagObject: 1b1613ca25cd12cd0e4ba7037ebeb3a52531bb86
+    directory: test-vectors/grant-payload-v1
+    fixtures: grant-payload-v1
+  grant-payload-v2.1:
+    repository: cingulate
+    commit: 89a17fab12947897bcfe99c5434c68a3090a0ff4
+    tagObject: 0aad4645b81a6d7dac8870f2193b686379d48d90
+    directory: test-vectors/grant-payload-v2.1
+    fixtures: grant-payload-v2.1
+  grant-repository-owners-v1:
+    repository: cingulate
+    commit: 800c8fb6c998d0447363bfb5a8b80fc2ec445964
+    tagObject: 1d452280ca3be0dc6edcc2adb9a316f6299f3581
+    directory: test-vectors/grant-repository-owners-v1
+    fixtures: grant-repository-owners-v1
+  grant-card-v2.1:
+    repository: cingulate
+    commit: 89a17fab12947897bcfe99c5434c68a3090a0ff4
+    tagObject: 285a6504fd9a0125a79d2b5ee2fa40deba330cef
+    directory: test-vectors/grant-card-v2.1
+    fixtures: grant-card-v2.1
+  grant-card-v2.3:
+    repository: cingulate
+    commit: 56950bb650e66ddcd9b3634cfecd77850804aa6f
+    tagObject: a82f52c7c48eb598d55249c7a42198ea772f712b
+    directory: test-vectors/grant-card-v2.3
+    fixtures: grant-card-v2.3
+  grant-secrets-v1.3:
+    repository: cingulate
+    commit: 0fcff8fc052a405cd5ffeac2ce13f7de1bd30d5a
+    tagObject: b6f2a26df903e76ba3f8e64ac48786156d43994a
+    directory: test-vectors/grant-secrets-v1
+    fixtures: grant-secrets-v1
+  grant-card-secrets-v1.2:
+    repository: cingulate
+    commit: 4bc285797a631bb692a2000b0af395fcea71a305
+    tagObject: 90dd2f2f4d1044514fdc4a015ef02bce67ad44d9
+    directory: test-vectors/grant-card-secrets-v1
+    fixtures: grant-card-secrets-v1
+  grant-card-alternatives-v1:
+    repository: cingulate
+    commit: 722c169c2c53250e36d87d1874856b6f40835d7b
+    tagObject: f6dce50393bab7b4bc6329b1fd7c77172482accb
+    directory: test-vectors/grant-card-alternatives-v1
+    fixtures: grant-card-alternatives-v1
+  permissions-secret-fleet-served-v1.1:
+    repository: cingulate
+    commit: 2c02d253e68ceae223436f9172b16c00021a8e79
+    tagObject: d04139e23b2b9b44574d80586f89f1d7868baa71
+    directory: test-vectors/permissions-secret-fleet-served-v1
+    fixtures: permissions-secret-fleet-served-v1
+  grant-card-batch-v1.1:
+    repository: cingulate
+    commit: 0fcff8fc052a405cd5ffeac2ce13f7de1bd30d5a
+    tagObject: a656086c89e68a99040c78bf42f35dcbe73a10a2
+    directory: test-vectors/grant-card-batch-v1
+    fixtures: grant-card-batch-v1
+  secret-use-envelope-v1.3:
+    repository: cingulate
+    commit: cd974d8f8d666c51deb3c5e195d8934b3bc72562
+    tagObject: 81804e730adbc8a51d9a48a950a6910ccdf4e591
+    directory: test-vectors/secret-use-envelope-v1
+    fixtures: secret-use-envelope-v1
+  secret-use-fleet-statements-v1.9:
+    repository: cingulate
+    commit: cd974d8f8d666c51deb3c5e195d8934b3bc72562
+    tagObject: 50442a6b014585460f9e4633cfdad77a2bd3a566
+    directory: test-vectors/secret-use-fleet-statements-v1
+    fixtures: secret-use-fleet-statements-v1
+  config-plan-files-v1:
+    repository: cingulate
+    commit: cfd7a3f6d35e4e97f6e309a4123cab350455ec49
+    tagObject: 21a825060a0b3ad2c1baf40f299654c5234ec58e
+    directory: test-vectors/config-plan-files-v1
+    fixtures: config-plan-files-v1
+  option-presence-v1:
+    repository: cingulate
+    commit: cfd7a3f6d35e4e97f6e309a4123cab350455ec49
+    tagObject: 7a55cf9de682fc2fdf41732274265f2bc62c8130
+    directory: test-vectors/option-presence-v1
+    fixtures: option-presence-v1
+  permissions-last-read-v1:
+    repository: cingulate
+    commit: cfd7a3f6d35e4e97f6e309a4123cab350455ec49
+    tagObject: 16e258bc857dc7a3a2fccecfc8cb0ed7be71d8e4
+    directory: test-vectors/permissions-last-read-v1
+    fixtures: permissions-last-read-v1
+  permissions-incomplete-v1:
+    repository: cingulate
+    commit: 338dc7588289fa36f47c1ba61de7d813a6fa1e16
+    tagObject: 9578e60045050034ab1413c29aad3e80b6e4fc5e
+    directory: test-vectors/permissions-incomplete-v1
+    fixtures: permissions-incomplete-v1
+  bot-grants-served-v1.1:
+    repository: cingulate
+    commit: cfd7a3f6d35e4e97f6e309a4123cab350455ec49
+    tagObject: 055cc25722d618298ccb90bc95ce42df709da78b
+    directory: test-vectors/bot-grants-served-v1
+    fixtures: bot-grants-served-v1
+  grant-card-batch-v2.3:
+    repository: cingulate
+    commit: 62cd72ae9b71b7e1ef549efe2143b31e05492d47
+    tagObject: d7e6cee825571856be351f52d7c0c63c0646e585
+    directory: test-vectors/grant-card-batch-v2
+    fixtures: grant-card-batch-v2
+  flow-install-grants-v1.6:
+    repository: cingulate
+    commit: 2c02d253e68ceae223436f9172b16c00021a8e79
+    tagObject: 1d04e1836aa088f692b849875e49e8ed9a92c5b2
+    directory: test-vectors/flow-install-grants-v1
+    fixtures: flow-install-grants-v1
+  flow-install-grants-v2:
+    repository: cingulate
+    commit: 2ef135e8ce457f269c6b1d45567f069181dcc49d
+    tagObject: a6adaee9e3a5f07686da833a70a356a7515ebfa6
+    directory: test-vectors/flow-install-grants-v2
+    fixtures: flow-install-grants-v2
+  phone-ordinary-cards-v1.2:
+    repository: cingulate
+    commit: 84439fed3c7e22d69a09b8f32229f2dba81530ee
+    tagObject: e3d5f89c27c42df31cea2bf270477c4e56297e80
+    directory: test-vectors/phone-ordinary-cards-v1
+    fixtures: phone-ordinary-cards-v1
+  served-time-v1:
+    repository: cingulate
+    commit: 95b9306043446f6e6d8b9bfdc506a751d4c3e541
+    tagObject: 64ca5235c21e4094c68f5355e408a1b47608c02f
+    directory: test-vectors/served-time-v1
+    fixtures: served-time-v1
+  cortexkit-fleet-records-v0.2.0:
+    repository: commons
+    commit: fc020303a26e4a7629d1d0eb89d5726a28dfabaf
+    tagObject: 26840ab2b50a7f0d05244620959c9879ee2d205c
+    directory: crates/cortexkit-fleet-records/test-vectors/fleet-records-v1
+    fixtures: fleet-records-v1
+  artifact-range-vectors-v1:
+    repository: prefrontal-archive
+    commit: 571876eb8401f8f9657ce65c375ec5bbfc5ff418
+    tagObject: 012724770c8736fec4eff6e5e154bd221a48997c
+    directory: test-vectors/artifact-range-v1
+    fixtures: artifact-range-v1
+  artifact-reader-v1.1:
+    repository: prefrontal-archive
+    commit: 4e821d54a0e843c3100fad5ff2ef03541c402c6c
+    tagObject: 8df4c22e4298e63230b0e0ef60935ffeea9ef2c7
+    directory: test-vectors/artifact-reader-v1.1
+    fixtures: artifact-reader-v1.1
+  board-versions-v2:
+    repository: prefrontal-archive
+    commit: a3942baf59dc10a98e23586f2eebffaa1586e227
+    tagObject: 11375182fbb50b6f27438dda6d1a8f18ad6e94eb
+    directory: test-vectors/board-versions-v2
+    fixtures: board-versions-v2
+  consent-no-expiry-v1:
+    repository: cingulate
+    commit: 4b6aae0f712ccde81c8df9afb268069df2249fe7
+    tagObject: 4b6aae0f712ccde81c8df9afb268069df2249fe7
+    directory: test-vectors/consent-no-expiry-v1
+    fixtures: consent-no-expiry-v1
+  consent-watch-pending-v1:
+    repository: cingulate
+    commit: c2843f28e10695587757f388e7626f71799a92c4
+    tagObject: e575374a6b0b24fd6bc6d1d6ec7bc2c565c4abb5
+    directory: test-vectors/consent-watch-pending-v1
+    fixtures: consent-watch-pending-v1
+  cortexkit-usage-steps-v0.2.1:
+    repository: commons
+    commit: 7b1989fd5f89df8cc27ae7f3aa56d3311f4f415e
+    tagObject: fc22674ba8b1e82367850db8acbe94277b4478cd
+    directory: crates/cortexkit-usage-steps/test-vectors/usage-steps-v1
+    fixtures: usage-steps-v1
+  device-account-vectors-v1:
+    repository: cortexkit-cloud
+    commit: a2c2f5cc80a4e6736c51a67e7f7aa854c10164a5
+    tagObject: bd6afb0148078b01f844bbac3414af56c62c7fd9
+    directory: test-vectors/device-account
+    fixtures: device-account-vectors-v1
+  fed-share-v1:
+    repository: subconscious
+    tag: subc-daemon-v0.36.38
+    commit: bcf6d22ca32d37c5859dca87ff3bfdb5f419239f
+    tagObject: 86841ef4c3771457e12456daf5a94a816cf56ab0
+    directory: vectors/fed-share-v1
+    fixtures: fed-share-v1
+  manifest-binding-vectors-v1:
+    repository: claustrum
+    commit: c2a9ce2eaf99da646160eeb0c73d6b11d9341cbf
+    tagObject: a8740ca0d8dabf39ebc170f2997cff9fd93541be
+    directory: crates/credentials-module/tests/vectors
+    file: manifest-binding-v1.json
+    fixtures: manifest-binding-vectors-v1
+  mc-app-read-samples-v1:
+    repository: magic-context
+    commit: 20d7be8c018e42deff07f1136c641130d9d11a0e
+    tagObject: 7e96aeba08a0dcf1ab9e4773f467effdc2830a7f
+    directory: crates/mc-module/testdata/app-read-samples
+    fixtures: mc-app-read-samples-v1
+  operator-file-read-v1:
+    repository: prefrontal-archive
+    commit: f083832704058006e15a3af734a97375bca62c39
+    tagObject: 6d3bd3284425ffdc537116d9dccc39804dbfaa5e
+    directory: test-vectors/operator-file-read-v1
+    fixtures: operator-file-read-v1
+  page-bundle-ask-v1.1:
+    repository: prefrontal-archive
+    commit: 564e106845b96759be63e003ab0cb3aa046a415d
+    tagObject: 1854cc838805234f7eeea2a93124fc18f1e38bf5
+    directory: test-vectors/page-bundle-ask-v1.1
+    fixtures: page-bundle-ask-v1.1
+  phone-message-idempotency-v1:
+    repository: prefrontal-archive
+    commit: 76bb70c3ca5b9c6c642adfc0cbddb4a99ab19421
+    tagObject: 76bb70c3ca5b9c6c642adfc0cbddb4a99ab19421
+    directory: test-vectors/phone-message-idempotency-v1
+    fixtures: phone-message-idempotency-v1
+  phone-reader-broca-completion-v1:
+    repository: thalamus
+    commit: 597b1756a19dd9b602dbf1384d94fabcdde865c3
+    tagObject: 93ced885a2476bca5c3ada14dbd36498360fe971
+    directory: crates/thalamus-app-reader/test-vectors/phone-reader-broca-completion-v1
+    fixtures: phone-reader-broca-completion-v1
+  phone-reader-stop-v1:
+    repository: thalamus
+    commit: 74df547b25486ae6a5cd02c3baefb46368fa9ef0
+    tagObject: b804c729909ff6592e17e5ece64367a233335624
+    directory: crates/thalamus-app-reader/test-vectors/phone-reader-stop-v1
+    fixtures: phone-reader-stop-v1
+  phone-reader-tool-error-v1:
+    repository: thalamus
+    commit: b8d8ff52acb48e9f6afaf18e47873cd964e50601
+    tagObject: 3cf3b86fd3cc3b12c02d95217e2eaa88740a7041
+    directory: crates/thalamus-app-reader/test-vectors/phone-reader-tool-error-v1
+    fixtures: phone-reader-tool-error-v1
+  push-seal-v3:
+    repository: commons
+    commit: 260ca168caea30dab40578c5e002dce05ab8092c
+    tagObject: 72aec06b1d1a435823dd822a117bcf41481c6306
+    directory: test-vectors
+    file: push-sealed-payload.json
+    fixtures: push-seal-v3
+  quota-phone-v1:
+    repository: insula
+    commit: ee2c03253aed493ca0bd96261cfaf9ddfb96b6e7
+    tagObject: aece65324b147616d30a92c8a5fbaaad9f5ae41f
+    directory: test-vectors/quota-wire-v1
+    fixtures: quota-phone-v1
+  quota-phone-v2.2:
+    repository: insula
+    commit: 5b97e87f89ec096310a738710c30ad3b7fc168b0
+    tagObject: bb0b7f13cd73bb552362d76cfa45ffc144a6d88f
+    directory: test-vectors/quota-wire-v2
+    fixtures: quota-phone-v2.2
+  renewal-vectors-v1:
+    repository: cortexkit-cloud
+    commit: 35212bd0db6647fd805f26f4ef76e2269931452b
+    tagObject: ee331295720a4cc013b552b3c12f07c58176a5a0
+    directory: test-vectors/rendezvous
+    fixtures: renewal-vectors-v1
+  review-list-vectors-v1:
+    repository: prefrontal-archive
+    commit: 6eed5b2db4404b5c30cb70f573c0a58309d2b291
+    tagObject: 358b9b1ae3a433d0e47afe5c23728e3d493154cd
+    directory: test-vectors/review-list-v1
+    fixtures: review-list-v1
+  review-snapshots-vectors-v1:
+    repository: prefrontal-archive
+    commit: 885ae4d4bcd527749afea4c77e97974609811a09
+    tagObject: 4ea4a0b8991389e8c39fb429c0eea9177e5b2087
+    directory: test-vectors/review-snapshots-v1
+    fixtures: review-snapshots-v1
+  secret-worker-agent-v1:
+    repository: claustrum
+    commit: 2f7cf1604408f207df61e693b8c370becc3981f7
+    tagObject: 6004c573d15187292678f5df82b042c3fb3e095a
+    directory: crates/credentials-core/tests/vectors
+    file: secret-worker-agent-v1.json
+    fixtures: secret-worker-agent-v1
+  transcript-tool-rows-v1.18:
+    repository: prefrontal-archive
+    commit: e84ea8ced9a207fed69b177834ca013b3bb44623
+    tagObject: e84ea8ced9a207fed69b177834ca013b3bb44623
+    directory: crates/prefrontal-core-module/tests/fixtures/transcript-page
+    file: broca-tool-calls-v1.json
+    fixtures: .
+  usage-cache-steps-v1:
+    repository: astrocyte
+    commit: 6db5f14ddc9116499835745f97331404f733f712
+    tagObject: 5a3a9d856cc3deeda5618790578db3a39f874916
+    directory: crates/astrocyte-module/test-vectors/usage-cache-steps-v1
+    fixtures: usage-cache-steps-v1
+packages:
+  MermaidKit:
+    url: https://github.com/cortexkit/mermaid-kit.git
+    revision: 11dc10b495363b61a824e8214e034d4a51ebc9c2
+  OccipitalKit:
+    url: https://github.com/cortexkit/occipital.git
+    # Move this pin only together with the matching recorded call samples in
+    # AlfonsoTests/Fixtures/occipital-ffi-vectors-v36, replayed by EngineVectorTests,
+    # and the recorded chats in AlfonsoTests/Fixtures/chat-list-draft-6.
+    # The commit is on the branch ckios/call-view, until Chat Views releases the
+    # library that describes a tool call's page (AlfonsoTests/Fixtures/call-view-pretag).
+    # OccipitalCore source hash: 7df6a6af3bc44882f9a63a7a3280672f85eb10ea7f279acb1520d6235d40676e
+    revision: 7264beff7c91718020af90b4c3b1b84b1a73dc7f
+  AvatarKit:
+    url: https://github.com/cortexkit/avatar.git
+    # This AvatarKit revision keeps a fitted face level with its drawing.
+    # The corresponding motion margins are in CreaturePictureFit.
+    # AvatarStage draws Wild 3–6 and versions 1–4 of the five other 3D kinds.
+    revision: 27ad42a84b7e5bbf9cec078045734a0c6e6b532f
+  # Google's WebRTC, prebuilt, for a call's connection to its vendor. Pinned
+  # to one exact release so resolving packages never pulls in an untested
+  # build; linked into the app target only, never an extension.
+  WebRTC:
+    url: https://github.com/stasel/WebRTC.git
+    exactVersion: 157.0.0
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS.git
+    exactVersion: 10.1.0
+  # Reads approval cards that are answered with a signature, with the Rust crate that Android uses, too. Linked into the
+  # app target only: no extension reads or signs a card.
+  # A local path has no pin of its own. What the app gets rests on files in this repository: vendor/PHONE_SIGNED names
+  # the commit of alfonso-android and the hash of the crate's copy (scripts/take-phone-signed.sh --check compares them),
+  # Cargo.lock names every other crate, and the archives in SignedCore.xcframework are committed
+  # (scripts/build-xcframework.sh makes them again from these).
+  SignedKit:
+    path: Packages/SignedKit
+  # The connection library and the shared decoders for module replies, owned by the
+  # subconscious repository.
+  # A local path during development, a pinned version once the package publishes.
+  # The app uses the package as published and never keeps a modified copy of it.
+  SubcClient:
+    path: ../subconscious/clients/subc-client-swift
+targets:
+  Alfonso:
+    type: application
+    platform: iOS
+    postBuildScripts:
+      - name: Install Budgets launch samples in Debug
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(SRCROOT)/AlfonsoTests/Fixtures/budget-fleet-v1.3/status-in-period.reply.json
+          - $(SRCROOT)/AlfonsoTests/Fixtures/budget-fleet-v1.3/status-limits-differ.reply.json
+          - $(SRCROOT)/AlfonsoTests/Fixtures/budget-fleet-v1.3/status-stale-rollover.reply.json
+          - $(SRCROOT)/AlfonsoTests/Fixtures/budget-owner-v1.4/status-crossed.reply.json
+          - $(SRCROOT)/AlfonsoTests/Fixtures/budget-owner-v1.4/events.reply.json
+          - $(SRCROOT)/AlfonsoTests/Fixtures/consent-requester-astrocyte-v1/alfonso-limit-paired-get-reply.json
+          - $(SRCROOT)/AlfonsoTests/Fixtures/budget-media-v1.6/status.reply.json
+          - $(SRCROOT)/AlfonsoTests/Fixtures/budget-media-v1.6/media-check.reply.json
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/BudgetLaunchSamples
+        script: |
+          set -eu
+          if [ "$CONFIGURATION" = Debug ]; then
+            mkdir -p "$SCRIPT_OUTPUT_FILE_0"
+            for sample in "$SCRIPT_INPUT_FILE_0" "$SCRIPT_INPUT_FILE_1" "$SCRIPT_INPUT_FILE_2" \
+                          "$SCRIPT_INPUT_FILE_3" "$SCRIPT_INPUT_FILE_4" "$SCRIPT_INPUT_FILE_5" \
+                          "$SCRIPT_INPUT_FILE_6" "$SCRIPT_INPUT_FILE_7"; do
+              cp "$sample" "$SCRIPT_OUTPUT_FILE_0/"
+            done
+          fi
+    sources:
+      # Alfonso is included recursively, so the asset catalog inside it needs no
+      # separate entry — listing it again would reference the same catalog twice.
+      - path: Alfonso
+        excludes:
+          - Resources/ChatLevels/**
+          - Resources/THIRD-PARTY-NOTICES.md
+          - VaultRecovery/bip39-english.txt
+      - path: Alfonso/Resources/THIRD-PARTY-NOTICES.md
+        buildPhase: resources
+      - path: Alfonso/VaultRecovery/bip39-english.txt
+        buildPhase: resources
+      - path: Alfonso/Resources/ChatLevels/tool-kinds.json
+        buildPhase: resources
+      # The notification extension's principal class, compiled into the app as
+      # well as the extension so tests can DRIVE it. iOS instantiating it is
+      # untestable, but the class is ordinary code: build a request, call
+      # didReceive, inspect what it delivers — which proves what it PRODUCES
+      # rather than that the right calls appear in its source. Inert in the app;
+      # nothing here constructs it.
+      - path: AlfonsoNotificationService/NotificationService.swift
+      # The share sheet's model and content reader, compiled into the app too
+      # for the same reason: tests drive them as ordinary code. Inert in the app.
+      - path: AlfonsoShare/ShareSheetModel.swift
+      - path: AlfonsoShare/SharedContent.swift
+      # Hosted render tests exercise the extension's views through the app.
+      - path: AlfonsoShare/SharePickerController.swift
+      - path: AlfonsoShare/ShareFormView.swift
+      - path: AlfonsoShare/SharePickerViews.swift
+      - path: AlfonsoShare/ShareSuccessPanel.swift
+    dependencies:
+      - package: MermaidKit
+        product: MermaidKit
+      - package: SignedKit
+      - package: OccipitalKit
+      - package: AvatarKit
+        products:
+          - AvatarKit
+          - AvatarStage
+      - package: WebRTC
+      - package: GoogleSignIn
+        products:
+          - GoogleSignIn
+      - package: SubcClient
+        products:
+          - SubcChatAskSupport
+          - SubcFed
+      - target: AlfonsoNotificationService
+      - target: AlfonsoShare
+    # Explicit Info.plist (xcodegen-generated) because NSBonjourServices is an
+    # array, which the INFOPLIST_KEY_* build-setting mechanism cannot express.
+    info:
+      path: Alfonso/Info.plist
+      properties:
+        CADisableMinimumFrameDurationOnPhone: true
+        CFBundleDisplayName: Alfonso
+        # Public iOS client. The callback scheme is its reversed identifier.
+        GIDClientID: 803726822751-nit1nsappd98i7ae00gslhugscemp961.apps.googleusercontent.com
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLSchemes:
+              - com.googleusercontent.apps.803726822751-nit1nsappd98i7ae00gslhugscemp961
+        # Interpolated from the build setting rather than written literally, so
+        # the build number passed on the xcodebuild command line actually lands
+        # in the bundle. A literal here silently wins over that override, and
+        # the upload then fails at Apple for reusing a build number the archive
+        # appeared to have changed.
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default Configuration
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).AlfonsoSceneDelegate
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: Alfonso uses the camera to scan pairing codes, take photos for messages and share video when you turn on the camera during a call.
+        # Apple's export compliance answer: only encryption that is exempt from
+        # its documentation. That holds while the app isn't sold in France:
+        # there Apple asks for a French declaration, because the app brings
+        # published encryption of its own beside iOS's (calls, the link to a
+        # computer, vault recovery). In the app, because the release key's role
+        # may not give the answer for an uploaded build.
+        ITSAppUsesNonExemptEncryption: false
+        # Required before any Face ID use: device approvals and the signing
+        # test sign with a Secure Enclave key that asks for Face ID, and iOS
+        # terminates an app that uses Face ID without this key.
+        NSFaceIDUsageDescription: Alfonso uses Face ID to confirm approvals and other sensitive actions you take.
+        NSPhotoLibraryUsageDescription: Alfonso shows your recent photos so you can attach them to a message.
+        # Voice messages: holding the creature button in a chat records, and
+        # the recording is turned into text for the message field.
+        NSMicrophoneUsageDescription: Alfonso uses the microphone for voice messages and calls with your Fonsos.
+        NSSpeechRecognitionUsageDescription: Alfonso turns your voice recordings into text on this phone, so you can check the message before you send it.
+        # With access to selected photos only, iOS otherwise asks to select
+        # more the first time the photo grid opens after every launch. The
+        # grid has its own Choose photos row for that instead.
+        PHPhotoLibraryPreventAutomaticLimitedAccessAlert: true
+        NSLocalNetworkUsageDescription: Alfonso connects directly to paired computers on the local network to reach your Fonsos.
+        NSBonjourServices:
+          - _cortexkit._tcp
+        # Lets the system wake this app for a silent push, which is how a
+        # notification is withdrawn when its question stops needing an answer.
+        #
+        # Without this key iOS DISCARDS such a push before any app code runs, so a
+        # withdrawal would be delivered to nothing: the notification would stay on
+        # the lock screen until the app was next opened, and the sender would wait
+        # for an acknowledgement that could never arrive.
+        #
+        # A silent wake is not a guarantee — the system throttles background
+        # delivery on its own terms and may drop one entirely — so the reconcile
+        # that runs when the app is opened remains the durable path rather than a
+        # transitional fallback.
+        # `voip` is what entitles the app to report calls to CallKit: without
+        # it every CXStartCallAction is refused as unentitled before the call
+        # makes a single request, so live calls can never start.
+        UIBackgroundModes:
+          - remote-notification
+          - audio
+          - voip
+        # Declares the message kind the notification extension describes each
+        # notification with, so iOS shows it as sent by its agent, with the
+        # agent's picture (see NotificationPicture). Without it iOS refuses
+        # the extension's update and shows the plain notification.
+        NSUserActivityTypes:
+          - INSendMessageIntent
+          - INStartCallIntent
+    # The keychain groups this app may use. ORDER IS LOAD-BEARING: the FIRST
+    # entry becomes the default group for any write that does not name one, so
+    # the app's own identifier must come first. SubcFed writes the phone's Noise
+    # key with no group named, into that default, and the share extension reads
+    # it there; earlier versions also wrote the device token and enrollment
+    # token there. Putting another group first would send new writes elsewhere
+    # and orphan them, which presents as an enrolled device asking to enrol again.
+    #
+    # The shared group is for items the notification extension must also read.
+    # Those name it explicitly, so it does not need to be the default.
+    #
+    # The last group is the app-only one (AppPrivateKeychain): the keys that
+    # sign settings-change, device and vault approvals, the vault deposit key,
+    # the device and enrollment tokens and the App Attest key ids. Only this
+    # app lists it: neither extension may read or replace those items. The
+    # app moves copies earlier versions left in the default group at launch.
+    # Last, so the default group stays the same.
+    #
+    # Declared here rather than in the entitlements file because xcodegen
+    # GENERATES that file from these properties on every run — a key written
+    # into it by hand is erased on the next generate, silently, since an empty
+    # entitlements file still signs.
+    entitlements:
+      path: Alfonso/Alfonso.entitlements
+      properties:
+        keychain-access-groups:
+          - 5R5846NBPW.io.cortexkit.alfonso
+          - 5R5846NBPW.io.cortexkit.alfonso.shared
+          - 5R5846NBPW.io.cortexkit.alfonso.consent
+        # Which APNs environment this build's device tokens belong to. The
+        # provisioning profile GRANTS push; this entitlement CLAIMS it, and both
+        # are required — a build signed with a push-enabled profile but without
+        # this key registers for nothing, with no signing or build error.
+        #
+        # Per-configuration because the two environments issue different tokens
+        # for the same device: a token minted under one is rejected by the other,
+        # which surfaces as pushes that are accepted for delivery and never
+        # arrive.
+        aps-environment: $(APS_ENVIRONMENT)
+        # Lets a notification marked time-sensitive (the push payload's
+        # interruption level) break through Focus and scheduled summaries. It is for asks that keep an agent waiting on
+        # a deadline, which are useless once Focus has held them back. Like push,
+        # the App ID's capability grants it and this key claims it; a build
+        # without the key has its time-sensitive notifications delivered as
+        # ordinary ones, with no error anywhere.
+        com.apple.developer.usernotifications.time-sensitive: true
+        # Lets a notification show its agent's picture where the app icon would
+        # be (Apple calls these communication notifications). Granted by the
+        # App ID's capability, like time-sensitive.
+        com.apple.developer.usernotifications.communication: true
+        # The folder this app shares with the notification extension. The app
+        # leaves each agent's picture there for the extension to read
+        # (NotificationPictureWriter). Must match AppGroup.identifier.
+        com.apple.security.application-groups:
+          - group.io.cortexkit.alfonso
+        # Lets the app prove to a paired computer, through Apple's App Attest,
+        # that it is a genuine Alfonso build. Per configuration like push: a
+        # release build attests in Apple's production environment and a debug
+        # build in development, and a computer accepts only production.
+        com.apple.developer.devicecheck.appattest-environment: $(APP_ATTEST_ENVIRONMENT)
+        # Lets the app ask for two passkeys: the one a vault recovery file
+        # names belongs to recovery.cortexkit.io, and the one an account signs
+        # in with to cortexkit.io. GitHub's sign-in page returns to
+        # account.cortexkit.io, which iOS allows only an app that names it.
+        # Each domain's apple-app-site-association file lists this app. The App
+        # ID's capability grants it and this key claims it; without the domain
+        # here the system refuses the request, or never opens GitHub's page.
+        com.apple.developer.associated-domains:
+          - webcredentials:account.cortexkit.io
+          - webcredentials:recovery.cortexkit.io
+          - webcredentials:cortexkit.io
+        # Lets the sign-in page offer Sign in with Apple, and the Diagnostics
+        # page's temporary Apple account check read the account identifier
+        # Apple gives this app. App only: neither extension may carry it, and the release script
+        # refuses a build where one does.
+        com.apple.developer.applesignin:
+          - Default
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.cortexkit.alfonso
+        PROVISIONING_PROFILE_SPECIFIER: Alfonso App Store
+        # Debug's default. Release overrides it below.
+        APS_ENVIRONMENT: development
+        APP_ATTEST_ENVIRONMENT: development
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # The colors a person can pick in Look & Feel are alternate icons.
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
+        SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+      configs:
+        # Release is what TestFlight and the App Store carry, and both serve the
+        # production APNs environment.
+        Release:
+          APS_ENVIRONMENT: production
+          APP_ATTEST_ENVIRONMENT: production
+          # The creature panel mock's recorded samples are for Debug builds
+          # only (`CreaturePanelMock`, itself compiled only in Debug).
+          EXCLUDED_SOURCE_FILE_NAMES: creature-panel-mock-*.json
+  # Decrypts a sealed notification payload before iOS displays it. A separate
+  # process with its own identity, which is why the sealing key is written to a
+  # shared keychain group rather than the app's private default — an item written
+  # without a group is readable only by whoever wrote it.
+  AlfonsoNotificationService:
+    type: app-extension
+    platform: iOS
+    # The payload opener and the sealing key are compiled into BOTH targets from
+    # one source rather than copied. Two copies of a wire-format decoder is how
+    # one gets fixed and the other keeps shipping, and this failure is silent:
+    # the payload stops opening, which renders exactly like a locked phone.
+    sources:
+      - path: AlfonsoNotificationService
+      - path: Alfonso/Push/SealedPushPayload.swift
+      - path: Alfonso/Push/PushSealingKey.swift
+      - path: Alfonso/Keychain/KeychainCalls.swift
+      - path: Alfonso/Push/PushTapAuthentication.swift
+      - path: Alfonso/Push/PushPayloadKeys.swift
+      - path: Alfonso/Push/PushNotice.swift
+      - path: Alfonso/Push/NotificationPicture.swift
+      - path: Alfonso/AppGroup.swift
+      - path: Alfonso/Shared/SharedPreferences.swift
+      - path: Alfonso/Fed/PairedComputers.swift
+      # Version 2 pushes: the paired computers' sender keys the app stores, the
+      # opener that verifies a push against them, and the replay marks the app
+      # and this extension share.
+      - path: Alfonso/Push/PushSenderKeys.swift
+      - path: Alfonso/Push/AuthenticatedPush.swift
+      - path: Alfonso/Push/PushReplayMarks.swift
+      - path: Alfonso/Push/PushFailureHistory.swift
+      - path: Alfonso/Fed/HexEncoding.swift
+    # The extension's Info.plist declares which extension point it implements;
+    # iOS uses that to decide what to launch it for. Written out rather than
+    # generated, because the NSExtension dictionary is nested and the
+    # INFOPLIST_KEY_* build settings cannot express nesting.
+    info:
+      path: AlfonsoNotificationService/Info.plist
+      properties:
+        CFBundleDisplayName: Alfonso Notifications
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
+          # The message kind this extension updates notifications with, so a
+          # notification can show its agent's picture.
+          NSExtensionAttributes:
+            IntentsSupported:
+              - INSendMessageIntent
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.cortexkit.alfonso.notifications
+        TARGETED_DEVICE_FAMILY: "1,2"
+        # Each target signs with the profile for its OWN bundle id. Pinned per
+        # target rather than passed on the command line, because a single
+        # command-line value applies to every target and a profile can only
+        # match one bundle id.
+        PROVISIONING_PROFILE_SPECIFIER: Alfonso Notifications App Store
+        SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+        # No aps-environment here on purpose: that entitlement belongs to the
+        # process that REGISTERS for notifications, which is the app. This one is
+        # launched to process a notification that has already arrived.
+    entitlements:
+      path: AlfonsoNotificationService/AlfonsoNotificationService.entitlements
+      properties:
+        # The app's group is NOT listed: this process has no items of its own to
+        # write, and it must read the shared one, so the shared group is both its
+        # default and the only one it needs. Nor is the app-only group, and the
+        # release script checks the exported list is exactly this one.
+        keychain-access-groups:
+          - 5R5846NBPW.io.cortexkit.alfonso.shared
+        # Claimed here as well as by the app: this process makes the
+        # notification a message from its agent, with the picture the app left
+        # in the shared folder.
+        com.apple.developer.usernotifications.communication: true
+        com.apple.security.application-groups:
+          - group.io.cortexkit.alfonso
+
+  # The share sheet entry: another app's share sheet launches it to send a
+  # link or text to agents and rooms. A separate process: it reads the agents
+  # and rooms the app lists for it, sends each share over a short-lived share
+  # session of its own (SubcFed's FedShareClient), and leaves in the App Group
+  # what the app must send or list (see Alfonso/Share/ShareSending.swift).
+  AlfonsoShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: AlfonsoShare
+      - path: Alfonso/Share/ShareExchange.swift
+      - path: Alfonso/Share/ShareFile.swift
+      - path: Alfonso/Share/AttachmentRefusal.swift
+      - path: Alfonso/Share/ShareSending.swift
+      - path: Alfonso/Share/SharePhotoUpload.swift
+      - path: Alfonso/Share/ShareDeliveredPhotos.swift
+      - path: Alfonso/Share/PromptImageEncoder.swift
+      - path: Alfonso/Chat/ShareUploadText.swift
+      - path: Alfonso/Chat/ChatRouting.swift
+      - path: Alfonso/Shared/Haptics.swift
+      - path: Alfonso/Shared/AppearancePreference.swift
+      - path: Alfonso/Shared/AgentInteractions.swift
+      - path: Alfonso/Shared/SharedPreferences.swift
+      - path: Alfonso/AppGroup.swift
+      - path: Alfonso/Shared/UIKit/PaperPalette.swift
+      - path: Alfonso/Shared/UIKit/PaperSurface.swift
+      - path: Alfonso/Shared/UIKit/PaperText.swift
+      - path: Alfonso/Shared/UIKit/CreatureImageView.swift
+      - path: Alfonso/Push/NotificationPicture.swift
+      - path: Alfonso/Fed/HexEncoding.swift
+      - path: Alfonso/Fed/ConnectionLog.swift
+      - path: Alfonso/Fed/PhoneDialPolicy.swift
+    dependencies:
+      - package: SubcClient
+        products:
+          - SubcFed
+    info:
+      path: AlfonsoShare/Info.plist
+      properties:
+        CFBundleDisplayName: Alfonso
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # A share session dials the computer directly, on the home network
+        # first, so this process asks for local network access like the app.
+        NSLocalNetworkUsageDescription: Alfonso connects to the computer running the Fonso or room you pick, to send what you share.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            IntentsSupported:
+              - INSendMessageIntent
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsImageWithMaxCount: 4
+              NSExtensionActivationSupportsFileWithMaxCount: 4
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.cortexkit.alfonso.share
+        TARGETED_DEVICE_FAMILY: "1,2"
+        PROVISIONING_PROFILE_SPECIFIER: Alfonso Share App Store
+        SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+    entitlements:
+      path: AlfonsoShare/AlfonsoShare.entitlements
+      properties:
+        # The folder the app lists targets in and this extension leaves shares in.
+        com.apple.security.application-groups:
+          - group.io.cortexkit.alfonso
+        # The app's own group, FIRST, so this process finds the phone's Noise
+        # key where the app wrote it (with no group named, into the app's
+        # default group) and proves the same identity in its share sessions.
+        # Listed first so that if the key were ever missing, SubcFed would
+        # write any new key there too rather than in a group the app can't see.
+        # Its only group: this process parses content from other apps, so it
+        # must never hold the app-only group, and the release script checks
+        # the exported list is exactly this one.
+        keychain-access-groups:
+          - 5R5846NBPW.io.cortexkit.alfonso
+
+  AlfonsoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AlfonsoTests
+        # Vector tests read held files from their source paths. Exclude duplicate
+        # resource basenames that would collide in the flat test bundle.
+        excludes:
+          - Fixtures/licenses/**
+          - Fixtures/fed-share-v1/**
+          - Fixtures/push-seal-v3/**
+          - Fixtures/phone-reader-claim-retry-v3/**
+          - Fixtures/avatar-identity-colour-v1/**
+          - Fixtures/avatar-dark-colours-v2/**
+          - Fixtures/uikit-port/share/**
+          - Fixtures/device-access-v1/**
+          - Fixtures/device-access-v1.1/**
+          # Read from the source folder; untagged until Callosum tags android-proof-v1.1.
+          - Fixtures/android-proof-vectors-v1.1/**
+          - Fixtures/remote-pairing-batch-v1/**
+          - Fixtures/phone-reader-send-host-refused-v1/**
+          - Fixtures/phone-reader-send-moved-v1/**
+          - Fixtures/phone-reader-send-runner-moving-v2/**
+          - Fixtures/phone-reader-harness-not-installed-v1/**
+          - Fixtures/call-view-pretag/**
+          - Fixtures/chat-list-played-draft-6/**
+          - Fixtures/chat-list-draft-6/**
+          - Fixtures/chat-list-voice-call-v2/**
+          - Fixtures/call-card-v1/**
+          # The same, until Automations, the vault and Usage Tracker tag them.
+          - Fixtures/flows-phone-v1.13/**
+          - Fixtures/manage-resolve-after-v1/**
+          - Fixtures/usage-cache-steps-history-v1/**
+          - Fixtures/connect-flow-v1.7/**
+          - Fixtures/secret-key-unusable-v1/**
+          - Fixtures/permissions-sign-v1/**
+          - Fixtures/answer-history-v1/**
+          - Fixtures/reviews-v1.7/**
+          - Fixtures/operator-file-read-v1.1/**
+          - Fixtures/config-field-texts-pretag/**
+          - Fixtures/route-head-choices-empty-v1/**
+          - Fixtures/manage-this-computer-only-v1/**
+          - Fixtures/config-plan-texts-v1/**
+          - Fixtures/fleet-keys-v1/**
+          - Fixtures/harness-switch-app-v1/**
+          # Prefrontal's switch target samples are read from their source path;
+          # their README.md and SHA256SUMS would collide in the flat bundle.
+          - Fixtures/harness-switch-targets-v1/**
+          # The vault's manage samples are read from their source path too.
+          - Fixtures/manage-phone-v1/**
+          # So are Third-Party Harnesses' samples of installing a program.
+          - Fixtures/thalamus-harness-install-v1.2/**
+          - Fixtures/thalamus-harness-install-v1.5/**
+          # The same, until Third-Party Harnesses tags thalamus-harness-install-phone-v1.
+          - Fixtures/thalamus-harness-install-phone-v1-pretag/**
+          - Fixtures/phone-reader-catalog-withdrawn-v1/**
+          - Fixtures/phone-reader-steer-stored-v1/**
+          # Agent Coordination's configuration samples are read from their source path.
+          - Fixtures/agent-configuration-v1.13/**
+          - Fixtures/agent-configuration-skills-v1/**
+          - Fixtures/config-plan-files-v1/**
+          - Fixtures/option-presence-v1/**
+          - Fixtures/option-grant-v1/**
+          - Fixtures/chat-list-switched-v2/**
+          - Fixtures/chat-list-runner-away-v1/**
+          - Fixtures/bot-grants-served-v1/**
+          - Fixtures/harness-switch-targets-v2-1224-pretag/**
+          - Fixtures/harness-switch-app-v2/**
+          - Fixtures/agent-move-v1.4-pretag/**
+          - Fixtures/agent-move-waiting-v1/**
+          - Fixtures/permissions-last-read-v1/**
+          - Fixtures/permissions-incomplete-v1/**
+          - Fixtures/served-time-v1/**
+          - Fixtures/phone-ordinary-cards-v1/**
+          - Fixtures/email-send-v1.4-pretag/**
+          # Read from the source folder until Agent Coordination tags ask-recipient-v1.
+          - Fixtures/ask-recipient-v1-pretag/**
+          # Read from the source folder; untagged until Approvals and Model Catalog tag them.
+          - Fixtures/config-plan-waiting-v1/**
+          - Fixtures/permissions-installed-module-v1/**
+          # The same for Service Connections' samples of a permission for several computers.
+          - Fixtures/shared-permissions-writing-v1-pretag/**
+          - Fixtures/consent-requester-prefrontal-v1/**
+          - Fixtures/consent-sign-in-v2/**
+          - Fixtures/consent-sign-in-asked-by-v1/**
+          - Fixtures/tap-key-vectors-v1.0/**
+          - Fixtures/app-version-v1/**
+          - Fixtures/catalog-hire-v1/**
+          - Fixtures/push-sender-keys-v2/**
+          - Fixtures/push-sender-keys-v3/**
+          - Fixtures/push-secret-v1/**
+          - Fixtures/chat-list-vault-wait-v1/**
+          - Fixtures/chat-list-stopped-v2/**
+          - Fixtures/chat-list-stopped-call-v2/**
+          - Fixtures/catalog-option-grants-v1/**
+          - Fixtures/mc-app-read-waiting-v1/**
+          # Copied before the vault and Approvals tagged these samples; the third is in no release of its own.
+          - Fixtures/secret-rule-port-vault-v1/**
+          - Fixtures/secret-rule-port-v1/**
+          - Fixtures/secret-rules-scope-0.74.1/**
+          - Fixtures/card-check-setting-v1/**
+          - Fixtures/plan-prices-phone-v1/**
+          # The same, until Automations tags the next flows-phone-v1 and flows-overview-watch-v2.
+          - Fixtures/flows-phone-v1.13/**
+          - Fixtures/flows-overview-watch-v2/**
+          - Fixtures/phone-reader-basal-tool-views-v3/**
+          - Fixtures/phone-reader-events-v2/**
+          - Fixtures/agent-persona-v1/**
+          - Fixtures/hire-app-v1/**
+          - Fixtures/agent-configuration-v1/**
+          # Catalog reads these beside the tests. Bundling them would flatten
+          # several providers' READMEs into the same resource.
+          - Fixtures/catalog-browse-icon-v1/**
+          - Fixtures/catalog-auto-updates-v1/**
+          - Fixtures/catalog-installed-v1.11/**
+          - Fixtures/catalog-review-v2/**
+          - Fixtures/project-folder-v1.4/**
+          - Fixtures/catalog-consumer-replaces-v1.1/**
+          - Fixtures/connect-flow-v1/**
+          - Fixtures/connect-flow-v1.4/**
+          - Fixtures/key-deposit-v1/**
+          - Fixtures/catalog-flow-view-v2/**
+          - Fixtures/catalog-flow-asks-v1.1/**
+          - Fixtures/connectors-directory-vectors-v1.1/**
+          - Fixtures/memory-pack-v1.6/**
+          - Fixtures/project-kinds-v1.1/**
+          # The email wire replay reads the pinned recordings directly from their source directory.
+          # The email draft tests reuse those recordings for in-memory sender and receipt scenarios.
+          - Fixtures/email-send-v1/**
+          - Fixtures/gmail-send-card-served-v2/**
+          - Fixtures/plugin-access-v1/**
+          - Fixtures/plugin-review-v2/**
+          - Fixtures/plugin-review-v3.2/**
+          - Fixtures/ability-access-v1/**
+          - Fixtures/worker-roles-v1/**
+          - Fixtures/project-pack-v1.3/**
+          - Fixtures/project-computers-v1/**
+          - Fixtures/projects-place-v1.13/**
+          - Fixtures/projects-place-v1.17/**
+          - Fixtures/hire-persona-v1/**
+          - Fixtures/held-for-module-v1/**
+          - Fixtures/module-hooks-permission-v1/**
+          # The spend notice and wake record tests load these from the source tree.
+          - Fixtures/spend-limit-notice-v1/**
+          - Fixtures/wake-records-v1/**
+          - Fixtures/phone-reader-send-released-v1/**
+          - Fixtures/phone-reader-read-moved-v1/**
+          - Fixtures/phone-reader-read-cause-v1/**
+          - Fixtures/phone-reader-send-modes-v1/**
+          - Fixtures/phone-reader-in-place-v1/**
+          - Fixtures/phone-reader-say-v1/**
+          - Fixtures/phone-reader-say-v2/**
+          - Fixtures/phone-reader-watch-continues-v2/**
+          - Fixtures/phone-reader-live-reattach-v2/**
+          - Fixtures/phone-reader-simple-v1/**
+          - Fixtures/phone-reader-request-context-v2/**
+          - Fixtures/phone-reader-say-diff-v1/**
+          - Fixtures/phone-reader-say-live-v3/**
+          - Fixtures/phone-reader-say-pending-v1/**
+          - Fixtures/phone-reader-call-outcomes-v1/**
+          - Fixtures/phone-reader-live-ids-v1/**
+          - Fixtures/phone-reader-live-ids-v3/**
+          - Fixtures/phone-reader-basal-tool-views-v2/**
+          - Fixtures/phone-reader-running-call-v1/**
+          - Fixtures/phone-reader-fallback-round-v2/**
+          - Fixtures/phone-reader-ordered-v9/**
+          - Fixtures/phone-reader-ordered-v7/**
+          - Fixtures/phone-reader-ordered-declared-v1/**
+          - Fixtures/phone-reader-ordered-v6/**
+          - Fixtures/phone-reader-chat-arrival-v3/**
+          - Fixtures/phone-reader-antigravity-v4/**
+          - Fixtures/phone-reader-antigravity-v5/**
+          - Fixtures/phone-reader-aft-read-side-v1/**
+          - Fixtures/phone-reader-aft-read-side-v2/**
+          - Fixtures/phone-reader-carried-cards-v1/**
+          - Fixtures/phone-reader-mc-tool-views-v1/**
+          - Fixtures/phone-reader-reply-method-v5/**
+          - Fixtures/phone-reader-simple-v9/**
+          - Fixtures/phone-reader-server-fallback-v1/**
+          - Fixtures/phone-reader-closing-word-v4/**
+          - Fixtures/phone-reader-turn-ends-v1/**
+          - Fixtures/phone-reader-running-v1/**
+          - Fixtures/phone-reader-running-v4/**
+          - Fixtures/phone-reader-empty-claim-v2/**
+          - Fixtures/phone-reader-view-summary-v1/**
+          - Fixtures/secret-local-use-vectors-v1.2/**
+          - Fixtures/secret-basic-auth-vectors-v1/**
+          - Fixtures/presence-v1/**
+          - Fixtures/callosum-presence-v1/**
+          - Fixtures/callosum-presence-any-v1/**
+          - Fixtures/callosum-presence-any-v1.1/**
+          - Fixtures/presence-review-vectors-v1.0/**
+          - Fixtures/presence-marks-v1/**
+          - Fixtures/cerebellum-ability-review-layout-a18a12884/**
+          - Fixtures/operator-review-v1-v1.0/**
+          # The voice-message, engine-choice and call samples are read
+          # from their source paths; their README.md and SHA256SUMS would
+          # collide in the flat test bundle.
+          - Fixtures/phone-voice-message-v3/**
+          - Fixtures/route-select-media-v1.3/**
+          - Fixtures/route-select-media-v1.5/**
+          - Fixtures/phone-dictation-v1/**
+          - Fixtures/phone-voice-front-v1/**
+          - Fixtures/phone-gemini-live-v1/**
+          - Fixtures/phone-gpt-live-v1/**
+          - Fixtures/colliculus-spend-limit-v1/**
+          - Fixtures/head-reader-v3/**
+          - Fixtures/voice-handoff-v1/**
+          # These recordings are read from source, not the flat test bundle.
+          - Fixtures/phone-reader-head-rich-v1/**
+          - Fixtures/phone-reader-head-rich-v3/**
+          - Fixtures/phone-reader-head-rich-v4/**
+          - Fixtures/phone-reader-view-read-v2/**
+          - Fixtures/phone-reader-tool-live-v2/**
+          # The push plaintext samples are read from their source path; their
+          # names would collide with other bundled samples.
+          - Fixtures/push-plaintext-v1/**
+          - Fixtures/elicitation-push-scope-v1/**
+          - Fixtures/config-plan-v1/**
+          - Fixtures/config-plan-v2/**
+          - Fixtures/config-plan-v4/**
+          - Fixtures/config-plan-local-v1.1/**
+          - Fixtures/config-consent-v2/**
+          - Fixtures/config-consent-v3/**
+          - Fixtures/config-consent-v5/**
+          - Fixtures/config-consent-v6.1/**
+          - Fixtures/user-notice-push-v1/**
+          - Fixtures/agent-message-push-v1/**
+          - Fixtures/notice-app-v1/**
+          - Fixtures/say-notice-app-v1/**
+          - Fixtures/flow-notice-v1/**
+          - Fixtures/module-notice-v1/**
+          - Fixtures/phone-uploads-v1/**
+          - Fixtures/phone-reader-send-unknown-v1/**
+          - Fixtures/phone-reader-send-not-delivered-v1/**
+          - Fixtures/phone-reader-send-held-v1/**
+          - Fixtures/phone-chat-take-back-v1/**
+          - Fixtures/phone-uploads-prompt-v1/**
+          - Fixtures/phone-attachments-v2/**
+          - Fixtures/phone-attachments-v3/**
+          - Fixtures/phone-reader-peer-send-record-v3/**
+          - Fixtures/phone-reader-persistent-reasoning-v1/**
+          - Fixtures/ask-closed-v1/**
+          - Fixtures/phone-uploads-prompt-v3/**
+          - Fixtures/phone-uploads-video-v1/**
+          - Fixtures/phone-reader-files-v1/**
+          - Fixtures/phone-reader-files-v2/**
+          - Fixtures/board-wire-v3-dated-waits-v1/**
+          # The next plan samples (a runner head's pending plan changes and
+          # their flush) are read from their source paths; their README.md,
+          # SHA256SUMS and pending-none.json would collide in the flat bundle.
+          - Fixtures/plan-change-view-v1/**
+          - Fixtures/runner-head-flush-v1/**
+          # The command samples, Occipital's and the contract's, are read from
+          # their source paths; their README.md and SHA256SUMS would collide in
+          # the flat test bundle.
+          - Fixtures/phone-commands-v1/**
+          - Fixtures/phone-commands-v2/**
+          - Fixtures/phone-commands-v3/**
+          - Fixtures/user-commands-v1/**
+          - Fixtures/pre-occipital-outbox/**
+          - Fixtures/share-v2-vectors-v1.1/**
+          - Fixtures/phone-reader-upload-reference-v1/**
+          # The push auth samples are read from their source path too, and
+          # their README.md would collide the same way.
+          - Fixtures/push-auth-v1/**
+          - Fixtures/renewal-vectors-v1/README.md
+          # The device-approval vectors are read from their source path; their
+          # README.md would collide with other bundled fixtures' files.
+          - Fixtures/device-approval-v1/**
+          - Fixtures/device-approval-pair-v2/**
+          # The account-email samples are read from their source path; their
+          # replies.json would collide with other bundled file names.
+          - Fixtures/device-account-vectors-v1/**
+          # The merge-list samples are read from their source path too; their
+          # replies.json would collide with the account samples' file name.
+          - Fixtures/device-approval-merge-list-v1/**
+          - Fixtures/consent-phone-v1/README.md
+          # consent-card-text-v1's tests read it from its source path, so it is
+          # not bundled; bundling would collide with consent-phone-v1's file names.
+          - Fixtures/consent-card-text-v1/**
+          - Fixtures/consent-card-explanations-v1/**
+          - Fixtures/consent-card-picks-v1/**
+          - Fixtures/consent-card-picks-v2/**
+          - Fixtures/consent-requester-engram-v1/**
+          # Read from source paths; shared fixture names collide in the flat bundle.
+          - Fixtures/flow-card-structure-v1/**
+          - Fixtures/consent-card-no-answer-v1/**
+          - Fixtures/session-cards-v1/**
+          - Fixtures/consent-card-applies-to-v1/**
+          - Fixtures/consent-sign-in-v1/**
+          - Fixtures/basal-flow-install-cards-served-v1.2/**
+          - Fixtures/sealed-text-v1.1/**
+          - Fixtures/local-secret-cards-served-v1/**
+          - Fixtures/local-secret-cards-served-v1.3/**
+          # The flow decision samples are also read from their source path
+          # rather than bundled; their README and list-pending file names would
+          # collide with other bundled fixtures.
+          - Fixtures/flow-decision-phone-v1/**
+          # The ask-head-agent tests read their fixture from its source
+          # path, so it isn't bundled; its README.md would collide with the
+          # README.md files of bundled fixtures.
+          - Fixtures/ask-head-agent-v1/**
+          - Fixtures/push-confirmation-waiting-v1/**
+          - Fixtures/ask-thread-delivered-v1/**
+          - Fixtures/ask-attachments-v1/**
+          - Fixtures/attachment-upload-v1.1/**
+          # The phone-message-idempotency-v1 tests also read their fixture
+          # from its source path; its README.md would collide with the
+          # README.md files of bundled fixtures.
+          - Fixtures/phone-message-idempotency-v1/**
+          - Fixtures/user-send-refusals-v1/**
+          # So are the transcript-claim-vectors-v1.2 tests (tag object
+          # 388b6bc9351773fa25c27cf915706a2dead04e07), whose README.md would
+          # collide in the same way.
+          - Fixtures/transcript-claim-v1.1/**
+          # The board-versions-v2 tests also read their fixture from its
+          # source path; its README.md would collide in the bundle too.
+          - Fixtures/board-versions-v2/**
+          - Fixtures/board-versions-v2.1/**
+          - Fixtures/board-versions-v3/**
+          - Fixtures/board-versions-v3.1/**
+          - Fixtures/ask-keep-for-later-v1/**
+          # The checked Dismiss samples are read from their source path; their
+          # README.md and SHA256SUMS would collide in the flat test bundle.
+          - Fixtures/ask-dismiss-checked-v1/**
+          - Fixtures/board-wait-root-v1/**
+          # The file and artifact read tests also read their fixtures from
+          # their source paths, so these folders stay out of the test bundle:
+          # their README.md and SHA256SUMS files have the same names as other
+          # fixtures' files, and the bundle can't hold two files with one
+          # name.
+          - Fixtures/operator-file-read-v1/**
+          - Fixtures/artifact-reader-v1/**
+          - Fixtures/artifact-reader-v1.1/**
+          - Fixtures/artifact-module-maker-v1/**
+          - Fixtures/artifact-range-v1/**
+          # The danger-option-group-v1, tool-permission-v1,
+          # cerebellum-agent-permission-v1, consent-phone-settled-v1,
+          # consent-no-expiry-v1 and consent-session-ended-v1 consent samples
+          # are read by the tests from their folders in the source tree
+          # (AlfonsoTests/Fixtures/<name>), so they stay out of the test
+          # bundle: each sample set has its own README.md and SHA256SUMS, and
+          # the bundle can't hold two files with the same name.
+          - Fixtures/danger-option-group-v1/**
+          - Fixtures/tool-permission-v1/**
+          - Fixtures/cerebellum-agent-permission-v1/**
+          - Fixtures/consent-phone-settled-v1/**
+          - Fixtures/consent-no-expiry-v1/**
+          - Fixtures/consent-session-ended-v1/**
+          - Fixtures/consent-requester-astrocyte-card-wait-v1/**
+          - Fixtures/transient-preview-v1/**
+          - Fixtures/transient-preview-once-v1/**
+          - Fixtures/consent-requester-astrocyte-v1/**
+          - Fixtures/answer-any-device-v1/**
+          - Fixtures/consent-requester-astrocyte-media-v1.3/**
+          # The waiting-approvals pair stays out of the bundle: its README.md
+          # and SHA256SUMS would collide, and tests read it from its source paths.
+          - Fixtures/awaited-work-approvals-v1.1/**
+          - Fixtures/awaited-work-media-v1.1/**
+          - Fixtures/budget-fleet-v1.3/**
+          - Fixtures/budget-fleet-v1.4/**
+          - Fixtures/budget-unknown-payer-v1/**
+          - Fixtures/budget-card-wait-v1/**
+          - Fixtures/budget-owner-v1.4/**
+          - Fixtures/budget-media-v1.6/**
+          - Fixtures/budget-unknown-payer-v1/**
+          # Cingulate's card watch samples are read from their source path too.
+          - Fixtures/consent-watch-pending-v1/**
+          # The rooms-operator-v1 tests also read their fixture from its
+          # source path; its README.md would collide in the bundle too.
+          - Fixtures/rooms-operator-v1/**
+          - Fixtures/tool-views-peer-send-v1/**
+          - Fixtures/rooms-operator-hub-v1/**
+          - Fixtures/room-repair-v1/**
+          # The rooms-operator-read-v1 tests also read their fixture from its
+          # source path; its README.md and SHA256SUMS would collide too.
+          - Fixtures/rooms-operator-read-v1/**
+          # Verified-word samples are replayed from source, not the flat test bundle.
+          - Fixtures/room-verified-words-v1/**
+          # Wild creature reference tests read their fixtures from source.
+          - Fixtures/avatarkit-wild-v1/**
+          - Fixtures/avatarkit-wild-v2/**
+          - Fixtures/avatarkit-wild-v3/**
+          - Fixtures/avatarkit-colour-versions-v1/**
+          # Read from source so neither the app nor the test bundle carries them.
+          - Fixtures/occipital-ffi-vectors-v4/**
+          - Fixtures/occipital-ffi-vectors-v12/**
+          - Fixtures/occipital-ffi-vectors-v17/**
+          - Fixtures/text-references-v2/**
+          - Fixtures/chat-fold-v6/**
+          - Fixtures/occipital-ffi-vectors-v36/**
+          - Fixtures/text-references-v4/**
+          - Fixtures/phone-reader-held-copy-v5/**
+          - Fixtures/phone-reader-chat-not-readable-v1/**
+          - Fixtures/phone-reader-simple-v5/**
+          - Fixtures/phone-reader-simple-hand-off-v8/**
+          - Fixtures/phone-session-facts-v4/**
+          - Fixtures/phone-reader-unrecorded-v2/**
+          - Fixtures/phone-reader-say-v5/**
+          - Fixtures/phone-reader-say-diff-v2/**
+          - Fixtures/phone-reader-recovery-v2/**
+          - Fixtures/phone-uploads-held-v1/**
+          - Fixtures/phone-uploads-files-need-text-v1/**
+          - Fixtures/phone-uploads-not-permitted-v1/**
+          - Fixtures/phone-uploads-folder-check-v1/**
+          - Fixtures/phone-uploads-prompt-v4/**
+          - Fixtures/phone-uploads-held-v2/**
+          - Fixtures/phone-uploads-files-need-text-v2/**
+          - Fixtures/phone-uploads-not-permitted-v2/**
+          - Fixtures/phone-uploads-video-v2/**
+          - Fixtures/phone-reader-quick-session-v3/**
+          - Fixtures/project-information-v1/**
+          - Fixtures/user-profile-v1/**
+          - Fixtures/project-resolve-v1/**
+          - Fixtures/projects-place-v1/**
+          # The rich reply components' reference images are compared from their
+          # source path, so they stay out of the test bundle.
+          - RichUI/Snapshots/**
+          # Entorhinal's session, location, identity and watch samples are read
+          # from their source paths too; their README.md and SHA256SUMS would
+          # collide in the bundle.
+          - Fixtures/agent-sessions-v1/**
+          - Fixtures/agent-session-for-harness-v1/**
+          - Fixtures/agent-identity-reads-v1/**
+          - Fixtures/fleet-watch-v1/**
+          - Fixtures/permissions-v1/**
+          - Fixtures/permissions-fleet-v1/**
+          - Fixtures/permissions-deny-revoke-v1/**
+          - Fixtures/permissions-save-unconfirmed-v1/**
+          - Fixtures/permissions-email-scope-v1/**
+          - Fixtures/PlexusModuleSearch/**
+          - Fixtures/connections-app-v1/**
+          - Fixtures/connections-missing-scopes-v1/**
+          - Fixtures/plugin-more-access-v1/**
+          - Fixtures/person-action-rules-v1/**
+          - Fixtures/connections-local-mcp-v1/**
+          - Fixtures/connectors-local-mcp-v1/**
+          - Fixtures/fleet-two-call-v3/**
+          - Fixtures/fleet-status-v1/**
+          - Fixtures/agent-dnd-v1/**
+          - Fixtures/session-ended-v1/**
+          - Fixtures/desktop-operator-v1/**
+          # Core's form ask samples are read from their source path too; their
+          # README.md, SHA256SUMS and records.json would collide in the bundle.
+          - Fixtures/ask-form-v1/**
+          # Core's watch samples sit in one folder per operation, and several
+          # share a file name (changes.json), so they are read from their
+          # source path as well.
+          - Fixtures/phone-watch-v1/**
+          # Core's details-page samples are read from their source path; their
+          # README.md and SHA256SUMS would collide in the bundle.
+          - Fixtures/agent-details-v1/**
+          # Core's page.bundle samples are read from their source path too.
+          - Fixtures/page-bundle-v1/**
+          - Fixtures/page-bundle-ask-v1.1/**
+          # The account service's enroll-flow samples are read from their
+          # source path as well; their README.md and SHA256SUMS would collide
+          # in the bundle.
+          - Fixtures/enroll-flow-v1/**
+          - Fixtures/account-deletion-v1/**
+          - Fixtures/account-login-v3/**
+          # Review vectors are read from source; their README and manifest
+          # would collide with other fixtures in the flat test bundle.
+          - Fixtures/reviews-v1/**
+          - Fixtures/reviews-round-send-v1/**
+          # Core's review-history samples too, for the same reason.
+          - Fixtures/review-snapshots-v1/**
+          # So are core's review-list samples for the Artifacts tab; their
+          # README.md and SHA256SUMS would collide.
+          - Fixtures/review-list-v1/**
+          # So are prefrontal's artifacts-list-v1 samples for the same tab, and
+          # the operator list samples the same tag publishes.
+          - Fixtures/artifacts-list-v1/**
+          - Fixtures/content-list-for-user-v1/**
+          # insula's quota samples are read from their source path too; their
+          # README.md and SHA256SUMS would collide in the bundle.
+          - Fixtures/quota-phone-v1/**
+          - Fixtures/quota-phone-v2.2/**
+          - Fixtures/quota-phone-v3.1/**
+          - Fixtures/quota-wire-v4/**
+          # insula's unmetered-pool samples, read from their source path; their
+          # DESIGN.md and SHA256SUMS would collide in the bundle.
+          - Fixtures/quota-wire-v5/**
+          # AFT's live shells samples are read from their source path too;
+          # their README.md and SHA256SUMS would collide in the bundle.
+          - Fixtures/shells-v1/**
+          # basal's flow samples are read from their source path too; their
+          # SHA256SUMS would collide in the bundle.
+          - Fixtures/flows-phone-v1/**
+          - Fixtures/flows-phone-v1-key-wait/**
+          - Fixtures/flows-phone-v1-connect-needed/**
+          # So are core's outside-wait samples; their README.md would collide.
+          - Fixtures/board-external-waits-v1/**
+          # Thalamus's worker transcript samples are read from their source
+          # path too; their README.md and SHA256SUMS would collide.
+          - Fixtures/phone-reader-broca-v1/**
+          - Fixtures/phone-reader-broca-renumber-v1/**
+          - Fixtures/phone-reader-broca-live-v1/**
+          - Fixtures/phone-reader-broca-completion-v1/**
+          - Fixtures/phone-reader-display-end-v1/**
+          - Fixtures/phone-reader-relayed-v1/**
+          - Fixtures/phone-reader-notices-v2/**
+          - Fixtures/phone-reader-wake-records-v1/**
+          - Fixtures/phone-reader-wake-ask-answer-v1/**
+          - Fixtures/phone-reader-view-halves-v1/**
+          - Fixtures/peer-thread-v2/**
+          - Fixtures/phone-reader-opencode-v1/**
+          - Fixtures/phone-reader-broca-lastrun-v1/**
+          - Fixtures/phone-reader-broca-echo-v1/**
+          - Fixtures/phone-reader-broca-sends-v1/**
+          - Fixtures/phone-reader-no-runner-v1/**
+          - Fixtures/phone-reader-queued-sends-v1/**
+          - Fixtures/phone-reader-tool-error-v1/**
+          - Fixtures/phone-reader-runner-refused-v1/**
+          - Fixtures/phone-reader-account-wait-v2/**
+          - Fixtures/phone-reader-capacity-wait-v1/**
+          - Fixtures/phone-reader-limit-window-v3/**
+          - Fixtures/phone-reader-send-awaits-v2/**
+          - Fixtures/phone-reader-spend-limit-v1/**
+          - Fixtures/phone-reader-stop-v1/**
+          - Fixtures/phone-reader-stop-held-v1/**
+          - Fixtures/phone-reader-run-awaits-v3/**
+          - Fixtures/phone-reader-media-limit-v1/**
+          - Fixtures/phone-reader-media-video-v3/**
+          - Fixtures/phone-reader-say-video-v1/**
+          - Fixtures/phone-reader-say-picture-v1/**
+          - Fixtures/phone-reader-restart-resume-v1/**
+          - Fixtures/phone-reader-switch-v1/**
+          - Fixtures/phone-reader-account-pause-v1/**
+          - Fixtures/phone-session-default-effort-v1/**
+          - Fixtures/phone-reader-out-of-credit-v1/**
+          - Fixtures/phone-reader-run-stopped-v1/**
+          - Fixtures/phone-reader-run-endings-v1/**
+          - Fixtures/phone-reader-unreadable-v1/**
+          - Fixtures/phone-reader-unreadable-part-v1/**
+          - Fixtures/phone-reader-claude-code-v1/**
+          - Fixtures/phone-reader-host-notes-v1/**
+          - Fixtures/phone-reader-host-notes-v2/**
+          - Fixtures/phone-reader-host-notes-v3/**
+          - Fixtures/phone-reader-host-frames-v4/**
+          - Fixtures/phone-reader-host-frames-recorded-v1/**
+          - Fixtures/phone-reader-runner-entry-v1/**
+          - Fixtures/phone-reader-fallback-reason-v2/**
+          - Fixtures/phone-reader-notices-v1/**
+          # Read from source; README.md and SHA256SUMS would collide in the bundle.
+          - Fixtures/phone-reader-tool-display-v12/**
+          - Fixtures/phone-reader-notice-records-v6/**
+          - Fixtures/phone-reader-notice-records-aft-v6/**
+          - Fixtures/phone-reader-wake-notice-record-v2/**
+          - Fixtures/phone-reader-tool-live-v2/**
+          - Fixtures/phone-reader-tool-picture-v1/**
+          - Fixtures/phone-reader-tool-output-v1/**
+          - Fixtures/phone-reader-provider-views-v1/**
+          - Fixtures/phone-reader-search-views-v3/**
+          - Fixtures/phone-reader-tool-tail-v7/**
+          - Fixtures/phone-reader-tool-versions-v6/**
+          - Fixtures/phone-reader-pi-v1/**
+          # The model-name samples are read from their source path too; their
+          # README.md and SHA256SUMS would collide in the bundle as well.
+          - Fixtures/phone-reader-model-names-v1/**
+          # The tool-result cut samples from other hosts are read from their
+          # source path too, for the same reason.
+          - Fixtures/phone-reader-tool-result-cut-hosts-v2/**
+          # Core's work.graph samples are read from their source path too;
+          # their README.md and SHA256SUMS would collide in the bundle.
+          - Fixtures/work-graph-v1/**
+          # The vault's agent-secret approval and deposit samples are read from
+          # their source path too; their README.md and SHA256SUMS would collide
+          # in the bundle as well.
+          - Fixtures/secret-approval-v1/**
+          - Fixtures/secret-worker-agent-v1/**
+          # Cingulate's secret-use card samples are read from their source
+          # path too, for the same reason.
+          - Fixtures/secret-use-approval-v1/**
+          - Fixtures/sandbox-escape-v1/**
+          # Cingulate's flow-install secret samples too.
+          - Fixtures/flow-install-secrets-v1/**
+          # The usage feed's samples are read from their source path too, so
+          # they stay out of the bundle: their README.md, SHA256SUMS and
+          # cases.json names would collide with other fixtures' files.
+          - Fixtures/usage-steps-v1/**
+          # astrocyte's history samples are read from their source path too, so
+          # their README and SHA256SUMS names stay out of the flat bundle.
+          - Fixtures/usage-cache-steps-v1/**
+          - Fixtures/usage-cache-steps-antigravity-v1/**
+          - Fixtures/usage-steps-estimated-v1/**
+          - Fixtures/usage-cache-causes-v1/**
+          - Fixtures/usage-cache-causes-v1.1/**
+          # Magic Context's app-read samples are read from their source path
+          # too; their README.md and SHA256SUMS would collide in the bundle.
+          - Fixtures/mc-app-read-samples-v1/**
+          - Fixtures/mc-app-read-samples-v16/**
+          - Fixtures/mc-app-read-samples-v42/**
+          # Its user-command samples too, for the same reason.
+          - Fixtures/mc-user-commands-samples-v8/**
+          - Fixtures/chat-search/**
+          # Cingulate's v2 secret samples, for requests forwarded to the home
+          # vault.
+          - Fixtures/secret-use-approval-v2/**
+          - Fixtures/flow-install-secrets-v2/**
+          - Fixtures/flow-install-entry-statements-v1/**
+          # The vault's `secret.home` samples are read from their source path
+          # too; their README.md would collide in the bundle.
+          - Fixtures/secret-home-vectors-v1/**
+          - Fixtures/secret-list-flow-vectors-v1/**
+          - Fixtures/secret-multi-host-vectors-v1/**
+          - Fixtures/recovery-passkey-v1/**
+          - Fixtures/recovery-key-v1/**
+          - Fixtures/recovery-passkey-phone-v2/**
+          - Fixtures/manifest-binding-vectors-v1/**
+          - Fixtures/manifest-binding-v1/**
+          - Fixtures/vault-app-approval-vectors-v2.1/**
+          - Fixtures/vault-access-approval-vectors-v1/**
+          - Fixtures/phone-fleet-connect-v1/**
+          - Fixtures/connect-flow-v2/**
+          - Fixtures/connect-flow-v2.2/**
+          - Fixtures/connect-ref-bound-v1/**
+          - Fixtures/login-connect-label-v1/**
+          - Fixtures/vault-access-cards-served-v1/**
+          - Fixtures/vault-recovery-passkey-served-v1/**
+          # The vault's permissions/v1 credential-grant sample is read from its
+          # source path too; its README.md would collide in the bundle.
+          - Fixtures/permissions-credential-grants-vectors-v1/**
+          - Fixtures/permissions-secret-fleet-served-v1/**
+          # Grant review vectors are read by path to keep their original names.
+          - Fixtures/grant-card-v1/**
+          - Fixtures/grant-payload-v1/**
+          - Fixtures/grant-payload-v2.1/**
+          - Fixtures/grant-repository-owners-v1/**
+          - Fixtures/grant-card-v2.1/**
+          - Fixtures/grant-card-v2.3/**
+          - Fixtures/grant-secrets-v1/**
+          - Fixtures/grant-card-secrets-v1/**
+          - Fixtures/grant-card-alternatives-v1/**
+          - Fixtures/grant-card-batch-v1/**
+          - Fixtures/grant-card-batch-v2/**
+          - Fixtures/keep-permissions-v1/**
+          - Fixtures/signed-permission-readings-v1/**
+          - Fixtures/secret-use-envelope-v1/**
+          - Fixtures/secret-use-fleet-statements-v1/**
+          - Fixtures/flow-install-grants-v1/**
+          - Fixtures/flow-install-grants-v2/**
+          - Fixtures/secret-approve-digests-v1/**
+          - Fixtures/windows-paths-v1/**
+          - Fixtures/secret-fleet-readers-v1/**
+          - Fixtures/secret-fleet-readers-v1.1/**
+          - Fixtures/flow-approval-grant-replies-v1.1/**
+          # The monthly allowance samples are read from their source path; their
+          # README.md and SHA256SUMS would collide in the flat test bundle.
+          - Fixtures/charge-allowance-v1/**
+          - Fixtures/secrets-page-fleet-v1/**
+          - Fixtures/phone-fleet-mixed-v1/**
+          - Fixtures/phone-synced-change-v1/**
+          - Fixtures/fleet-records-v1/**
+          - Fixtures/consent-phone-v1/answer-not-found.json
+          # The model picker's samples are read from their source paths too;
+          # their README.md and SHA256SUMS would collide in the bundle.
+          - Fixtures/route-head-choices-v1/**
+          - Fixtures/runner-head-set-model-v1/**
+          # Tests read the pinned manifest from the source tree and the JSON
+          # from the app bundle, so the fixture copies must not be bundled.
+          - Fixtures/chat-levels-v1/**
+          - Fixtures/consent-phone-v1/answer-success.json
+    dependencies:
+      # The host provides both creature products. Linking AvatarKit here too
+      # puts a second copy of its classes in the simulator process.
+      - target: Alfonso
+      - package: SubcClient
+        products:
+          - SubcFedTestSupport
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.cortexkit.alfonso.tests
+        GENERATE_INFOPLIST_FILE: true
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Alfonso.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Alfonso"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  Alfonso:
+    build:
+      targets:
+        Alfonso: all
+        AlfonsoTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - AlfonsoTests

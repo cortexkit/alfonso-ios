@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        520.8677286505699,
+        47.833333333333336
+      ],
+      [
+        138.26454269886017,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Sign in with email",
+    "readingOrder" : 1,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        110
+      ],
+      [
+        297,
+        18
+      ]
+    ],
+    "label" : "Enter the address you use for email sign-in.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        150
+      ],
+      [
+        1120,
+        20.333333333333314
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 0,
+    "value" : "you@example.com"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        58.5,
+        208.33333333333331
+      ],
+      [
+        181.5,
+        18
+      ]
+    ],
+    "label" : "Couldn’t email you a code.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        262.3333333333333
+      ],
+      [
+        1148,
+        42
+      ]
+    ],
+    "label" : "Email me a code",
+    "readingOrder" : 5,
+    "traits" : 1
+  }
+]

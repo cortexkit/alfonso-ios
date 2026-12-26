@@ -1,0 +1,147 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        314.5,
+        280
+      ],
+      [
+        191,
+        48
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        640,
+        284
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        74,
+        340
+      ],
+      [
+        95,
+        55.5
+      ]
+    ],
+    "label" : "All 0",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        177,
+        340
+      ],
+      [
+        206.5,
+        55.5
+      ]
+    ],
+    "label" : "Approvals 0",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        391.5,
+        340
+      ],
+      [
+        129.5,
+        55.5
+      ]
+    ],
+    "label" : "Asks 0",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        529,
+        340
+      ],
+      [
+        171,
+        55.5
+      ]
+    ],
+    "label" : "Notices 0",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        147,
+        413.5
+      ],
+      [
+        526.5,
+        86
+      ]
+    ],
+    "label" : "Couldn't read notices from Studio. Trying again.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        372,
+        255
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "Half screen"
+  }
+]

@@ -1,0 +1,794 @@
+[
+  {
+    "name": "unique",
+    "selected": [
+      {
+        "ability": "@cortexkit/ability-mail",
+        "key": "mailbox",
+        "options": [
+          {
+            "detail": "00.production.correspondence.and.scheduled.delivery.notifications@international.construction.and.engineering.example.test",
+            "id": "s7095a7ddd255481106542e86",
+            "label": "Studio"
+          }
+        ]
+      }
+    ],
+    "request": {
+      "op": "operator.confirm",
+      "route_channel": 19,
+      "route_epoch": 1,
+      "summary": "Review ability access",
+      "review": {
+        "format": "operator-review/v1",
+        "title": "Review ability access",
+        "sections": [
+          {
+            "heading": "Fonso",
+            "entries": [
+              {
+                "label": "Cedar",
+                "detail": "Example workspace"
+              }
+            ]
+          },
+          {
+            "heading": "Read Mail",
+            "entries": [
+              {
+                "label": "Mail",
+                "detail": "@cortexkit/ability-mail"
+              },
+              {
+                "label": "Studio",
+                "detail": "00.production.correspondence.and.scheduled.delivery.notifications@international.construction.and.engineering.example.test"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "canonical_bytes": 661,
+    "canonical": "eyJhc2tlZF9ieSI6IkJyb3dzZXIgYW5kIENvbXB1dGVyIFVzZSIsImNvbXB1dGVyX25hbWUiOiJFeGFtcGxlIENvbXB1dGVyIiwiZXhwaXJlc19hdF9tcyI6MTc5NjY4ODAwMDAwMCwiZm9ybWF0Ijoib3BlcmF0b3ItcmV2aWV3LWNhbm9uaWNhbC92MSIsIm9wZW5lZF9ieSI6IkFsZm9uc28gRGVza3RvcCIsInJlcXVlc3RfaWQiOiIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA2NSIsInJldmlldyI6eyJmb3JtYXQiOiJvcGVyYXRvci1yZXZpZXcvdjEiLCJzZWN0aW9ucyI6W3siZW50cmllcyI6W3siZGV0YWlsIjoiRXhhbXBsZSB3b3Jrc3BhY2UiLCJsYWJlbCI6IkNlZGFyIn1dLCJoZWFkaW5nIjoiRm9uc28ifSx7ImVudHJpZXMiOlt7ImRldGFpbCI6IkBjb3J0ZXhraXQvYWJpbGl0eS1tYWlsIiwibGFiZWwiOiJNYWlsIn0seyJkZXRhaWwiOiIwMC5wcm9kdWN0aW9uLmNvcnJlc3BvbmRlbmNlLmFuZC5zY2hlZHVsZWQuZGVsaXZlcnkubm90aWZpY2F0aW9uc0BpbnRlcm5hdGlvbmFsLmNvbnN0cnVjdGlvbi5hbmQuZW5naW5lZXJpbmcuZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJTdHVkaW8ifV0sImhlYWRpbmciOiJSZWFkIE1haWwifV0sInRpdGxlIjoiUmV2aWV3IGFiaWxpdHkgYWNjZXNzIn0sInN1bW1hcnkiOiJSZXZpZXcgYWJpbGl0eSBhY2Nlc3MifQ",
+    "review_digest": "09454c79be7ead9b0a4ff4d5e256df5a4f9ed866f46fc70a494e85802a357d78",
+    "check_code": "094-54C"
+  },
+  {
+    "name": "multiple",
+    "selected": [
+      {
+        "ability": "@cortexkit/ability-messages",
+        "key": "conversation",
+        "options": [
+          {
+            "id": "sfa7622bc7dca556607092fc1",
+            "label": "All chats"
+          }
+        ]
+      },
+      {
+        "ability": "@cortexkit/ability-mail",
+        "key": "mailbox",
+        "options": [
+          {
+            "detail": "00.production.correspondence.and.scheduled.delivery.notifications@international.construction.and.engineering.example.test",
+            "id": "s7095a7ddd255481106542e86",
+            "label": "Studio"
+          },
+          {
+            "id": "sef2761417929d5a37e1a06c0",
+            "label": "Work · account01@example.test"
+          },
+          {
+            "id": "s51fe38b70ce982a7095729cd",
+            "label": "Work · account02@example.test"
+          },
+          {
+            "detail": "03.production.correspondence.and.scheduled.delivery.notifications@international.construction.and.engineering.example.test",
+            "id": "s50402c67f534b65f803b4287",
+            "label": "Project 03"
+          }
+        ]
+      }
+    ],
+    "request": {
+      "op": "operator.confirm",
+      "route_channel": 19,
+      "route_epoch": 1,
+      "summary": "Review ability access",
+      "review": {
+        "format": "operator-review/v1",
+        "title": "Review ability access",
+        "sections": [
+          {
+            "heading": "Fonso",
+            "entries": [
+              {
+                "label": "Cedar",
+                "detail": "Example workspace"
+              }
+            ]
+          },
+          {
+            "heading": "Read Messages",
+            "entries": [
+              {
+                "label": "Messages",
+                "detail": "@cortexkit/ability-messages"
+              },
+              {
+                "label": "All chats"
+              }
+            ]
+          },
+          {
+            "heading": "Read Mail",
+            "entries": [
+              {
+                "label": "Mail",
+                "detail": "@cortexkit/ability-mail"
+              },
+              {
+                "label": "Studio",
+                "detail": "00.production.correspondence.and.scheduled.delivery.notifications@international.construction.and.engineering.example.test"
+              },
+              {
+                "label": "Work · account01@example.test"
+              },
+              {
+                "label": "Work · account02@example.test"
+              },
+              {
+                "label": "Project 03",
+                "detail": "03.production.correspondence.and.scheduled.delivery.notifications@international.construction.and.engineering.example.test"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "canonical_bytes": 1025,
+    "canonical": "eyJhc2tlZF9ieSI6IkJyb3dzZXIgYW5kIENvbXB1dGVyIFVzZSIsImNvbXB1dGVyX25hbWUiOiJFeGFtcGxlIENvbXB1dGVyIiwiZXhwaXJlc19hdF9tcyI6MTc5NjY4ODAwMDAwMCwiZm9ybWF0Ijoib3BlcmF0b3ItcmV2aWV3LWNhbm9uaWNhbC92MSIsIm9wZW5lZF9ieSI6IkFsZm9uc28gRGVza3RvcCIsInJlcXVlc3RfaWQiOiIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA2NiIsInJldmlldyI6eyJmb3JtYXQiOiJvcGVyYXRvci1yZXZpZXcvdjEiLCJzZWN0aW9ucyI6W3siZW50cmllcyI6W3siZGV0YWlsIjoiRXhhbXBsZSB3b3Jrc3BhY2UiLCJsYWJlbCI6IkNlZGFyIn1dLCJoZWFkaW5nIjoiRm9uc28ifSx7ImVudHJpZXMiOlt7ImRldGFpbCI6IkBjb3J0ZXhraXQvYWJpbGl0eS1tZXNzYWdlcyIsImxhYmVsIjoiTWVzc2FnZXMifSx7ImxhYmVsIjoiQWxsIGNoYXRzIn1dLCJoZWFkaW5nIjoiUmVhZCBNZXNzYWdlcyJ9LHsiZW50cmllcyI6W3siZGV0YWlsIjoiQGNvcnRleGtpdC9hYmlsaXR5LW1haWwiLCJsYWJlbCI6Ik1haWwifSx7ImRldGFpbCI6IjAwLnByb2R1Y3Rpb24uY29ycmVzcG9uZGVuY2UuYW5kLnNjaGVkdWxlZC5kZWxpdmVyeS5ub3RpZmljYXRpb25zQGludGVybmF0aW9uYWwuY29uc3RydWN0aW9uLmFuZC5lbmdpbmVlcmluZy5leGFtcGxlLnRlc3QiLCJsYWJlbCI6IlN0dWRpbyJ9LHsibGFiZWwiOiJXb3JrIMK3IGFjY291bnQwMUBleGFtcGxlLnRlc3QifSx7ImxhYmVsIjoiV29yayDCtyBhY2NvdW50MDJAZXhhbXBsZS50ZXN0In0seyJkZXRhaWwiOiIwMy5wcm9kdWN0aW9uLmNvcnJlc3BvbmRlbmNlLmFuZC5zY2hlZHVsZWQuZGVsaXZlcnkubm90aWZpY2F0aW9uc0BpbnRlcm5hdGlvbmFsLmNvbnN0cnVjdGlvbi5hbmQuZW5naW5lZXJpbmcuZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDAzIn1dLCJoZWFkaW5nIjoiUmVhZCBNYWlsIn1dLCJ0aXRsZSI6IlJldmlldyBhYmlsaXR5IGFjY2VzcyJ9LCJzdW1tYXJ5IjoiUmV2aWV3IGFiaWxpdHkgYWNjZXNzIn0",
+    "review_digest": "174194a49e33fc1d6da14d6ef1c985e39e0b5f182e120e094ca13c73f1469d47",
+    "check_code": "174-194"
+  },
+  {
+    "name": "long",
+    "selected": [
+      {
+        "ability": "@cortexkit/ability-messages",
+        "key": "conversation",
+        "options": [
+          {
+            "id": "sfa7622bc7dca556607092fc1",
+            "label": "All chats"
+          }
+        ]
+      },
+      {
+        "ability": "@cortexkit/ability-mail",
+        "key": "mailbox",
+        "options": [
+          {
+            "detail": "00.production.correspondence.and.scheduled.delivery.notifications@international.construction.and.engineering.example.test",
+            "id": "s7095a7ddd255481106542e86",
+            "label": "Studio"
+          },
+          {
+            "id": "sef2761417929d5a37e1a06c0",
+            "label": "Work · account01@example.test"
+          },
+          {
+            "id": "s51fe38b70ce982a7095729cd",
+            "label": "Work · account02@example.test"
+          },
+          {
+            "detail": "account03@example.test",
+            "id": "s3373591ed0071bc84e5e319a",
+            "label": "Project 03"
+          },
+          {
+            "detail": "account04@example.test",
+            "id": "s2ed864de45170c787ce6bcfd",
+            "label": "Project 04"
+          },
+          {
+            "detail": "account05@example.test",
+            "id": "sb47d6308cd1b8a260e864de8",
+            "label": "Project 05"
+          },
+          {
+            "detail": "account06@example.test",
+            "id": "sc9ac68016118db2782d02319",
+            "label": "Project 06"
+          },
+          {
+            "detail": "account07@example.test",
+            "id": "se6d45f42277a9a88fef2f899",
+            "label": "Project 07"
+          },
+          {
+            "detail": "account08@example.test",
+            "id": "s0dc777c4c2a18e2f335d2684",
+            "label": "Project 08"
+          },
+          {
+            "detail": "account09@example.test",
+            "id": "s5697bea0a5448ec13ca6f658",
+            "label": "Project 09"
+          },
+          {
+            "detail": "account10@example.test",
+            "id": "s8fdc13854d0947841bf468c5",
+            "label": "Project 10"
+          },
+          {
+            "detail": "account11@example.test",
+            "id": "s09163cb1f5a464d5d8a9b983",
+            "label": "Project 11"
+          },
+          {
+            "detail": "account12@example.test",
+            "id": "sb2266005d01ee4bb860e78e2",
+            "label": "Project 12"
+          },
+          {
+            "detail": "account13@example.test",
+            "id": "sc17c07bb8c5e1b6ba614bc5c",
+            "label": "Project 13"
+          },
+          {
+            "detail": "account14@example.test",
+            "id": "s6ce15b58fdfe265114c5065f",
+            "label": "Project 14"
+          },
+          {
+            "detail": "account15@example.test",
+            "id": "s63484b4256f4371901292596",
+            "label": "Project 15"
+          },
+          {
+            "detail": "account16@example.test",
+            "id": "s9f8f56ec4a6ae8c77ebc5f6d",
+            "label": "Project 16"
+          },
+          {
+            "detail": "account17@example.test",
+            "id": "se7813bd38b7158dad359c729",
+            "label": "Project 17"
+          },
+          {
+            "detail": "account18@example.test",
+            "id": "s9d26fed995a80971ae51e66e",
+            "label": "Project 18"
+          },
+          {
+            "detail": "account19@example.test",
+            "id": "s2bce62f23613bb4a61fe0794",
+            "label": "Project 19"
+          },
+          {
+            "detail": "account20@example.test",
+            "id": "s0211344c938e2e59dd21c38d",
+            "label": "Project 20"
+          },
+          {
+            "detail": "account21@example.test",
+            "id": "s5209cfbfd29e50615701c760",
+            "label": "Project 21"
+          },
+          {
+            "detail": "account22@example.test",
+            "id": "s1b5bc83addc5f265a189f100",
+            "label": "Project 22"
+          },
+          {
+            "detail": "account23@example.test",
+            "id": "s7d0f3c78421070c3e5b0b83f",
+            "label": "Project 23"
+          },
+          {
+            "detail": "account24@example.test",
+            "id": "sb6fb6240804e3001f94cc5be",
+            "label": "Project 24"
+          },
+          {
+            "detail": "account25@example.test",
+            "id": "sf684b5a34e21ddfbee407d52",
+            "label": "Project 25"
+          },
+          {
+            "detail": "account26@example.test",
+            "id": "sd51ae42b13622d8cd360af35",
+            "label": "Project 26"
+          },
+          {
+            "detail": "account27@example.test",
+            "id": "s51d59fd5a0ed89bfef2ff9ae",
+            "label": "Project 27"
+          },
+          {
+            "detail": "account28@example.test",
+            "id": "sa1b402606db3b5e01143adaf",
+            "label": "Project 28"
+          },
+          {
+            "detail": "account29@example.test",
+            "id": "sdd7b8d397ec4341aa6960ac9",
+            "label": "Project 29"
+          },
+          {
+            "detail": "account30@example.test",
+            "id": "se7276ebe952cf1e1ad6f15de",
+            "label": "Project 30"
+          },
+          {
+            "detail": "account31@example.test",
+            "id": "s16f18a77138e2441c1a9acc6",
+            "label": "Project 31"
+          },
+          {
+            "detail": "account32@example.test",
+            "id": "s6ca460b1b6c4925ba5f48ce1",
+            "label": "Project 32"
+          },
+          {
+            "detail": "account33@example.test",
+            "id": "s40bf3218ffc62c7decf88f6e",
+            "label": "Project 33"
+          },
+          {
+            "detail": "account34@example.test",
+            "id": "s87c7fcd6c02b46717209d3df",
+            "label": "Project 34"
+          },
+          {
+            "detail": "account35@example.test",
+            "id": "s5d6181d996b0f97f9759b5f5",
+            "label": "Project 35"
+          },
+          {
+            "detail": "account36@example.test",
+            "id": "sf94ae9c18574029102b5e847",
+            "label": "Project 36"
+          },
+          {
+            "detail": "account37@example.test",
+            "id": "s393d48b969390e5565091385",
+            "label": "Project 37"
+          },
+          {
+            "detail": "account38@example.test",
+            "id": "s52391d1960cc17dc6f243575",
+            "label": "Project 38"
+          },
+          {
+            "detail": "account39@example.test",
+            "id": "s76f1bdf5842c25b4b2709c8d",
+            "label": "Project 39"
+          },
+          {
+            "detail": "account40@example.test",
+            "id": "se2b9aee66468c8f100e7dbce",
+            "label": "Project 40"
+          },
+          {
+            "detail": "account41@example.test",
+            "id": "se2b7ede2cab3f1fe00f8f83b",
+            "label": "Project 41"
+          },
+          {
+            "detail": "account42@example.test",
+            "id": "sb0acc698b87e285f4727b5d0",
+            "label": "Project 42"
+          },
+          {
+            "detail": "account43@example.test",
+            "id": "s8043b3415ab9a47465559eb0",
+            "label": "Project 43"
+          },
+          {
+            "detail": "account44@example.test",
+            "id": "s0e7c1739049ff6214a460f39",
+            "label": "Project 44"
+          },
+          {
+            "detail": "account45@example.test",
+            "id": "sfd4ce84b06a9658e34468970",
+            "label": "Project 45"
+          },
+          {
+            "detail": "account46@example.test",
+            "id": "sf6de3aaa850070f60306fa28",
+            "label": "Project 46"
+          },
+          {
+            "detail": "account47@example.test",
+            "id": "sa77afe240d71b248a420fdf8",
+            "label": "Project 47"
+          },
+          {
+            "detail": "account48@example.test",
+            "id": "sb2b879d421fa5f8b44fc9f18",
+            "label": "Project 48"
+          },
+          {
+            "detail": "account49@example.test",
+            "id": "s03eb8e87bae829bd73a9c7e3",
+            "label": "Project 49"
+          },
+          {
+            "detail": "account50@example.test",
+            "id": "s67a250c91d11dca8a95b87c7",
+            "label": "Project 50"
+          },
+          {
+            "detail": "account51@example.test",
+            "id": "se0dd04d465d76789ec91f5e5",
+            "label": "Project 51"
+          },
+          {
+            "detail": "account52@example.test",
+            "id": "s6758ab22a753dd5b6379594b",
+            "label": "Project 52"
+          },
+          {
+            "detail": "account53@example.test",
+            "id": "sf8cbc5095abd050a4d0756f7",
+            "label": "Project 53"
+          },
+          {
+            "detail": "account54@example.test",
+            "id": "s2d240adcb4796e53aa9220f5",
+            "label": "Project 54"
+          },
+          {
+            "detail": "account55@example.test",
+            "id": "s70d49649bdd2bb02ca722cd0",
+            "label": "Project 55"
+          },
+          {
+            "detail": "account56@example.test",
+            "id": "s9a84eea4cf4f817d87ae2301",
+            "label": "Project 56"
+          },
+          {
+            "detail": "account57@example.test",
+            "id": "s57e03d019b8fdd4fd4477a75",
+            "label": "Project 57"
+          },
+          {
+            "detail": "account58@example.test",
+            "id": "sd521d43b9328c5e11aa1d57d",
+            "label": "Project 58"
+          },
+          {
+            "detail": "account59@example.test",
+            "id": "sc4c8c688e13b19940eda8648",
+            "label": "Project 59"
+          },
+          {
+            "detail": "account60@example.test",
+            "id": "sfd993534b6fb0a18fe5e6278",
+            "label": "Project 60"
+          },
+          {
+            "detail": "account61@example.test",
+            "id": "s2c5ce81be251f08003dd6c53",
+            "label": "Project 61"
+          },
+          {
+            "detail": "account62@example.test",
+            "id": "se6ffcbd46ddc3cde18d6d62c",
+            "label": "Project 62"
+          },
+          {
+            "detail": "63.production.correspondence.and.scheduled.delivery.notifications@international.construction.and.engineering.example.test",
+            "id": "sd08d9d9e9a59f668cc8197cf",
+            "label": "Project 63"
+          }
+        ]
+      }
+    ],
+    "request": {
+      "op": "operator.confirm",
+      "route_channel": 19,
+      "route_epoch": 1,
+      "summary": "Review ability access",
+      "review": {
+        "format": "operator-review/v1",
+        "title": "Review ability access",
+        "sections": [
+          {
+            "heading": "Fonso",
+            "entries": [
+              {
+                "label": "Cedar",
+                "detail": "Example workspace"
+              }
+            ]
+          },
+          {
+            "heading": "Read Messages",
+            "entries": [
+              {
+                "label": "Messages",
+                "detail": "@cortexkit/ability-messages"
+              },
+              {
+                "label": "All chats"
+              }
+            ]
+          },
+          {
+            "heading": "Read Mail",
+            "entries": [
+              {
+                "label": "Mail",
+                "detail": "@cortexkit/ability-mail"
+              },
+              {
+                "label": "Studio",
+                "detail": "00.production.correspondence.and.scheduled.delivery.notifications@international.construction.and.engineering.example.test"
+              },
+              {
+                "label": "Work · account01@example.test"
+              },
+              {
+                "label": "Work · account02@example.test"
+              },
+              {
+                "label": "Project 03",
+                "detail": "account03@example.test"
+              },
+              {
+                "label": "Project 04",
+                "detail": "account04@example.test"
+              },
+              {
+                "label": "Project 05",
+                "detail": "account05@example.test"
+              },
+              {
+                "label": "Project 06",
+                "detail": "account06@example.test"
+              },
+              {
+                "label": "Project 07",
+                "detail": "account07@example.test"
+              },
+              {
+                "label": "Project 08",
+                "detail": "account08@example.test"
+              },
+              {
+                "label": "Project 09",
+                "detail": "account09@example.test"
+              },
+              {
+                "label": "Project 10",
+                "detail": "account10@example.test"
+              },
+              {
+                "label": "Project 11",
+                "detail": "account11@example.test"
+              },
+              {
+                "label": "Project 12",
+                "detail": "account12@example.test"
+              },
+              {
+                "label": "Project 13",
+                "detail": "account13@example.test"
+              },
+              {
+                "label": "Project 14",
+                "detail": "account14@example.test"
+              },
+              {
+                "label": "Project 15",
+                "detail": "account15@example.test"
+              },
+              {
+                "label": "Project 16",
+                "detail": "account16@example.test"
+              },
+              {
+                "label": "Project 17",
+                "detail": "account17@example.test"
+              },
+              {
+                "label": "Project 18",
+                "detail": "account18@example.test"
+              },
+              {
+                "label": "Project 19",
+                "detail": "account19@example.test"
+              },
+              {
+                "label": "Project 20",
+                "detail": "account20@example.test"
+              },
+              {
+                "label": "Project 21",
+                "detail": "account21@example.test"
+              },
+              {
+                "label": "Project 22",
+                "detail": "account22@example.test"
+              },
+              {
+                "label": "Project 23",
+                "detail": "account23@example.test"
+              },
+              {
+                "label": "Project 24",
+                "detail": "account24@example.test"
+              },
+              {
+                "label": "Project 25",
+                "detail": "account25@example.test"
+              },
+              {
+                "label": "Project 26",
+                "detail": "account26@example.test"
+              },
+              {
+                "label": "Project 27",
+                "detail": "account27@example.test"
+              },
+              {
+                "label": "Project 28",
+                "detail": "account28@example.test"
+              },
+              {
+                "label": "Project 29",
+                "detail": "account29@example.test"
+              },
+              {
+                "label": "Project 30",
+                "detail": "account30@example.test"
+              },
+              {
+                "label": "Project 31",
+                "detail": "account31@example.test"
+              },
+              {
+                "label": "Project 32",
+                "detail": "account32@example.test"
+              },
+              {
+                "label": "Project 33",
+                "detail": "account33@example.test"
+              },
+              {
+                "label": "Project 34",
+                "detail": "account34@example.test"
+              },
+              {
+                "label": "Project 35",
+                "detail": "account35@example.test"
+              },
+              {
+                "label": "Project 36",
+                "detail": "account36@example.test"
+              },
+              {
+                "label": "Project 37",
+                "detail": "account37@example.test"
+              },
+              {
+                "label": "Project 38",
+                "detail": "account38@example.test"
+              },
+              {
+                "label": "Project 39",
+                "detail": "account39@example.test"
+              },
+              {
+                "label": "Project 40",
+                "detail": "account40@example.test"
+              },
+              {
+                "label": "Project 41",
+                "detail": "account41@example.test"
+              },
+              {
+                "label": "Project 42",
+                "detail": "account42@example.test"
+              },
+              {
+                "label": "Project 43",
+                "detail": "account43@example.test"
+              },
+              {
+                "label": "Project 44",
+                "detail": "account44@example.test"
+              },
+              {
+                "label": "Project 45",
+                "detail": "account45@example.test"
+              },
+              {
+                "label": "Project 46",
+                "detail": "account46@example.test"
+              },
+              {
+                "label": "Project 47",
+                "detail": "account47@example.test"
+              },
+              {
+                "label": "Project 48",
+                "detail": "account48@example.test"
+              },
+              {
+                "label": "Project 49",
+                "detail": "account49@example.test"
+              },
+              {
+                "label": "Project 50",
+                "detail": "account50@example.test"
+              },
+              {
+                "label": "Project 51",
+                "detail": "account51@example.test"
+              },
+              {
+                "label": "Project 52",
+                "detail": "account52@example.test"
+              },
+              {
+                "label": "Project 53",
+                "detail": "account53@example.test"
+              },
+              {
+                "label": "Project 54",
+                "detail": "account54@example.test"
+              },
+              {
+                "label": "Project 55",
+                "detail": "account55@example.test"
+              },
+              {
+                "label": "Project 56",
+                "detail": "account56@example.test"
+              },
+              {
+                "label": "Project 57",
+                "detail": "account57@example.test"
+              },
+              {
+                "label": "Project 58",
+                "detail": "account58@example.test"
+              },
+              {
+                "label": "Project 59",
+                "detail": "account59@example.test"
+              },
+              {
+                "label": "Project 60",
+                "detail": "account60@example.test"
+              },
+              {
+                "label": "Project 61",
+                "detail": "account61@example.test"
+              },
+              {
+                "label": "Project 62",
+                "detail": "account62@example.test"
+              },
+              {
+                "label": "Project 63",
+                "detail": "63.production.correspondence.and.scheduled.delivery.notifications@international.construction.and.engineering.example.test"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "canonical_bytes": 4445,
+    "canonical": "eyJhc2tlZF9ieSI6IkJyb3dzZXIgYW5kIENvbXB1dGVyIFVzZSIsImNvbXB1dGVyX25hbWUiOiJFeGFtcGxlIENvbXB1dGVyIiwiZXhwaXJlc19hdF9tcyI6MTc5NjY4ODAwMDAwMCwiZm9ybWF0Ijoib3BlcmF0b3ItcmV2aWV3LWNhbm9uaWNhbC92MSIsIm9wZW5lZF9ieSI6IkFsZm9uc28gRGVza3RvcCIsInJlcXVlc3RfaWQiOiIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA2NyIsInJldmlldyI6eyJmb3JtYXQiOiJvcGVyYXRvci1yZXZpZXcvdjEiLCJzZWN0aW9ucyI6W3siZW50cmllcyI6W3siZGV0YWlsIjoiRXhhbXBsZSB3b3Jrc3BhY2UiLCJsYWJlbCI6IkNlZGFyIn1dLCJoZWFkaW5nIjoiRm9uc28ifSx7ImVudHJpZXMiOlt7ImRldGFpbCI6IkBjb3J0ZXhraXQvYWJpbGl0eS1tZXNzYWdlcyIsImxhYmVsIjoiTWVzc2FnZXMifSx7ImxhYmVsIjoiQWxsIGNoYXRzIn1dLCJoZWFkaW5nIjoiUmVhZCBNZXNzYWdlcyJ9LHsiZW50cmllcyI6W3siZGV0YWlsIjoiQGNvcnRleGtpdC9hYmlsaXR5LW1haWwiLCJsYWJlbCI6Ik1haWwifSx7ImRldGFpbCI6IjAwLnByb2R1Y3Rpb24uY29ycmVzcG9uZGVuY2UuYW5kLnNjaGVkdWxlZC5kZWxpdmVyeS5ub3RpZmljYXRpb25zQGludGVybmF0aW9uYWwuY29uc3RydWN0aW9uLmFuZC5lbmdpbmVlcmluZy5leGFtcGxlLnRlc3QiLCJsYWJlbCI6IlN0dWRpbyJ9LHsibGFiZWwiOiJXb3JrIMK3IGFjY291bnQwMUBleGFtcGxlLnRlc3QifSx7ImxhYmVsIjoiV29yayDCtyBhY2NvdW50MDJAZXhhbXBsZS50ZXN0In0seyJkZXRhaWwiOiJhY2NvdW50MDNAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDAzIn0seyJkZXRhaWwiOiJhY2NvdW50MDRAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDA0In0seyJkZXRhaWwiOiJhY2NvdW50MDVAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDA1In0seyJkZXRhaWwiOiJhY2NvdW50MDZAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDA2In0seyJkZXRhaWwiOiJhY2NvdW50MDdAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDA3In0seyJkZXRhaWwiOiJhY2NvdW50MDhAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDA4In0seyJkZXRhaWwiOiJhY2NvdW50MDlAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDA5In0seyJkZXRhaWwiOiJhY2NvdW50MTBAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDEwIn0seyJkZXRhaWwiOiJhY2NvdW50MTFAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDExIn0seyJkZXRhaWwiOiJhY2NvdW50MTJAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDEyIn0seyJkZXRhaWwiOiJhY2NvdW50MTNAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDEzIn0seyJkZXRhaWwiOiJhY2NvdW50MTRAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDE0In0seyJkZXRhaWwiOiJhY2NvdW50MTVAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDE1In0seyJkZXRhaWwiOiJhY2NvdW50MTZAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDE2In0seyJkZXRhaWwiOiJhY2NvdW50MTdAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDE3In0seyJkZXRhaWwiOiJhY2NvdW50MThAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDE4In0seyJkZXRhaWwiOiJhY2NvdW50MTlAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDE5In0seyJkZXRhaWwiOiJhY2NvdW50MjBAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDIwIn0seyJkZXRhaWwiOiJhY2NvdW50MjFAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDIxIn0seyJkZXRhaWwiOiJhY2NvdW50MjJAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDIyIn0seyJkZXRhaWwiOiJhY2NvdW50MjNAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDIzIn0seyJkZXRhaWwiOiJhY2NvdW50MjRAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDI0In0seyJkZXRhaWwiOiJhY2NvdW50MjVAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDI1In0seyJkZXRhaWwiOiJhY2NvdW50MjZAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDI2In0seyJkZXRhaWwiOiJhY2NvdW50MjdAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDI3In0seyJkZXRhaWwiOiJhY2NvdW50MjhAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDI4In0seyJkZXRhaWwiOiJhY2NvdW50MjlAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDI5In0seyJkZXRhaWwiOiJhY2NvdW50MzBAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDMwIn0seyJkZXRhaWwiOiJhY2NvdW50MzFAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDMxIn0seyJkZXRhaWwiOiJhY2NvdW50MzJAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDMyIn0seyJkZXRhaWwiOiJhY2NvdW50MzNAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDMzIn0seyJkZXRhaWwiOiJhY2NvdW50MzRAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDM0In0seyJkZXRhaWwiOiJhY2NvdW50MzVAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDM1In0seyJkZXRhaWwiOiJhY2NvdW50MzZAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDM2In0seyJkZXRhaWwiOiJhY2NvdW50MzdAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDM3In0seyJkZXRhaWwiOiJhY2NvdW50MzhAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDM4In0seyJkZXRhaWwiOiJhY2NvdW50MzlAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDM5In0seyJkZXRhaWwiOiJhY2NvdW50NDBAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDQwIn0seyJkZXRhaWwiOiJhY2NvdW50NDFAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDQxIn0seyJkZXRhaWwiOiJhY2NvdW50NDJAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDQyIn0seyJkZXRhaWwiOiJhY2NvdW50NDNAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDQzIn0seyJkZXRhaWwiOiJhY2NvdW50NDRAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDQ0In0seyJkZXRhaWwiOiJhY2NvdW50NDVAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDQ1In0seyJkZXRhaWwiOiJhY2NvdW50NDZAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDQ2In0seyJkZXRhaWwiOiJhY2NvdW50NDdAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDQ3In0seyJkZXRhaWwiOiJhY2NvdW50NDhAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDQ4In0seyJkZXRhaWwiOiJhY2NvdW50NDlAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDQ5In0seyJkZXRhaWwiOiJhY2NvdW50NTBAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDUwIn0seyJkZXRhaWwiOiJhY2NvdW50NTFAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDUxIn0seyJkZXRhaWwiOiJhY2NvdW50NTJAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDUyIn0seyJkZXRhaWwiOiJhY2NvdW50NTNAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDUzIn0seyJkZXRhaWwiOiJhY2NvdW50NTRAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDU0In0seyJkZXRhaWwiOiJhY2NvdW50NTVAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDU1In0seyJkZXRhaWwiOiJhY2NvdW50NTZAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDU2In0seyJkZXRhaWwiOiJhY2NvdW50NTdAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDU3In0seyJkZXRhaWwiOiJhY2NvdW50NThAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDU4In0seyJkZXRhaWwiOiJhY2NvdW50NTlAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDU5In0seyJkZXRhaWwiOiJhY2NvdW50NjBAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDYwIn0seyJkZXRhaWwiOiJhY2NvdW50NjFAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDYxIn0seyJkZXRhaWwiOiJhY2NvdW50NjJAZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDYyIn0seyJkZXRhaWwiOiI2My5wcm9kdWN0aW9uLmNvcnJlc3BvbmRlbmNlLmFuZC5zY2hlZHVsZWQuZGVsaXZlcnkubm90aWZpY2F0aW9uc0BpbnRlcm5hdGlvbmFsLmNvbnN0cnVjdGlvbi5hbmQuZW5naW5lZXJpbmcuZXhhbXBsZS50ZXN0IiwibGFiZWwiOiJQcm9qZWN0IDYzIn1dLCJoZWFkaW5nIjoiUmVhZCBNYWlsIn1dLCJ0aXRsZSI6IlJldmlldyBhYmlsaXR5IGFjY2VzcyJ9LCJzdW1tYXJ5IjoiUmV2aWV3IGFiaWxpdHkgYWNjZXNzIn0",
+    "review_digest": "7c5e5f666174229897e06715fae28c26ffe89a7a91ecd784c5e884d9894c51b0",
+    "check_code": "7C5-E5F"
+  }
+]

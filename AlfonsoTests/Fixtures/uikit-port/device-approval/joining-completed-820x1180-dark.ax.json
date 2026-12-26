@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        110
+      ],
+      [
+        227,
+        26.5
+      ]
+    ],
+    "label" : "Added to your account",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        172.5
+      ],
+      [
+        337,
+        18
+      ]
+    ],
+    "label" : "This phone is now one of your account's devices.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        350,
+        43.5
+      ],
+      [
+        119.5,
+        21
+      ]
+    ],
+    "label" : "Add this phone",
+    "readingOrder" : 2,
+    "traits" : 65536
+  }
+]

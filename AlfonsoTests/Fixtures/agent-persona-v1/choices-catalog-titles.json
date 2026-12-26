@@ -1,0 +1,59 @@
+{
+  "reply": {
+    "result": {
+      "choices": [
+        {
+          "default": true,
+          "description": "Your engineering partner: plans, delegates and reviews work in your projects.",
+          "id": "swe-head",
+          "selectable": true,
+          "source": {
+            "kind": "builtin"
+          },
+          "title": "SWE head"
+        },
+        {
+          "description": "A persona from the catalog.",
+          "id": "@cortexkit/persona-with-title",
+          "selectable": true,
+          "source": {
+            "kind": "catalog",
+            "package": "@cortexkit/persona-with-title",
+            "version": "1.0.0"
+          },
+          "title": "Catalog choice"
+        },
+        {
+          "description": "A persona from the catalog.",
+          "id": "@cortexkit/persona-without-title",
+          "selectable": true,
+          "source": {
+            "kind": "catalog",
+            "package": "@cortexkit/persona-without-title",
+            "version": "1.0.0"
+          },
+          "title": "@cortexkit/persona-without-title"
+        },
+        {
+          "description": "A persona from the catalog.",
+          "id": "@example/persona-external",
+          "selectable": true,
+          "source": {
+            "kind": "catalog",
+            "package": "@example/persona-external",
+            "version": "1.0.0"
+          },
+          "title": "Outside choice"
+        }
+      ]
+    }
+  },
+  "request": {
+    "method": "agent.persona_choices",
+    "params": {}
+  },
+  "route": {
+    "harness": "alfonso-desktop",
+    "principal": "direct"
+  }
+}

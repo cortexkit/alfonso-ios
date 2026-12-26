@@ -1,0 +1,435 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        99.33333333333336,
+        82
+      ],
+      [
+        190.66666666666663,
+        48
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        298,
+        86
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Order",
+    "readingOrder" : 1,
+    "traits" : 1,
+    "value" : "Oldest first"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        342,
+        86
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        142
+      ],
+      [
+        93.33333333333333,
+        55.66666666666666
+      ]
+    ],
+    "label" : "All 2",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        117.33333333333333,
+        142
+      ],
+      [
+        206.66666666666669,
+        55.66666666666666
+      ]
+    ],
+    "label" : "Approvals 0",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        332,
+        142
+      ],
+      [
+        123.66666666666669,
+        55.66666666666666
+      ]
+    ],
+    "label" : "Asks 1",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        463.66666666666674,
+        142
+      ],
+      [
+        171,
+        55.66666666666666
+      ]
+    ],
+    "label" : "Notices 0",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        215.66666666666669
+      ],
+      [
+        83.66666666666667,
+        14.333333333333343
+      ]
+    ],
+    "label" : "ACCOUNT, 1",
+    "readingOrder" : 7,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        258
+      ],
+      [
+        284.6666666666667,
+        19.333333333333314
+      ]
+    ],
+    "label" : "A computer wants to join your account",
+    "readingOrder" : 8,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        289.33333333333337
+      ],
+      [
+        225.66666666666663,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Kate's MacBook Pro”",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        322.18977864583337
+      ],
+      [
+        41.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Sign-in",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.33333333333334,
+        319.33333333333337
+      ],
+      [
+        36.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Email",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        344.18977864583337
+      ],
+      [
+        48.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Platform",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.33333333333334,
+        341.33333333333337
+      ],
+      [
+        50,
+        18
+      ]
+    ],
+    "label" : "macOS",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        366.18977864583337
+      ],
+      [
+        35.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Asked",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.33333333333334,
+        363.33333333333337
+      ],
+      [
+        41,
+        18
+      ]
+    ],
+    "label" : "04:24",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        393.33333333333337
+      ],
+      [
+        237.33666666666664,
+        36
+      ]
+    ],
+    "label" : "Joins on Wednesday at 03:36 unless cancelled",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.67,
+        441.33333333333337
+      ],
+      [
+        277.66333333333336,
+        18
+      ]
+    ],
+    "label" : "Approving also removes “Old phone”.",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        473.3333333333333
+      ],
+      [
+        138.33333333333331,
+        38
+      ]
+    ],
+    "label" : "Cancel request",
+    "readingOrder" : 18,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        182.33333333333331,
+        473.3333333333333
+      ],
+      [
+        91,
+        38
+      ]
+    ],
+    "label" : "Approve",
+    "readingOrder" : 19,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        555.3333333333333
+      ],
+      [
+        38,
+        14.333333333333371
+      ]
+    ],
+    "label" : "ASKS",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        60,
+        555.3333333333333
+      ],
+      [
+        7.666666666666671,
+        14.333333333333371
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        581.6666666666666
+      ],
+      [
+        111.33333333333333,
+        19.33333333333337
+      ]
+    ],
+    "label" : "Other requests",
+    "readingOrder" : 22,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        611
+      ],
+      [
+        370,
+        76.66666666666663
+      ]
+    ],
+    "label" : "Ship the release notes as drafted?, 30m",
+    "readingOrder" : 23,
+    "traits" : 65
+  }
+]

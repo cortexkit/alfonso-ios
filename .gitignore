@@ -1,0 +1,29 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.cortexkit/
+
+# Signing material must never enter the repo. The release scripts read the
+# App Store Connect key from ~/.appstoreconnect, and Apple issues it exactly
+# once — a copy committed here could not be revoked by deleting the file.
+*.p8
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+
+# Regenerated from the sources by tooling, so committing them would produce diff
+# churn describing changes already visible in the code they describe.
+/ARCHITECTURE.md
+/STRUCTURE.md
+
+# The worker guide is read by every worker in its own checkout, so it is tracked.
+# Nothing else under .cortexkit/ is: scripts/prepush.sh checks the allowlist.
+!.cortexkit/
+.cortexkit/*
+!.cortexkit/WORKER.md
+
+# Scratch output from Rust builds and probe scripts, never committed.
+/target/

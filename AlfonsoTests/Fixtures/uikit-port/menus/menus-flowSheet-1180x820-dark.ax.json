@@ -1,0 +1,290 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        60
+      ],
+      [
+        77,
+        26.5
+      ]
+    ],
+    "label" : "Flow 01",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        94.5
+      ],
+      [
+        89.5,
+        14.5
+      ]
+    ],
+    "label" : "fixture-flow",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        33,
+        117
+      ],
+      [
+        45.5,
+        14.5
+      ]
+    ],
+    "label" : "Running",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        141.5
+      ],
+      [
+        172.5,
+        18
+      ]
+    ],
+    "label" : "Keeps the report current.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        197.5
+      ],
+      [
+        158.5,
+        18
+      ]
+    ],
+    "label" : "Reaches, Cedar",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        224.5
+      ],
+      [
+        226,
+        18
+      ]
+    ],
+    "label" : "Runs on, every 5 minutes",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        251.5
+      ],
+      [
+        161.5,
+        18
+      ]
+    ],
+    "label" : "Computer, Studio",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        278.5
+      ],
+      [
+        124,
+        18
+      ]
+    ],
+    "label" : "Current version, 1",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        334.5
+      ],
+      [
+        115,
+        14.333333333333314
+      ]
+    ],
+    "label" : "WHAT CHANGED",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        370.8333333333333
+      ],
+      [
+        193.5,
+        18
+      ]
+    ],
+    "label" : "Reports are grouped by day.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        426.83333333333337
+      ],
+      [
+        101.5,
+        14.333333333333314
+      ]
+    ],
+    "label" : "WHAT IT DOES",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        463.1666666666667
+      ],
+      [
+        264,
+        18
+      ]
+    ],
+    "label" : "This flow prepares the **daily report**.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        519.1666666666667
+      ],
+      [
+        98.5,
+        14.333333333333371
+      ]
+    ],
+    "label" : "RECENT RUNS",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        543.5
+      ],
+      [
+        78.5,
+        17
+      ]
+    ],
+    "label" : "No runs yet.",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        592.5000000000001
+      ],
+      [
+        1108,
+        26
+      ]
+    ],
+    "label" : "Manifest",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        650.5000000000001
+      ],
+      [
+        1140,
+        45.5
+      ]
+    ],
+    "label" : "Uninstall",
+    "readingOrder" : 15,
+    "traits" : 1
+  }
+]

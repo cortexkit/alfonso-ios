@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        110
+      ],
+      [
+        626.5,
+        51.5
+      ]
+    ],
+    "label" : "Type these four words on Studio.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        185.5
+      ],
+      [
+        168,
+        242
+      ]
+    ],
+    "label" : "Words: cable, fern, orbit, stone",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        451.5
+      ],
+      [
+        695.5,
+        96
+      ]
+    ],
+    "label" : "Studio says it accepted this phone. Did it accept the words you typed there?",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        571.5
+      ],
+      [
+        772,
+        62
+      ]
+    ],
+    "label" : "Yes, it accepted them",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        643.5
+      ],
+      [
+        772,
+        62
+      ]
+    ],
+    "label" : "No, it didn't",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        13.999999999999998,
+        36
+      ],
+      [
+        87.5,
+        36
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        333.5,
+        41
+      ],
+      [
+        153,
+        26
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 6,
+    "traits" : 65536
+  }
+]

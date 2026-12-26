@@ -1,0 +1,182 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        76
+      ],
+      [
+        56,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        88,
+        84.83333333333333
+      ],
+      [
+        55.333333333333314,
+        26.33333333333333
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        154
+      ],
+      [
+        155.66666666666666,
+        42
+      ]
+    ],
+    "label" : "Earlier messages",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        72,
+        228
+      ],
+      [
+        26.666666666666657,
+        18
+      ]
+    ],
+    "label" : "You",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        72,
+        254
+      ],
+      [
+        200.4140625,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 4,
+    "traits" : 64,
+    "value" : "Can you check the report?"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        323
+      ],
+      [
+        39,
+        18
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        349
+      ],
+      [
+        134.6529712677002,
+        24.48710937499999
+      ]
+    ],
+    "readingOrder" : 6,
+    "traits" : 64,
+    "value" : "The plan is ready."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        384.987109375
+      ],
+      [
+        294,
+        44.77421874999999
+      ]
+    ],
+    "readingOrder" : 7,
+    "traits" : 64,
+    "value" : "The next report includes the totals and the notes."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        462
+      ],
+      [
+        147.33333333333331,
+        42
+      ]
+    ],
+    "label" : "Later messages",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        92.33333333333333,
+        782
+      ],
+      [
+        217.66666666666669,
+        42
+      ]
+    ],
+    "label" : "Back to newest messages",
+    "readingOrder" : 9,
+    "traits" : 1
+  }
+]

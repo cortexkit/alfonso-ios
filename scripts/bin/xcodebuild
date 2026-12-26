@@ -1,0 +1,413 @@
+#!/bin/bash
+# Waits for one of two build slots shared by everything this user runs on the
+# machine, then becomes the real xcodebuild. scripts/build-env.sh puts this
+# folder first on PATH, so every command that sources it goes through here,
+# including `timeout 1500 xcodebuild`.
+#
+# Why: every agent and worker builds on this one machine, under one user. On
+# 27 Oct 2026, several builds at once with their simulators, plus 26 builds
+# still running from workers that had finished, pushed the load average past
+# 500 and slowed every other agent on it.
+#
+# A slot is a folder holding its owner's process id. This script then replaces
+# itself with xcodebuild, keeping that id, so the id is the build's. The folder
+# stays behind when the build ends; the next caller that finds the system
+# answering "No such process" for that id takes the slot over. A slot more than
+# 45 minutes old can also be taken over, unless its test run is still
+# reporting progress. A hung build must not hold everyone else back, and
+# stopping it is its owner's job.
+set -euo pipefail
+
+# Whoever works at this machine comes first: the low priority reaches the
+# compilers and everything else the build starts. Background priority
+# (taskpolicy -b) would make a build about ten times slower.
+# ALFONSO_BUILD_PRIORITY=normal is for a build that somebody is waiting for.
+if [ "${ALFONSO_BUILD_PRIORITY:-low}" = low ] && [ -x /usr/sbin/taskpolicy ]; then
+  export ALFONSO_BUILD_PRIORITY=set
+  exec /usr/sbin/taskpolicy -c utility nice -n 15 /bin/bash "$0" "$@"
+fi
+
+SLOTS=2
+STALE_SECONDS=2700
+TEST_QUIET_SECONDS=300
+
+# The per-user temp folder, as for simulator claims: a sandboxed worker's
+# $TMPDIR is private to one call, so slots kept there would be invisible to
+# every other caller. ALFONSO_BUILD_SLOT_ROOT overrides it.
+base="${ALFONSO_BUILD_SLOT_ROOT:-$(getconf DARWIN_USER_TEMP_DIR 2>/dev/null || true)}"
+base="${base%/}"
+root="${base:-/tmp}/alfonso-build-slots"
+mkdir -p "$root"
+root=$(cd "$root" && pwd -P)
+
+# Whether the system says process $1 doesn't exist. Only "No such process"
+# counts: a sandbox that refuses to ask about a process outside it can't tell,
+# so the slot is kept (see owner_gone in scripts/claim-simulator.sh).
+owner_gone() {
+  local answer
+  answer="$(kill -0 "$1" 2>&1)" && return 1
+  case "$answer" in
+    *"No such process"*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# A build can finish after a waiter took its stale slot. Change into the
+# directory before checking its owner so that removing pid cannot affect a
+# replacement directory at the same path.
+release_slot() (
+  cd "$1" 2>/dev/null || return 0
+  [ "$(cat pid 2>/dev/null)" = "$$" ] || return 0
+  rm -f pid
+  if [ . -ef "$1" ]; then rmdir "$1" 2>/dev/null || true; fi
+)
+
+# Whether this run executes tests, so its output needs watching (see below).
+is_test_run() {
+  local arg
+  for arg in "${args[@]+"${args[@]}"}"; do
+    case "$arg" in test|test-without-building) return 0 ;; esac
+  done
+  return 1
+}
+
+# Runs a test run, passing its output through, and stops it once it has
+# printed swift-testing's summary and then printed no more lines on standard
+# output for a minute (standard error isn't watched).
+#
+# Why: inside an agent's sandboxed worker, xcodebuild prints the summary and
+# then never exits, because it can't signal the test runner the simulator
+# started outside the sandbox. Each hung run held its build slot until
+# someone stopped it. The quiet minute is measured from the last line, not
+# from the summary, because xcodebuild re-runs tests after a failure and
+# prints another summary afterwards. A run stopped this way exits with the
+# verdict of its last summary; this script removes its own slot on exit.
+#
+# A filter that names no test (a misspelled suite, or a nested suite named
+# without its parent) fails instead of passing or hanging. Swift Testing then
+# either prints "Test run with 0 tests" or prints nothing at all after XCTest's
+# "Executed 0 tests"; in the second case the run waited until an outer
+# timeout killed it, so it is stopped after two quiet minutes. XCTest can also
+# print that line just before Swift Testing's first test starts, so a test
+# starting afterwards cancels the verdict.
+#
+# A test that never finishes fails the run too. Every test prints a line when
+# it starts and when it ends, so once tests have started, five minutes without
+# any line means one is stuck. The run is stopped then, naming the last test
+# that started, instead of holding its slot until an outer timeout.
+#
+# Before stopping it, the stacks of the app under test are saved (see
+# sample_stuck_app): a hang that doesn't come back on a rerun otherwise leaves
+# no evidence of what its main thread was waiting for.
+run_test_watched() {
+  local slot="$1" fifo beat alive last stall status summary="" xb watcher line swift_seen="" quiet
+  fifo="$root/.out.$$"; beat="$root/.beat.$$"
+  alive="$root/.alive.$$"; last="$root/.last.$$"; stall="$root/.stall.$$"
+  rm -f "$fifo" "$alive" "$last" "$stall"; mkfifo "$fifo"; : > "$beat"
+  # Job control puts xcodebuild in a process group of its own, so stopping it
+  # also stops the helpers it started; one of them still holding the output
+  # pipe would keep the loop below reading forever.
+  set -m
+  /usr/bin/xcodebuild "${args[@]+"${args[@]}"}" > "$fifo" &
+  xb=$!
+  set +m
+  trap 'kill -TERM -- "-$xb" 2>/dev/null' INT TERM HUP
+  (
+    while kill -0 "$xb" 2>/dev/null; do
+      sleep 5
+      quiet=60
+      case "$(cat "$beat" 2>/dev/null)" in nomatch|xctest-empty) quiet=120 ;; esac
+      if [ -s "$beat" ] && [ $(( $(date +%s) - $(stat -f %m "$beat") )) -gt "$quiet" ]; then
+        echo "==> the test run printed its summary and went quiet; stopping xcodebuild" >&2
+        kill -TERM -- "-$xb" 2>/dev/null; sleep 5; kill -KILL -- "-$xb" 2>/dev/null
+        break
+      fi
+      if [ ! -s "$beat" ] && [ -e "$alive" ] && [ $(( $(date +%s) - $(stat -f %m "$alive") )) -gt "$TEST_QUIET_SECONDS" ]; then
+        echo "==> no test printed a line for five minutes, so one is stuck; stopping xcodebuild. The last test to start: $(cat "$last" 2>/dev/null)" >&2
+        sample_stuck_app
+        : > "$stall"
+        kill -TERM -- "-$xb" 2>/dev/null; sleep 5; kill -KILL -- "-$xb" 2>/dev/null
+        break
+      fi
+    done
+  ) &
+  watcher=$!
+  while IFS= read -r line; do
+    printf '%s\n' "$line"
+    case "$line" in
+      *"Test run with 0 tests "*) summary=nomatch ;;
+      *"Test run with "*" passed"*) summary=passed ;;
+      *"Test run with "*" failed"*) summary=failed ;;
+      # Swift Testing's own lines start with ◇ (XCTest's "Test Suite ... started" doesn't).
+      *"◇ Test"*)
+        swift_seen=1
+        case "$line" in *" started."*) printf '%s\n' "$line" > "$last" ;; esac
+        if [ "$summary" = xctest-empty ]; then summary=""; : > "$beat"; fi ;;
+      *"Executed 0 tests"*) [ -z "$swift_seen" ] && [ -z "$summary" ] && summary=xctest-empty ;;
+    esac
+    # Its modification time marks the last line seen once tests have started.
+    [ -n "$swift_seen" ] && echo 1 > "$alive"
+    # Non-empty once a summary has printed (or once XCTest finished with no
+    # Swift Testing output yet); its modification time marks the last line
+    # seen.
+    [ -n "$summary" ] && echo "$summary" > "$beat"
+  done < "$fifo"
+  status=0
+  wait "$xb" || status=$?
+  kill "$watcher" 2>/dev/null || true
+  rm -f "$fifo" "$beat" "$alive" "$last"
+  if [ -n "$slot" ]; then release_slot "$slot"; fi
+  if [ -e "$stall" ]; then
+    rm -f "$stall"
+    return 1
+  fi
+  if [ "$summary" = nomatch ] || [ "$summary" = xctest-empty ]; then
+    echo "==> no test matched the -only-testing filter (a nested suite needs its parent, as Parent/Suite); failing the run" >&2
+    return 1
+  fi
+  # Stopped by a signal (from the watcher, or from the trap when this script
+  # is stopped) after a summary printed: report that summary's verdict.
+  if [ "$status" -ge 128 ] && [ -n "$summary" ]; then
+    [ "$summary" = passed ] && return 0 || return 1
+  fi
+  return "$status"
+}
+
+# The simulator id named by -destination, or nothing.
+destination_udid() {
+  local arg prev="" udid=""
+  for arg in "${args[@]+"${args[@]}"}"; do
+    if [ "$prev" = "-destination" ]; then
+      case "$arg" in *id=*) udid="${arg##*id=}"; udid="${udid%%,*}" ;; esac
+    fi
+    prev="$arg"
+  done
+  printf '%s' "$udid"
+}
+
+# A test run's simulator is usually claimed and booted before the run gets
+# here, so a run queued for a slot holds a booted simulator that does
+# nothing. On 28 Nov 2026 five queued runs did that on the shared machine and,
+# with the two running ones, pushed the load average past 600. The run's own
+# simulator is shut down while it waits; we boot it again once the run takes
+# a slot. Claims are exclusive, so nothing else uses that simulator.
+# A caller whose simulator needs settings that a reboot undoes applies them
+# through ALFONSO_XCODEBUILD_AFTER_SLOT (see run_after_slot).
+rested_simulator=""
+rest_queued_simulator() {
+  local udid
+  is_test_run || return 0
+  udid="$(destination_udid)"
+  [ -n "$udid" ] || return 0
+  if xcrun simctl shutdown "$udid" > /dev/null 2>&1; then
+    rested_simulator="$udid"
+    echo "==> shut down simulator $udid while this run waits for a build slot" >&2
+  fi
+  return 0
+}
+
+# Samples the app under test for three seconds and saves its stacks under the
+# checkout's DerivedData/suite-logs, where run-suite.sh keeps its logs. The app
+# runs in the simulator named by -destination. Inside a worker's sandbox,
+# sample may be refused; the stuck run is stopped either way.
+sample_stuck_app() {
+  local udid pid="" dir out
+  udid="$(destination_udid)"
+  [ -n "$udid" ] || return 0
+  pid="$(pgrep -n -f "Devices/$udid/data/Containers/Bundle/Application/[^ ]*/Alfonso\.app/Alfonso" || true)"
+  if [ -z "$pid" ]; then
+    echo "==> found no app process in simulator $udid to sample" >&2
+    return 0
+  fi
+  dir="$(git rev-parse --show-toplevel 2>/dev/null || pwd)/DerivedData/suite-logs"
+  mkdir -p "$dir" 2>/dev/null || dir="$root"
+  out="$dir/stuck-$(date +%Y%m%dT%H%M%S)-$pid.sample.txt"
+  if /usr/bin/sample "$pid" 3 -file "$out" > /dev/null 2>&1; then
+    echo "==> saved the stuck app's stacks (process $pid) to $out" >&2
+  else
+    echo "==> could not sample the stuck app (process $pid)" >&2
+  fi
+}
+
+# Whether every -only-testing filter names suites that exist in its test
+# bundle's sources. With several filters, one that names nothing (a file name
+# given instead of the suite's type name, say) otherwise drops out silently
+# while the others run, and the run passes without the tests it was meant to
+# cover. Test functions in a filter, as in Suite/test(), aren't checked; a
+# bundle with no folder of the same name isn't checked either.
+test_filters_name_suites() {
+  local arg filter top bundle part missing=0
+  top="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+  for arg in "${args[@]+"${args[@]}"}"; do
+    case "$arg" in -only-testing:*) filter="${arg#-only-testing:}" ;; *) continue ;; esac
+    bundle="${filter%%/*}"
+    [ "$filter" != "$bundle" ] && [ -d "$top/$bundle" ] || continue
+    for part in $(printf '%s' "${filter#*/}" | tr '/' ' '); do
+      case "$part" in *"("*) continue ;; esac
+      if ! grep -rqE "(struct|class|enum|actor|extension)[[:space:]]+$part([^A-Za-z0-9_]|\$)" "$top/$bundle" --include='*.swift'; then
+        echo "==> -only-testing:$filter names $part, but no suite in $bundle has that name (a filter takes the suite's type name, not its file name); failing the run" >&2
+        missing=1
+      fi
+    done
+  done
+  return "$missing"
+}
+
+# Runs the command in ALFONSO_XCODEBUILD_AFTER_SLOT, if a caller set one, after
+# this run has taken its slot and before xcodebuild starts.
+#
+# Why: rest_queued_simulator shuts a waiting run's simulator down, and
+# we boot it again. A setting that lasts only while the simulator is
+# running is lost in that reboot. On 1 Dec 2026 run-suite.sh's software
+# keyboard phase disconnected the hardware keyboard, then waited here behind
+# two other builds, and every test in it found the keyboard connected again.
+# A command run at this point comes after the last shutdown this script makes,
+# so it can set up the simulator for the run. It runs without the
+# variable, so an xcodebuild it starts doesn't run it again.
+run_after_slot() {
+  local command="${ALFONSO_XCODEBUILD_AFTER_SLOT:-}"
+  # A warm build can reach launch while SpringBoard is still starting up.
+  # Wait for the simulator we stopped, even when no setup hook is needed.
+  if [ -n "$rested_simulator" ]; then
+    if ! xcrun simctl bootstatus "$rested_simulator" -b >/dev/null; then
+      echo "==> simulator $rested_simulator did not finish booting after the build slot wait" >&2
+      return 1
+    fi
+  fi
+  [ -n "$command" ] || return 0
+  if ! ALFONSO_XCODEBUILD_AFTER_SLOT='' /bin/bash -c "$command" >&2; then
+    echo "==> the command to run after taking a build slot failed: $command" >&2
+    return 1
+  fi
+}
+
+# Waiting runs take free slots in the order they arrived. Each run writes a
+# ticket named by its arrival time and its process id, and only the run with
+# the oldest live ticket may take a slot; the others keep waiting.
+#
+# Why: waiters look for a free slot every five seconds. Before tickets,
+# whichever looked first took it, so a run could wait behind runs that
+# arrived after it; with about ten workers sharing the two slots, a full
+# gate's last phase once waited over 30 minutes that way. A run started from a
+# checkout whose copy of this script predates tickets doesn't queue, so it can
+# still go first.
+queue="$root/queue"
+mkdir -p "$queue"
+ticket="$queue/$(/usr/bin/perl -MTime::HiRes=time -e 'printf "%017.6f", time').$$"
+
+# Whether this run's ticket is the oldest one whose run is still waiting.
+# A waiting run touches its ticket every five seconds, so a ticket untouched
+# for a minute, or one whose process is gone, belongs to a run that ended
+# while waiting (killed outright, say, with its process id perhaps reused
+# since); such tickets are deleted here. That is the only cleanup for them:
+# an exit trap here would let bash 3.2 turn an unbound-variable crash under
+# set -u into a passing exit (see scripts/check-fail-closed.py).
+first_in_line() {
+  local entry age now
+  now="$(date +%s)"
+  for entry in $(ls "$queue" 2>/dev/null | sort); do
+    age=$(( now - $(stat -f %m "$queue/$entry" 2>/dev/null || echo 0) ))
+    if [ "$queue/$entry" != "$ticket" ] && { owner_gone "${entry##*.}" || [ "$age" -gt 60 ]; }; then
+      rm -f "$queue/$entry"
+      continue
+    fi
+    [ "$queue/$entry" = "$ticket" ]
+    return
+  done
+  return 0
+}
+
+# Takes slot $1 if it is free, then runs the real xcodebuild; returns only if
+# another caller got there first.
+take() {
+  if mkdir "$1" 2>/dev/null; then
+    echo "$$" > "$1/pid"
+    rm -f "$ticket"
+    if ! run_after_slot; then
+      release_slot "$1"
+      exit 1
+    fi
+    unset ALFONSO_XCODEBUILD_AFTER_SLOT
+    if is_test_run; then
+      run_test_watched "$1"
+      exit $?
+    fi
+    exec /usr/bin/xcodebuild "${args[@]+"${args[@]}"}"
+  fi
+}
+
+args=("$@")
+# One part of a run whose tests are spread over several simulators
+# (scripts/run-suite.sh). It compiles nothing, so it needs no build slot.
+if [ -n "${ALFONSO_TEST_PART:-}" ]; then
+  run_test_watched ""
+  exit $?
+fi
+# Checked before waiting for a slot, so a misnamed suite costs no build.
+if is_test_run && ! test_filters_name_suites; then exit 1; fi
+# A build compiles on at most a third of the cores, so the two slots together
+# leave a third of the machine to the agents and modules that share it. On
+# 25 Nov 2026 two builds with their test runs pushed the load average past 100
+# on an 18-core machine. A caller that passes -jobs keeps its own value, and
+# commands that build nothing (-version, -list) are left as they are.
+builds=0
+has_jobs=0
+for arg in "${args[@]+"${args[@]}"}"; do
+  case "$arg" in
+    build|test|build-for-testing|archive|analyze) builds=1 ;;
+    -jobs) has_jobs=1 ;;
+  esac
+done
+if [ "$builds" = 1 ] && [ "$has_jobs" = 0 ]; then
+  cores="$(sysctl -n hw.ncpu 2>/dev/null || echo 12)"
+  jobs=$(( cores / 3 ))
+  [ "$jobs" -ge 4 ] || jobs=4
+  args+=(-jobs "$jobs")
+fi
+waited=0
+while :; do
+  now="$(date +%s)"
+  holders=""
+  touch "$ticket"
+  in_line=0
+  if first_in_line; then in_line=1; fi
+  for i in $(seq 1 "$SLOTS"); do
+    slot="$root/$i"
+    # Only the head of the queue may reclaim a slot. Otherwise a second
+    # waiter acting on an old pid can move the first waiter's new slot.
+    if [ "$in_line" = 1 ]; then take "$slot"; fi
+    pid="$(cat "$slot/pid" 2>/dev/null || true)"
+    if [ "$in_line" != 1 ]; then holders="$holders ${pid:-?}"; continue; fi
+    age=$(( now - $(stat -f %m "$slot" 2>/dev/null || echo "$now") ))
+    # Test output updates the watchdog's timestamp, not the slot directory.
+    # A cold build and a full suite together can exceed the stale limit.
+    if [ "$age" -gt "$STALE_SECONDS" ] && [ -n "$pid" ]; then
+      progress=$(stat -f %m "$root/.alive.$pid" 2>/dev/null || echo 0)
+      if [ $(( now - progress )) -le "$TEST_QUIET_SECONDS" ]; then age=0; fi
+    fi
+    # A slot is written in two steps, so a missing id is normal for a moment;
+    # one still missing after a minute is treated as abandoned.
+    if { [ -n "$pid" ] && owner_gone "$pid"; } \
+       || { [ -z "$pid" ] && [ "$age" -gt 60 ]; } \
+       || [ "$age" -gt "$STALE_SECONDS" ]; then
+      if [ "$age" -gt "$STALE_SECONDS" ] && [ -n "$pid" ] && ! owner_gone "$pid"; then
+        echo "==> build slot $i held by pid $pid for ${age}s; taking it over (that build keeps running)" >&2
+      fi
+      # Renaming is atomic, so when two callers find the same slot free, only
+      # one moves it aside and the other's rename fails; then only one of
+      # them can create the slot again.
+      if mv "$slot" "$root/.old.$$.$i" 2>/dev/null; then
+        rm -rf "$root/.old.$$.$i"
+      fi
+      take "$slot"
+      continue
+    fi
+    holders="$holders ${pid:-?}"
+  done
+  if [ "$waited" -eq 0 ]; then rest_queued_simulator; fi
+  if [ $(( waited % 60 )) -eq 0 ]; then
+    echo "==> waiting for one of $SLOTS build slots (held by pids:$holders)" >&2
+  fi
+  sleep 5
+  waited=$(( waited + 5 ))
+done

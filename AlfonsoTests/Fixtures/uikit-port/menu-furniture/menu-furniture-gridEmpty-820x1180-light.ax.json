@@ -1,0 +1,219 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14,
+        40
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Menu",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14,
+        92
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "All Fonsos",
+    "readingOrder" : 1,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14,
+        1056
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 2,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14,
+        1108
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Settings",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        92,
+        50.75
+      ],
+      [
+        73.5,
+        26.5
+      ]
+    ],
+    "label" : "Fonsos",
+    "readingOrder" : 4,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        179.5,
+        48
+      ],
+      [
+        55.5,
+        32
+      ]
+    ],
+    "label" : "All 0",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        241,
+        48
+      ],
+      [
+        112,
+        32
+      ]
+    ],
+    "label" : "Needs you 0",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        359,
+        48
+      ],
+      [
+        95.5,
+        32
+      ]
+    ],
+    "label" : "Working 0",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        460.5,
+        48
+      ],
+      [
+        63,
+        32
+      ]
+    ],
+    "label" : "Idle 0",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        712,
+        42
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Search Fonsos",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        756,
+        42
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Filter Fonsos",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        367.75,
+        120
+      ],
+      [
+        156.5,
+        20.5
+      ]
+    ],
+    "label" : "No matching Fonsos",
+    "readingOrder" : 11,
+    "traits" : 64
+  }
+]

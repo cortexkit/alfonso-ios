@@ -1,0 +1,93 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.50000000000006,
+        142.5
+      ],
+      [
+        14.5,
+        14.5
+      ]
+    ],
+    "label" : "Search",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        59.50000000000006,
+        140
+      ],
+      [
+        700.5,
+        19.5
+      ]
+    ],
+    "label" : "Search Fonsos",
+    "readingOrder" : 1,
+    "traits" : 0,
+    "value" : "No match"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        768,
+        141.5
+      ],
+      [
+        18,
+        17
+      ]
+    ],
+    "label" : "Clear search",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        187.5
+      ],
+      [
+        145,
+        18
+      ]
+    ],
+    "label" : "No matching Fonsos.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        357.5,
+        63.5
+      ],
+      [
+        105,
+        21
+      ]
+    ],
+    "label" : "Invite Fonsos",
+    "readingOrder" : 4,
+    "traits" : 65536
+  }
+]

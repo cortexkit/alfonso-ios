@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        95
+      ],
+      [
+        129,
+        66.66666666666666
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        161,
+        76
+      ],
+      [
+        144.33333333333331,
+        104.66666666666666
+      ]
+    ],
+    "label" : "Earlier version",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        185.33333333333331,
+        490.6666666666667
+      ],
+      [
+        28.666667938232422,
+        25.999999999999943
+      ]
+    ],
+    "label" : "clock.arrow.circlepath",
+    "readingOrder" : 2,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        53.33333333333334,
+        526.3333333333334
+      ],
+      [
+        295.33333333333326,
+        19.33333333333337
+      ]
+    ],
+    "label" : "This version isn't in the review anymore.",
+    "readingOrder" : 3,
+    "traits" : 64
+  }
+]

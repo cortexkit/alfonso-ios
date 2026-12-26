@@ -1,0 +1,1033 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14,
+        40
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Menu",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14,
+        92
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "All Fonsos",
+    "readingOrder" : 1,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        146
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 01",
+    "readingOrder" : 2,
+    "traits" : 9,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        203
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 02",
+    "readingOrder" : 3,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        260
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 03",
+    "readingOrder" : 4,
+    "traits" : 1,
+    "value" : "2 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        317
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 04",
+    "readingOrder" : 5,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        374
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 05",
+    "readingOrder" : 6,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        431
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 06",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        488
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 07",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "2 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        545
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 08",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        602
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 09",
+    "readingOrder" : 10,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        659
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 10",
+    "readingOrder" : 11,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        716
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 11",
+    "readingOrder" : 12,
+    "traits" : 1,
+    "value" : "2 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        773
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 12",
+    "readingOrder" : 13,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        830
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 13",
+    "readingOrder" : 14,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        887
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 14",
+    "readingOrder" : 15,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        944
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 15",
+    "readingOrder" : 16,
+    "traits" : 1,
+    "value" : "2 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1001
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 16",
+    "readingOrder" : 17,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1058
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 17",
+    "readingOrder" : 18,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1115
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 18",
+    "readingOrder" : 19,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1172
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 19",
+    "readingOrder" : 20,
+    "traits" : 1,
+    "value" : "2 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1229
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 20",
+    "readingOrder" : 21,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1286
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 21",
+    "readingOrder" : 22,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1343
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 22",
+    "readingOrder" : 23,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1400
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 23",
+    "readingOrder" : 24,
+    "traits" : 1,
+    "value" : "2 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1457
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 24",
+    "readingOrder" : 25,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1514
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 25",
+    "readingOrder" : 26,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1571
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 26",
+    "readingOrder" : 27,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1628
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 27",
+    "readingOrder" : 28,
+    "traits" : 1,
+    "value" : "2 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1685
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 28",
+    "readingOrder" : 29,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1742
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 29",
+    "readingOrder" : 30,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1799
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 30",
+    "readingOrder" : 31,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1856
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 31",
+    "readingOrder" : 32,
+    "traits" : 1,
+    "value" : "2 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1913
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 32",
+    "readingOrder" : 33,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        1970
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 33",
+    "readingOrder" : 34,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        2027
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 34",
+    "readingOrder" : 35,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        2084
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 35",
+    "readingOrder" : 36,
+    "traits" : 1,
+    "value" : "2 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        2141
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 36",
+    "readingOrder" : 37,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        2198
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 37",
+    "readingOrder" : 38,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        2255
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 38",
+    "readingOrder" : 39,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        2312
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 39",
+    "readingOrder" : 40,
+    "traits" : 1,
+    "value" : "2 waiting"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        2369
+      ],
+      [
+        52,
+        52
+      ]
+    ],
+    "label" : "Agent 40",
+    "readingOrder" : 41,
+    "traits" : 1,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14,
+        1056
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 42,
+    "traits" : 1,
+    "value" : "3"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14,
+        1108
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Settings",
+    "readingOrder" : 43,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        92,
+        50.75
+      ],
+      [
+        73.5,
+        26.5
+      ]
+    ],
+    "label" : "Fonsos",
+    "readingOrder" : 44,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        179.5,
+        48
+      ],
+      [
+        65,
+        32
+      ]
+    ],
+    "label" : "All 40",
+    "readingOrder" : 45,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        250.5,
+        48
+      ],
+      [
+        109.5,
+        32
+      ]
+    ],
+    "label" : "Needs you 1",
+    "readingOrder" : 46,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        366,
+        48
+      ],
+      [
+        96,
+        32
+      ]
+    ],
+    "label" : "Working 4",
+    "readingOrder" : 47,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        468,
+        48
+      ],
+      [
+        72.5,
+        32
+      ]
+    ],
+    "label" : "Idle 36",
+    "readingOrder" : 48,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        712,
+        42
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Search Fonsos",
+    "readingOrder" : 49,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        756,
+        42
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Filter Fonsos",
+    "readingOrder" : 50,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        92,
+        96
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Agent 01, Working, 1 waiting, The first layout is ready. I’m checking the smaller window next.",
+    "readingOrder" : 51,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        453,
+        96
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Agent 04, Working, Waiting on your answer before I update the shared notes.",
+    "readingOrder" : 52,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        92,
+        256
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Agent 07, Working, Comparing the two drafts. The shorter one keeps the important details.",
+    "readingOrder" : 53,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        453,
+        256
+      ],
+      [
+        347,
+        146
+      ]
+    ],
+    "label" : "Agent 10, Working, The review is complete. The next step can start when you’re ready.",
+    "readingOrder" : 54,
+    "traits" : 1
+  }
+]

@@ -1,0 +1,272 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        67,
+        19.5
+      ]
+    ],
+    "label" : "ALF asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        100
+      ],
+      [
+        56.5,
+        14.5
+      ]
+    ],
+    "label" : "On Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        154.5
+      ],
+      [
+        282,
+        27.5
+      ]
+    ],
+    "label" : "ALF wants to use TextEdit.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        195
+      ],
+      [
+        79.5,
+        18
+      ]
+    ],
+    "label" : "TextEdit",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        225.28000000000003
+      ],
+      [
+        97,
+        14.5
+      ]
+    ],
+    "label" : "From Cerebellum",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        251.78000000000003
+      ],
+      [
+        279.5,
+        18
+      ]
+    ],
+    "label" : "Answer within 1 min to continue now",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.95,
+        276.22
+      ],
+      [
+        118.99999999999999,
+        14.5
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        330.72
+      ],
+      [
+        104,
+        14.5
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        353.22
+      ],
+      [
+        784,
+        47.5
+      ]
+    ],
+    "label" : "Use TextEdit for 30 minutes",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        408.72
+      ],
+      [
+        784,
+        47.5
+      ]
+    ],
+    "label" : "Always allow TextEdit",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        464.22
+      ],
+      [
+        784,
+        47.5
+      ]
+    ],
+    "label" : "Don't allow",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        519.72
+      ],
+      [
+        177,
+        14.5
+      ]
+    ],
+    "label" : "If you don't answer: Don't allow",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        556.22
+      ],
+      [
+        776,
+        26
+      ]
+    ],
+    "label" : "Danger zone",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        590.22
+      ],
+      [
+        282.5,
+        14.5
+      ]
+    ],
+    "label" : "These allow much more than this request asks for.",
+    "readingOrder" : 14,
+    "traits" : 64
+  }
+]

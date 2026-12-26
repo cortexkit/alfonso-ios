@@ -1,0 +1,164 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        98,
+        19.5
+      ]
+    ],
+    "label" : "A Fonso asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        118
+      ],
+      [
+        135.5,
+        27.5
+      ]
+    ],
+    "label" : "Release plan",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        736.5,
+        157.5
+      ],
+      [
+        47.5,
+        14.5
+      ]
+    ],
+    "label" : "20784d",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        212
+      ],
+      [
+        71,
+        14.5
+      ]
+    ],
+    "label" : "OUTCOME",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        33.5,
+        248.88671875
+      ],
+      [
+        101,
+        19.5
+      ]
+    ],
+    "label" : "Answered",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        278.38671875
+      ],
+      [
+        152.5,
+        14.5
+      ]
+    ],
+    "label" : "Which platforms ship first?",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        295.88671875
+      ],
+      [
+        332.5,
+        18
+      ]
+    ],
+    "label" : "A, B. Your answer: “Only the internal beta group”",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        323.88671875
+      ],
+      [
+        134,
+        14.5
+      ]
+    ],
+    "label" : "Delivering to the Fonso.",
+    "readingOrder" : 8,
+    "traits" : 64
+  }
+]

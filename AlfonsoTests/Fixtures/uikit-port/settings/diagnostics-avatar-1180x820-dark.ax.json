@@ -1,0 +1,345 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        543,
+        47.75
+      ],
+      [
+        94,
+        20.5
+      ]
+    ],
+    "label" : "Diagnostics",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        -4.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Show last connection timing",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        47.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Test current direct connection",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        99.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "No message sent on this launch.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        222
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "No attachment has been refused.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        332
+      ],
+      [
+        1140,
+        60.5
+      ]
+    ],
+    "label" : "1 malformed avatar(s) · newest fixture\nunsupported fixture",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        392.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "3D robots",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        502.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "No dictation failures recorded.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        554.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Clear",
+    "readingOrder" : 9,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        664.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Treat unstamped replies as rich",
+    "readingOrder" : 10,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        787
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "No device token stored — this device is not enrolled.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        151.5
+      ],
+      [
+        1140,
+        30
+      ]
+    ],
+    "label" : "Phases of the most recent connection, slowest first. Reconnect on the network you want to measure, then read this.",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        181.5
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Attachments",
+    "readingOrder" : 13,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        291.5
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Avatar rendering",
+    "readingOrder" : 14,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        462
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Dictation failures",
+    "readingOrder" : 15,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        624
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Rich UI (debug)",
+    "readingOrder" : 16,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        716.5
+      ],
+      [
+        1140,
+        30
+      ]
+    ],
+    "label" : "Draws assistant replies without a runner stamp as rich rows with an unknown network. Debug builds only.",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        746.5
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Account",
+    "readingOrder" : 18,
+    "traits" : 65600
+  }
+]

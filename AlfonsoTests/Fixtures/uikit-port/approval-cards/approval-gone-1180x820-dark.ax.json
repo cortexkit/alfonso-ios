@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        448.75,
+        382
+      ],
+      [
+        282.5,
+        92.75
+      ]
+    ],
+    "label" : "This approval isn't available",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        338.25,
+        477.75
+      ],
+      [
+        503.5,
+        18
+      ]
+    ],
+    "label" : "Studio no longer has it. It may have been answered, withdrawn or expired.",
+    "readingOrder" : 2,
+    "traits" : 64
+  }
+]

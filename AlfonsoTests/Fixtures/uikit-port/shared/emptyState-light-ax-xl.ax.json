@@ -1,0 +1,20 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        53,
+        74
+      ],
+      [
+        296,
+        86
+      ]
+    ],
+    "label" : "No agents to share with yet.",
+    "readingOrder" : 0,
+    "traits" : 64
+  }
+]

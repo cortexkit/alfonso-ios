@@ -1,0 +1,96 @@
+import Observation
+import UIKit
+
+/// The setup flow owns its stack independently of the home navigator.
+final class PairingFlowController: UINavigationController {
+    enum Route: Equatable { case welcome, signIn, approvalWait, pairComputer, paired, revoked }
+
+    private let model: PairingFlowModel
+    private let environment: AppEnvironment
+    private var sceneState: UIScene.ActivationState
+    #if DEBUG
+    private let fixtureComputers: PairingComputerList.Fixture?
+    #endif
+    private(set) var route: Route?
+
+    init(model: PairingFlowModel, environment: AppEnvironment, sceneState: UIScene.ActivationState,
+         fixtureComputers: PairingComputerList.Fixture? = nil) {
+        self.model = model
+        self.environment = environment
+        self.sceneState = sceneState
+        #if DEBUG
+        self.fixtureComputers = fixtureComputers
+        #endif
+        super.init(nibName: nil, bundle: nil)
+        environment.loginModel?.useMethodChooserForFirstUse()
+        refresh()
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = PaperPalette.paper
+        interactivePopGestureRecognizer?.delegate = EdgeSwipeBackDelegate.shared
+        interactiveContentPopGestureRecognizer?.delegate = EdgeSwipeBackDelegate.shared
+    }
+
+    func setSceneState(_ state: UIScene.ActivationState) {
+        sceneState = state
+        (viewControllers.first as? JoiningApprovalScreen)?.setSceneActive(state == .foregroundActive)
+    }
+
+    private func refresh() {
+        let next: Route = withObservationTracking {
+            switch model.state {
+            case .welcome: .welcome
+            case .signIn: environment.loginModel?.showsApprovalWait == true ? .approvalWait : .signIn
+            case .pairComputer: .pairComputer
+            case .paired: .paired
+            case .revoked: .revoked
+            }
+        } onChange: { [weak self] in
+            Task { @MainActor [weak self] in self?.refresh() }
+        }
+        guard next != route else { return }
+        route = next
+        let page: UIViewController
+        switch next {
+        case .welcome: page = PairingWelcomeController(model: model)
+        case .signIn: page = PairingSignInController(model: model, login: environment.loginModel, removals: environment.deletionGate)
+        case .approvalWait:
+            guard let login = environment.loginModel else { return }
+            let screen = JoiningApprovalScreen(login: login, accountRecovery: .gear)
+            screen.navigationItem.title = "Add this phone"
+            screen.setSceneActive(sceneState == .foregroundActive)
+            page = screen
+        case .pairComputer:
+            #if DEBUG
+            page = PairComputerController(model: model, environment: environment, fixtureComputers: fixtureComputers)
+            #else
+            page = PairComputerController(model: model, environment: environment)
+            #endif
+        case .paired: page = PairingPairedController(model: model)
+        case .revoked: page = PairingRevokedController(model: model)
+        }
+        // UIKit can forward the full-screen scanner to the root, which also owns other sheets.
+        if let scanner = (topViewController as? PairComputerController)?.pairingScanner,
+           let presenter = scanner.presentingViewController {
+            presenter.dismiss(animated: false)
+        } else if presentedViewController?.presentingViewController === self {
+            dismiss(animated: false)
+        } else if let topViewController,
+                  topViewController.presentedViewController?.presentingViewController === topViewController {
+            topViewController.dismiss(animated: false)
+        }
+        setNavigationBarHidden(next != .approvalWait, animated: false)
+        setViewControllers([page], animated: false)
+    }
+}
+
+extension UINavigationController {
+    func canOpenPairingRoute(from page: UIViewController) -> Bool {
+        topViewController === page && page.viewIfLoaded?.window != nil && !isBeingDismissed
+            && transitionCoordinator == nil && presentedViewController == nil && page.presentedViewController == nil
+    }
+}

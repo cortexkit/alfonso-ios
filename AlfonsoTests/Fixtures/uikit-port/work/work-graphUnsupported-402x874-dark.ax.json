@@ -1,0 +1,75 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        187.33333333333334,
+        453.3333333333333
+      ],
+      [
+        27.33333396911621,
+        22.33333396911621
+      ]
+    ],
+    "label" : "point.3.connected.trianglepath.dotted",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        53.83333333333334,
+        485.1666666666667
+      ],
+      [
+        294.33333333333326,
+        19.333333333333314
+      ]
+    ],
+    "label" : "Studio doesn't show how runs went yet.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "BackButton",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        62
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        139.33333333333331,
+        73.66666666666666
+      ],
+      [
+        123,
+        20.66666666666667
+      ]
+    ],
+    "label" : "Harbour survey",
+    "readingOrder" : 3,
+    "traits" : 65536
+  }
+]

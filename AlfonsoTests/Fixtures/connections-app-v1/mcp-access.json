@@ -1,0 +1,59 @@
+{
+  "list": {
+    "reply": {
+      "body": {
+        "result": {
+          "plugins": [
+            {
+              "package": "@local/plugin-teamdocs",
+              "state": "none",
+              "tag": "plugin:local.teamdocs/v1",
+              "title": "Team docs"
+            }
+          ]
+        }
+      },
+      "type": "Response"
+    },
+    "request": {
+      "method": "plugin_access.list",
+      "params": {
+        "agent_id": "not-picked"
+      }
+    }
+  },
+  "plugin_access_changed": [
+    {
+      "body": {
+        "agent_id": "fixture-agent",
+        "cause": "granted",
+        "grant_instance": "<grant-instance>",
+        "package": "@local/plugin-teamdocs",
+        "state": "granted",
+        "summary": "Provides tools from an MCP server added by the operator.",
+        "title": "Team docs"
+      },
+      "headers": {
+        "agent": "fixture-agent",
+        "package": "@local/plugin-teamdocs"
+      },
+      "version": 1
+    },
+    {
+      "body": {
+        "agent_id": "fixture-agent",
+        "cause": "revoked",
+        "grant_instance": "<grant-instance>",
+        "package": "@local/plugin-teamdocs",
+        "state": "none",
+        "summary": "Provides tools from an MCP server added by the operator.",
+        "title": "Team docs"
+      },
+      "headers": {
+        "agent": "fixture-agent",
+        "package": "@local/plugin-teamdocs"
+      },
+      "version": 1
+    }
+  ]
+}

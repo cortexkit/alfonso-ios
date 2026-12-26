@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        124.55136513710022,
+        77.83333333333333
+      ],
+      [
+        152.89726972579956,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Sign in to CortexKit",
+    "readingOrder" : 0,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        140
+      ],
+      [
+        370,
+        109.33333333333334
+      ]
+    ],
+    "label" : "This phone: Robin's phone",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        269.33333333333337
+      ],
+      [
+        370,
+        67
+      ]
+    ],
+    "label" : "Sign in with email",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        346.3333333333333
+      ],
+      [
+        335,
+        65.33333333333331
+      ]
+    ],
+    "label" : "New to CortexKit? Your first sign-in creates an account.",
+    "readingOrder" : 3,
+    "traits" : 64
+  }
+]

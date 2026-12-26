@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        324,
+        499.5
+      ],
+      [
+        261.5,
+        19.5
+      ]
+    ],
+    "label" : "Open this address in your browser?",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        324,
+        535
+      ],
+      [
+        106.5,
+        20.5
+      ]
+    ],
+    "label" : "example.com",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        324,
+        561.5
+      ],
+      [
+        329.5,
+        16
+      ]
+    ],
+    "label" : "https://example.com/harbour?report=latest",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        324,
+        593.5
+      ],
+      [
+        416,
+        14.5
+      ]
+    ],
+    "label" : "The page asked to open it. Your browser opens it with your usual sign-ins.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        324,
+        628
+      ],
+      [
+        260,
+        78
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        596,
+        628
+      ],
+      [
+        260,
+        78
+      ]
+    ],
+    "label" : "Open",
+    "readingOrder" : 5,
+    "traits" : 1
+  }
+]

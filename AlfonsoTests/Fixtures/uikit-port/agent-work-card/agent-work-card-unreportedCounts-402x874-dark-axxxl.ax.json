@@ -1,0 +1,489 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22.00000000000003,
+        91
+      ],
+      [
+        46,
+        46
+      ]
+    ],
+    "label" : "Mason",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        80,
+        96.83333333333333
+      ],
+      [
+        41.33333333333333,
+        15.666666666666671
+      ]
+    ],
+    "label" : "Mason",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        81.00000000000003,
+        119.66666666666666
+      ],
+      [
+        8.333333969116211,
+        8.000000000000014
+      ]
+    ],
+    "label" : "Selected",
+    "readingOrder" : 2,
+    "traits" : 12
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        94.33333333333333,
+        116.5
+      ],
+      [
+        53.66666666666667,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Delivered",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        332,
+        90
+      ],
+      [
+        48,
+        47.66667175292969
+      ]
+    ],
+    "label" : "8.5, SCORE",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        159.66666666666666
+      ],
+      [
+        226,
+        25.333333333333343
+      ]
+    ],
+    "label" : "Review the sync history",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        207
+      ],
+      [
+        358,
+        42.66667175292969
+      ]
+    ],
+    "label" : "Open transcript",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        271.715576171875
+      ],
+      [
+        40.33333333333333,
+        14.333333333333371
+      ]
+    ],
+    "label" : "BRIEF",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        308.04890950520837
+      ],
+      [
+        293.66666666666663,
+        107.66666666666663
+      ]
+    ],
+    "label" : "Check how the sync history presents work.\n\nRead the running entry.\nInspect the model fields.\nCheck the usage rows.\nOpen the transcript.\nReview the summary.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22.00000000000003,
+        437.66666666666663
+      ],
+      [
+        55.66666666666666,
+        17
+      ]
+    ],
+    "label" : "Show all",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        476.715576171875
+      ],
+      [
+        49.66666666666666,
+        14.333333333333314
+      ]
+    ],
+    "label" : "MODEL",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        512.0488891601562
+      ],
+      [
+        330,
+        17
+      ]
+    ],
+    "label" : "Provider, OpenAI",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        552.0488891601562
+      ],
+      [
+        330,
+        17
+      ]
+    ],
+    "label" : "Model, GPT-6.1 Sol",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        592.0488891601562
+      ],
+      [
+        330,
+        17
+      ]
+    ],
+    "label" : "Variant, high",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        642.0489095052084
+      ],
+      [
+        187,
+        14.333333333333371
+      ]
+    ],
+    "label" : "TOKENS · WHOLE SESSION",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        677.3822631835938
+      ],
+      [
+        330,
+        17
+      ]
+    ],
+    "label" : "New input, Not reported",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        717.3822631835938
+      ],
+      [
+        330,
+        17
+      ]
+    ],
+    "label" : "Read from cache, Not reported",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        757.3822631835938
+      ],
+      [
+        330,
+        17
+      ]
+    ],
+    "label" : "Written to cache, Not reported",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        797.3822631835938
+      ],
+      [
+        330,
+        17
+      ]
+    ],
+    "label" : "Output, Not reported",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        837.3822631835938
+      ],
+      [
+        330,
+        17
+      ]
+    ],
+    "label" : "Of which reasoning, Not reported",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        877.3822631835938
+      ],
+      [
+        330,
+        17
+      ]
+    ],
+    "label" : "Steps, Not reported",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        927.3822428385417
+      ],
+      [
+        34.33333333333333,
+        14.333333333333371
+      ]
+    ],
+    "label" : "TIME",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        962.715576171875
+      ],
+      [
+        330,
+        17
+      ]
+    ],
+    "label" : "Started, Nov 11 13:00",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        1002.715576171875
+      ],
+      [
+        330,
+        17
+      ]
+    ],
+    "label" : "Finished, Nov 11 14:10",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        1042.715576171875
+      ],
+      [
+        330,
+        17
+      ]
+    ],
+    "label" : "Ran for, 1h 10m",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        1092.715576171875
+      ],
+      [
+        81.66666666666666,
+        13.333333333333258
+      ]
+    ],
+    "label" : "wi_work_card",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        163,
+        57
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 26,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

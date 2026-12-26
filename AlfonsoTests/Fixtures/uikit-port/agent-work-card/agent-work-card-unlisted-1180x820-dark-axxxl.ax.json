@@ -1,0 +1,39 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        509.25,
+        397.75
+      ],
+      [
+        161.5,
+        14.5
+      ]
+    ],
+    "label" : "This work is no longer listed.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        552,
+        37
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 1,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        73.66666666666667
+      ],
+      [
+        115,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Build report.md",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        94
+      ],
+      [
+        76,
+        14.333333333333329
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        138.33333333333331
+      ],
+      [
+        113.46228051185608,
+        20.287109375
+      ]
+    ],
+    "label" : "Update rollout",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        164.62044270833331
+      ],
+      [
+        343.29541015625,
+        40.66666666666666
+      ]
+    ],
+    "label" : "The public key list names which key can sign each update.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Copy diagram code"
+    ],
+    "frame" : [
+      [
+        36,
+        211.28710937499997
+      ],
+      [
+        330,
+        243.62000000000003
+      ]
+    ],
+    "label" : "Mermaid diagram, signs list, checks list, uses listed key, Private root key, Public key list, Device, Root public key, Service update",
+    "readingOrder" : 5,
+    "traits" : 5
+  },
+  {
+    "customActions" : [
+      "Copy diagram code"
+    ],
+    "frame" : [
+      [
+        29.985000000000014,
+        460.90710937499995
+      ],
+      [
+        342.03,
+        275.74999999999994
+      ]
+    ],
+    "label" : "Mermaid diagram, Sign key list 2, Check for updates, List 2 and update, Check list with root key, Check update with listed key, Model key only, You, You, Services, Services, Device, Device",
+    "readingOrder" : 6,
+    "traits" : 5
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        742.6571093749999
+      ],
+      [
+        8,
+        20.33333333333337
+      ]
+    ],
+    "label" : "•",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        742.6571093749999
+      ],
+      [
+        138.7890625,
+        20.287109375
+      ]
+    ],
+    "label" : "Check the key list.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        765.9904427083334
+      ],
+      [
+        8,
+        20.33333333333337
+      ]
+    ],
+    "label" : "•",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        765.9904427083334
+      ],
+      [
+        135.00390625,
+        20.287109375
+      ]
+    ],
+    "label" : "Verify the update.",
+    "readingOrder" : 10,
+    "traits" : 64
+  }
+]

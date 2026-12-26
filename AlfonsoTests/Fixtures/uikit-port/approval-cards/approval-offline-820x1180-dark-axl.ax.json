@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        222,
+        467
+      ],
+      [
+        376,
+        164
+      ]
+    ],
+    "label" : "Can't reach Studio",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        113.25,
+        634
+      ],
+      [
+        593.5,
+        86
+      ]
+    ],
+    "label" : "This approval opens as soon as Studio answers again.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        334,
+        740
+      ],
+      [
+        152,
+        53
+      ]
+    ],
+    "label" : "Try now",
+    "readingOrder" : 3,
+    "traits" : 1
+  }
+]

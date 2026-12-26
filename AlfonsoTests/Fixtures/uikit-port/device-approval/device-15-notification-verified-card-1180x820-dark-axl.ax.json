@@ -1,0 +1,236 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        56
+      ],
+      [
+        295.5,
+        48
+      ]
+    ],
+    "label" : "Security request",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1126,
+        61
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        140
+      ],
+      [
+        284.5,
+        19.5
+      ]
+    ],
+    "label" : "A computer wants to join your account",
+    "readingOrder" : 2,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        171.5
+      ],
+      [
+        200,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Office computer”",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        204.3564453125
+      ],
+      [
+        41.5,
+        14.5
+      ]
+    ],
+    "label" : "Sign-in",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        201.5
+      ],
+      [
+        37,
+        18
+      ]
+    ],
+    "label" : "Email",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        226.3564453125
+      ],
+      [
+        48.5,
+        14.5
+      ]
+    ],
+    "label" : "Platform",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        223.5
+      ],
+      [
+        36.5,
+        18
+      ]
+    ],
+    "label" : "Linux",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        248.3564453125
+      ],
+      [
+        35.5,
+        14.5
+      ]
+    ],
+    "label" : "Asked",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.5,
+        245.5
+      ],
+      [
+        41,
+        18
+      ]
+    ],
+    "label" : "04:35",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        275.5
+      ],
+      [
+        354.17,
+        18.5
+      ]
+    ],
+    "label" : "Joins on Wednesday at 03:47 unless cancelled",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        308
+      ],
+      [
+        138.5,
+        38
+      ]
+    ],
+    "label" : "Cancel request",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        182.5,
+        308
+      ],
+      [
+        91,
+        38
+      ]
+    ],
+    "label" : "Approve",
+    "readingOrder" : 12,
+    "traits" : 1
+  }
+]

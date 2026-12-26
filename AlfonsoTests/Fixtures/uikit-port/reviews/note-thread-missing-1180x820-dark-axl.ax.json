@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        46
+      ],
+      [
+        129,
+        67
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        161,
+        53
+      ],
+      [
+        95.5,
+        53
+      ]
+    ],
+    "label" : "Note",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        466.5,
+        159
+      ],
+      [
+        247,
+        19.5
+      ]
+    ],
+    "label" : "This note isn't on Studio anymore.",
+    "readingOrder" : 2,
+    "traits" : 64
+  }
+]

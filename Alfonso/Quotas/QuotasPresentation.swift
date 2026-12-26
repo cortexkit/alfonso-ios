@@ -1,0 +1,317 @@
+import Foundation
+
+/// How the Quotas page groups and words insula's readings, kept apart from the
+/// views so it can be checked without drawing them.
+enum QuotasPresentation {
+    /// How much room a limit, an account or a provider has left.
+    enum Tone: Int, Comparable, Equatable, Sendable {
+        case plenty
+        /// 80% or more used.
+        case tight
+        /// All of it used.
+        case usedUp
+        /// No reading to judge.
+        case unknown
+
+        static func < (lhs: Tone, rhs: Tone) -> Bool { lhs.severity < rhs.severity }
+
+        /// Used up is the most pressing, then tight, then a missing reading.
+        private var severity: Int {
+            switch self {
+            case .plenty: 0
+            case .unknown: 1
+            case .tight: 2
+            case .usedUp: 3
+            }
+        }
+    }
+
+    static func tone(usedPercent: Double) -> Tone {
+        if usedPercent >= 100 { return .usedUp }
+        if usedPercent >= 80 { return .tight }
+        return .plenty
+    }
+
+    /// One provider's accounts, in the order insula served them.
+    struct ProviderGroup: Equatable, Identifiable {
+        let provider: String
+        let entries: [QuotaEntry]
+        var id: String { provider }
+    }
+
+    /// The providers to show, in the order insula served them. Two kinds of
+    /// account have nothing to say and are left out, as `ck quota` leaves them
+    /// out: one whose credential isn't set up (`credential_absent`), and one
+    /// whose sign-in works but whose plan has no quota to report
+    /// (`no_quota_reported`, such as JetBrains or Cline Pass). A provider left
+    /// with no account goes too. A sign-in that needs doing again
+    /// (`credential_rejected`, `credential_unusable`) stays, so the person sees
+    /// it.
+    static func groups(_ entries: [QuotaEntry]) -> [ProviderGroup] {
+        var order: [String] = []
+        var byProvider: [String: [QuotaEntry]] = [:]
+        for entry in entries where shows(entry) {
+            if byProvider[entry.provider] == nil { order.append(entry.provider) }
+            byProvider[entry.provider, default: []].append(entry)
+        }
+        return order.map { ProviderGroup(provider: $0, entries: byProvider[$0] ?? []) }
+    }
+
+    private static let hiddenErrorClasses: Set<String> = ["credential_absent", "no_quota_reported"]
+
+    static func shows(_ entry: QuotaEntry) -> Bool {
+        !hiddenErrorClasses.contains(entry.errorClass ?? "")
+    }
+
+    /// "claude-console" reads "Claude Console", "kimi-for-coding" reads
+    /// "Kimi For Coding", as `ck quota` names them.
+    static func providerName(_ provider: String) -> String {
+        provider.split(separator: "-").map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
+    }
+
+    /// The account's name: its email, else its organisation, else its vault
+    /// id, shortened to its first eight characters when it's a UUID, as
+    /// `ck quota` shows it. Nil for an account insula names by none of these,
+    /// such as one read by an API key; the provider's own name stands for it
+    /// then.
+    static func accountName(_ entry: QuotaEntry) -> String? {
+        for candidate in [entry.email, entry.organisation] {
+            if let name = candidate?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty { return name }
+        }
+        guard let account = entry.account?.trimmingCharacters(in: .whitespacesAndNewlines), !account.isEmpty
+        else { return nil }
+        return UUID(uuidString: account) == nil ? account : String(account.prefix(8))
+    }
+
+    static func personLines(in group: ProviderGroup) -> [String?] {
+        let names = group.entries.map { accountName($0)?.folding(options: .caseInsensitive, locale: nil) }
+        let counts = names.compactMap { $0 }.reduce(into: [String: Int]()) { $0[$1, default: 0] += 1 }
+        return zip(group.entries, names).map { entry, name in
+            guard let name, counts[name, default: 0] > 1 else { return nil }
+            return entry.personId.map { "Person ID: \($0)" } ?? "Person not known yet"
+        }
+    }
+
+    static func computerLines(in group: ProviderGroup, computerIDs: [String], names: [String: String]) -> [String?] {
+        struct Label: Hashable {
+            let name: String
+            let person: String?
+        }
+        let labels = zip(group.entries, personLines(in: group)).map { entry, person in
+            Label(name: (accountName(entry) ?? providerName(entry.provider)).folding(options: .caseInsensitive, locale: nil),
+                  person: person)
+        }
+        var sources: [Label: Set<String>] = [:]
+        for (label, id) in zip(labels, computerIDs) { sources[label, default: []].insert(id) }
+        return zip(labels, computerIDs).map { label, id in
+            guard (sources[label]?.count ?? 0) > 1, let name = names[id] else { return nil }
+            return "On \(name)"
+        }
+    }
+
+    /// A limit's name: the provider's own for a named window, else its length.
+    static func windowName(_ window: QuotaWindow) -> String {
+        if let title = window.title?.trimmingCharacters(in: .whitespacesAndNewlines), !title.isEmpty { return title }
+        switch window.windowKind {
+        case "five_hour": return "5 hours"
+        case "daily": return "Day"
+        case "weekly": return "Week"
+        case "monthly": return "Month"
+        default: break
+        }
+        guard let minutes = window.windowMinutes, minutes > 0 else { return "Limit" }
+        switch minutes {
+        case 1_440: return "Day"
+        case 10_080: return "Week"
+        default:
+            if minutes % 1_440 == 0 { return "\(minutes / 1_440) days" }
+            if minutes % 60 == 0 { return "\(minutes / 60) hours" }
+            return "\(minutes) minutes"
+        }
+    }
+
+    /// The worst tone among an account's limits, as `ck quota` colours its
+    /// dot. An account with no limit reading, including a credit-only one, is
+    /// unknown.
+    static func tone(of entry: QuotaEntry) -> Tone {
+        entry.windows.map { tone(usedPercent: $0.usedPercent) }.max() ?? .unknown
+    }
+
+    /// The name `ck quota` groups a limit under when it sums accounts: its
+    /// length ("week", "day", "5h", "3d"), else its slot, and a named
+    /// window's own title. Two limits of the same length share a group even
+    /// when the page words them differently.
+    static func capacityKey(_ window: QuotaWindow) -> String {
+        if window.id.hasPrefix("extra:") { return window.title ?? window.id }
+        guard let minutes = window.windowMinutes, minutes > 0 else { return window.id }
+        if minutes == 10_080 { return "week" }
+        if minutes == 1_440 { return "day" }
+        if minutes % 1_440 == 0 { return "\(minutes / 1_440)d" }
+        if minutes % 60 == 0 { return "\(minutes / 60)h" }
+        return "\(minutes)m"
+    }
+
+    /// The same limit summed across a provider's accounts, as `ck quota`'s
+    /// capacity line does: "Week · 2.2 of 5 left".
+    struct Pooled: Equatable, Identifiable {
+        let name: String
+        /// How many accounts carry this limit.
+        let accounts: Int
+        /// The accounts' used fractions added up, each capped at one.
+        let used: Double
+        /// Each account's used fraction for the segmented bar, most used first,
+        /// so the bar reads from the used-up accounts on its left to the
+        /// freest on its right. The segments name no account, so their order
+        /// is free to follow the amounts.
+        let segments: [Double]
+
+        var id: String { name }
+        var left: Double { max(0, Double(accounts) - used) }
+        var leftFraction: Double { accounts == 0 ? 0 : left / Double(accounts) }
+        var tone: Tone {
+            if left <= 0 { return .usedUp }
+            return leftFraction <= 0.25 ? .tight : .plenty
+        }
+    }
+
+    /// Each limit two or more of the provider's accounts report, in the
+    /// order it first appears, by `ck quota`'s rule: grouped by
+    /// `capacityKey`, each account counting its fraction used capped at one
+    /// (the larger, when it has two limits in one group), and only the
+    /// accounts that report the limit counted. A stale account counts with
+    /// its last good reading, as there.
+    static func pooled(_ group: ProviderGroup) -> [Pooled] {
+        var order: [String] = []
+        var names: [String: String] = [:]
+        var fractions: [String: [Double]] = [:]
+        for entry in group.entries {
+            var mine: [String: Double] = [:]
+            var mineOrder: [String] = []
+            for window in entry.windows {
+                let key = capacityKey(window)
+                let fraction = min(1, max(0, window.usedPercent / 100))
+                if let held = mine[key] {
+                    mine[key] = max(held, fraction)
+                } else {
+                    mine[key] = fraction
+                    mineOrder.append(key)
+                }
+                if names[key] == nil {
+                    names[key] = windowName(window)
+                    order.append(key)
+                }
+            }
+            for key in mineOrder { fractions[key, default: []].append(mine[key] ?? 0) }
+        }
+        return order.compactMap { key in
+            guard let values = fractions[key], values.count >= 2 else { return nil }
+            return Pooled(name: names[key] ?? key, accounts: values.count, used: values.reduce(0, +),
+                          segments: values.sorted(by: >))
+        }
+    }
+
+    /// The provider's tightest shared limit, for its tile at the top of the
+    /// page; when no limit is shared, including a provider with one account,
+    /// its most used limit. Nil for a provider with credit only, or with only
+    /// pools the provider doesn't measure: those have no percentage to show.
+    static func headline(_ group: ProviderGroup) -> Pooled? {
+        let shared = pooled(group)
+        if let tightest = shared.min(by: { $0.leftFraction < $1.leftFraction }) { return tightest }
+        let single = group.entries.flatMap(\.windows).max(by: { $0.usedPercent < $1.usedPercent })
+        return single.map {
+            let used = min(1, max(0, $0.usedPercent / 100))
+            return Pooled(name: windowName($0), accounts: 1, used: used, segments: [used])
+        }
+    }
+
+    /// How an unmetered pool is charged, in words: "Quota unknown" when the
+    /// plan includes it, else "Pay as you go". A charge the phone doesn't know
+    /// yet reads as pay as you go, the cautious side.
+    static func charge(_ pool: QuotaUnmeteredPool) -> String {
+        pool.isIncluded ? "Quota unknown" : "Pay as you go"
+    }
+
+    /// An unmetered pool's name: the provider's title, or nil when it sent
+    /// none, so the row shows only how the pool is charged.
+    static func poolTitle(_ pool: QuotaUnmeteredPool) -> String? {
+        guard let title = pool.title?.trimmingCharacters(in: .whitespacesAndNewlines), !title.isEmpty else { return nil }
+        return title
+    }
+
+    /// What the provider's tile says when it has no limit to show and its
+    /// accounts' only readings are pools the provider doesn't measure:
+    /// "Pay as you go" when every such pool is charged per request, else
+    /// "Quota unknown". Nil when any account reports a limit or a credit
+    /// pool, or no account reports an unmetered pool; the tile then shows
+    /// those as before.
+    static func unmeteredHeadline(_ group: ProviderGroup) -> String? {
+        let entries = group.entries
+        guard entries.allSatisfy({ $0.windows.isEmpty && $0.pools.isEmpty }) else { return nil }
+        let pools = entries.flatMap(\.unmeteredPools)
+        guard !pools.isEmpty else { return nil }
+        return pools.contains(where: \.isIncluded) ? "Quota unknown" : "Pay as you go"
+    }
+
+    /// "in 4d 15h", "in 3h 53m", "in 7m", "in under a minute". Nil when the
+    /// time has passed: the next reading will show the new window.
+    static func countdown(to date: Date, now: Date) -> String? {
+        let seconds = date.timeIntervalSince(now)
+        guard seconds > 0 else { return nil }
+        let minutes = Int(seconds / 60)
+        if minutes < 1 { return "in under a minute" }
+        if minutes < 60 { return "in \(minutes)m" }
+        let hours = minutes / 60
+        if hours < 24 { return minutes % 60 == 0 ? "in \(hours)h" : "in \(hours)h \(minutes % 60)m" }
+        return hours % 24 == 0 ? "in \(hours / 24)d" : "in \(hours / 24)d \(hours % 24)h"
+    }
+
+    /// "5 min ago", "2 h ago", for how old a reading is.
+    static func age(of date: Date, now: Date) -> String {
+        let minutes = max(0, Int(now.timeIntervalSince(date) / 60))
+        if minutes < 1 { return "just now" }
+        if minutes < 60 { return "\(minutes) min ago" }
+        let hours = minutes / 60
+        if hours < 24 { return "\(hours) h ago" }
+        return "\(hours / 24) d ago"
+    }
+
+    /// "$192.19", "55,598.24 credits", "1,200 tokens": two decimals at most,
+    /// grouped, in the reader's locale.
+    static func amount(_ amount: QuotaAmount, locale: Locale = .current) -> String {
+        let value = amount.value
+        switch amount.unit.uppercased() {
+        case "USD", "EUR", "GBP", "JPY", "CNY", "CHF", "CAD", "AUD":
+            return value.formatted(.currency(code: amount.unit.uppercased()).locale(locale))
+        default:
+            let number = value.formatted(.number.precision(.fractionLength(0...2)).locale(locale))
+            let unit = amount.unit.lowercased()
+            return value == 1 ? "\(number) \(unit)" : "\(number) \(unit.hasSuffix("s") ? unit : unit + "s")"
+        }
+    }
+
+    /// "Plan: pro" reads "Pro".
+    static func plan(_ plan: String) -> String {
+        plan.prefix(1).uppercased() + plan.dropFirst()
+    }
+
+    /// Why a refresh fails, in words: `upstream_failed` reads "the provider
+    /// isn't answering".
+    static func staleReason(_ reason: String?) -> String? {
+        switch reason {
+        case nil: nil
+        case "upstream_failed": "the provider isn't answering"
+        case "auth_failed", "credential_rejected": "the sign-in was refused"
+        case "rate_limited": "the provider is limiting reads"
+        case let other?: other.replacingOccurrences(of: "_", with: " ")
+        }
+    }
+
+    /// "Mon 25 Oct" for an expiry, with the year when it isn't this year.
+    static func date(_ date: Date, now: Date, calendar: Calendar = .current) -> String {
+        let sameYear = calendar.component(.year, from: date) == calendar.component(.year, from: now)
+        var style = Date.FormatStyle(date: .omitted, time: .omitted, locale: calendar.locale ?? .current,
+                                     calendar: calendar, timeZone: calendar.timeZone).day().month(.abbreviated)
+        if !sameYear { style = style.year() }
+        return date.formatted(style)
+    }
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        83.83333333333333
+      ],
+      [
+        130.33333333333331,
+        26.33333333333333
+      ]
+    ],
+    "label" : "Search Finch",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        309,
+        76
+      ],
+      [
+        73,
+        42
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62.33333333333333,
+        158
+      ],
+      [
+        269.66666666666663,
+        20
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 0,
+    "value" : "plan"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        345.66666666666663,
+        159.66666666666666
+      ],
+      [
+        17,
+        17
+      ]
+    ],
+    "label" : "Clear search",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        224
+      ],
+      [
+        362,
+        78.33334350585938
+      ]
+    ],
+    "label" : "Finch, Time unknown, The plan for the first report is ready.",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        314.3333435058594
+      ],
+      [
+        362,
+        100.33331298828125
+      ]
+    ],
+    "label" : "You, Time unknown, The plan for report 2 has an outline and next steps.",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        426.6666564941406
+      ],
+      [
+        362,
+        100.33334350585938
+      ]
+    ],
+    "label" : "Finch, Time unknown, The plan for report 3 has an outline and next steps.",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        539
+      ],
+      [
+        362,
+        100.33331298828125
+      ]
+    ],
+    "label" : "You, Time unknown, The plan for report 4 has an outline and next steps.",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        651.3333129882812
+      ],
+      [
+        362,
+        100.3333740234375
+      ]
+    ],
+    "label" : "Finch, Time unknown, The plan for report 5 has an outline and next steps.",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        763.6666870117188
+      ],
+      [
+        362,
+        100.33331298828125
+      ]
+    ],
+    "label" : "You, Time unknown, The plan for report 6 has an outline and next steps.",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        876
+      ],
+      [
+        362,
+        100.33331298828125
+      ]
+    ],
+    "label" : "Finch, Time unknown, The plan for report 7 has an outline and next steps.",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        988.3333129882812
+      ],
+      [
+        362,
+        100.33331298828125
+      ]
+    ],
+    "label" : "You, Time unknown, The plan for report 8 has an outline and next steps.",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1100.6666259765625
+      ],
+      [
+        362,
+        100.3333740234375
+      ]
+    ],
+    "label" : "Finch, Time unknown, The plan for report 9 has an outline and next steps.",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1213
+      ],
+      [
+        362,
+        100.3333740234375
+      ]
+    ],
+    "label" : "You, Time unknown, The plan for report 10 has an outline and next steps.",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1325.3333740234375
+      ],
+      [
+        362,
+        100.333251953125
+      ]
+    ],
+    "label" : "Finch, Time unknown, The plan for report 11 has an outline and next steps.",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1437.6666259765625
+      ],
+      [
+        362,
+        100.3333740234375
+      ]
+    ],
+    "label" : "You, Time unknown, The plan for report 12 has an outline and next steps.",
+    "readingOrder" : 15,
+    "traits" : 1
+  }
+]

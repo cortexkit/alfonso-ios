@@ -1,0 +1,220 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.33333333333333,
+        80.66666666666666
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        175.16666666666669,
+        77.83333333333333
+      ],
+      [
+        51.66666666666666,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        152
+      ],
+      [
+        142.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Connected · 1 Fonso",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        182
+      ],
+      [
+        283.66666666666663,
+        15.666666666666686
+      ]
+    ],
+    "label" : "Through the relay · local network didn't answer",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        245.6666717529297
+      ],
+      [
+        338,
+        27.999984741210938
+      ]
+    ],
+    "label" : "Alert me when it isn't answering",
+    "readingOrder" : 4,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        285.66666666666663
+      ],
+      [
+        338,
+        33.666666666666686
+      ]
+    ],
+    "label" : "When this is off, the bell never lists Studio, even while it isn't answering.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        351.3333333333333
+      ],
+      [
+        370,
+        74
+      ]
+    ],
+    "label" : "Remove from this phone",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        631.3913764510779
+      ],
+      [
+        311.42454394693203,
+        25.28524046434495
+      ]
+    ],
+    "label" : "Remove Studio from this phone?",
+    "readingOrder" : 7,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        670.1194029850747
+      ],
+      [
+        324.547263681592,
+        36.48756218905464
+      ]
+    ],
+    "label" : "Its Fonsos, asks, approval cards and rooms leave this phone until you pair it again.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        727.7313432835821
+      ],
+      [
+        347.59203980099505,
+        40.32835820895525
+      ]
+    ],
+    "label" : "Remove",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        27.203980099502488,
+        777.6616915422885
+      ],
+      [
+        347.59203980099505,
+        40.32835820895525
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        164.51243781094527,
+        599.7048092868988
+      ],
+      [
+        72.97512437810943,
+        24.00497512437812
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 11,
+    "traits" : 1,
+    "value" : "Collapsed"
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        83.16666666666667
+      ],
+      [
+        117.464275598526,
+        52.66666666666667
+      ]
+    ],
+    "label" : "Notes",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        259.968373298645,
+        76
+      ],
+      [
+        122.03162670135498,
+        67
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        177
+      ],
+      [
+        134.71406249999995,
+        38.33333333333334
+      ]
+    ],
+    "label" : "Not sent",
+    "readingOrder" : 2,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        227.33333333333331
+      ],
+      [
+        362,
+        68.66666666666669
+      ]
+    ],
+    "label" : "Note 4, Comment, new, not sent yet",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        308
+      ],
+      [
+        184.11562499999994,
+        38.333333333333314
+      ]
+    ],
+    "label" : "Sent to Ada",
+    "readingOrder" : 4,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        358.33333333333337
+      ],
+      [
+        362,
+        86
+      ]
+    ],
+    "label" : "Note 1, Comment",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        456.3333333333333
+      ],
+      [
+        286.59531250000043,
+        38.333333333333314
+      ]
+    ],
+    "label" : "Not in this version",
+    "readingOrder" : 6,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        506.6666666666667
+      ],
+      [
+        362,
+        106.00000000000006
+      ]
+    ],
+    "label" : "Note 2, Ask, not in this version",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        624.6666666666667
+      ],
+      [
+        362,
+        83.66666666666663
+      ]
+    ],
+    "label" : "Note 3, Suggest change, not in this version",
+    "readingOrder" : 8,
+    "traits" : 1
+  }
+]

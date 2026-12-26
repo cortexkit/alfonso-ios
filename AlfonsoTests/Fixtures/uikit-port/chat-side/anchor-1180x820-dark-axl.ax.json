@@ -1,0 +1,182 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        50.5
+      ],
+      [
+        56,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        88,
+        46
+      ],
+      [
+        108.5,
+        53
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        133
+      ],
+      [
+        312.5,
+        67
+      ]
+    ],
+    "label" : "Earlier messages",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        72,
+        232
+      ],
+      [
+        61,
+        43
+      ]
+    ],
+    "label" : "You",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        72,
+        283
+      ],
+      [
+        200.4140625,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 4,
+    "traits" : 64,
+    "value" : "Can you check the report?"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        351
+      ],
+      [
+        89.5,
+        43
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        402
+      ],
+      [
+        134.6529712677002,
+        24.48710937499999
+      ]
+    ],
+    "readingOrder" : 6,
+    "traits" : 64,
+    "value" : "The plan is ready."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        438.487109375
+      ],
+      [
+        373.66796875,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 7,
+    "traits" : 64,
+    "value" : "The next report includes the totals and the notes."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        491.5
+      ],
+      [
+        293.5,
+        67
+      ]
+    ],
+    "label" : "Later messages",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        361.5,
+        717
+      ],
+      [
+        457,
+        67
+      ]
+    ],
+    "label" : "Back to newest messages",
+    "readingOrder" : 9,
+    "traits" : 1
+  }
+]

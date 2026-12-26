@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        295.25,
+        562
+      ],
+      [
+        229.5,
+        92.75
+      ]
+    ],
+    "label" : "This ask isn't available",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        231.5,
+        657.75
+      ],
+      [
+        357,
+        18
+      ]
+    ],
+    "label" : "Studio no longer has it. It may have been withdrawn.",
+    "readingOrder" : 2,
+    "traits" : 64
+  }
+]

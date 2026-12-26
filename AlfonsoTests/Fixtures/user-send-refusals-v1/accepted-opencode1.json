@@ -1,0 +1,1 @@
+{"frame":"response","reply":{"clientMessageId":"sample-accepted","duplicate":false,"effectId":"enqueue-user-client-0123456789abcdef0123456789abcdef","ok":true},"request":{"method":"session.enqueue_user_message","params":{"clientMessageId":"sample-accepted","session":"phone-target","text":"Hello from the app"}}}

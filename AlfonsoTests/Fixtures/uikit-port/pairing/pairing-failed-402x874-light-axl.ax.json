@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        140
+      ],
+      [
+        343.3333333333333,
+        192
+      ]
+    ],
+    "label" : "Couldn't connect to Studio. It may have closed its pairing window.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        352
+      ],
+      [
+        224.33333333333331,
+        62
+      ]
+    ],
+    "label" : "Scan again",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20.000000000000004,
+        66
+      ],
+      [
+        87.66666666666666,
+        36
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        124.66666666666669,
+        71.33333333333334
+      ],
+      [
+        152.66666666666669,
+        25.33333333333333
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 3,
+    "traits" : 65536
+  }
+]

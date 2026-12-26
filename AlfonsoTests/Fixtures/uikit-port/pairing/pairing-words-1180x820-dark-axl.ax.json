@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        110
+      ],
+      [
+        626.5,
+        51.5
+      ]
+    ],
+    "label" : "Type these four words on Studio.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        185.5
+      ],
+      [
+        168,
+        242
+      ]
+    ],
+    "label" : "Words: cable, fern, orbit, stone",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        454
+      ],
+      [
+        43.5,
+        43.5
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        77.5,
+        451.5
+      ],
+      [
+        324.5,
+        48
+      ]
+    ],
+    "label" : "Waiting for Studio…",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        523.5
+      ],
+      [
+        1015.5,
+        79.5
+      ]
+    ],
+    "label" : "If Studio shows no prompt for the words, this phone reached some other computer. Cancel, and don't add it.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        13.999999999999998,
+        36
+      ],
+      [
+        87.5,
+        36
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        513.5,
+        41
+      ],
+      [
+        153,
+        26
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 6,
+    "traits" : 65536
+  }
+]

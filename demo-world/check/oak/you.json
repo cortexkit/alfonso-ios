@@ -1,0 +1,8 @@
+{
+ "messageId": "@id",
+ "ordinal": "@n",
+ "createdAtMs": "@now",
+ "text": "@text",
+ "clientMessageId": "@clientMessageId",
+ "where": "@extra.place"
+}

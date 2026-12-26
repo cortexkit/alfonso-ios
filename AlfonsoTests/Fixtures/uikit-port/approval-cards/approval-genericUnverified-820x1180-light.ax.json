@@ -1,0 +1,290 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        77.5,
+        19.5
+      ]
+    ],
+    "label" : "PLEX asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        100
+      ],
+      [
+        56.5,
+        14.5
+      ]
+    ],
+    "label" : "On Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        154.5
+      ],
+      [
+        658.5,
+        55
+      ]
+    ],
+    "label" : "PLEX wants to copy your github.com login from a browser on this computer",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        221.5
+      ],
+      [
+        211,
+        18
+      ]
+    ],
+    "label" : "github.com, api.github.com",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        251.5
+      ],
+      [
+        279.5,
+        18
+      ]
+    ],
+    "label" : "Answer within 1 min to continue now",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.95,
+        275.94
+      ],
+      [
+        118.99999999999999,
+        14.5
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        330.44
+      ],
+      [
+        341.5,
+        14.5
+      ]
+    ],
+    "label" : "The last approval couldn't be verified. Nothing was changed.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        366.94
+      ],
+      [
+        144,
+        14.5
+      ]
+    ],
+    "label" : "WHAT PLEX WILL DO",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        403.44
+      ],
+      [
+        750.5,
+        36
+      ]
+    ],
+    "label" : "Copy the github.com session cookie from Chrome into the Fonso's own browser, then open the pull request it was asked to review.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        489.44
+      ],
+      [
+        756,
+        27.500000000000057
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        552.94
+      ],
+      [
+        104,
+        14.5
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        575.44
+      ],
+      [
+        784,
+        68
+      ]
+    ],
+    "label" : "Allow, Copy the login from Chrome once",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        651.44
+      ],
+      [
+        784,
+        47.5
+      ]
+    ],
+    "label" : "I'll sign in myself",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        706.94
+      ],
+      [
+        784,
+        47.5
+      ]
+    ],
+    "label" : "Don't allow",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        762.44
+      ],
+      [
+        177,
+        14.5
+      ]
+    ],
+    "label" : "If you don't answer: Don't allow",
+    "readingOrder" : 15,
+    "traits" : 64
+  }
+]

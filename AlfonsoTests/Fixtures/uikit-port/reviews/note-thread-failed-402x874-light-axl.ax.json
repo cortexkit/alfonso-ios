@@ -1,0 +1,363 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        97.4609375
+      ],
+      [
+        128.8273787498474,
+        67
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        160.8273787498474,
+        104.62760416666667
+      ],
+      [
+        75.05599975585938,
+        52.66666666666667
+      ]
+    ],
+    "label" : "Ask",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        263,
+        76
+      ],
+      [
+        119,
+        109.921875
+      ]
+    ],
+    "label" : "Mark done",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        231.921875
+      ],
+      [
+        88.8427734375,
+        18
+      ]
+    ],
+    "label" : "three phases",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        271.921875
+      ],
+      [
+        98.63063871860504,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Open · 2 answers",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        308.25520833333337
+      ],
+      [
+        21.100875735282898,
+        14.333333333333314
+      ]
+    ],
+    "label" : "You",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        326.5885416666667
+      ],
+      [
+        82.21875,
+        19.333333333333314
+      ]
+    ],
+    "label" : "Why three?",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        383.921875
+      ],
+      [
+        22.326772928237915,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        402.25520833333337
+      ],
+      [
+        319,
+        38.333333333333314
+      ]
+    ],
+    "label" : "The first phase checks the harbour lighting. We can combine the other two.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        478.5885416666667
+      ],
+      [
+        21.100875735282898,
+        14.333333333333314
+      ]
+    ],
+    "label" : "You",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        496.921875
+      ],
+      [
+        297.3125,
+        19.33333333333337
+      ]
+    ],
+    "label" : "Yes, two phases would read more clearly.",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        554.2552083333334
+      ],
+      [
+        78.96812081336975,
+        14.333333333333371
+      ]
+    ],
+    "label" : "You · Not sent",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        572.5885416666667
+      ],
+      [
+        134.859375,
+        19.33333333333337
+      ]
+    ],
+    "label" : "Can we simplify it?",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        609.921875
+      ],
+      [
+        281.36522912979126,
+        14.333333333333371
+      ]
+    ],
+    "label" : "This note was removed, so the reply can't be sent.",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        630.2552083333334
+      ],
+      [
+        25.66616654396057,
+        16.66666666666663
+      ]
+    ],
+    "label" : "Edit",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        75.66616654396057,
+        630.2552083333334
+      ],
+      [
+        42.837153673172,
+        16.66666666666663
+      ]
+    ],
+    "label" : "Delete",
+    "readingOrder" : 15,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        670.921875
+      ],
+      [
+        257,
+        24
+      ]
+    ],
+    "readingOrder" : 16,
+    "traits" : 0,
+    "value" : "Answer"
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        302,
+        660.921875
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 17,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        349,
+        672.921875
+      ],
+      [
+        33,
+        32
+      ]
+    ],
+    "label" : "Add reply",
+    "readingOrder" : 18,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        718.921875
+      ],
+      [
+        289.6176677942276,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Answers and marks go with the next “Send to Ada”.",
+    "readingOrder" : 19,
+    "traits" : 64
+  }
+]

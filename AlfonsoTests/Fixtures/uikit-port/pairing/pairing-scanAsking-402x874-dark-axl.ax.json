@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        325.4999999999999
+      ],
+      [
+        43.66666666666666,
+        43.666666666666686
+      ]
+    ],
+    "readingOrder" : 0,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        83.66666666666667,
+        308.6666666666666
+      ],
+      [
+        191.66666666666663,
+        77.33333333333331
+      ]
+    ],
+    "label" : "Asking to use the camera…",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        395.9999999999999
+      ],
+      [
+        338,
+        335
+      ]
+    ],
+    "label" : "On the computer you're adding, open Alfonso and choose Computers, then Add a phone. Then scan the code, or copy and paste it here.\n\nNo Alfonso app there? Run ck callosum pair --qr",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        33,
+        742
+      ],
+      [
+        336,
+        65
+      ]
+    ],
+    "label" : "Paste",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        70.66666666666666
+      ],
+      [
+        84.81377875804901,
+        34.66666666666667
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        137.71510922908783,
+        77.83333333333333
+      ],
+      [
+        126.56978154182434,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 5,
+    "traits" : 65536
+  }
+]

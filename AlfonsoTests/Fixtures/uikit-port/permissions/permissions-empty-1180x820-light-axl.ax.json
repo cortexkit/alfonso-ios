@@ -1,0 +1,186 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        541.6001396775246,
+        47.833333333333336
+      ],
+      [
+        96.79972064495087,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Permissions",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        110
+      ],
+      [
+        1140,
+        39.5
+      ]
+    ],
+    "label" : "Checked just now",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        88.83000000000004,
+        164
+      ],
+      [
+        1057.17,
+        43
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 0,
+    "value" : "Search permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        241.5
+      ],
+      [
+        531.5,
+        38.5
+      ]
+    ],
+    "label" : "No standing permissions from Reports.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        316
+      ],
+      [
+        91,
+        38.333333333333314
+      ]
+    ],
+    "label" : "Other",
+    "readingOrder" : 5,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        364.3333333333333
+      ],
+      [
+        1140,
+        117
+      ]
+    ],
+    "label" : "Modules",
+    "readingOrder" : 6,
+    "traits" : 1,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        481.3333333333333
+      ],
+      [
+        1140,
+        116.99999999999994
+      ]
+    ],
+    "label" : "Programs",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        598.3333333333333
+      ],
+      [
+        1140,
+        117
+      ]
+    ],
+    "label" : "Flows",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        715.3333333333333
+      ],
+      [
+        1140,
+        116.5
+      ]
+    ],
+    "label" : "Yours",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : "0"
+  }
+]

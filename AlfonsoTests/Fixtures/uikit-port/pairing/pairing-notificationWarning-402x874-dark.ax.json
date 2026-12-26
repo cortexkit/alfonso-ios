@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        148.7086306810379,
+        77.83333333333333
+      ],
+      [
+        104.5827386379242,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Phone added",
+    "readingOrder" : 0,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        57.66666666666666,
+        156
+      ],
+      [
+        257.66666666666674,
+        18
+      ]
+    ],
+    "label" : "Robin's phone is now on your account.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        58.33333333333334,
+        216
+      ],
+      [
+        264.33333333333326,
+        18
+      ]
+    ],
+    "label" : "Couldn’t finish setting up notifications.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        266.33333333333337
+      ],
+      [
+        338,
+        42
+      ]
+    ],
+    "label" : "Retry notification setup",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        344.33333333333337
+      ],
+      [
+        370,
+        42
+      ]
+    ],
+    "label" : "Continue to pairing",
+    "readingOrder" : 4,
+    "traits" : 1
+  }
+]

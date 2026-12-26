@@ -1,0 +1,147 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158.83333333333334,
+        91.83333333333334
+      ],
+      [
+        84.33333333333334,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        342,
+        82
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        134
+      ],
+      [
+        56.333335876464844,
+        31.666671752929688
+      ]
+    ],
+    "label" : "All 0",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        80.33333587646484,
+        134
+      ],
+      [
+        102.33333587646484,
+        31.666671752929688
+      ]
+    ],
+    "label" : "Approvals 0",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        190.6666717529297,
+        134
+      ],
+      [
+        70.33332824707031,
+        31.666671752929688
+      ]
+    ],
+    "label" : "Asks 0",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        269,
+        134
+      ],
+      [
+        87.66665649414062,
+        31.666671752929688
+      ]
+    ],
+    "label" : "Notices 0",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        197.66666666666666
+      ],
+      [
+        78,
+        18
+      ]
+    ],
+    "label" : "No notices.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        163,
+        57
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

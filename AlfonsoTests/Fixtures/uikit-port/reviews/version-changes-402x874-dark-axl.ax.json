@@ -1,0 +1,326 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        121
+      ],
+      [
+        129,
+        67
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        161,
+        76
+      ],
+      [
+        219,
+        156.66666666666666
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:40",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        256.66666666666663
+      ],
+      [
+        160.33333333333331,
+        55.666666666666686
+      ]
+    ],
+    "label" : "As it was",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        320.3333333333333
+      ],
+      [
+        248.33333333333331,
+        55.666666666666686
+      ]
+    ],
+    "label" : "Changes since",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        7.166666666666667,
+        403.5
+      ],
+      [
+        7.666666666666665,
+        14.333333333333314
+      ]
+    ],
+    "label" : "−",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        404.5
+      ],
+      [
+        7,
+        13.333333333333314
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        402.5
+      ],
+      [
+        193,
+        15.666666666666686
+      ]
+    ],
+    "label" : "We ship in three phases.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        7.166666666666667,
+        422.1666666666667
+      ],
+      [
+        7.666666666666665,
+        14.333333333333314
+      ]
+    ],
+    "label" : "+",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        423.1666666666667
+      ],
+      [
+        7,
+        13.333333333333314
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        421.1666666666667
+      ],
+      [
+        177,
+        15.666666666666629
+      ]
+    ],
+    "label" : "We ship in two phases.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        441.8333333333333
+      ],
+      [
+        7,
+        13.333333333333314
+      ]
+    ],
+    "label" : "2",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        439.8333333333333
+      ],
+      [
+        8.333333333333329,
+        15.666666666666686
+      ]
+    ],
+    "label" : " ",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        7.166666666666667,
+        459.5
+      ],
+      [
+        7.666666666666665,
+        14.333333333333314
+      ]
+    ],
+    "label" : "−",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        460.5
+      ],
+      [
+        7,
+        13.333333333333314
+      ]
+    ],
+    "label" : "3",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        458.5
+      ],
+      [
+        104.66666666666666,
+        15.666666666666686
+      ]
+    ],
+    "label" : "Fix teh typo.",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        7.166666666666667,
+        478.16666666666663
+      ],
+      [
+        7.666666666666665,
+        14.333333333333371
+      ]
+    ],
+    "label" : "+",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        479.16666666666663
+      ],
+      [
+        7,
+        13.333333333333371
+      ]
+    ],
+    "label" : "3",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        477.16666666666663
+      ],
+      [
+        104.66666666666666,
+        15.666666666666686
+      ]
+    ],
+    "label" : "Fix the typo.",
+    "readingOrder" : 17,
+    "traits" : 64
+  }
+]

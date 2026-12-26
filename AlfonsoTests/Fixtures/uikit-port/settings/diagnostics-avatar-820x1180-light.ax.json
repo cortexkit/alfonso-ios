@@ -1,0 +1,490 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        363,
+        47.75
+      ],
+      [
+        94,
+        20.5
+      ]
+    ],
+    "label" : "Diagnostics",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        44.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Live account login",
+    "readingOrder" : 2,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        111.5
+      ],
+      [
+        740,
+        22
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 0,
+    "value" : "Account signing key ID"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        165.5
+      ],
+      [
+        740,
+        18
+      ]
+    ],
+    "readingOrder" : 4,
+    "traits" : 0,
+    "value" : "Account signing pubkey (64 hex)"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        200.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Restore account key (dev recovery)",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        310.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Show last connection timing",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        362.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Test current direct connection",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        414.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "No message sent on this launch.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        537
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "No attachment has been refused.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        647
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "1 malformed avatar(s) · newest fixture\nunsupported fixture",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        707.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "3D robots",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        817.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "No dictation failures recorded.",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        869.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Clear",
+    "readingOrder" : 13,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        979.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Treat unstamped replies as rich",
+    "readingOrder" : 14,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1102
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "No device token stored — this device is not enrolled.",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        -42
+      ],
+      [
+        780,
+        46
+      ]
+    ],
+    "label" : "Notifications are sealed to this key. It is registered during enrollment, so it must match what the account holds for this device.",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Account pins (dev provisioning)",
+    "readingOrder" : 17,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        270
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Connection timing",
+    "readingOrder" : 18,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        466.5
+      ],
+      [
+        780,
+        30
+      ]
+    ],
+    "label" : "Phases of the most recent connection, slowest first. Reconnect on the network you want to measure, then read this.",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        496.5
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Attachments",
+    "readingOrder" : 20,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        606.5
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Avatar rendering",
+    "readingOrder" : 21,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        777
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Dictation failures",
+    "readingOrder" : 22,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        939
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Rich UI (debug)",
+    "readingOrder" : 23,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1031.5
+      ],
+      [
+        780,
+        30
+      ]
+    ],
+    "label" : "Draws assistant replies without a runner stamp as rich rows with an unknown network. Debug builds only.",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1061.5
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Account",
+    "readingOrder" : 25,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1171.5
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Polling",
+    "readingOrder" : 26,
+    "traits" : 65600
+  }
+]

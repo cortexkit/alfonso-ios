@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        80.33333333333333
+      ],
+      [
+        56,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        88,
+        76
+      ],
+      [
+        108.66666666666666,
+        52.66666666666666
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        162.66666666666669
+      ],
+      [
+        43.666666666666664,
+        43.66666666666666
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        55.666666666666664,
+        714
+      ],
+      [
+        291,
+        110
+      ]
+    ],
+    "label" : "Back to newest messages",
+    "readingOrder" : 3,
+    "traits" : 1
+  }
+]

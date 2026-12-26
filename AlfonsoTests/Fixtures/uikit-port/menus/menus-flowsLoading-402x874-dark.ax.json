@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        72
+      ],
+      [
+        181,
+        36
+      ]
+    ],
+    "label" : "Flows",
+    "readingOrder" : 0,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        201,
+        72
+      ],
+      [
+        181,
+        36
+      ]
+    ],
+    "label" : "Templates",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        57.33000000000001,
+        131
+      ],
+      [
+        183.67000000000002,
+        22
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 0,
+    "value" : "Search flows"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        263,
+        120
+      ],
+      [
+        121,
+        44
+      ]
+    ],
+    "label" : "Filter: All flows",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        191,
+        282
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "readingOrder" : 4,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        156.16666666666666,
+        314
+      ],
+      [
+        89.66666666666666,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Reading flows…",
+    "readingOrder" : 5,
+    "traits" : 64
+  }
+]

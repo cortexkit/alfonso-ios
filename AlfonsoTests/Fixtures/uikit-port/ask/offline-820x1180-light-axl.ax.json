@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        222,
+        488.5
+      ],
+      [
+        376,
+        164
+      ]
+    ],
+    "label" : "Can't reach Studio",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38.25,
+        655.5
+      ],
+      [
+        743.5,
+        43
+      ]
+    ],
+    "label" : "This ask opens as soon as Studio answers again.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        334,
+        718.5
+      ],
+      [
+        152,
+        53
+      ]
+    ],
+    "label" : "Try now",
+    "readingOrder" : 3,
+    "traits" : 1
+  }
+]

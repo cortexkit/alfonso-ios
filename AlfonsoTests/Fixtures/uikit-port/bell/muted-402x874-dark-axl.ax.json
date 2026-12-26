@@ -1,0 +1,201 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        99.33333333333336,
+        82
+      ],
+      [
+        190.66666666666663,
+        48
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        342,
+        86
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        -211.3333282470703,
+        142
+      ],
+      [
+        94.66666412353516,
+        55.66667175292969
+      ]
+    ],
+    "label" : "All 4",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        -108.66666412353516,
+        142
+      ],
+      [
+        201,
+        55.66667175292969
+      ]
+    ],
+    "label" : "Approvals 1",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        100.33333587646484,
+        142
+      ],
+      [
+        127.99999237060547,
+        55.66667175292969
+      ]
+    ],
+    "label" : "Asks 2",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        236.3333282470703,
+        142
+      ],
+      [
+        165.6666717529297,
+        55.66667175292969
+      ]
+    ],
+    "label" : "Notices 1",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.33333396911621,
+        221.6666717529297
+      ],
+      [
+        155.00001525878906,
+        43.00001525878906
+      ]
+    ],
+    "label" : "Notices",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        282.66666666666663
+      ],
+      [
+        173,
+        48
+      ]
+    ],
+    "label" : "Muted (1)",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        362.66666666666663
+      ],
+      [
+        273.66666666666663,
+        144
+      ]
+    ],
+    "label" : "Notices about Release checks from Ada",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        518.6666666666666
+      ],
+      [
+        165.33333333333331,
+        67
+      ]
+    ],
+    "label" : "Unmute",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        163,
+        57
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 10,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

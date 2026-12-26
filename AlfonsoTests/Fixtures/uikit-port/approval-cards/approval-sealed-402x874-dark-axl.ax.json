@@ -1,0 +1,237 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        77.33333333333333
+      ],
+      [
+        68,
+        19.33333333333333
+      ]
+    ],
+    "label" : "AFT asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        68
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000004,
+        130
+      ],
+      [
+        56.33333333333334,
+        14.333333333333343
+      ]
+    ],
+    "label" : "On Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        184.33333333333334
+      ],
+      [
+        327,
+        27.666666666666657
+      ]
+    ],
+    "label" : "Type a one-use sudo password",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        224
+      ],
+      [
+        322,
+        36
+      ]
+    ],
+    "label" : "Only AFT can open the sealed password. It will use it once.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        273
+      ],
+      [
+        79.33333333333334,
+        18
+      ]
+    ],
+    "label" : "TextEdit",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        303.28
+      ],
+      [
+        108.33333333333331,
+        18
+      ]
+    ],
+    "label" : "Sudo password",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        50,
+        339.28
+      ],
+      [
+        302,
+        47.734375
+      ]
+    ],
+    "label" : "Sudo password",
+    "readingOrder" : 7,
+    "traits" : 0,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.93333333333333,
+        411.454375
+      ],
+      [
+        118.66666666666666,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        465.7877083333333
+      ],
+      [
+        103.66666666666667,
+        14.333333333333314
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        488.1210416666666
+      ],
+      [
+        366,
+        72.65429687499994
+      ]
+    ],
+    "label" : "Allow once",
+    "readingOrder" : 10,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        568.7753385416667
+      ],
+      [
+        366,
+        72.654296875
+      ]
+    ],
+    "label" : "Not now",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        649.4296354166667
+      ],
+      [
+        255,
+        69.33333333333337
+      ]
+    ],
+    "label" : "If you don't answer: Not now",
+    "readingOrder" : 12,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        86.16666666666669,
+        470.8333333333333
+      ],
+      [
+        229.66666666666669,
+        14.333333333333314
+      ]
+    ],
+    "label" : "This run can't be shown from this phone.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "BackButton",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        62
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 1,
+    "traits" : 1
+  }
+]

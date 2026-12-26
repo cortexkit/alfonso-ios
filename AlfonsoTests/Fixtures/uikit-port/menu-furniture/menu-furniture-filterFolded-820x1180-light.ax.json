@@ -1,0 +1,326 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        484,
+        50
+      ],
+      [
+        66.5,
+        33.5
+      ]
+    ],
+    "label" : "Filter",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        774,
+        52
+      ],
+      [
+        30,
+        30
+      ]
+    ],
+    "label" : "Close filter",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        121.5
+      ],
+      [
+        117,
+        23
+      ]
+    ],
+    "label" : "All 40 Fonsos",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        188.5
+      ],
+      [
+        88.5,
+        14.5
+      ]
+    ],
+    "label" : "WORKSPACE",
+    "readingOrder" : 3,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        765.5,
+        188.5
+      ],
+      [
+        22.5,
+        14.5
+      ]
+    ],
+    "label" : "Any",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        215
+      ],
+      [
+        202.5,
+        34
+      ]
+    ],
+    "label" : "Regional Research Desk 1",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        257
+      ],
+      [
+        212.5,
+        34
+      ]
+    ],
+    "label" : "Regional Research Desk 10",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        299
+      ],
+      [
+        210,
+        34
+      ]
+    ],
+    "label" : "Regional Research Desk 11",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        341
+      ],
+      [
+        212,
+        34
+      ]
+    ],
+    "label" : "Regional Research Desk 12",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        383
+      ],
+      [
+        212,
+        34
+      ]
+    ],
+    "label" : "Regional Research Desk 13",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        425
+      ],
+      [
+        212.5,
+        34
+      ]
+    ],
+    "label" : "Regional Research Desk 14",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        467
+      ],
+      [
+        212,
+        34
+      ]
+    ],
+    "label" : "Regional Research Desk 15",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        509
+      ],
+      [
+        212.5,
+        34
+      ]
+    ],
+    "label" : "Regional Research Desk 16",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        551
+      ],
+      [
+        211.5,
+        34
+      ]
+    ],
+    "label" : "Regional Research Desk 17",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        593
+      ],
+      [
+        212.5,
+        34
+      ]
+    ],
+    "label" : "Regional Research Desk 18",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        635
+      ],
+      [
+        212.5,
+        34
+      ]
+    ],
+    "label" : "Regional Research Desk 19",
+    "readingOrder" : 15,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        677
+      ],
+      [
+        204.5,
+        34
+      ]
+    ],
+    "label" : "Regional Research Desk 2",
+    "readingOrder" : 16,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        492,
+        723
+      ],
+      [
+        77.5,
+        17
+      ]
+    ],
+    "label" : "Show all 40",
+    "readingOrder" : 17,
+    "traits" : 1
+  }
+]

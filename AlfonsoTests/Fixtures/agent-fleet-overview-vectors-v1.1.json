@@ -1,0 +1,94 @@
+{
+  "version": "fleet-overview-vectors-v1.1",
+  "provenance": {
+    "source": "CKIOS phone-home fleet contract, producer-real prefrontal-core store fixture",
+    "dormantAgent": "agent-dormant is a live registry row whose residence columns are absent; it must remain in the fleet",
+    "noWorkspaceProject": "project-solo is returned by the projects census with no workspaceId, matching the real projects-registry shape",
+    "neverPostedBoard": "agent-no-workspace has no board room or status projection, so board is absent",
+    "pendingAskZero": "agent-no-workspace has a computable canonical project root and no pending user-addressed asks",
+    "pendingAskUncomputable": "agent-dormant has neither a project directory nor a residence session",
+    "rotatedSessionAsk": "agent-workspace owns project-team; its pending ask belongs to task-rotated at /projects/team rather than its current residence session",
+    "avatarAbsent": "three rows predate the avatar backfill and retain NULL genome/type/version, so avatar is absent",
+    "avatarPresent": "agent-workspace receives creature.classic through the real agent.set_avatar op; the fleet serves a self-invalidating fingerprint and omits the genome"
+  },
+  "deliveryNotes": {
+    "consumerFields": [
+      "agents[].avatar.fingerprint",
+      "agents[].avatar.type",
+      "agents[].avatar.version"
+    ],
+    "removedConsumerFields": ["agents[].avatar.genome"]
+  },
+  "expectedReply": {
+    "agents": [
+      {
+        "agentId": "agent-dormant",
+        "displayName": "Dormant Agent",
+        "tag": "Dormant fixture",
+        "role": "assistant"
+      },
+      {
+        "agentId": "agent-no-workspace",
+        "displayName": "Solo Project Agent",
+        "tag": "No workspace fixture",
+        "role": "hiree",
+        "project": {
+          "id": "project-solo",
+          "name": "Solo Project",
+          "canonicalRoot": "/projects/solo"
+        },
+        "residence": {
+          "harness": "opencode",
+          "state": "sleeping",
+          "session": "session-solo"
+        },
+        "pendingAskCount": 0,
+        "latestActivityMs": 2500
+      },
+      {
+        "agentId": "agent-residence-only",
+        "displayName": "Residence Agent",
+        "tag": "Residence fallback fixture",
+        "role": "assistant",
+        "residence": {
+          "harness": "opencode",
+          "state": "active",
+          "session": "session-residence"
+        },
+        "pendingAskCount": 0
+      },
+      {
+        "agentId": "agent-workspace",
+        "displayName": "Workspace Agent",
+        "tag": "Full projection fixture",
+        "role": "hiree",
+        "avatar": {
+          "fingerprint": "b4c04a5d931e65a48e022b8943678d55",
+          "type": "creature.classic",
+          "version": 2
+        },
+        "project": {
+          "id": "project-team",
+          "name": "Team Project",
+          "canonicalRoot": "/projects/team"
+        },
+        "workspace": {
+          "id": "workspace-main",
+          "name": "Main Workspace"
+        },
+        "residence": {
+          "harness": "opencode",
+          "state": "active",
+          "session": "session-current"
+        },
+        "board": {
+          "statusText": "Working the fleet wire",
+          "statusState": "focused",
+          "updatedAtMs": 5000
+        },
+        "pendingAskCount": 1,
+        "latestActivityMs": 6000
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "active_email",
+    "request": {
+      "method": "GET",
+      "path": "/v1/device/account"
+    },
+    "status": 200,
+    "body": "{\"account_id\":\"01K00000000000000000000090\",\"email\":\"mira@example.test\"}",
+    "cache-control": "no-store"
+  },
+  {
+    "name": "active_email_null",
+    "request": {
+      "method": "GET",
+      "path": "/v1/device/account"
+    },
+    "status": 200,
+    "body": "{\"account_id\":\"01K00000000000000000000091\",\"email\":null}",
+    "cache-control": "no-store"
+  },
+  {
+    "name": "revoked_device",
+    "request": {
+      "method": "GET",
+      "path": "/v1/device/account"
+    },
+    "status": 401,
+    "body": "{\"error\":\"revoked\",\"message\":\"device token revoked\"}",
+    "cache-control": "no-store"
+  },
+  {
+    "name": "inactive_account",
+    "request": {
+      "method": "GET",
+      "path": "/v1/device/account"
+    },
+    "status": 403,
+    "body": "{\"error\":\"account_not_active\"}",
+    "cache-control": "no-store"
+  },
+  {
+    "name": "account_service_unreachable",
+    "request": {
+      "method": "GET",
+      "path": "/v1/device/account"
+    },
+    "status": 503,
+    "body": "{\"error\":\"account_check_unavailable\",\"retry_after_s\":5}",
+    "cache-control": "no-store"
+  }
+]

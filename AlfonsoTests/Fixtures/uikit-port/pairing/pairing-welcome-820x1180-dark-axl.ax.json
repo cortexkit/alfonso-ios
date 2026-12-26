@@ -1,0 +1,183 @@
+[
+  {
+    "accessibilityIdentifier" : "AlfonsoFigure",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        44.5,
+        176
+      ],
+      [
+        65,
+        58.5
+      ]
+    ],
+    "label" : "Alfonso",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        250
+      ],
+      [
+        740,
+        105
+      ]
+    ],
+    "label" : "Pair once, in person; then reach home from anywhere.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        461.5
+      ],
+      [
+        780,
+        126
+      ]
+    ],
+    "label" : "Add this phone → sign in → scan the computer's pairing code.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        602.5
+      ],
+      [
+        270,
+        43
+      ]
+    ],
+    "label" : "1. Add this phone",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        647.5
+      ],
+      [
+        668,
+        79.5
+      ]
+    ],
+    "label" : "Sign in to your CortexKit account so this device is yours.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        757
+      ],
+      [
+        282.5,
+        43
+      ]
+    ],
+    "label" : "2. Pair a computer",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        802
+      ],
+      [
+        740,
+        79.5
+      ]
+    ],
+    "label" : "Compare a code with the computer you're adding so the two devices trust each other.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        931.5
+      ],
+      [
+        780,
+        92
+      ]
+    ],
+    "label" : "Get started",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        393.5
+      ],
+      [
+        780,
+        68
+      ]
+    ],
+    "label" : "How it works",
+    "readingOrder" : 8,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        86
+      ],
+      [
+        371.5,
+        62.5
+      ]
+    ],
+    "label" : "Pair your phone",
+    "readingOrder" : 9,
+    "traits" : 65536
+  }
+]

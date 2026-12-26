@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        186.33333333333331,
+        192.66666666666666
+      ],
+      [
+        29.666667938232422,
+        29.666667938232422
+      ]
+    ],
+    "label" : "gauge.with.dots.needle.33percent",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62.33333333333334,
+        237
+      ],
+      [
+        277.33333333333326,
+        18
+      ]
+    ],
+    "label" : "Studio doesn't share quota readings yet.",
+    "readingOrder" : 1,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,435 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        363,
+        47.75
+      ],
+      [
+        94,
+        20.5
+      ]
+    ],
+    "label" : "Diagnostics",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        125
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Alfonso 1.1 (47)",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        235
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Keeps the last 30 minutes of connection attempts on this phone. No message text, secrets or addresses.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        287
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Share connection log",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        470
+      ],
+      [
+        514.5,
+        16
+      ]
+    ],
+    "label" : "8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        41,
+        491
+      ],
+      [
+        160,
+        27
+      ]
+    ],
+    "label" : "Copy public key",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        600
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Show push sealing key",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        738.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Live account login",
+    "readingOrder" : 8,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        805.5
+      ],
+      [
+        740,
+        22
+      ]
+    ],
+    "readingOrder" : 9,
+    "traits" : 0,
+    "value" : "Account signing key ID"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        859.5
+      ],
+      [
+        740,
+        18
+      ]
+    ],
+    "readingOrder" : 10,
+    "traits" : 0,
+    "value" : "Account signing pubkey (64 hex)"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        894.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Restore account key (dev recovery)",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1004.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Show last connection timing",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1056.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "Test current direct connection",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1108.5
+      ],
+      [
+        780,
+        52
+      ]
+    ],
+    "label" : "No message sent on this launch.",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        194.5
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Connection log",
+    "readingOrder" : 15,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        356.5
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Computers",
+    "readingOrder" : 16,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        414.5
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "This device's identity",
+    "readingOrder" : 17,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        529.5
+      ],
+      [
+        780,
+        30
+      ]
+    ],
+    "label" : "The X25519 public key paired computers pin for this phone. The private key never leaves the Keychain.",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        559.5
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Push sealing key",
+    "readingOrder" : 19,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        652
+      ],
+      [
+        780,
+        46
+      ]
+    ],
+    "label" : "Notifications are sealed to this key. It is registered during enrollment, so it must match what the account holds for this device.",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        698
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Account pins (dev provisioning)",
+    "readingOrder" : 21,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        964
+      ],
+      [
+        780,
+        40.5
+      ]
+    ],
+    "label" : "Connection timing",
+    "readingOrder" : 22,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1160.5
+      ],
+      [
+        780,
+        30
+      ]
+    ],
+    "label" : "Phases of the most recent connection, slowest first. Reconnect on the network you want to measure, then read this.",
+    "readingOrder" : 23,
+    "traits" : 64
+  }
+]

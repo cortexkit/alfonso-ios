@@ -1,0 +1,182 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        43.5
+      ],
+      [
+        115,
+        19.5
+      ]
+    ],
+    "label" : "Build report.md",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        64
+      ],
+      [
+        76,
+        14.5
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        108.5
+      ],
+      [
+        148.33471414027736,
+        25.060546875
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 64,
+    "value" : "Release checks"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        144.5
+      ],
+      [
+        225.87533700466156,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 4,
+    "traits" : 64,
+    "value" : "Confirmed the signed output."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        175.5
+      ],
+      [
+        8,
+        20.5
+      ]
+    ],
+    "label" : "•",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        175.5
+      ],
+      [
+        128.3466796875,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 6,
+    "traits" : 64,
+    "value" : "Check the report"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        200.5
+      ],
+      [
+        8,
+        20.5
+      ]
+    ],
+    "label" : "•",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        200.5
+      ],
+      [
+        113.6708984375,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 8,
+    "traits" : 64,
+    "value" : "Archive the log"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        239.5
+      ],
+      [
+        88.5,
+        34
+      ]
+    ],
+    "label" : "A    B    C\n1    2    3",
+    "readingOrder" : 9,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        90
+      ],
+      [
+        211,
+        26.33333333333333
+      ]
+    ],
+    "label" : "Mute notices like this",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        21.33333396911621,
+        136.3333282470703
+      ],
+      [
+        328.6666564941406,
+        20.333328247070312
+      ]
+    ],
+    "label" : "Notices about Release checks from Ada",
+    "readingOrder" : 1,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        21.33333396911621,
+        168.6666717529297
+      ],
+      [
+        178.6666717529297,
+        20.333328247070312
+      ]
+    ],
+    "label" : "All notices from Ada",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        209
+      ],
+      [
+        84.66666666666666,
+        31.666666666666657
+      ]
+    ],
+    "label" : "For a day",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        112.66666666666666,
+        209
+      ],
+      [
+        94.66666666666666,
+        31.666666666666657
+      ]
+    ],
+    "label" : "For a week",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        215.33333333333331,
+        209
+      ],
+      [
+        124.66666666666669,
+        31.666666666666657
+      ]
+    ],
+    "label" : "Until I turn it off",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        260.66666666666663
+      ],
+      [
+        362,
+        42
+      ]
+    ],
+    "label" : "Mute",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        322.66666666666663
+      ],
+      [
+        362,
+        42
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 7,
+    "traits" : 1
+  }
+]

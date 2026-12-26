@@ -1,0 +1,146 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        151
+      ],
+      [
+        370,
+        52.33333206176758
+      ]
+    ],
+    "label" : "Scan or paste a pairing code",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        335.3333333333333
+      ],
+      [
+        370,
+        68
+      ]
+    ],
+    "label" : "Studio, Online",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        403.3333333333333
+      ],
+      [
+        370,
+        68
+      ]
+    ],
+    "label" : "Workshop, Not online now",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        203.33333333333331
+      ],
+      [
+        370,
+        91.66666666666669
+      ]
+    ],
+    "label" : "On the computer you're adding, open Alfonso and choose Computers, then Add a phone. Then scan the code, or copy and paste it here.\n\nNo Alfonso app there? Run ck callosum pair --qr",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        295
+      ],
+      [
+        370,
+        40.333333333333314
+      ]
+    ],
+    "label" : "On your account",
+    "readingOrder" : 4,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        471.3333333333333
+      ],
+      [
+        370,
+        45.333333333333314
+      ]
+    ],
+    "label" : "Computers on your account that this phone hasn't paired.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        137.66666666666669,
+        73.66666666666666
+      ],
+      [
+        126.66666666666669,
+        20.66666666666667
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 6,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316.6666666666667,
+        66
+      ],
+      [
+        65.33333333333331,
+        36
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 7,
+    "traits" : 1
+  }
+]

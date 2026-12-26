@@ -1,0 +1,148 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        46
+      ],
+      [
+        160.34996938705444,
+        67
+      ]
+    ],
+    "label" : "Discard",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        192.34996938705444,
+        53.16666666666667
+      ],
+      [
+        95.23755931854248,
+        52.66666666666667
+      ]
+    ],
+    "label" : "Note",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1037.968373298645,
+        46
+      ],
+      [
+        122.03162670135498,
+        67
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        147
+      ],
+      [
+        175.00682479143143,
+        55.33333333333334
+      ]
+    ],
+    "label" : "Comment",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        203.00682479143143,
+        147
+      ],
+      [
+        84.58203887939453,
+        55.33333333333334
+      ]
+    ],
+    "label" : "Ask",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        295.58886367082596,
+        147
+      ],
+      [
+        270.9348765015602,
+        55.33333333333334
+      ]
+    ],
+    "label" : "Suggest change",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "review-note-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        230.33333333333334
+      ],
+      [
+        1072,
+        61.00000000000003
+      ]
+    ],
+    "label" : "Your note",
+    "readingOrder" : 6,
+    "traits" : 0
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1104,
+        230.33333333333334
+      ],
+      [
+        44,
+        44.00000000000003
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 7,
+    "traits" : 1
+  }
+]

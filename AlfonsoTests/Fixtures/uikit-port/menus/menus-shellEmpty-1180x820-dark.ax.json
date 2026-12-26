@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        25,
+        44
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1073.5,
+        58.75
+      ],
+      [
+        86.5,
+        14.5
+      ]
+    ],
+    "label" : "Waiting to start",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        100
+      ],
+      [
+        141.5,
+        26.5
+      ]
+    ],
+    "label" : "Report task 01",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        134.5
+      ],
+      [
+        161,
+        16
+      ]
+    ],
+    "label" : "echo Report is ready",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        158.5
+      ],
+      [
+        81,
+        14.5
+      ]
+    ],
+    "label" : "Cedar · Studio",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        203
+      ],
+      [
+        92.5,
+        14.5
+      ]
+    ],
+    "label" : "Nothing printed.",
+    "readingOrder" : 5,
+    "traits" : 64
+  }
+]

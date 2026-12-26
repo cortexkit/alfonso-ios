@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        73.66666666666667
+      ],
+      [
+        125.66666666666666,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Build outputs.zip",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        94
+      ],
+      [
+        76,
+        14.333333333333329
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        190.33333333333334,
+        440
+      ],
+      [
+        21.666667938232422,
+        27.33333396911621
+      ]
+    ],
+    "label" : "Document",
+    "readingOrder" : 3,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        66.33333333333334,
+        476.8333333333333
+      ],
+      [
+        269.33333333333326,
+        19.333333333333314
+      ]
+    ],
+    "label" : "This kind of file can't be shown here.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        118.33333333333334,
+        504.16666666666663
+      ],
+      [
+        165.3333333333333,
+        18
+      ]
+    ],
+    "label" : "application/zip • 3 bytes",
+    "readingOrder" : 5,
+    "traits" : 64
+  }
+]

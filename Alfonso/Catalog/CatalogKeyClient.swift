@@ -1,0 +1,123 @@
+import Foundation
+
+/// A key save and its outcome lookup on the same paired computer.
+struct CatalogKeyClient: Sendable {
+    let management: any ManagementClient
+
+    struct SetupRequired: Error, Equatable {}
+    /// The computer didn't answer: no connection or a lost reply. A reply this
+    /// build couldn't read is still an answer, so it means setup instead.
+    struct Unreachable: Error, Equatable {}
+
+    enum Refusal: Equatable, Sendable {
+        /// Another key has the name; a different name helps.
+        case exists
+        /// The connection the key is for already has one; no name helps.
+        case connectionHasKey
+        case conflict
+        /// This key needs something only the computer's own form can give.
+        case setupOnComputer
+        /// The phone or the vault isn't set up for saving keys yet.
+        case notReady
+        /// The vault can't take what was sent.
+        case invalid
+        case other
+
+        fileprivate init(code: String?) {
+            switch code {
+            case "exists": self = .exists
+            case "connect_ref_bound": self = .connectionHasKey
+            case "deposit_conflict": self = .conflict
+            case "account_id_required", "wrong_provider_mode", "unknown_provider": self = .setupOnComputer
+            case "phone_not_registered", "secret_home_elsewhere", "secret_setup_incomplete": self = .notReady
+            case "invalid_field", "invalid_fields", "invalid_params", "limit_exceeded": self = .invalid
+            default: self = .other
+            }
+        }
+
+        /// Whether this answer to an identical resend also settles a first send
+        /// whose answer was lost. The vault gives these only when it has no key
+        /// saved for the request. The others can come before it looks for one.
+        var settlesResend: Bool {
+            switch self {
+            case .exists, .connectionHasKey, .conflict, .setupOnComputer, .invalid: true
+            case .notReady, .other: false
+            }
+        }
+
+        func sentence(computerName: String) -> String {
+            switch self {
+            case .exists: "Nothing was replaced. To change the existing key, use \(computerName)."
+            case .connectionHasKey: "This connection already has its key. Nothing was saved."
+            case .conflict: "The computer refused this save. Nothing was replaced."
+            case .setupOnComputer, .notReady: "Finish setting up this key on \(computerName)."
+            case .invalid, .other: "The computer didn’t accept the key."
+            }
+        }
+    }
+
+    enum Outcome: Equatable, Sendable {
+        case saved(id: String)
+        case checkable(effect: String)
+        case unconfirmed
+        case notSent
+        case refused(Refusal)
+    }
+
+    /// Throws `Unreachable` when the read got no answer and `SetupRequired`
+    /// for any answer that doesn't name this computer's key.
+    func depositTarget(computerID: String) async throws -> SecretDepositTarget {
+        guard management.computerID == computerID,
+              let memberID = SecretVaultMembers.memberID(computerID: computerID) else { throw SetupRequired() }
+        let keys: SecretReply.DepositKeys
+        do { keys = try await management.secretDepositKeys() }
+        catch {
+            if case .transport = error { throw Unreachable() }
+            throw SetupRequired()
+        }
+        guard keys.memberID == memberID, let target = try? SecretDepositTarget(keys) else { throw SetupRequired() }
+        return target
+    }
+
+    func deposit(
+        _ prepared: CatalogKeyDeposit.Prepared, dispatchAllowed: @escaping @Sendable () -> Bool
+    ) async -> Outcome {
+        do {
+            let reply = try await management.callTracked(
+                method: FedOperation.keyDeposit.rawValue, params: prepared.request, dispatchAllowed: dispatchAllowed)
+            return Self.decodeReply(reply.body)
+        } catch {
+            let tracked = error as? ManagementTrackedCallError
+            let underlying = tracked?.underlying ?? error
+            if underlying.provedNotSent { return .notSent }
+            return Self.outcome(SettledMutation(failure: underlying), effect: tracked?.effect)
+        }
+    }
+
+    /// Looks up the outcome for this deposit without sending it again.
+    func checkStatus(effect: String) async -> Outcome {
+        let settled = await management.settledMutation(effect: effect, method: FedOperation.keyDeposit.rawValue)
+        return Self.outcome(settled, effect: effect)
+    }
+
+    private static func outcome(_ settled: SettledMutation, effect: String?) -> Outcome {
+        switch settled {
+        case .reply(let body): decodeReply(body)
+        case .refused(let error): .refused(Refusal(code: error.managementCode))
+        case .notSent: .notSent
+        case .indeterminate: .unconfirmed
+        case .unknown: effect.flatMap { $0.isEmpty ? nil : .checkable(effect: $0) } ?? .unconfirmed
+        }
+    }
+
+    private static func decodeReply(_ data: Data) -> Outcome {
+        guard let fields = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .unconfirmed }
+        if fields.count == 1, let refusal = SecretRefusal(reply: data) { return .refused(Refusal(code: refusal.code)) }
+        guard fields.count == 2, let id = fields["id"] as? String, !id.isEmpty,
+              let incarnation = fields["incarnation"] as? String, incarnation.utf8.count == 32,
+              incarnation.utf8.allSatisfy({ (0x30...0x39).contains($0) || (0x61...0x66).contains($0) })
+        else { return .unconfirmed }
+        // Only the opaque id is shown. The incarnation proves the reply's shape.
+        return .saved(id: id)
+    }
+}

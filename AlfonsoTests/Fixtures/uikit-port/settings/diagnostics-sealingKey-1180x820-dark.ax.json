@@ -1,0 +1,308 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        543,
+        47.75
+      ],
+      [
+        94,
+        20.5
+      ]
+    ],
+    "label" : "Diagnostics",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        125
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Alfonso 1.1 (47)",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        235
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Keeps the last 30 minutes of connection attempts on this phone. No message text, secrets or addresses.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        287
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Share connection log",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        412
+      ],
+      [
+        52,
+        20.5
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        440.5
+      ],
+      [
+        1100,
+        14.5
+      ]
+    ],
+    "label" : "Key, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        543
+      ],
+      [
+        514.5,
+        16
+      ]
+    ],
+    "label" : "8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        41,
+        564
+      ],
+      [
+        160,
+        27
+      ]
+    ],
+    "label" : "Copy public key",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        673
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Show push sealing key",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        725
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        777
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Copy sealing key",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        194.5
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Connection log",
+    "readingOrder" : 12,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        356.5
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Computers",
+    "readingOrder" : 13,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        487.5
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "This device's identity",
+    "readingOrder" : 14,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        602.5
+      ],
+      [
+        1140,
+        30
+      ]
+    ],
+    "label" : "The X25519 public key paired computers pin for this phone. The private key never leaves the Keychain.",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        632.5
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Push sealing key",
+    "readingOrder" : 16,
+    "traits" : 65600
+  }
+]

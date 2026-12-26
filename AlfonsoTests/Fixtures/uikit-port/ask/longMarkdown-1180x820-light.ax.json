@@ -1,0 +1,4527 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        98,
+        19.5
+      ]
+    ],
+    "label" : "A Fonso asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        118
+      ],
+      [
+        408,
+        27.5
+      ]
+    ],
+    "label" : "Review the release readiness checklist",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1120,
+        157.5
+      ],
+      [
+        24,
+        14.5
+      ]
+    ],
+    "label" : "now",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        212
+      ],
+      [
+        67.5,
+        14.5
+      ]
+    ],
+    "label" : "CONTEXT",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        248.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        272.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        296.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        320.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        344.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        368.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        392.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        416.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        440.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        464.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        488.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        512.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        536.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        560.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        584.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        608.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        632.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        656.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        680.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        704.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        728.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        752.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        776.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 27,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        800.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        824.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 29,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        848.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 30,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        872.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 31,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        896.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 32,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        920.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 33,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        944.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 34,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        968.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 35,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        992.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 36,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1016.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 37,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1040.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 38,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1064.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 39,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1088.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 40,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1112.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 41,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1136.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 42,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1160.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 43,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1184.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 44,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1208.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 45,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1232.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 46,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1256.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 47,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1280.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 48,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1304.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 49,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1328.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 50,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1352.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 51,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1376.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 52,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1400.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 53,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1424.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 54,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1448.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 55,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1472.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 56,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1496.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 57,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1520.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 58,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1544.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 59,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1568.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 60,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1592.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 61,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1616.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 62,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1640.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 63,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1664.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 64,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1688.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 65,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1712.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 66,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1736.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 67,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1760.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 68,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1784.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 69,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1808.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 70,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1832.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 71,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1856.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 72,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1880.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 73,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1904.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 74,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1928.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 75,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1952.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 76,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1976.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 77,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2000.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 78,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2024.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 79,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2048.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 80,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2072.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 81,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2096.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 82,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2120.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 83,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2144.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 84,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2168.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 85,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2192.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 86,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2216.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 87,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2240.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 88,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2264.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 89,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2288.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 90,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2312.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 91,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2336.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 92,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2360.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 93,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2384.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 94,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2408.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 95,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2432.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 96,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2456.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 97,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2480.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 98,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2504.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 99,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2528.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 100,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2552.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 101,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2576.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 102,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2600.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 103,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2624.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 104,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2648.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 105,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2672.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 106,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2696.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 107,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2720.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 108,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2744.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 109,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2768.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 110,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2792.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 111,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2816.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 112,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2840.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 113,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2864.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 114,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2888.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 115,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2912.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 116,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2936.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 117,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2960.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 118,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        2984.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 119,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3008.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 120,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3032.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 121,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3056.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 122,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3080.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 123,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3104.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 124,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3128.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 125,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3152.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 126,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3176.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 127,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3200.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 128,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3224.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 129,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3248.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 130,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3272.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 131,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3296.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 132,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3320.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 133,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3344.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 134,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3368.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 135,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3392.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 136,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3416.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 137,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3440.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 138,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3464.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 139,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3488.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 140,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3512.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 141,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3536.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 142,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3560.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 143,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3584.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 144,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3608.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 145,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3632.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 146,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3656.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 147,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3680.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 148,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3704.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 149,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3728.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 150,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3752.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 151,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3776.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 152,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3800.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 153,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3824.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 154,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3848.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 155,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3872.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 156,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3896.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 157,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3920.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 158,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3944.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 159,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3968.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 160,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        3992.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 161,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4016.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 162,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4040.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 163,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4064.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 164,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4088.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 165,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4112.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 166,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4136.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 167,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4160.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 168,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4184.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 169,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4208.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 170,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4232.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 171,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4256.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 172,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4280.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 173,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4304.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 174,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4328.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 175,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4352.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 176,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4376.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 177,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4400.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 178,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4424.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 179,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4448.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 180,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4472.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 181,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4496.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 182,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4520.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 183,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4544.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 184,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4568.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 185,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4592.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 186,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4616.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 187,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4640.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 188,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4664.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 189,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4688.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 190,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4712.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 191,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4736.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 192,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4760.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 193,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4784.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 194,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4808.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 195,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4832.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 196,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4856.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 197,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4880.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 198,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4904.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 199,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4928.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 200,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4952.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 201,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        4976.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 202,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5000.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 203,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5024.5
+      ],
+      [
+        443,
+        18
+      ]
+    ],
+    "label" : "Review release notes and verify the project remains ready today.",
+    "readingOrder" : 204,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5078.5
+      ],
+      [
+        104.5,
+        14.5
+      ]
+    ],
+    "label" : "ATTACHMENTS",
+    "readingOrder" : 205,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5117
+      ],
+      [
+        1116,
+        37
+      ]
+    ],
+    "label" : "Open Evidence 1.jpg",
+    "readingOrder" : 206,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5178.5
+      ],
+      [
+        1116,
+        37
+      ]
+    ],
+    "label" : "Open Evidence 2.jpg",
+    "readingOrder" : 207,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5240
+      ],
+      [
+        1116,
+        37
+      ]
+    ],
+    "label" : "Open Evidence 3.jpg",
+    "readingOrder" : 208,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5301.5
+      ],
+      [
+        1116,
+        37
+      ]
+    ],
+    "label" : "Open Evidence 4.jpg",
+    "readingOrder" : 209,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5363
+      ],
+      [
+        1116,
+        37
+      ]
+    ],
+    "label" : "Open Evidence 5.jpg",
+    "readingOrder" : 210,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5424.5
+      ],
+      [
+        1116,
+        37
+      ]
+    ],
+    "label" : "Open Evidence 6.jpg",
+    "readingOrder" : 211,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5499.5
+      ],
+      [
+        113,
+        14.5
+      ]
+    ],
+    "label" : "YOUR ANSWERS",
+    "readingOrder" : 212,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5542
+      ],
+      [
+        205.5,
+        20.5
+      ]
+    ],
+    "label" : "Choose a release channel",
+    "readingOrder" : 213,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5574.5
+      ],
+      [
+        1116,
+        44
+      ]
+    ],
+    "label" : "Beta, Recommended",
+    "readingOrder" : 214,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5626.5
+      ],
+      [
+        1116,
+        44
+      ]
+    ],
+    "label" : "Public",
+    "readingOrder" : 215,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5678.5
+      ],
+      [
+        1116,
+        43.5
+      ]
+    ],
+    "label" : "Write my own",
+    "readingOrder" : 216,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5764
+      ],
+      [
+        198,
+        20.5
+      ]
+    ],
+    "label" : "Pick the required checks",
+    "readingOrder" : 217,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5796.5
+      ],
+      [
+        1116,
+        43.5
+      ]
+    ],
+    "label" : "Smoke test, Recommended",
+    "readingOrder" : 218,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5848
+      ],
+      [
+        1116,
+        43.5
+      ]
+    ],
+    "label" : "Read the notes, Recommended",
+    "readingOrder" : 219,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5899.5
+      ],
+      [
+        1116,
+        43.5
+      ]
+    ],
+    "label" : "Write my own",
+    "readingOrder" : 220,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        5985
+      ],
+      [
+        140,
+        20.5
+      ]
+    ],
+    "label" : "Name the release",
+    "readingOrder" : 221,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-form-answer",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        42,
+        6040.5
+      ],
+      [
+        1052,
+        18
+      ]
+    ],
+    "label" : "Type an answer",
+    "readingOrder" : 222,
+    "traits" : 0,
+    "value" : "Harbor"
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1094,
+        6027.5
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 223,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        6085.5
+      ],
+      [
+        85,
+        14.5
+      ]
+    ],
+    "label" : "Recommended",
+    "readingOrder" : 224,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        6142
+      ],
+      [
+        175.5,
+        20.5
+      ]
+    ],
+    "label" : "Write the tester notes",
+    "readingOrder" : 225,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-form-answer",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        42,
+        6184.5
+      ],
+      [
+        1052,
+        72
+      ]
+    ],
+    "label" : "Type an answer",
+    "readingOrder" : 226,
+    "traits" : 0
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1094,
+        6184.5
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 227,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        6308.5
+      ],
+      [
+        168,
+        20.5
+      ]
+    ],
+    "label" : "Set the retry window",
+    "readingOrder" : 228,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        6341.5
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Decrease",
+    "readingOrder" : 229,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        90,
+        6349
+      ],
+      [
+        60,
+        21
+      ]
+    ],
+    "readingOrder" : 230,
+    "traits" : 0,
+    "value" : "15"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        156,
+        6350.5
+      ],
+      [
+        54.5,
+        18
+      ]
+    ],
+    "label" : "minutes",
+    "readingOrder" : 231,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        232.5,
+        6341.5
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Increase",
+    "readingOrder" : 232,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        6384.33
+      ],
+      [
+        149,
+        14.5
+      ]
+    ],
+    "label" : "From 5 to 60, in steps of 5",
+    "readingOrder" : 233,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1063,
+        6384.33
+      ],
+      [
+        85,
+        14.5
+      ]
+    ],
+    "label" : "Recommended",
+    "readingOrder" : 234,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        6440.83
+      ],
+      [
+        201.5,
+        20.5
+      ]
+    ],
+    "label" : "Set the first rollout share",
+    "readingOrder" : 235,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        6473.83
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Decrease",
+    "readingOrder" : 236,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        90,
+        6481.33
+      ],
+      [
+        60,
+        21
+      ]
+    ],
+    "readingOrder" : 237,
+    "traits" : 0,
+    "value" : "0,5"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        172,
+        6473.83
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Increase",
+    "readingOrder" : 238,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        6516.66
+      ],
+      [
+        160.5,
+        14.5
+      ]
+    ],
+    "label" : "From 0 to 1, in steps of 0,25",
+    "readingOrder" : 239,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1063,
+        6516.66
+      ],
+      [
+        85,
+        14.5
+      ]
+    ],
+    "label" : "Recommended",
+    "readingOrder" : 240,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        6573.16
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 241,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1031,
+        6573.16
+      ],
+      [
+        131,
+        36
+      ]
+    ],
+    "label" : "Send answers",
+    "readingOrder" : 242,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6631.16
+      ],
+      [
+        204.5,
+        14.5
+      ]
+    ],
+    "label" : "ASK THE FONSO A QUESTION",
+    "readingOrder" : 243,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-clarification-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        6667.66
+      ],
+      [
+        1116,
+        18
+      ]
+    ],
+    "label" : "Ask for clarification",
+    "readingOrder" : 244,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        6695.66
+      ],
+      [
+        432,
+        14.5
+      ]
+    ],
+    "label" : "This asks for more information without sending an answer or closing the ask.",
+    "readingOrder" : 245,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        6730.16
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 246,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        971,
+        6730.16
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 247,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1015,
+        6734.16
+      ],
+      [
+        133,
+        36
+      ]
+    ],
+    "label" : "Send question",
+    "readingOrder" : 248,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        6816.16
+      ],
+      [
+        139.5,
+        18
+      ]
+    ],
+    "label" : "Dismiss this ask",
+    "readingOrder" : 249,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        6840.16
+      ],
+      [
+        471,
+        14.5
+      ]
+    ],
+    "label" : "Dismissing ends the request without an answer. Use it when the ask has gone stale.",
+    "readingOrder" : 250,
+    "traits" : 64
+  }
+]

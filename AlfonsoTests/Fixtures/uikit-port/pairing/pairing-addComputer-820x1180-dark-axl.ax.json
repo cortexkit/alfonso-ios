@@ -1,0 +1,146 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        121
+      ],
+      [
+        780,
+        78.5
+      ]
+    ],
+    "label" : "Scan or paste a pairing code",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        473.5
+      ],
+      [
+        780,
+        119.5
+      ]
+    ],
+    "label" : "Studio, Online",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        593
+      ],
+      [
+        780,
+        119.5
+      ]
+    ],
+    "label" : "Workshop, Not online now",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        199.5
+      ],
+      [
+        780,
+        206
+      ]
+    ],
+    "label" : "On the computer you're adding, open Alfonso and choose Computers, then Add a phone. Then scan the code, or copy and paste it here.\n\nNo Alfonso app there? Run ck callosum pair --qr",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        405.5
+      ],
+      [
+        780,
+        68
+      ]
+    ],
+    "label" : "On your account",
+    "readingOrder" : 4,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        712.5
+      ],
+      [
+        780,
+        91.70000000000005
+      ]
+    ],
+    "label" : "Computers on your account that this phone hasn't paired.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        333.5,
+        41
+      ],
+      [
+        153,
+        26
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 6,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        732,
+        36
+      ],
+      [
+        74,
+        36
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 7,
+    "traits" : 1
+  }
+]

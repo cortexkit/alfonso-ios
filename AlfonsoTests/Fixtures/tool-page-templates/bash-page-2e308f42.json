@@ -1,0 +1,1 @@
+{"catalog":{"digest":"sha256:a95693cfabc0bf2d7e7276fd1c634128d96c11605c1cdfe480da9ac2418683a4","version":"1.1"},"executionDialect":"1.0","profile":"tool_page","reads":[],"schema":"occipital.template/1","source":"<TextContent text=\"AFT bash\" />\n\n<TextContent text={view.output ?? \"No output was kept.\"} />"}

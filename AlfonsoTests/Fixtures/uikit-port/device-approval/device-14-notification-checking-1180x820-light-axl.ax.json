@@ -1,0 +1,57 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        56
+      ],
+      [
+        295.5,
+        48
+      ]
+    ],
+    "label" : "Security request",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1126,
+        61
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        138
+      ],
+      [
+        258,
+        43.5
+      ]
+    ],
+    "label" : "Checking with your account…",
+    "readingOrder" : 2,
+    "traits" : 512,
+    "value" : "1"
+  }
+]

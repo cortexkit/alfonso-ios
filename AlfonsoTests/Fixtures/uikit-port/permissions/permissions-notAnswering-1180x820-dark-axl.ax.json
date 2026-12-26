@@ -1,0 +1,344 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        585.99931037426,
+        47.833333333333336
+      ],
+      [
+        48.0013792514801,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Cedar",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        -169.5
+      ],
+      [
+        262.5,
+        48
+      ]
+    ],
+    "label" : "Full file access",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        42,
+        -116.5
+      ],
+      [
+        195,
+        38.5
+      ]
+    ],
+    "label" : "Broad access",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        -73
+      ],
+      [
+        167,
+        38.5
+      ]
+    ],
+    "label" : "work-laptop",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1011,
+        -24.5
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        69
+      ],
+      [
+        414,
+        48
+      ]
+    ],
+    "label" : "Create calendar events",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        121
+      ],
+      [
+        394.5,
+        38.5
+      ]
+    ],
+    "label" : "work-laptop · Ends tomorrow",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1011,
+        169.5
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        263
+      ],
+      [
+        386,
+        48
+      ]
+    ],
+    "label" : "Read calendar events",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        315
+      ],
+      [
+        151.5,
+        38.5
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1011,
+        363.5
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        457
+      ],
+      [
+        282.5,
+        48
+      ]
+    ],
+    "label" : "Read reminders",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        509
+      ],
+      [
+        151.5,
+        38.5
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1011,
+        557.5
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        651
+      ],
+      [
+        365.5,
+        48
+      ]
+    ],
+    "label" : "Run the backup flow",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        703
+      ],
+      [
+        158.5,
+        38.5
+      ]
+    ],
+    "label" : "mac-studio",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        745.5
+      ],
+      [
+        341.5,
+        38.5
+      ]
+    ],
+    "label" : "Not checked since 10:42",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        820
+      ],
+      [
+        1140,
+        89
+      ]
+    ],
+    "label" : "Workers' access · 2",
+    "readingOrder" : 18,
+    "traits" : 1
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "consumers": [
+    "desktop",
+    "phone"
+  ],
+  "reply": {
+    "result": {
+      "mutes": [],
+      "nextCursor": null,
+      "notices": [
+        {
+          "attachments": [
+            {
+              "url": "https://github.com/example/repo/actions/runs/1"
+            },
+            {
+              "artifact_id": "art_0123456789abcdef"
+            },
+            {
+              "path": "/Users/user/Work/report.md"
+            },
+            {
+              "mime": "text/html",
+              "title": "Page",
+              "url": "https://example.com/page"
+            },
+            {
+              "path": "/Users/user/Work/notes.md",
+              "title": "Notes"
+            },
+            {
+              "artifact_id": "art_fedcba9876543210"
+            }
+          ],
+          "body": null,
+          "createdAt": 10,
+          "id": 1,
+          "key": "fixture:attachments",
+          "muted": false,
+          "rateLimited": "none",
+          "readAt": null,
+          "requestedSeverity": "attention",
+          "resolution": null,
+          "resolvedAt": null,
+          "senderId": "head",
+          "senderKind": "agent",
+          "senderName": "head",
+          "severity": "attention",
+          "state": "unread",
+          "title": "fixture",
+          "updatedAt": 10
+        }
+      ]
+    }
+  },
+  "request": {
+    "method": "notice.list",
+    "params": {}
+  },
+  "stored_attachments": [
+    "https://github.com/example/repo/actions/runs/1",
+    "art_0123456789abcdef",
+    "/Users/user/Work/report.md",
+    {
+      "mime": "text/html",
+      "title": "Page",
+      "url": "https://example.com/page"
+    },
+    {
+      "path": "/Users/user/Work/notes.md",
+      "title": "Notes"
+    },
+    {
+      "artifact_id": "art_fedcba9876543210"
+    },
+    {
+      "title": "no locator"
+    },
+    "",
+    7
+  ]
+}

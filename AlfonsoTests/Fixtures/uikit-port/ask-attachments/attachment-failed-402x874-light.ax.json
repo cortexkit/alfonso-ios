@@ -1,0 +1,129 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46.00000000000001,
+        73.66666666666667
+      ],
+      [
+        110.66666666666669,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Build report.txt",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        94
+      ],
+      [
+        76,
+        14.333333333333329
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "doc.text",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        174,
+        392.8333333333333
+      ],
+      [
+        54,
+        54
+      ]
+    ],
+    "label" : "File",
+    "readingOrder" : 3,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        85.66666666666667,
+        460.8333333333333
+      ],
+      [
+        230.66666666666663,
+        27.666666666666686
+      ]
+    ],
+    "label" : "Couldn't load this file",
+    "readingOrder" : 4,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        161.66666666666666,
+        495.5
+      ],
+      [
+        78.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Didn't load.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        153,
+        531.5
+      ],
+      [
+        96,
+        36
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

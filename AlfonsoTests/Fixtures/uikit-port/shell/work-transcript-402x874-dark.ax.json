@@ -1,0 +1,39 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        65.33333333333334,
+        470.8333333333333
+      ],
+      [
+        271.33333333333326,
+        14.333333333333314
+      ]
+    ],
+    "label" : "This transcript can't be opened from this phone.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "BackButton",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        62
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Home",
+    "readingOrder" : 1,
+    "traits" : 1
+  }
+]

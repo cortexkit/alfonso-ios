@@ -1,0 +1,75 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        187.66666666666666,
+        442.6666666666667
+      ],
+      [
+        26.666667938232422,
+        24.33333396911621
+      ]
+    ],
+    "label" : "Warning",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        42.33333333333334,
+        476.6666666666667
+      ],
+      [
+        317.33333333333326,
+        38.333333333333314
+      ]
+    ],
+    "label" : "Studio couldn't understand the request for this run. Updating the app may help.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "BackButton",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        62
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        139.33333333333331,
+        73.66666666666666
+      ],
+      [
+        123,
+        20.66666666666667
+      ]
+    ],
+    "label" : "Harbour survey",
+    "readingOrder" : 3,
+    "traits" : 65536
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        506.5
+      ],
+      [
+        719,
+        49
+      ]
+    ],
+    "label" : "Studio is already paired with this phone",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        565.5
+      ],
+      [
+        921.5,
+        38.5
+      ]
+    ],
+    "label" : "If you go on, Studio checks again that this is the official Alfonso app.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        624
+      ],
+      [
+        1116,
+        67
+      ]
+    ],
+    "label" : "Continue",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        701
+      ],
+      [
+        1116,
+        67
+      ]
+    ],
+    "label" : "Scan again",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        40.666666666666664
+      ],
+      [
+        84.81377875804901,
+        34.66666666666668
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        533.5588875412941,
+        47.833333333333336
+      ],
+      [
+        112.8822249174118,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Prove this app",
+    "readingOrder" : 5,
+    "traits" : 65536
+  }
+]

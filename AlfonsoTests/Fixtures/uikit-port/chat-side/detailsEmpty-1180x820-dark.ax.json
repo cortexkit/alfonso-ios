@@ -1,0 +1,272 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        562.5891636013985,
+        47.833333333333336
+      ],
+      [
+        54.821672797203064,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        98
+      ],
+      [
+        60,
+        29
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        153
+      ],
+      [
+        377.3333333333333,
+        35
+      ]
+    ],
+    "label" : "Team",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        401.33333333333337,
+        153
+      ],
+      [
+        377.33333333333337,
+        35
+      ]
+    ],
+    "label" : "Setup",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        780.6666666666666,
+        153
+      ],
+      [
+        377.33333333333337,
+        35
+      ]
+    ],
+    "label" : "Context",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        214
+      ],
+      [
+        67.5,
+        14.5
+      ]
+    ],
+    "label" : "CONTEXT",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        252.5
+      ],
+      [
+        264.5,
+        17
+      ]
+    ],
+    "label" : "Magic Context doesn't manage this chat.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        307.5
+      ],
+      [
+        48.5,
+        14.5
+      ]
+    ],
+    "label" : "CACHE",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        203.41666666666666,
+        344
+      ],
+      [
+        10.5,
+        24
+      ]
+    ],
+    "label" : "–",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        583.5,
+        344
+      ],
+      [
+        13,
+        24
+      ]
+    ],
+    "label" : "0",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        964.8333333333333,
+        344
+      ],
+      [
+        13,
+        24
+      ]
+    ],
+    "label" : "0",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        160.91666666666666,
+        371
+      ],
+      [
+        95.49999999999997,
+        14.5
+      ]
+    ],
+    "label" : "Read from cache",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        573.75,
+        371
+      ],
+      [
+        32.5,
+        14.5
+      ]
+    ],
+    "label" : "Busts",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        954.8333333333333,
+        371
+      ],
+      [
+        33,
+        14.5
+      ]
+    ],
+    "label" : "Steps",
+    "readingOrder" : 14,
+    "traits" : 64
+  }
+]

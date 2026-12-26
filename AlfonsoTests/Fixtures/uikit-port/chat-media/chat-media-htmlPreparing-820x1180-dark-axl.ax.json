@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        43.5
+      ],
+      [
+        98,
+        19.5
+      ]
+    ],
+    "label" : "Harbour.html",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        64
+      ],
+      [
+        103,
+        14.5
+      ]
+    ],
+    "label" : "~/Reports • HTML",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        90
+      ],
+      [
+        102.5,
+        55.5
+      ]
+    ],
+    "label" : "Page",
+    "readingOrder" : 3,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        128.5,
+        90
+      ],
+      [
+        133.5,
+        55.5
+      ]
+    ],
+    "label" : "Source",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        388.5,
+        624.5
+      ],
+      [
+        43.5,
+        43.5
+      ]
+    ],
+    "readingOrder" : 5,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        327.75,
+        677.75
+      ],
+      [
+        164.5,
+        14.5
+      ]
+    ],
+    "label" : "Preparing the page on Studio",
+    "readingOrder" : 6,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        140,
+        751.5
+      ],
+      [
+        273.5,
+        26.5
+      ]
+    ],
+    "label" : "Add Agent 01 to ROOM 01?",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        140,
+        800
+      ],
+      [
+        540,
+        42
+      ]
+    ],
+    "label" : "Add Agent 01",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        140,
+        852
+      ],
+      [
+        540,
+        42
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        372,
+        718.5
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 3,
+    "traits" : 1,
+    "value" : "Collapsed"
+  }
+]

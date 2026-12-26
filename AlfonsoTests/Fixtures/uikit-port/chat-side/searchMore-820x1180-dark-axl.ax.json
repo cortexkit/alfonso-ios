@@ -1,0 +1,272 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        53
+      ],
+      [
+        257,
+        53
+      ]
+    ],
+    "label" : "Search Finch",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        677.5,
+        46
+      ],
+      [
+        122.5,
+        67
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        89.5,
+        141
+      ],
+      [
+        641.5,
+        44.5
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 0,
+    "value" : "plan"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        742.5,
+        143
+      ],
+      [
+        40,
+        40
+      ]
+    ],
+    "label" : "Clear search",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        219
+      ],
+      [
+        780,
+        131
+      ]
+    ],
+    "label" : "Finch, Time unknown, The plan for the first report is ready.",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        362
+      ],
+      [
+        780,
+        179
+      ]
+    ],
+    "label" : "You, Time unknown, The plan for report 2 has an outline and next steps.",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        553
+      ],
+      [
+        780,
+        179
+      ]
+    ],
+    "label" : "Finch, Time unknown, The plan for report 3 has an outline and next steps.",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        744
+      ],
+      [
+        780,
+        179
+      ]
+    ],
+    "label" : "You, Time unknown, The plan for report 4 has an outline and next steps.",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        935
+      ],
+      [
+        780,
+        179
+      ]
+    ],
+    "label" : "Finch, Time unknown, The plan for report 5 has an outline and next steps.",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1126
+      ],
+      [
+        780,
+        179
+      ]
+    ],
+    "label" : "You, Time unknown, The plan for report 6 has an outline and next steps.",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1317
+      ],
+      [
+        780,
+        179
+      ]
+    ],
+    "label" : "Finch, Time unknown, The plan for report 7 has an outline and next steps.",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1508
+      ],
+      [
+        780,
+        179
+      ]
+    ],
+    "label" : "You, Time unknown, The plan for report 8 has an outline and next steps.",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1699
+      ],
+      [
+        780,
+        179
+      ]
+    ],
+    "label" : "Finch, Time unknown, The plan for report 9 has an outline and next steps.",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1890
+      ],
+      [
+        780,
+        179
+      ]
+    ],
+    "label" : "You, Time unknown, The plan for report 10 has an outline and next steps.",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2081
+      ],
+      [
+        780,
+        179
+      ]
+    ],
+    "label" : "Finch, Time unknown, The plan for report 11 has an outline and next steps.",
+    "readingOrder" : 14,
+    "traits" : 1
+  }
+]

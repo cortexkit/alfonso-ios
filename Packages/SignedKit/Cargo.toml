@@ -1,0 +1,44 @@
+# The shared reader for signed cards, and the bridge that Swift calls. Nothing of iOS is in here, so that all of it is
+# built and tested on Linux.
+[workspace]
+resolver = "3"
+members = ["bridge", "vendor/phone-signed"]
+
+# The copied crate takes its version, edition, dependencies and lints from its workspace. They're the same here as in
+# alfonso-android/rust/Cargo.toml at the commit in vendor/PHONE_SIGNED, so both phones compile the same crate. Compare
+# them, and the versions in Cargo.lock, whenever the crate is taken anew.
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+# With the order of an object's members kept, as Android ships it: answers are written out in that order.
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+# The library should add about one megabyte to the app. With "z" it's 1.06 million bytes, and with "s" clearly more. The
+# largest recorded card still takes only a few milliseconds.
+opt-level = "z"
+# Keep only what the C entry points reach.
+lto = "fat"
+codegen-units = 1
+# A panic is caught at the entry points. With "abort" it would end the app.
+panic = "unwind"
+debug = false
+
+# Reading the recorded cards some hundred thousand times takes minutes without this.
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.base64]
+opt-level = 3
+[profile.dev.package.p256]
+opt-level = 3

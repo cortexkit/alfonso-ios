@@ -1,0 +1,39 @@
+{
+  "get_granted": {
+    "result": {
+      "grant_instance": "<grant-instance>",
+      "state": "granted"
+    }
+  },
+  "get_none": {
+    "result": {
+      "state": "none"
+    }
+  },
+  "grant": {
+    "result": {
+      "state": "granted"
+    }
+  },
+  "plugin_access_changed": {
+    "body": {
+      "agent_id": "agent_0000000000000001",
+      "cause": "granted",
+      "grant_instance": "<grant-instance>",
+      "package": "@cortexkit/plugin-notion",
+      "state": "granted",
+      "summary": "Finds pages in a workspace.",
+      "title": "Notion workspace"
+    },
+    "headers": {
+      "agent": "agent_0000000000000001",
+      "package": "@cortexkit/plugin-notion"
+    },
+    "version": 1
+  },
+  "revoke": {
+    "result": {
+      "state": "none"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        110
+      ],
+      [
+        732.5,
+        42.5
+      ]
+    ],
+    "label" : "A computer named Studio is already paired with this phone. This code has a different key, so it's another computer. Pair it only if you have two computers with that name.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        172.5
+      ],
+      [
+        96,
+        34.5
+      ]
+    ],
+    "label" : "Pair it too",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        217
+      ],
+      [
+        83.5,
+        20.5
+      ]
+    ],
+    "label" : "Scan again",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        13.999999999999998,
+        36
+      ],
+      [
+        76.5,
+        36
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346.5,
+        43.5
+      ],
+      [
+        127,
+        21
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 4,
+    "traits" : 65536
+  }
+]

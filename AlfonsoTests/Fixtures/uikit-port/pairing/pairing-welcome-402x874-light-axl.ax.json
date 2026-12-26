@@ -1,0 +1,129 @@
+[
+  {
+    "accessibilityIdentifier" : "AlfonsoFigure",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.33333333333333,
+        206.33333333333331
+      ],
+      [
+        65,
+        58.66666793823242
+      ]
+    ],
+    "label" : "Alfonso",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        280.66666666666663
+      ],
+      [
+        338,
+        208.66666666666663
+      ]
+    ],
+    "label" : "Pair once, in person; then reach home from anywhere.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        595.9999999999999
+      ],
+      [
+        370,
+        222
+      ]
+    ],
+    "label" : "Add this phone → sign in → scan the computer's pairing code.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        833
+      ],
+      [
+        269.66666666666663,
+        43
+      ]
+    ],
+    "label" : "1. Add this phone",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        878
+      ],
+      [
+        302.66666666666663,
+        119.66666666666674
+      ]
+    ],
+    "label" : "Sign in to your CortexKit account so this device is yours.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        528
+      ],
+      [
+        370,
+        68
+      ]
+    ],
+    "label" : "How it works",
+    "readingOrder" : 5,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        116
+      ],
+      [
+        370,
+        62.33333333333334
+      ]
+    ],
+    "label" : "Pair your phone",
+    "readingOrder" : 6,
+    "traits" : 65536
+  }
+]

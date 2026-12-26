@@ -1,0 +1,159 @@
+{
+  "empty_fleet": {
+    "result": {
+      "card_section": "Linear\nCalls: mcp_remote · mcp.linear.app\nSign-in: none\n- search_issues (read)\n- get_issue (read)\n- create_issue (write; asks first)\n- comment_issue (write; asks first)\n- update_issue_status (write; asks first)\nReads 2 · Changes 3",
+      "ok": true
+    }
+  },
+  "fleet_unavailable": {
+    "result": {
+      "ok": false,
+      "refusals": [
+        {
+          "package": "@cortexkit/plugin-linear",
+          "reason": "fleet_unavailable: could not read the Fonso fleet"
+        }
+      ]
+    }
+  },
+  "install": {
+    "result": {
+      "card_picks": {
+        "sections": [
+          {
+            "key": "alfonsos",
+            "kind": "alfonso",
+            "label": "Which Fonsos may use Linear issues?",
+            "max": 3,
+            "min": 0,
+            "options": [
+              {
+                "id": "agent_0000000000000002",
+                "label": "Ada (agent_0000000000000002)"
+              },
+              {
+                "id": "agent_0000000000000001",
+                "label": "Ada (served-workspace)"
+              },
+              {
+                "id": "agent_0000000000000003",
+                "label": "Sam"
+              }
+            ]
+          }
+        ]
+      },
+      "card_section": "Linear\nCalls: mcp_remote · mcp.linear.app\nSign-in: none\n- search_issues (read)\n- get_issue (read)\n- create_issue (write; asks first)\n- comment_issue (write; asks first)\n- update_issue_status (write; asks first)\nReads 2 · Changes 3",
+      "ok": true,
+      "picks_digest": "abdccf8b28bef759ee77a4570a21cb1d916bcaabe024652a02ea6621a8107a10"
+    }
+  },
+  "two_candidates": {
+    "result": {
+      "card_section": "Linear\nCalls: mcp_remote · mcp.linear.app\nSign-in: none\n- search_issues (read)\n- get_issue (read)\n- create_issue (write; asks first)\n- comment_issue (write; asks first)\n- update_issue_status (write; asks first)\nReads 2 · Changes 3\n\nLinear\nCalls: mcp_remote · mcp.linear.app\nSign-in: none\n- search_issues (read)\n- get_issue (read)\n- create_issue (write; asks first)\n- comment_issue (write; asks first)\n- update_issue_status (write; asks first)\nReads 2 · Changes 3",
+      "ok": true
+    }
+  },
+  "unchanged": {
+    "result": {
+      "card_section": "Linear\nCalls: mcp_remote · mcp.linear.app\nSign-in: none\n- search_issues (read)\n- get_issue (read)\n- create_issue (write; asks first)\n- comment_issue (write; asks first)\n- update_issue_status (write; asks first)\nReads 2 · Changes 3",
+      "ok": true
+    }
+  },
+  "unchanged_and_new": {
+    "result": {
+      "card_picks": {
+        "sections": [
+          {
+            "key": "alfonsos",
+            "kind": "alfonso",
+            "label": "Which Fonsos may use Linear issues?",
+            "max": 3,
+            "min": 0,
+            "options": [
+              {
+                "id": "agent_0000000000000002",
+                "label": "Ada (agent_0000000000000002)"
+              },
+              {
+                "id": "agent_0000000000000001",
+                "label": "Ada (served-workspace)"
+              },
+              {
+                "id": "agent_0000000000000003",
+                "label": "Sam"
+              }
+            ]
+          }
+        ]
+      },
+      "card_section": "Linear\nCalls: mcp_remote · mcp.linear.app\nSign-in: none\n- search_issues (read)\n- get_issue (read)\n- create_issue (write; asks first)\n- comment_issue (write; asks first)\n- update_issue_status (write; asks first)\nReads 2 · Changes 3\n\nLinear\nCalls: mcp_remote · mcp.linear.app\nSign-in: none\n- search_issues (read)\n- get_issue (read)\n- create_issue (write; asks first)\n- comment_issue (write; asks first)\n- update_issue_status (write; asks first)\nReads 2 · Changes 3",
+      "ok": true,
+      "picks_digest": "abdccf8b28bef759ee77a4570a21cb1d916bcaabe024652a02ea6621a8107a10"
+    }
+  },
+  "upgrade_preserving": {
+    "result": {
+      "card_picks": {
+        "sections": [
+          {
+            "key": "alfonsos",
+            "kind": "alfonso",
+            "label": "Which other Fonsos may use Linear issues? Fonsos with access keep it.",
+            "max": 3,
+            "min": 0,
+            "options": [
+              {
+                "id": "agent_0000000000000002",
+                "label": "Ada (agent_0000000000000002)"
+              },
+              {
+                "id": "agent_0000000000000001",
+                "label": "Ada (served-workspace)"
+              },
+              {
+                "id": "agent_0000000000000003",
+                "label": "Sam"
+              }
+            ]
+          }
+        ]
+      },
+      "card_section": "Linear\nCalls: mcp_remote · mcp.linear.app\nSign-in: none\n- search_issues (read)\n- get_issue (read)\n- create_issue (write; asks first)\n- comment_issue (write; asks first)\nReads 2 · Changes 2",
+      "ok": true,
+      "picks_digest": "c4fd7d31176e756bf4e883b25b056fd8eae777fb57e7ecbf7be948caa54b0a93"
+    }
+  },
+  "upgrade_revoking": {
+    "result": {
+      "card_picks": {
+        "sections": [
+          {
+            "key": "alfonsos",
+            "kind": "alfonso",
+            "label": "Which Fonsos may use Linear issues after this update? Access ends for anyone not picked.",
+            "max": 3,
+            "min": 0,
+            "options": [
+              {
+                "id": "agent_0000000000000002",
+                "label": "Ada (agent_0000000000000002)"
+              },
+              {
+                "id": "agent_0000000000000001",
+                "label": "Ada (served-workspace)"
+              },
+              {
+                "id": "agent_0000000000000003",
+                "label": "Sam"
+              }
+            ]
+          }
+        ]
+      },
+      "card_section": "Linear\nCalls: mcp_remote · mcp.linear.app\nSign-in: none\n- search_issues (read)\n- get_issue (read)\n- create_issue (write; asks first)\n- comment_issue (write; asks first)\n- update_issue_status (write; asks first)\nReads 2 · Changes 3",
+      "ok": true,
+      "picks_digest": "09f527e654fc42c1f2d7f9bcee2f631bcf59a8431db5f012172a70b8d06e3e7e"
+    }
+  }
+}

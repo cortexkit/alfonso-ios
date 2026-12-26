@@ -1,0 +1,380 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        132,
+        129
+      ],
+      [
+        236,
+        73
+      ]
+    ],
+    "label" : "The first layout is ready. I’m checking the smaller window next.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        137,
+        225
+      ],
+      [
+        247,
+        15
+      ]
+    ],
+    "label" : "Working",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        270
+      ],
+      [
+        178,
+        35
+      ]
+    ],
+    "label" : "Board, 2",
+    "readingOrder" : 2,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        202,
+        270
+      ],
+      [
+        178,
+        35
+      ]
+    ],
+    "label" : "Artifacts",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        335
+      ],
+      [
+        366,
+        100
+      ]
+    ],
+    "label" : "Check the smaller window, 2 open",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        445
+      ],
+      [
+        366,
+        117
+      ]
+    ],
+    "label" : "Prepare the review notes, 1 open",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        147,
+        62
+      ],
+      [
+        108,
+        44
+      ]
+    ],
+    "label" : "Alfonso 0, details",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        62
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Menu",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        342,
+        62
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Filter",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        -92.02,
+        764
+      ],
+      [
+        52,
+        110
+      ]
+    ],
+    "label" : "Alfonso 10",
+    "readingOrder" : 9,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        -40.019999999999996,
+        764
+      ],
+      [
+        52,
+        110
+      ]
+    ],
+    "label" : "Alfonso 2",
+    "readingOrder" : 10,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        11.980000000000004,
+        764
+      ],
+      [
+        52,
+        110
+      ]
+    ],
+    "label" : "Alfonso 9",
+    "readingOrder" : 11,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        63.97999999999999,
+        764
+      ],
+      [
+        52,
+        110
+      ]
+    ],
+    "label" : "Alfonso 7",
+    "readingOrder" : 12,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        115.97999999999999,
+        764
+      ],
+      [
+        52,
+        110
+      ]
+    ],
+    "label" : "Alfonso 8, 2 waiting on you",
+    "readingOrder" : 13,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        163.3,
+        739.25
+      ],
+      [
+        75.4,
+        159.5
+      ]
+    ],
+    "label" : "Alfonso 0",
+    "readingOrder" : 14,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        234.01999999999998,
+        764
+      ],
+      [
+        52,
+        110
+      ]
+    ],
+    "label" : "Alfonso 3, 1 waiting on you, blocking",
+    "readingOrder" : 15,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        286.02,
+        764
+      ],
+      [
+        52,
+        110
+      ]
+    ],
+    "label" : "Alfonso 4, 1 waiting on you",
+    "readingOrder" : 16,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        338.02,
+        764
+      ],
+      [
+        52,
+        110
+      ]
+    ],
+    "label" : "Alfonso 6",
+    "readingOrder" : 17,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        390.02,
+        764
+      ],
+      [
+        52,
+        110
+      ]
+    ],
+    "label" : "Alfonso 1",
+    "readingOrder" : 18,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        442.02,
+        764
+      ],
+      [
+        52,
+        110
+      ]
+    ],
+    "label" : "Alfonso 5",
+    "readingOrder" : 19,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        494.02,
+        764
+      ],
+      [
+        52,
+        110
+      ]
+    ],
+    "label" : "Alfonso 11",
+    "readingOrder" : 20,
+    "traits" : 0
+  }
+]

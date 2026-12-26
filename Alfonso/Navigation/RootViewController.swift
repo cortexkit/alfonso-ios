@@ -1,0 +1,706 @@
+import Observation
+import UIKit
+
+/// Native root surface: pairing gate, the one home navigation stack, root
+/// sheets, and the toast layer above that stack but below presentations.
+@MainActor
+final class RootViewController: UIViewController, UIAdaptivePresentationControllerDelegate {
+    struct PresenceLifecycle {
+        let setSceneActive: @MainActor (AppEnvironment, Bool) -> Void
+        let setLocked: @MainActor (AppEnvironment, Bool) -> Void
+        let setCovered: @MainActor (AppEnvironment, Bool) -> Void
+
+        init(
+            setSceneActive: @escaping @MainActor (AppEnvironment, Bool) -> Void = { $0.presence.setSceneActive($1) },
+            setLocked: @escaping @MainActor (AppEnvironment, Bool) -> Void = { $0.presence.setLocked($1) },
+            setCovered: @escaping @MainActor (AppEnvironment, Bool) -> Void = { $0.presence.setCovered($1) }
+        ) {
+            self.setSceneActive = setSceneActive
+            self.setLocked = setLocked
+            self.setCovered = setCovered
+        }
+
+        static let live = Self()
+    }
+
+    enum Cover {
+        case connectionSettings
+        case addComputer
+        case securityNotice
+        case bell
+    }
+
+    private let environment: AppEnvironment
+    private let activity: UserActivityMonitor
+    private let pushReport: PushRegistrationReport
+    private let pendingAgentCall: PendingLink<String>
+    private let presenceLifecycle: PresenceLifecycle
+    private let projectsPollSleep: (@MainActor (Duration) async -> Void)?
+    private let homeCover = HomeCover()
+    /// Verified waiting-confirmation taps for this scene's presence presenter,
+    /// which is created with the root, before its view and router load.
+    let confirmationTaps = PendingLink<ConfirmationTap>()
+
+    private(set) var router: RootRouter!
+    #if DEBUG
+    // The scene delegate installs this controller directly. Tests wait for
+    // UIKit to finish showing it before disconnecting the scene.
+    private(set) var hasAppearedForTesting = false
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        hasAppearedForTesting = true
+    }
+    #endif
+    private(set) var pairingModel: PairingFlowModel?
+    private(set) var currentCover: Cover?
+    private(set) var coverage = RootPresenceCoverage()
+    private var sceneState: UIScene.ActivationState
+    private var contentController: UIViewController?
+    private var toastHost: ToastHostView?
+    private var transportStatusBar: TransportStatusBar?
+    private var homeClient: ObjectIdentifier?
+    private var homeComputerClients: [ObjectIdentifier] = []
+    private var coverController: UIViewController?
+    private var spinner: UIActivityIndicatorView?
+    private var pairingTask: Task<Void, Never>?
+    /// Runs while a phone that was removed from its account deletes what it
+    /// holds of it.
+    private var leaving: Task<Void, Never>?
+    private var observesPairing = false
+    private var observesBell = false
+    private var dismissingCover = false
+    private var dismissalCompletions: [() -> Void] = []
+    /// Tries a cover again that nothing could present yet.
+    private var coverRetry: Task<Void, Never>?
+    private var pairingBatchPresentation: RootPairingBatchPresentation?
+    private var pairingBatchLocked = false
+
+    #if DEBUG
+    var diagnosticsFixture: DiagnosticsPageFactory?
+    #endif
+
+    init(
+        environment: AppEnvironment,
+        activity: UserActivityMonitor,
+        sceneState: UIScene.ActivationState,
+        pushReport: PushRegistrationReport = .shared,
+        pendingAgentCall: PendingLink<String> = PendingLink(),
+        presenceLifecycle: PresenceLifecycle = .live,
+        projectsPollSleep: (@MainActor (Duration) async -> Void)? = nil
+    ) {
+        self.environment = environment
+        self.activity = activity
+        self.sceneState = sceneState
+        self.pushReport = pushReport
+        self.pendingAgentCall = pendingAgentCall
+        self.presenceLifecycle = presenceLifecycle
+        self.projectsPollSleep = projectsPollSleep
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("The root is constructed by its scene.") }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = AgentPagePalette.UIColors.paper
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (self: RootViewController, _) in
+            self.view.setNeedsLayout()
+        }
+        router = RootRouter(
+            environment: environment,
+            activity: activity,
+            sceneState: sceneState,
+            pushReport: pushReport,
+            pendingAgentCall: pendingAgentCall,
+            homeCover: homeCover,
+            projectsPollSleep: projectsPollSleep,
+            confirmationTaps: confirmationTaps,
+            onAddComputer: { [weak self] in self?.showAddComputer() },
+            onUncoverHome: { [weak self] in self?.uncoverHome() },
+            onRevealCallHome: { [weak self] in self?.dismissAllCovers() },
+            onPresentSecurityNotice: { [weak self] in self?.showSecurityNotice() },
+            isSecurityNoticePresented: { [weak self] in self?.currentCover == .securityNotice },
+            onCoverageChanged: { [weak self] depth in
+                self?.coverage.stackDepth = depth
+                self?.updatePresenceCoverage()
+            })
+        #if DEBUG
+        if let diagnosticsFixture { router.useDiagnosticsPagesForTesting(diagnosticsFixture) }
+        #endif
+        showSpinner()
+        observeProtectedData()
+        NotificationCenter.default.addObserver(self, selector: #selector(accountWasDeleted),
+            name: AccountDeletionGate.didDelete, object: environment.deletionGate)
+        startPairingBatchPresentation()
+        presenceLifecycle.setSceneActive(environment, sceneState == .foregroundActive)
+        if environment.deletionGate.isDeleted { showAccountDeleted() } else { startPairingGate() }
+    }
+
+    private func showSpinner() {
+        let spinner = UIActivityIndicatorView(style: .medium)
+        spinner.translatesAutoresizingMaskIntoConstraints = false
+        spinner.startAnimating()
+        view.addSubview(spinner)
+        NSLayoutConstraint.activate([
+            spinner.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            spinner.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+        ])
+        self.spinner = spinner
+    }
+
+    private func startPairingGate() {
+        pairingTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            let paired = await environment.pairingStateStore.isPaired()
+            guard !Task.isCancelled else { return }
+            if paired {
+                // A cold start has no pairing scan to ask for Local Network
+                // access, and iOS blocks the first local dial until that
+                // prompt was raised. Until one warm-up has finished on this
+                // install, finish it before home starts polling the
+                // computers. After that, home doesn't wait for it.
+                let warmer = environment.localNetworkWarmer
+                let warmedBefore = await warmer.hasFinishedBefore()
+                if !warmedBefore { await warmer.warm() }
+                guard !Task.isCancelled else { return }
+                showHome()
+                if warmedBefore { await warmer.warm() }
+            } else {
+                let login = environment.loginModel
+                let returning = login?.hasPreviousEnrollment == true
+                if returning { await login?.resumeBeforeFirstPairing() }
+                guard !Task.isCancelled else { return }
+                // The sign-in page still has to say that the phone was removed.
+                showPairing(signIn: returning || environment.deletionGate.removalToShow != nil)
+            }
+        }
+    }
+
+    private func showPairing(signIn: Bool = false) {
+        guard !environment.deletionGate.isDeleted else { return }
+        let model = PairingFlowModel(
+            enrollmentService: environment.enrollmentService,
+            localNetworkWarmer: environment.localNetworkWarmer,
+            stateStore: environment.pairingStateStore)
+        if signIn || environment.loginModel?.showsApprovalWait == true {
+            model.continueFromWelcome()
+        }
+        pairingModel = model
+        let host = PairingFlowController(
+            model: model,
+            environment: environment,
+            sceneState: sceneState)
+        installContent(host)
+        let bar = TransportStatusBar(environment: environment) { [weak self] in self?.showConnectionSettings() }
+        transportStatusBar = bar
+        view.addSubview(bar)
+        // The transport controls preceded the pairing content in reading order.
+        view.accessibilityElements = [bar, host.view as UIView]
+        view.setNeedsLayout()
+        observePairingState(model)
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        guard let bar = transportStatusBar else { return }
+        let contentHeight = bar.contentHeight
+        if let contentController, contentController.additionalSafeAreaInsets.bottom != contentHeight {
+            contentController.additionalSafeAreaInsets.bottom = contentHeight
+        }
+        let height = contentHeight + view.safeAreaInsets.bottom
+        bar.frame = CGRect(x: 0, y: view.bounds.maxY - height, width: view.bounds.width, height: height)
+    }
+
+    private func observePairingState(_ model: PairingFlowModel) {
+        observesPairing = true
+        withObservationTracking {
+            _ = model.state
+        } onChange: { [weak self, weak model] in
+            Task { @MainActor in
+                guard let self, let model, self.observesPairing else { return }
+                if model.state == .paired {
+                    self.observesPairing = false
+                    self.showHome()
+                } else {
+                    self.observePairingState(model)
+                }
+            }
+        }
+    }
+
+    private func showHome() {
+        guard !environment.deletionGate.isDeleted, contentController !== router.navigation else { return }
+        pairingModel = nil
+        observesPairing = false
+        router.startHome()
+        installContent(router.navigation)
+        installToast()
+        observeBellPresentation()
+        updateHostedSceneState(in: router.navigation)
+        observeHomeClient()
+    }
+
+    private func installToast() {
+        toastHost?.removeFromSuperview()
+        let host = ToastHostView(toasts: environment.toasts, onOpen: { [weak self] route in
+                guard let self else { return }
+                router.links.ask.value = NotificationTapRouting(claim: .ask(route.ask.requestID))
+                uncoverHome()
+            })
+        toastHost = host
+        host.frame = view.bounds
+        host.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(host)
+    }
+
+    private func observeHomeClient() {
+        let (client, computers) = withObservationTracking {
+            (ObjectIdentifier(environment.managementClient as AnyObject),
+             environment.computerClients.map { ObjectIdentifier($0.client) } + [ObjectIdentifier(environment.connections.removals)])
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.replaceHomeAfterTransition() }
+        }
+        defer { homeClient = client; homeComputerClients = computers }
+        guard let homeClient, homeClient != client || homeComputerClients != computers else { return }
+        router.replaceHome()
+        installToast()
+        if homeClient != client { replaceClientBoundCover() }
+    }
+
+    private func replaceHomeAfterTransition() {
+        guard !environment.deletionGate.isDeleted, homeClient != nil else { return }
+        if let transition = router.navigation.transitionCoordinator ?? coverController?.transitionCoordinator,
+           transition.animate(alongsideTransition: nil, completion: { [weak self] _ in
+               Task { @MainActor in self?.replaceHomeAfterTransition() }
+           }) { return }
+        observeHomeClient()
+    }
+
+    private func installContent(_ controller: UIViewController) {
+        removeContent()
+        contentController = controller
+        addChild(controller)
+        controller.view.frame = view.bounds
+        controller.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(controller.view)
+        controller.didMove(toParent: self)
+    }
+
+    private func removeContent() {
+        spinner?.removeFromSuperview()
+        spinner = nil
+        toastHost?.removeFromSuperview()
+        toastHost = nil
+        transportStatusBar?.removeFromSuperview()
+        transportStatusBar = nil
+        view.accessibilityElements = nil
+        if let old = contentController {
+            old.willMove(toParent: nil)
+            old.view.removeFromSuperview()
+            old.removeFromParent()
+        }
+        contentController = nil
+    }
+
+    @objc nonisolated private func accountWasDeleted() {
+        Task { @MainActor [weak self] in self?.showAccountDeleted() }
+    }
+
+    private func showAccountDeleted() {
+        guard environment.deletionGate.isDeleted, !(contentController is AccountDeletedPage), leaving == nil else { return }
+        pairingTask?.cancel()
+        pairingModel = nil
+        observesPairing = false
+        observesBell = false
+        homeClient = nil
+        pairingBatchPresentation?.stop()
+        pairingBatchPresentation = nil
+        environment.pairingBatches.setForeground(false)
+        environment.pairingBatches.setPeers([])
+        environment.toasts.dismiss()
+        dismissCurrentCover(animated: false)
+        if presentedViewController != nil { dismiss(animated: false) }
+        router.stop()
+        if environment.deletionGate.reason?.isRemoval == true {
+            leaveRemovedAccount()
+            return
+        }
+        let page = AccountDeletedPage { [weak self] in
+            guard let self else { return }
+            try await environment.signInAfterAccountDeletion()
+            showPairing(signIn: true)
+            startPairingBatchPresentation()
+        }
+        installContent(page)
+        Task { [environment] in await environment.quiesceDeletedAccount() }
+    }
+
+    /// A phone that its account removed goes on to the sign-in page by itself.
+    /// Only if it can't delete everything does a page stay, to try again.
+    private func leaveRemovedAccount() {
+        removeContent()
+        showSpinner()
+        leaving = Task { [weak self, environment] in
+            let left: Bool
+            do {
+                try await environment.leaveRemovedAccount()
+                left = true
+            } catch { left = false }
+            guard let self else { return }
+            leaving = nil
+            guard !Task.isCancelled else { return }
+            if left { showSignInAfterRemoval() } else { showRemovalFailed() }
+        }
+    }
+
+    private func showSignInAfterRemoval() {
+        showPairing(signIn: true)
+        startPairingBatchPresentation()
+    }
+
+    private func showRemovalFailed() {
+        installContent(AccountDeletedPage(words: .removed) { [weak self] in
+            guard let self else { return }
+            try await environment.leaveRemovedAccount()
+            showSignInAfterRemoval()
+        })
+    }
+
+    private func observeBellPresentation() {
+        guard !observesBell else { return }
+        observesBell = true
+        let attention = router.attentionList
+        withObservationTracking({
+            _ = (attention.isPresented, attention.openings)
+        }, onChange: { [weak self, weak attention] in
+            Task { @MainActor in
+                guard let self, let attention, self.observesBell else { return }
+                self.observesBell = false
+                if attention.isPresented {
+                    self.showBell()
+                } else if self.currentCover == .bell {
+                    self.dismissCurrentCover()
+                }
+                self.observeBellPresentation()
+            }
+        })
+        if attention.isPresented { showBell() }
+    }
+
+    func showConnectionSettings() {
+        let host = ConnectionSettingsContainer(
+            factory: router.diagnosticsPages, sceneState: sceneState,
+            close: { [weak self] in self?.dismissCurrentCover() })
+        presentCover(.connectionSettings, controller: host)
+    }
+
+    func showAddComputer() {
+        let host = AddComputerSheet(environment: environment, close: { [weak self] in self?.dismissCurrentCover() })
+        presentCover(.addComputer, controller: host)
+    }
+
+    private func showBell() {
+        guard router.home != nil else { return }
+        let bell = makeBell()
+        if let route = router.attentionList.initialRoute {
+            router.attentionList.initialRoute = nil
+            bell.open(route, animated: false)
+        }
+        presentCover(.bell, controller: bell)
+    }
+
+    private func makeBell() -> AttentionSheetController {
+        let bell = AttentionSheetController(
+            model: router.attentionList,
+            environment: environment,
+            activity: activity,
+            sceneState: sceneState, openHire: router.hiringOpener(), router: router)
+        // A sheet under the bell takes the bell with it when it closes, and
+        // UIKit doesn't tell the root. After this turn a planned dismissal has
+        // run its own completion, and a replacement bell is in place.
+        bell.didClose = { [weak self] in
+            Task { @MainActor in self?.finishDismissalIfDetached() }
+        }
+        return bell
+    }
+
+    func showSecurityNotice() {
+        guard currentCover != .securityNotice else { return }
+        presentCover(.securityNotice, controller: makeSecurityNotice())
+    }
+
+    private func makeSecurityNotice() -> DeviceApprovalOpeningSheet {
+        DeviceApprovalOpeningSheet(screen: environment.deviceApprovalScreen, client: environment.managementClient as AnyObject,
+            close: { [weak self] in self?.dismissCurrentCover() })
+    }
+
+    private func replaceClientBoundCover() {
+        finishDismissalIfDetached()
+        if pairingBatchPresentation?.afterDismissal({ [weak self] in self?.replaceClientBoundCover() }) == true { return }
+        // Bell and security belong to home. A transport change rebuilds the
+        // controller, not the presentation request or its pending notice.
+        guard let cover = currentCover, let old = coverController,
+              let presenter = old.presentingViewController, !dismissingCover else { return }
+        guard cover == .bell || cover == .securityNotice else { return }
+        presenter.dismiss(animated: false) { [weak self, weak old] in
+            guard let self, homeClient != nil, coverController === old, !dismissingCover else {
+                self?.finishDismissalIfDetached()
+                return
+            }
+            let replacement: UIViewController = cover == .bell ? makeBell() : makeSecurityNotice()
+            coverController = replacement
+            present(replacement, animated: false)
+            replacement.presentationController?.delegate = self
+        }
+    }
+
+    private func presentCover(_ cover: Cover, controller: UIViewController) {
+        guard !environment.deletionGate.isDeleted else { return }
+        coverRetry?.cancel()
+        coverRetry = nil
+        finishDismissalIfDetached()
+        guard currentCover != cover else { return }
+        if pairingBatchPresentation?.afterDismissal({ [weak self] in
+            self?.presentCover(cover, controller: controller)
+        }) == true { return }
+        if currentCover != nil {
+            dismissCurrentCover(animated: false) { [weak self] in
+                self?.presentCover(cover, controller: controller)
+            }
+            return
+        }
+        // A page can have a sheet of its own open, such as a chat's panel, when
+        // a tapped alert asks for the bell. The root can't present then, and
+        // the cover goes above that sheet.
+        guard let presenter = presentedViewController == nil
+            ? self : RootPairingBatchPresentation.topPresenter(from: self) else {
+            presentLater(cover, controller: controller)
+            return
+        }
+        currentCover = cover
+        coverController = controller
+        homeCover.isCovered = true
+        if cover == .bell { router.attentionList.isPresented = true }
+        presenter.present(controller, animated: true) { [weak self] in
+            guard let self, coverController === controller else { return }
+            setCoverage(cover, true)
+        }
+        controller.presentationController?.delegate = self
+    }
+
+    /// Another sheet is still closing, or one is open that nothing may cover,
+    /// such as the photo picker. UIKit doesn't report when that ends.
+    private func presentLater(_ cover: Cover, controller: UIViewController) {
+        coverRetry = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(200))
+            guard let self, !Task.isCancelled else { return }
+            coverRetry = nil
+            guard cover != .bell || router.attentionList.isPresented else { return }
+            presentCover(cover, controller: controller)
+        }
+    }
+
+    private func dismissCurrentCover(animated: Bool = true, completion: (() -> Void)? = nil) {
+        coverRetry?.cancel()
+        coverRetry = nil
+        finishDismissalIfDetached()
+        if pairingBatchPresentation?.afterDismissal({ [weak self] in
+            self?.dismissCurrentCover(animated: animated, completion: completion)
+        }) == true { return }
+        guard let cover = currentCover else {
+            homeCover.isCovered = false
+            completion?()
+            return
+        }
+        guard !dismissingCover else {
+            if let completion { dismissalCompletions.append(completion) }
+            return
+        }
+        guard let controller = coverController, let presenter = controller.presentingViewController else {
+            finishDismissal(of: cover)
+            completion?()
+            return
+        }
+        dismissingCover = true
+        let closeCover = { [weak self] in
+            presenter.dismiss(animated: animated) { [weak self] in
+                // The same kind of cover may already be open again.
+                if let self, coverController === controller { finishDismissal(of: cover) }
+                completion?()
+            }
+        }
+        // The full-screen scanner hid the sheet. Let UIKit finish returning
+        // to it before the sheet starts its own disappearance.
+        if let sheet = coverController as? AddComputerSheet,
+           sheet.presentedViewController is QRPairingController {
+            sheet.dismiss(animated: false, completion: closeCover)
+        } else {
+            closeCover()
+        }
+    }
+
+    private func finishDismissalIfDetached() {
+        // UIKit does not call the presentation delegate for programmatic dismissals.
+        guard let cover = currentCover, let controller = coverController,
+              controller.presentingViewController == nil, !controller.isBeingPresented else { return }
+        finishDismissal(of: cover)
+    }
+
+    private func finishDismissal(of cover: Cover) {
+        guard currentCover == cover else { return }
+        setCoverage(cover, false)
+        currentCover = nil
+        coverController = nil
+        dismissingCover = false
+        homeCover.isCovered = false
+        switch cover {
+        case .bell:
+            router.attentionList.isPresented = false
+        case .securityNotice:
+            environment.deviceApprovalScreen.model.pushOpening = nil
+        case .connectionSettings, .addComputer:
+            break
+        }
+        let completions = dismissalCompletions
+        dismissalCompletions.removeAll()
+        for completion in completions { completion() }
+    }
+
+    func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+        if presentationController.presentedViewController === coverController, let cover = currentCover {
+            finishDismissal(of: cover)
+        }
+    }
+
+    private func setCoverage(_ cover: Cover, _ covered: Bool) {
+        switch cover {
+        case .connectionSettings: coverage.connectionSettings = covered
+        case .addComputer: coverage.addComputer = covered
+        case .securityNotice: coverage.securityNotice = covered
+        case .bell: coverage.bell = covered
+        }
+        updatePresenceCoverage()
+    }
+
+    private func updatePresenceCoverage() {
+        presenceLifecycle.setCovered(environment, coverage.isCovered)
+    }
+
+    private func uncoverHome() {
+        environment.toasts.dismiss()
+        switch currentCover {
+        case .connectionSettings, .bell:
+            dismissCurrentCover()
+        case .addComputer, .securityNotice, nil:
+            break
+        }
+        router.attentionList.isPresented = false
+        if currentCover == nil { homeCover.isCovered = false }
+    }
+
+    private func dismissAllCovers() {
+        router.attentionList.isPresented = false
+        dismissCurrentCover()
+    }
+
+    func setSceneState(_ state: UIScene.ActivationState) {
+        sceneState = state
+        updatePairingBatchScene()
+        router?.setSceneState(state)
+        if let contentController { updateHostedSceneState(in: contentController) }
+        if let bell = coverController as? AttentionSheetController { bell.setSceneState(state) }
+        if let diagnostics = coverController as? ConnectionSettingsContainer { diagnostics.setSceneState(state) }
+        presenceLifecycle.setSceneActive(environment, state == .foregroundActive)
+    }
+
+    private func updateHostedSceneState(in controller: UIViewController) {
+        (controller as? PairingFlowController)?.setSceneState(sceneState)
+        (controller as? ElicitationScreen)?.setSceneState(sceneState)
+        for child in controller.children { updateHostedSceneState(in: child) }
+        if let presented = controller.presentedViewController { updateHostedSceneState(in: presented) }
+    }
+
+    private func observeProtectedData() {
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(protectedDataWillLock),
+            name: UIApplication.protectedDataWillBecomeUnavailableNotification,
+            object: nil)
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(protectedDataDidUnlock),
+            name: UIApplication.protectedDataDidBecomeAvailableNotification,
+            object: nil)
+    }
+
+    @objc private func protectedDataWillLock() {
+        pairingBatchLocked = true
+        presenceLifecycle.setLocked(environment, true)
+    }
+
+    @objc private func protectedDataDidUnlock() {
+        pairingBatchLocked = false
+        pairingBatchPresentation?.refresh()
+        presenceLifecycle.setLocked(environment, false)
+        rereadApprovalStorage()
+    }
+
+    func rereadApprovalStorage() { environment.loginModel?.approvalStorageDidBecomeAvailable() }
+
+    private func startPairingBatchPresentation() {
+        pairingBatchLocked = !UIApplication.shared.isProtectedDataAvailable
+        let presentation = RootPairingBatchPresentation(batches: environment.pairingBatches, root: self) { [weak self] in
+            guard let self else { return false }
+            return sceneState == .foregroundActive && !pairingBatchLocked && !dismissingCover
+        }
+        pairingBatchPresentation = presentation
+        presentation.start()
+        followPairingBatchPeers()
+        updatePairingBatchScene()
+    }
+
+    private func followPairingBatchPeers() {
+        guard pairingBatchPresentation != nil else { return }
+        let peers = withObservationTracking { environment.computerClients } onChange: { [weak self] in
+            Task { @MainActor in self?.followPairingBatchPeers() }
+        }
+        environment.pairingBatches.setPeers(peers.map(PairingBatchPeer.init))
+    }
+
+    private func updatePairingBatchScene() {
+        guard pairingBatchPresentation != nil else { return }
+        switch sceneState {
+        case .foregroundActive: environment.pairingBatches.setForeground(true)
+        case .background, .unattached: environment.pairingBatches.setForeground(false)
+        case .foregroundInactive: break
+        @unknown default: environment.pairingBatches.setForeground(false)
+        }
+        pairingBatchPresentation?.refresh()
+    }
+
+    func dismantle() {
+        coverRetry?.cancel()
+        coverRetry = nil
+        if let pairingBatchPresentation {
+            pairingBatchPresentation.stop()
+            self.pairingBatchPresentation = nil
+            environment.pairingBatches.setForeground(false)
+            environment.pairingBatches.setPeers([])
+        }
+        homeClient = nil
+        observesPairing = false
+        observesBell = false
+        pairingTask?.cancel()
+        pairingTask = nil
+        // Leaving itself goes on: only this window no longer shows its end.
+        leaving?.cancel()
+        leaving = nil
+        transportStatusBar?.stop()
+        toastHost?.removeFromSuperview()
+        toastHost = nil
+        router?.stop()
+        NotificationCenter.default.removeObserver(self)
+    }
+}

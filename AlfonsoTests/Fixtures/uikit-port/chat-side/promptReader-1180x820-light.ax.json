@@ -1,0 +1,1316 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        320,
+        101.75
+      ],
+      [
+        153.5,
+        26.5
+      ]
+    ],
+    "label" : "System prompt",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        787,
+        94
+      ],
+      [
+        73,
+        42
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        162
+      ],
+      [
+        95.5,
+        20.5
+      ]
+    ],
+    "label" : "Instructions",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        188.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        215
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        241.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        268
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        294.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        321
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        347.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        374
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        400.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        427
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        453.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        480
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        506.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        533
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        559.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        586
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        612.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        639
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        665.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        692
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        718.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        745
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        771.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        798
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        824.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 27,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        851
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        877.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 29,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        904
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 30,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        930.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 31,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        957
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 32,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        983.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 33,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1010
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 34,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1036.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 35,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1063
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 36,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1089.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 37,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1116
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 38,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1142.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 39,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1169
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 40,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1195.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 41,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1222
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 42,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1248.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 43,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1275
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 44,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1301.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 45,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1328
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 46,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1354.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 47,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1381
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 48,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1407.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 49,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1434
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 50,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1460.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 51,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1487
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 52,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1513.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 53,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1540
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 54,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1566.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 55,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1593
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 56,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1619.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 57,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1646
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 58,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1672.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 59,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1699
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 60,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1725.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 61,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1752
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 62,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1778.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 63,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1805
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 64,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1831.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 65,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1858
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 66,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1884.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 67,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1911
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 68,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1937.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 69,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1964
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 70,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        1990.5
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 71,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        2017
+      ],
+      [
+        337.5,
+        20.5
+      ]
+    ],
+    "label" : "Read the report and summarize the findings.",
+    "readingOrder" : 72,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,326 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        61.99999999999999,
+        77.33333333333333
+      ],
+      [
+        70.33333333333331,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Lark asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        68
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        148
+      ],
+      [
+        271,
+        54.33333333333334
+      ]
+    ],
+    "label" : "Run one command outside the sandbox?",
+    "readingOrder" : 2,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        214.33333333333334
+      ],
+      [
+        109.33333333333331,
+        18
+      ]
+    ],
+    "label" : "A worker asked.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        244.33333333333334
+      ],
+      [
+        307.3333333333333,
+        36.00000000000003
+      ]
+    ],
+    "label" : "Runs outside the standard sandbox, with full access to your logins and files.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        316.3333333333333
+      ],
+      [
+        58.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Command",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        350.66666666666663
+      ],
+      [
+        338,
+        18
+      ]
+    ],
+    "label" : "1:   printf '%s\\n' 'Garden inventory'",
+    "readingOrder" : 6,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        368.66666666666663
+      ],
+      [
+        338,
+        36
+      ]
+    ],
+    "label" : "2: \tprintf '%s\\n' 'End of example'  ",
+    "readingOrder" : 7,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        450.6666666666667
+      ],
+      [
+        36,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Folder",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        471
+      ],
+      [
+        148.359375,
+        17.900390625
+      ]
+    ],
+    "readingOrder" : 9,
+    "traits" : 64,
+    "value" : "/example/orchard"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        501
+      ],
+      [
+        28.33333333333333,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Shell",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        521.3333333333334
+      ],
+      [
+        139.0869140625,
+        17.900390625
+      ]
+    ],
+    "readingOrder" : 11,
+    "traits" : 64,
+    "value" : "/example/bin/sh"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        571.3333333333334
+      ],
+      [
+        219.33333333333334,
+        18
+      ]
+    ],
+    "label" : "Keeps running after you answer.",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        621.3333333333333
+      ],
+      [
+        81.33333333333333,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Fonso's words",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        641.6666666666666
+      ],
+      [
+        327.6666666666667,
+        18
+      ]
+    ],
+    "label" : "Show the inventory report in the example folder.",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        19.43333333333333,
+        691.6666666666667
+      ],
+      [
+        118.33333333333334,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Expires at 09:10.",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        724.0000000000001
+      ],
+      [
+        366,
+        46.33333333333337
+      ]
+    ],
+    "label" : "Run once, then verify it’s you",
+    "readingOrder" : 16,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        780.3333333333335
+      ],
+      [
+        366,
+        42
+      ]
+    ],
+    "label" : "Don't run",
+    "readingOrder" : 17,
+    "traits" : 1
+  }
+]

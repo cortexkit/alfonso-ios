@@ -1,0 +1,129 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        98
+      ],
+      [
+        1148,
+        64
+      ]
+    ],
+    "label" : "A little inspiration for the next chapter.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "share-note",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        192
+      ],
+      [
+        1120,
+        22
+      ]
+    ],
+    "readingOrder" : 1,
+    "traits" : 0,
+    "value" : "Add a note"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        519.25,
+        268
+      ],
+      [
+        141.5,
+        19.5
+      ]
+    ],
+    "label" : "Open Alfonso once",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        332.75,
+        293.5
+      ],
+      [
+        514.5,
+        18
+      ]
+    ],
+    "label" : "Alfonso lists your Fonsos and rooms here after it connects to the computer.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        19,
+        36
+      ],
+      [
+        26.5,
+        36
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        559.5,
+        43.5
+      ],
+      [
+        61,
+        21
+      ]
+    ],
+    "label" : "Send to",
+    "readingOrder" : 5,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1112,
+        36
+      ],
+      [
+        54,
+        36
+      ]
+    ],
+    "label" : "Send",
+    "readingOrder" : 6,
+    "traits" : 257
+  }
+]

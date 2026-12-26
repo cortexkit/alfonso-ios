@@ -1,0 +1,94 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        310.5,
+        627.5
+      ],
+      [
+        199,
+        20.5
+      ]
+    ],
+    "label" : "Conversation unavailable",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        101.5,
+        656
+      ],
+      [
+        617,
+        18
+      ]
+    ],
+    "label" : "The computer can't be reached right now, so this chat can't be read. It tries again by itself.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "BackButton",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        32
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        336,
+        43.75
+      ],
+      [
+        147.5,
+        20.5
+      ]
+    ],
+    "label" : "Harbour transcript",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.gear",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        772.5,
+        36
+      ],
+      [
+        31,
+        36
+      ]
+    ],
+    "label" : "Chat detail",
+    "readingOrder" : 4,
+    "traits" : 257
+  }
+]

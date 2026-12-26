@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        80.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        152.60013967752457,
+        77.83333333333333
+      ],
+      [
+        96.79972064495087,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Permissions",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        88.99666666666667,
+        142.5
+      ],
+      [
+        279.00333333333333,
+        43
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 0,
+    "value" : "Search permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        179.16666666666666,
+        216
+      ],
+      [
+        43.66666666666666,
+        43.666666666666686
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        43.83333333333334,
+        271.66666666666663
+      ],
+      [
+        314.33333333333326,
+        39.666666666666686
+      ]
+    ],
+    "label" : "Reading permissions…",
+    "readingOrder" : 4,
+    "traits" : 64
+  }
+]

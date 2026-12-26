@@ -1,0 +1,129 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        564,
+        47.75
+      ],
+      [
+        52,
+        20.5
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        122
+      ],
+      [
+        329.5,
+        43
+      ]
+    ],
+    "label" : "Connected · 1 Fonso",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        177
+      ],
+      [
+        654.5,
+        39.5
+      ]
+    ],
+    "label" : "Through the relay · local network didn't answer",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        264.5
+      ],
+      [
+        1116,
+        43
+      ]
+    ],
+    "label" : "Alert me when it isn't answering",
+    "readingOrder" : 4,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        319.5
+      ],
+      [
+        993,
+        39.5
+      ]
+    ],
+    "label" : "When this is off, the bell never lists Studio, even while it isn't answering.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        391
+      ],
+      [
+        1148,
+        99
+      ]
+    ],
+    "label" : "Remove from this phone",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

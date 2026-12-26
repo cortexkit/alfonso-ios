@@ -1,0 +1,119 @@
+#ifndef SIGNED_CORE_H
+#define SIGNED_CORE_H
+
+#include <stddef.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// Reads approval cards that are answered with a signature. It has no state, clock, connection or key.
+//
+// Everything goes in and comes out as UTF-8 JSON, bytes inside of it as standard base64. A reply is always one object
+// with one member: "ok" with what was asked for, or "refused" with an object whose only member is named after the reason.
+// bridge/src/lib.rs has the forms, and Sources/SignedKit reads them.
+//
+// A handle never changes, so several threads may use one at the same time. It may be freed only when none of them does.
+// No input pointer is kept after a call.
+
+// One reading of one card. What it says and what is signed come from it, never from a second reading.
+typedef struct SignedKitCard SignedKitCard;
+// One choice made ready to sign. It doesn't need its card any more.
+typedef struct SignedKitPrepared SignedKitPrepared;
+
+// The permissions behind the options of one ordinary card, behind the ticks in its sections, or behind the ticks in the
+// review of an installation.
+typedef struct SignedKitGrants SignedKitGrants;
+
+// What the ticks in the review of an installation can allow. It never changes either.
+typedef struct SignedKitReview SignedKitReview;
+
+// Permissions to confirm or refusals to lift, as a computer has prepared them for the list of its permissions, and those
+// for plugins that are turned on for a Fonso.
+typedef struct SignedKitRecords SignedKitRecords;
+// The same made ready to sign. It doesn't need what it was made from any more.
+typedef struct SignedKitSigning SignedKitSigning;
+
+typedef struct {
+    uint8_t *bytes;
+    size_t len;
+} SignedKitReply;
+
+// One of several inputs of a call.
+typedef struct {
+    const uint8_t *bytes;
+    size_t len;
+} SignedKitInput;
+
+// The most permissions of one signature when the person has put them together, by ticks or for "Confirm…".
+size_t signed_kit_max_picked(void);
+
+// Each call writes `reply`, which has to be freed with signed_kit_free_reply. The first two return NULL exactly when the
+// reply is a refusal.
+SignedKitCard *signed_kit_read(const uint8_t *card, size_t card_len, const uint8_t *place, size_t place_len,
+                               SignedKitReply *reply);
+SignedKitPrepared *signed_kit_prepare(const SignedKitCard *card, const uint8_t *request, size_t request_len,
+                                      SignedKitReply *reply);
+void signed_kit_answer(const SignedKitPrepared *prepared, const uint8_t *request, size_t request_len,
+                       SignedKitReply *reply);
+void signed_kit_decline(const SignedKitCard *card, SignedKitReply *reply);
+void signed_kit_timing(const SignedKitCard *card, const uint8_t *request, size_t request_len, SignedKitReply *reply);
+void signed_kit_switched(const SignedKitCard *card, const uint8_t *request, size_t request_len, SignedKitReply *reply);
+void signed_kit_is_same(const SignedKitCard *card, const SignedKitCard *other, SignedKitReply *reply);
+
+// An ordinary card isn't signed, but an option on it or a tick can have a permission behind it that is. `picked` is the
+// computer's reply for the ticks in `request`. NULL stands for no options or no ticks with a permission. The first three
+// return NULL exactly when the reply is a refusal, and signed_kit_answer takes the third one's result.
+SignedKitGrants *signed_kit_choice_grants(const uint8_t *card, size_t card_len, const uint8_t *place, size_t place_len,
+                                          SignedKitReply *reply);
+SignedKitGrants *signed_kit_section_grants(const uint8_t *picked, size_t picked_len, const uint8_t *card, size_t card_len,
+                                           const uint8_t *request, size_t request_len, SignedKitReply *reply);
+SignedKitPrepared *signed_kit_sign_choice(const SignedKitGrants *options, const SignedKitGrants *ticks,
+                                          const uint8_t *request, size_t request_len, SignedKitReply *reply);
+void signed_kit_choice_timing(const SignedKitGrants *options, const SignedKitGrants *ticks, const uint8_t *request,
+                              size_t request_len, SignedKitReply *reply);
+void signed_kit_is_same_grants(const SignedKitGrants *grants, const SignedKitGrants *other, SignedKitReply *reply);
+
+// `prepared` is the computer's reply to permissions.prepare, and `request` says what was asked for. The first two return
+// NULL exactly when the reply is a refusal. signed_kit_publish makes the call that brings the signed records there.
+SignedKitRecords *signed_kit_records(const uint8_t *prepared, size_t prepared_len, const uint8_t *request,
+                                     size_t request_len, SignedKitReply *reply);
+SignedKitSigning *signed_kit_sign_records(const SignedKitRecords *records, const uint8_t *request, size_t request_len,
+                                          SignedKitReply *reply);
+void signed_kit_records_timing(const SignedKitRecords *records, const uint8_t *request, size_t request_len,
+                               SignedKitReply *reply);
+void signed_kit_is_same_records(const SignedKitRecords *records, const SignedKitRecords *other, SignedKitReply *reply);
+void signed_kit_publish(const SignedKitSigning *signing, const uint8_t *request, size_t request_len,
+                        SignedKitReply *reply);
+
+// Plugins that are turned on for a Fonso: `replies` are the computer's replies to plugin_access.prepare, one for each package
+// in `request`, in its order. NULL exactly when the reply is a refusal. The calls above take the result.
+SignedKitRecords *signed_kit_plugin_access(const SignedKitInput *replies, size_t count, const uint8_t *request,
+                                           size_t request_len, SignedKitReply *reply);
+
+// `served` is the review of an installation as it came, and `picked` the computer's reply to catalog.review_picked_grants
+// for the ticks in `request`. Those that return a handle return NULL exactly when the reply is a refusal. signed_kit_publish
+// takes what signed_kit_sign_grants makes, and signed_kit_choice_timing and signed_kit_is_same_grants the permissions.
+SignedKitReview *signed_kit_review(const uint8_t *served, size_t served_len, SignedKitReply *reply);
+void signed_kit_review_permissions(const SignedKitReview *review, const uint8_t *request, size_t request_len,
+                                   SignedKitReply *reply);
+SignedKitGrants *signed_kit_review_grants(const SignedKitReview *review, const uint8_t *picked, size_t picked_len,
+                                          const uint8_t *request, size_t request_len, SignedKitReply *reply);
+SignedKitSigning *signed_kit_sign_grants(const SignedKitGrants *grants, const uint8_t *request, size_t request_len,
+                                         SignedKitReply *reply);
+
+// Each frees what it's given once. NULL and a reply that is already free do nothing.
+void signed_kit_free_card(SignedKitCard *card);
+void signed_kit_free_prepared(SignedKitPrepared *prepared);
+void signed_kit_free_grants(SignedKitGrants *grants);
+void signed_kit_free_review(SignedKitReview *review);
+void signed_kit_free_records(SignedKitRecords *records);
+void signed_kit_free_signing(SignedKitSigning *signing);
+void signed_kit_free_reply(SignedKitReply *reply);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

@@ -1,0 +1,200 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        90,
+        19.5
+      ]
+    ],
+    "label" : "From Studio",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        118
+      ],
+      [
+        184,
+        26.5
+      ]
+    ],
+    "label" : "Settings on Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        184.5
+      ],
+      [
+        91.5,
+        14.5
+      ]
+    ],
+    "label" : "THE CHANGE",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        221
+      ],
+      [
+        122.5,
+        19.5
+      ]
+    ],
+    "label" : "Example module",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        244.5
+      ],
+      [
+        140,
+        14.5
+      ]
+    ],
+    "label" : "Project: example-project",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        263
+      ],
+      [
+        158.5,
+        19.5
+      ]
+    ],
+    "label" : "settings.enabled",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        286.5
+      ],
+      [
+        81.5,
+        18
+      ]
+    ],
+    "label" : "false → true",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        308.5
+      ],
+      [
+        141.5,
+        14.5
+      ]
+    ],
+    "label" : "Default → Project setting",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        327
+      ],
+      [
+        104.5,
+        14.5
+      ]
+    ],
+    "label" : "Applies right away",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        377.5
+      ],
+      [
+        172.5,
+        18
+      ]
+    ],
+    "label" : "This request has expired.",
+    "readingOrder" : 10,
+    "traits" : 64
+  }
+]

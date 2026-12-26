@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        43.5
+      ],
+      [
+        99,
+        19.5
+      ]
+    ],
+    "label" : "Harbour.mp4",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        64
+      ],
+      [
+        33,
+        14.5
+      ]
+    ],
+    "label" : "Video",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        577,
+        405.5
+      ],
+      [
+        26,
+        26
+      ]
+    ],
+    "label" : "Stop",
+    "readingOrder" : 3,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        473,
+        441.5
+      ],
+      [
+        234,
+        19.5
+      ]
+    ],
+    "label" : "This video can't be played here.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        367.25,
+        469
+      ],
+      [
+        445.5,
+        18
+      ]
+    ],
+    "label" : "Studio can't stream video to the phone yet. Updating it adds this.",
+    "readingOrder" : 5,
+    "traits" : 64
+  }
+]

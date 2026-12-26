@@ -1,0 +1,345 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        547.75,
+        109.75
+      ],
+      [
+        84.5,
+        20.5
+      ]
+    ],
+    "label" : "Needs you",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        820,
+        100
+      ],
+      [
+        44,
+        40
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        316,
+        152
+      ],
+      [
+        56,
+        32
+      ]
+    ],
+    "label" : "All 4",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        380,
+        152
+      ],
+      [
+        100.5,
+        32
+      ]
+    ],
+    "label" : "Approvals 1",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        488.5,
+        152
+      ],
+      [
+        69.5,
+        32
+      ]
+    ],
+    "label" : "Asks 2",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        566,
+        152
+      ],
+      [
+        85.5,
+        32
+      ]
+    ],
+    "label" : "Notices 1",
+    "readingOrder" : 5,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        317,
+        208
+      ],
+      [
+        72.5,
+        18
+      ]
+    ],
+    "label" : "Notices",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        334,
+        262
+      ],
+      [
+        26.5,
+        17
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        369.5,
+        264.5
+      ],
+      [
+        12,
+        12
+      ]
+    ],
+    "label" : "Urgent",
+    "readingOrder" : 8,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        799,
+        263.75
+      ],
+      [
+        47,
+        13.5
+      ]
+    ],
+    "label" : "Just now",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        334,
+        297
+      ],
+      [
+        240,
+        26.5
+      ]
+    ],
+    "label" : "Release validation failed",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        334,
+        341.5
+      ],
+      [
+        484.5,
+        96.5
+      ]
+    ],
+    "label" : "The release has not been published.\n\nThe payment retry needs review before work can continue. The build results are available to read.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        334,
+        456
+      ],
+      [
+        112,
+        24.5
+      ]
+    ],
+    "label" : "Build results, https://builds.example.test/releases/1",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        452,
+        456
+      ],
+      [
+        142,
+        25
+      ]
+    ],
+    "label" : "Release notes.txt",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        334,
+        499
+      ],
+      [
+        196.5,
+        13.5
+      ]
+    ],
+    "label" : "Created Just now · Updated Just now",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        334,
+        553
+      ],
+      [
+        512,
+        42
+      ]
+    ],
+    "label" : "Dismiss",
+    "readingOrder" : 15,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        334,
+        605
+      ],
+      [
+        512,
+        44
+      ]
+    ],
+    "label" : "Mute notices like this",
+    "readingOrder" : 16,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        499.5,
+        659
+      ],
+      [
+        181,
+        14.5
+      ]
+    ],
+    "label" : "From Ada about Release checks",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        552,
+        75
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 18,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

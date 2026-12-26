@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        347.5,
+        47.75
+      ],
+      [
+        125,
+        20.5
+      ]
+    ],
+    "label" : "Reference page",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764.25,
+        49.5
+      ],
+      [
+        35.5,
+        17
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        349.75,
+        614.75
+      ],
+      [
+        120.5,
+        20.5
+      ]
+    ],
+    "label" : "Reference body",
+    "readingOrder" : 3,
+    "traits" : 64
+  }
+]

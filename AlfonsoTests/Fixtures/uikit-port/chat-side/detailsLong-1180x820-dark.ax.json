@@ -1,0 +1,848 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        562.5891636013985,
+        47.833333333333336
+      ],
+      [
+        54.821672797203064,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        98
+      ],
+      [
+        60,
+        29
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        131
+      ],
+      [
+        122.5,
+        14.5
+      ]
+    ],
+    "label" : "GPT-6.1 Sol · OpenAI",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        171.5
+      ],
+      [
+        377.3333333333333,
+        35
+      ]
+    ],
+    "label" : "Team",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        401.33333333333337,
+        171.5
+      ],
+      [
+        377.33333333333337,
+        35
+      ]
+    ],
+    "label" : "Setup",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        780.6666666666666,
+        171.5
+      ],
+      [
+        377.33333333333337,
+        35
+      ]
+    ],
+    "label" : "Context",
+    "readingOrder" : 6,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        232.5
+      ],
+      [
+        67.5,
+        14.5
+      ]
+    ],
+    "label" : "CONTEXT",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        271
+      ],
+      [
+        95.5,
+        36
+      ]
+    ],
+    "label" : "597,9k",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        135.00856041908264,
+        285.2822265625
+      ],
+      [
+        151.5,
+        18
+      ]
+    ],
+    "label" : "of 872k usable tokens",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1108,
+        288.138671875
+      ],
+      [
+        38,
+        14.5
+      ]
+    ],
+    "label" : "68,6%",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        321
+      ],
+      [
+        334,
+        14.5
+      ]
+    ],
+    "label" : "≈ marks Magic Context's estimates · As of Nov 14 18:34:36",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        375.5
+      ],
+      [
+        98.5,
+        17
+      ]
+    ],
+    "label" : "System prompt",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1111.5,
+        376.75
+      ],
+      [
+        34.5,
+        14.5
+      ]
+    ],
+    "label" : "16,5k",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        401.5
+      ],
+      [
+        98.5,
+        17
+      ]
+    ],
+    "label" : "Tool definitions",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1103.5,
+        402.75
+      ],
+      [
+        42.5,
+        14.5
+      ]
+    ],
+    "label" : "≈45,4k",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        427.5
+      ],
+      [
+        81,
+        17
+      ]
+    ],
+    "label" : "Memory · 97",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1111.5,
+        428.75
+      ],
+      [
+        34.5,
+        14.5
+      ]
+    ],
+    "label" : "12,2k",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        453.5
+      ],
+      [
+        81,
+        17
+      ]
+    ],
+    "label" : "Project docs",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1119.5,
+        454.75
+      ],
+      [
+        26.5,
+        14.5
+      ]
+    ],
+    "label" : "1,6k",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        479.5
+      ],
+      [
+        75.5,
+        17
+      ]
+    ],
+    "label" : "User profile",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1131,
+        480.75
+      ],
+      [
+        15,
+        14.5
+      ]
+    ],
+    "label" : "4k",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        505.5
+      ],
+      [
+        120.5,
+        17
+      ]
+    ],
+    "label" : "History summaries",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1111.5,
+        506.75
+      ],
+      [
+        34.5,
+        14.5
+      ]
+    ],
+    "label" : "57,9k",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        531.5
+      ],
+      [
+        114,
+        17
+      ]
+    ],
+    "label" : "Recent messages",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1111.5,
+        532.75
+      ],
+      [
+        34.5,
+        14.5
+      ]
+    ],
+    "label" : "27,3k",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        557.5
+      ],
+      [
+        135,
+        17
+      ]
+    ],
+    "label" : "Tool calls and results",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1095.5,
+        558.75
+      ],
+      [
+        50.5,
+        14.5
+      ]
+    ],
+    "label" : "≈201,7k",
+    "readingOrder" : 27,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        583.5
+      ],
+      [
+        67.5,
+        17
+      ]
+    ],
+    "label" : "Reasoning",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1123,
+        584.75
+      ],
+      [
+        23,
+        14.5
+      ]
+    ],
+    "label" : "25k",
+    "readingOrder" : 29,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        609.5
+      ],
+      [
+        118,
+        17
+      ]
+    ],
+    "label" : "Your last message",
+    "readingOrder" : 30,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1138,
+        610.75
+      ],
+      [
+        8,
+        14.5
+      ]
+    ],
+    "label" : "0",
+    "readingOrder" : 31,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        635.5
+      ],
+      [
+        98.5,
+        17
+      ]
+    ],
+    "label" : "Your messages",
+    "readingOrder" : 32,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1138,
+        636.75
+      ],
+      [
+        8,
+        14.5
+      ]
+    ],
+    "label" : "0",
+    "readingOrder" : 33,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        661.5
+      ],
+      [
+        49.5,
+        17
+      ]
+    ],
+    "label" : "Notices",
+    "readingOrder" : 34,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1103.5,
+        662.75
+      ],
+      [
+        42.5,
+        14.5
+      ]
+    ],
+    "label" : "191,3k",
+    "readingOrder" : 35,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        687.5
+      ],
+      [
+        86,
+        17
+      ]
+    ],
+    "label" : "Runner notes",
+    "readingOrder" : 36,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1138,
+        688.75
+      ],
+      [
+        8,
+        14.5
+      ]
+    ],
+    "label" : "0",
+    "readingOrder" : 37,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        713.5
+      ],
+      [
+        82,
+        17
+      ]
+    ],
+    "label" : "Unattributed",
+    "readingOrder" : 38,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1111.5,
+        714.75
+      ],
+      [
+        34.5,
+        14.5
+      ]
+    ],
+    "label" : "14,8k",
+    "readingOrder" : 39,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        768.5
+      ],
+      [
+        48.5,
+        14.5
+      ]
+    ],
+    "label" : "CACHE",
+    "readingOrder" : 40,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        177.66666666666666,
+        805
+      ],
+      [
+        62,
+        24
+      ]
+    ],
+    "label" : "77,5%",
+    "readingOrder" : 41,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        577,
+        805
+      ],
+      [
+        26,
+        24
+      ]
+    ],
+    "label" : "10",
+    "readingOrder" : 42,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        958.3333333333333,
+        805
+      ],
+      [
+        26,
+        24
+      ]
+    ],
+    "label" : "50",
+    "readingOrder" : 43,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        160.91666666666666,
+        832
+      ],
+      [
+        95.49999999999997,
+        14.5
+      ]
+    ],
+    "label" : "Read from cache",
+    "readingOrder" : 44,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        573.75,
+        832
+      ],
+      [
+        32.5,
+        14.5
+      ]
+    ],
+    "label" : "Busts",
+    "readingOrder" : 45,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        954.8333333333333,
+        832
+      ],
+      [
+        33,
+        14.5
+      ]
+    ],
+    "label" : "Steps",
+    "readingOrder" : 46,
+    "traits" : 64
+  }
+]

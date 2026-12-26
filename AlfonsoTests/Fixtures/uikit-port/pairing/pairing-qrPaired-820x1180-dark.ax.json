@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        24,
+        110
+      ],
+      [
+        658.5,
+        20.5
+      ]
+    ],
+    "label" : "Studio is paired. Its Fonsos appear on the home screen once the phone has connected.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        14.000000000000004,
+        36
+      ],
+      [
+        64.5,
+        36
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346.5,
+        43.5
+      ],
+      [
+        127,
+        21
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 2,
+    "traits" : 65536
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        80.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        132.6571854352951,
+        77.83333333333333
+      ],
+      [
+        136.6856291294098,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Check your email",
+    "readingOrder" : 1,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        140
+      ],
+      [
+        363,
+        18
+      ]
+    ],
+    "label" : "Enter the 8-digit code we sent to you@example.com.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        180
+      ],
+      [
+        342,
+        24
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 0,
+    "value" : "8-digit code"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        236
+      ],
+      [
+        370,
+        42
+      ]
+    ],
+    "label" : "Sign in",
+    "readingOrder" : 4,
+    "traits" : 257
+  }
+]

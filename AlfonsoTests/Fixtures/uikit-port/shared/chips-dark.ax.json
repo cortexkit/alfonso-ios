@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        62
+      ],
+      [
+        61,
+        31.666666666666657
+      ]
+    ],
+    "label" : "Once",
+    "readingOrder" : 0,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        85,
+        62
+      ],
+      [
+        72.66666666666666,
+        31.666666666666657
+      ]
+    ],
+    "label" : "Always",
+    "readingOrder" : 1,
+    "traits" : 1
+  }
+]

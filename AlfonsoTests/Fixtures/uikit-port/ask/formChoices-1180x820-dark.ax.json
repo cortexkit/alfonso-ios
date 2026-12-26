@@ -1,0 +1,927 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        98,
+        19.5
+      ]
+    ],
+    "label" : "A Fonso asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        -106
+      ],
+      [
+        170,
+        27.5
+      ]
+    ],
+    "label" : "Plan the release",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1096.5,
+        -66.5
+      ],
+      [
+        47.5,
+        14.5
+      ]
+    ],
+    "label" : "20784d",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        -12
+      ],
+      [
+        120.5,
+        14.5
+      ]
+    ],
+    "label" : "WHY IT MATTERS",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        24.5
+      ],
+      [
+        258,
+        18
+      ]
+    ],
+    "label" : "The release plan sets what ships first.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        78.5
+      ],
+      [
+        159.5,
+        14.5
+      ]
+    ],
+    "label" : "IF YOU DON'T ANSWER",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        115
+      ],
+      [
+        382,
+        18
+      ]
+    ],
+    "label" : "The Fonso goes ahead with the recommended answers.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        33.5,
+        143
+      ],
+      [
+        373,
+        14.5
+      ]
+    ],
+    "label" : "Silence deadline passed — may auto-proceed at any moment.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        193.5
+      ],
+      [
+        113,
+        14.5
+      ]
+    ],
+    "label" : "YOUR ANSWERS",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        236
+      ],
+      [
+        216.5,
+        20.5
+      ]
+    ],
+    "label" : "Choose the endpoint route",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        260.5
+      ],
+      [
+        291.5,
+        18
+      ]
+    ],
+    "label" : "The route decides who owns the endpoint.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        290.5
+      ],
+      [
+        1116,
+        44
+      ]
+    ],
+    "label" : "Use the admin route",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        342.5
+      ],
+      [
+        1116,
+        65
+      ]
+    ],
+    "label" : "Use the project route, Recommended, Keeps the change inside the project scope.",
+    "readingOrder" : 13,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        415.5
+      ],
+      [
+        1116,
+        43.5
+      ]
+    ],
+    "label" : "Write my own",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        501
+      ],
+      [
+        208,
+        20.5
+      ]
+    ],
+    "label" : "Pick the platforms to ship",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        533.5
+      ],
+      [
+        1116,
+        43.5
+      ]
+    ],
+    "label" : "Ship on iOS, Recommended",
+    "readingOrder" : 16,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        585
+      ],
+      [
+        1116,
+        43.5
+      ]
+    ],
+    "label" : "Ship on Mac, Recommended",
+    "readingOrder" : 17,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        636.5
+      ],
+      [
+        1116,
+        43.5
+      ]
+    ],
+    "label" : "Ship on the web",
+    "readingOrder" : 18,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        688
+      ],
+      [
+        1116,
+        43.5
+      ]
+    ],
+    "label" : "Write my own",
+    "readingOrder" : 19,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        773.5
+      ],
+      [
+        140,
+        20.5
+      ]
+    ],
+    "label" : "Name the release",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-form-answer",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        42,
+        829
+      ],
+      [
+        1052,
+        18
+      ]
+    ],
+    "label" : "Type an answer",
+    "readingOrder" : 21,
+    "traits" : 0,
+    "value" : "Harbor"
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1094,
+        816
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 22,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        874
+      ],
+      [
+        85,
+        14.5
+      ]
+    ],
+    "label" : "Recommended",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        930.5
+      ],
+      [
+        175.5,
+        20.5
+      ]
+    ],
+    "label" : "Write the tester notes",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        955
+      ],
+      [
+        249,
+        18
+      ]
+    ],
+    "label" : "Testers read these before they start.",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-form-answer",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        42,
+        995
+      ],
+      [
+        1052,
+        72
+      ]
+    ],
+    "label" : "Type an answer",
+    "readingOrder" : 26,
+    "traits" : 0
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1094,
+        995
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 27,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1119
+      ],
+      [
+        168,
+        20.5
+      ]
+    ],
+    "label" : "Set the retry window",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1152
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Decrease",
+    "readingOrder" : 29,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        90,
+        1159.5
+      ],
+      [
+        60,
+        21
+      ]
+    ],
+    "readingOrder" : 30,
+    "traits" : 0,
+    "value" : "15"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        156,
+        1161
+      ],
+      [
+        54.5,
+        18
+      ]
+    ],
+    "label" : "minutes",
+    "readingOrder" : 31,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        232.5,
+        1152
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Increase",
+    "readingOrder" : 32,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1194.83
+      ],
+      [
+        149,
+        14.5
+      ]
+    ],
+    "label" : "From 5 to 60, in steps of 5",
+    "readingOrder" : 33,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1063,
+        1194.83
+      ],
+      [
+        85,
+        14.5
+      ]
+    ],
+    "label" : "Recommended",
+    "readingOrder" : 34,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1251.33
+      ],
+      [
+        201.5,
+        20.5
+      ]
+    ],
+    "label" : "Set the first rollout share",
+    "readingOrder" : 35,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1284.33
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Decrease",
+    "readingOrder" : 36,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        90,
+        1291.83
+      ],
+      [
+        60,
+        21
+      ]
+    ],
+    "readingOrder" : 37,
+    "traits" : 0,
+    "value" : "0,5"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        172,
+        1284.33
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Increase",
+    "readingOrder" : 38,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1327.1599999999999
+      ],
+      [
+        160.5,
+        14.5
+      ]
+    ],
+    "label" : "From 0 to 1, in steps of 0,25",
+    "readingOrder" : 39,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1063,
+        1327.1599999999999
+      ],
+      [
+        85,
+        14.5
+      ]
+    ],
+    "label" : "Recommended",
+    "readingOrder" : 40,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1383.6599999999999
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 41,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1031,
+        1383.6599999999999
+      ],
+      [
+        131,
+        36
+      ]
+    ],
+    "label" : "Send answers",
+    "readingOrder" : 42,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1441.6599999999999
+      ],
+      [
+        204.5,
+        14.5
+      ]
+    ],
+    "label" : "ASK THE FONSO A QUESTION",
+    "readingOrder" : 43,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "ask-clarification-field",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1478.1599999999999
+      ],
+      [
+        1116,
+        18
+      ]
+    ],
+    "label" : "Ask for clarification",
+    "readingOrder" : 44,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1506.1599999999999
+      ],
+      [
+        432,
+        14.5
+      ]
+    ],
+    "label" : "This asks for more information without sending an answer or closing the ask.",
+    "readingOrder" : 45,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1540.6599999999999
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "label" : "Add photos",
+    "readingOrder" : 46,
+    "traits" : 1
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        971,
+        1540.6599999999999
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 47,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1015,
+        1544.6599999999999
+      ],
+      [
+        133,
+        36
+      ]
+    ],
+    "label" : "Send question",
+    "readingOrder" : 48,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        1626.6599999999999
+      ],
+      [
+        139.5,
+        18
+      ]
+    ],
+    "label" : "Dismiss this ask",
+    "readingOrder" : 49,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        1650.6599999999999
+      ],
+      [
+        471,
+        14.5
+      ]
+    ],
+    "label" : "Dismissing ends the request without an answer. Use it when the ask has gone stale.",
+    "readingOrder" : 50,
+    "traits" : 64
+  }
+]

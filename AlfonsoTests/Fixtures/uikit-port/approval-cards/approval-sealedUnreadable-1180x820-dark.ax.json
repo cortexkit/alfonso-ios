@@ -1,0 +1,164 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        68,
+        19.5
+      ]
+    ],
+    "label" : "AFT asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        100
+      ],
+      [
+        56.5,
+        14.5
+      ]
+    ],
+    "label" : "On Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        154.5
+      ],
+      [
+        625.5,
+        27.5
+      ]
+    ],
+    "label" : "Only AFT can open the sealed password. It will use it once.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        195
+      ],
+      [
+        79.5,
+        18
+      ]
+    ],
+    "label" : "TextEdit",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        225.28
+      ],
+      [
+        400,
+        18
+      ]
+    ],
+    "label" : "This request can't be read here, so it can only be declined.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.95,
+        255.72
+      ],
+      [
+        118.99999999999999,
+        14.500000000000028
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        310.22
+      ],
+      [
+        104,
+        14.5
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        332.72
+      ],
+      [
+        1144,
+        47.5
+      ]
+    ],
+    "label" : "Not now",
+    "readingOrder" : 8,
+    "traits" : 1
+  }
+]

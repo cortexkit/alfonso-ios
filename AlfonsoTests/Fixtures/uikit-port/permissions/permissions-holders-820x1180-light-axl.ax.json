@@ -1,0 +1,263 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        361.60013967752457,
+        47.833333333333336
+      ],
+      [
+        96.79972064495087,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Permissions",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        110
+      ],
+      [
+        780,
+        39.5
+      ]
+    ],
+    "label" : "Checked 3 min ago",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        88.82999999999998,
+        164
+      ],
+      [
+        697.1700000000001,
+        43
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 0,
+    "value" : "Search permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        229.5
+      ],
+      [
+        114,
+        38.333333333333314
+      ]
+    ],
+    "label" : "Fonsos",
+    "readingOrder" : 4,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        277.83333333333337
+      ],
+      [
+        780,
+        171
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 5,
+    "traits" : 1,
+    "value" : "4 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        448.83333333333337
+      ],
+      [
+        780,
+        171
+      ]
+    ],
+    "label" : "Bram",
+    "readingOrder" : 6,
+    "traits" : 1,
+    "value" : "2 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        619.8333333333334
+      ],
+      [
+        780,
+        171
+      ]
+    ],
+    "label" : "Cedar",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "5 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        790.8333333333334
+      ],
+      [
+        780,
+        171
+      ]
+    ],
+    "label" : "Dune",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "1 permission"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        961.8333333333334
+      ],
+      [
+        780,
+        171.0000000000001
+      ]
+    ],
+    "label" : "Echo",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : "3 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1132.8333333333335
+      ],
+      [
+        780,
+        171
+      ]
+    ],
+    "label" : "Fern",
+    "readingOrder" : 10,
+    "traits" : 1,
+    "value" : "8 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1303.8333333333335
+      ],
+      [
+        780,
+        171
+      ]
+    ],
+    "label" : "Glen",
+    "readingOrder" : 11,
+    "traits" : 1,
+    "value" : "6 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1474.8333333333335
+      ],
+      [
+        780,
+        171
+      ]
+    ],
+    "label" : "Hale",
+    "readingOrder" : 12,
+    "traits" : 1,
+    "value" : "4 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1645.8333333333335
+      ],
+      [
+        780,
+        171
+      ]
+    ],
+    "label" : "Indigo",
+    "readingOrder" : 13,
+    "traits" : 1,
+    "value" : "7 permissions"
+  }
+]

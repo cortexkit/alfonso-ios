@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        43.5
+      ],
+      [
+        98,
+        19.5
+      ]
+    ],
+    "label" : "Harbour.html",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        64
+      ],
+      [
+        103,
+        14.5
+      ]
+    ],
+    "label" : "~/Reports • HTML",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        90
+      ],
+      [
+        102.5,
+        55.5
+      ]
+    ],
+    "label" : "Page",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        128.5,
+        90
+      ],
+      [
+        133.5,
+        55.5
+      ]
+    ],
+    "label" : "Source",
+    "readingOrder" : 4,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.5,
+        650
+      ],
+      [
+        1374.5,
+        16
+      ]
+    ],
+    "label" : "<!doctype html><meta name='viewport' content='width=device-width'><meta name='color-scheme' content='light dark'><h1>The harbour</h1><p>The lighthouse notes are ready.</p>",
+    "readingOrder" : 5,
+    "traits" : 64
+  }
+]

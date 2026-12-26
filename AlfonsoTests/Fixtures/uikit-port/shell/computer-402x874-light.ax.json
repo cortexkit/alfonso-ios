@@ -1,0 +1,130 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        80.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        175.212996840477,
+        77.83333333333333
+      ],
+      [
+        51.57400631904602,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        136
+      ],
+      [
+        370,
+        50
+      ]
+    ],
+    "label" : "Connected · 4 Fonsos",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        218
+      ],
+      [
+        338,
+        28
+      ]
+    ],
+    "label" : "Alert me when it isn't answering",
+    "readingOrder" : 3,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        258
+      ],
+      [
+        338,
+        33.666666666666686
+      ]
+    ],
+    "label" : "When this is off, the bell never lists Studio, even while it isn't answering.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        323.6666666666667
+      ],
+      [
+        370,
+        68.66666666666669
+      ]
+    ],
+    "label" : "Folder approvals",
+    "readingOrder" : 5,
+    "traits" : 1,
+    "value" : "Projects and workspaces"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        408.3333333333333
+      ],
+      [
+        370,
+        50
+      ]
+    ],
+    "label" : "What this phone may use",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

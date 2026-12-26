@@ -1,0 +1,542 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        382.58916360139847,
+        47.833333333333336
+      ],
+      [
+        54.821672797203064,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        98
+      ],
+      [
+        60,
+        29
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        131
+      ],
+      [
+        122.5,
+        14.5
+      ]
+    ],
+    "label" : "GPT-6.1 Sol · OpenAI",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        171.5
+      ],
+      [
+        257.3333333333333,
+        35
+      ]
+    ],
+    "label" : "Team",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        281.33333333333337,
+        171.5
+      ],
+      [
+        257.33333333333337,
+        35
+      ]
+    ],
+    "label" : "Setup",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        540.6666666666666,
+        171.5
+      ],
+      [
+        257.33333333333337,
+        35
+      ]
+    ],
+    "label" : "Context",
+    "readingOrder" : 6,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        232.5
+      ],
+      [
+        67.5,
+        14.5
+      ]
+    ],
+    "label" : "CONTEXT",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        271
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "readingOrder" : 8,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        272.5
+      ],
+      [
+        201.5,
+        17
+      ]
+    ],
+    "label" : "Reading what fills the context…",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        329
+      ],
+      [
+        48.5,
+        14.5
+      ]
+    ],
+    "label" : "CACHE",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        117.66666666666666,
+        365.5
+      ],
+      [
+        62,
+        24
+      ]
+    ],
+    "label" : "77,5%",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        397,
+        365.5
+      ],
+      [
+        26,
+        24
+      ]
+    ],
+    "label" : "10",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        658.3333333333333,
+        365.5
+      ],
+      [
+        26,
+        24
+      ]
+    ],
+    "label" : "50",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        100.91666666666666,
+        392.5
+      ],
+      [
+        95.5,
+        14.5
+      ]
+    ],
+    "label" : "Read from cache",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        393.75,
+        392.5
+      ],
+      [
+        32.5,
+        14.5
+      ]
+    ],
+    "label" : "Busts",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        654.8333333333333,
+        392.5
+      ],
+      [
+        33,
+        14.5
+      ]
+    ],
+    "label" : "Steps",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        443
+      ],
+      [
+        45,
+        14.5
+      ]
+    ],
+    "label" : "STEPS",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        476.5
+      ],
+      [
+        752,
+        38
+      ]
+    ],
+    "label" : "Stable, May 28 23:15:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        537
+      ],
+      [
+        752,
+        59
+      ]
+    ],
+    "label" : "Bust, May 28 23:14:40, 23%, Read 31,4k · Wrote 5,8k · New 20,6k · Out 381, Prompt got smaller",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        618.5
+      ],
+      [
+        752,
+        38
+      ]
+    ],
+    "label" : "Stable, May 28 23:13:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        679
+      ],
+      [
+        752,
+        38
+      ]
+    ],
+    "label" : "Stable, May 28 23:12:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        739.5
+      ],
+      [
+        752,
+        38
+      ]
+    ],
+    "label" : "Stable, May 28 23:11:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        800
+      ],
+      [
+        752,
+        38
+      ]
+    ],
+    "label" : "Stable, May 28 23:10:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        860.5
+      ],
+      [
+        752,
+        59
+      ]
+    ],
+    "label" : "Bust, May 28 23:09:40, 23%, Read 31,4k · Wrote 5,8k · New 20,6k · Out 381, Prompt got smaller",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        942
+      ],
+      [
+        752,
+        38
+      ]
+    ],
+    "label" : "Stable, May 28 23:08:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        1002.5
+      ],
+      [
+        752,
+        38
+      ]
+    ],
+    "label" : "Stable, May 28 23:07:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        1063
+      ],
+      [
+        752,
+        38
+      ]
+    ],
+    "label" : "Stable, May 28 23:06:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "readingOrder" : 27,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        1123.5
+      ],
+      [
+        752,
+        38
+      ]
+    ],
+    "label" : "Stable, May 28 23:05:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        1184
+      ],
+      [
+        752,
+        59
+      ]
+    ],
+    "label" : "Bust, May 28 23:04:40, 23%, Read 31,4k · Wrote 5,8k · New 20,6k · Out 381, Prompt got smaller",
+    "readingOrder" : 29,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        18
+      ],
+      [
+        386.5,
+        14.5
+      ]
+    ],
+    "label" : "Notes saved on this phone couldn't be read, so notes are off for now.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        42.5
+      ],
+      [
+        173.92626953125,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 1,
+    "traits" : 64,
+    "value" : "We ship in two phases."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        73.5
+      ],
+      [
+        93.39208984375,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 64,
+    "value" : "Fix the typo."
+  }
+]

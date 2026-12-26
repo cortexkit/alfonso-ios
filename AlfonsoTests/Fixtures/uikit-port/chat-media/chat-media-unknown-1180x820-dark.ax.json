@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        43.5
+      ],
+      [
+        110,
+        19.5
+      ]
+    ],
+    "label" : "Harbour report",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        64
+      ],
+      [
+        104,
+        14.5
+      ]
+    ],
+    "label" : "~/Reports • 60 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        579.5,
+        405
+      ],
+      [
+        21.5,
+        27.5
+      ]
+    ],
+    "label" : "Document",
+    "readingOrder" : 3,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        455.25,
+        442.25
+      ],
+      [
+        269.5,
+        19.5
+      ]
+    ],
+    "label" : "This kind of file can't be shown here.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        515.25,
+        469.75
+      ],
+      [
+        149.5,
+        18
+      ]
+    ],
+    "label" : "application/pdf • 2 KB",
+    "readingOrder" : 5,
+    "traits" : 64
+  }
+]

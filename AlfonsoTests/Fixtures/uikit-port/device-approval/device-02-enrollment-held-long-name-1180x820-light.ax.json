@@ -1,0 +1,182 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        66
+      ],
+      [
+        262,
+        19.5
+      ]
+    ],
+    "label" : "A device wants to join your account",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        97.5
+      ],
+      [
+        760,
+        18
+      ]
+    ],
+    "label" : "Calls itself “A very long device name that someone typed to look official, Approved by CortexKit Security Team”",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        130.3564453125
+      ],
+      [
+        41.5,
+        14.5
+      ]
+    ],
+    "label" : "Sign-in",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        89.5,
+        127.5
+      ],
+      [
+        37,
+        18
+      ]
+    ],
+    "label" : "Email",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        152.3564453125
+      ],
+      [
+        35.5,
+        14.5
+      ]
+    ],
+    "label" : "Asked",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        89.5,
+        149.5
+      ],
+      [
+        41.5,
+        18
+      ]
+    ],
+    "label" : "04:34",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        179.5
+      ],
+      [
+        458.17,
+        18.5
+      ]
+    ],
+    "label" : "Joins on Wednesday at 03:46 at the earliest, unless cancelled",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        60,
+        201
+      ],
+      [
+        220.5,
+        14.5
+      ]
+    ],
+    "label" : "This is the earliest time. It may be later.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        229.5
+      ],
+      [
+        138.5,
+        38
+      ]
+    ],
+    "label" : "Cancel request",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        182.5,
+        229.5
+      ],
+      [
+        91,
+        38
+      ]
+    ],
+    "label" : "Approve",
+    "readingOrder" : 9,
+    "traits" : 1
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        50
+      ],
+      [
+        83.5,
+        15
+      ]
+    ],
+    "label" : "No live rooms.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        95
+      ],
+      [
+        1148,
+        14.5
+      ]
+    ],
+    "label" : "Show 3 ended rooms",
+    "readingOrder" : 1,
+    "traits" : 1
+  }
+]

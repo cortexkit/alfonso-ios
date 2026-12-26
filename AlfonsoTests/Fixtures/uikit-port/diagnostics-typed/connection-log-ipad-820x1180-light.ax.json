@@ -1,0 +1,236 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        350.024140894413,
+        47.833333333333336
+      ],
+      [
+        119.95171821117401,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Connection log",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        106,
+        106
+      ],
+      [
+        608,
+        74
+      ]
+    ],
+    "label" : "Last 30 minutes. Includes this app and the share sheet. Nothing is sent until you choose where to share it.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        122,
+        204
+      ],
+      [
+        112.5,
+        14.333333333333343
+      ]
+    ],
+    "label" : "What’s included",
+    "readingOrder" : 3,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        106,
+        226.33333333333334
+      ],
+      [
+        608,
+        52.00000000000003
+      ]
+    ],
+    "label" : "Connection attempts",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        106,
+        279.08333333333337
+      ],
+      [
+        608,
+        52
+      ]
+    ],
+    "label" : "Computers, Names hidden",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        106,
+        331.83333333333337
+      ],
+      [
+        608,
+        52
+      ]
+    ],
+    "label" : "Network types and timings",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        106,
+        384.58333333333337
+      ],
+      [
+        608,
+        52
+      ]
+    ],
+    "label" : "Request types and error codes",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        122,
+        444.58333333333337
+      ],
+      [
+        437,
+        16
+      ]
+    ],
+    "label" : "No messages, file contents, account details, keys or network addresses.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        122,
+        468.58333333333337
+      ],
+      [
+        91,
+        16
+      ]
+    ],
+    "label" : "1 entry omitted",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        106,
+        508.58333333333337
+      ],
+      [
+        608,
+        52
+      ]
+    ],
+    "label" : "Preview file",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        106,
+        561.3333333333334
+      ],
+      [
+        608,
+        52
+      ]
+    ],
+    "label" : "Share connection log",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        106,
+        637.3333333333334
+      ],
+      [
+        608,
+        52
+      ]
+    ],
+    "label" : "Refresh",
+    "readingOrder" : 12,
+    "traits" : 1
+  }
+]

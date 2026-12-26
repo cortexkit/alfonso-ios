@@ -1,0 +1,10982 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        43.5
+      ],
+      [
+        110,
+        19.5
+      ]
+    ],
+    "label" : "Harbour report",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        64
+      ],
+      [
+        104,
+        14.5
+      ]
+    ],
+    "label" : "~/Reports • 60 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        108.5
+      ],
+      [
+        158,
+        20.5
+      ]
+    ],
+    "label" : "Harbour field report",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        135
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        161.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        188
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        214.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        241
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        267.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        294
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        320.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        347
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        373.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        400
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        426.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        453
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        479.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        506
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        532.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        559
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        585.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        612
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        638.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        665
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        691.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        718
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        744.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 27,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        771
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        797.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 29,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        824
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 30,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        850.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 31,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        877
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 32,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        903.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 33,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        930
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 34,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        956.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 35,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        983
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 36,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1009.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 37,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1036
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 38,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1062.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 39,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1089
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 40,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1115.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 41,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1142
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 42,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1168.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 43,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1195
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 44,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1221.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 45,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1248
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 46,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1274.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 47,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1301
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 48,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1327.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 49,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1354
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 50,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1380.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 51,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1407
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 52,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1433.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 53,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1460
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 54,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1486.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 55,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1513
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 56,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1539.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 57,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1566
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 58,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1592.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 59,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1619
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 60,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1645.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 61,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1672
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 62,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1698.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 63,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1725
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 64,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1751.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 65,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1778
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 66,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1804.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 67,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1831
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 68,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1857.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 69,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1884
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 70,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1910.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 71,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1937
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 72,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1963.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 73,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1990
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 74,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2016.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 75,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2043
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 76,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2069.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 77,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2096
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 78,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2122.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 79,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2149
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 80,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2175.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 81,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2202
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 82,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2228.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 83,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2255
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 84,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2281.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 85,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2308
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 86,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2334.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 87,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2361
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 88,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2387.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 89,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2414
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 90,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2440.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 91,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2467
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 92,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2493.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 93,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2520
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 94,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2546.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 95,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2573
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 96,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2599.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 97,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2626
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 98,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2652.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 99,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2679
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 100,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2705.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 101,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2732
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 102,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2758.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 103,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2785
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 104,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2811.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 105,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2838
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 106,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2864.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 107,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2891
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 108,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2917.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 109,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2944
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 110,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2970.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 111,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        2997
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 112,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3023.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 113,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3050
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 114,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3076.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 115,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3103
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 116,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3129.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 117,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3156
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 118,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3182.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 119,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3209
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 120,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3235.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 121,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3262
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 122,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3288.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 123,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3315
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 124,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3341.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 125,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3368
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 126,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3394.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 127,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3421
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 128,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3447.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 129,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3474
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 130,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3500.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 131,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3527
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 132,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3553.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 133,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3580
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 134,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3606.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 135,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3633
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 136,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3659.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 137,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3686
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 138,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3712.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 139,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3739
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 140,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3765.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 141,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3792
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 142,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3818.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 143,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3845
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 144,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3871.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 145,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3898
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 146,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3924.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 147,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3951
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 148,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3977.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 149,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4004
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 150,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4030.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 151,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4057
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 152,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4083.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 153,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4110
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 154,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4136.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 155,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4163
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 156,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4189.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 157,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4216
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 158,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4242.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 159,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4269
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 160,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4295.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 161,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4322
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 162,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4348.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 163,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4375
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 164,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4401.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 165,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4428
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 166,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4454.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 167,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4481
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 168,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4507.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 169,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4534
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 170,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4560.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 171,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4587
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 172,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4613.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 173,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4640
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 174,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4666.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 175,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4693
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 176,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4719.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 177,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4746
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 178,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4772.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 179,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4799
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 180,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4825.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 181,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4852
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 182,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4878.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 183,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4905
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 184,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4931.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 185,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4958
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 186,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        4984.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 187,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5011
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 188,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5037.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 189,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5064
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 190,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5090.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 191,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5117
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 192,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5143.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 193,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5170
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 194,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5196.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 195,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5223
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 196,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5249.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 197,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5276
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 198,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5302.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 199,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5329
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 200,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5355.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 201,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5382
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 202,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5408.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 203,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5435
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 204,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5461.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 205,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5488
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 206,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5514.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 207,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5541
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 208,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5567.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 209,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5594
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 210,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5620.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 211,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5647
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 212,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5673.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 213,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5700
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 214,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5726.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 215,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5753
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 216,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5779.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 217,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5806
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 218,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5832.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 219,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5859
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 220,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5885.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 221,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5912
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 222,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5938.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 223,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5965
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 224,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        5991.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 225,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6018
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 226,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6044.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 227,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6071
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 228,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6097.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 229,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6124
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 230,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6150.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 231,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6177
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 232,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6203.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 233,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6230
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 234,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6256.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 235,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6283
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 236,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6309.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 237,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6336
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 238,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6362.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 239,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6389
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 240,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6415.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 241,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6442
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 242,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6468.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 243,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6495
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 244,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6521.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 245,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6548
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 246,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6574.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 247,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6601
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 248,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6627.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 249,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6654
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 250,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6680.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 251,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6707
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 252,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6733.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 253,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6760
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 254,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6786.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 255,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6813
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 256,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6839.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 257,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6866
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 258,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6892.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 259,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6919
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 260,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6945.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 261,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6972
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 262,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        6998.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 263,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7025
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 264,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7051.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 265,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7078
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 266,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7104.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 267,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7131
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 268,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7157.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 269,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7184
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 270,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7210.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 271,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7237
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 272,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7263.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 273,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7290
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 274,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7316.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 275,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7343
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 276,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7369.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 277,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7396
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 278,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7422.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 279,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7449
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 280,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7475.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 281,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7502
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 282,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7528.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 283,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7555
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 284,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7581.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 285,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7608
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 286,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7634.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 287,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7661
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 288,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7687.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 289,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7714
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 290,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7740.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 291,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7767
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 292,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7793.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 293,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7820
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 294,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7846.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 295,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7873
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 296,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7899.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 297,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7926
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 298,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7952.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 299,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        7979
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 300,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8005.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 301,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8032
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 302,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8058.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 303,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8085
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 304,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8111.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 305,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8138
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 306,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8164.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 307,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8191
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 308,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8217.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 309,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8244
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 310,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8270.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 311,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8297
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 312,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8323.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 313,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8350
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 314,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8376.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 315,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8403
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 316,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8429.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 317,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8456
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 318,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8482.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 319,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8509
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 320,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8535.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 321,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8562
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 322,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8588.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 323,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8615
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 324,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8641.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 325,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8668
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 326,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8694.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 327,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8721
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 328,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8747.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 329,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8774
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 330,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8800.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 331,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8827
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 332,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8853.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 333,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8880
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 334,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8906.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 335,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8933
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 336,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8959.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 337,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        8986
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 338,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9012.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 339,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9039
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 340,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9065.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 341,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9092
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 342,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9118.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 343,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9145
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 344,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9171.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 345,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9198
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 346,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9224.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 347,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9251
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 348,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9277.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 349,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9304
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 350,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9330.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 351,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9357
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 352,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9383.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 353,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9410
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 354,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9436.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 355,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9463
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 356,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9489.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 357,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9516
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 358,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9542.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 359,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9569
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 360,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9595.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 361,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9622
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 362,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9648.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 363,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9675
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 364,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9701.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 365,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9728
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 366,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9754.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 367,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9781
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 368,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9807.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 369,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9834
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 370,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9860.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 371,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9887
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 372,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9913.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 373,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9940
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 374,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9966.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 375,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        9993
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 376,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10019.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 377,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10046
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 378,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10072.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 379,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10099
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 380,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10125.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 381,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10152
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 382,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10178.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 383,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10205
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 384,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10231.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 385,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10258
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 386,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10284.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 387,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10311
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 388,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10337.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 389,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10364
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 390,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10390.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 391,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10417
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 392,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10443.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 393,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10470
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 394,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10496.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 395,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10523
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 396,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10549.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 397,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10576
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 398,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10602.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 399,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10629
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 400,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10655.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 401,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10682
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 402,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10708.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 403,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10735
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 404,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10761.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 405,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10788
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 406,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10814.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 407,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10841
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 408,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10867.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 409,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10894
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 410,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10920.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 411,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10947
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 412,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        10973.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 413,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11000
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 414,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11026.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 415,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11053
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 416,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11079.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 417,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11106
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 418,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11132.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 419,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11159
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 420,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11185.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 421,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11212
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 422,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11238.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 423,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11265
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 424,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11291.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 425,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11318
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 426,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11344.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 427,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11371
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 428,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11397.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 429,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11424
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 430,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11450.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 431,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11477
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 432,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11503.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 433,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11530
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 434,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11556.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 435,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11583
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 436,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11609.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 437,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11636
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 438,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11662.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 439,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11689
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 440,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11715.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 441,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11742
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 442,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11768.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 443,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11795
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 444,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11821.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 445,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11848
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 446,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11874.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 447,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11901
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 448,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11927.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 449,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11954
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 450,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        11980.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 451,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12007
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 452,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12033.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 453,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12060
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 454,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12086.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 455,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12113
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 456,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12139.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 457,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12166
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 458,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12192.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 459,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12219
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 460,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12245.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 461,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12272
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 462,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12298.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 463,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12325
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 464,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12351.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 465,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12378
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 466,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12404.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 467,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12431
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 468,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12457.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 469,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12484
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 470,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12510.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 471,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12537
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 472,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12563.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 473,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12590
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 474,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12616.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 475,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12643
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 476,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12669.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 477,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12696
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 478,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12722.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 479,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12749
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 480,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12775.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 481,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12802
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 482,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12828.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 483,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12855
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 484,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12881.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 485,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12908
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 486,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12934.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 487,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12961
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 488,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        12987.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 489,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13014
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 490,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13040.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 491,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13067
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 492,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13093.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 493,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13120
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 494,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13146.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 495,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13173
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 496,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13199.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 497,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13226
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 498,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13252.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 499,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13279
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 500,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13305.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 501,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13332
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 502,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13358.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 503,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13385
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 504,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13411.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 505,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13438
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 506,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13464.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 507,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13491
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 508,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13517.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 509,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13544
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 510,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13570.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 511,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13597
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 512,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13623.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 513,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13650
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 514,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13676.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 515,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13703
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 516,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13729.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 517,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13756
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 518,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13782.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 519,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13809
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 520,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13835.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 521,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13862
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 522,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13888.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 523,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13915
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 524,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13941.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 525,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13968
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 526,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13994.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 527,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14021
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 528,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14047.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 529,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14074
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 530,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14100.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 531,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14127
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 532,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14153.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 533,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14180
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 534,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14206.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 535,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14233
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 536,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14259.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 537,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14286
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 538,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14312.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 539,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14339
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 540,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14365.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 541,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14392
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 542,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14418.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 543,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14445
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 544,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14471.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 545,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14498
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 546,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14524.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 547,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14551
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 548,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14577.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 549,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14604
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 550,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14630.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 551,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14657
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 552,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14683.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 553,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14710
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 554,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14736.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 555,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14763
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 556,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14789.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 557,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14816
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 558,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14842.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 559,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14869
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 560,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14895.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 561,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14922
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 562,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14948.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 563,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        14975
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 564,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15001.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 565,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15028
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 566,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15054.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 567,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15081
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 568,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15107.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 569,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15134
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 570,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15160.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 571,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15187
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 572,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15213.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 573,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15240
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 574,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15266.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 575,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15293
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 576,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15319.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 577,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15346
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 578,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15372.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 579,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15399
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 580,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15425.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 581,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15452
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 582,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15478.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 583,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15505
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 584,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15531.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 585,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15558
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 586,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15584.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 587,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15611
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 588,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15637.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 589,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15664
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 590,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15690.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 591,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15717
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 592,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15743.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 593,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15770
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 594,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15796.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 595,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15823
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 596,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15849.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 597,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15876
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 598,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15902.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 599,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15929
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 600,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15955.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 601,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        15982
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 602,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        16008.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 603,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        16035
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 604,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        16061.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 605,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        16088
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 606,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        16114.5
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 607,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        16141
+      ],
+      [
+        742.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All markers were in place.",
+    "readingOrder" : 608,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        16167.5
+      ],
+      [
+        625.5,
+        20.5
+      ]
+    ],
+    "label" : "The team surveyed the harbour and checked the lights against the plan. All marker",
+    "readingOrder" : 609,
+    "traits" : 64
+  }
+]

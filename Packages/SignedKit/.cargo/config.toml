@@ -1,0 +1,3 @@
+# A build server keeps only target/ at the top of the repository between two builds, and git ignores it there.
+[build]
+target-dir = "../../target/signed-kit"

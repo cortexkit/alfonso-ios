@@ -1,0 +1,147 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        91.83333333333333
+      ],
+      [
+        157,
+        26.33333333333333
+      ]
+    ],
+    "label" : "Check the code",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        344,
+        86
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        142
+      ],
+      [
+        324,
+        18
+      ]
+    ],
+    "label" : "Type the code shown on “Kate's MacBook Pro”.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        258.3333333333333
+      ],
+      [
+        225.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Kate's MacBook Pro”",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        21.33,
+        294.3333333333333
+      ],
+      [
+        348.67,
+        36
+      ]
+    ],
+    "label" : "Only approve if you asked to add this device. If you didn't, cancel the request.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        194
+      ],
+      [
+        330,
+        30.333333333333314
+      ]
+    ],
+    "label" : "Type the code shown on “Kate's MacBook Pro”.",
+    "readingOrder" : 5,
+    "traits" : 0,
+    "value" : "8770-3785-4794"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        738
+      ],
+      [
+        362,
+        38
+      ]
+    ],
+    "label" : "Verify it’s you to approve",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        786
+      ],
+      [
+        362,
+        38
+      ]
+    ],
+    "label" : "Cancel request",
+    "readingOrder" : 7,
+    "traits" : 1
+  }
+]

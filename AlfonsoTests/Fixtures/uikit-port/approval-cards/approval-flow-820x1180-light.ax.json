@@ -1,0 +1,254 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        182.5,
+        19.5
+      ]
+    ],
+    "label" : "Agent Coordination asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        100
+      ],
+      [
+        56.5,
+        14.5
+      ]
+    ],
+    "label" : "On Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        154.5
+      ],
+      [
+        461,
+        27.5
+      ]
+    ],
+    "label" : "Send a daily summary of the agent's board.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        195
+      ],
+      [
+        133.5,
+        18
+      ]
+    ],
+    "label" : "Meadow Digest",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.95,
+        226.39
+      ],
+      [
+        110.99999999999999,
+        14.5
+      ]
+    ],
+    "label" : "Expires in 1 min",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        280.89
+      ],
+      [
+        250.5,
+        14.5
+      ]
+    ],
+    "label" : "WHAT THE AUTHOR SAYS CHANGED",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        317.39
+      ],
+      [
+        317,
+        36
+      ]
+    ],
+    "label" : "Version 2 groups open items by project.\nIt no longer sends a second evening summary.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        389.39
+      ],
+      [
+        300,
+        14.5
+      ]
+    ],
+    "label" : "WHAT THE AUTHOR SAYS THIS FLOW DOES",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        425.89
+      ],
+      [
+        408,
+        36
+      ]
+    ],
+    "label" : "Meadow Digest reads the agent's board each morning.\nIt sends a short summary to the inbox, including café notes.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        497.89
+      ],
+      [
+        104,
+        14.5
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        520.39
+      ],
+      [
+        784,
+        47.5
+      ]
+    ],
+    "label" : "Allow once",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        575.89
+      ],
+      [
+        784,
+        47.5
+      ]
+    ],
+    "label" : "Not now",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        631.39
+      ],
+      [
+        161,
+        14.5
+      ]
+    ],
+    "label" : "If you don't answer: Not now",
+    "readingOrder" : 13,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,148 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        80.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        155.16765278577805,
+        77.83333333333333
+      ],
+      [
+        91.66469442844391,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Look & Feel",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        136
+      ],
+      [
+        295.3333333333333,
+        51.33333333333334
+      ]
+    ],
+    "label" : "APPEARANCE",
+    "readingOrder" : 2,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        197.33333333333334
+      ],
+      [
+        370,
+        90.66666666666666
+      ]
+    ],
+    "label" : "System",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        288.75
+      ],
+      [
+        370,
+        90.66666666666663
+      ]
+    ],
+    "label" : "Light",
+    "readingOrder" : 4,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        380.16666666666663
+      ],
+      [
+        370,
+        90.66666666666663
+      ]
+    ],
+    "label" : "Dark",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        494.83333333333337
+      ],
+      [
+        370,
+        300.33333333333337
+      ]
+    ],
+    "label" : "3D avatars, Animate avatars on Board and Details pages.",
+    "readingOrder" : 6,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        819.1666666666667
+      ],
+      [
+        370,
+        300.33333333333326
+      ]
+    ],
+    "label" : "Haptics, Taps when you send, confirm or hold.",
+    "readingOrder" : 7,
+    "traits" : 9007199254740993,
+    "value" : "1"
+  }
+]

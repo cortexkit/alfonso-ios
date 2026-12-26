@@ -1,0 +1,189 @@
+{
+ "mark": "alfonso-demo-world-v1",
+ "format": 3,
+ "starts_at": 1800000000000,
+ "still_at": 5000,
+ "delay": 0,
+ "clock": "now",
+ "moments": [
+  "createdAtMs",
+  "asOf",
+  "seenAt"
+ ],
+ "names": {
+  "session.transcript_page": "session",
+  "session.transcript_watch": "session",
+  "session.display_watch": "session",
+  "session.enqueue_user_message": "session",
+  "ask.get": "requestID",
+  "ask.persist_answer": "requestID",
+  "ask.keep_for_later": "id",
+  "agent.where_many": "agentIds"
+ },
+ "computers": [
+  {
+   "id": "barn",
+   "key": "babababababababababababababababababababababababababababababababa",
+   "name": "Barn",
+   "box": "00000000000000000000000000000000"
+  }
+ ],
+ "lists": {
+  "barn": {
+   "oak": [
+    "oak/hello.json",
+    "oak/ready.json"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "at": 0,
+   "computer": "barn",
+   "reachable": true,
+   "answers": {
+    "session.transcript_page oak": "oak/page.json",
+    "session.transcript_page elm": "elm/page.json",
+    "fleet.status": "status/0.json",
+    "ask.get ask_gate": "gate/open.json",
+    "ask.keep_for_later ask_gate": "gate/not-kept.json",
+    "agent.where_many agent_hay": "hay.json"
+   },
+   "opens": {
+    "session.transcript_watch oak": [
+     "oak/changed.json"
+    ],
+    "session.display_watch oak": [],
+    "fleet.status_watch": [
+     "status/watch-0.json"
+    ]
+   }
+  },
+  {
+   "at": 4000,
+   "computer": "barn",
+   "answers": {
+    "fleet.status": "status/4.json"
+   },
+   "opens": {
+    "fleet.status_watch": [
+     "status/watch-4.json"
+    ]
+   },
+   "notices": {
+    "fleet.status_watch": [
+     "status/watch-4.json"
+    ]
+   }
+  }
+ ],
+ "changes": [
+  {
+   "computer": "barn",
+   "call": "session.enqueue_user_message oak",
+   "nth": 1,
+   "reply": "oak/accepted.json",
+   "adds": {
+    "oak": [
+     "oak/you.json"
+    ]
+   },
+   "tells": [
+    "session.transcript_watch oak"
+   ],
+   "then": [
+    {
+     "after": 600,
+     "notices": {
+      "session.display_watch oak": [
+       "oak/live-1.json"
+      ]
+     }
+    },
+    {
+     "after": 900,
+     "notices": {
+      "session.display_watch oak": [
+       "oak/live-2.json"
+      ]
+     }
+    },
+    {
+     "after": 5200,
+     "adds": {
+      "oak": [
+       "oak/first-answer.json"
+      ]
+     },
+     "tells": [
+      "session.transcript_watch oak"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "barn",
+   "call": "session.enqueue_user_message oak",
+   "nth": 2,
+   "reply": "oak/accepted.json",
+   "adds": {
+    "oak": [
+     "oak/you.json"
+    ]
+   },
+   "then": [
+    {
+     "after": 1000,
+     "adds": {
+      "oak": [
+       "oak/second-answer.json"
+      ]
+     },
+     "tells": [
+      "session.transcript_watch oak"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "barn",
+   "call": "session.enqueue_user_message oak",
+   "reply": "oak/accepted.json",
+   "adds": {
+    "oak": [
+     "oak/you.json"
+    ]
+   }
+  },
+  {
+   "computer": "barn",
+   "call": "session.enqueue_user_message elm",
+   "reply": null
+  },
+  {
+   "computer": "barn",
+   "call": "ask.persist_answer ask_gate",
+   "reply": "gate/accepted.json",
+   "makes": [
+    "gate answered"
+   ]
+  },
+  {
+   "computer": "barn",
+   "call": "ask.keep_for_later ask_gate",
+   "when": {
+    "note": "Tonight"
+   },
+   "reply": "gate/kept.json"
+  }
+ ],
+ "instead": {
+  "gate/open.json": {
+   "gate answered": "gate/answered.json"
+  },
+  "gate/kept.json": {
+   "gate answered": "gate/too-late.json"
+  }
+ },
+ "posts": []
+}

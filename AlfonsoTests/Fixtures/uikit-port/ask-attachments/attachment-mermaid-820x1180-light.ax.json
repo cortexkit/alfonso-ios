@@ -1,0 +1,200 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        43.5
+      ],
+      [
+        115,
+        19.5
+      ]
+    ],
+    "label" : "Build report.md",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        64
+      ],
+      [
+        76,
+        14.5
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        108.5
+      ],
+      [
+        113.46228051185608,
+        20.287109375
+      ]
+    ],
+    "label" : "Update rollout",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        134.787109375
+      ],
+      [
+        442.431640625,
+        20.5
+      ]
+    ],
+    "label" : "The public key list names which key can sign each update.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Copy diagram code"
+    ],
+    "frame" : [
+      [
+        95.38499999999999,
+        161.287109375
+      ],
+      [
+        629.23,
+        183
+      ]
+    ],
+    "label" : "Mermaid diagram, signs list, checks list, uses listed key, Private root key, Public key list, Device, Root public key, Service update",
+    "readingOrder" : 5,
+    "traits" : 5
+  },
+  {
+    "customActions" : [
+      "Copy diagram code"
+    ],
+    "frame" : [
+      [
+        182.31,
+        350.287109375
+      ],
+      [
+        455.38000000000005,
+        367
+      ]
+    ],
+    "label" : "Mermaid diagram, Sign key list 2, Check for updates, List 2 and update, Check list with root key, Check update with listed key, Model key only, You, You, Services, Services, Device, Device",
+    "readingOrder" : 6,
+    "traits" : 5
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        723.287109375
+      ],
+      [
+        8,
+        20.5
+      ]
+    ],
+    "label" : "•",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        723.287109375
+      ],
+      [
+        138.7890625,
+        20.287109375
+      ]
+    ],
+    "label" : "Check the key list.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        746.787109375
+      ],
+      [
+        8,
+        20.5
+      ]
+    ],
+    "label" : "•",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        746.787109375
+      ],
+      [
+        135.00390625,
+        20.287109375
+      ]
+    ],
+    "label" : "Verify the update.",
+    "readingOrder" : 10,
+    "traits" : 64
+  }
+]

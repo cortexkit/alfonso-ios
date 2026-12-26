@@ -1,0 +1,272 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        77.33333333333333
+      ],
+      [
+        67,
+        19.33333333333333
+      ]
+    ],
+    "label" : "ALF asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        68
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000004,
+        130
+      ],
+      [
+        56.33333333333334,
+        14.333333333333343
+      ]
+    ],
+    "label" : "On Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        184.33333333333334
+      ],
+      [
+        282,
+        27.666666666666657
+      ]
+    ],
+    "label" : "ALF wants to use TextEdit.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        225
+      ],
+      [
+        79.33333333333334,
+        18
+      ]
+    ],
+    "label" : "TextEdit",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        255.28000000000003
+      ],
+      [
+        96.66666666666669,
+        14.333333333333314
+      ]
+    ],
+    "label" : "From Cerebellum",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        281.61333333333334
+      ],
+      [
+        279,
+        18
+      ]
+    ],
+    "label" : "Answer within 1 min to continue now",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.93333333333333,
+        306.05333333333334
+      ],
+      [
+        118.66666666666666,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        360.3866666666667
+      ],
+      [
+        103.66666666666667,
+        14.333333333333314
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        382.72
+      ],
+      [
+        366,
+        47.333333333333314
+      ]
+    ],
+    "label" : "Use TextEdit for 30 minutes",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        438.0533333333334
+      ],
+      [
+        366,
+        47.333333333333314
+      ]
+    ],
+    "label" : "Always allow TextEdit",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        493.3866666666667
+      ],
+      [
+        366,
+        47.333333333333314
+      ]
+    ],
+    "label" : "Don't allow",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        548.72
+      ],
+      [
+        176.66666666666666,
+        14.333333333333371
+      ]
+    ],
+    "label" : "If you don't answer: Don't allow",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        585.0533333333333
+      ],
+      [
+        358,
+        26
+      ]
+    ],
+    "label" : "Danger zone",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        619.0533333333333
+      ],
+      [
+        282.6666666666667,
+        14.333333333333371
+      ]
+    ],
+    "label" : "These allow much more than this request asks for.",
+    "readingOrder" : 14,
+    "traits" : 64
+  }
+]

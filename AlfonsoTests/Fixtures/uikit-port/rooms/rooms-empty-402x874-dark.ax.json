@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        133.1666717529297,
+        373
+      ],
+      [
+        135.6666717529297,
+        98.33334350585938
+      ]
+    ],
+    "label" : "No rooms yet",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        59.880615234375,
+        474.3333333333333
+      ],
+      [
+        282.23876953125,
+        37.99999999999994
+      ]
+    ],
+    "label" : "When a Fonso opens a channel or calls a meeting, it shows up here.",
+    "readingOrder" : 1,
+    "traits" : 64
+  }
+]

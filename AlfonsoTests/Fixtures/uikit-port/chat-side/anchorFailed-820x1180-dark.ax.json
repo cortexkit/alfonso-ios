@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        46
+      ],
+      [
+        56,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        88,
+        54.75
+      ],
+      [
+        55.5,
+        26.5
+      ]
+    ],
+    "label" : "Finch",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        124
+      ],
+      [
+        236,
+        20.5
+      ]
+    ],
+    "label" : "Couldn't read these messages.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        160.5
+      ],
+      [
+        100,
+        42
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        301,
+        1102
+      ],
+      [
+        218,
+        42
+      ]
+    ],
+    "label" : "Back to newest messages",
+    "readingOrder" : 4,
+    "traits" : 1
+  }
+]

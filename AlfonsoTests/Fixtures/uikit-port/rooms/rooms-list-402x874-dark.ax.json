@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        82
+      ],
+      [
+        99.66666666666666,
+        14.333333333333329
+      ]
+    ],
+    "label" : "CHANNELS · 4",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        106.33333333333333
+      ],
+      [
+        370,
+        65.99999999999999
+      ]
+    ],
+    "label" : "ROOM 01, Channel, 2 mentions, 103 unread",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        182.33333333333331
+      ],
+      [
+        370,
+        82
+      ]
+    ],
+    "label" : "A longer room title to read when the room card takes more than one line, Channel",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        274.3333333333333
+      ],
+      [
+        370,
+        66
+      ]
+    ],
+    "label" : "Room 3, Channel",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        350.3333333333333
+      ],
+      [
+        370,
+        66
+      ]
+    ],
+    "label" : "Room 5, Channel",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        434.3333333333333
+      ],
+      [
+        93.33333333333333,
+        14.333333333333314
+      ]
+    ],
+    "label" : "MEETINGS · 1",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        458.66666666666663
+      ],
+      [
+        370,
+        66
+      ]
+    ],
+    "label" : "Room 4, Meeting",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

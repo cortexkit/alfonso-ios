@@ -1,0 +1,94 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        522,
+        447.5
+      ],
+      [
+        136,
+        20.5
+      ]
+    ],
+    "label" : "No messages yet",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        384.5,
+        476
+      ],
+      [
+        411,
+        18
+      ]
+    ],
+    "label" : "Messages between you and Harbour transcript appear here.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "BackButton",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        32
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        516,
+        43.75
+      ],
+      [
+        147.5,
+        20.5
+      ]
+    ],
+    "label" : "Harbour transcript",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.gear",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1132.5,
+        36
+      ],
+      [
+        31,
+        36
+      ]
+    ],
+    "label" : "Chat detail",
+    "readingOrder" : 4,
+    "traits" : 257
+  }
+]

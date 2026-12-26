@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        140
+      ],
+      [
+        185,
+        26.333333333333314
+      ]
+    ],
+    "label" : "Request cancelled",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        202.33333333333331
+      ],
+      [
+        314.66666666666663,
+        36
+      ]
+    ],
+    "label" : "The request to add this phone was cancelled. Sign in again to send a new one.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        274.3333333333333
+      ],
+      [
+        362,
+        38
+      ]
+    ],
+    "label" : "Sign in again",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        128.66666666666669,
+        71.33333333333334
+      ],
+      [
+        144.33333333333331,
+        25.33333333333333
+      ]
+    ],
+    "label" : "Add this phone",
+    "readingOrder" : 3,
+    "traits" : 65536
+  }
+]

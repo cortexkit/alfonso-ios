@@ -1,0 +1,344 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        77.33333333333333
+      ],
+      [
+        90,
+        19.33333333333333
+      ]
+    ],
+    "label" : "From Studio",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        68
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        148
+      ],
+      [
+        184,
+        26.333333333333314
+      ]
+    ],
+    "label" : "Settings on Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37,
+        186.7275390625
+      ],
+      [
+        118.66667175292969,
+        14.333328247070312
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        241.06087239583331
+      ],
+      [
+        341.3333333333333,
+        14.333333333333343
+      ]
+    ],
+    "label" : "The last approval couldn't be verified. Nothing was changed.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        277.39420572916663
+      ],
+      [
+        91.66666666666666,
+        14.333333333333371
+      ]
+    ],
+    "label" : "THE CHANGE",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        313.7275390625
+      ],
+      [
+        122.33333333333331,
+        19.33333333333337
+      ]
+    ],
+    "label" : "Example module",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        337.06087239583337
+      ],
+      [
+        140,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Project: example-project",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        355.3942057291667
+      ],
+      [
+        158.33333333333331,
+        19.333333333333314
+      ]
+    ],
+    "label" : "settings.enabled",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        378.7275390625
+      ],
+      [
+        81.66666666666666,
+        18
+      ]
+    ],
+    "label" : "false → true",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        400.7275390625
+      ],
+      [
+        141.33333333333331,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Default → Project setting",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        419.1066666666667
+      ],
+      [
+        189.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Applies when the module restarts",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        469.39420572916663
+      ],
+      [
+        114.66666666666666,
+        14.333333333333314
+      ]
+    ],
+    "label" : "HOW IT APPLIES",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        505.7275390625
+      ],
+      [
+        298.3333435058594,
+        78
+      ]
+    ],
+    "label" : "Example module\nRestarts the module\nAll of the module's new settings take effect together.\nHeld until then: settings.enabled",
+    "readingOrder" : 13,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        599.7275390625
+      ],
+      [
+        335.66666666666663,
+        28.66666666666663
+      ]
+    ],
+    "label" : "Afterwards, the computer applies the new module settings. Modules may start, stop or restart to match them.",
+    "readingOrder" : 14,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        664.3942057291666
+      ],
+      [
+        150.33333333333331,
+        14.333333333333371
+      ]
+    ],
+    "label" : "PROJECTS AFFECTED",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        700.7275390625
+      ],
+      [
+        112.33333333333331,
+        18
+      ]
+    ],
+    "label" : "example-project",
+    "readingOrder" : 16,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        754.7275390625
+      ],
+      [
+        350.66666666666663,
+        28.66666666666663
+      ]
+    ],
+    "label" : "This phone isn't set up to approve settings changes on Studio yet. You can still decline.",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        793.3333333333333
+      ],
+      [
+        366,
+        42
+      ]
+    ],
+    "label" : "Decline",
+    "readingOrder" : 18,
+    "traits" : 1
+  }
+]

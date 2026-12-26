@@ -1,0 +1,326 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        44
+      ],
+      [
+        108,
+        123.5
+      ]
+    ],
+    "label" : "Codex, 63 percent of 5 hours left",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        138,
+        44
+      ],
+      [
+        108,
+        123.5
+      ]
+    ],
+    "label" : "Claude, 63 percent of 5 hours left",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        205.5
+      ],
+      [
+        56.5,
+        23
+      ]
+    ],
+    "label" : "Codex",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        714.5,
+        212
+      ],
+      [
+        71.5,
+        14.5
+      ]
+    ],
+    "label" : "10 accounts",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        240.5
+      ],
+      [
+        752,
+        30
+      ]
+    ],
+    "label" : "5 hours, 5 of 8 left",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        280.5
+      ],
+      [
+        752,
+        30
+      ]
+    ],
+    "label" : "Week, 7,2 of 8 left",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        325
+      ],
+      [
+        784,
+        172.5
+      ]
+    ],
+    "label" : "quota-01@example.com, Pro, +2 resets, Person not known yet, On Studio, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        498
+      ],
+      [
+        784,
+        121
+      ]
+    ],
+    "label" : "quota-02@example.com, Pro, Person not known yet, On Studio, No reading · credential rejected",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        619.5
+      ],
+      [
+        784,
+        172.5
+      ]
+    ],
+    "label" : "reports-and-financial-operations-with-a-very-long-name@example.com, Pro, Person not known yet, On Studio, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        792.5
+      ],
+      [
+        784,
+        172.5
+      ]
+    ],
+    "label" : "quota-04@example.com, Pro, Person not known yet, On Studio, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        965.5
+      ],
+      [
+        784,
+        172.5
+      ]
+    ],
+    "label" : "quota-06@example.com, Pro, +2 resets, Person not known yet, On Studio, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1138.5
+      ],
+      [
+        784,
+        172.5
+      ]
+    ],
+    "label" : "quota-01@example.com, Pro, +2 resets, Person not known yet, On Workstation, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1311.5
+      ],
+      [
+        784,
+        121
+      ]
+    ],
+    "label" : "quota-02@example.com, Pro, Person not known yet, On Workstation, No reading · credential rejected",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1433
+      ],
+      [
+        784,
+        172.5
+      ]
+    ],
+    "label" : "reports-and-financial-operations-with-a-very-long-name@example.com, Pro, Person not known yet, On Workstation, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1606
+      ],
+      [
+        784,
+        172.5
+      ]
+    ],
+    "label" : "quota-04@example.com, Pro, Person not known yet, On Workstation, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        1779
+      ],
+      [
+        784,
+        172.5
+      ]
+    ],
+    "label" : "quota-06@example.com, Pro, +2 resets, Person not known yet, On Workstation, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 15,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        1985.5
+      ],
+      [
+        62,
+        23
+      ]
+    ],
+    "label" : "Claude",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        2015
+      ],
+      [
+        784,
+        123.5
+      ]
+    ],
+    "label" : "quota-05@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 17,
+    "traits" : 1
+  }
+]

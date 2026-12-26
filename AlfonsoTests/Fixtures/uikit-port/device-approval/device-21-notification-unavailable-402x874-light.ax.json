@@ -1,0 +1,56 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        94.83333333333333
+      ],
+      [
+        131.66666666666666,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Security request",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        348,
+        86
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        160
+      ],
+      [
+        324,
+        54
+      ]
+    ],
+    "label" : "Couldn't check with your account. The request will show under the bell once this phone can check.",
+    "readingOrder" : 2,
+    "traits" : 64
+  }
+]

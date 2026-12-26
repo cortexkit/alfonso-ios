@@ -1,0 +1,129 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.33333333333333,
+        80.66666666666666
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        175.16666666666669,
+        77.83333333333333
+      ],
+      [
+        51.66666666666666,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        152
+      ],
+      [
+        261.3333333333333,
+        86
+      ]
+    ],
+    "label" : "Not answering · 1 Fonso",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        250
+      ],
+      [
+        334.6666666666667,
+        79.66666666666663
+      ]
+    ],
+    "label" : "Its Fonsos show what it last sent.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        341.66666666666663
+      ],
+      [
+        159.66666666666666,
+        51.666666666666686
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        441.3333435058594
+      ],
+      [
+        338,
+        86.00003051757812
+      ]
+    ],
+    "label" : "Alert me when it isn't answering",
+    "readingOrder" : 5,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        539.3333333333333
+      ],
+      [
+        338,
+        119.66666666666674
+      ]
+    ],
+    "label" : "When this is off, the bell never lists Studio, even while it isn't answering.",
+    "readingOrder" : 6,
+    "traits" : 64
+  }
+]

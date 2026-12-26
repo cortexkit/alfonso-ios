@@ -1,0 +1,830 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        142
+      ],
+      [
+        251.5,
+        99.5
+      ]
+    ],
+    "label" : "Member 01, Chair",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        285.5
+      ],
+      [
+        256,
+        99.5
+      ]
+    ],
+    "label" : "Member 02, Declined",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        429
+      ],
+      [
+        257.5,
+        99.5
+      ]
+    ],
+    "label" : "Member 03, Invited",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        572.5
+      ],
+      [
+        258,
+        48
+      ]
+    ],
+    "label" : "Member 04",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        664.5
+      ],
+      [
+        257,
+        48
+      ]
+    ],
+    "label" : "Member 05",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        756.5
+      ],
+      [
+        258.5,
+        48
+      ]
+    ],
+    "label" : "Member 06",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        848.5
+      ],
+      [
+        254.5,
+        48
+      ]
+    ],
+    "label" : "Member 07",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        940.5
+      ],
+      [
+        258,
+        48
+      ]
+    ],
+    "label" : "Member 08",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        1032.5
+      ],
+      [
+        258.5,
+        48
+      ]
+    ],
+    "label" : "Member 09",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        1124.5
+      ],
+      [
+        251.5,
+        48
+      ]
+    ],
+    "label" : "Member 10",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        1216.5
+      ],
+      [
+        244.5,
+        48
+      ]
+    ],
+    "label" : "Member 11",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        1308.5
+      ],
+      [
+        249.5,
+        48
+      ]
+    ],
+    "label" : "Member 12",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        1400.5
+      ],
+      [
+        250.5,
+        48
+      ]
+    ],
+    "label" : "Member 13",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        1492.5
+      ],
+      [
+        251.5,
+        48
+      ]
+    ],
+    "label" : "Member 14",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        1584.5
+      ],
+      [
+        250.5,
+        48
+      ]
+    ],
+    "label" : "Member 15",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        1676.5
+      ],
+      [
+        251.5,
+        48
+      ]
+    ],
+    "label" : "Member 16",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        1768.5
+      ],
+      [
+        248.5,
+        48
+      ]
+    ],
+    "label" : "Member 17",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        1860.5
+      ],
+      [
+        251.5,
+        48
+      ]
+    ],
+    "label" : "Member 18",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        1952.5
+      ],
+      [
+        251.5,
+        48
+      ]
+    ],
+    "label" : "Member 19",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        2044.5
+      ],
+      [
+        256.5,
+        48
+      ]
+    ],
+    "label" : "Member 20",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        2136.5
+      ],
+      [
+        249.5,
+        48
+      ]
+    ],
+    "label" : "Member 21",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        2228.5
+      ],
+      [
+        254.5,
+        48
+      ]
+    ],
+    "label" : "Member 22",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        2320.5
+      ],
+      [
+        255.5,
+        48
+      ]
+    ],
+    "label" : "Member 23",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        2412.5
+      ],
+      [
+        255.5,
+        48
+      ]
+    ],
+    "label" : "Member 24",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        2504.5
+      ],
+      [
+        255.5,
+        48
+      ]
+    ],
+    "label" : "Member 25",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        2596.5
+      ],
+      [
+        256.5,
+        48
+      ]
+    ],
+    "label" : "Member 26",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        2688.5
+      ],
+      [
+        253.5,
+        48
+      ]
+    ],
+    "label" : "Member 27",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        2780.5
+      ],
+      [
+        256,
+        48
+      ]
+    ],
+    "label" : "Member 28",
+    "readingOrder" : 27,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        2872.5
+      ],
+      [
+        256.5,
+        48
+      ]
+    ],
+    "label" : "Member 29",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        2964.5
+      ],
+      [
+        257.5,
+        48
+      ]
+    ],
+    "label" : "Member 30",
+    "readingOrder" : 29,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        3056.5
+      ],
+      [
+        250.5,
+        48
+      ]
+    ],
+    "label" : "Member 31",
+    "readingOrder" : 30,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        3148.5
+      ],
+      [
+        255.5,
+        48
+      ]
+    ],
+    "label" : "Member 32",
+    "readingOrder" : 31,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        3240.5
+      ],
+      [
+        256.5,
+        48
+      ]
+    ],
+    "label" : "Member 33",
+    "readingOrder" : 32,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        3332.5
+      ],
+      [
+        257.5,
+        48
+      ]
+    ],
+    "label" : "Member 34",
+    "readingOrder" : 33,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        3424.5
+      ],
+      [
+        256.5,
+        48
+      ]
+    ],
+    "label" : "Member 35",
+    "readingOrder" : 34,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        3516.5
+      ],
+      [
+        257.5,
+        48
+      ]
+    ],
+    "label" : "Member 36",
+    "readingOrder" : 35,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        3608.5
+      ],
+      [
+        254.5,
+        48
+      ]
+    ],
+    "label" : "Member 37",
+    "readingOrder" : 36,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        3700.5
+      ],
+      [
+        257,
+        48
+      ]
+    ],
+    "label" : "Member 38",
+    "readingOrder" : 37,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        3792.5
+      ],
+      [
+        257.5,
+        48
+      ]
+    ],
+    "label" : "Member 39",
+    "readingOrder" : 38,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        3884.5
+      ],
+      [
+        258,
+        48
+      ]
+    ],
+    "label" : "Member 40",
+    "readingOrder" : 39,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        3972.5
+      ],
+      [
+        110,
+        14.5
+      ]
+    ],
+    "label" : "ROOM ACTIONS",
+    "readingOrder" : 40,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        4015
+      ],
+      [
+        864,
+        68.5
+      ]
+    ],
+    "label" : "Leave room",
+    "readingOrder" : 41,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        4095.5
+      ],
+      [
+        864,
+        67
+      ]
+    ],
+    "label" : "Adjourn room",
+    "readingOrder" : 42,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        137,
+        56.00000000000001
+      ],
+      [
+        34,
+        35.99999999999999
+      ]
+    ],
+    "label" : "Invite",
+    "readingOrder" : 43,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        528.5,
+        61
+      ],
+      [
+        122.5,
+        26
+      ]
+    ],
+    "label" : "40 members",
+    "readingOrder" : 44,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1010,
+        56.00000000000001
+      ],
+      [
+        32,
+        35.99999999999999
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 45,
+    "traits" : 1
+  }
+]

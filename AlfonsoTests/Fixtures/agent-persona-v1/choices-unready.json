@@ -1,0 +1,41 @@
+{
+  "reply": {
+    "result": {
+      "choices": [
+        {
+          "current": false,
+          "default": true,
+          "description": "Your engineering partner: plans, delegates and reviews work in your projects.",
+          "id": "swe-head",
+          "selectable": true,
+          "source": {
+            "kind": "builtin"
+          },
+          "title": "SWE head"
+        },
+        {
+          "current": true,
+          "description": "This persona isn't installed on this computer yet.",
+          "id": "@example/persona",
+          "selectable": false,
+          "source": {
+            "kind": "catalog",
+            "package": "@example/persona",
+            "version": "1.2.3"
+          },
+          "title": "@example/persona"
+        }
+      ]
+    }
+  },
+  "request": {
+    "method": "agent.persona_choices",
+    "params": {
+      "agentId": "agent_aaaaaaaa"
+    }
+  },
+  "route": {
+    "harness": "alfonso-desktop",
+    "principal": "direct"
+  }
+}

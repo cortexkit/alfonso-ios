@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38.5,
+        142
+      ],
+      [
+        188,
+        24
+      ]
+    ],
+    "label" : "No members yet",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        178
+      ],
+      [
+        378.5,
+        18
+      ]
+    ],
+    "label" : "This room's members show here once it has been read.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        365,
+        63.5
+      ],
+      [
+        90,
+        21
+      ]
+    ],
+    "label" : "0 members",
+    "readingOrder" : 2,
+    "traits" : 65536
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        775,
+        56.00000000000001
+      ],
+      [
+        26.5,
+        35.99999999999999
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 3,
+    "traits" : 1
+  }
+]

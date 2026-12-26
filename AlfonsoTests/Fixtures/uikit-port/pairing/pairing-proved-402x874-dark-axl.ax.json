@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        534.6666666666665
+      ],
+      [
+        243.33333333333337,
+        147
+      ]
+    ],
+    "label" : "Studio has checked this phone",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        691.6666666666665
+      ],
+      [
+        333.3333333333333,
+        116.33333333333337
+      ]
+    ],
+    "label" : "It knows now that this is the official Alfonso app. The two stay paired.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        70.66666666666666
+      ],
+      [
+        70.03644013404846,
+        34.66666666666667
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144.5588875412941,
+        77.83333333333333
+      ],
+      [
+        112.8822249174118,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Prove this app",
+    "readingOrder" : 3,
+    "traits" : 65536
+  }
+]

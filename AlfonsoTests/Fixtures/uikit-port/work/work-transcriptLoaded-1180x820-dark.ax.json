@@ -1,0 +1,328 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        508,
+        110
+      ],
+      [
+        429.05078125,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 0,
+    "traits" : 64,
+    "value" : "Harbour field report 19. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        246,
+        169
+      ],
+      [
+        431.30859375,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 1,
+    "traits" : 64,
+    "value" : "Harbour field report 20. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        509,
+        228
+      ],
+      [
+        428.7353515625,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 64,
+    "value" : "Harbour field report 21. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        246,
+        287
+      ],
+      [
+        431.275390625,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 64,
+    "value" : "Harbour field report 22. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        506,
+        346
+      ],
+      [
+        431.341796875,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 4,
+    "traits" : 64,
+    "value" : "Harbour field report 23. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        246,
+        405
+      ],
+      [
+        431.375,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 5,
+    "traits" : 64,
+    "value" : "Harbour field report 24. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        506,
+        464
+      ],
+      [
+        431.1923828125,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 6,
+    "traits" : 64,
+    "value" : "Harbour field report 25. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        246,
+        523
+      ],
+      [
+        431.5078125,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 7,
+    "traits" : 64,
+    "value" : "Harbour field report 26. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        508,
+        582
+      ],
+      [
+        429.1171875,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 8,
+    "traits" : 64,
+    "value" : "Harbour field report 27. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        246,
+        641
+      ],
+      [
+        431.541015625,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 9,
+    "traits" : 64,
+    "value" : "Harbour field report 28. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        506,
+        700
+      ],
+      [
+        431.4248046875,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 10,
+    "traits" : 64,
+    "value" : "Harbour field report 29. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        246,
+        759
+      ],
+      [
+        431.70703125,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 11,
+    "traits" : 64,
+    "value" : "Harbour field report 30. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        519,
+        -952
+      ],
+      [
+        418.9072265625,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 12,
+    "traits" : 64,
+    "value" : "Harbour field report 1. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        511,
+        -8
+      ],
+      [
+        426.7431640625,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 13,
+    "traits" : 64,
+    "value" : "Harbour field report 17. The approach lights are working."
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        246,
+        51
+      ],
+      [
+        429.1669921875,
+        20.287109375
+      ]
+    ],
+    "readingOrder" : 14,
+    "traits" : 64,
+    "value" : "Harbour field report 18. The approach lights are working."
+  },
+  {
+    "accessibilityIdentifier" : "BackButton",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        10,
+        32
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 15,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        516.5,
+        43.5
+      ],
+      [
+        147.5,
+        21
+      ]
+    ],
+    "label" : "Harbour transcript",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "chat-detail.gear",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1132.335,
+        36
+      ],
+      [
+        31.329999999999927,
+        36
+      ]
+    ],
+    "label" : "Chat detail",
+    "readingOrder" : 17,
+    "traits" : 257
+  }
+]

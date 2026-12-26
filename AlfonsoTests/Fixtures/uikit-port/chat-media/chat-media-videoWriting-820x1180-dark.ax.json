@@ -1,0 +1,128 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        43.5
+      ],
+      [
+        99,
+        19.5
+      ]
+    ],
+    "label" : "Harbour.mp4",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        64
+      ],
+      [
+        33,
+        14.5
+      ]
+    ],
+    "label" : "Video",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        764,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        402.5,
+        562
+      ],
+      [
+        15,
+        23.5
+      ]
+    ],
+    "label" : "Duration",
+    "readingOrder" : 3,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        296,
+        595.25
+      ],
+      [
+        228,
+        19.5
+      ]
+    ],
+    "label" : "This video is still being written.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        275.25,
+        622.75
+      ],
+      [
+        269.5,
+        18
+      ]
+    ],
+    "label" : "It plays once your Fonso has finished it.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        362,
+        655
+      ],
+      [
+        96,
+        36
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 6,
+    "traits" : 1
+  }
+]

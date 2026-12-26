@@ -1,0 +1,6 @@
+{
+  "method": "fleet.status",
+  "params": {
+    "token": "ece4b0dd8da49ef5:1"
+  }
+}

@@ -1,0 +1,567 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        361.60013967752457,
+        47.833333333333336
+      ],
+      [
+        96.79972064495087,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Permissions",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        110
+      ],
+      [
+        780,
+        16
+      ]
+    ],
+    "label" : "Checked 3 min ago",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        61.829999999999984,
+        151
+      ],
+      [
+        724.1700000000001,
+        22
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 0,
+    "value" : "Search permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        206
+      ],
+      [
+        49.5,
+        14.333333333333343
+      ]
+    ],
+    "label" : "Fonsos",
+    "readingOrder" : 4,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        230.33333333333334
+      ],
+      [
+        780,
+        60.50000000000003
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 5,
+    "traits" : 1,
+    "value" : "4 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        290.83333333333337
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Bram",
+    "readingOrder" : 6,
+    "traits" : 1,
+    "value" : "2 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        351.33333333333337
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Cedar",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "5 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        411.83333333333337
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Dune",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "1 permission"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        472.33333333333337
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Echo",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : "3 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        532.8333333333334
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Fern",
+    "readingOrder" : 10,
+    "traits" : 1,
+    "value" : "8 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        593.3333333333334
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Glen",
+    "readingOrder" : 11,
+    "traits" : 1,
+    "value" : "6 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        653.8333333333334
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Hale",
+    "readingOrder" : 12,
+    "traits" : 1,
+    "value" : "4 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        714.3333333333334
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Indigo",
+    "readingOrder" : 13,
+    "traits" : 1,
+    "value" : "7 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        774.8333333333334
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Jade",
+    "readingOrder" : 14,
+    "traits" : 1,
+    "value" : "2 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        835.3333333333334
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Kai",
+    "readingOrder" : 15,
+    "traits" : 1,
+    "value" : "3 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        895.8333333333334
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Lark",
+    "readingOrder" : 16,
+    "traits" : 1,
+    "value" : "4 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        956.3333333333334
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Maple",
+    "readingOrder" : 17,
+    "traits" : 1,
+    "value" : "5 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1016.8333333333334
+      ],
+      [
+        780,
+        60.500000000000114
+      ]
+    ],
+    "label" : "Nell",
+    "readingOrder" : 18,
+    "traits" : 1,
+    "value" : "6 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1077.3333333333335
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Oak",
+    "readingOrder" : 19,
+    "traits" : 1,
+    "value" : "7 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1137.8333333333335
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Pax",
+    "readingOrder" : 20,
+    "traits" : 1,
+    "value" : "8 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1198.3333333333335
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Quinn",
+    "readingOrder" : 21,
+    "traits" : 1,
+    "value" : "1 permission"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1258.8333333333335
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Rain",
+    "readingOrder" : 22,
+    "traits" : 1,
+    "value" : "2 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1319.3333333333335
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Reed",
+    "readingOrder" : 23,
+    "traits" : 1,
+    "value" : "3 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1379.8333333333335
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Sage",
+    "readingOrder" : 24,
+    "traits" : 1,
+    "value" : "4 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1440.3333333333335
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Tansy",
+    "readingOrder" : 25,
+    "traits" : 1,
+    "value" : "5 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1500.8333333333335
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Teal",
+    "readingOrder" : 26,
+    "traits" : 1,
+    "value" : "6 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1561.3333333333335
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Uma",
+    "readingOrder" : 27,
+    "traits" : 1,
+    "value" : "7 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1621.8333333333335
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Vale",
+    "readingOrder" : 28,
+    "traits" : 1,
+    "value" : "8 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1682.3333333333335
+      ],
+      [
+        780,
+        60.5
+      ]
+    ],
+    "label" : "Vera",
+    "readingOrder" : 29,
+    "traits" : 1,
+    "value" : "1 permission"
+  }
+]

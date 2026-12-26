@@ -1,0 +1,75 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        191,
+        456
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "readingOrder" : 0,
+    "traits" : 512,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        148.5,
+        485.8333333333333
+      ],
+      [
+        105,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Reading how it ran",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "BackButton",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        62
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        139.33333333333331,
+        73.66666666666666
+      ],
+      [
+        123,
+        20.66666666666667
+      ]
+    ],
+    "label" : "Harbour survey",
+    "readingOrder" : 3,
+    "traits" : 65536
+  }
+]

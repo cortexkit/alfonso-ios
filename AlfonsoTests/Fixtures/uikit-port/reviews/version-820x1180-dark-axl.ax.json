@@ -1,0 +1,470 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        46
+      ],
+      [
+        129,
+        67
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        161,
+        53
+      ],
+      [
+        558,
+        53
+      ]
+    ],
+    "label" : "Your notes · Oct 30 at 23:40",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        137
+      ],
+      [
+        160.5,
+        55.5
+      ]
+    ],
+    "label" : "As it was",
+    "readingOrder" : 2,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        186.5,
+        137
+      ],
+      [
+        248.5,
+        55.5
+      ]
+    ],
+    "label" : "Changes since",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        221
+      ],
+      [
+        7,
+        13.5
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        219
+      ],
+      [
+        193,
+        16
+      ]
+    ],
+    "label" : "We ship in three phases.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        240
+      ],
+      [
+        7,
+        13.5
+      ]
+    ],
+    "label" : "2",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        238
+      ],
+      [
+        8.5,
+        16
+      ]
+    ],
+    "label" : " ",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        8.25,
+        260
+      ],
+      [
+        5.5,
+        12
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        49,
+        259
+      ],
+      [
+        7,
+        13.5
+      ]
+    ],
+    "label" : "3",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        64,
+        257
+      ],
+      [
+        104.5,
+        16
+      ]
+    ],
+    "label" : "Fix teh typo.",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        288.5
+      ],
+      [
+        244,
+        14.5
+      ]
+    ],
+    "label" : "NOTES WRITTEN ON THIS VERSION",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        326.25
+      ],
+      [
+        6,
+        13.5
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        56,
+        325
+      ],
+      [
+        101,
+        16
+      ]
+    ],
+    "label" : "Suggest change",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        755,
+        325.75
+      ],
+      [
+        35,
+        14.5
+      ]
+    ],
+    "label" : "Line 3",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        347
+      ],
+      [
+        21,
+        17
+      ]
+    ],
+    "label" : "teh",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.25,
+        419.25
+      ],
+      [
+        7.5,
+        13.5
+      ]
+    ],
+    "label" : "2",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        56,
+        418
+      ],
+      [
+        60.5,
+        16
+      ]
+    ],
+    "label" : "Comment",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        733,
+        418.75
+      ],
+      [
+        57,
+        14.5
+      ]
+    ],
+    "label" : "Whole file",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        440
+      ],
+      [
+        105.5,
+        18
+      ]
+    ],
+    "label" : "Good overview.",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.25,
+        493.25
+      ],
+      [
+        7.5,
+        13.5
+      ]
+    ],
+    "label" : "3",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        56,
+        492
+      ],
+      [
+        23.5,
+        16
+      ]
+    ],
+    "label" : "Ask",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        728,
+        492.75
+      ],
+      [
+        62,
+        14.5
+      ]
+    ],
+    "label" : "Not placed",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        514
+      ],
+      [
+        84,
+        17
+      ]
+    ],
+    "label" : "three phases",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        537
+      ],
+      [
+        78,
+        18
+      ]
+    ],
+    "label" : "Why three?",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        581
+      ],
+      [
+        411,
+        14.5
+      ]
+    ],
+    "label" : "One note couldn't be placed on this version, so it's listed without a place.",
+    "readingOrder" : 25,
+    "traits" : 64
+  }
+]

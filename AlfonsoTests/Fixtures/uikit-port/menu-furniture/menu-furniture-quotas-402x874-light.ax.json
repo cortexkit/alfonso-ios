@@ -1,0 +1,542 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        74
+      ],
+      [
+        108,
+        123
+      ]
+    ],
+    "label" : "Codex, 63 percent of 5 hours left",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        138,
+        74
+      ],
+      [
+        108,
+        123
+      ]
+    ],
+    "label" : "Claude, 63 percent of 5 hours left",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        235
+      ],
+      [
+        56.66666666666666,
+        23
+      ]
+    ],
+    "label" : "Codex",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        296.6666666666667,
+        241.66666666666666
+      ],
+      [
+        71.33333333333331,
+        14.333333333333343
+      ]
+    ],
+    "label" : "16 accounts",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        270
+      ],
+      [
+        334,
+        29.666656494140625
+      ]
+    ],
+    "label" : "5 hours, 9,4 of 15 left",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        309.6666564941406
+      ],
+      [
+        334,
+        29.66668701171875
+      ]
+    ],
+    "label" : "Week, 13,5 of 15 left",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        353.66666666666663
+      ],
+      [
+        366,
+        122.66666666666663
+      ]
+    ],
+    "label" : "quota-01@example.com, Pro, +2 resets, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        476.66666666666663
+      ],
+      [
+        366,
+        72
+      ]
+    ],
+    "label" : "quota-02@example.com, Pro, No reading · credential rejected",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        549
+      ],
+      [
+        366,
+        122.66666666666663
+      ]
+    ],
+    "label" : "reports-and-financial-operations-with-a-very-long-name@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        672
+      ],
+      [
+        366,
+        122.66666666666663
+      ]
+    ],
+    "label" : "quota-04@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        795
+      ],
+      [
+        366,
+        122.66666666666663
+      ]
+    ],
+    "label" : "quota-06@example.com, Pro, +2 resets, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        918
+      ],
+      [
+        366,
+        122.66666666666652
+      ]
+    ],
+    "label" : "quota-07@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        1041
+      ],
+      [
+        366,
+        122.66666666666674
+      ]
+    ],
+    "label" : "quota-08@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        1164
+      ],
+      [
+        366,
+        122.66666666666674
+      ]
+    ],
+    "label" : "quota-09@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        1287
+      ],
+      [
+        366,
+        122.66666666666674
+      ]
+    ],
+    "label" : "quota-11@example.com, Pro, +2 resets, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 14,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        1410
+      ],
+      [
+        366,
+        122.66666666666674
+      ]
+    ],
+    "label" : "quota-12@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 15,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        1533
+      ],
+      [
+        366,
+        122.66666666666674
+      ]
+    ],
+    "label" : "quota-13@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 16,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        1656
+      ],
+      [
+        366,
+        122.66666666666674
+      ]
+    ],
+    "label" : "quota-14@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 17,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        1779
+      ],
+      [
+        366,
+        122.66666666666674
+      ]
+    ],
+    "label" : "quota-16@example.com, Pro, +2 resets, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 18,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        1902
+      ],
+      [
+        366,
+        122.66666666666674
+      ]
+    ],
+    "label" : "quota-17@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 19,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        2025
+      ],
+      [
+        366,
+        122.66666666666652
+      ]
+    ],
+    "label" : "quota-18@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 20,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        2148
+      ],
+      [
+        366,
+        122.66666666666652
+      ]
+    ],
+    "label" : "quota-19@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 21,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        2304.7275390625
+      ],
+      [
+        62,
+        23
+      ]
+    ],
+    "label" : "Claude",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        304.6666666666667,
+        2311.3942057291665
+      ],
+      [
+        63.333333333333314,
+        14.333333333333485
+      ]
+    ],
+    "label" : "4 accounts",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        2339.7275390625
+      ],
+      [
+        334,
+        29.605712890625
+      ]
+    ],
+    "label" : "5 hours, 2,5 of 4 left",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        2379.394287109375
+      ],
+      [
+        334,
+        29.605712890625
+      ]
+    ],
+    "label" : "Week, 3,6 of 4 left",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        2423.333333333333
+      ],
+      [
+        366,
+        122.66666666666652
+      ]
+    ],
+    "label" : "quota-05@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 26,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        2546.333333333333
+      ],
+      [
+        366,
+        122.66666666666652
+      ]
+    ],
+    "label" : "quota-10@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 27,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        2669.333333333333
+      ],
+      [
+        366,
+        122.66666666666652
+      ]
+    ],
+    "label" : "quota-15@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 28,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000057,
+        2792.333333333333
+      ],
+      [
+        366,
+        122.66666666666652
+      ]
+    ],
+    "label" : "quota-20@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "readingOrder" : 29,
+    "traits" : 1
+  }
+]

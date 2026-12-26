@@ -1,0 +1,218 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        96
+      ],
+      [
+        186.66666666666666,
+        19.33333333333333
+      ]
+    ],
+    "label" : "This phone can't approve",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        127.33333333333333
+      ],
+      [
+        324.6666666666667,
+        53.999999999999986
+      ]
+    ],
+    "label" : "Your account holds a different approval key for this phone. This phone can't approve or cancel requests until it's added to your account again.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        227.33333333333334
+      ],
+      [
+        284.6666666666667,
+        19.333333333333343
+      ]
+    ],
+    "label" : "A computer wants to join your account",
+    "readingOrder" : 2,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        258.6666666666667
+      ],
+      [
+        200,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Office computer”",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        291.5231119791667
+      ],
+      [
+        41.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Sign-in",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.33333333333334,
+        288.6666666666667
+      ],
+      [
+        36.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Email",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        313.5231119791667
+      ],
+      [
+        48.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Platform",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.33333333333334,
+        310.6666666666667
+      ],
+      [
+        36.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Linux",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        335.5231119791667
+      ],
+      [
+        35.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Asked",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        96.33333333333334,
+        332.6666666666667
+      ],
+      [
+        41,
+        18
+      ]
+    ],
+    "label" : "04:23",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        362.66666666666663
+      ],
+      [
+        237.00333333333333,
+        36
+      ]
+    ],
+    "label" : "Joins on Wednesday at 03:35 unless cancelled",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        35.33,
+        410.66666666666663
+      ],
+      [
+        329.3366666666667,
+        36
+      ]
+    ],
+    "label" : "This phone can't answer this until it's added to your account again.",
+    "readingOrder" : 11,
+    "traits" : 64
+  }
+]

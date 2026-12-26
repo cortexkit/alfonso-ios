@@ -1,0 +1,135 @@
+import Foundation
+
+/// How much of the person's own writing goes when this phone leaves its
+/// account. Numbers only: they outlive the deletion, and nobody who holds the
+/// phone afterwards should learn a word or a name from them.
+struct AccountLossCounts: Codable, Equatable, Sendable {
+    /// Messages and room posts that waited to be sent.
+    var messages = 0
+    var drafts = 0
+    var answers = 0
+    var notes = 0
+    var voiceMessages = 0
+    /// Things that left the phone and whose outcome it doesn't know.
+    var onTheWay = 0
+}
+
+/// What the phone holds that no computer has, and what it sent without hearing
+/// what became of it.
+struct AccountLosses: Equatable, Sendable {
+    /// Something that exists only on this phone, so it is lost with the account.
+    enum Lost: Equatable, Sendable {
+        case post(text: String)
+        /// `to` is the Fonso's name, or nil when the phone doesn't know it.
+        case message(to: String?, text: String, files: Int)
+        case draft(to: String?, text: String, files: Int)
+        case roomDraft(text: String, files: Int)
+        case notes(to: String?, count: Int)
+        case answer
+        case voiceMessages(Int)
+    }
+
+    var lost: [Lost] = []
+    var onTheWay: [ThingOnTheWay] = []
+
+    var counts: AccountLossCounts {
+        var counts = AccountLossCounts(onTheWay: onTheWay.count)
+        for item in lost {
+            switch item {
+            case .post, .message: counts.messages += 1
+            case .draft, .roomDraft: counts.drafts += 1
+            case .notes(_, let count): counts.notes += count
+            case .answer: counts.answers += 1
+            case .voiceMessages(let count): counts.voiceMessages += count
+            }
+        }
+        return counts
+    }
+}
+
+/// Something the person asked for that left the phone and has no answer yet.
+enum ThingOnTheWay: Hashable, Sendable {
+    case approval
+    case message(to: String?)
+    case post
+    case answer, question, parking, dismissal
+    case notes(to: String?, count: Int)
+    case stoppingReply
+    case doNotDisturb(on: Bool)
+    case creatingRoom, invitingToRoom, removingFromRoom, leavingRoom, endingRoom, agreeingToPost
+    case unmutingNotices, command, permission, savedReset, plan
+    case harnessMove, stoppingHarnessMove
+    case somethingElse
+
+    /// What a call to a computer does for the person, or nil for one that the
+    /// app sends by itself or that only reads.
+    init?(_ operation: FedOperation) {
+        guard operation.isMutation else { return nil }
+        switch operation {
+        case .consentAnswer, .presenceAnswer, .secretApprove, .manifestApprove, .accessApprove, .recoveryPasskeySealPhone,
+             .projectApproveRootConfirmed, .workspaceApproveRootConfirmed: self = .approval
+        case .askPersistAnswer: self = .answer
+        case .askRequestClarification: self = .question
+        case .askKeepForLater: self = .parking
+        case .askResolveUserAskChecked: self = .dismissal
+        case .sessionStop: self = .stoppingReply
+        case .dndSet: self = .doNotDisturb(on: true)
+        case .dndClear: self = .doNotDisturb(on: false)
+        case .roomsRemove: self = .removingFromRoom
+        case .roomsSignal: self = .agreeingToPost
+        case .noticeUnmute: self = .unmutingNotices
+        case .commandsRun: self = .command
+        case .permissionsRevoke, .abilityAccessGrant, .abilityAccessRevoke, .pluginAccessGrant, .policiesSet, .rulesAdd,
+             .connectionsToolsApprove, .connectionsAskForAccessSet: self = .permission
+        case .runnerHeadFlush: self = .plan
+        case .agentSwitchHarness: self = .harnessMove
+        case .agentSwitchHarnessCancel: self = .stoppingHarnessMove
+
+        // The stores of messages, posts, notes, room actions, moves and saved
+        // resets know their own, also after a restart of the app.
+        case .sessionEnqueueUserMessage, .roomsPost, .reviewCreate, .reviewRound,
+             .roomsCreate, .roomsInvite, .roomsLeave, .roomsAdjourn, .agentMove, .usageUseSavedReset: return nil
+
+        // The app sends these by itself, or as one step of something that is
+        // already counted.
+        case .noticeRead, .presenceReport, .consentKeyRegister, .tapKeyRegister, .fleetRecordPublish, .roomsAck,
+             .roomsMarkRead, .roomsDismissRejected, .pushSenderKeyAck, .pageBundle, .secretPhoneKeysRegister, .routeSelect,
+             .realtimeToken, .realtimeCallStarted, .realtimeToolCall, .realtimeCallReport, .realtimeCallEnded,
+             .headReaderGrant, .headReaderEnd, .attachmentBegin, .attachmentAppend, .attachmentCommit,
+             .uploadBegin, .uploadChunk, .uploadFinish, .uploadAbort, .uploadPlace,
+             .mediaSubmit, .mediaCancel, .mediaUploadBegin, .mediaUploadAppend, .mediaUploadCommit: return nil
+
+        default: self = .somethingElse
+        }
+    }
+
+    /// The order on the page.
+    var rank: Int {
+        switch self {
+        case .approval: 0
+        case .message: 1
+        case .post: 2
+        case .answer: 3
+        case .question: 4
+        case .parking: 5
+        case .dismissal: 6
+        case .notes: 7
+        case .stoppingReply: 8
+        case .doNotDisturb(let on): on ? 9 : 10
+        case .creatingRoom: 11
+        case .invitingToRoom: 12
+        case .removingFromRoom: 13
+        case .leavingRoom: 14
+        case .endingRoom: 15
+        case .agreeingToPost: 16
+        case .unmutingNotices: 17
+        case .command: 18
+        case .permission: 19
+        case .savedReset: 20
+        case .plan: 21
+        case .harnessMove: 22
+        case .stoppingHarnessMove: 23
+        case .somethingElse: 24
+        }
+    }
+}

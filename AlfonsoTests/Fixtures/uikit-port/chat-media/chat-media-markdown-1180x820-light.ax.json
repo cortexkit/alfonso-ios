@@ -1,0 +1,182 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        43.5
+      ],
+      [
+        110,
+        19.5
+      ]
+    ],
+    "label" : "Harbour report",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        64
+      ],
+      [
+        104,
+        14.5
+      ]
+    ],
+    "label" : "~/Reports • 60 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        108.5
+      ],
+      [
+        158,
+        20.5
+      ]
+    ],
+    "label" : "Harbour field report",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        135
+      ],
+      [
+        242.5,
+        20.5
+      ]
+    ],
+    "label" : "The harbour has three markers.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        161.5
+      ],
+      [
+        8,
+        20.5
+      ]
+    ],
+    "label" : "•",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        161.5
+      ],
+      [
+        76,
+        20.5
+      ]
+    ],
+    "label" : "Inner light",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        185
+      ],
+      [
+        8,
+        20.5
+      ]
+    ],
+    "label" : "•",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        185
+      ],
+      [
+        80.5,
+        20.5
+      ]
+    ],
+    "label" : "Outer light",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        31,
+        211.5
+      ],
+      [
+        127.5,
+        20.5
+      ]
+    ],
+    "label" : "Bring the survey.",
+    "readingOrder" : 9,
+    "traits" : 64
+  }
+]

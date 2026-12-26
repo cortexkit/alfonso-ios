@@ -1,0 +1,203 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        80.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        167.79461538791656,
+        77.83333333333333
+      ],
+      [
+        66.41076922416687,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Settings",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        152
+      ],
+      [
+        181.66666666666666,
+        24
+      ]
+    ],
+    "label" : "robin@example.com",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        188
+      ],
+      [
+        95.33333333333333,
+        18
+      ]
+    ],
+    "label" : "Robin's iPhone",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        246
+      ],
+      [
+        370,
+        81.33333333333331
+      ]
+    ],
+    "label" : "Personalization",
+    "readingOrder" : 4,
+    "traits" : 1,
+    "value" : "Your name, how technical you are, reply length and more"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        351.3333333333333
+      ],
+      [
+        370,
+        52
+      ]
+    ],
+    "label" : "Look & Feel",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        404.0833333333333
+      ],
+      [
+        370,
+        52
+      ]
+    ],
+    "label" : "App Permissions",
+    "readingOrder" : 6,
+    "traits" : 1,
+    "value" : "1 not allowed"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        456.8333333333333
+      ],
+      [
+        370,
+        52
+      ]
+    ],
+    "label" : "Storage",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "412 MB"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        509.5833333333333
+      ],
+      [
+        370,
+        51.99999999999994
+      ]
+    ],
+    "label" : "Vault recovery",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        585.5833333333333
+      ],
+      [
+        370,
+        52
+      ]
+    ],
+    "label" : "Remove this phone",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        637.5833333333333
+      ],
+      [
+        370,
+        44
+      ]
+    ],
+    "label" : "Alfonso 1.1 (47)",
+    "readingOrder" : 10,
+    "traits" : 1
+  }
+]

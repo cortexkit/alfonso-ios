@@ -1,0 +1,218 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        77.33333333333333
+      ],
+      [
+        97.66666666666669,
+        19.33333333333333
+      ]
+    ],
+    "label" : "A Fonso asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        68
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        148
+      ],
+      [
+        316.3333333333333,
+        110.33333333333331
+      ]
+    ],
+    "label" : "Let agent_4444444444444444's bot work on Octo-Owner/New-Repo?",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        312.3333333333333
+      ],
+      [
+        218,
+        19.333333333333314
+      ]
+    ],
+    "label" : "agent_4444444444444444",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        343.66666666666663
+      ],
+      [
+        178,
+        19.33333333333337
+      ]
+    ],
+    "label" : "Octo-Owner/New-Repo",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        375
+      ],
+      [
+        116.33333333333331,
+        18
+      ]
+    ],
+    "label" : "Bot: plex-alfonso",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        429
+      ],
+      [
+        164.33333333333331,
+        14.333333333333314
+      ]
+    ],
+    "label" : "WHAT THE BOT CAN DO",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        465.3333333333333
+      ],
+      [
+        101.33333333333331,
+        18
+      ]
+    ],
+    "label" : "Contents: read",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        493.3333333333333
+      ],
+      [
+        85.33333333333333,
+        18
+      ]
+    ],
+    "label" : "Issues: write",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        521.3333333333333
+      ],
+      [
+        103.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Metadata: read",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        549.3333333333333
+      ],
+      [
+        130.66666666666666,
+        18
+      ]
+    ],
+    "label" : "Pull requests: write",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        603.3333333333334
+      ],
+      [
+        298,
+        36
+      ]
+    ],
+    "label" : "This request has expired. The Fonso has to ask again.",
+    "readingOrder" : 11,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,147 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        61.75
+      ],
+      [
+        157,
+        26.5
+      ]
+    ],
+    "label" : "Check the code",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        762,
+        56
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        112
+      ],
+      [
+        324,
+        18
+      ]
+    ],
+    "label" : "Type the code shown on “Kate's MacBook Pro”.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        228.5
+      ],
+      [
+        226,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Kate's MacBook Pro”",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        21.33,
+        264.5
+      ],
+      [
+        556.17,
+        18.5
+      ]
+    ],
+    "label" : "Only approve if you asked to add this device. If you didn't, cancel the request.",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        164
+      ],
+      [
+        748,
+        30.5
+      ]
+    ],
+    "label" : "Type the code shown on “Kate's MacBook Pro”.",
+    "readingOrder" : 5,
+    "traits" : 0,
+    "value" : "8770-3785-4794"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1058
+      ],
+      [
+        780,
+        38
+      ]
+    ],
+    "label" : "Verify it’s you to approve",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1106
+      ],
+      [
+        780,
+        38
+      ]
+    ],
+    "label" : "Cancel request",
+    "readingOrder" : 7,
+    "traits" : 1
+  }
+]

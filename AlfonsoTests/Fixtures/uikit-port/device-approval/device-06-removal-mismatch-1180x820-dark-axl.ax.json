@@ -1,0 +1,183 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        61.75
+      ],
+      [
+        157.5,
+        26.5
+      ]
+    ],
+    "label" : "Remove it now?",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1122,
+        56
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        112
+      ],
+      [
+        310.5,
+        18
+      ]
+    ],
+    "label" : "Retype the code below for “Office computer”.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        425.5,
+        166
+      ],
+      [
+        329,
+        45.5
+      ]
+    ],
+    "label" : "8 7 7 0 , 3 7 8 5 , 4 7 9 4",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        263.5
+      ],
+      [
+        1108,
+        30.5
+      ]
+    ],
+    "label" : "Retype the code below for “Office computer”.",
+    "readingOrder" : 4,
+    "traits" : 0,
+    "value" : "8770-3785-4795"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        328
+      ],
+      [
+        483,
+        18
+      ]
+    ],
+    "label" : "The code doesn't match. Check the code shown on “Office computer”.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        364
+      ],
+      [
+        200,
+        18
+      ]
+    ],
+    "label" : "Calls itself “Office computer”",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        21.5,
+        400
+      ],
+      [
+        654.5,
+        18
+      ]
+    ],
+    "label" : "If you didn't ask for this, cancel the request instead. Removing it stops its access right away.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        698
+      ],
+      [
+        1140,
+        38
+      ]
+    ],
+    "label" : "Remove now",
+    "readingOrder" : 8,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        746
+      ],
+      [
+        1140,
+        38
+      ]
+    ],
+    "label" : "Not now",
+    "readingOrder" : 9,
+    "traits" : 1
+  }
+]

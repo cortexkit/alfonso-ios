@@ -1,0 +1,92 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        497.5
+      ],
+      [
+        586,
+        49
+      ]
+    ],
+    "label" : "Studio didn't confirm this phone",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        556.5
+      ],
+      [
+        1116,
+        124.5
+      ]
+    ],
+    "label" : "Look there for the reason. The two stay paired. To try again, run ck callosum pair --qr --attest aa:bb:cc:dd on Studio, then scan the code it shows.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        701
+      ],
+      [
+        1116,
+        67
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        40.666666666666664
+      ],
+      [
+        84.81377875804901,
+        34.66666666666668
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        533.5588875412941,
+        47.833333333333336
+      ],
+      [
+        112.8822249174118,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Prove this app",
+    "readingOrder" : 4,
+    "traits" : 65536
+  }
+]

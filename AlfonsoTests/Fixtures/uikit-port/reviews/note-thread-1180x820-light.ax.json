@@ -1,0 +1,255 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        46
+      ],
+      [
+        76.06967604160309,
+        42
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        108.06967604160309,
+        53.833333333333336
+      ],
+      [
+        38.01139831542969,
+        26.333333333333336
+      ]
+    ],
+    "label" : "Ask",
+    "readingOrder" : 1,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1050.0310742259026,
+        46
+      ],
+      [
+        109.96892577409744,
+        42
+      ]
+    ],
+    "label" : "Mark done",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        134
+      ],
+      [
+        88.8427734375,
+        18
+      ]
+    ],
+    "label" : "three phases",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        186
+      ],
+      [
+        21.100875735282898,
+        14.5
+      ]
+    ],
+    "label" : "You",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        204.5
+      ],
+      [
+        82.21875,
+        19.5
+      ]
+    ],
+    "label" : "Why three?",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        246
+      ],
+      [
+        30.671222448349,
+        14.5
+      ]
+    ],
+    "label" : "Open",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        286.5
+      ],
+      [
+        22.326772928237915,
+        14.5
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        305
+      ],
+      [
+        544.0390625,
+        19.5
+      ]
+    ],
+    "label" : "The first phase checks the harbour lighting. We can combine the other two.",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        362.5
+      ],
+      [
+        21.100875735282898,
+        14.5
+      ]
+    ],
+    "label" : "You",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        381
+      ],
+      [
+        297.3125,
+        19.5
+      ]
+    ],
+    "label" : "Yes, two phases would read more clearly.",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        30,
+        436.5
+      ],
+      [
+        1035,
+        24
+      ]
+    ],
+    "readingOrder" : 11,
+    "traits" : 0,
+    "value" : "Answer"
+  },
+  {
+    "accessibilityIdentifier" : "voice-input-button",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1080,
+        426.5
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Microphone",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1127,
+        438.5
+      ],
+      [
+        33,
+        32
+      ]
+    ],
+    "label" : "Add reply",
+    "readingOrder" : 13,
+    "traits" : 257
+  }
+]

@@ -1,0 +1,650 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        25,
+        74
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        295.33333333333337,
+        88.83333333333333
+      ],
+      [
+        86.66666666666663,
+        14.333333333333329
+      ]
+    ],
+    "label" : "Waiting to start",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        130
+      ],
+      [
+        141.33333333333331,
+        26.333333333333343
+      ]
+    ],
+    "label" : "Report task 01",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        164.33333333333334
+      ],
+      [
+        161,
+        15.666666666666657
+      ]
+    ],
+    "label" : "echo Report is ready",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        188
+      ],
+      [
+        81,
+        14.333333333333343
+      ]
+    ],
+    "label" : "Cedar · Studio",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        232.33333333333331
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 01",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        248.33333333333331
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 02",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        264.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 03",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        280.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 04",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        296.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 05",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        312.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 06",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        328.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 07",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        344.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 08",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        360.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 09",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        376.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 10",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        392.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 11",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        408.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 12",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        424.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 13",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        440.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 14",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        456.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 15",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        472.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 16",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        488.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 17",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        504.3333333333333
+      ],
+      [
+        108.33333333333331,
+        14.999999999999943
+      ]
+    ],
+    "label" : "Report line 18",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        520.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 19",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        536.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 20",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        552.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 21",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        568.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 22",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        584.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 23",
+    "readingOrder" : 27,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        600.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 24",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        616.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 25",
+    "readingOrder" : 29,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        632.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 26",
+    "readingOrder" : 30,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        648.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 27",
+    "readingOrder" : 31,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        664.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 28",
+    "readingOrder" : 32,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        680.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 29",
+    "readingOrder" : 33,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        696.3333333333333
+      ],
+      [
+        108.33333333333331,
+        15
+      ]
+    ],
+    "label" : "Report line 30",
+    "readingOrder" : 34,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        29.33333396911621,
+        716.0608520507812
+      ],
+      [
+        117.33332061767578,
+        14.33331298828125
+      ]
+    ],
+    "label" : "Output withheld",
+    "readingOrder" : 35,
+    "traits" : 64
+  }
+]

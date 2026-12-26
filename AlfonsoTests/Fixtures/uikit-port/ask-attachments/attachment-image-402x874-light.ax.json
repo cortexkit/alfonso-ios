@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        51.66666666666667,
+        73.66666666666667
+      ],
+      [
+        117.66666666666664,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Build photo.png",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        51.66666666666667,
+        94
+      ],
+      [
+        76,
+        14.333333333333329
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        120.33333333333331
+      ],
+      [
+        402,
+        719.6666666666667
+      ]
+    ],
+    "label" : "Build photo.png",
+    "readingOrder" : 3,
+    "traits" : 4
+  }
+]

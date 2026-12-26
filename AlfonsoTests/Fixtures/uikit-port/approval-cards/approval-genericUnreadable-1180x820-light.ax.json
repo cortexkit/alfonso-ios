@@ -1,0 +1,236 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        47.25
+      ],
+      [
+        77.5,
+        19.5
+      ]
+    ],
+    "label" : "PLEX asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1124,
+        38
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        100
+      ],
+      [
+        56.5,
+        14.5
+      ]
+    ],
+    "label" : "On Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        154.5
+      ],
+      [
+        809,
+        27.5
+      ]
+    ],
+    "label" : "PLEX wants to copy your github.com login from a browser on this computer",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        194
+      ],
+      [
+        211,
+        18
+      ]
+    ],
+    "label" : "github.com, api.github.com",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        224
+      ],
+      [
+        400,
+        18
+      ]
+    ],
+    "label" : "This request can't be read here, so it can only be declined.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        254
+      ],
+      [
+        279.5,
+        18
+      ]
+    ],
+    "label" : "Answer within 1 min to continue now",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.95,
+        278.44
+      ],
+      [
+        118.99999999999999,
+        14.5
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        332.94
+      ],
+      [
+        144,
+        14.5
+      ]
+    ],
+    "label" : "WHAT PLEX WILL DO",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        369.44
+      ],
+      [
+        891,
+        18
+      ]
+    ],
+    "label" : "Copy the github.com session cookie from Chrome into the Fonso's own browser, then open the pull request it was asked to review.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        437.44
+      ],
+      [
+        1116,
+        27.5
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        500.94
+      ],
+      [
+        104,
+        14.500000000000057
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        523.44
+      ],
+      [
+        1144,
+        47.5
+      ]
+    ],
+    "label" : "Don't allow",
+    "readingOrder" : 12,
+    "traits" : 1
+  }
+]

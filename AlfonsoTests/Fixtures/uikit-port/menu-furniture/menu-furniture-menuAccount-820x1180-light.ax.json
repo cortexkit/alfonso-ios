@@ -1,0 +1,248 @@
+[
+  {
+    "accessibilityIdentifier" : "AlfonsoWordmark",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        26,
+        53.75
+      ],
+      [
+        165,
+        41
+      ]
+    ],
+    "label" : "Alfonso",
+    "readingOrder" : 0,
+    "traits" : 65536
+  },
+  {
+    "accessibilityIdentifier" : "menu.close",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        756,
+        50
+      ],
+      [
+        48,
+        48
+      ]
+    ],
+    "label" : "Close menu",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        532
+      ],
+      [
+        820,
+        52
+      ]
+    ],
+    "label" : "Permissions",
+    "readingOrder" : 2,
+    "traits" : 65,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        480
+      ],
+      [
+        820,
+        52
+      ]
+    ],
+    "label" : "Budgets",
+    "readingOrder" : 3,
+    "traits" : 65,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        428
+      ],
+      [
+        820,
+        52
+      ]
+    ],
+    "label" : "Quotas",
+    "readingOrder" : 4,
+    "traits" : 73,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        376
+      ],
+      [
+        820,
+        52
+      ]
+    ],
+    "label" : "Sign-ins & keys",
+    "readingOrder" : 5,
+    "traits" : 65,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        324
+      ],
+      [
+        820,
+        52
+      ]
+    ],
+    "label" : "Computers",
+    "readingOrder" : 6,
+    "traits" : 65,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        272
+      ],
+      [
+        820,
+        52
+      ]
+    ],
+    "label" : "Catalog",
+    "readingOrder" : 7,
+    "traits" : 65,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        220
+      ],
+      [
+        820,
+        52
+      ]
+    ],
+    "label" : "Flows",
+    "readingOrder" : 8,
+    "traits" : 65,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        168
+      ],
+      [
+        820,
+        52
+      ]
+    ],
+    "label" : "Rooms",
+    "readingOrder" : 9,
+    "traits" : 65,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        116
+      ],
+      [
+        820,
+        52
+      ]
+    ],
+    "label" : "Fonsos",
+    "readingOrder" : 10,
+    "traits" : 65,
+    "value" : ""
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        70,
+        1115
+      ],
+      [
+        149.5,
+        18
+      ]
+    ],
+    "label" : "Signed in as reader@example.com",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "accessibilityIdentifier" : "menu.settings",
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        756,
+        1100
+      ],
+      [
+        48,
+        48
+      ]
+    ],
+    "label" : "Settings",
+    "readingOrder" : 12,
+    "traits" : 1
+  }
+]

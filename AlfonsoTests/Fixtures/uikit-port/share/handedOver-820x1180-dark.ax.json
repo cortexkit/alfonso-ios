@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        0
+      ],
+      [
+        820,
+        1180
+      ]
+    ],
+    "label" : "Alfonso will send it to CKIOS when you open it",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        752,
+        36
+      ],
+      [
+        54,
+        36
+      ]
+    ],
+    "label" : "Done",
+    "readingOrder" : 1,
+    "traits" : 1
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "customActions" : [
+      "Previous attachment",
+      "Next attachment"
+    ],
+    "frame" : [
+      [
+        52,
+        43.5
+      ],
+      [
+        131.5,
+        19.5
+      ]
+    ],
+    "label" : "Build photo 2.png",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+      "Previous attachment",
+      "Next attachment"
+    ],
+    "frame" : [
+      [
+        1080.5,
+        53.75
+      ],
+      [
+        33.5,
+        14.5
+      ]
+    ],
+    "label" : "Attachment 2 of 4",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Previous attachment",
+      "Next attachment"
+    ],
+    "frame" : [
+      [
+        52,
+        64
+      ],
+      [
+        76,
+        14.5
+      ]
+    ],
+    "label" : "Fixture · 8 KB",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+      "Previous attachment",
+      "Next attachment"
+    ],
+    "frame" : [
+      [
+        1124,
+        42
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        -1196,
+        90.5
+      ],
+      [
+        1180,
+        709.5
+      ]
+    ],
+    "label" : "Build photo 1.png",
+    "readingOrder" : 4,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        0,
+        90.5
+      ],
+      [
+        1180,
+        709.5
+      ]
+    ],
+    "label" : "Build photo 2.png",
+    "readingOrder" : 5,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1196,
+        90.5
+      ],
+      [
+        1180,
+        709.5
+      ]
+    ],
+    "label" : "Build photo 3.png",
+    "readingOrder" : 6,
+    "traits" : 4
+  }
+]

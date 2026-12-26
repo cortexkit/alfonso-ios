@@ -1,0 +1,381 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        543,
+        47.75
+      ],
+      [
+        94,
+        20.5
+      ]
+    ],
+    "label" : "Diagnostics",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        -39
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "No dictation failures recorded.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        13
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Clear",
+    "readingOrder" : 3,
+    "traits" : 257
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        123
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Treat unstamped replies as rich",
+    "readingOrder" : 4,
+    "traits" : 9007199254740993,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        245.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "No device token stored — this device is not enrolled.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        355.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Not observing touches — the cadence cannot slow down.",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        465.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "No notification has reached this device.",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        575.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Verify enrollment (device record)",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        627.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "WAN preflight (this network)",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        679.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Check push registration (asks permission)",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        731.5
+      ],
+      [
+        1140,
+        52
+      ]
+    ],
+    "label" : "Read delivered notifications",
+    "readingOrder" : 11,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        798.5
+      ],
+      [
+        259,
+        20.5
+      ]
+    ],
+    "label" : "Notifications that couldn't be read",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        1100,
+        798.5
+      ],
+      [
+        40,
+        20.5
+      ]
+    ],
+    "label" : "Clear",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        40,
+        827
+      ],
+      [
+        118.5,
+        20.5
+      ]
+    ],
+    "label" : "None recorded.",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        82.5
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Rich UI (debug)",
+    "readingOrder" : 15,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        175
+      ],
+      [
+        1140,
+        30
+      ]
+    ],
+    "label" : "Draws assistant replies without a runner stamp as rich rows with an unknown network. Debug builds only.",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        205
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Account",
+    "readingOrder" : 17,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        315
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Polling",
+    "readingOrder" : 18,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        425
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Notification withdrawals",
+    "readingOrder" : 19,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        535
+      ],
+      [
+        1140,
+        40.5
+      ]
+    ],
+    "label" : "Enrollment",
+    "readingOrder" : 20,
+    "traits" : 65600
+  }
+]

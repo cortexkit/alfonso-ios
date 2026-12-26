@@ -1,0 +1,164 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        77.33333333333333
+      ],
+      [
+        68,
+        19.33333333333333
+      ]
+    ],
+    "label" : "AFT asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        68
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000004,
+        130
+      ],
+      [
+        56.33333333333334,
+        14.333333333333343
+      ]
+    ],
+    "label" : "On Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        184.33333333333334
+      ],
+      [
+        324.6666666666667,
+        55
+      ]
+    ],
+    "label" : "Only AFT can open the sealed password. It will use it once.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        252.33333333333334
+      ],
+      [
+        79.33333333333334,
+        18.00000000000003
+      ]
+    ],
+    "label" : "TextEdit",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        282.61333333333334
+      ],
+      [
+        316,
+        36
+      ]
+    ],
+    "label" : "This request can't be read here, so it can only be declined.",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.93333333333333,
+        331.05333333333334
+      ],
+      [
+        118.66666666666666,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        385.38666666666666
+      ],
+      [
+        103.66666666666667,
+        14.333333333333314
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        407.71999999999997
+      ],
+      [
+        366,
+        47.333333333333314
+      ]
+    ],
+    "label" : "Not now",
+    "readingOrder" : 8,
+    "traits" : 1
+  }
+]

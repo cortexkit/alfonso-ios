@@ -1,0 +1,650 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        25,
+        44
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        713.5,
+        58.75
+      ],
+      [
+        86.5,
+        14.5
+      ]
+    ],
+    "label" : "Waiting to start",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        100
+      ],
+      [
+        141.5,
+        26.5
+      ]
+    ],
+    "label" : "Report task 01",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        134.5
+      ],
+      [
+        161,
+        16
+      ]
+    ],
+    "label" : "echo Report is ready",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        158.5
+      ],
+      [
+        81,
+        14.5
+      ]
+    ],
+    "label" : "Cedar · Studio",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        203
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 01",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        219
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 02",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        235
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 03",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        251
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 04",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        267
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 05",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        283
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 06",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        299
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 07",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        315
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 08",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        331
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 09",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        347
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 10",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        363
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 11",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        379
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 12",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        395
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 13",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        411
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 14",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        427
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 15",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        443
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 16",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        459
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 17",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        475
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 18",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        491
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 19",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        507
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 20",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        523
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 21",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        539
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 22",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        555
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 23",
+    "readingOrder" : 27,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        571
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 24",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        587
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 25",
+    "readingOrder" : 29,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        603
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 26",
+    "readingOrder" : 30,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        619
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 27",
+    "readingOrder" : 31,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        635
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 28",
+    "readingOrder" : 32,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        651
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 29",
+    "readingOrder" : 33,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        28,
+        667
+      ],
+      [
+        108.5,
+        15
+      ]
+    ],
+    "label" : "Report line 30",
+    "readingOrder" : 34,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        29,
+        686.4775390625
+      ],
+      [
+        117,
+        14.5
+      ]
+    ],
+    "label" : "Output withheld",
+    "readingOrder" : 35,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        52
+      ],
+      [
+        74,
+        14.5
+      ]
+    ],
+    "label" : "PAIRED · 4",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        76.5
+      ],
+      [
+        1148,
+        70
+      ]
+    ],
+    "label" : "Computer 01, Checking…",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        156.5
+      ],
+      [
+        1148,
+        70
+      ]
+    ],
+    "label" : "Computer 02, Connected · 1 Fonso",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        236.5
+      ],
+      [
+        1148,
+        70
+      ]
+    ],
+    "label" : "Computer 03, Not answering · 2 Fonsos · Alerts off",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        316.5
+      ],
+      [
+        1148,
+        70
+      ]
+    ],
+    "label" : "A longer computer name for the shared project workspace, Checking…",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        404.5
+      ],
+      [
+        1148,
+        51.5
+      ]
+    ],
+    "label" : "Add a computer",
+    "readingOrder" : 5,
+    "traits" : 1
+  }
+]

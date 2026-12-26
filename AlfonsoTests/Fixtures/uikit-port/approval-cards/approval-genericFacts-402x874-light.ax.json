@@ -1,0 +1,434 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        61.99999999999999,
+        77.33333333333333
+      ],
+      [
+        77.33333333333331,
+        19.33333333333333
+      ]
+    ],
+    "label" : "PLEX asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        68
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000004,
+        130
+      ],
+      [
+        56.33333333333334,
+        14.333333333333343
+      ]
+    ],
+    "label" : "On Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        184.33333333333334
+      ],
+      [
+        133,
+        27.666666666666657
+      ]
+    ],
+    "label" : "Copy a login",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        224
+      ],
+      [
+        328,
+        36
+      ]
+    ],
+    "label" : "PLEX wants to copy your github.com login from a browser on this computer",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        272
+      ],
+      [
+        210.66666666666666,
+        18
+      ]
+    ],
+    "label" : "github.com, api.github.com",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        37.5,
+        302
+      ],
+      [
+        279,
+        18
+      ]
+    ],
+    "label" : "Answer within 1 min to continue now",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36.93333333333333,
+        326.44000000000005
+      ],
+      [
+        118.66666666666666,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        380.7733333333333
+      ],
+      [
+        144,
+        14.333333333333314
+      ]
+    ],
+    "label" : "WHAT PLEX WILL DO",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        417.1066666666666
+      ],
+      [
+        338,
+        54
+      ]
+    ],
+    "label" : "Copy the github.com session cookie from Chrome into the Fonso's own browser, then open the pull request it was asked to review.",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        521.1066666666667
+      ],
+      [
+        338,
+        27.33333333333337
+      ]
+    ],
+    "label" : "Details",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        556.44
+      ],
+      [
+        41,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Origins",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        572.7733333333333
+      ],
+      [
+        283.6666666666667,
+        18
+      ]
+    ],
+    "label" : "https://github.com, https://api.github.com",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        600.7733333333333
+      ],
+      [
+        46.66666666666666,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Browser",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        617.1066666666667
+      ],
+      [
+        145.33333333333334,
+        18
+      ]
+    ],
+    "label" : "Chrome, profile Work",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        645.1066666666667
+      ],
+      [
+        47.33333333333334,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Account",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        661.44
+      ],
+      [
+        135,
+        18
+      ]
+    ],
+    "label" : "robin@example.com",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        689.44
+      ],
+      [
+        26.33333333333333,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Kept",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        705.7733333333333
+      ],
+      [
+        139.66666666666666,
+        18
+      ]
+    ],
+    "label" : "For this session only",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        759.7733333333333
+      ],
+      [
+        103.66666666666667,
+        14.333333333333371
+      ]
+    ],
+    "label" : "YOUR ANSWER",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        782.1066666666667
+      ],
+      [
+        366,
+        67.66666666666663
+      ]
+    ],
+    "label" : "Allow, Copy the login from Chrome once",
+    "readingOrder" : 20,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        857.7733333333333
+      ],
+      [
+        366,
+        47.33333333333337
+      ]
+    ],
+    "label" : "I'll sign in myself",
+    "readingOrder" : 21,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        913.1066666666666
+      ],
+      [
+        366,
+        47.33333333333337
+      ]
+    ],
+    "label" : "Don't allow",
+    "readingOrder" : 22,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        968.4399999999999
+      ],
+      [
+        176.66666666666666,
+        14.333333333333371
+      ]
+    ],
+    "label" : "If you don't answer: Don't allow",
+    "readingOrder" : 23,
+    "traits" : 64
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "reply": {
+    "result": {
+      "choices": [
+        {
+          "current": true,
+          "default": true,
+          "description": "Your engineering partner: plans, delegates and reviews work in your projects.",
+          "id": "swe-head",
+          "selectable": true,
+          "source": {
+            "kind": "builtin"
+          },
+          "title": "SWE head"
+        }
+      ]
+    }
+  },
+  "request": {
+    "method": "agent.persona_choices",
+    "params": {
+      "agentId": "agent_aaaaaaaa"
+    }
+  },
+  "route": {
+    "harness": "alfonso-desktop",
+    "principal": "direct"
+  }
+}

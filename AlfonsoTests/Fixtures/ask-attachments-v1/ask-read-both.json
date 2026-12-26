@@ -1,0 +1,115 @@
+{
+  "reply": {
+    "result": {
+      "answer": "Here are the photos.",
+      "answerArtifactIds": [
+        "<artifact-2>",
+        "<artifact-3>"
+      ],
+      "answerAttachments": [
+        {
+          "artifactId": "<artifact-2>",
+          "byteCount": 130,
+          "height": 5,
+          "kind": "file",
+          "mime": "image/png",
+          "sealed": true,
+          "title": "first.png",
+          "width": 8
+        },
+        {
+          "artifactId": "<artifact-3>",
+          "byteCount": 666,
+          "height": 12,
+          "kind": "file",
+          "mime": "image/jpeg",
+          "sealed": true,
+          "title": "second.jpg",
+          "width": 7
+        }
+      ],
+      "answerKind": "free_form",
+      "answerPhotos": true,
+      "answeredAt": 2000,
+      "answeredAtMs": 2000,
+      "askedAt": 1000,
+      "askerAgentID": "<asking-agent>",
+      "askerSessionID": "<asking-session>",
+      "attachments": [
+        {
+          "artifactId": "<artifact-1>",
+          "attachedAtMs": 1000,
+          "byteCount": 131,
+          "height": 4,
+          "kind": "file",
+          "mime": "image/png",
+          "sealed": true,
+          "sha256": "6341abdfa26724688ad11b9819b0ae98e6f3033dc8a5190a380279a3888c2c94",
+          "title": "detail.png",
+          "width": 9
+        },
+        {
+          "artifactId": "<artifact-2>",
+          "attachedAtMs": 1000,
+          "byteCount": 130,
+          "height": 5,
+          "kind": "file",
+          "mime": "image/png",
+          "sealed": true,
+          "sha256": "f01971185a043a71dcc90dba35d1be47dda59daf48fec61eda7328528aff4390",
+          "title": "first.png",
+          "width": 8
+        },
+        {
+          "artifactId": "<artifact-3>",
+          "attachedAtMs": 1000,
+          "byteCount": 666,
+          "height": 12,
+          "kind": "file",
+          "mime": "image/jpeg",
+          "sealed": true,
+          "sha256": "b96a9552a38eb7e003ee3a6e78c2edc6ae3d614c3edf0ec44e52fccda447b7dd",
+          "title": "second.jpg",
+          "width": 7
+        }
+      ],
+      "blocking": false,
+      "deliver": "phone",
+      "materialDamage": false,
+      "purpose": "general",
+      "question": "Which report?",
+      "recipientKind": "user",
+      "renudgeAttempts": 0,
+      "requestID": "<ask>",
+      "thread": [
+        {
+          "artifactIds": [
+            "<artifact-1>"
+          ],
+          "atMs": 1500,
+          "attachments": [
+            {
+              "artifactId": "<artifact-1>",
+              "byteCount": 131,
+              "height": 4,
+              "kind": "file",
+              "mime": "image/png",
+              "sealed": true,
+              "title": "detail.png",
+              "width": 9
+            }
+          ],
+          "text": "Which part of this photo?",
+          "who": "user"
+        }
+      ],
+      "urgency": "normal"
+    }
+  },
+  "request": {
+    "method": "ask.get",
+    "params": {
+      "requestID": "<ask>"
+    }
+  }
+}

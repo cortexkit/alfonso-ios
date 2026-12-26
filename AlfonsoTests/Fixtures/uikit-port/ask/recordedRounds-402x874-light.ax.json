@@ -1,0 +1,164 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        62,
+        77.33333333333333
+      ],
+      [
+        97.66666666666669,
+        19.33333333333333
+      ]
+    ],
+    "label" : "A Fonso asks",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        68
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        148
+      ],
+      [
+        135.33333333333331,
+        27.666666666666657
+      ]
+    ],
+    "label" : "Release plan",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        318.6666666666667,
+        187.66666666666666
+      ],
+      [
+        47.333333333333314,
+        14.333333333333343
+      ]
+    ],
+    "label" : "20784d",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        242
+      ],
+      [
+        70.66666666666666,
+        14.333333333333371
+      ]
+    ],
+    "label" : "OUTCOME",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        33.33333206176758,
+        278.3333435058594
+      ],
+      [
+        100.33332824707031,
+        19.333343505859375
+      ]
+    ],
+    "label" : "Answered",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        307.69661458333337
+      ],
+      [
+        152.66666666666666,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Which platforms ship first?",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        325.0299479166667
+      ],
+      [
+        250.66666666666663,
+        36
+      ]
+    ],
+    "label" : "A, B. Your answer: “Only the internal beta group”",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        371.0299479166667
+      ],
+      [
+        133.66666666666666,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Delivering to the Fonso.",
+    "readingOrder" : 8,
+    "traits" : 64
+  }
+]

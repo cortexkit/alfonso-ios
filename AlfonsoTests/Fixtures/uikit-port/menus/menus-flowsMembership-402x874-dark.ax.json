@@ -1,0 +1,164 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        72
+      ],
+      [
+        181,
+        36
+      ]
+    ],
+    "label" : "Flows",
+    "readingOrder" : 0,
+    "traits" : 9
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        201,
+        72
+      ],
+      [
+        181,
+        36
+      ]
+    ],
+    "label" : "Templates",
+    "readingOrder" : 1,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        57.33000000000001,
+        131
+      ],
+      [
+        198.67,
+        22
+      ]
+    ],
+    "readingOrder" : 2,
+    "traits" : 0,
+    "value" : "Search flows"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        278,
+        120
+      ],
+      [
+        106,
+        44
+      ]
+    ],
+    "label" : "Filter: Cedar",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        174
+      ],
+      [
+        366,
+        108.66666666666663
+      ]
+    ],
+    "label" : "Flow 01, Keeps the report current., Needs reconciling · Reaches Reports, Waiting for Studio to confirm this version",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        292.66666666666663
+      ],
+      [
+        366,
+        89.33333333333331
+      ]
+    ],
+    "label" : "Flow 02, Keeps the report current., Running · Reaches Reports",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        392
+      ],
+      [
+        366,
+        89.33333333333331
+      ]
+    ],
+    "label" : "Flow 03, Keeps the report current., Running · Reaches Reports",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        491.3333333333333
+      ],
+      [
+        366,
+        89.33333333333331
+      ]
+    ],
+    "label" : "Flow 04, Keeps the report current., Running · Reaches Reports",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        590.6666666666666
+      ],
+      [
+        365,
+        28.66666666666663
+      ]
+    ],
+    "label" : "Studio couldn't tell which workspace this Fonso is in, so flows that reach it only through a workspace are missing.",
+    "readingOrder" : 8,
+    "traits" : 64
+  }
+]

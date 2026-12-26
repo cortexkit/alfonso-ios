@@ -1,0 +1,110 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        73.66666666666667
+      ],
+      [
+        109.66666666666666,
+        19.33333333333333
+      ]
+    ],
+    "label" : "Harbour report",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        46,
+        94
+      ],
+      [
+        103.66666666666666,
+        14.333333333333329
+      ]
+    ],
+    "label" : "~/Reports • 60 KB",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        346,
+        72
+      ],
+      [
+        38,
+        38
+      ]
+    ],
+    "label" : "Close",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        -51.66666666666667,
+        458.66666666666663
+      ],
+      [
+        444.66666666666663,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Couldn't check for earlier notes on this file. The connection dropped. Try again.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        400.99999999999994,
+        458.66666666666663
+      ],
+      [
+        53,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        -51.66666666666667,
+        484.99999999999994
+      ],
+      [
+        233.0478515625,
+        15.513671875
+      ]
+    ],
+    "readingOrder" : 5,
+    "traits" : 64,
+    "value" : "<p>Change the first line.</p>"
+  }
+]

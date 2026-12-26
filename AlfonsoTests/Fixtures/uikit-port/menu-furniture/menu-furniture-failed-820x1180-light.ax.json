@@ -1,0 +1,38 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        307.25,
+        160
+      ],
+      [
+        205.5,
+        18
+      ]
+    ],
+    "label" : "The quotas could not be read.",
+    "readingOrder" : 0,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        378,
+        190
+      ],
+      [
+        64,
+        18
+      ]
+    ],
+    "label" : "Try again",
+    "readingOrder" : 1,
+    "traits" : 1
+  }
+]

@@ -1,0 +1,6 @@
+{
+ "result": {
+  "accepted": "@clientMessageId",
+  "acceptedAtMs": "@now"
+ }
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        80.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        152.60013967752457,
+        77.83333333333333
+      ],
+      [
+        96.79972064495087,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Permissions",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        140
+      ],
+      [
+        362,
+        15.666666666666657
+      ]
+    ],
+    "label" : "Checked 3 min ago",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        61.99666666666667,
+        181.83166666666665
+      ],
+      [
+        270.00333333333333,
+        19.670000000000016
+      ]
+    ],
+    "readingOrder" : 3,
+    "traits" : 0,
+    "value" : "calendar"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        345.5,
+        183.16666666666666
+      ],
+      [
+        17,
+        17
+      ]
+    ],
+    "label" : "Clear search",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        235.66666666666666
+      ],
+      [
+        362,
+        35.99999999999997
+      ]
+    ],
+    "label" : "Ada",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        279.66666666666663
+      ],
+      [
+        362,
+        63.333333333333314
+      ]
+    ],
+    "label" : "Read the shared calendar",
+    "readingOrder" : 6,
+    "traits" : 1,
+    "value" : "home-mac"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        363
+      ],
+      [
+        362,
+        36
+      ]
+    ],
+    "label" : "Cedar",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        407
+      ],
+      [
+        362,
+        63.666666666666686
+      ]
+    ],
+    "label" : "Create calendar events",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "work-laptop · Ends tomorrow"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        470.6666666666667
+      ],
+      [
+        362,
+        63.333333333333314
+      ]
+    ],
+    "label" : "Read calendar events",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : "home-mac"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        554
+      ],
+      [
+        362,
+        36
+      ]
+    ],
+    "label" : "Dune",
+    "readingOrder" : 10,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        598
+      ],
+      [
+        362,
+        63.33333333333337
+      ]
+    ],
+    "label" : "Update calendar events",
+    "readingOrder" : 11,
+    "traits" : 1,
+    "value" : "home-mac"
+  }
+]

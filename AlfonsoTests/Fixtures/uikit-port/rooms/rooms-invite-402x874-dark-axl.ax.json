@@ -1,0 +1,456 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        38,
+        170
+      ],
+      [
+        34.66666793823242,
+        35
+      ]
+    ],
+    "label" : "Search",
+    "readingOrder" : 0,
+    "traits" : 4
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        84.66666666666666,
+        166
+      ],
+      [
+        283.33333333333337,
+        43
+      ]
+    ],
+    "label" : "Search Fonsos",
+    "readingOrder" : 1,
+    "traits" : 0,
+    "value" : "Fonso name"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        237
+      ],
+      [
+        114,
+        190.66666666666663
+      ]
+    ],
+    "label" : "Agent 01",
+    "readingOrder" : 2,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        237
+      ],
+      [
+        114,
+        190.66666666666663
+      ]
+    ],
+    "label" : "Agent 02",
+    "readingOrder" : 3,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        268,
+        237
+      ],
+      [
+        114,
+        190.66666666666663
+      ]
+    ],
+    "label" : "Agent 03",
+    "readingOrder" : 4,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        437.66666666666663
+      ],
+      [
+        114,
+        190.66666666666663
+      ]
+    ],
+    "label" : "Agent 04",
+    "readingOrder" : 5,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        437.66666666666663
+      ],
+      [
+        114,
+        190.66666666666663
+      ]
+    ],
+    "label" : "Agent 05",
+    "readingOrder" : 6,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        268,
+        437.66666666666663
+      ],
+      [
+        114,
+        190.66666666666663
+      ]
+    ],
+    "label" : "Agent 06",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        638.3333333333333
+      ],
+      [
+        114,
+        190.66666666666674
+      ]
+    ],
+    "label" : "Agent 07",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        638.3333333333333
+      ],
+      [
+        114,
+        190.66666666666674
+      ]
+    ],
+    "label" : "Agent 08",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        268,
+        638.3333333333333
+      ],
+      [
+        114,
+        190.66666666666674
+      ]
+    ],
+    "label" : "Agent 09",
+    "readingOrder" : 10,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        839
+      ],
+      [
+        114,
+        190.66666666666652
+      ]
+    ],
+    "label" : "Agent 10",
+    "readingOrder" : 11,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        839
+      ],
+      [
+        114,
+        190.66666666666652
+      ]
+    ],
+    "label" : "Agent 11",
+    "readingOrder" : 12,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        268,
+        839
+      ],
+      [
+        114,
+        190.66666666666652
+      ]
+    ],
+    "label" : "Agent 12",
+    "readingOrder" : 13,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3102
+      ],
+      [
+        114,
+        190.66666666666652
+      ]
+    ],
+    "label" : "Agent 19",
+    "readingOrder" : 14,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3102
+      ],
+      [
+        114,
+        190.66666666666652
+      ]
+    ],
+    "label" : "Agent 16",
+    "readingOrder" : 15,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        3102
+      ],
+      [
+        114,
+        190.66666666666652
+      ]
+    ],
+    "label" : "Agent 13",
+    "readingOrder" : 16,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        3102
+      ],
+      [
+        114,
+        190.66666666666652
+      ]
+    ],
+    "label" : "Agent 20",
+    "readingOrder" : 17,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        3102
+      ],
+      [
+        114,
+        190.66666666666652
+      ]
+    ],
+    "label" : "Agent 17",
+    "readingOrder" : 18,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        144,
+        3102
+      ],
+      [
+        114,
+        190.66666666666652
+      ]
+    ],
+    "label" : "Agent 14",
+    "readingOrder" : 19,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        268,
+        3102
+      ],
+      [
+        114,
+        190.66666666666652
+      ]
+    ],
+    "label" : "Agent 21",
+    "readingOrder" : 20,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        268,
+        3102
+      ],
+      [
+        114,
+        190.66666666666652
+      ]
+    ],
+    "label" : "Agent 18",
+    "readingOrder" : 21,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        268,
+        3102
+      ],
+      [
+        114,
+        190.66666666666652
+      ]
+    ],
+    "label" : "Agent 15",
+    "readingOrder" : 22,
+    "traits" : 1,
+    "value" : "Not selected"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        137.66666666666669,
+        87.33333333333334
+      ],
+      [
+        126.33333333333331,
+        25.33333333333333
+      ]
+    ],
+    "label" : "Invite Fonsos",
+    "readingOrder" : 23,
+    "traits" : 65536
+  }
+]

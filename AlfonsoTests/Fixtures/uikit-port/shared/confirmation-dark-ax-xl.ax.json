@@ -1,0 +1,74 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        90
+      ],
+      [
+        200.33333333333331,
+        104.66666666666666
+      ]
+    ],
+    "label" : "Remove this draft?",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        208.66666666666666
+      ],
+      [
+        351.3333333333333,
+        85.99999999999997
+      ]
+    ],
+    "label" : "The saved draft will be removed from this list.",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        316.66666666666663
+      ],
+      [
+        362,
+        67
+      ]
+    ],
+    "label" : "Remove",
+    "readingOrder" : 2,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        393.66666666666663
+      ],
+      [
+        362,
+        67
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 3,
+    "traits" : 1
+  }
+]
