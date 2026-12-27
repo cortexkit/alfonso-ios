@@ -23,9 +23,9 @@ enum QuotaGlanceStrip {
         let name = QuotasPresentation.providerName(group.provider)
         guard let headline = QuotasPresentation.headline(group) else {
             if let unmetered = QuotasPresentation.unmeteredHeadline(group) { return "\(name), \(unmetered.lowercased())" }
-            return "\(name), credit"
+            return String(localized: .Quotas.quotaTileCredit(provider: name))
         }
-        return "\(name), \(Int((headline.leftFraction * 100).rounded())) percent of \(headline.name) left"
+        return String(localized: .Quotas.quotaTileLeft(provider: name, percent: Int((headline.leftFraction * 100).rounded()), limit: headline.name))
     }
 
     private static func tile(_ group: QuotasPresentation.ProviderGroup) -> MenuBox {
@@ -48,7 +48,7 @@ enum QuotaGlanceStrip {
             return view
         }
         let name = fittedText(QuotasPresentation.providerName(group.provider), size: 13, weight: .semibold, color: PaperPalette.ink)
-        let detail = fittedText(headline.map { "\($0.name) left" } ?? unmetered ?? "Credit", size: 11, weight: .medium, color: PaperPalette.inkFaint)
+        let detail = fittedText(headline.map { String(localized: .Quotas.quotaLeft(limit: $0.name)) } ?? unmetered ?? String(localized: .Quotas.quotaCredit), size: 11, weight: .medium, color: PaperPalette.inkFaint)
         return MenuBox.column([ring, .column([name, detail], gap: 2, centered: true, width: 108)],
             gap: 10, centered: true, width: 108).inset(top: 14, bottom: 14).card(.warm(radius: 18))
     }
@@ -108,7 +108,7 @@ enum QuotaProviderCard {
         let inside = width - 32
         let font = MenuFurnitureLayout.rounded(19, .semibold)
         let title = MenuBox.text(QuotasPresentation.providerName(group.provider), font, PaperPalette.ink, width: inside)
-        let count = MenuBox.text("\(group.entries.count) accounts", MenuFurnitureLayout.meta,
+        let count = MenuBox.text(QuotasPresentation.countLine(group), MenuFurnitureLayout.meta,
                                  PaperPalette.inkFaint, width: inside)
         let header = group.entries.count > 1 ? MenuFurnitureLayout.trailing(title, font: font, count,
             rightFont: MenuFurnitureLayout.meta, width: inside) : title
@@ -131,7 +131,7 @@ enum QuotaProviderCard {
 
     private static func pooledRow(_ pooled: QuotasPresentation.Pooled, width: CGFloat) -> MenuBox {
         let font = MenuFurnitureLayout.rounded(13, .semibold)
-        let amount = "\(pooled.left.formatted(.number.precision(.fractionLength(0...1)))) of \(pooled.accounts) left"
+        let amount = String(localized: .Quotas.quotaOfLeft(left: pooled.left.formatted(.number.precision(.fractionLength(0...1))), accounts: pooled.accounts))
         let left = MenuBox.text(pooled.name, font, PaperPalette.inkSoft, width: width, lines: 1)
         let right = MenuBox.text(amount, MenuFurnitureLayout.meta, pooled.tone == .plenty ? PaperPalette.inkSoft : pooled.tone.text,
                                  width: width, lines: 1)
@@ -151,14 +151,14 @@ private enum QuotaAccountBlock {
         var rows: [MenuBox] = []
         var labels: [String] = []
         if showsName {
-            let name = QuotasPresentation.accountName(entry) ?? QuotasPresentation.providerName(entry.provider)
+            let name = QuotasPresentation.rowName(entry)
             let dot = MenuBox.dot(8, color: entry.connected ? QuotasPresentation.tone(of: entry).fill : PaperPalette.inkFaint,
                                   ring: entry.connected ? 0 : 1.5)
             var chips: [MenuBox] = []
             labels.append(name)
             if let plan = entry.plan.map(QuotasPresentation.plan) { chips.append(chip(plan)); labels.append(plan) }
             if let count = entry.savedResets?.availableCount, count > 0 {
-                let saved = count == 1 ? "+1 reset" : "+\(count) resets"
+                let saved = String(localized: .Quotas.quotaSaved(count: count))
                 chips.append(chip(saved, symbol: "arrow.counterclockwise"))
                 labels.append(saved)
             }
@@ -199,14 +199,14 @@ private enum QuotaAccountBlock {
         let action = body.action(labels.joined(separator: ", "), perform: open)
         return MenuBox(size: action.size) {
             let view = action.make()
-            view.accessibilityHint = "Shows everything known about this account"
+            view.accessibilityHint = String(localized: .Quotas.quotaAccountHint)
             return view
         }
     }
 
     private static func freshness(_ entry: QuotaEntry, now: Date) -> String? {
         if let stale = entry.stale {
-            var line = entry.fetchedAt.map { "Last reading \(QuotasPresentation.age(of: $0, now: now))" } ?? "Refresh failing"
+            var line = entry.fetchedAt.map { String(localized: .Quotas.quotaLastReading(age: QuotasPresentation.age(of: $0, now: now))) } ?? String(localized: .Quotas.quotaRefreshFailing)
             if let reason = QuotasPresentation.staleReason(stale.reason) { line += " · \(reason)" }
             return line
         }
@@ -253,13 +253,13 @@ enum QuotaWindowRow {
     static func row(_ window: QuotaWindow, now: Date, width: CGFloat) -> QuotaRow {
         let tone = QuotasPresentation.tone(usedPercent: window.usedPercent)
         let name = QuotasPresentation.windowName(window)
-        let amount = tone == .usedUp ? "Used up" : window.usedPercent.formatted(.number.precision(.fractionLength(0...1))) + "%"
+        let amount = tone == .usedUp ? String(localized: .Quotas.quotaUsedUp) : window.usedPercent.formatted(.number.precision(.fractionLength(0...1))) + "%"
         let amountFont = PaperText.font(13, weight: .semibold, design: .rounded, monoDigits: true)
         let value = MenuBox.text(amount, amountFont, tone == .plenty ? PaperPalette.ink : tone.text, width: width, lines: 1)
         let figures: MenuBox
         let detail: String
         if let countdown = window.resetsAt.flatMap({ QuotasPresentation.countdown(to: $0, now: now) }) {
-            detail = " · " + (tone == .usedUp ? "back \(countdown)" : countdown)
+            detail = " · " + (tone == .usedUp ? String(localized: .Quotas.quotaBack(countdown: countdown)) : countdown)
             let font = PaperText.font(12, weight: tone == .usedUp ? .semibold : .medium, design: .rounded, monoDigits: true)
             let when = MenuBox.text(detail, font, tone == .usedUp ? tone.text : PaperPalette.inkFaint,
                                     width: width - value.size.width, lines: 1)
@@ -327,20 +327,20 @@ enum QuotaPoolRow {
     private static func leftText(_ pool: QuotaPool) -> String {
         guard let remaining = pool.remaining else { return "–" }
         let left = QuotasPresentation.amount(remaining)
-        guard let total = pool.total else { return "\(left) left" }
-        return "\(left) of \(QuotasPresentation.amount(total))"
+        guard let total = pool.total else { return String(localized: .Quotas.quotaCreditLeft(amount: left)) }
+        return String(localized: .Quotas.quotaCreditOf(left: left, total: QuotasPresentation.amount(total)))
     }
 
     private static func note(_ pool: QuotaPool, now: Date) -> String? {
         var parts: [String] = []
         switch pool.funding {
-        case "subscription": parts.append("Included in the plan")
-        case "purchased": parts.append("Bought")
-        case "granted": parts.append("Granted")
+        case "subscription": parts.append(String(localized: .Quotas.quotaFundingPlan))
+        case "purchased": parts.append(String(localized: .Quotas.quotaFundingBought))
+        case "granted": parts.append(String(localized: .Quotas.quotaFundingGranted))
         default: break
         }
-        if let expires = pool.expiresAt { parts.append("expires \(QuotasPresentation.date(expires, now: now))") }
-        if let resets = pool.resetsAt, let countdown = QuotasPresentation.countdown(to: resets, now: now) { parts.append("tops up \(countdown)") }
+        if let expires = pool.expiresAt { parts.append(String(localized: .Quotas.quotaExpires(day: QuotasPresentation.date(expires, now: now)))) }
+        if let resets = pool.resetsAt, let countdown = QuotasPresentation.countdown(to: resets, now: now) { parts.append(String(localized: .Quotas.quotaTopsUp(countdown: countdown))) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }

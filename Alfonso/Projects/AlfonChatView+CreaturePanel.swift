@@ -52,8 +52,8 @@ extension AlfonChatViewController: UIImagePickerControllerDelegate, UINavigation
     func showCreaturePanelData() {
         guard let model = creaturePanelModel, let creaturePanel else { return }
         creaturePanel.pickerPlaceholder = switch model.choicesStatus {
-        case .notRead, .reading: "Reading the models this Fonso can use…"
-        case .failed: "Couldn't read the models this Fonso can use. Open the list again to retry."
+        case .notRead, .reading: String(localized: .Projects.chatModelsReading)
+        case .failed: String(localized: .Projects.chatModelsUnread)
         case .read: model.emptyChoicesSentence
         }
         creaturePanel.update(content: creaturePanelContent(model), choices: model.choices)

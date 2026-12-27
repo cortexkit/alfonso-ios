@@ -615,7 +615,7 @@ final class TranscriptPagingIndicatorView: UIView {
         ])
         isAccessibilityElement = true
         accessibilityIdentifier = "transcript-loading-older"
-        accessibilityLabel = "Loading older messages"
+        accessibilityLabel = String(localized: .Projects.chatLoadingOlder)
         accessibilityTraits = .updatesFrequently
     }
 

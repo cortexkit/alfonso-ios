@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 import Testing
 import UIKit
 @testable import Alfonso
@@ -19,7 +20,7 @@ struct ChatLinkTests {
         }
         let page = try #require(URL(string: "https://example.com/a"))
         #expect(try target("https://example.com/a") == .web(page))
-        #expect(try target("ask_1c9bc216") == .ask(requestID: "ask_1c9bc216"))
+        #expect(try target("ask_00000001") == .ask(requestID: "ask_00000001"))
         #expect(try target("ask_520d77cf068facba") == .ask(requestID: "ask_520d77cf068facba"))
         #expect(try target("art_12ab34cd") == .artifact(id: "art_12ab34cd"))
         #expect(try target("/Users/me/File.swift:12") == .file(path: "/Users/me/File.swift", line: 12))
@@ -29,7 +30,7 @@ struct ChatLinkTests {
         #expect(try target("/Users/me/a:b.txt") == .file(path: "/Users/me/a:b.txt", line: nil))
         #expect(try target("/Users/me/File.swift:0") == .file(path: "/Users/me/File.swift", line: nil))
         for other in [
-            "ask_12", "ask_XYZ12345", "art_12", "art_XYZ12345", "wi_43c49510", "File.swift:12", "/",
+            "ask_12", "ask_XYZ12345", "art_12", "art_XYZ12345", "wi_1234abcd", "File.swift:12", "/",
             "mailto:me@example.com", "file:///etc/hosts", "javascript:alert(1)", "tel:123",
         ] {
             #expect(try target(other) == .other, "\(other) was given somewhere to open")
@@ -43,10 +44,10 @@ struct ChatLinkTests {
     /// target, and nothing in it looks tappable.
     @Test func proseKeepsLinkTargetsAndCellsDont() throws {
         let prose = MarkdownAttributedText.make(
-            from: "See [the question](ask_1c9bc216) and [the docs](https://example.com).",
+            from: "See [the question](ask_00000001) and [the docs](https://example.com).",
             pointSize: 16, lineSpacing: 4)
         #expect(Self.links(in: prose).map(\.words) == ["the question", "the docs"])
-        #expect(Self.links(in: prose).map(\.target) == ["ask_1c9bc216", "https://example.com"])
+        #expect(Self.links(in: prose).map(\.target) == ["ask_00000001", "https://example.com"])
 
         let cell = MarkdownAttributedText.inline(
             "[the docs](https://example.com)", font: .systemFont(ofSize: 14), lineSpacing: 0)
@@ -63,9 +64,9 @@ struct ChatLinkTests {
     @Test func onlyLinksThatOpenAreDrawnAsLinks() {
         let links = ChatLinks()
         links.openAsk = { _ in }
-        links.setWaitingAsks(["ask_1c9bc216"])
+        links.setWaitingAsks(["ask_00000001"])
         let text = MarkdownAttributedText.make(
-            from: "[waiting](ask_1c9bc216), [answered](ask_9999aaaa), [page](https://example.com), [file](/tmp/A.swift:3)",
+            from: "[waiting](ask_00000001), [answered](ask_9999aaaa), [page](https://example.com), [file](/tmp/A.swift:3)",
             pointSize: 16, lineSpacing: 4)
 
         let shown = links.shown(text)
@@ -84,10 +85,10 @@ struct ChatLinkTests {
     /// No ask link opens until a screen that can show an ask says how.
     @Test func noAskOpensWithoutAWayToShowIt() {
         let links = ChatLinks()
-        links.setWaitingAsks(["ask_1c9bc216"])
-        #expect(!links.opens(.ask(requestID: "ask_1c9bc216")))
+        links.setWaitingAsks(["ask_00000001"])
+        #expect(!links.opens(.ask(requestID: "ask_00000001")))
         links.openAsk = { _ in }
-        #expect(links.opens(.ask(requestID: "ask_1c9bc216")))
+        #expect(links.opens(.ask(requestID: "ask_00000001")))
     }
 
     // MARK: Opening
@@ -97,14 +98,74 @@ struct ChatLinkTests {
         var opened: [String] = []
         links.openAsk = { opened.append("ask:\($0)") }
         links.openWeb = { opened.append("web:\($0.absoluteString)") }
-        links.setWaitingAsks(["ask_1c9bc216"])
+        links.setWaitingAsks(["ask_00000001"])
 
-        links.open(.ask(requestID: "ask_1c9bc216"))
-        links.open(.ask(requestID: "ask_9999aaaa"))
-        links.open(.web(try #require(URL(string: "https://example.com"))))
-        links.open(.other)
-        #expect(opened == ["ask:ask_1c9bc216", "web:https://example.com"])
+        links.open(.ask(requestID: "ask_00000001"), words: "the question")
+        links.open(.ask(requestID: "ask_9999aaaa"), words: "the question")
+        links.open(.web(try #require(URL(string: "https://example.com"))), words: "the page")
+        links.open(.other, words: "nothing")
+        #expect(opened == ["ask:ask_00000001", "web:https://example.com"])
     }
+
+    /// A Fonso writes a link's words itself, so they can name one site and lead to another.
+    @Test func aLinkWhoseWordsNameAnotherSiteAsksFirst() throws {
+        let links = ChatLinks()
+        var opened: [String] = [], asked: [LinkWords] = []
+        var answer: (() -> Void)?
+        links.openWeb = { opened.append($0.absoluteString) }
+        links.askAboutLink = { asked.append($0); answer = $2 }
+
+        let address = "https://tickets.elsewhere.example/login?next=%2Fferry"
+        links.open(.web(try #require(URL(string: address))), words: "example.com")
+        #expect(opened.isEmpty)
+        let link = try #require(asked.first)
+        #expect(link.says == "example.com" && link.leads == "tickets.elsewhere.example" && link.address == address)
+        answer?()
+        #expect(opened == [address])
+
+        for (words, address) in [("the times of this week", address), ("https://tickets.elsewhere.example/login", address),
+                                 ("example.com", "https://docs.example.com/times")] {
+            links.open(.web(try #require(URL(string: address))), words: words)
+        }
+        #expect(asked.count == 1 && opened.count == 4)
+    }
+
+    /// The sheet names both sites and the whole address, and only its own button opens the link.
+    @Test func theQuestionShowsWhereTheLinkLeads() async throws {
+        let long = "https://tickets.elsewhere.example/login?next=%2Fferry&session=" + String(repeating: "a1", count: 90)
+        for (name, words, address) in [("link-asks", "example.com", "https://tickets.elsewhere.example/login?next=%2Fferry"),
+                                       ("link-asks-long", "https://example.com/times", long)] {
+            let target = try #require(URL(string: address))
+            let link = try #require(LinkWords.misled(words, address: target))
+            var opened = 0
+            let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+            let window = UIWindow(windowScene: scene)
+            defer { window.isHidden = true }
+            let below = UIViewController()
+            window.rootViewController = below
+            window.makeKeyAndVisible()
+            let sheet = PageConfirmationController(.misled(link)) { opened += 1 }
+            sheet.present(from: below, animated: false)
+            try #require(await WatchTestSupport.eventually { sheet.view.window != nil && sheet.view.bounds.height > 0 })
+            try #require(await WatchTestSupport.stands(window))
+            let texts = UIKitComparison.visibleTexts(in: sheet.view)
+            #expect(texts.contains("Open this link?") && texts.contains(address))
+            #expect(texts.contains("This link says example.com, but it leads to tickets.elsewhere.example."))
+            if let folder = try TestRenders.folder("links") {
+                try UIKitComparison.capture(window).png.write(to: folder.appendingPathComponent("\(name).png"))
+            }
+            let buttons = descendants(of: sheet.view).compactMap { $0 as? UIControl }
+            let open = try #require(buttons.first { $0.accessibilityLabel == "Open tickets.elsewhere.example" })
+            let cancel = try #require(buttons.first { $0.accessibilityLabel == "Cancel" })
+            #expect(open.frame.maxY <= cancel.frame.minY && open.bounds.width == cancel.bounds.width)
+            #expect(opened == 0)
+            open.sendActions(for: .primaryActionTriggered)
+            open.sendActions(for: .touchUpInside)
+            #expect(opened == 1)
+        }
+    }
+
+    private func descendants(of view: UIView) -> [UIView] { [view] + view.subviews.flatMap(descendants) }
 
     // MARK: The text view
 
@@ -114,11 +175,11 @@ struct ChatLinkTests {
         let links = ChatLinks()
         links.openAsk = { _ in }
         let view = SelectableMarkdownTextView(links: links)
-        view.setMarkdown("Answer [this one](ask_1c9bc216).", pointSize: 16, lineSpacing: 4, blockSpacing: 8)
+        view.setMarkdown("Answer [this one](ask_00000001).", pointSize: 16, lineSpacing: 4, blockSpacing: 8)
         #expect(view.chipRanges.isEmpty)
         #expect(Self.links(in: view.attributedText).isEmpty)
 
-        links.setWaitingAsks(["ask_1c9bc216"])
+        links.setWaitingAsks(["ask_00000001"])
         #expect(view.chipRanges.map { (view.attributedText.string as NSString).substring(with: $0) } == ["this one"])
         #expect(Self.links(in: view.attributedText).map(\.words) == ["this one"])
 
@@ -141,10 +202,10 @@ struct ChatLinkTests {
         window.isHidden = false
         defer { window.isHidden = true }
         view.frame = CGRect(x: 0, y: 0, width: 300, height: 60)
-        view.setMarkdown("Answer [this one](ask_1c9bc216).", pointSize: 16, lineSpacing: 4, blockSpacing: 8)
+        view.setMarkdown("Answer [this one](ask_00000001).", pointSize: 16, lineSpacing: 4, blockSpacing: 8)
         view.layoutIfNeeded()
 
-        links.setWaitingAsks(["ask_1c9bc216"])
+        links.setWaitingAsks(["ask_00000001"])
         view.layoutIfNeeded()
         #expect(view.chipLayer.path != nil, "no chip was drawn")
         // A layer animates a change only once it has been committed to the
@@ -159,7 +220,7 @@ struct ChatLinkTests {
                 "the chip faded to dark: \(view.chipLayer.animationKeys() ?? [])")
 
         view.setMarkdown(
-            "Please would you answer [this one](ask_1c9bc216).", pointSize: 16, lineSpacing: 4, blockSpacing: 8)
+            "Please would you answer [this one](ask_00000001).", pointSize: 16, lineSpacing: 4, blockSpacing: 8)
         view.layoutIfNeeded()
         #expect(view.chipLayer.animationKeys() == nil,
                 "the chip slid to its new place: \(view.chipLayer.animationKeys() ?? [])")
@@ -171,8 +232,8 @@ struct ChatLinkTests {
     @Test func linkedTextMeasuresAsItWasSized() {
         let links = ChatLinks()
         links.openAsk = { _ in }
-        links.setWaitingAsks(["ask_1c9bc216"])
-        let markdown = "A line long enough to wrap, with [a waiting ask](ask_1c9bc216), "
+        links.setWaitingAsks(["ask_00000001"])
+        let markdown = "A line long enough to wrap, with [a waiting ask](ask_00000001), "
             + "[a page](https://example.com) and more words after them to wrap again."
         let view = SelectableMarkdownTextView(links: links)
         view.setMarkdown(markdown, pointSize: 16, lineSpacing: 4, blockSpacing: 8)
@@ -205,7 +266,7 @@ struct ChatLinkTests {
         func viewWired(_ source: String) -> Bool {
             source.contains("primaryActionFor textItem: UITextItem")
                 && source.contains("guard links.opens(target, scope: linkScope) else { return nil }")
-                && source.contains("return UIAction { _ in links.open(target, scope: scope, source: source) }")
+                && source.contains("return UIAction { _ in links.open(target, words: words, scope: scope, source: source) }")
                 && source.contains("linkTextAttributes = [:]")
                 && source.contains("delegate = self")
         }
@@ -216,7 +277,7 @@ struct ChatLinkTests {
         let goodView = """
             primaryActionFor textItem: UITextItem
             guard links.opens(target, scope: linkScope) else { return nil }
-            return UIAction { _ in links.open(target, scope: scope, source: source) }
+            return UIAction { _ in links.open(target, words: words, scope: scope, source: source) }
             linkTextAttributes = [:]
             delegate = self
             """

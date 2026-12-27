@@ -396,7 +396,7 @@ final class TranscriptRowView: UIView {
         switch entry {
         case let .message(turn, part):
             guard turn.createdAtMs != nil, turn.richUi == nil, !part.text.isEmpty,
-                  part.media.isEmpty, part.verifiedQuote == nil, part.askID == nil else { return nil }
+                  part.media.isEmpty, part.verifiedQuote == nil else { return nil }
             return .prose
         case let .turn(message):
             if message.handOff { return nil }
@@ -1010,14 +1010,6 @@ final class TranscriptRowView: UIView {
     }
 
     private func addSpokenMessage(_ part: TranscriptSpokenMessage, messageID: String?, entryID: String, rich: RichReplyPrepared?) {
-        if let ask = part.askID {
-            let engine = linkScope?.transcriptAskEngine
-            let line = TranscriptOnAskLine(askID: ask, open: linkScope?.openTranscriptAsk)
-            line.observe({ [weak engine] in engine?.liveRecord(for: ask)?.question }, fetch: { [weak engine] in
-                await engine?.resolveTranscriptAsk(ask)
-            })
-            addWidthMeasured(line) { _ in TranscriptOnAskLine.height }
-        }
         if let reply = part.verifiedQuote, let quote = reply.quote {
             addWidthMeasured(TranscriptSpokenQuoteView(reply: reply) { [weak self] messageID in
                 self?.linkScope?.scrollToQuotedMessage?(messageID)
@@ -1069,7 +1061,7 @@ final class TranscriptRowView: UIView {
                     if let diff = item.diff, let artifact = item.artifact {
                         self?.linkScope?.openSpokenDiff?(diff, artifact)
                     } else if let url = item.webURL {
-                        ChatLinks.shared.open(.web(url))
+                        ChatLinks.shared.open(.web(url), words: item.chip?.title ?? "", source: button)
                     } else if let artifact = item.artifact, let scope = self?.linkScope {
                         Task { _ = await scope.confirmAndOpen(.artifact(id: artifact), from: button) }
                     }
@@ -1189,7 +1181,7 @@ final class TranscriptRowView: UIView {
             // here. The condition matches the row's measurement exactly, so the
             // pill is never drawn in space the row did not reserve.
             stack.addArrangedSubview(filePill(
-                "Sent a file", systemImage: "paperclip", accent: true))
+                String(localized: .Projects.chatSentFile), systemImage: "paperclip", accent: true))
         }
 
         // Tool activity, flowing across the line and wrapping. The render filter
@@ -1226,7 +1218,7 @@ final class TranscriptRowView: UIView {
                 button.isAccessibilityElement = true
                 button.accessibilityLabel = sentence
                 button.accessibilityTraits = .button
-                button.accessibilityHint = "Shows the provider's message"
+                button.accessibilityHint = String(localized: .Projects.chatProviderHint)
                 button.accessibilityIdentifier = "transcript-reply-error"
                 caption.isAccessibilityElement = false
                 caption.translatesAutoresizingMaskIntoConstraints = false
@@ -1496,7 +1488,7 @@ final class TranscriptRowView: UIView {
                 AttachmentMediaOverlays.addVideoChrome(duration: video.durationLabel, to: imageView)
             }
             control.isEnabled = slot.source != nil || slot.video?.canOpen == true
-            control.accessibilityHint = control.isEnabled ? "Opens full screen" : nil
+            control.accessibilityHint = control.isEnabled ? String(localized: .Projects.chatMediaHint) : nil
             if let attachmentIndex = slot.sentAttachmentIndex {
                 attachmentProgressViews[attachmentIndex] = { [weak control] in control?.applyProgress($0) }
             }
@@ -1593,11 +1585,11 @@ final class TranscriptRowView: UIView {
     /// A held place says so, because "image attachment" over an empty rectangle
     /// describes something the reader cannot yet reach.
     static func previewLabel(index: Int, count: Int, loaded: Bool) -> String {
-        let subject = loaded ? "Image attachment" : "Image attachment, loading"
+        let subject = loaded ? String(localized: .Projects.chatImage) : String(localized: .Projects.chatImageLoading)
         guard count > 1 else { return subject }
         return loaded
-            ? "Image attachment \(index + 1) of \(count)"
-            : "Image attachment \(index + 1) of \(count), loading"
+            ? String(localized: .Projects.chatImageOf(number: index + 1, count: count))
+            : String(localized: .Projects.chatImageOfLoading(number: index + 1, count: count))
     }
 
     /// A file's name in its pill: caption words, an icon, and the pill's
@@ -1728,7 +1720,6 @@ final class TranscriptRowView: UIView {
         case .fold(let row):
             heights.append(ChatFoldLineView.height(for: row, width: contentWidth, size: runOutcomeSize))
         case let .message(_, part):
-            if part.askID != nil { heights.append(TranscriptOnAskLine.height) }
             if let quote = part.verifiedQuote?.quote {
                 heights.append(TranscriptSpokenQuoteView.height(for: quote, width: replyWidth))
             }
@@ -1938,7 +1929,7 @@ final class TranscriptRowView: UIView {
             case .served(let file): file.displayName
             case .spoken(_, let item): item.videoName
             }
-            return ["Video", durationLabel, name].compactMap { $0 }.joined(separator: ", ")
+            return [String(localized: .Projects.docVideo), durationLabel, name].compactMap { $0 }.joined(separator: ", ")
         }
 
         var canOpen: Bool {
@@ -2234,9 +2225,9 @@ final class TranscriptRowView: UIView {
         if file.isStoredPart {
             let kind: String?
             switch file.mime {
-            case let mime? where mime.hasPrefix("image/"): kind = "Photo"
-            case let mime? where mime.hasPrefix("video/"): kind = "Video"
-            case let mime? where mime.hasPrefix("audio/"): kind = "Audio"
+            case let mime? where mime.hasPrefix("image/"): kind = String(localized: .Projects.filePhoto)
+            case let mime? where mime.hasPrefix("video/"): kind = String(localized: .Projects.docVideo)
+            case let mime? where mime.hasPrefix("audio/"): kind = String(localized: .Projects.fileAudio)
             case "application/pdf": kind = "PDF"
             case let mime?: kind = mime
             default: kind = nil
@@ -2244,7 +2235,7 @@ final class TranscriptRowView: UIView {
             let name = file.filename.flatMap { $0.isEmpty ? nil : file.displayName }
             let size = file.byteCount.map { ByteCountFormatter.string(fromByteCount: Int64($0), countStyle: .file) }
             let fields = [name, kind, size].compactMap { $0 }
-            return fields.isEmpty ? "File" : fields.joined(separator: " · ")
+            return fields.isEmpty ? String(localized: .Projects.fileUnnamed) : fields.joined(separator: " · ")
         }
         guard let byteCount = file.byteCount, byteCount > 0 else { return file.displayName }
         let size = ByteCountFormatter.string(fromByteCount: Int64(byteCount), countStyle: .file)
@@ -2281,13 +2272,13 @@ final class TranscriptRowView: UIView {
     ) -> String {
         let time = date.formatted(date: .omitted, time: .shortened)
         if calendar.isDate(date, inSameDayAs: now) {
-            return "Sent \(time)"
+            return String(localized: .Projects.chatSentAt(time: time))
         }
         let days = calendar.dateComponents([.day], from: date, to: now).day ?? 0
         if days < 7 {
-            return "Sent \(date.formatted(.dateTime.weekday(.abbreviated))) \(time)"
+            return String(localized: .Projects.chatSentAt(time: "\(date.formatted(.dateTime.weekday(.abbreviated))) \(time)"))
         }
-        return "Sent \(date.formatted(.dateTime.day().month(.abbreviated))) \(time)"
+        return String(localized: .Projects.chatSentAt(time: "\(date.formatted(.dateTime.day().month(.abbreviated))) \(time)"))
     }
 }
 
@@ -2586,7 +2577,7 @@ final class ChatFoldLineView: UIControl, ChatPooledLine {
             : Self.drawsMarkdown(row) ? Self.thinkingWords(row.title, font: Self.title(for: row).0).string : row.title
         let words = ([title] + row.details + [row.output ?? ""]).filter { !$0.isEmpty }.joined(separator: ", ")
         let mark = isDropped ? Self.droppedWords(details?.droppedSize, showsSize: row.facts?.showsTokens == true) : ""
-        let label = row.style == .reasoning ? ["Thinking", mark, words]
+        let label = row.style == .reasoning ? [String(localized: .Projects.chatThinking), mark, words]
             .filter { !$0.isEmpty }.joined(separator: ", ") : words
         if accessibilityLabel != label { accessibilityLabel = label }
         placedFor = nil
@@ -2602,9 +2593,9 @@ final class ChatFoldLineView: UIControl, ChatPooledLine {
 
     static func droppedWords(_ size: ToolContextDetails.DroppedSize?, showsSize: Bool) -> String {
         switch showsSize ? size : nil {
-        case .tokens(let tokens)?: "dropped \u{b7} \(ChatFold.thousands(UInt64(max(0, tokens)))) tok"
-        case .bytes(let bytes)?: "dropped \u{b7} " + ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
-        case nil: "dropped"
+        case .tokens(let tokens)?: String(localized: .Projects.chatRowDroppedTokens(count: ChatFold.thousands(UInt64(max(0, tokens)))))
+        case .bytes(let bytes)?: String(localized: .Projects.chatRowDroppedSize(size: ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)))
+        case nil: String(localized: .Projects.chatRowDropped)
         }
     }
 

@@ -1,8 +1,8 @@
 import Foundation
 
 enum PhoneOperationsCopy {
-    static let row = "What this phone may use"
-    static let footer = "To change what this phone may use, open Computers on the desktop app."
+    static let row = String(localized: .DeviceAccess.reachTitle)
+    static let footer = String(localized: .DeviceAccess.reachChangeOnDesktop)
 
     struct Text: Equatable, Hashable {
         let value: String
@@ -11,10 +11,15 @@ enum PhoneOperationsCopy {
 
         init(_ value: String) { self.value = value }
 
-        init(code: String, prefix: String = "", suffix: String = "") {
-            value = prefix + code + suffix
+        /// `sentence` puts the code into its words.
+        init(code: String, in sentence: (String) -> String = { $0 }) {
+            // A mark finds the code, whose letters may also stand elsewhere in the sentence.
+            let mark = "\u{E000}"
+            let marked = sentence(mark + code) as NSString
+            let start = marked.range(of: mark, options: .literal)
+            value = marked.replacingCharacters(in: start, with: "")
             self.code = code
-            codeStart = prefix.utf16.count
+            codeStart = start.location
         }
     }
 
@@ -26,18 +31,18 @@ enum PhoneOperationsCopy {
 
     static func summary(_ answer: PhoneOperations?) -> String? {
         guard let count = answer?.modules.count else { return nil }
-        return count == 1 ? "1 module" : "\(count) modules"
+        return String(localized: .DeviceAccess.reachModules(count: count))
     }
 
-    static func answerStatus(failed: Bool, checkedAt: Date?, computer: String) -> String? {
+    static func answerStatus(failed: Bool, checkedAt: Date?, computer: String?) -> String? {
         guard failed else { return nil }
-        guard let checkedAt else { return "\(computer) isn't answering" }
-        return "Not checked since \(checkedAt.formatted(date: .omitted, time: .shortened))"
+        guard let checkedAt else { return String(localized: .DeviceAccess.bellComputerSilent(computer: computer)) }
+        return String(localized: .DeviceAccess.permNotSince(time: checkedAt.formatted(date: .omitted, time: .shortened)))
     }
 
     static func module(_ module: PhoneOperations.Module) -> Row {
         let status = module.viewOnly && (module.state == "on" || module.state == "mixed")
-            ? "View only" : aggregateStatus(module.state)
+            ? String(localized: .DeviceAccess.reachView) : aggregateStatus(module.state)
         return Row(title: Text(module.displayName), status: status)
     }
 
@@ -47,9 +52,9 @@ enum PhoneOperationsCopy {
 
     private static func aggregateStatus(_ state: String) -> String? {
         switch state {
-        case "on": "All on"
-        case "mixed": "Some on"
-        case "off": "Off"
+        case "on": String(localized: .DeviceAccess.reachAll)
+        case "mixed": String(localized: .DeviceAccess.reachSome)
+        case "off": String(localized: .DeviceAccess.reachOff)
         default: nil
         }
     }
@@ -78,8 +83,8 @@ enum PhoneOperationsCopy {
             let title = operation.title.map { Text($0) } ?? Text(code: operation.name)
             let detail = operation.description.map { Text($0) }
             return switch operation.state {
-            case "on": Row(title: title, detail: detail, status: "On")
-            case "off": Row(title: title, detail: detail, status: "Off")
+            case "on": Row(title: title, detail: detail, status: String(localized: .DeviceAccess.reachOn))
+            case "off": Row(title: title, detail: detail, status: String(localized: .DeviceAccess.reachOff))
             case "unavailable": Row(title: title, detail: unavailable(operation, in: module))
             default: Row(title: title, detail: detail)
             }
@@ -101,16 +106,19 @@ enum PhoneOperationsCopy {
                     }
                     if seen.insert(name.value).inserted { names.append(name) }
                 }
-                guard let first = names.first else { return Text("Not available") }
-                let suffix = names.count > 1 ? " and \(names.count - 1) more" : ""
-                if let code = first.code { return Text(code: code, prefix: "Not available: needs ", suffix: suffix) }
-                return Text("Not available: needs \(first.value)\(suffix)")
+                guard let first = names.first else { return Text(String(localized: .DeviceAccess.reachNotAvailable)) }
+                func needs(_ name: String) -> String {
+                    names.count > 1 ? String(localized: .DeviceAccess.reachLacksMore(name: name, count: names.count - 1))
+                        : String(localized: .DeviceAccess.reachLacks(name: name))
+                }
+                if let code = first.code { return Text(code: code, in: needs) }
+                return Text(needs(first.value))
             case "module_not_running":
-                return Text("Not available: \(module.displayName) isn't running")
+                return Text(String(localized: .DeviceAccess.reachModuleStopped(name: module.displayName)))
             case "release_build_required":
-                return Text("Only in the release version of the app")
+                return Text(String(localized: .DeviceAccess.reachRelease))
             default:
-                return Text("Not available")
+                return Text(String(localized: .DeviceAccess.reachNotAvailable))
             }
         }
     }

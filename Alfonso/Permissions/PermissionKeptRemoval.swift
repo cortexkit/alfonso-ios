@@ -96,7 +96,7 @@ enum PermissionKeptRemoval: Codable, Equatable, Sendable {
                   let wireState = entry["state"] as? String, !wireState.isEmpty else { return nil }
             let name = (entry["name"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             let safe = !name.isEmpty && !name.unicodeScalars.contains { CharacterSet.controlCharacters.contains($0) }
-            result.append(Computer(machineID: id, name: safe ? name : "Computer", state: state(wireState),
+            result.append(Computer(machineID: id, name: safe ? name : String(localized: .Permissions.permUnnamedComputer), state: state(wireState),
                                    isThis: (entry["thisComputer"] as? NSNumber).map { CFGetTypeID($0) == CFBooleanGetTypeID() && $0.boolValue } ?? false))
         }
         return result

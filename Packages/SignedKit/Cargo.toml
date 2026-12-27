@@ -11,8 +11,11 @@ publish = false
 
 [workspace.dependencies]
 # The rules that the Alfonso apps share. One commit for every crate from there; Cargo.lock pins what they build on.
-phone-signed = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "5b5aee0241b1f89e0c0f5f390e10bf6b207d434f" }
-phone-signed-fakes = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "5b5aee0241b1f89e0c0f5f390e10bf6b207d434f" }
+link-words = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261" }
+phone-approval = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261" }
+phone-signed = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261" }
+phone-signed-fakes = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261" }
+service-answers = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261" }
 serde = { version = "1", features = ["derive"] }
 # With the order of an object's members kept, as the shared rules are tested: answers are written out in that order.
 serde_json = { version = "1", features = ["preserve_order"] }

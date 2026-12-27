@@ -1,24 +1,25 @@
 import UIKit
 
 enum ProfileCopy {
-    static let notSet = "Not set"
-    static let saving = "Saving…"
-    static let offline = "You can change these when a paired computer answers."
+    static let notSet = String(localized: .Personalization.projectNotSet)
+    static let saving = String(localized: .Personalization.connSaving)
+    static let offline = String(localized: .Personalization.profileLocked)
 
     static let rows: [(field: ProfileField, title: String, detail: String)] = [
-        (.name, "Your name", "Your full name, as your Fonsos write it."),
-        (.addressAs, "What Fonsos call you", "The name they use when they speak to you."),
-        (.pronouns, "Pronouns", "Used when a Fonso writes about you."),
-        (.computerSavviness, "How technical you are", "How much detail your Fonsos and the apps show you."),
-        (.verbosity, "Reply length", "How long your Fonsos' replies are."),
-        (.timeZone, "Time zone", "The zone your Fonsos use for your times and dates."),
-        (.expertise, "What you know", "What you know in each workspace or project, so explanations fit it."),
+        (.name, String(localized: .Personalization.profileName), String(localized: .Personalization.profileNameText)),
+        (.addressAs, String(localized: .Personalization.profileCalled), String(localized: .Personalization.profileCalledText)),
+        (.pronouns, String(localized: .Personalization.profilePronouns), String(localized: .Personalization.profilePronounsText)),
+        (.computerSavviness, String(localized: .Personalization.profileTechnical), String(localized: .Personalization.profileTechnicalText)),
+        (.verbosity, String(localized: .Personalization.profileLength), String(localized: .Personalization.profileLengthText)),
+        (.timeZone, String(localized: .Personalization.profileZone), String(localized: .Personalization.profileZoneText)),
+        (.expertise, String(localized: .Personalization.profileKnows), String(localized: .Personalization.expertiseText)),
     ]
 
     static func choices(_ field: ProfileField) -> [(String, ProfileValue)] {
         switch field {
-        case .computerSavviness: [("Everyday", .number(1)), ("Computer-savvy", .number(2)), ("Hacker", .number(3))]
-        case .verbosity: [("Concise", .text("concise")), ("Balanced", .text("balanced")), ("Detailed", .text("detailed"))]
+        case .computerSavviness: [(String(localized: .Personalization.profileEveryday), .number(1)), (String(localized: .Personalization.profileSavvy), .number(2)),
+                                  (String(localized: .Personalization.profileHacker), .number(3))]
+        case .verbosity: [(String(localized: .Personalization.profileConcise), .text("concise")), (String(localized: .Personalization.profileBalanced), .text("balanced")), (String(localized: .Personalization.profileDetailed), .text("detailed"))]
         default: []
         }
     }
@@ -34,8 +35,7 @@ enum ProfileCopy {
     static func expertiseCount(_ count: Int) -> String {
         switch count {
         case 0: notSet
-        case 1: "1 line"
-        default: "\(count) lines"
+        default: String(localized: .Personalization.expertiseLines(count: count))
         }
     }
 

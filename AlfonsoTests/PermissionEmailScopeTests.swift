@@ -20,7 +20,7 @@ enum EmailScopeRecordings {
     }
 
     static func inventory(_ reply: [String: Any]) throws -> (version: String, modules: [PermissionModuleReading]) {
-        guard case let .inventory(version, modules) = try PermissionsReplyParser.listReply(from: decode(reply)) else {
+        guard case let .inventory(version, modules, _) = try PermissionsReplyParser.listReply(from: decode(reply)) else {
             Issue.record("Expected an inventory, not an unchanged reply")
             throw MissingInventory()
         }
@@ -159,7 +159,7 @@ struct PermissionEmailScopeTests {
         let newList = try await newClient.permissionsListAll(includeEmailScope: true)
         #expect(oldList.version == "0b94850d97726d8ac9956df87c76983ad4ca13bed20e1d37fdc4aa720e1b161f")
         #expect(newList.version != oldList.version)
-        guard case let .inventory(_, oldModules) = oldList, case let .inventory(_, newModules) = newList else {
+        guard case let .inventory(_, oldModules, _) = oldList, case let .inventory(_, newModules, _) = newList else {
             Issue.record("Expected both reader projections")
             return
         }
@@ -355,7 +355,7 @@ struct PermissionEmailScopeTests {
         let reply = try #require(recording["reply"] as? [String: Any])
         let client = EmailScopeRecordingClient(body: try EmailScopeRecordings.decode(reply))
         let decoded = try await client.permissionsListAll(includeEmailScope: true)
-        guard case let .inventory(_, modules) = decoded else {
+        guard case let .inventory(_, modules, _) = decoded else {
             Issue.record("Expected the reply-only inventory")
             return
         }
@@ -504,7 +504,7 @@ struct PermissionEmailScopeTests {
         await model.reload()
         let request = try #require(await client.calls.first)
         #expect(request.method == "permissions.list_all" && Set(request.params.keys) == ["clientFeatures"])
-        #expect(request.params["clientFeatures"] as? [String] == ["email-scope", "email-scope-replies", "last-read-permissions", "incomplete-permissions"])
+        #expect(request.params["clientFeatures"] as? [String] == ["email-scope", "email-scope-replies", "last-read-permissions", "incomplete-permissions", PermissionsWentBack.feature])
         #expect(model.version == "fresh")
     }
 
@@ -546,7 +546,7 @@ struct PermissionEmailScopeTests {
         await model.revoke(stale)
         let calls = await client.calls
         try #require(calls.map(\.method) == ["permissions.list_all", "permissions.list_all"])
-        #expect(calls.allSatisfy { $0.params["clientFeatures"] as? [String] == ["email-scope", "email-scope-replies", "last-read-permissions", "incomplete-permissions"] })
+        #expect(calls.allSatisfy { $0.params["clientFeatures"] as? [String] == ["email-scope", "email-scope-replies", "last-read-permissions", "incomplete-permissions", PermissionsWentBack.feature] })
         #expect(calls[0].params["since_version"] == nil)
         #expect(calls[1].params["since_version"] as? String == "0524547dd3b94199c774b2292af0b2e1dad66a1f6dab905748397e0cd4103dd0")
         #expect(model.revokeNotices.contains(PermissionRuleRemovalCopy.changed))
@@ -877,6 +877,13 @@ struct PermissionEmailRemovalTests {
         model.sections.flatMap(\.grants).contains { $0.id == row.id }
     }
 
+    /// What the page's read, the check before a removal and the read after it ask for. The check looks for one row only, so it doesn't ask
+    /// whether the list is from an older day.
+    private static let asked: [[String]] = {
+        let row = ["email-scope", "email-scope-replies", "last-read-permissions", "incomplete-permissions"]
+        return [row + [PermissionsWentBack.feature], row, row + [PermissionsWentBack.feature]]
+    }()
+
     @Test(arguments: ["plexus", "cerebellum"], [true, false])
     func aFreshScopedPreflightSendsExactlyTheModuleAndID(module: String, scoped: Bool) async throws {
         let client = EmailRemovalClient(computerID: "home")
@@ -893,7 +900,7 @@ struct PermissionEmailRemovalTests {
         #expect(await client.writes == [.init(keys: ["module", "id"], module: module, id: row.grant.id)])
         let reads = await client.reads
         #expect(reads.count == 3)
-        #expect(reads.allSatisfy { $0.features == ["email-scope", "email-scope-replies", "last-read-permissions", "incomplete-permissions"] && $0.keys.isSubset(of: ["clientFeatures", "since_version"]) })
+        #expect(zip(reads, Self.asked).allSatisfy { $0.features == $1 && $0.keys.isSubset(of: ["clientFeatures", "since_version"]) })
         #expect(reads.count > 1 && reads[1].since == nil)
         #expect(!isListed(row, in: model))
         #expect(model.revokeNotices.isEmpty)
@@ -915,7 +922,7 @@ struct PermissionEmailRemovalTests {
 
         #expect(await client.writes.isEmpty)
         let reads = await client.reads
-        #expect(reads.count > 1 && reads[1].features == ["email-scope", "email-scope-replies", "last-read-permissions", "incomplete-permissions"] && reads[1].since == nil)
+        #expect(reads.count > 1 && reads[1].features == Self.asked[1] && reads[1].since == nil)
     }
 
     @Test(arguments: ["plexus", "cerebellum"])
@@ -1099,7 +1106,7 @@ struct PermissionEmailRemovalTests {
 
         #expect(await client.writes == [.init(keys: ["module", "id"], module: "plexus", id: "gmail-replies")])
         let reads = await client.reads
-        #expect(reads.count == 3 && reads.allSatisfy { $0.features == ["email-scope", "email-scope-replies", "last-read-permissions", "incomplete-permissions"] })
+        #expect(reads.map(\.features) == Self.asked)
         let pending = try self.row("plexus", id: "gmail-replies", in: model)
         let presentation = model.rowPresentation(pending, now: .now)
         #expect(presentation.revokePending && presentation.rulePendingLine == nil && !presentation.canRevoke)

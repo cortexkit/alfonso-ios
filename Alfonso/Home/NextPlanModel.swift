@@ -51,7 +51,8 @@ final class NextPlanModel {
     let agentID: String
     /// The waiting plan as the live fleet reports it; nil while none waits.
     private(set) var plan: AgentFleetPlan?
-    private(set) var name: String
+    /// Nil when the Fonso's name isn't known.
+    private(set) var name: String?
     /// Whether the fleet says the head is in a turn.
     private(set) var busy = false
     private(set) var read = Read.notRead
@@ -96,7 +97,7 @@ final class NextPlanModel {
 
     init(row: AgentFleetRow, client: any ManagementClient) {
         agentID = row.agentId
-        name = row.displayName ?? "This Fonso"
+        name = row.displayName
         plan = row.plan
         busy = row.activity == "busy"
         self.client = client
@@ -106,7 +107,7 @@ final class NextPlanModel {
     /// Takes the fleet's latest row for this Alfonso and, when it moved, the
     /// client of the computer now serving it.
     func update(row: AgentFleetRow, client newClient: (any ManagementClient)?) {
-        let nextName = row.displayName ?? "This Fonso"
+        let nextName = row.displayName
         if name != nextName { name = nextName }
         let nextBusy = row.activity == "busy"
         if busy != nextBusy { busy = nextBusy }

@@ -16,8 +16,13 @@ enum DeviceApprovalDrawing {
         MenuBox.text(text, font, color, width: width, lines: lines, header: header, bodyLeading: font == body)
     }
 
-    static func named(_ name: String, prefix: String = "Calls itself ", font: UIFont = body, width: CGFloat) -> MenuBox {
-        let complete = prefix + name
+    /// `sentence` puts the name into its words. When the whole takes more than two lines,
+    /// the end of the name is left out, and VoiceOver still reads all of it.
+    static func named(_ name: String,
+                      in sentence: (String) -> String = { String(localized: .DeviceApproval.callsItself(name: $0)) },
+                      font: UIFont = body, width: CGFloat) -> MenuBox {
+        let complete = sentence(name)
+        var shown = name
         let glyphs = Array(name)
         var display = complete
         let scale = max(1, UITraitCollection.current.displayScale)
@@ -27,12 +32,15 @@ enum DeviceApprovalDrawing {
             var high = glyphs.count
             while low < high {
                 let middle = (low + high + 1) / 2
-                let candidate = prefix + String(glyphs.prefix(middle)) + "…"
+                let candidate = sentence(String(glyphs.prefix(middle)) + "…")
                 if PaperText.size(candidate, font: font, width: width).height <= twoLines { low = middle }
                 else { high = middle - 1 }
             }
-            display = prefix + String(glyphs.prefix(low)) + "…"
+            shown = String(glyphs.prefix(low)) + "…"
+            display = sentence(shown)
         }
+        // The name may repeat a word of the sentence, which has the name at its end in English.
+        let emphasized = (display as NSString).range(of: shown, options: [.backwards, .literal])
         let original = text(display, font, PaperPalette.inkSoft, width: width, lines: 2)
         return MenuBox(size: original.size) {
             let label = original.make() as! UILabel
@@ -41,8 +49,9 @@ enum DeviceApprovalDrawing {
             let attributed = NSMutableAttributedString(string: display, attributes: [
                 .font: font, .foregroundColor: PaperPalette.inkSoft, .paragraphStyle: paragraph,
             ])
-            attributed.addAttribute(.foregroundColor, value: PaperPalette.ink,
-                                    range: NSRange(location: prefix.utf16.count, length: display.utf16.count - prefix.utf16.count))
+            if emphasized.location != NSNotFound {
+                attributed.addAttribute(.foregroundColor, value: PaperPalette.ink, range: emphasized)
+            }
             label.lineBreakMode = .byWordWrapping
             label.attributedText = attributed
             label.accessibilityLabel = complete
@@ -228,7 +237,7 @@ struct DeviceApprovalCardContent {
         if let name = presentation.deviceName { rows.append(Draw.named(name, width: w)) }
         if let summary = presentation.summary { rows.append(Draw.text(summary, width: w)) }
         if let code = presentation.code {
-            rows.append(.column([.section("CODE", width: w), Draw.code(code, font: Draw.codeFont, width: w)], gap: 2))
+            rows.append(.column([.section(String(localized: .DeviceApproval.codeHeading), width: w), Draw.code(code, font: Draw.codeFont, width: w)], gap: 2))
         }
         if !presentation.rows.isEmpty {
             let labelWidth = presentation.rows.map { Draw.text($0.label, Draw.meta, width: w).size.width }.max() ?? 0
@@ -430,7 +439,7 @@ extension DeviceApprovalDrawing {
             return icon.inset(top: (38 - icon.size.height) / 2, bottom: (38 - icon.size.height) / 2,
                               width: 38, centered: true)
                 .card(.init(radius: 19, fill: PaperPalette.card, border: .init(width: 0.75, color: PaperPalette.hairline), shadow: nil))
-                .action("Close", perform: close).make()
+                .action(String(localized: .DeviceApproval.verifyClose), perform: close).make()
         }
         let height = max(38, heading.size.height)
         return .positioned([(heading, CGPoint(x: 0, y: (height - heading.size.height) / 2)),
@@ -504,7 +513,7 @@ final class DeviceApprovalCodeCheckSheet: UIViewController {
         fieldCard.accessibilityElements = [codeField]
         codeField.font = DeviceApprovalDrawing.codeFont
         codeField.textColor = PaperPalette.ink
-        codeField.placeholder = "12-digit code"
+        codeField.placeholder = String(localized: .DeviceApproval.codePlaceholder)
         codeField.keyboardType = .numberPad
         codeField.textContentType = nil
         codeField.autocorrectionType = .no
@@ -734,7 +743,7 @@ final class DeviceApprovalOpeningSheet: UIViewController {
         if layoutWidth != w || category != sizeCategory {
             layoutWidth = w
             category = sizeCategory
-            let box = DeviceApprovalDrawing.header("Security request", font: PaperText.font(.headline, category: sizeCategory, weight: .semibold),
+            let box = DeviceApprovalDrawing.header(String(localized: .DeviceApproval.securityRequest), font: PaperText.font(.headline, category: sizeCategory, weight: .semibold),
                                                   width: w, close: close)
             heading.subviews.forEach { $0.removeFromSuperview() }
             let content = box.make()
@@ -874,7 +883,7 @@ final class RemoveThisPhoneRow: UIViewController {
         guard width > 0, layout != current else { return }
         current = layout
         viewsReconfigured += 1
-        let title = layout.outcome == .outcomeUnknown ? "Check again" : DeviceApprovalRemovePhonePresentation.rowTitle
+        let title = layout.outcome == .outcomeUnknown ? String(localized: .DeviceApproval.deviceCheckAgain) : DeviceApprovalRemovePhonePresentation.rowTitle
         let button: MenuBox = switch style {
         case .capsule: capsule(title, working: layout.working)
         case .settingsCard: settingsCard(title, working: layout.working)

@@ -240,10 +240,10 @@ struct AskPageTests {
         var websites: [URL] = []
         scope.openDocument = { document, _ in documents.append(document) }
         links.openWeb = { websites.append($0) }
-        for target in [file, line, missing, web] { links.open(target, scope: scope) }
+        for target in [file, line, missing, web] { links.open(target, words: "here", scope: scope) }
         prose.linkScope = nil
         #expect(ChatLinks.targets(in: prose.textStorage) == [web])
-        links.open(file, scope: prose.linkScope)
+        links.open(file, words: "here", scope: prose.linkScope)
         #expect(documents == [.file(path: "/work/notes.md", line: nil, size: 480), .file(path: "/work/notes.md", line: 12, size: 480)])
         #expect(websites == [webURL])
     }
@@ -327,6 +327,7 @@ struct AskPageTests {
 
             #expect(button.accessibilityActivate())
             try await settle()
+            _ = await WatchTestSupport.eventually { page.scroll.contentSize.height > originalHeight }
             let expanded = descendants(page.scroll)
             let expandedIDs = Set(expanded.map(ObjectIdentifier.init))
             #expect(original.allSatisfy { expandedIDs.contains(ObjectIdentifier($0)) }, "Opening replaced a mounted row")
@@ -337,6 +338,7 @@ struct AskPageTests {
             let openHeader = try #require(header())
             #expect(openHeader.accessibilityActivate())
             try await settle()
+            _ = await WatchTestSupport.eventually { page.scroll.contentSize.height == originalHeight }
             let collapsedIDs = Set(descendants(page.scroll).map(ObjectIdentifier.init))
             #expect(original.allSatisfy { collapsedIDs.contains(ObjectIdentifier($0)) }, "Closing replaced a mounted row")
             #expect(header() === button)

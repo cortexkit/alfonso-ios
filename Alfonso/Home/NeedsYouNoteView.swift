@@ -148,8 +148,8 @@ final class NeedsYouNoteView: UIControl {
             if content.item.parkMark != nil {
                 stake(AskParkMark.title, color: Ink.inkSoft)
             } else {
-                if content.item.isBlocking { stake("Blocking", color: Ink.brick) }
-                if content.item.isHardToUndo { stake("Hard to undo", color: Ink.amber) }
+                if content.item.isBlocking { stake(String(localized: .Home.bellBlocks), color: Ink.brick) }
+                if content.item.isHardToUndo { stake(String(localized: .Home.bellHardToUndo), color: Ink.amber) }
                 if let label = content.item.previewLabel { stake(label, color: Ink.inkSoft, fitting: true) }
             }
             column.addSubview(BellDrawing.symbol("arrow.right", font: .systemFont(ofSize: 11, weight: .bold),
@@ -191,8 +191,8 @@ final class NeedsYouNoteView: UIControl {
                 if let note = mark.listNote { labels.append(note) }
                 labels.append(AskParkMark.title)
             } else {
-                if content.item.isBlocking { labels.append("Blocking") }
-                if content.item.isHardToUndo { labels.append("Hard to undo") }
+                if content.item.isBlocking { labels.append(String(localized: .Home.bellBlocks)) }
+                if content.item.isHardToUndo { labels.append(String(localized: .Home.bellHardToUndo)) }
                 if let label = content.item.previewLabel { labels.append(label) }
             }
             if let age = content.age { labels.append(age) }

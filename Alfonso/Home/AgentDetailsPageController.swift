@@ -521,11 +521,11 @@ extension AgentDetailsPageController {
               presentedViewController == nil, let shell = source.shells.takePendingTask() else { return }
         let work = (source.details.running ?? []) + source.details.work
         let who: String = switch shell.holder.kind {
-        case "agent": source.row.displayName ?? "This Fonso"
+        case "agent": source.row.displayName ?? String(localized: .Home.shellByThisFonso)
         case "worker": ShellsWording.work(for: shell, in: work).map {
             "\(AgentHistoryPresentation.kindName($0.kind)) · \(AgentHistoryPresentation.title(of: $0))"
-        } ?? "A worker"
-        default: "Someone else"
+        } ?? String(localized: .Home.shellByWorker)
+        default: String(localized: .Home.chatSomeoneElse)
         }
         presentShell(shell, who: who)
     }

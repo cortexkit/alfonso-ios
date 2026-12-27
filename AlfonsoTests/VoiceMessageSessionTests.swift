@@ -536,10 +536,26 @@ struct VoiceRecordingStoreTests {
         now = now.addingTimeInterval(60 * 60)
         let recent = store.newRecording(fileExtension: "wav")
         try Data([2]).write(to: recent.url)
+        [old, recent].forEach(store.gotText)
         now = old.startedAt.addingTimeInterval(24 * 60 * 60 - 1)
         #expect(store.deleteExpired() == 0)
         now = old.startedAt.addingTimeInterval(24 * 60 * 60 + 1)
         #expect(store.deleteExpired() == 1)
         #expect(!old.exists && recent.exists)
+    }
+
+    /// Its age goes by the phone's clock, and somebody can set that forward while the text is still being made.
+    @Test func aRecordingThatWaitsForItsTextStaysWhateverTheClockSays() throws {
+        var now = Date(timeIntervalSince1970: 1_800_000_000)
+        let store = VoiceRecordingStore(
+            directory: FileManager.default.temporaryDirectory.appendingPathComponent("voice-store-\(UUID().uuidString)"),
+            now: { now })
+        let waiting = store.newRecording(fileExtension: "wav")
+        try Data([1]).write(to: waiting.url)
+        now = now.addingTimeInterval(3 * 24 * 60 * 60)
+        #expect(store.deleteExpired() == 0)
+        #expect(waiting.exists)
+        store.gotText(waiting)
+        #expect(store.deleteExpired() == 1)
     }
 }

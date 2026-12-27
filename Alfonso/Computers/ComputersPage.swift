@@ -119,9 +119,9 @@ private final class AddComputerSheetPage: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.title = "Add a computer"
+        navigationItem.title = String(localized: .Computers.addComputer)
         navigationItem.largeTitleDisplayMode = .never
-        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Done", primaryAction: UIAction { [weak self] _ in
+        navigationItem.rightBarButtonItem = UIBarButtonItem(title: String(localized: .Computers.doneCommand), primaryAction: UIAction { [weak self] _ in
             guard let self else { return }
             if let close { close() } else { dismiss(animated: true) }
         })
@@ -200,7 +200,7 @@ private final class AddComputerSheetPage: UITableViewController {
             sections.append(Section(rows: [.receipt(remote.unfinishedText), .check]))
         }
         sections += environment.pairingBatches.receipts.map { receipt in
-            Section(rows: [.receipt("\(VisibleCodes.display(receipt.name))'s answer didn't arrive."), .batchCheck(receipt)])
+            Section(rows: [.receipt(String(localized: .Computers.answerLost(computer: VisibleCodes.display(receipt.name)))), .batchCheck(receipt)])
         }
         #if DEBUG
         let canPair = isFixture || !environment.computerClients.isEmpty
@@ -216,7 +216,7 @@ private final class AddComputerSheetPage: UITableViewController {
             var rows = offered.map(Row.account)
             if accountComputers.readState == .failed { rows.append(.failure) }
             if !rows.isEmpty {
-                sections.append(Section(title: "On your account", rows: rows, footnote: "Computers on your account that this phone hasn't paired."))
+                sections.append(Section(title: String(localized: .Computers.onYourAccount), rows: rows, footnote: String(localized: .Computers.onYourAccountNote)))
             }
         }
         return sections
@@ -233,18 +233,18 @@ private final class AddComputerSheetPage: UITableViewController {
         let height: CGFloat
         switch row {
         case .scan:
-            let title = "Scan or paste a pairing code"
+            let title = String(localized: .Computers.scanRow)
             let symbol = "\u{2003}\u{2003}"
             let copy = legacyTrustText((category.isAccessibilityCategory ? symbol : "") + title,
                                        font: body, color: .label, width: width)
             height = copy.size.height + 32 - (category.isAccessibilityCategory ? 1.5 : 0)
         case let .account(computer):
             let name = legacyTrustText(computer.listName, font: body, color: .label, width: max(1, width - 22))
-            let status = legacyTrustText(computer.online ? "Online" : "Not online now", font: caption,
+            let status = legacyTrustText(computer.online ? String(localized: .Computers.accountOnline) : String(localized: .Computers.accountOffline), font: caption,
                                          color: .secondaryLabel, width: max(1, width - 22))
             height = name.size.height + status.size.height + 32
         case .failure:
-            let warning = legacyTrustText("Couldn't check your account for other computers.", font: caption,
+            let warning = legacyTrustText(String(localized: .Computers.accountNotRead), font: caption,
                                            color: .secondaryLabel, width: width)
             // The grouped list's single-line warning has less vertical padding at large accessibility sizes.
             let singleLine = warning.size.height <= caption.lineHeight + 1
@@ -311,31 +311,31 @@ private final class AddComputerSheetPage: UITableViewController {
         var config = UIListContentConfiguration.cell()
         switch row {
         case .scan:
-            config.text = "Scan or paste a pairing code"
+            config.text = String(localized: .Computers.scanRow)
             config.image = UIImage(systemName: "qrcode.viewfinder")
             config.textProperties.color = .tintColor
             config.imageProperties.tintColor = .tintColor
         case let .account(computer):
             let name = computer.listName
             config.text = name
-            let status = computer.online ? "Online" : "Not online now"
+            let status = computer.online ? String(localized: .Computers.accountOnline) : String(localized: .Computers.accountOffline)
             config.secondaryText = status
             config.secondaryTextProperties.font = .preferredFont(forTextStyle: .footnote)
             config.secondaryTextProperties.color = .secondaryLabel
             cell.accessoryType = .disclosureIndicator
             cell.accessibilityLabel = "\(name), \(status)"
         case .failure:
-            config.text = "Couldn't check your account for other computers."
+            config.text = String(localized: .Computers.accountNotRead)
             config.textProperties.font = .preferredFont(forTextStyle: .footnote)
             config.textProperties.color = .secondaryLabel
         case let .receipt(text): config.text = text
         case .check:
-            config.text = "Check again"
+            config.text = String(localized: .Computers.deviceCheckAgain)
             config.textProperties.color = .tintColor
         case let .batchCheck(receipt):
-            config.text = "Check again"
+            config.text = String(localized: .Computers.deviceCheckAgain)
             config.textProperties.color = .tintColor
-            cell.accessibilityLabel = "Check again, \(VisibleCodes.display(receipt.name))"
+            cell.accessibilityLabel = String(localized: .Computers.checkAgainFor(computer: VisibleCodes.display(receipt.name)))
         }
         config.textProperties.numberOfLines = 0
         config.secondaryTextProperties.numberOfLines = 0

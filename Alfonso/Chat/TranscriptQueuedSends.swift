@@ -27,12 +27,14 @@ struct TranscriptQueuedSend: Decodable, Equatable, Sendable {
             case restart = "runner_restart", vault = "credential_vault_unavailable", asleep = "agent_asleep"
             /// Chat Views holds the message as long as these three last.
             case restoring = "session_restoring", paused = "run_paused", locked = "key_unavailable"
+            /// The runner keeps the message until the Fonso's account has room, or until the person has signed in.
+            case accountLimit = "account_limit", signIn = "auth_required"
 
             /// Who can end the wait: the runner, the person, or either by its cause.
             fileprivate var parties: Set<String> {
                 switch self {
-                case .restart, .vault: ["runner"]
-                case .asleep, .locked: ["person"]
+                case .restart, .vault, .accountLimit: ["runner"]
+                case .asleep, .locked, .signIn: ["person"]
                 case .restoring, .paused: ["person", "runner"]
                 }
             }
@@ -44,24 +46,29 @@ struct TranscriptQueuedSend: Decodable, Equatable, Sendable {
         /// The runner's own reason for the wait, and the folder it names.
         let cause: String?
         let path: String?
+        private let awaits: TranscriptLastRun.Awaits?
 
         init(from decoder: Decoder) throws {
             let wait = try? TranscriptLastRun.Awaits(from: decoder)
             let named = wait?.reason.flatMap(Reason.init)
             reason = named?.parties.contains(wait?.party ?? "") == true ? named : nil
+            awaits = wait
             let fields = try? decoder.container(keyedBy: CodingKeys.self)
             cause = try? fields?.decodeIfPresent(String.self, forKey: .cause)
             path = try? fields?.decodeIfPresent(String.self, forKey: .path)
         }
 
         /// Nil for a wait that this app has no words for.
-        func sentence(agentName: String, computerName: String?) -> String? {
+        func sentence(agentName: String, computerName: String?, now: Date = Date()) -> String? {
             func goesOut(_ code: String) -> String { "Your message goes out when \(RunnerRefusal.end(of: code))." }
             switch reason {
             case .restart: return "The runner is restarting. Your message will start when it’s ready."
             case .vault:
                 return "The \(TranscriptQueuedSends.vault(of: computerName)) can’t be reached right now. Your message will start when it’s back."
             case .asleep: return "This waits until \(agentName) wakes up."
+            // A paused reply says the same: the runner is the one that waits.
+            case .accountLimit, .signIn:
+                return awaits.flatMap { TranscriptLastRun(state: "paused", awaits: $0).waitingText($0, now: now, computerName: computerName) }
             case .restoring:
                 return ChatRestoring(reason: cause, path: path).sentence(computerName: computerName) + " " + goesOut(ChatRestoring.code)
             case .paused: return RunnerRefusal.pause(cause, of: agentName) + " " + goesOut(RunnerRefusal.pausedCode)
@@ -74,7 +81,10 @@ struct TranscriptQueuedSend: Decodable, Equatable, Sendable {
 
     /// Why its runner refused it, where this app has words for that.
     fileprivate func refusal(computerName: String?) -> String? {
-        switch runnerCode {
+        // The runner's code is a general one here; only the cause says it.
+        if cause == SendProblem.switchedOffCause { return SendProblem.programOff(nil, computerName: computerName) }
+        if SpendingChanged.isTheReason(runnerCode: runnerCode, cause: cause) { return SpendingChanged.unsent }
+        return switch runnerCode {
         case ModelListProblem.code: ModelListProblem(cause: cause)?.unsent(computerName: computerName)
         case ChatRestoring.code: ChatRestoring(reason: cause).sentence(computerName: computerName)
         case ChatLoadProblem.notBackedUpCode: ChatLoadProblem.notBackedUp.sentence(computerName: computerName)

@@ -237,7 +237,7 @@ import Observation
     }
 
     var unconfirmedMessage: String {
-        "\(binding.computerName ?? "The computer") may already have the key. Check on that computer before adding another key."
+        String(localized: .Catalog.keyMayBeSavedThere(computer: binding.computerName))
     }
 
     @discardableResult

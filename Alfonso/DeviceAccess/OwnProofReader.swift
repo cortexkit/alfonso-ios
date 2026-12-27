@@ -61,22 +61,24 @@ extension ManagementClient {
 /// computer without a name is "The computer".
 enum UnconfirmedAppWords {
     /// In place of the computer's connection state.
-    static let state = "Hasn't confirmed this app"
+    static let state = String(localized: .DeviceAccess.appUnconfirmedState)
 
     static func title(_ computer: String?) -> String {
-        "\(computer ?? "The computer") hasn't confirmed this app yet"
+        String(localized: .DeviceAccess.computerUnconfirmed(computer: computer))
     }
 
-    static func sentence(_ computer: String?) -> String { title(computer) + "." }
+    static func sentence(_ computer: String?) -> String {
+        String(localized: .DeviceAccess.computerUnconfirmedSentence(computer: computer))
+    }
 
     /// The same about one or several computers.
     static func title(_ computers: [String?]) -> String {
-        computers.count == 1 ? title(computers[0]) : "\(computers.count) computers haven't confirmed this app yet"
+        computers.count == 1 ? title(computers[0]) : String(localized: .DeviceAccess.computersUnconfirmed(count: computers.count))
     }
 
-    /// `things` ("Your Fonsos") come by themselves once the computers have confirmed the app.
-    static func comeLater(_ things: String, from computers: [String?]) -> String {
-        "\(things) show here as soon as \(computers.count == 1 ? "it has" : "they have")."
+    /// The person's Fonsos show by themselves once the computers have confirmed the app.
+    static func fonsosComeLater(from computers: [String?]) -> String {
+        String(localized: .DeviceAccess.fonsosComeLater(count: computers.count))
     }
 }
 

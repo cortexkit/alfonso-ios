@@ -127,8 +127,8 @@ struct AskStakesWiringTests {
             .appendingPathComponent("Alfonso")
             .appendingPathComponent("Asks")
             .appendingPathComponent("AskDetailView.swift")
-        return try String(contentsOf: url, encoding: .utf8) + "\n" +
-            String(contentsOf: url.deletingLastPathComponent().appendingPathComponent("AskDetailContent.swift"), encoding: .utf8)
+        return try UserFacingCopyTests.sourceWithCatalogCopy(at: url) + "\n" +
+            UserFacingCopyTests.sourceWithCatalogCopy(at: url.deletingLastPathComponent().appendingPathComponent("AskDetailContent.swift"))
     }
 
     /// The scan must actually reach the file. A path that silently resolved

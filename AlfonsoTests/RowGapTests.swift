@@ -41,8 +41,8 @@ struct RowGapTests {
     @Test func aReminderTurnLeavesNoEmptyBand() {
         let (promised, drawn) = promisedVersusDrawn("""
             <system-reminder>
-            Work wi_fe29f6a2 finished (completed).
-            Review the delivery with work("show", id=wi_fe29f6a2)
+            Work wi_00000001 finished (completed).
+            Review the delivery with work("show", id=wi_00000001)
             </system-reminder>
             """)
 

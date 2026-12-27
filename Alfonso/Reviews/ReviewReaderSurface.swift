@@ -360,16 +360,16 @@ private extension ReviewReaderSurface {
 
     var retryFont: UIFont { PaperText.font(12, weight: .semibold, design: .rounded, monoDigits: true) }
 
-    func failedCopy(_ reason: String) -> String { "Couldn't check for earlier notes on this file. \(reason)" }
+    func failedCopy(_ reason: String) -> String { String(localized: .Reviews.notesNotChecked) + " " + reason }
 
     func literalNoticeWidth() -> CGFloat {
         func width(_ text: String, font: UIFont = reviewMetaFont) -> CGFloat {
             PaperText.size(text, font: font, width: .greatestFiniteMagnitude, wraps: false).width
         }
         switch model.phase {
-        case let .failed(reason): return width(failedCopy(reason)) + 8 + width("Try again", font: retryFont)
+        case let .failed(reason): return width(failedCopy(reason)) + 8 + width(String(localized: .Reviews.tryAgain), font: retryFont)
         case let .declined(reason): return width(reason)
-        case .unavailable: return width("Notes saved on this phone couldn't be read, so notes are off for now.")
+        case .unavailable: return width(String(localized: .Reviews.notesUnreadable))
         case .checking, .ready: return 0
         }
     }
@@ -379,8 +379,8 @@ private extension ReviewReaderSurface {
         case let .failed(reason):
             let message = ReviewRow.label(failedCopy(reason), font: reviewMetaFont, color: PaperPalette.inkSoft)
             let font = retryFont
-            let widthOfButton = PaperText.size("Try again", font: font, width: .greatestFiniteMagnitude).width
-            let retry = ReviewActionRow.inline("Try again", font: font) { [weak self] in self?.openReview() }
+            let widthOfButton = PaperText.size(String(localized: .Reviews.tryAgain), font: font, width: .greatestFiniteMagnitude).width
+            let retry = ReviewActionRow.inline(String(localized: .Reviews.tryAgain), font: font) { [weak self] in self?.openReview() }
             return ReviewRow { width, category in
                 max(message.measure(width - widthOfButton - 8, category), retry.measure(widthOfButton, category))
             } make: { width, category in
@@ -394,7 +394,7 @@ private extension ReviewReaderSurface {
                 return container
             }
         case .unavailable:
-            return .label("Notes saved on this phone couldn't be read, so notes are off for now.", font: reviewMetaFont, color: PaperPalette.inkSoft)
+            return .label(String(localized: .Reviews.notesUnreadable), font: reviewMetaFont, color: PaperPalette.inkSoft)
         case let .declined(reason):
             return .label(reason, font: reviewMetaFont, color: PaperPalette.inkSoft)
         case .checking, .ready:

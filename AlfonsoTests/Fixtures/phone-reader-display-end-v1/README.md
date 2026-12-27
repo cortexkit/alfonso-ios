@@ -26,3 +26,5 @@ ends in a row, as in notices 7 and 8, mean "these words are final" twice, never
 
 Each `.request.json` is what the app sent, and each `.timing.txt` records when. No
 file needed redaction. `SHA256SUMS` covers the recorded files exactly as received.
+
+The ids of the chats, workers and questions were replaced here by invented ones of the same length, so these files differ from the recording.

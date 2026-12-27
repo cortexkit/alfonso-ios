@@ -138,8 +138,8 @@ private final class RoomPostMenu: NSObject, UIContextMenuInteractionDelegate {
 
     init(agree: (() -> Void)?, copy: @escaping () -> Void) {
         var actions: [Action] = []
-        if let agree { actions.append(Action(title: "Agree", symbol: "hand.thumbsup", run: agree)) }
-        actions.append(Action(title: "Copy", symbol: "doc.on.doc", run: copy))
+        if let agree { actions.append(Action(title: String(localized: .Rooms.postMenuAgree), symbol: "hand.thumbsup", run: agree)) }
+        actions.append(Action(title: String(localized: .Rooms.postMenuCopy), symbol: "doc.on.doc", run: copy))
         self.actions = actions
     }
 

@@ -44,9 +44,9 @@ final class CatalogReviewChildPage: MenuScrollPage {
     override func viewDidLoad() {
         super.viewDidLoad()
         let heading = switch route {
-        case .details, .skill: "Details"
-        case .source: "Source code"
-        case .compare: "Compare files"
+        case .details, .skill: String(localized: .Catalog.pkgDetails)
+        case .source: String(localized: .Catalog.pkgSourceTitle)
+        case .compare: String(localized: .Catalog.pkgCompareTitle)
         }
         setBar(heading)
         scroll.rowGap = 12
@@ -139,8 +139,8 @@ final class CatalogReviewChildPage: MenuScrollPage {
             case .code(let text):
                 return [heading, content.section(flow.source.language, [content.listing(text)])]
             case .failure:
-                return [heading, content.warning("Couldn’t load this version’s source code."), retry(content)]
-            default: return [heading, layout.note("Loading source code…")]
+                return [heading, content.warning(String(localized: .Catalog.pkgFailSource)), retry(content)]
+            default: return [heading, layout.note(String(localized: .Catalog.pkgLoadingSource))]
             }
         case .compare(let row):
             let title = row.package == review.subject.package.name
@@ -152,8 +152,8 @@ final class CatalogReviewChildPage: MenuScrollPage {
                     self?.showsAllUsers = true
                     self?.refresh()
                 })
-            case .failure: return [heading, content.warning("Couldn’t compare these versions."), retry(content)]
-            default: return [heading, layout.note("Comparing files…")]
+            case .failure: return [heading, content.warning(String(localized: .Catalog.pkgFailCompare)), retry(content)]
+            default: return [heading, layout.note(String(localized: .Catalog.pkgLoadingCompare))]
             }
         }
     }
@@ -169,7 +169,7 @@ final class CatalogReviewChildPage: MenuScrollPage {
 
     private func retry(_ content: CatalogReviewContent) -> MenuBox {
         let displayed = displayID
-        return content.capsule("Try again", primary: true) { [weak self] in
+        return content.capsule(String(localized: .Catalog.tryAgain), primary: true) { [weak self] in
             guard let self, displayID == displayed, allowsContent, case .failure = body else { return }
             load()
         }

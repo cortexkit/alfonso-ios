@@ -7,52 +7,54 @@ struct RemotePairingMessage: Equatable {
     let text: String
     let action: Action
 
-    static let mismatch = Self(text: "Nothing was paired. The codes didn't match.", action: .back)
-    static let cancelled = Self(text: "The pairing was cancelled.", action: .tryAgain)
+    static let mismatch = Self(text: String(localized: .Pairing.codesDidNotMatch), action: .back)
+    static let cancelled = Self(text: String(localized: .Pairing.pairingCancelled), action: .tryAgain)
 
     static func stoppedWaiting(_ target: String, canCheck: Bool) -> Self {
         stoppedWaiting(target, action: canCheck ? .checkAgain : .back)
     }
 
     static func stoppedWaiting(_ target: String, action: Action) -> Self {
-        Self(text: "Stopped waiting for \(target). It may still have added this phone.", action: action)
+        Self(text: String(localized: .Pairing.stoppedWaiting(computer: target)), action: action)
     }
 
     static func notGranted(_ target: String?) -> Self {
-        let text = target.map { "\($0) didn't add this phone. It was declined, ran out of time, or was cancelled." }
-        return Self(text: text ?? "The computer didn't add this phone.", action: .tryAgain)
+        Self(text: String(localized: .Pairing.confirmDeclined(computer: target)), action: .tryAgain)
     }
 
     static func answerLost(_ target: String?) -> Self {
-        Self(text: "\(target ?? "The computer") didn't answer in time.", action: .checkAgain)
+        Self(text: String(localized: .Pairing.confirmNoReply(computer: target)), action: .checkAgain)
     }
 
-    static let allowCommand = "ck callosum remote-pair allow <that computer> --classes phone"
+    static let allowCommand = "ck callosum remote-pair allow \(String(localized: .Pairing.thatComputer)) --classes phone"
+
+    private static func notAllowed(_ target: String?) -> String {
+        guard let target else { return String(localized: .Pairing.confirmNotAllowedTheComputer(command: allowCommand)) }
+        return String(localized: .Pairing.confirmNotAllowed(computer: target, again: target, command: allowCommand))
+    }
 
     static func failure(_ error: FedRemotePairingError, target: String?) -> Self? {
-        let name = target ?? "The computer"
-        let location = target ?? "the computer"
-        return switch error {
+        switch error {
         case .refused(code: FedPushServiceRefusal.accountDeletionPending.rawValue):
             Self(text: AccountDeletionPresentation.joinRefused, action: .none)
         case .refused(code: "fed_not_allowed"):
-            Self(text: "\(name) doesn't let other computers add phones yet. On \(location), open Computers and turn on Add phones to this computer for the computer you're at, or run \(allowCommand) there. Use --classes phone,app if it should keep adding desktop apps too.", action: .none)
+            Self(text: notAllowed(target), action: .none)
         case .refused(code: "fed_class_not_allowed"):
-            Self(text: "\(name) doesn't accept phones.", action: .none)
+            Self(text: String(localized: .Pairing.computerNoPhones(computer: target)), action: .none)
         case .refused:
-            Self(text: "\(name) refused to add this phone.", action: .none)
+            Self(text: String(localized: .Pairing.confirmRefusedPhone(computer: target)), action: .none)
         case .cancelled:
             .cancelled
         case .unavailable:
-            Self(text: "Start Add a phone or app on another computer first, then try again. If you already did, check that \(location) is on and reachable.", action: .tryAgain)
+            Self(text: String(localized: .Pairing.confirmNotStarted(computer: target)), action: .tryAgain)
         case .storageUnavailable:
-            Self(text: "This phone couldn't save the pairing.", action: .tryAgain)
+            Self(text: String(localized: .Pairing.pairingNotSaved), action: .tryAgain)
         case .protocolViolation, .wrongClass, .wrongTargetKey, .invalidTarget, .matchRequired, .alreadyAnswered:
-            Self(text: "Pairing with \(location) failed. Nothing was saved.", action: .tryAgain)
+            Self(text: String(localized: .Pairing.pairingFailed(computer: target)), action: .tryAgain)
         case .statusUnavailable:
             nil
         case .noReceipt:
-            Self(text: "There's nothing left to check.", action: .back)
+            Self(text: String(localized: .Pairing.nothingToCheck), action: .back)
         }
     }
 }
@@ -144,32 +146,32 @@ final class RemotePairingScreen: MenuScrollPage {
         let boxes: [MenuBox]
         switch step {
         case let .connecting(target):
-            boxes = [card.progress("Connecting to \(target)…"), cancel(card)]
+            boxes = [card.progress(String(localized: .Pairing.pairingConnectingTo(computer: target))), cancel(card)]
         case let .compare(code, target, confirmer):
             let digits = MenuBox.text(code, PaperText.font(.largeTitle, category: category, weight: .semibold, design: .monospaced),
                 PaperPalette.ink, width: card.inner, alignment: .center).inset(top: 12, bottom: 12, width: card.inner, centered: true)
                 .card(.init(radius: 12, fill: PaperPalette.bubble, border: .init(width: 0, color: .clear), shadow: nil))
                 .combined(Self.spokenCode(code))
-            boxes = [card.title("Compare the codes", style: .title2, rounded: false), card.text("\(target) · confirmed on \(confirmer)", color: PaperPalette.inkSoft),
-                     digits, card.text("Check that \(confirmer) shows the same code, and confirm it there."),
-                     card.button("The codes match", .primary, fullWidth: true) { [weak model] in model?.confirm(true) },
-                     card.button("The codes don't match", .danger, fullWidth: true) { [weak model] in model?.confirm(false) }]
+            boxes = [card.title(String(localized: .Pairing.compareTitle), style: .title2, rounded: false), card.text(String(localized: .Pairing.compareBetween(target: target, confirmer: confirmer)), color: PaperPalette.inkSoft),
+                     digits, card.text(String(localized: .Pairing.compareText(confirmer: confirmer))),
+                     card.button(String(localized: .Pairing.compareYes), .primary, fullWidth: true) { [weak model] in model?.confirm(true) },
+                     card.button(String(localized: .Pairing.compareNo), .danger, fullWidth: true) { [weak model] in model?.confirm(false) }]
         case let .waiting(target, confirmer):
-            boxes = [card.progress("Waiting for \(target)…"), card.text("Confirm on \(confirmer) if you haven't.", color: PaperPalette.inkSoft), cancel(card)]
+            boxes = [card.progress(String(localized: .Pairing.pairingWaiting(computer: target))), card.text(String(localized: .Pairing.confirmThereToo(confirmer: confirmer)), color: PaperPalette.inkSoft), cancel(card)]
         case let .message(message):
             var rows = [card.markdown(message.text, commands: [RemotePairingMessage.allowCommand, "--classes phone,app"],
                                       codeFont: PaperText.font(.body, category: category, design: .monospaced),
                                       lineSpacing: category.isAccessibilityCategory ? 0.125 : nil)]
             switch message.action {
             case .back:
-                rows.append(card.button("Back", enabled: !model.isWorking) { [weak self] in self?.back() })
+                rows.append(card.button(String(localized: .Pairing.hireBack), enabled: !model.isWorking) { [weak self] in self?.back() })
             case .tryAgain:
-                rows.append(card.button("Try again", .primary, enabled: !model.isWorking) { [weak self] in
+                rows.append(card.button(String(localized: .Pairing.tryAgain), .primary, enabled: !model.isWorking) { [weak self] in
                     guard let self else { return }
                     if !model.retry() { back() }
                 })
             case .checkAgain:
-                let button = card.button("Check again", .primary, enabled: !model.isChecking) { [weak model] in model?.checkAgain() }
+                let button = card.button(String(localized: .Pairing.deviceCheckAgain), .primary, enabled: !model.isChecking) { [weak model] in model?.checkAgain() }
                 rows.append(model.isChecking ? .line([button, .spinner(category: category)], gap: 12) : button)
             case .none: break
             }
@@ -183,7 +185,7 @@ final class RemotePairingScreen: MenuScrollPage {
     }
 
     private func cancel(_ card: PairingTrustCard) -> MenuBox {
-        card.button("Cancel") { [weak model] in model?.cancel() }
+        card.button(String(localized: .Pairing.cancel)) { [weak model] in model?.cancel() }
     }
 
     static func spokenCode(_ code: String) -> String {
@@ -337,7 +339,7 @@ final class PairingCommandText: UIView {
     private func showCopied(_ copied: Bool) {
         button.setImage(UIImage(systemName: copied ? "checkmark" : "doc.on.doc",
             withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .semibold)), for: .normal)
-        button.accessibilityLabel = copied ? "Copied" : "Copy command"
+        button.accessibilityLabel = copied ? String(localized: .Pairing.commandCopied) : String(localized: .Pairing.copyCommand)
     }
 
     private func copyTapped() {

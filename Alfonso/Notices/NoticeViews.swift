@@ -30,10 +30,10 @@ struct NoticeCard {
     var quiet: Bool { !expanded && !unread }
     func age(_ milliseconds: Int64) -> String {
         let elapsed = max(0, Int(now.timeIntervalSince1970) - Int(milliseconds / 1_000))
-        if elapsed < 60 { return "Just now" }
-        if elapsed < 3600 { return "\(elapsed / 60) min ago" }
-        if elapsed < 86400 { return "\(elapsed / 3600) hr ago" }
-        return "\(elapsed / 86400) days ago"
+        if elapsed < 60 { return String(localized: .Notices.ageMoment) }
+        if elapsed < 3600 { return String(localized: .Notices.ageMinAgo(minutes: elapsed / 60)) }
+        if elapsed < 86400 { return String(localized: .Notices.ageHrAgo(n: elapsed / 3600)) }
+        return String(localized: .Notices.ageDaysAgo(n: elapsed / 86400))
     }
     static func excerpt(_ body: String) -> String {
         body.split(whereSeparator: \.isNewline).joined(separator: " ")
@@ -45,7 +45,10 @@ struct NoticeAttachmentPresentation {
     let attachment: UserNotice.Attachment
     var scope: ChatLinkScope? = nil
 
-    var title: String {
+    var title: String { knownTitle ?? String(localized: .Notices.noticeAttachment) }
+
+    /// Nil for a file without a name anyone can read.
+    private var knownTitle: String? {
         switch attachment.kind {
         case .url:
             if let title = attachment.title, !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return title }
@@ -53,11 +56,10 @@ struct NoticeAttachmentPresentation {
         case .artifactID:
             return readableTitle(attachment.title)
                 ?? target.flatMap { readableTitle(scope?.artifactTitle(for: $0)) }
-                ?? "Attachment"
         case .path:
             if let title = readableTitle(attachment.title) { return title }
             let path = ComputerPath(attachment.value)
-            return path.parts.isEmpty || [".", ".."].contains(path.name) ? "Attachment" : path.name
+            return path.parts.isEmpty || [".", ".."].contains(path.name) ? nil : path.name
         }
     }
 
@@ -82,9 +84,10 @@ struct NoticeAttachmentPresentation {
         return attachment.kind == .artifactID ? "paperclip" : "doc.text"
     }
 
-    var openFailure: String {
-        "\(title) couldn't be opened. It may have moved, or the computer isn't answering."
-    }
+    var openFailure: String { String(localized: .Notices.noticeFileNotOpened(title: knownTitle)) }
+
+    /// The start of a failure whose reason follows as another sentence.
+    var refusal: String { String(localized: .Notices.noticeFileRefused(title: knownTitle)) }
 
     func confirmAndOpen(in scope: ChatLinkScope) async -> Bool {
         guard attachment.kind != .url, let target else { return false }
@@ -103,9 +106,9 @@ struct NoticeAttachmentPresentation {
 
 enum NoticeMuteCopy {
     static func opened(_ notice: UserNotice, senderName: String) -> String {
-        guard notice.prefix != nil else { return "All notices from \(senderName)" }
-        guard let label = readable(notice.prefixLabel) else { return "Some notices from \(senderName)" }
-        return "From \(senderName) about \(label)"
+        guard notice.prefix != nil else { return String(localized: .Notices.noticesAllFrom(sender: senderName)) }
+        guard let label = readable(notice.prefixLabel) else { return String(localized: .Notices.noticesSomeFrom(sender: senderName)) }
+        return String(localized: .Notices.noticesLikeAbout(sender: senderName, label: label))
     }
 
     static func scope(_ scope: NoticeMuteScope, notice: UserNotice, senderName: String) -> String {
@@ -127,9 +130,9 @@ enum NoticeMuteCopy {
     }
 
     private static func category(prefix: String?, label: String?, senderName: String) -> String {
-        guard prefix != nil else { return "All notices from \(senderName)" }
-        guard let label = readable(label) else { return "Some notices from \(senderName)" }
-        return "Notices about \(label) from \(senderName)"
+        guard prefix != nil else { return String(localized: .Notices.noticesAllFrom(sender: senderName)) }
+        guard let label = readable(label) else { return String(localized: .Notices.noticesSomeFrom(sender: senderName)) }
+        return String(localized: .Notices.noticesAbout(label: label, sender: senderName))
     }
 
     private static func readable(_ label: String?) -> String? {

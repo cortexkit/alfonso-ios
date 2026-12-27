@@ -3,6 +3,8 @@ import UIKit
 /// One paired computer's status, alert preferences and removal action.
 final class ComputerScreen: MenuScrollPage {
     private struct Copy: Equatable {
+        /// Nil for a computer without a name.
+        let name: String?
         let title: String
         let state: ComputerStatus.State?
         let line: String
@@ -46,7 +48,7 @@ final class ComputerScreen: MenuScrollPage {
                      environment: AppEnvironment, navigator: ScreenNavigator, pairAgain: @escaping () -> Void) {
         let source = environment.computerClients.first { $0.computer.id == computerKey }
         let name = environment.computerDisplayNames.label(for: computerKey)
-            ?? model.computers.first { $0.key == computerKey }?.title ?? "The computer"
+            ?? model.computers.first { $0.key == computerKey }?.name
         let operations = PhoneOperationsVisit(computerName: name, client: source?.client)
         self.init(computerKey: computerKey, model: model, attention: attention,
                   readSnapshot: { await environment.computerClients.first {
@@ -56,7 +58,7 @@ final class ComputerScreen: MenuScrollPage {
                   remove: { await environment.removePairedComputer(key: computerKey) }, pairAgain: pairAgain, close: navigator.close,
                   operations: operations, openOperations: { navigator.open(.phoneOperations($0)) },
                   openFolders: { navigator.open(.folderApprovals($0)) },
-                  proof: OwnProofVisit(computerName: name, client: source?.client),
+                  proof: OwnProofVisit(computerName: name ?? String(localized: .Computers.theComputerFirst), client: source?.client),
                   makeQRPairing: { [environment] in
                       guard let client = environment.computerClients.first?.client else { return nil }
                       return QRPairingModel(dialer: environment.qrPairingDialer(),
@@ -149,8 +151,8 @@ final class ComputerScreen: MenuScrollPage {
 
     private var copy: Copy {
         let status = model.computers.first { $0.key == computerKey }
-        return Copy(title: status?.title ?? "The computer", state: status?.state,
-            line: status?.line(alertsOff: false, now: now) ?? "Checking…",
+        return Copy(name: status?.name, title: status?.title ?? String(localized: .Computers.theComputerFirst), state: status?.state,
+            line: status?.line(alertsOff: false, now: now) ?? String(localized: .Computers.foldersChecking),
             holdsFonsos: (status?.agentCount ?? 0) > 0, connection: ComputerConnectionPresentation.line(snapshot),
             hasNewIdentity: hasNewIdentity(),
             alertsOn: !attention.muted.contains(computerKey), canRemove: savedRemovalAvailable(),
@@ -176,39 +178,39 @@ final class ComputerScreen: MenuScrollPage {
         if let connection = copy.connection { status.append(text(connection)) }
         // Pairing again takes the computer's identity anew, without removing it first.
         if copy.hasNewIdentity, copy.state != .unpaired {
-            status.append(.text("The identity of \(copy.title) has changed since you paired it, so its alerts don't open on this phone. "
-                + "Remove it below, then pair it again.", detail, PaperPalette.brick, width: inside, bodyLeading: true))
+            status.append(.text(String(localized: .Computers.identityChanged(computer: copy.name)),
+                detail, PaperPalette.brick, width: inside, bodyLeading: true))
         }
         if case let .notAnswering(_, absence) = copy.state {
             if let why = ComputerAbsenceWords.explanation(absence, computer: copy.title) { status.append(text(why)) }
-            status.append(text("Its Fonsos show what it last sent."))
-            status.append(.capsule("Try again", font: PaperText.font(.footnote, category: category, weight: .semibold, design: .rounded),
+            status.append(text(String(localized: .Computers.bellComputerShowsLast)))
+            status.append(.capsule(String(localized: .Computers.tryAgain), font: PaperText.font(.footnote, category: category, weight: .semibold, design: .rounded),
                                    width: inside, compact: true) { [weak self] in self?.attention.onRetry?() })
             if absence == .closesUnanswered {
-                status.append(.capsule("Pair again", font: PaperText.font(.footnote, category: category, weight: .semibold, design: .rounded),
+                status.append(.capsule(String(localized: .Computers.pairAgain), font: PaperText.font(.footnote, category: category, weight: .semibold, design: .rounded),
                                        width: inside, compact: true) { [weak self] in self?.pairAgain() })
             }
         }
         // Its computer answers, so there is nothing to try again.
         if copy.state == .unconfirmed, copy.holdsFonsos {
-            status.append(text("Its Fonsos show what it last sent."))
+            status.append(text(String(localized: .Computers.bellComputerShowsLast)))
         }
         // Nor is there anything to try again with one that doesn't know this
         // phone any more: it closes every connection until they are paired.
         if copy.state == .unpaired {
-            status.append(text(EndedPairingWords.wayBack(copy.title)))
-            if copy.holdsFonsos { status.append(text("Its Fonsos show what it last sent.")) }
-            status.append(.capsule("Pair again", font: PaperText.font(.footnote, category: category, weight: .semibold, design: .rounded),
+            status.append(text(EndedPairingWords.wayBack(copy.name)))
+            if copy.holdsFonsos { status.append(text(String(localized: .Computers.bellComputerShowsLast))) }
+            status.append(.capsule(String(localized: .Computers.pairAgain), font: PaperText.font(.footnote, category: category, weight: .semibold, design: .rounded),
                                    width: inside, compact: true) { [weak self] in self?.pairAgain() })
         }
         let alerts = alertToggle(isOn: copy.alertsOn, font: headline, width: inside)
-        let explanation = text("When this is off, the bell never lists \(copy.title), even while it isn't answering.")
+        let explanation = text(String(localized: .Computers.computerAlertsText(name: copy.name)))
         let statusCard = card(status)
         let statusBlock = status.count == 1 ? statusCard.combined(copy.line) : statusCard
         var result = [statusBlock]
         let offersNothing = copy.state == .unconfirmed
         if appAttestSupported, offersNothing || copy.proofState == "none", copy.state != .unpaired {
-            result.append(proofCard(title: copy.title, offersNothing: offersNothing, category: category, font: headline, detailFont: detail, width: width))
+            result.append(proofCard(name: copy.name, offersNothing: offersNothing, category: category, font: headline, detailFont: detail, width: width))
         }
         result.append(card([alerts, explanation]))
         if let openFolders {
@@ -224,7 +226,7 @@ final class ComputerScreen: MenuScrollPage {
             result.append(PhoneOperationsListLayout.row(entry, width: width, category: category).card(style))
         }
         if copy.canRemove {
-            let label = "Remove from this phone"
+            let label = String(localized: .Computers.removeFromPhone)
             let remove = MenuBox.capsule(label, font: headline, width: inside, destructive: true, fullWidth: true) {}
             result.append(card([remove]).action(label) { [weak self] in
                 self?.confirmRemoval()
@@ -248,15 +250,15 @@ final class ComputerScreen: MenuScrollPage {
     /// phone until it has confirmed the app. When it's false, the phone was
     /// granted some operations by hand and lacks only the approvals that need
     /// the proof.
-    private func proofCard(title: String, offersNothing: Bool, category: UIContentSizeCategory, font: UIFont,
+    private func proofCard(name: String?, offersNothing: Bool, category: UIContentSizeCategory, font: UIFont,
                            detailFont: UIFont, width: CGFloat) -> MenuBox {
         let inside = width - 32
         let style = PaperSurface.Style.warm(radius: 18)
-        let headline = UnconfirmedAppWords.title(title)
+        let headline = UnconfirmedAppWords.title(name)
         let missing = offersNothing
-            ? "Until then, this phone gets nothing from it: no Fonsos, no chats, no questions."
-            : "Some approvals only count from a confirmed Alfonso app, such as running a command outside its sandbox."
-        let body = "\(missing) Open Alfonso on \(title) and choose Computers, then Check this phone again. Scan the code it shows."
+            ? String(localized: .Computers.proofMissingAll)
+            : String(localized: .Computers.proofMissingSome)
+        let body = missing + " " + String(localized: .Computers.proofHow(computer: name))
         let command = QRPairingModel.attestCommand(phoneFingerprint)
         let mono = PaperText.font(.footnote, category: category, design: .monospaced)
         let shown = PairingCommand.shown(command, font: mono, width: inside)
@@ -266,7 +268,7 @@ final class ComputerScreen: MenuScrollPage {
         let commandBox = MenuBox(size: CGSize(width: inside, height: height)) { [copyText] in
             ProofCommandButton(command: command, text: attributed, font: mono, copyText: copyText)
         }
-        let scan = MenuBox.capsule("Scan the code", font: font, width: inside, fullWidth: true) { [weak self] in
+        let scan = MenuBox.capsule(String(localized: .Computers.scanCodeButton), font: font, width: inside, fullWidth: true) { [weak self] in
             self?.openProofScanner()
         }
         var rows = [
@@ -275,11 +277,11 @@ final class ComputerScreen: MenuScrollPage {
             scan,
         ]
         if showsProofCommand {
-            rows.append(MenuBox.text("Without the Alfonso app, on a server for example, run this on \(title) instead:",
+            rows.append(MenuBox.text(String(localized: .Computers.proofWithoutApp(computer: name)),
                                      detailFont, PaperPalette.inkSoft, width: inside, bodyLeading: true))
             rows.append(commandBox)
         } else {
-            let question = "No Alfonso app on \(title)?"
+            let question = String(localized: .Computers.noAppQuestion(computer: name))
             rows.append(MenuBox.text(question, detailFont, PaperPalette.inkSoft, width: inside)
                 .inset(x: 0, top: 10, bottom: 6, width: inside).action(question) { [weak self] in
                 self?.showsProofCommand = true
@@ -298,7 +300,7 @@ final class ComputerScreen: MenuScrollPage {
     }
 
     private func alertToggle(isOn: Bool, font: UIFont, width: CGFloat) -> MenuBox {
-        let name = "Alert me when it isn't answering"
+        let name = String(localized: .Computers.computerAlerts)
         let title = MenuBox.text(name, font, PaperPalette.ink, width: width - 62)
         let height = max(28, title.size.height)
         return MenuBox(size: CGSize(width: width, height: height)) { [weak self] in
@@ -319,15 +321,15 @@ final class ComputerScreen: MenuScrollPage {
     func confirmRemoval(animated: Bool = true) {
         guard presentedViewController == nil, savedRemovalAvailable() else { return }
         let status = model.computers.first { $0.key == computerKey }
-        var message = "Its Fonsos, asks, approval cards and rooms leave this phone until you pair it again."
+        var message = String(localized: .Computers.removalLoses)
         // Removing happens on the phone alone. A computer that ended the
         // pairing itself has nothing left to forget.
         if status?.state != .unpaired {
-            let name = status?.name ?? "the computer"
-            message += " \(copy.title) still knows this phone and goes on sending it alerts. To stop that, unpair the phone on \(name), too."
+            message += " " + (status?.name.map { String(localized: .Computers.stillKnowsPhone(computer: $0, again: $0)) }
+                ?? String(localized: .Computers.stillKnowsPhoneTheComputer))
         }
-        let prompt = PaperConfirmationContent.Prompt(title: "Remove \(copy.title) from this phone?",
-            message: message, confirmTitle: "Remove", multilineTextSpacing: 1.8)
+        let prompt = PaperConfirmationContent.Prompt(title: String(localized: .Computers.removeComputerTitle(computer: status?.name)),
+            message: message, confirmTitle: String(localized: .Computers.memberRemove), multilineTextSpacing: 1.8)
         let confirmation = PaperConfirmationController(prompt, regularForm: Self.confirmationForm) { [weak self] in self?.remove() }
         confirmation.present(from: self, animated: animated)
     }
@@ -369,7 +371,7 @@ private final class ProofCommandButton: UIControl {
         isAccessibilityElement = true
         accessibilityTraits = [.button]
         accessibilityLabel = command
-        accessibilityHint = "Copies the command"
+        accessibilityHint = String(localized: .Computers.copiesCommandHint)
         addAction(UIAction { _ in
             copyText(command)
             Haptics.play(.light)

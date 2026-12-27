@@ -124,8 +124,6 @@ struct TranscriptSpokenMessage: Codable, Equatable, Sendable {
     let key: String?
     let done: Bool?
     let deliver: String?
-    /// The ask in whose thread the Fonso wrote these words. Nil for a message in the chat.
-    private(set) var askID: String?
     /// Number of tool parts served before this message, not its sparse part index.
     let precedingToolCount: Int
 
@@ -168,19 +166,6 @@ struct TranscriptSpokenMessage: Codable, Equatable, Sendable {
         } else {
             replyTo = nil
         }
-    }
-
-    /// Words that the Fonso wrote into the thread of an ask, for example its answer to a question there. They are a tool call, but
-    /// they are for the person, so they are drawn like a message. Nil for any other call, and when the words didn't come whole.
-    init?(onAsk call: [String: Any]) {
-        guard call["tool"] as? String == "ask", let input = call["input"] as? [String: Any], input["action"] as? String == "append",
-              let ask = input["id"] as? String, ask.hasPrefix("ask_"),
-              let text = input["text"] as? String, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-              (call["inputTruncatedFields"] as? [String])?.contains("text") != true
-        else { return nil }
-        self.init(wire: ["type": "message", "text": text, "callId": call["callId"], "callKey": call["callKey"]].compactMapValues { $0 },
-                  position: 0, precedingToolCount: 0)
-        askID = ask
     }
 
     static func decode(parts: [Any]) -> [Self] {

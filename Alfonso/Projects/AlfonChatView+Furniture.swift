@@ -59,8 +59,8 @@ final class ChatStartNoticeView: UIScrollView {
                 notice.bottomAnchor.constraint(equalTo: safe.bottomAnchor),
             ])
         }
-        let title = status.state == .failed ? "Its chat didn't start"
-            : status.waitsForAPermission ? "It waits for a permission" : "Its chat is starting"
+        let title = status.state == .failed ? String(localized: .Projects.chatStartFailed)
+            : status.waitsForAPermission ? String(localized: .Projects.chatStartPermission) : String(localized: .Projects.chatStarting)
         if notice.titleLabel.text != title || notice.reasonLabel.text != status.text {
             notice.titleLabel.text = title
             notice.titleLabel.accessibilityLabel = "\(title). \(status.text)"
@@ -147,18 +147,18 @@ final class TranscriptEmptyStateView: UIView {
             spinner.stopAnimating()
             content.isHidden = false
             iconView.image = UIImage(systemName: "wifi.exclamationmark")
-            titleLabel.text = "Conversation unavailable"
+            titleLabel.text = String(localized: .Projects.chatUnavailable)
             messageLabel.text = message
         case .empty:
             spinner.stopAnimating()
             content.isHidden = false
             iconView.image = UIImage(systemName: "bubble.left.and.text.bubble.right")
             if hidesHeldTurns {
-                titleLabel.text = "Nothing to show in the Simple view yet"
-                messageLabel.text = "Switch to Full to see everything \(agentLabel) did."
+                titleLabel.text = String(localized: .Projects.chatSimpleEmpty)
+                messageLabel.text = String(localized: .Projects.chatSimpleEmptyText(name: agentLabel))
             } else {
-                titleLabel.text = "No messages yet"
-                messageLabel.text = "Messages between you and \(agentLabel) appear here."
+                titleLabel.text = String(localized: .Projects.threadEmpty)
+                messageLabel.text = String(localized: .Projects.chatEmptyText(name: agentLabel))
             }
         }
     }
@@ -519,7 +519,7 @@ final class TranscriptUnreadablePartsView: UILabel {
         font = .systemFont(ofSize: 12)
         textColor = .secondaryLabel
         numberOfLines = 1
-        text = count == 1 ? "One part couldn't be read." : "\(count) parts couldn't be read."
+        text = String(localized: .Projects.chatPartsUnread(count: count))
         isAccessibilityElement = true
         accessibilityLabel = text
         accessibilityIdentifier = "transcript-unreadable-parts"
@@ -541,7 +541,7 @@ final class TranscriptUnreadableRowView: UILabel {
         font = Self.noteFont
         textColor = .secondaryLabel
         numberOfLines = 1
-        text = "One entry couldn't be read."
+        text = String(localized: .Projects.chatEntryUnread)
         isAccessibilityElement = true
         accessibilityLabel = text
         accessibilityIdentifier = "transcript-unreadable"
@@ -612,7 +612,7 @@ final class TranscriptRunOutcomeView: UILabel {
         if message != nil {
             isUserInteractionEnabled = true
             accessibilityTraits.insert(.button)
-            accessibilityHint = "Shows the message about the wait"
+            accessibilityHint = String(localized: .Projects.chatWaitHint)
             addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(openMessage)))
             registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (note: TranscriptRunOutcomeView, _) in
                 note.updateAttributedText()

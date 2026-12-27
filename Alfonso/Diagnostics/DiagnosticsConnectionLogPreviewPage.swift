@@ -5,7 +5,7 @@ final class DiagnosticsConnectionLogPreviewPage: DiagnosticsMenuPage {
 
     init(bytes: Data, onBack: @escaping () -> Void) {
         lines = String(decoding: bytes, as: UTF8.self).components(separatedBy: "\n")
-        super.init(title: "Preview file", onBack: onBack)
+        super.init(title: String(localized: .Diagnostics.diagPreview), onBack: onBack)
     }
 
     required init?(coder: NSCoder) { nil }

@@ -30,16 +30,23 @@ struct AskAsker: Equatable {
     static func resolve(_ ask: AskRequest, in directory: AgentCreatureDirectory) -> AskAsker {
         if let head = ask.headAgentId, !head.isEmpty {
             guard let lead = directory.entry(agentID: head) else {
-                return AskAsker(title: "A worker asks", creature: nil, tint: .neutral)
+                return AskAsker(title: String(localized: .Asks.whoUnnamedWorkerAsks), creature: nil, tint: .neutral)
             }
             return AskAsker(
-                title: "One of \(lead.name)'s workers asks", creature: lead.creature, tint: lead.tint)
+                title: String(localized: .Asks.whoWorkerAsks(name: lead.name)), creature: lead.creature, tint: lead.tint)
         }
         guard let agent = directory.entry(session: ask.askerSessionID) else {
-            return AskAsker(title: "A Fonso asks", creature: nil, tint: .neutral)
+            return AskAsker(title: String(localized: .Asks.whoAFonsoAsks), creature: nil, tint: .neutral)
         }
-        return AskAsker(title: "\(agent.name) asks", creature: agent.creature, tint: agent.tint)
+        return AskAsker(title: String(localized: .Asks.whoAsks(name: agent.name)), creature: agent.creature, tint: agent.tint)
     }
+}
+
+enum AskClarificationRecipient: Equatable {
+    case fonso(String)
+    case workerOf(String)
+    case unnamedWorker
+    case unnamedFonso
 }
 
 extension AskAsker {
@@ -52,14 +59,14 @@ extension AskAsker {
     }
 
     @MainActor
-    static func clarificationRecipient(_ ask: AskRequest, in directory: AgentCreatureDirectory) -> String {
+    static func clarificationRecipient(_ ask: AskRequest, in directory: AgentCreatureDirectory) -> AskClarificationRecipient {
         if let head = ask.headAgentId, !head.isEmpty {
-            guard let lead = directory.entry(agentID: head) else { return "the worker" }
-            return "\(lead.name)'s worker"
+            guard let lead = directory.entry(agentID: head) else { return .unnamedWorker }
+            return .workerOf(lead.name)
         }
-        return directory.entry(session: ask.askerSessionID)?.name
+        let name = directory.entry(session: ask.askerSessionID)?.name
             ?? ask.askerAgentID.flatMap { directory.entry(agentID: $0)?.name }
-            ?? "the Fonso"
+        return name.map(AskClarificationRecipient.fonso) ?? .unnamedFonso
     }
 
     /// Who an approval card is for: the agent it is shown under, or one of
@@ -72,7 +79,7 @@ extension AskAsker {
     ) -> AskAsker {
         let agent = record.subject.headAgentID.flatMap { directory.entry(agentID: $0) }
         return AskAsker(
-            title: title(for: record, in: directory, computerNames: computerNames) ?? "Approval needed",
+            title: title(for: record, in: directory, computerNames: computerNames) ?? String(localized: .Asks.approvalNeeded),
             creature: agent?.creature, tint: agent?.tint ?? .neutral)
     }
 
@@ -84,7 +91,7 @@ extension AskAsker {
     static func title(
         for record: ElicitationRecord, in directory: AgentCreatureDirectory, computerNames: [String] = []
     ) -> String? {
-        if let session = record.askingSession { return record.isSandboxEscape ? session : "\(session) asks" }
+        if let session = record.askingSession { return record.isSandboxEscape ? session : String(localized: .Asks.whoAsks(name: session)) }
         let name = record.subject.shownName(in: directory)
         if record.isSandboxEscape { return SandboxEscapeCard.agentLine(record.subject, name: name) }
         guard record.subject.headAgentID?.isEmpty == false else {
@@ -92,11 +99,11 @@ extension AskAsker {
         }
         // The computer has no name for this Fonso, and the label is its own service's.
         if record.subject.label == record.requesterName, record.subject.headAgentID.flatMap({ directory.entry(agentID: $0) }) == nil {
-            return "\(record.subject.label) asks"
+            return String(localized: .Asks.whoAsks(name: record.subject.label))
         }
-        guard record.subject.viaWorker else { return "\(name) asks" }
+        guard record.subject.viaWorker else { return String(localized: .Asks.whoAsks(name: name)) }
         // Behind a name with its id, an 's would hang on the bracket.
-        return name.hasSuffix("›") ? "A worker of \(name) asks" : "One of \(name)'s workers asks"
+        return name.hasSuffix("›") ? String(localized: .Asks.whoWorkerOfAsks(name: name)) : String(localized: .Asks.whoWorkerAsks(name: name))
     }
 
     /// With multiple paired computers, name the affected computer when the
@@ -105,9 +112,9 @@ extension AskAsker {
         guard record.subject.headAgentID?.isEmpty ?? true, let module = record.requesterName else { return nil }
         if !record.changesEveryComputer, computerNames.count > 1, computerNames.indices.contains(record.computer) {
             let name = computerNames[record.computer]
-            if !name.isEmpty { return "\(module) on \(name) asks" }
+            if !name.isEmpty { return String(localized: .Asks.whoModuleOnComputerAsks(module: module, computer: name)) }
         }
-        return "\(module) asks"
+        return String(localized: .Asks.whoAsks(name: module))
     }
 }
 

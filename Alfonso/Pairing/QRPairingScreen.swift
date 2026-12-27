@@ -178,7 +178,7 @@ final class QRPairingController: UIViewController {
         surface.frame = CGRect(origin: .zero, size: sheetBox.size)
         if route == .scanner(.denied, missing: false), let card = surface as? PaperSurface,
            let rows = card.content.accessibilityElements?.first as? UIView {
-            orderPairingAccessibility(in: rows) { firstPairingLabel(in: $0) == "Open Settings" ? 1 : 0 }
+            orderPairingAccessibility(in: rows) { firstPairingLabel(in: $0) == String(localized: .Pairing.cameraOpenSettings) ? 1 : 0 }
         }
         scroll.addSubview(surface)
         sheet = surface
@@ -186,7 +186,7 @@ final class QRPairingController: UIViewController {
         chrome?.removeFromSuperview()
         let container = UIView(frame: CGRect(x: 0, y: 0, width: view.bounds.width, height: top))
         container.backgroundColor = PaperPalette.paper
-        let bar = PaperPageTopBar(title: proofTitle ? "Prove this app" : "Add a computer") {}
+        let bar = PaperPageTopBar(title: proofTitle ? String(localized: .Pairing.proveThisApp) : String(localized: .Pairing.addComputer)) {}
         bar.frame = CGRect(x: safe.minX, y: safe.minY, width: safe.width, height: barHeight)
         bar.subviews.first { $0.accessibilityLabel == "Back" }?.isHidden = true
         bar.subviews.compactMap { $0 as? UILabel }.first?.accessibilityTraits = .header
@@ -195,7 +195,7 @@ final class QRPairingController: UIViewController {
         let edge = line.make()
         edge.frame = CGRect(x: 0, y: top - line.size.height, width: view.bounds.width, height: line.size.height)
         container.addSubview(edge)
-        let title = finished ? "Done" : "Cancel"
+        let title = finished ? String(localized: .Pairing.doneCommand) : String(localized: .Pairing.cancel)
         let style = PaperButton.Style(kind: .quiet, compact: true)
         let buttonCategory = size.isAccessibilityCategory ? UIContentSizeCategory.extraExtraExtraLarge : size
         let buttonSize = PaperButton.size(for: title, width: safe.width / 3, category: buttonCategory, style: style)
@@ -300,7 +300,7 @@ final class QRPairingController: UIViewController {
     }
 
     private func pasteButton(_ menu: PairingPaperMenu) -> MenuBox {
-        let title = "Paste"
+        let title = String(localized: .Pairing.pasteCode)
         let style = PaperButton.Style(kind: .quiet)
         let height = PaperButton.height(for: title, width: menu.width, category: menu.category, style: style)
         let size = CGSize(width: menu.width, height: height)
@@ -340,17 +340,17 @@ private extension QRPairingController {
         let instructions = menu.command(PairingCommand.instructions, width: menu.width)
         let paste = pasteButton(menu)
         if camera == .denied {
-            let settings = menu.button("Open Settings", .primary) {
+            let settings = menu.button(String(localized: .Pairing.cameraOpenSettings), .primary) {
                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
             }.inset(top: 10)
-            return [menu.body("Alfonso can't use the camera. Copy and paste the code instead, or allow the camera in Settings.", width: menu.width),
+            return [menu.body(String(localized: .Pairing.scanCameraDenied), width: menu.width),
                     instructions, settings, paste]
         } else if missing {
-            return [menu.body("This device has no camera Alfonso can use. Copy and paste the code instead.", width: menu.width), instructions, paste]
+            return [menu.body(String(localized: .Pairing.scanNoCameraHere), width: menu.width), instructions, paste]
         } else if camera == .allowed {
             return [instructions, paste]
         }
-        return [menu.working("Asking to use the camera…", width: menu.width), instructions, paste]
+        return [menu.working(String(localized: .Pairing.scanAsking), width: menu.width), instructions, paste]
     }
 
     func ceremonyContent(_ step: QRPairingModel.Step, menu: PairingPaperMenu) -> [MenuBox] {
@@ -358,39 +358,39 @@ private extension QRPairingController {
         func heading(_ copy: String) -> MenuBox {
             .text(copy, menu.scaled(MenuFurnitureLayout.rounded(20, .semibold), .title3), PaperPalette.ink, width: menu.width)
         }
-        func scanAgain(_ kind: PaperButton.Kind = .primary, _ title: String = "Scan again") -> MenuBox {
+        func scanAgain(_ kind: PaperButton.Kind = .primary, _ title: String = String(localized: .Pairing.scanAgain)) -> MenuBox {
             menu.button(title, kind) { [weak model] in model?.scanAgain() }.inset(top: kind == .primary ? 10 : 0)
         }
         switch step {
         case .scanning, .cancelled:
             return []
         case .checking:
-            return [menu.working("Checking the code against your account…", width: menu.width)]
+            return [menu.working(String(localized: .Pairing.scanChecking), width: menu.width)]
         case let .dialing(code):
-            return [menu.working("Connecting to \(code.computerName)…", width: menu.width)]
+            return [menu.working(String(localized: .Pairing.pairingConnectingTo(computer: code.computerName)), width: menu.width)]
         case .saving:
-            return [menu.working("Saving the computer…", width: menu.width)]
+            return [menu.working(String(localized: .Pairing.savingComputer), width: menu.width)]
         case let .refused(copy), let .failed(copy):
             return [menu.card([menu.status(copy, symbol: "exclamationmark.triangle", color: PaperPalette.brick)]), scanAgain()]
         case let .sameName(code):
-            return [text("A computer named \(code.computerName) is already paired with this phone. This code has a different key, so it's another computer. Pair it only if you have two computers with that name."),
-                    menu.button("Pair it too", .primary) { [weak model] in Task { await model?.pairAnyway() } }.inset(top: 10), scanAgain(.quiet)]
+            return [text(String(localized: .Pairing.sameNameText(computer: code.computerName))),
+                    menu.button(String(localized: .Pairing.pairItToo), .primary) { [weak model] in Task { await model?.pairAnyway() } }.inset(top: 10), scanAgain(.quiet)]
         case let .words(code, words):
             return wordContent(code, words: words, waiting: true, menu: menu)
         case let .confirming(code, words):
             return wordContent(code, words: words, waiting: false, menu: menu)
         case let .paired(code):
-            return [text("\(code.computerName) is paired. Its Fonsos appear on the home screen once the phone has connected.")]
+            return [text(String(localized: .Pairing.scanPaired(computer: code.computerName)))]
         case let .prove(code):
             return [heading(QRPairingModel.proveTitle(code.computerName)), text(QRPairingModel.proveExplanation(code.computerName)),
-                    menu.button("Continue", .primary) { [weak model] in Task { await model?.proveApp() } }.inset(top: 10), scanAgain(.quiet)]
+                    menu.button(String(localized: .Pairing.continueProving), .primary) { [weak model] in Task { await model?.proveApp() } }.inset(top: 10), scanAgain(.quiet)]
         case let .cannotProve(code):
             return [heading(QRPairingModel.cannotProveTitle), proofCopy(QRPairingModel.cannotProveExplanation(code.computerName), menu: menu)]
         case let .proved(code):
             return [heading(QRPairingModel.provedTitle(code.computerName)), text(QRPairingModel.provedExplanation)]
         case let .proofDeclined(code):
             return [heading(QRPairingModel.notRecordedTitle(code.computerName)),
-                    proofCopy(QRPairingModel.notRecordedHint(code.computerName, fingerprint: phoneFingerprint), menu: menu), scanAgain(.primary, "Try again")]
+                    proofCopy(QRPairingModel.notRecordedHint(code.computerName, fingerprint: phoneFingerprint), menu: menu), scanAgain(.primary, String(localized: .Pairing.tryAgain))]
         }
     }
 
@@ -413,19 +413,19 @@ private extension QRPairingController {
         let rows = stride(from: 0, to: words.count, by: 2).map { start in
             menu.row(.line((start..<min(start + 2, words.count)).map(cell), gap: PairingPaperMenu.gap))
         }
-        var boxes = [menu.body("Type these four words on \(code.computerName).", width: menu.width),
-                     menu.card(rows).combined("Words: \(words.joined(separator: ", "))")]
+        var boxes = [menu.body(String(localized: .Pairing.typeWords(computer: code.computerName)), width: menu.width),
+                     menu.card(rows).combined(String(localized: .Pairing.wordsSpoken(words: words.joined(separator: ", "))))]
         if waiting {
-            var status = [menu.row(menu.working("Waiting for \(code.computerName)…"))]
+            var status = [menu.row(menu.working(String(localized: .Pairing.pairingWaiting(computer: code.computerName))))]
             if !code.proving {
-                status.append(menu.status("If \(code.computerName) shows no prompt for the words, this phone reached some other computer. Cancel, and don't add it.",
+                status.append(menu.status(String(localized: .Pairing.wrongComputerWarning(computer: code.computerName)),
                                           symbol: "exclamationmark.triangle", color: PaperPalette.warning))
             }
             boxes.append(menu.card(status))
         } else {
-            boxes += [menu.body("\(code.computerName) says it accepted this phone. Did it accept the words you typed there?", width: menu.width),
-                       menu.button("Yes, it accepted them", .primary) { [weak self] in self?.accept(code.token) }.inset(top: 10),
-                      menu.button("No, it didn't", .danger) { [weak model] in model?.confirmNotAccepted(token: code.token) }]
+            boxes += [menu.body(String(localized: .Pairing.didItAccept(computer: code.computerName)), width: menu.width),
+                       menu.button(String(localized: .Pairing.itAccepted), .primary) { [weak self] in self?.accept(code.token) }.inset(top: 10),
+                      menu.button(String(localized: .Pairing.itDidNotAccept), .danger) { [weak model] in model?.confirmNotAccepted(token: code.token) }]
         }
         return boxes
     }

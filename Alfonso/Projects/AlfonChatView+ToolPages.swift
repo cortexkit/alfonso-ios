@@ -308,7 +308,7 @@ extension AlfonChatViewController {
                   let push = pushPeerThread else { return nil }
             let route = PeerThreadRoute(
                 computerKey: client.computerID, agentID: own.agentID, otherAgentID: otherID,
-                agentName: own.agentName, otherName: other.name)
+                agentName: own.agentName ?? String(localized: .Reviews.theFonso), otherName: other.name)
             return { push(route) }
         }
     }
@@ -317,6 +317,6 @@ extension AlfonChatViewController {
         let links = toolPageLinks
         let scope = linkScope
         guard links.opens(target, scope: scope) else { return nil }
-        return { links.open(target, scope: scope, source: nil) }
+        return { links.open(target, words: "", scope: scope, source: nil) }
     }
 }

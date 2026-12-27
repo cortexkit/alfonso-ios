@@ -10,9 +10,9 @@ class AskRecordScreen: UIViewController {
     let computerNames: [String]
     var retryInterval: Duration = .seconds(5)
 
-    static let loadingTitle = "Opening ask"
-    static let unavailableTitle = "Ask unavailable"
-    static let unreachableTitle = "Computer not answering"
+    static let loadingTitle = String(localized: .Asks.askOpening)
+    static let unavailableTitle = String(localized: .Asks.askUnavailable)
+    static let unreachableTitle = String(localized: .Asks.askComputerNotAnswering)
 
     private let environment: AppEnvironment
     private let activity: UserActivityMonitor
@@ -60,7 +60,7 @@ class AskRecordScreen: UIViewController {
         self.problemDraftKey = draftComputerID.map { .init(computerID: $0, requestID: requestID) }
         self.isMissingVerifiedComputer = problem != nil
         super.init(nibName: nil, bundle: nil)
-        title = initial == nil ? (problem != nil ? Self.unavailableTitle : Self.loadingTitle) : "Ask"
+        title = initial == nil ? (problem != nil ? Self.unavailableTitle : Self.loadingTitle) : String(localized: .Asks.askBack)
     }
 
     private let isMissingVerifiedComputer: Bool
@@ -174,7 +174,7 @@ class AskRecordScreen: UIViewController {
     private func renderRecord() {
         content?.removeFromSuperview()
         if let ask {
-            title = "Ask"
+            title = String(localized: .Asks.askBack)
             let detail = AskDetailView(model: engine, ask: ask, environment: environment, activity: activity,
                 sceneState: sceneState, computerNames: computerNames, now: now, locale: locale, copyDraft: copyDraft,
                 close: { [weak self] in self?.close() })
@@ -250,7 +250,7 @@ class AskRecordScreen: UIViewController {
                 guard ask.purpose == HireDecision.purpose else { return AskAsker.resolve(ask, in: .shared) }
                 let directory = AgentCreatureDirectory.shared
                 let head = directory.entry(agentID: ask.askerAgentID) ?? directory.entry(session: ask.askerSessionID)
-                return AskAsker(title: head?.name ?? "A Fonso", creature: head?.creature, tint: .neutral)
+                return AskAsker(title: head?.name ?? String(localized: .Asks.aFonsoFirst), creature: head?.creature, tint: .neutral)
             }
         } onChange: { [weak self] in
             Task { @MainActor in self?.refreshHeader() }
@@ -321,10 +321,10 @@ final class AskRecordProblem: UIView {
             retry = nil
             retryLabel = nil
         } else {
-            let label = AskPageUI.text("Try now", .preferredFont(forTextStyle: .subheadline), .tintColor)
+            let label = AskPageUI.text(String(localized: .Asks.tryNow), .preferredFont(forTextStyle: .subheadline), .tintColor)
             label.textAlignment = .center
             retryLabel = label
-            retry = AskPageButton("Try now", content: AskPageCard(label, radius: 8, fill: .secondarySystemFill,
+            retry = AskPageButton(String(localized: .Asks.tryNow), content: AskPageCard(label, radius: 8, fill: .secondarySystemFill,
                 stroke: .clear, inset: 0, castsShadow: false, isCapsule: true), action: tryNow)
         }
         super.init(frame: .zero)

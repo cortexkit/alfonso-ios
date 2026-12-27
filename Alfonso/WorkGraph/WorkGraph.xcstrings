@@ -1,0 +1,582 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "context_warning": {
+      "comment": "VoiceOver label for a warning sign above a sentence that says what went wrong.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning"
+          }
+        }
+      }
+    },
+    "details_paused": {
+      "comment": "State of a step on its card in the chart, first in the line below its name; the time it took can follow after a middle dot. Its work was halted and can go on later.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        }
+      }
+    },
+    "details_running": {
+      "comment": "State of a step on its card in the chart, first in the line below its name; the time it took can follow after a middle dot. It’s being worked on now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
+          }
+        }
+      }
+    },
+    "how_failed": {
+      "comment": "State of a step on its card in the chart, first in the line below its name; the time it took can follow after a middle dot. It ended without managing its work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        }
+      }
+    },
+    "run_cancelled": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. Somebody stopped the run. time: how long, such as 5m.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cancelled after %(time)@"
+          }
+        }
+      }
+    },
+    "run_done": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. Always the first part. done and steps: numbers of steps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(done)@ of %(steps)@ done"
+          }
+        }
+      }
+    },
+    "run_failed": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The run ended without managing its work. time: how long, such as 5m.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "failed after %(time)@"
+          }
+        }
+      }
+    },
+    "run_find_running": {
+      "comment": "Button over the chart of a run, with an arrow down. It moves the chart to the step that is being worked on now. A short name, not a question.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's running"
+          }
+        }
+      }
+    },
+    "run_finished": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The run has ended well. time: how long, such as 5m.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "finished in %(time)@"
+          }
+        }
+      }
+    },
+    "run_has_no_record": {
+      "comment": "In place of the chart of a run. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The computer has forgotten the run. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ has no record of this run any more."
+          }
+        }
+      }
+    },
+    "run_has_no_record__the_computer": {
+      "comment": "In place of the chart of a run. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The computer has forgotten the run. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer has no record of this run any more."
+          }
+        }
+      }
+    },
+    "run_is_cancelled": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. Somebody stopped the run. It’s not known for how long.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cancelled"
+          }
+        }
+      }
+    },
+    "run_is_delivered": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The workers have finished, and the Fonso that gave out the work hasn’t looked at the result yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for review"
+          }
+        }
+      }
+    },
+    "run_is_failed": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The run ended without managing its work. It’s not known for how long.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "failed"
+          }
+        }
+      }
+    },
+    "run_is_finished": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The run has ended well. It’s not known for how long.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "finished"
+          }
+        }
+      }
+    },
+    "run_is_paused": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The run as a whole is halted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused"
+          }
+        }
+      }
+    },
+    "run_is_pending": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The run hasn’t begun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting to start"
+          }
+        }
+      }
+    },
+    "run_is_skipped": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The run was passed over and never began.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "skipped"
+          }
+        }
+      }
+    },
+    "run_not_here": {
+      "comment": "In place of the chart of a run. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The app has no connection to the computer that knows it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This run can't be shown from this phone."
+          }
+        }
+      }
+    },
+    "run_not_offered": {
+      "comment": "In place of the chart of a run. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The program on the computer is too old for it. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't show how runs went yet."
+          }
+        }
+      }
+    },
+    "run_not_offered__the_computer": {
+      "comment": "In place of the chart of a run. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The program on the computer is too old for it. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't show how runs went yet."
+          }
+        }
+      }
+    },
+    "run_not_read": {
+      "comment": "In place of the chart of a run: the computer didn’t answer, and the app asks again by itself. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read how this ran. Trying again."
+          }
+        }
+      }
+    },
+    "run_not_this_phone": {
+      "comment": "In place of the chart of a run. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The computer knows only the phones that were connected to it once with a code. One: such a phone. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ shows how this ran only to a phone it has paired with, and it didn't recognise this connection as one."
+          }
+        }
+      }
+    },
+    "run_not_this_phone__the_computer": {
+      "comment": "In place of the chart of a run. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The computer knows only the phones that were connected to it once with a code. One: such a phone. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer shows how this ran only to a phone it has paired with, and it didn't recognise this connection as one."
+          }
+        }
+      }
+    },
+    "run_not_understood": {
+      "comment": "In place of the chart of a run. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The app: this one, on the phone. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ couldn't understand the request for this run. Updating the app may help."
+          }
+        }
+      }
+    },
+    "run_not_understood__the_computer": {
+      "comment": "In place of the chart of a run. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The app: this one, on the phone. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't understand the request for this run. Updating the app may help."
+          }
+        }
+      }
+    },
+    "run_old": {
+      "comment": "Line above the chart of a run after the computer didn’t answer. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't refresh. This shows how the run looked when last read."
+          }
+        }
+      }
+    },
+    "run_paused_steps": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. paused: how many steps are halted, 1 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(paused)@ paused"
+          }
+        }
+      }
+    },
+    "run_reading": {
+      "comment": "Below a spinner while the chart of a run is read. It: the run. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading how it ran"
+          }
+        }
+      }
+    },
+    "run_running": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The run is still going on. time: how long, such as 5m.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "running %(time)@"
+          }
+        }
+      }
+    },
+    "run_showing": {
+      "comment": "Line above the chart of a run that has more steps than the phone was sent. here: how many steps the chart has, such as 1000; total: how many the run has, such as 1240.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing %(here)@ of %(total)@ steps"
+          }
+        }
+      }
+    },
+    "run_showing_first": {
+      "comment": "Line above the chart of a run that has more steps than the phone was sent. here: how many steps the chart has, always a large number such as 1000. Nobody knows how many there are in all.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing the first %(here)@ steps"
+          }
+        }
+      }
+    },
+    "run_state_cancelled": {
+      "comment": "State of a step on its card in the chart, first in the line below its name; the time it took can follow after a middle dot. Somebody stopped it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled"
+          }
+        }
+      }
+    },
+    "run_state_delivered": {
+      "comment": "State of a step on its card in the chart, first in the line below its name; the time it took can follow after a middle dot. The worker has finished, and the Fonso that gave out the work hasn’t looked at the result yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for review"
+          }
+        }
+      }
+    },
+    "run_state_done": {
+      "comment": "State of a step on its card in the chart, first in the line below its name; the time it took can follow after a middle dot. It has finished and its result was taken.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "run_state_not_started": {
+      "comment": "State of a step on its card in the chart, first in the line below its name; the time it took can follow after a middle dot. It waits for its turn.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not started"
+          }
+        }
+      }
+    },
+    "run_state_skipped": {
+      "comment": "State of a step on its card in the chart, first in the line below its name; the time it took can follow after a middle dot. The run ended before its turn came.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skipped"
+          }
+        }
+      }
+    },
+    "run_state_unknown": {
+      "comment": "State of a step on its card in the chart, first in the line below its name; the time it took can follow after a middle dot. The computer named a state that this version of the app doesn’t know.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        }
+      }
+    },
+    "run_step_hint": {
+      "comment": "VoiceOver hint on a step’s card in the chart: what a double tap does. Its transcript: the messages between the step’s worker and the AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens its transcript"
+          }
+        }
+      }
+    },
+    "run_step_replaced": {
+      "comment": "On a step’s card in the chart, last in the line below its name, after a middle dot: this try at the step was given up, and another one took its place.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replaced"
+          }
+        }
+      }
+    },
+    "run_why_limit": {
+      "comment": "Why a step was done again, read by VoiceOver after the step’s name and state. An attempt is one try at a step; it: this attempt.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This attempt hit its time limit and was stopped, so it was replaced."
+          }
+        }
+      }
+    },
+    "run_why_no_record": {
+      "comment": "Why a step was done again, read by VoiceOver after the step’s name and state. An attempt is one try at a step; it: this attempt. Model Runner is a part of CortexKit, the program that runs AI models.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model Runner had no record of this attempt's run, so it was replaced."
+          }
+        }
+      }
+    },
+    "run_why_no_result": {
+      "comment": "Why a step was done again, read by VoiceOver after the step’s name and state. An attempt is one try at a step; it: this attempt.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This attempt ended without a usable result, so it was replaced."
+          }
+        }
+      }
+    },
+    "run_why_not_reached": {
+      "comment": "Why a step was done again, read by VoiceOver after the step’s name and state. An attempt is one try at a step; it: this attempt. Agent Coordination and Model Runner are parts of CortexKit: the first hands out the work, the second runs the AI models.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent Coordination couldn't reach Model Runner to check on this attempt, so it was replaced."
+          }
+        }
+      }
+    },
+    "run_why_restarted": {
+      "comment": "Why a step was done again, read by VoiceOver after the step’s name and state. An attempt is one try at a step; it: this attempt. Model Runner is a part of CortexKit, the program that runs AI models.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model Runner restarted during this attempt, so it was replaced."
+          }
+        }
+      }
+    },
+    "run_why_time": {
+      "comment": "Why a step was done again, read by VoiceOver after the step’s name and state. An attempt is one try at a step; it: this attempt.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This attempt was still running when its time ran out, so it was replaced."
+          }
+        }
+      }
+    },
+    "run_why_unknown": {
+      "comment": "Why a step was done again, read by VoiceOver after the step’s name and state. An attempt is one try at a step; it: this attempt. Nobody knows why.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replaced by a new attempt."
+          }
+        }
+      }
+    },
+    "shells_running": {
+      "comment": "Line above the chart of a run, whose parts are separated by middle dots, such as “3 of 7 done · 1 paused · running 2m”. A run is one piece of work that a Fonso, an AI partner of the person, gave to several workers; the page draws its steps as a chart. The run is still going on. It’s not known for how long.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "running"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -2,22 +2,16 @@ import Foundation
 
 /// One chat session's prompt-cache steps, followed live from the usage feed.
 ///
-/// A screen opens this for one session and calls `run()` from its `.task`; the
-/// store keeps following until that task is cancelled. It reads in the order the
-/// feed's contract asks for:
+/// A screen calls `run()` while it is visible. With the joined read, the
+/// store opens the newest context page, then subscribes and catches up from
+/// that page's live position. Catching up covers steps committed before the
+/// subscription opened. Older context pages are read only as needed and never
+/// move the live position.
 ///
-/// 1. Open the session's subscription first and hold its notices. A step
-///    committed between a read and the subscription opening would otherwise be
-///    lost until the next one.
-/// 2. Load the session's history with `usage.cache.steps`, which reaches
-///    further back than the feed's 24 hours.
-/// 3. Read the feed filtered to the session, without `after`, following `next`
-///    until it is null.
-/// 4. Consume each subscription's notices in one loop, awaiting reads inside
-///    it. Read `after` the held cursor unless the notice names that same cursor;
-///    notices received during a read stay buffered until it finishes.
-/// 5. After the subscription reconnects, read once more a few seconds later: a
-///    step that has just finished can take a few seconds to be committed.
+/// On a computer without the joined read, the subscription opens before the
+/// two original reads: stored history, then the retained live feed. Either
+/// way the subscription loop reads once per new notice and catches up again
+/// after a reconnect.
 ///
 /// A later `run()`, after the page was left or the app was in the background,
 /// keeps the steps and goes on after the held cursor. The feed announces every
@@ -68,6 +62,21 @@ final class SessionCacheSteps {
     /// The retained feed cannot establish whether older history exists.
     private(set) var hasEarlierSteps = false
     private(set) var state: State = .loading
+
+    enum EarlierPageState: Equatable {
+        case idle, loading, failed
+    }
+
+    private(set) var earlierPageState: EarlierPageState = .idle
+    private(set) var latestPrompt: UsageStepsContextReply.LatestPrompt?
+    var canLoadEarlier: Bool { state == .ready && before != nil }
+    private var before: String?
+    private var hasContextPage = false
+    /// Marks the snapshot a paging request started from. Either cursor can
+    /// expire while the other read is in flight.
+    private var contextGeneration = 0
+    private var readingFeed = false
+    private var needsFeedRead = false
 
     /// The last feed cursor held: where the next read starts. Never a history
     /// step's cursor.
@@ -124,6 +133,7 @@ final class SessionCacheSteps {
             return
         }
         do {
+            try await openContextIfAvailable()
             try await follow()
         } catch is CancellationError {
             // The screen went away, which is how following a session ends.
@@ -133,12 +143,11 @@ final class SessionCacheSteps {
         }
     }
 
-    /// Opens the subscription, takes the first two reads, and then follows the
-    /// subscription's notices until the task is cancelled.
+    /// Opens the subscription, catches up, and follows notices until cancelled.
     private func follow() async throws {
-        // The subscription opens before any read, so a step committed while the
-        // reads run is announced rather than missed. Without one, the reads go
-        // on a timer.
+        // Subscribe before catching the feed up, so steps committed during
+        // that read are announced rather than missed. Without a subscription,
+        // the reads go on a timer.
         guard let opened = try await openSubscription() else {
             try await poll()
             return
@@ -277,11 +286,103 @@ final class SessionCacheSteps {
 
     // MARK: Reads
 
-    /// Reads what isn't held yet: the history once, and the feed after the held
-    /// cursor, or from its oldest row the first time. Should the feed no longer
-    /// hold that cursor, `readFeed` reads the history again.
+    private func openContextIfAvailable() async throws {
+        let offered = await client.isOperationAvailable(FedOperation.usageStepsContext.rawValue)
+        try Task.checkCancellation()
+        if offered {
+            if hasContextPage { return }
+            do {
+                try await reloadContext()
+                return
+            } catch where error.usageStepsContextNotAvailable {
+                // The catalog can be out of date. The two separate reads may
+                // still work even when the joined read is not admitted.
+            }
+        }
+        if hasContextPage {
+            contextGeneration += 1
+            hasContextPage = false
+            before = nil
+            latestPrompt = nil
+            feedCursor = nil
+            through = nil
+            steps = []
+            hasEarlierSteps = false
+            if earlierPageState == .failed { earlierPageState = .idle }
+            state = .loading
+        }
+    }
+
+    /// Replaces the held window and resets both positions to the opening page.
+    private func reloadContext() async throws {
+        let generation = contextGeneration
+        let page: UsageStepsContextReply
+        do {
+            page = try await client.usageStepsContext(.init(
+                harness: harness, session: session, limit: UsageStepsContextRequest.newestLimit))
+        } catch {
+            try Task.checkCancellation()
+            guard contextGeneration == generation else { return }
+            throw error
+        }
+        try Task.checkCancellation()
+        guard contextGeneration == generation else { return }
+        contextGeneration += 1
+        steps = []
+        merge(rows: page.steps)
+        hasContextPage = true
+        hasHistory = false
+        latestPrompt = page.latestPrompt
+        before = page.earlierSteps ? page.next : nil
+        hasEarlierSteps = page.earlierSteps
+        feedCursor = page.through
+        through = page.through
+        if earlierPageState == .failed { earlierPageState = .idle }
+        state = .ready
+    }
+
+    func loadEarlier() async {
+        guard canLoadEarlier, let before, earlierPageState != .loading else { return }
+        let generation = contextGeneration
+        earlierPageState = .loading
+        defer { if earlierPageState == .loading { earlierPageState = .idle } }
+        do {
+            let page: UsageStepsContextReply
+            do {
+                page = try await client.usageStepsContext(.init(
+                    harness: harness, session: session, limit: UsageStepsContextRequest.earlierLimit, before: before))
+            } catch where error.usageStepsRefusal == .cursorExpired {
+                try Task.checkCancellation()
+                guard contextGeneration == generation else { return }
+                try await reloadContext()
+                // Also catch up if there is no notice waiting. A live read
+                // already in flight will restart from the new snapshot.
+                if !readingFeed { _ = try await rereadFeed() }
+                return
+            }
+            try Task.checkCancellation()
+            guard contextGeneration == generation else { return }
+            // A nonadvancing position would load the same page every time the
+            // viewport reached the end.
+            guard !page.earlierSteps || (page.next != nil && page.next != before) else {
+                earlierPageState = .failed
+                return
+            }
+            mergeEarlier(rows: page.steps)
+            self.before = page.earlierSteps ? page.next : nil
+            hasEarlierSteps = page.earlierSteps
+        } catch is CancellationError {
+            return
+        } catch {
+            guard !Task.isCancelled, contextGeneration == generation else { return }
+            earlierPageState = .failed
+        }
+    }
+
+    /// Reads the legacy history once if needed, then advances the live feed
+    /// from the position held, or its beginning if none was recorded yet.
     private func catchUp() async throws -> Bool {
-        if !hasHistory {
+        if !hasContextPage && !hasHistory {
             guard try await loadHistory() else { return false }
         }
         return try await readFeed(after: feedCursor)
@@ -322,6 +423,24 @@ final class SessionCacheSteps {
     /// null. Returns false when the session can't be shown at all, which tells
     /// the caller to stop following it.
     private func readFeed(after: String?) async throws -> Bool {
+        // A refresh from a history page can overlap a subscription notice.
+        // Drain those reads together rather than letting replies race each other.
+        if readingFeed {
+            needsFeedRead = true
+            return true
+        }
+        readingFeed = true
+        defer { readingFeed = false }
+        var after = after
+        repeat {
+            needsFeedRead = false
+            guard try await readFeedPages(after: after) else { return false }
+            after = feedCursor
+        } while needsFeedRead && !Task.isCancelled
+        return true
+    }
+
+    private func readFeedPages(after: String?) async throws -> Bool {
         var next = after
         // The cursors this read has started from, so a provider that repeats one
         // ends the read rather than making the phone page forever.
@@ -331,12 +450,18 @@ final class SessionCacheSteps {
                 guard askedFor.insert(next).inserted else { return true }
             }
             let request = UsageStepsRequest.session(harness, session, after: next, limit: Self.pageLimit)
+            let generation = contextGeneration
             let page: UsageStepsReply
             do {
                 page = try await client.usageStepsRead(request)
             } catch is CancellationError {
                 throw CancellationError()
             } catch {
+                if contextGeneration != generation {
+                    next = feedCursor
+                    askedFor.removeAll()
+                    continue
+                }
                 switch error.usageStepsRefusal {
                 case .notPermitted?:
                     state = .unavailable(.notPermitted)
@@ -348,6 +473,11 @@ final class SessionCacheSteps {
                     state = .unavailable(.cannotFilterBySession)
                     return false
                 case .cursorExpired?:
+                    if hasContextPage {
+                        try await reloadContext()
+                        next = feedCursor
+                        continue
+                    }
                     // History recovers rows lost to retention. The refusal's
                     // through already covers every committed row, so a read
                     // after it can only return later commits, not the lost rows.
@@ -367,12 +497,22 @@ final class SessionCacheSteps {
                     // unless the held cursor is what was refused. A later run
                     // starts over without it.
                     if error.usageStepsRefusal == .invalidRequest {
+                        hasContextPage = false
+                        before = nil
+                        latestPrompt = nil
+                        contextGeneration += 1
                         feedCursor = nil
                         hasHistory = false
                     }
                     state = .failed(code: error.usageStepsRefusalCode)
                     return false
                 }
+            }
+            try Task.checkCancellation()
+            if contextGeneration != generation {
+                next = feedCursor
+                askedFor.removeAll()
+                continue
             }
             merge(rows: page.rows)
             // Where the next read starts: `next` while pages remain, otherwise
@@ -410,6 +550,25 @@ final class SessionCacheSteps {
     }
 
     // MARK: Joining rows
+
+    private func mergeEarlier(rows: [CacheStepRow]) {
+        let indexes = Dictionary(uniqueKeysWithValues: steps.enumerated().map { ($0.element.identity, $0.offset) })
+        var prefix: [CacheStepRow] = []
+        var seen: [CacheStepIdentity: Int] = [:]
+        for row in rows {
+            if let index = indexes[row.identity] {
+                // A history page must not overwrite an update already read
+                // from the live feed.
+                if steps[index].cursor == nil { steps[index] = row }
+            } else if let index = seen[row.identity] {
+                prefix[index] = row
+            } else {
+                seen[row.identity] = prefix.count
+                prefix.append(row)
+            }
+        }
+        steps.insert(contentsOf: prefix, at: 0)
+    }
 
     /// Applies rows in the order they arrived, keeping the last row per step
     /// identity.

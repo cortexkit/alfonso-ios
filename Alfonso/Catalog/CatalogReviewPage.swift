@@ -133,10 +133,10 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
 
     private static func heading(for change: CatalogReviewRequest.Change?) -> String {
         switch change {
-        case .add: "Review installation"
-        case .update: "Review update"
-        case .approveHere: "Review approval"
-        case nil: "Package review"
+        case .add: String(localized: .Catalog.pkgTitleInstall)
+        case .update: String(localized: .Catalog.pkgTitleUpdate)
+        case .approveHere: String(localized: .Catalog.pkgTitleApproval)
+        case nil: String(localized: .Catalog.pkgTitleUnknown)
         }
     }
 
@@ -368,10 +368,10 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
         case .closed: break
         case .checking:
             let spinner = MenuBox.spinner(category: layout.category)
-            let status = "Checking this package and what it needs…"
+            let status = String(localized: .Catalog.pkgStateChecking)
             rows = [unresolvedSubject(content), .line([spinner, layout.words(status, width: layout.width - spinner.size.width - 10)],
                                                       gap: 10).combined(status, traits: [.staticText, .updatesFrequently])]
-            actions = [content.capsule("Cancel", perform: close)]
+            actions = [content.capsule(String(localized: .Catalog.pkgCancel), perform: close)]
         case .ready(let ready):
             computer = ready.offer.binding.computerKey
             let targetName = content.names.computerName(ready.offer.binding.computerKey)
@@ -404,15 +404,15 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
                 }
             }
             let check = ownerCheck()
-            let verb = switch ready.offer.target.change {
-            case .add: "Install"
-            case .update: "Update"
-            case .approveHere: "Approve for \(targetName)"
+            let verb: CatalogReviewTicksWords.Verb = switch ready.offer.target.change {
+            case .add: .install
+            case .update: .update
+            case .approveHere: .approve(computer: targetName)
             }
             let generation = installControlGeneration
             var below: [MenuBox] = []
             if model.permissionsToSign == 0 {
-                actions = [content.capsule(VerificationWords.after(verb), symbol: check.symbol, primary: true, enabled: model.canApprove) { [weak self] in
+                actions = [content.capsule(VerificationWords.after(verb.title), symbol: check.symbol, primary: true, enabled: model.canApprove) { [weak self] in
                     guard let self, installControlGeneration == generation else { return }
                     perform(displayed: displayed, state: state) {
                         model.approve(displayed: displayed)
@@ -431,7 +431,7 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
                 actions.append(content.capsule(isVerifying ? VerificationWords.waiting : CatalogReviewTicksWords.button(verb, check: check),
                                                symbol: isVerifying ? nil : check.symbol, primary: true, enabled: model.canApprove && seen) { [weak self] in
                     guard let self, let shown, hasSeenEnd(of: shown), installControlGeneration == generation else { return }
-                    model.approve(signing: shown, reason: verb) { [weak self] in
+                    model.approve(signing: shown, reason: verb.title) { [weak self] in
                         self?.isInFront == true && self?.installControlGeneration == generation
                     }
                 })
@@ -447,64 +447,64 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
             if let allowed = whatYouAllow(content) { rows.append(allowed) }
             // The actions are pinned below the page. At the largest sizes these lines would leave no room for it, so they end the page.
             if layout.category.isAccessibilityCategory { rows += below } else { actions += below }
-            actions.append(content.capsule("Cancel", perform: close))
+            actions.append(content.capsule(String(localized: .Catalog.pkgCancel), perform: close))
         case .failed(let failure, let recovery):
             let name = content.names.reviewRecoveryComputerName(computer)
-            recoveryComputer = name
+            recoveryComputer = name ?? HiringWords.unnamedComputer
             rows = [unresolvedSubject(content), content.warning(failure.explanation(on: name),
                                                                details: model.incompleteDetails(for: failure, computer: name))]
             if case .refused(let refusal) = failure, !refusal.oversizedPackages.isEmpty {
-                rows.append(content.section("Packages", refusal.oversizedPackages.map { layout.words($0, width: layout.inside) }))
+                rows.append(content.section(String(localized: .Catalog.pkgPackagesTooLarge), refusal.oversizedPackages.map { layout.words($0, width: layout.inside) }))
             }
             if failure.needsAppUpdate {
                 actions = [content.capsule(AppTooOldBar.updateTitle, primary: true) { [weak self] in
                     self?.perform(displayed: displayed, state: state) { Task { await AppUpdateLink.open() } }
-                }, content.capsule("Close", perform: close)]
+                }, content.capsule(String(localized: .Catalog.pkgClose), perform: close)]
             } else {
                 actions = content.recovery(recovery, checkAgain: checkAgain, close: close)
             }
             if case .incomplete(let review) = failure {
                 let verb: String? = switch review.change {
-                case .add: "Install"
-                case .update, .updateGitHub: "Update"
+                case .add: String(localized: .Catalog.pkgYesBaseInstall)
+                case .update, .updateGitHub: String(localized: .Catalog.pkgYesBaseUpdate)
                 case .approveHere: nil
                 }
                 if let verb { actions.insert(content.capsule(verb, primary: true, enabled: false) {}, at: 0) }
             }
         case .pending(.applying(let key)):
             computer = key
-            rows = [layout.words(model.displayedChange?.savingTitle ?? "Saving the selection…", width: layout.width)]
+            rows = [layout.words(model.displayedChange?.savingTitle ?? String(localized: .Catalog.pkgSavingSelection), width: layout.width)]
             if let ready = model.applyingReview {
                 rows += content.rows(ready.review, previous: ready.previous, selections: model.selections,
                                      approvalComputer: content.names.computerName(key))
                 if let allowed = whatYouAllow(content) { rows.append(allowed) }
             } else { rows.append(unresolvedSubject(content)) }
-            actions = [content.capsule("Close", perform: close)]
+            actions = [content.capsule(String(localized: .Catalog.pkgClose), perform: close)]
         case .pending(.ambiguous(let key, _, let canCheck, let checking, let readFailed)):
             computer = key
-            let message = if checking { "Checking status…" } else if readFailed { "Couldn’t check the status." }
-                else if canCheck { "We haven’t heard back yet. Check the status before trying again." }
+            let message = if checking { String(localized: .Catalog.pkgCheckingStatus) } else if readFailed { String(localized: .Catalog.pkgStatusUnchecked) }
+                else if canCheck { String(localized: .Catalog.pkgReplyMissing) }
                 else { CatalogReviewTicksWords.unknownWhileAway(content.names.computerName(key)) }
             rows = [unresolvedSubject(content), content.warning(message)]
-            actions = [content.capsule("Check status", primary: true, enabled: canCheck && !checking) { [weak self] in
+            actions = [content.capsule(String(localized: .Catalog.pkgCheckStatus), primary: true, enabled: canCheck && !checking) { [weak self] in
                 self?.perform(displayed: displayed, state: state) { self?.model.checkStatus() }
-            }, content.capsule("Close", perform: close)]
+            }, content.capsule(String(localized: .Catalog.pkgClose), perform: close)]
         case .outcome(let notice):
             computer = notice.computerKey
             rows = [unresolvedSubject(content)]
             switch notice.outcome {
             case .applied:
                 let message = switch (notice.origin, model.displayedChange) {
-                case (.reviewOnly, _), (_, nil): "The review was applied."
-                case (.ownKey, .add): "The installation was saved."
-                case (.ownKey, .update): "The update was saved."
-                case (.ownKey, .approveHere): "The approval was saved."
+                case (.reviewOnly, _), (_, nil): String(localized: .Catalog.pkgDoneApplied)
+                case (.ownKey, .add): String(localized: .Catalog.pkgDoneInstall)
+                case (.ownKey, .update): String(localized: .Catalog.pkgDoneUpdate)
+                case (.ownKey, .approveHere): String(localized: .Catalog.pkgDoneApproval)
                 }
                 rows.append(layout.words(message, width: layout.width))
-                actions = [content.capsule("Close", perform: close)]
+                actions = [content.capsule(String(localized: .Catalog.pkgClose), perform: close)]
             case .refused:
-                rows.append(content.warning(notice.origin == .reviewOnly ? "The review was refused." : "This request was refused."))
-                actions = [content.capsule("Check again", primary: true, perform: checkAgain), content.capsule("Close", perform: close)]
+                rows.append(content.warning(notice.origin == .reviewOnly ? String(localized: .Catalog.pkgRefusedReview) : String(localized: .Catalog.pkgRefusedRequest)))
+                actions = [content.capsule(String(localized: .Catalog.pkgCheckAgain), primary: true, perform: checkAgain), content.capsule(String(localized: .Catalog.pkgClose), perform: close)]
             }
         }
         if let computer { rows.insert(layout.note(recoveryComputer ?? content.names.computerName(computer)), at: 0) }
@@ -531,7 +531,7 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
         let layout = content.layout
         return content.leading(link.package.symbol, width: layout.width, logoHash: logoHashes[link.package]) { width in
             var rows = [layout.words(link.title, width: width, style: .headline)]
-            if let version = model.displayedChange?.binding.version { rows.append(layout.note("Version \(version)", width: width)) }
+            if let version = model.displayedChange?.binding.version { rows.append(layout.note(String(localized: .Catalog.catVersionLabel(version: version)), width: width)) }
             if link.package.name != link.title { rows.append(content.code(link.package.name, width: width)) }
             return .column(rows, gap: 4, width: width)
         }

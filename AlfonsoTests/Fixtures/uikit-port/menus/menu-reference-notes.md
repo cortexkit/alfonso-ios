@@ -1,6 +1,6 @@
 # Menu page accessibility references
 
-Recorded from `f00a4642f92a98d0ef8e056f9f04caea66266350` using fixture data in place of live computers and a test that renders each screen in the app's own window, before replacing any of the SwiftUI screens. The recording commit is `7fd72a263c6b83d7ca0ce87745f3f5068d132d42`. Only the accessibility dumps are versioned. The local `before`, `after`, `diff` and `contact-sheets` directories are under `.cortexkit/internal-docs/uikit-port/menus/`.
+Recorded from `f00a4642f92a98d0ef8e056f9f04caea66266350` using fixture data in place of live computers and a test that renders each screen in the app's own window, before replacing any of the SwiftUI screens. The recording commit is `7fd72a263c6b83d7ca0ce87745f3f5068d132d42`. Only the accessibility dumps are versioned.
 
 The 192 captures use iOS 26.5: iPhone 17 Pro at 402 × 874 pt, and a dedicated iPad Air 11-inch (M3) at 820 × 1180 pt and 1180 × 820 pt. Capture each iPad orientation in a separate run after setting it with `xcrun devicectl device orientation set --device "$SIM_UDID" portrait` or `landscapeRight`. Each state uses light and dark appearances. Computers and Flows use fixed-size type; computer details and fitted confirmations also replay at Accessibility Extra Large.
 

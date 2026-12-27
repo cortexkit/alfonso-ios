@@ -361,13 +361,13 @@ import Observation
 
         var line: String {
             switch self {
-            case .unavailable: "Setting unavailable"
-            case .checking: "Checking the setting…"
-            case .changedElsewhere: "This setting changed on another device."
-            case .unconfirmed: "Couldn't confirm the change."
-            case .notChanged: "Not changed."
-            case .notReady: "Not changed. The computer isn't up to date yet."
-            case .declined, .checkUnavailable: "Not changed. \(VerificationWords.incomplete)"
+            case .unavailable: String(localized: .Catalog.catSwitchUnavailable)
+            case .checking: String(localized: .Catalog.catSwitchChecking)
+            case .changedElsewhere: String(localized: .Catalog.catSwitchChangedElsewhere)
+            case .unconfirmed: String(localized: .Catalog.catSwitchUnconfirmed)
+            case .notChanged: String(localized: .Catalog.catSwitchNotChanged)
+            case .notReady: String(localized: .Catalog.catSwitchNotReady)
+            case .declined, .checkUnavailable: "\(String(localized: .Catalog.catSwitchNotChanged)) \(VerificationWords.incomplete)"
             }
         }
     }

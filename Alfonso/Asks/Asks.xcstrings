@@ -1,0 +1,4272 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "a_fonso_first": {
+      "comment": "Heading for a hire or retirement ask when the Fonso who made the proposal has no known name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso"
+          }
+        }
+      }
+    },
+    "act_decline": {
+      "comment": "Final button after the reader opens the decline form for a hire or retirement proposal; the explanation is optional.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decline"
+          }
+        }
+      }
+    },
+    "action_sending": {
+      "comment": "Visible progress text inside a button that is sending an ask action, such as a clarification or a request to park the ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending…"
+          }
+        }
+      }
+    },
+    "action_sending_accessibility": {
+      "comment": "VoiceOver label that replaces a button's usual name while its request is being sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending"
+          }
+        }
+      }
+    },
+    "answer_empty": {
+      "comment": "Recorded form answer when the text field was submitted empty; this differs from a question that has no recorded answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left empty"
+          }
+        }
+      }
+    },
+    "answer_missing": {
+      "comment": "Line under a question in the recorded form when no answer is present for that question.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not answered"
+          }
+        }
+      }
+    },
+    "answer_none": {
+      "comment": "Recorded answer to a multiple-choice question when no options were picked and no written alternative was supplied.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "answer_sending_accessibility": {
+      "comment": "VoiceOver label on the answer button or chosen option while the answer is being sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending answer"
+          }
+        }
+      }
+    },
+    "approval_away": {
+      "comment": "Detail while the computer holding the approval is unreachable.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This approval opens as soon as %(computer)@ answers again."
+          }
+        }
+      }
+    },
+    "approval_away__the_computer": {
+      "comment": "Detail while the computer holding the approval is unreachable. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This approval opens as soon as the computer answers again."
+          }
+        }
+      }
+    },
+    "approval_gone": {
+      "comment": "Error heading when an approval can no longer be found, not when its computer is merely offline.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This approval isn't available"
+          }
+        }
+      }
+    },
+    "approval_gone_everywhere": {
+      "comment": "Detail when no paired computer has the approval.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No paired computer has it. It may have been answered, withdrawn or expired."
+          }
+        }
+      }
+    },
+    "approval_gone_from": {
+      "comment": "Detail when the named computer no longer holds the approval.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ no longer has it. It may have been answered, withdrawn or expired."
+          }
+        }
+      }
+    },
+    "approval_needed": {
+      "comment": "Header of an approval card and its page when neither a named requester nor a module can be shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approval needed"
+          }
+        }
+      }
+    },
+    "approval_unconfirmed": {
+      "comment": "Line below the pairing warning; it means the computer and has means confirmed this phone, as the heading explains.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This approval opens as soon as it has."
+          }
+        }
+      }
+    },
+    "ask_ahead_any_time": {
+      "comment": "Warning below the silence-policy heading when the time to answer has elapsed and the Fonso can proceed without an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silence deadline passed — may auto-proceed at any moment."
+          }
+        }
+      }
+    },
+    "ask_ahead_in": {
+      "comment": "Countdown below the silence-policy heading; time: a formatted duration until the Fonso can proceed without an answer, such as 5 minutes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-proceeds %(time)@ from now"
+          }
+        }
+      }
+    },
+    "ask_answer": {
+      "comment": "Label above the recorded answer text in the outcome section; answer is a noun, not a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer"
+          }
+        }
+      }
+    },
+    "ask_answered": {
+      "comment": "Outcome state when an answer is recorded; delivery to the Fonso may still be pending.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answered"
+          }
+        }
+      }
+    },
+    "ask_armed": {
+      "comment": "Confirmation hint on the send button after the first tap, before the next tap sends the written answer or completed form.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap again to send"
+          }
+        }
+      }
+    },
+    "ask_armed_dismiss": {
+      "comment": "Confirmation hint after the first tap on Dismiss this ask; the next tap closes the request without answering.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap again to dismiss without answering"
+          }
+        }
+      }
+    },
+    "ask_armed_option": {
+      "comment": "Confirmation hint after the reader taps an offered choice once; the next tap sends that choice as the answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap again to send this answer"
+          }
+        }
+      }
+    },
+    "ask_armed_with_notes": {
+      "comment": "Button title or second-tap prompt when unsent document notes go with an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tap again to send it with 1 note"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tap again to send it with %(count)lld notes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ask_armed_without_text": {
+      "comment": "Second-tap hint when a preset choice is selected while the reader has typed a different answer; the draft text is not sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap again to answer without your text"
+          }
+        }
+      }
+    },
+    "ask_attachments": {
+      "comment": "Section heading above the links and files the Fonso sent with the ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attachments"
+          }
+        }
+      }
+    },
+    "ask_away": {
+      "comment": "Detail while the computer holding the ask is unreachable.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ask opens as soon as %(computer)@ answers again."
+          }
+        }
+      }
+    },
+    "ask_away__the_computer": {
+      "comment": "Detail while the computer holding the ask is unreachable. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ask opens as soon as the computer answers again."
+          }
+        }
+      }
+    },
+    "ask_back": {
+      "comment": "Navigation title once the requested ask has loaded; ask is a noun meaning a question for the reader, not a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask"
+          }
+        }
+      }
+    },
+    "ask_cancelled": {
+      "comment": "Outcome state when an ask was cancelled before it was answered, distinct from the reader dismissing it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled"
+          }
+        }
+      }
+    },
+    "ask_cancelled_before": {
+      "comment": "Outcome of a cancelled ask to the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was cancelled before you answered."
+          }
+        }
+      }
+    },
+    "ask_cancelled_before_recipient": {
+      "comment": "Ask status, silence policy or outcome when another Fonso is to answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was cancelled before %(name)@ answered."
+          }
+        }
+      }
+    },
+    "ask_cancelled_before_recipient__the_other_fonso": {
+      "comment": "Ask status, silence policy or outcome when another Fonso is to answer. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was cancelled before the other Fonso answered."
+          }
+        }
+      }
+    },
+    "ask_cancelled_work_ended": {
+      "comment": "Outcome of an ask to the reader when its work ended.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The work it was for ended before you answered."
+          }
+        }
+      }
+    },
+    "ask_cancelled_work_ended_recipient": {
+      "comment": "Ask status, silence policy or outcome when another Fonso is to answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The work it was for ended before %(name)@ answered."
+          }
+        }
+      }
+    },
+    "ask_cancelled_work_ended_recipient__the_other_fonso": {
+      "comment": "Ask status, silence policy or outcome when another Fonso is to answer. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The work it was for ended before the other Fonso answered."
+          }
+        }
+      }
+    },
+    "ask_computer_not_answering": {
+      "comment": "Navigation title when the computer that holds the ask cannot be reached; answering here means responding to the connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer not answering"
+          }
+        }
+      }
+    },
+    "ask_context": {
+      "comment": "Heading above the background the Fonso supplied to explain the question.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Context"
+          }
+        }
+      }
+    },
+    "ask_damage": {
+      "comment": "Tag on the question when the decision can cause material harm, rather than a minor or cosmetic change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Material damage"
+          }
+        }
+      }
+    },
+    "ask_delivering": {
+      "comment": "Line under the Answered state when the computer recorded the answer but has yet to deliver it to the Fonso that asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivering to the Fonso."
+          }
+        }
+      }
+    },
+    "ask_dismiss_action": {
+      "comment": "Action label for closing this ask without answering; the first tap asks for confirmation rather than closing it immediately.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss this ask"
+          }
+        }
+      }
+    },
+    "ask_dismiss_armed_accessibility": {
+      "comment": "Spoken label on the armed dismiss control.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss this ask, Tap again to dismiss without answering"
+          }
+        }
+      }
+    },
+    "ask_dismiss_explanation": {
+      "comment": "Line beneath the dismiss action explaining when to close an outdated request rather than answer it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismissing ends the request without an answer. Use it when the ask has gone stale."
+          }
+        }
+      }
+    },
+    "ask_dismissed": {
+      "comment": "Outcome state when the reader closed the ask without an answer using Dismiss this ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismissed"
+          }
+        }
+      }
+    },
+    "ask_dismissing": {
+      "comment": "VoiceOver label on the dismiss button while the request to close the ask is being sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismissing the ask"
+          }
+        }
+      }
+    },
+    "ask_earlier": {
+      "comment": "Heading above recorded answers from an earlier round of the same form.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your earlier answers"
+          }
+        }
+      }
+    },
+    "ask_earlier_rounds": {
+      "comment": "Heading above earlier rounds of recorded form answers; count: the number of earlier rounds, such as 3.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your earlier answers, %(count)lld rounds"
+          }
+        }
+      }
+    },
+    "ask_form_newer": {
+      "comment": "Note beside a question this version cannot display or edit; the recommended value is sent if the reader submits the form.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This question needs a newer version of the app. When you send the form, the recommended answer is used."
+          }
+        }
+      }
+    },
+    "ask_form_unreadable": {
+      "comment": "Notice below the answers heading when this app version cannot read the form's questions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version of Alfonso can’t read the questions on this form."
+          }
+        }
+      }
+    },
+    "ask_gone": {
+      "comment": "Error heading when the ask cannot be found, not when the computer is merely unreachable.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ask isn't available"
+          }
+        }
+      }
+    },
+    "ask_gone_everywhere": {
+      "comment": "Detail when no paired computer has the ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No paired computer has it. It may have been withdrawn."
+          }
+        }
+      }
+    },
+    "ask_gone_from": {
+      "comment": "Detail when the named computer no longer holds the ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ no longer has it. It may have been withdrawn."
+          }
+        }
+      }
+    },
+    "ask_may_have_moved": {
+      "comment": "First sentence when an ask may have moved and its new computer cannot be reached.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may have moved to a computer that can't be reached right now."
+          }
+        }
+      }
+    },
+    "ask_may_have_moved__the_fonso": {
+      "comment": "First sentence when an ask may have moved and its new computer cannot be reached. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso may have moved to a computer that can't be reached right now."
+          }
+        }
+      }
+    },
+    "ask_move_not_answered": {
+      "comment": "Separate sentence after the explanation that the Fonso may have moved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your answer wasn't recorded."
+          }
+        }
+      }
+    },
+    "ask_move_not_asked": {
+      "comment": "Separate sentence after the explanation that the Fonso may have moved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your question wasn't sent."
+          }
+        }
+      }
+    },
+    "ask_move_not_checked": {
+      "comment": "Separate sentence after the explanation that the Fonso may have moved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It couldn't be checked."
+          }
+        }
+      }
+    },
+    "ask_move_not_dismissed": {
+      "comment": "Separate sentence after the explanation that the Fonso may have moved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This wasn't dismissed."
+          }
+        }
+      }
+    },
+    "ask_move_not_parked": {
+      "comment": "Separate sentence after the explanation that the Fonso may have moved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This wasn't parked."
+          }
+        }
+      }
+    },
+    "ask_move_not_unparked": {
+      "comment": "Separate sentence after the explanation that the Fonso may have moved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This wasn't unparked."
+          }
+        }
+      }
+    },
+    "ask_moving_not_answered": {
+      "comment": "Failure when a moving Fonso prevents an ask action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is moving to another computer, so your answer wasn't recorded. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "ask_moving_not_answered__the_fonso": {
+      "comment": "Failure when a moving Fonso prevents an ask action. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso is moving to another computer, so your answer wasn't recorded. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "ask_moving_not_asked": {
+      "comment": "Failure when a moving Fonso prevents an ask action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is moving to another computer, so your question wasn't sent. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "ask_moving_not_asked__the_fonso": {
+      "comment": "Failure when a moving Fonso prevents an ask action. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso is moving to another computer, so your question wasn't sent. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "ask_moving_not_checked": {
+      "comment": "Failure when a moving Fonso prevents an ask action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is moving to another computer, so it couldn't be checked. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "ask_moving_not_checked__the_fonso": {
+      "comment": "Failure when a moving Fonso prevents an ask action. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso is moving to another computer, so it couldn't be checked. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "ask_moving_not_dismissed": {
+      "comment": "Failure when a moving Fonso prevents an ask action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is moving to another computer, so this wasn't dismissed. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "ask_moving_not_dismissed__the_fonso": {
+      "comment": "Failure when a moving Fonso prevents an ask action. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso is moving to another computer, so this wasn't dismissed. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "ask_moving_not_parked": {
+      "comment": "Failure when a moving Fonso prevents an ask action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is moving to another computer, so this wasn't parked. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "ask_moving_not_parked__the_fonso": {
+      "comment": "Failure when a moving Fonso prevents an ask action. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso is moving to another computer, so this wasn't parked. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "ask_moving_not_unparked": {
+      "comment": "Failure when a moving Fonso prevents an ask action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is moving to another computer, so this wasn't unparked. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "ask_moving_not_unparked__the_fonso": {
+      "comment": "Failure when a moving Fonso prevents an ask action. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso is moving to another computer, so this wasn't unparked. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "ask_never_ahead": {
+      "comment": "Silence policy of a material-damage ask addressed to the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waits for you — material damage never auto-proceeds."
+          }
+        }
+      }
+    },
+    "ask_never_ahead_recipient": {
+      "comment": "Ask status, silence policy or outcome when another Fonso is to answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waits for %(name)@ — material damage never auto-proceeds."
+          }
+        }
+      }
+    },
+    "ask_never_ahead_recipient__the_other_fonso": {
+      "comment": "Ask status, silence policy or outcome when another Fonso is to answer. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waits for the other Fonso — material damage never auto-proceeds."
+          }
+        }
+      }
+    },
+    "ask_note": {
+      "comment": "Label above a note left with a closed ask, in place of the Answer label when the request was not answered.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        }
+      }
+    },
+    "ask_number": {
+      "comment": "Placeholder inside an empty numeric answer field on a form; any unit is shown separately beside the field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Number"
+          }
+        }
+      }
+    },
+    "ask_number_down": {
+      "comment": "VoiceOver label for the minus button that lowers the form field's number by one permitted step.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decrease"
+          }
+        }
+      }
+    },
+    "ask_number_up": {
+      "comment": "VoiceOver label for the plus button that raises the form field's number by one permitted step.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Increase"
+          }
+        }
+      }
+    },
+    "ask_opening": {
+      "comment": "Navigation title while the phone fetches the requested ask; opening describes a process in progress.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening ask"
+          }
+        }
+      }
+    },
+    "ask_outcome": {
+      "comment": "Section heading above the recorded state and any answer or note after an ask ends.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outcome"
+          }
+        }
+      }
+    },
+    "ask_own_words": {
+      "comment": "Heading above the text box below preset choices, offering a written answer in place of a listed option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Or answer in your own words"
+          }
+        }
+      }
+    },
+    "ask_page_close": {
+      "comment": "VoiceOver label for the close icon in the ask page header; it closes the page without dismissing the request.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "ask_recommended": {
+      "comment": "Badge beside the choice the Fonso recommends, including next to the recorded answer when it used that recommendation.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended"
+          }
+        }
+      }
+    },
+    "ask_resolved": {
+      "comment": "Generic outcome state for an ended ask when no more specific status or computer-supplied state is available.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resolved"
+          }
+        }
+      }
+    },
+    "ask_scope": {
+      "comment": "Heading above the Fonso's description of what this decision covers, such as which files may change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scope"
+          }
+        }
+      }
+    },
+    "ask_send": {
+      "comment": "Button that sends a single answer in the reader's own words, rather than a form of several answers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send answer"
+          }
+        }
+      }
+    },
+    "ask_send_form": {
+      "comment": "Button that submits the completed form of answers together, rather than one answer at a time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send answers"
+          }
+        }
+      }
+    },
+    "ask_sending": {
+      "comment": "Visible progress text below the selected option while its answer is being sent to the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending this answer"
+          }
+        }
+      }
+    },
+    "ask_silence": {
+      "comment": "Heading above what happens when the reader does not answer, including whether the Fonso can continue on its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you don't answer"
+          }
+        }
+      }
+    },
+    "ask_silence_form": {
+      "comment": "Line below the silence-policy heading for a form that can be submitted automatically using the Fonso's recommended choices.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso goes ahead with the recommended answers."
+          }
+        }
+      }
+    },
+    "ask_silence_recipient": {
+      "comment": "Ask status, silence policy or outcome when another Fonso is to answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If %(name)@ doesn't answer"
+          }
+        }
+      }
+    },
+    "ask_silence_recipient__the_other_fonso": {
+      "comment": "Ask status, silence policy or outcome when another Fonso is to answer. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the other Fonso doesn't answer"
+          }
+        }
+      }
+    },
+    "ask_stops": {
+      "comment": "Status of blocking work when the reader must answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped until you answer"
+          }
+        }
+      }
+    },
+    "ask_stops_recipient": {
+      "comment": "Ask status, silence policy or outcome when another Fonso is to answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped until %(name)@ answers"
+          }
+        }
+      }
+    },
+    "ask_stops_recipient__the_other_fonso": {
+      "comment": "Ask status, silence policy or outcome when another Fonso is to answer. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped until the other Fonso answers"
+          }
+        }
+      }
+    },
+    "ask_tab": {
+      "comment": "Navigation title of the ask detail page; ask is a noun meaning a question put to the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask"
+          }
+        }
+      }
+    },
+    "ask_type_answer": {
+      "comment": "Placeholder in a text box for a written answer, whether on an individual ask or in a form.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type an answer"
+          }
+        }
+      }
+    },
+    "ask_unavailable": {
+      "comment": "Navigation title when the requested ask cannot be opened, also shown as the heading if a hire proposal cannot be read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask unavailable"
+          }
+        }
+      }
+    },
+    "ask_unconfirmed": {
+      "comment": "Line below the pairing warning; it means the computer and has means confirmed this phone, as the heading explains.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ask opens as soon as it has."
+          }
+        }
+      }
+    },
+    "ask_unsure": {
+      "comment": "Status while the outcome of an answer is not yet known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This answer is still settling. The connection ended before the computer confirmed it, so it may already be recorded — reconnecting resolves it."
+          }
+        }
+      }
+    },
+    "ask_went_ahead": {
+      "comment": "Outcome state when the Fonso proceeded on its own before any answer was recorded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proceeded without an answer"
+          }
+        }
+      }
+    },
+    "ask_why": {
+      "comment": "Heading above the Fonso's explanation of why the decision is important, separate from background or scope.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why it matters"
+          }
+        }
+      }
+    },
+    "ask_write_own": {
+      "comment": "Label of the selectable alternative to preset form choices; selecting it lets the reader type an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write my own"
+          }
+        }
+      }
+    },
+    "ask_your_answer": {
+      "comment": "Section heading above answer options on the ask page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your answer"
+          }
+        }
+      }
+    },
+    "ask_your_answers": {
+      "comment": "Heading above the current questions and answer controls on a form, distinct from its earlier rounds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your answers"
+          }
+        }
+      }
+    },
+    "attachment_close": {
+      "comment": "VoiceOver label on the close icon of the attachment viewer; it returns to the ask without removing the attachment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "attachment_fetching": {
+      "comment": "Status beside the spinner while the phone downloads an attachment from the computer that supplied it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fetching from the computer"
+          }
+        }
+      }
+    },
+    "attachment_file": {
+      "comment": "Accessibility label for the document icon on a failed attachment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        }
+      }
+    },
+    "attachment_file_failed": {
+      "comment": "Heading when a document fails to load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load this file"
+          }
+        }
+      }
+    },
+    "attachment_line_range": {
+      "comment": "Caption when showing only part of an attachment; first, last and total are formatted line numbers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lines %(first)@–%(last)@ of %(total)@"
+          }
+        }
+      }
+    },
+    "attachment_load_failed": {
+      "comment": "Detail under the failure heading when the attachment did not load and no more specific cause is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Didn't load."
+          }
+        }
+      }
+    },
+    "attachment_next": {
+      "comment": "VoiceOver action that moves to the next attachment in the viewer, available when a later attachment exists.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next attachment"
+          }
+        }
+      }
+    },
+    "attachment_no_address": {
+      "comment": "Explanation on an attachment link that cannot open because the ask included no web address for it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This link can't be opened here: the ask didn't include a web address."
+          }
+        }
+      }
+    },
+    "attachment_no_place": {
+      "comment": "Explanation beneath an attachment that has no file location in the ask, so the phone cannot fetch it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This attachment cannot be opened: the ask did not say where it lives."
+          }
+        }
+      }
+    },
+    "attachment_not_image": {
+      "comment": "Error heading after the attachment's image bytes could not be decoded for display.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This image attachment could not be decoded."
+          }
+        }
+      }
+    },
+    "attachment_not_sent": {
+      "comment": "Body when the computer did not send the requested attachment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't send it."
+          }
+        }
+      }
+    },
+    "attachment_not_sent__the_computer": {
+      "comment": "Body when the computer did not send the requested attachment. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer didn't send it."
+          }
+        }
+      }
+    },
+    "attachment_not_text": {
+      "comment": "Error heading when the attachment was expected to contain text but its bytes could not be decoded as text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This text attachment could not be decoded."
+          }
+        }
+      }
+    },
+    "attachment_number": {
+      "comment": "Fallback label for an attachment in a clarification message when its title is unknown; index: the file number, such as 2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attachment %(index)lld"
+          }
+        }
+      }
+    },
+    "attachment_open": {
+      "comment": "VoiceOver label for opening an attached file inside the app; title: the attachment's display name, such as Plan.pdf.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open %(title)@"
+          }
+        }
+      }
+    },
+    "attachment_open_browser": {
+      "comment": "VoiceOver label for opening an attached web link in the browser; title: the link's display name, such as Project dashboard.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open %(title)@ in the browser"
+          }
+        }
+      }
+    },
+    "attachment_page": {
+      "comment": "Accessibility label for the web-page icon on a failed attachment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page"
+          }
+        }
+      }
+    },
+    "attachment_page_failed": {
+      "comment": "Heading when a web page fails to load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load this page"
+          }
+        }
+      }
+    },
+    "attachment_picture": {
+      "comment": "Accessibility label for the image icon on a failed attachment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture"
+          }
+        }
+      }
+    },
+    "attachment_picture_failed": {
+      "comment": "Heading when a picture fails to load.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load this picture"
+          }
+        }
+      }
+    },
+    "attachment_position": {
+      "comment": "Spoken position indicator in the attachment pager, starting at one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attachment %(number)lld of %(count)lld"
+          }
+        }
+      }
+    },
+    "attachment_previous": {
+      "comment": "VoiceOver action that moves to the previous attachment in the viewer, available when an earlier attachment exists.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous attachment"
+          }
+        }
+      }
+    },
+    "attachment_retry": {
+      "comment": "Button that retries loading an attachment when the failure can be retried.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "attachment_retry_hint": {
+      "comment": "Sentence appended to a failed attachment row when tapping retries.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to try again."
+          }
+        }
+      }
+    },
+    "attachment_retry_named": {
+      "comment": "VoiceOver label for the row that retries a failed download; title: a file name, such as Plan.pdf.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry loading %(title)@"
+          }
+        }
+      }
+    },
+    "attachment_unopenable": {
+      "comment": "Detail beneath the attachment error heading when no reason is available and retrying is not offered; here means in this app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This attachment can't be opened here."
+          }
+        }
+      }
+    },
+    "attachment_unsupported_body": {
+      "comment": "Error heading when the attachment viewer cannot display this file type; here means in the viewer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This kind of file can't be shown here."
+          }
+        }
+      }
+    },
+    "attachment_unsupported_heading": {
+      "comment": "VoiceOver label for the document icon shown when the viewer cannot display the attached file type.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document"
+          }
+        }
+      }
+    },
+    "bell_hard_to_undo": {
+      "comment": "Tag on a decision whose effects are difficult to reverse after it goes ahead.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hard to undo"
+          }
+        }
+      }
+    },
+    "cancel": {
+      "comment": "Button that closes the parking editor without saving.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "cant_ask_back_not_offered": {
+      "comment": "Line in place of the clarification composer when this computer does not allow this phone to send follow-up questions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer does not accept clarification questions from this device."
+          }
+        }
+      }
+    },
+    "cant_dismiss_no_asker": {
+      "comment": "Dismissal error when the ask does not identify the Fonso that made it, so it cannot safely be closed without answering.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ask doesn't say which Fonso asked it, so it can't be dismissed."
+          }
+        }
+      }
+    },
+    "cant_dismiss_not_offered": {
+      "comment": "Why the dismiss button is disabled on this ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ needs an update before it can dismiss this question safely. The question stays open."
+          }
+        }
+      }
+    },
+    "cant_dismiss_not_offered__the_computer": {
+      "comment": "Why the dismiss button is disabled on this ask. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer needs an update before it can dismiss this question safely. The question stays open."
+          }
+        }
+      }
+    },
+    "cant_dismiss_permission": {
+      "comment": "Dismissal error when the computer does not allow this phone to close asks without answering.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer does not accept ask dismissals from this device."
+          }
+        }
+      }
+    },
+    "cant_not_open": {
+      "comment": "Notice when an action can no longer be taken because the ask has already ended; open describes the state, not a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ask is no longer open."
+          }
+        }
+      }
+    },
+    "cant_nothing": {
+      "comment": "Validation notice when the reader tries to send without picking or supplying an answer first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an answer first."
+          }
+        }
+      }
+    },
+    "cant_nothing_back": {
+      "comment": "Validation notice when the reader tries to send a clarification follow-up without typing a question.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type a question first."
+          }
+        }
+      }
+    },
+    "cant_problems": {
+      "comment": "Form submission error when one or more answers need fixing; the reasons are shown at the affected questions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some answers need a change before the form can be sent."
+          }
+        }
+      }
+    },
+    "cant_reach": {
+      "comment": "Heading when an ask or approval cannot reach the paired computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't reach %(computer)@"
+          }
+        }
+      }
+    },
+    "cant_reach__the_computer": {
+      "comment": "Heading when an ask or approval cannot reach the paired computer. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't reach the computer"
+          }
+        }
+      }
+    },
+    "capability_code_reading": {
+      "comment": "Name of the permission to read source code in a hire proposal's list of changes, used when the computer did not supply a label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code reading"
+          }
+        }
+      }
+    },
+    "check_ask_closed": {
+      "comment": "Failed-action notice when the request was answered or closed before the reader could act on it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This question is already answered or closed."
+          }
+        }
+      }
+    },
+    "check_ask_failed": {
+      "comment": "Warning when the phone cannot refresh the ask to see whether it has changed; it means the version already on this page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check this ask for changes, so it may be out of date."
+          }
+        }
+      }
+    },
+    "context_warning": {
+      "comment": "VoiceOver label for the warning icon on an attachment that failed to play or decode.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning"
+          }
+        }
+      }
+    },
+    "dismiss_already_answered": {
+      "comment": "Result after attempting dismissal when someone had already answered; the existing answer stays and the ask was not dismissed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already answered — the answer stands."
+          }
+        }
+      }
+    },
+    "dismiss_already_resolved": {
+      "comment": "Result after attempting dismissal when the request had already ended another way; do not imply this attempt closed it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already resolved."
+          }
+        }
+      }
+    },
+    "dismiss_confirmed": {
+      "comment": "Result confirming the pending ask was closed by the reader without an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask dismissed."
+          }
+        }
+      }
+    },
+    "dismiss_explained": {
+      "comment": "Hint on the dismiss action explaining that it closes an outdated ask without sending an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends the request without an answer. Use it when the ask has gone stale."
+          }
+        }
+      }
+    },
+    "dismiss_failed_code": {
+      "comment": "Result for an unrecognized dismissal refusal; code: the computer's unaltered error code, such as ask_forbidden.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not dismiss this ask (%(code)@)."
+          }
+        }
+      }
+    },
+    "dismiss_gone": {
+      "comment": "Result after attempting dismissal when the computer no longer has the referenced ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ask no longer exists."
+          }
+        }
+      }
+    },
+    "dismiss_still_pending": {
+      "comment": "Dismissal result when a check proves the computer still lists the ask as pending, so it was not closed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer still lists this ask, so it was not dismissed."
+          }
+        }
+      }
+    },
+    "dismiss_unconfirmed": {
+      "comment": "Dismissal result when the phone cannot verify whether the computer closed the ask; do not imply success or failure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The dismissal couldn't be confirmed."
+          }
+        }
+      }
+    },
+    "draft_cancel": {
+      "comment": "Button shown during discard confirmation that keeps the saved draft and returns to the ordinary draft controls.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "draft_confirm_discard": {
+      "comment": "Destructive confirmation button that permanently removes the saved text for this ask, not the ask itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard draft"
+          }
+        }
+      }
+    },
+    "draft_copy": {
+      "comment": "Button that copies the saved draft text to the clipboard without sending or deleting it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
+    "draft_discard": {
+      "comment": "Button that starts confirmation before deleting the saved draft; the first tap does not delete anything.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard"
+          }
+        }
+      }
+    },
+    "draft_heading": {
+      "comment": "Heading above the reader's saved draft text and its copy and discard buttons.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your draft"
+          }
+        }
+      }
+    },
+    "form_constraint_at_least": {
+      "comment": "Hint next to a number field with a formatted lower bound.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(low)@ or more"
+          }
+        }
+      }
+    },
+    "form_constraint_at_most": {
+      "comment": "Hint next to a number field with a formatted upper bound.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to %(high)@"
+          }
+        }
+      }
+    },
+    "form_constraint_between": {
+      "comment": "Hint next to a number field with two formatted bounds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %(low)@ to %(high)@"
+          }
+        }
+      }
+    },
+    "form_constraint_step": {
+      "comment": "Step-size item in the comma-separated number constraint hint.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in steps of %(step)@"
+          }
+        }
+      }
+    },
+    "form_constraint_whole_numbers": {
+      "comment": "Item in the numeric field's constraint hint when only integers are allowed and there is no separate step size.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "whole numbers"
+          }
+        }
+      }
+    },
+    "form_fix_to_send": {
+      "comment": "Instruction below the form's answer controls when marked answers still need changes before the form can be submitted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fix the answers marked above to send."
+          }
+        }
+      }
+    },
+    "hire_back": {
+      "comment": "Button that leaves the decline form or cancels an accessible retirement confirmation without acting on the proposal.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "hire_button": {
+      "comment": "Primary button to accept a hire proposal for the named Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hire %(name)@"
+          }
+        }
+      }
+    },
+    "hire_change_delivery_search": {
+      "comment": "Value after a tool or skill name in the proposed changes; Search means the Fonso looks it up when needed, not a button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "hire_change_first": {
+      "comment": "Button that opens editing of a hire proposal before any decision is sent; it does not approve the hire.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change first…"
+          }
+        }
+      }
+    },
+    "hire_change_off": {
+      "comment": "A proposed capability change, on the right of a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "off"
+          }
+        }
+      }
+    },
+    "hire_change_on": {
+      "comment": "A proposed capability change, on the right of a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on"
+          }
+        }
+      }
+    },
+    "hire_changes": {
+      "comment": "Number of persona settings changed in a hire proposal.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld change from the persona's defaults"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld changes from the persona's defaults"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hire_close": {
+      "comment": "Button below the recorded outcome that closes the hire or retirement page, without changing the decision.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "hire_computer": {
+      "comment": "Label above the name of the computer that would run the proposed hire.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer"
+          }
+        }
+      }
+    },
+    "hire_decline": {
+      "comment": "Button that opens a form for declining the proposal with an optional explanation; the ellipsis means it does not decline immediately.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decline…"
+          }
+        }
+      }
+    },
+    "hire_declined": {
+      "comment": "Outcome displayed after declining to hire or retire a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declined."
+          }
+        }
+      }
+    },
+    "hire_defaults": {
+      "comment": "Heading in the hire proposal when no changes from the persona's default settings are proposed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The persona's defaults"
+          }
+        }
+      }
+    },
+    "hire_done": {
+      "comment": "Outcome line confirming a hire succeeded; name: the newly hired Fonso's name, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is hired."
+          }
+        }
+      }
+    },
+    "hire_exists_no_chat": {
+      "comment": "Line beneath a failed hire outcome when a Fonso was created but its chat has not started; name: that Fonso's name, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ exists, with no chat yet."
+          }
+        }
+      }
+    },
+    "hire_has_choices": {
+      "comment": "Note under a persona package that requires install-time choices; it means that package, which must be installed before hiring.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This persona asks you to choose options when it's installed. Install it from the Catalog first, then hire it."
+          }
+        }
+      }
+    },
+    "hire_hidden": {
+      "comment": "Count of proposed changes this phone cannot display.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld more change this phone can't show yet."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld more changes this phone can't show yet."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hire_in_charge": {
+      "comment": "Label above the job or responsibility described in a hire or retirement proposal; not an instruction.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In charge of"
+          }
+        }
+      }
+    },
+    "hire_made_of": {
+      "comment": "Label above the persona defaults or the list of changes that the hire proposes for those defaults.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made of"
+          }
+        }
+      }
+    },
+    "hire_name": {
+      "comment": "Label above the proposed new Fonso's name in the hire details.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "hire_other_persona": {
+      "comment": "Value in the Persona section when this proposal's persona cannot be identified as one the phone knows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another persona"
+          }
+        }
+      }
+    },
+    "hire_other_runner": {
+      "comment": "Value in the Runs on section when the phone cannot name the software that will run this Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another runner"
+          }
+        }
+      }
+    },
+    "hire_persona": {
+      "comment": "Label above the persona, the set of behavior and settings the proposed new Fonso would use.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persona"
+          }
+        }
+      }
+    },
+    "hire_persona_builtin": {
+      "comment": "Note below the standard Fonso persona when there is no package version; Built in means supplied with the app, not installed separately.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Built in."
+          }
+        }
+      }
+    },
+    "hire_persona_new": {
+      "comment": "Note under a composed persona in a hire proposal. Both names are known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New persona, written by %(name)@. Saved in the %(workspace)@ workspace if you hire."
+          }
+        }
+      }
+    },
+    "hire_persona_new__a_fonso": {
+      "comment": "Note under a composed persona in a hire proposal. Only the workspace is named.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New persona, written by A Fonso. Saved in the %(workspace)@ workspace if you hire."
+          }
+        }
+      }
+    },
+    "hire_persona_new__a_fonso__its_workspace": {
+      "comment": "Note under a composed persona in a hire proposal. The proposer and workspace are both unnamed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New persona, written by A Fonso. Saved in its workspace if you hire."
+          }
+        }
+      }
+    },
+    "hire_persona_new__its_workspace": {
+      "comment": "Note under a composed persona in a hire proposal. Only the proposer is named.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New persona, written by %(name)@. Saved in its workspace if you hire."
+          }
+        }
+      }
+    },
+    "hire_place": {
+      "comment": "Label above the proposed project or workspace and any reporting relationship; In introduces placement, not a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In"
+          }
+        }
+      }
+    },
+    "hire_proposes": {
+      "comment": "Heading for a hire proposal; name is the proposer, not the new Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ proposes hiring a Fonso"
+          }
+        }
+      }
+    },
+    "hire_proposes__a_fonso": {
+      "comment": "Heading for a hire proposal; name is the proposer, not the new Fonso. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso proposes hiring a Fonso"
+          }
+        }
+      }
+    },
+    "hire_reason": {
+      "comment": "Heading for the proposer’s reason for hiring or retiring a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@'s reason"
+          }
+        }
+      }
+    },
+    "hire_reason__a_fonso": {
+      "comment": "Heading for the proposer’s reason for hiring or retiring a Fonso. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso's reason"
+          }
+        }
+      }
+    },
+    "hire_reports_to": {
+      "comment": "Line under placement giving the new hire's supervisor; name: the supervising Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports to %(name)@"
+          }
+        }
+      }
+    },
+    "hire_review_all_changes": {
+      "comment": "Warning near the hire controls when the phone cannot show all proposed changes and approval is therefore unavailable.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can’t approve a hire until you can review every change."
+          }
+        }
+      }
+    },
+    "hire_runs_on": {
+      "comment": "Label above the software or model that would run the proposed new Fonso, separate from the computer name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runs on"
+          }
+        }
+      }
+    },
+    "hire_starts_in": {
+      "comment": "Label above the folder where the proposed new Fonso would start work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starts in"
+          }
+        }
+      }
+    },
+    "hire_stopped": {
+      "comment": "Outcome when a hire failed; why is a separate explanation after the colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The hire stopped: %(why)@"
+          }
+        }
+      }
+    },
+    "hire_tell_why": {
+      "comment": "Label on the optional explanation field when declining a hire.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell %(name)@ why (optional)"
+          }
+        }
+      }
+    },
+    "hire_tell_why__the_fonso": {
+      "comment": "Label on the optional explanation field when declining a hire. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell the Fonso why (optional)"
+          }
+        }
+      }
+    },
+    "hire_why_other": {
+      "comment": "Fallback explanation after a failed hire when there is no more specific reason for why it stopped.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The hire couldn't be made."
+          }
+        }
+      }
+    },
+    "hire_workspace": {
+      "comment": "Value of the placement field when the new Fonso will lead the named workspace.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ workspace"
+          }
+        }
+      }
+    },
+    "makeup_way_direct": {
+      "comment": "Value after a tool or skill name in the proposed changes; Direct means the tools are in the Fonso's tool list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct"
+          }
+        }
+      }
+    },
+    "makeup_way_pinned": {
+      "comment": "Value after a tool or skill name in the proposed changes; Pinned means a note tells the Fonso how to call the tools from code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinned"
+          }
+        }
+      }
+    },
+    "not_done_answer_refused": {
+      "comment": "Error line when the computer explicitly refused the answer and did not record it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused the answer, so it wasn't recorded."
+          }
+        }
+      }
+    },
+    "not_done_answer_unreachable": {
+      "comment": "Error line when the attempted answer is known not to have reached the computer, so retrying is safe.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your answer didn't reach the computer, so it wasn't recorded. Try again."
+          }
+        }
+      }
+    },
+    "not_done_dismiss_refused": {
+      "comment": "Error line when the computer explicitly refused the request to close the ask without answering.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused the dismissal."
+          }
+        }
+      }
+    },
+    "not_done_dismiss_unreachable": {
+      "comment": "Error line when the dismissal request is known not to have reached the computer, so the ask was not dismissed by it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The dismissal wasn't sent: your phone couldn't reach the computer."
+          }
+        }
+      }
+    },
+    "not_done_park": {
+      "comment": "Error heading when an attempt to park an ask or bring it back fails; it means the ask, not the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't park it"
+          }
+        }
+      }
+    },
+    "not_done_question_refused": {
+      "comment": "Error line when the computer explicitly refused the reader's clarification follow-up, not the original ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused the question."
+          }
+        }
+      }
+    },
+    "not_done_question_unreachable": {
+      "comment": "Error line when the reader's clarification follow-up is known not to have reached the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your question wasn't sent: your phone couldn't reach the computer."
+          }
+        }
+      }
+    },
+    "notes_answer_unsent": {
+      "comment": "Status below the document notes section when the computer accepted the notes but the answer itself has not been sent yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your notes are sent. Your answer isn't yet."
+          }
+        }
+      }
+    },
+    "notes_cannot_send": {
+      "comment": "Metadata that counts empty notes beside a document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 note can't be sent"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notes can't be sent"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_confirm_without_text": {
+      "comment": "Button title or second-tap prompt when unsent document notes go with an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tap again to send it with 1 note, without your text"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tap again to send it with %(count)lld notes, without your text"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_go_with_answer": {
+      "comment": "Summary of notes sent before the answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 note goes with your answer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notes go with your answer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_leave_out": {
+      "comment": "Button that lets the answer proceed without the document notes that could not be sent; the notes stay in their documents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer without the notes"
+          }
+        }
+      }
+    },
+    "notes_left_out": {
+      "comment": "Status by the answer controls after leaving failed notes out; these notes are the unsent document notes, not the typed answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your answer goes without these notes."
+          }
+        }
+      }
+    },
+    "notes_not_sent": {
+      "comment": "Metadata that counts unsent notes beside a document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 note not sent"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notes not sent"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_on_earlier_document": {
+      "comment": "Warning above the ask answer controls.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 note is on an earlier version of a document."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notes are on an earlier version of a document."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_on_earlier_version": {
+      "comment": "Metadata beside a document affected by unsent notes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 note is on an earlier version"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notes are on an earlier version"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_send_answer": {
+      "comment": "Button title or second-tap prompt when unsent document notes go with an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Send answer with 1 note"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Send answer with %(count)lld notes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_send_answers": {
+      "comment": "Button title or second-tap prompt when unsent document notes go with an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Send answers with 1 note"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Send answers with %(count)lld notes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_send_failed": {
+      "comment": "Warning by the answer controls when a failed document-note send stopped the app from sending the answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your notes couldn't be sent yet, so your answer isn't sent either. Try again."
+          }
+        }
+      }
+    },
+    "notes_sending": {
+      "comment": "Progress line while document notes are being sent before the app can send the answer itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending your notes first"
+          }
+        }
+      }
+    },
+    "notice_already_answered": {
+      "comment": "Notice after trying to answer a question already answered elsewhere; the page shows the existing recorded answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already answered — showing the recorded answer."
+          }
+        }
+      }
+    },
+    "notice_already_answered_form": {
+      "comment": "Notice after trying to submit a form already answered elsewhere; the page shows that round's recorded answers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already answered. Showing the recorded answers."
+          }
+        }
+      }
+    },
+    "notice_already_settled": {
+      "comment": "Form submission notice when an answer elsewhere or automatic action has already ended the ask; showing refers to the recorded result now displayed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already settled. Showing what was recorded."
+          }
+        }
+      }
+    },
+    "notice_answer_sent": {
+      "comment": "Notice when the recorded answer matches the single answer the reader sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer sent."
+          }
+        }
+      }
+    },
+    "notice_answers_already_recorded": {
+      "comment": "Form submission notice when the computer reports that the answers were already recorded, not newly submitted by this attempt.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These answers were already recorded."
+          }
+        }
+      }
+    },
+    "notice_answers_sent": {
+      "comment": "Notice when the computer confirms the form answers were sent or the recorded answers match the reader's submission.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answers sent."
+          }
+        }
+      }
+    },
+    "notice_ask_changed": {
+      "comment": "Notice when the question changed before an action completed; it means the updated question should be read again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This question was updated. Please look at it again."
+          }
+        }
+      }
+    },
+    "notice_ask_gone": {
+      "comment": "Notice after an action when the computer no longer has this ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask no longer exists"
+          }
+        }
+      }
+    },
+    "notice_form_changed": {
+      "comment": "Notice when a changed form was reloaded after a refused submission; the reader should review the answers against the new questions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This form changed while you answered. Check your answers, then send again."
+          }
+        }
+      }
+    },
+    "own_answer_heading": {
+      "comment": "Prefix before a quoted answer that another Fonso typed, rather than picking a listed choice; own refers to the answerer's words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Own answer"
+          }
+        }
+      }
+    },
+    "own_words_answer": {
+      "comment": "Introduces the reader’s own quoted text in a recorded form answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your answer"
+          }
+        }
+      }
+    },
+    "park": {
+      "comment": "Button that opens or confirms parking an ask, meaning it stays open but is set aside and stops sending reminders to the asker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Park for later"
+          }
+        }
+      }
+    },
+    "park_back": {
+      "comment": "Button that returns an ask to the active list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unpark"
+          }
+        }
+      }
+    },
+    "park_explained": {
+      "comment": "Explanation of what parking does to reminders. The name is the recipient Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stops the reminders to %(name)@. You can still answer it."
+          }
+        }
+      }
+    },
+    "park_explained__the_fonso": {
+      "comment": "Explanation of what parking does to reminders. The Fonso is unnamed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stops the reminders to the Fonso. You can still answer it."
+          }
+        }
+      }
+    },
+    "park_explained__the_worker": {
+      "comment": "Explanation of what parking does to reminders. The worker and its lead are unnamed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stops the reminders to the worker. You can still answer it."
+          }
+        }
+      }
+    },
+    "park_explained__worker_of": {
+      "comment": "Explanation of what parking does to reminders. The worker has no name; lead is the name of its Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stops the reminders to %(lead)@'s worker. You can still answer it."
+          }
+        }
+      }
+    },
+    "park_form_explained": {
+      "comment": "Explanation of what parking does to reminders. The name is the recipient Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking it stops the reminders to %(name)@. The question stays open, and you can still answer it."
+          }
+        }
+      }
+    },
+    "park_form_explained__the_fonso": {
+      "comment": "Explanation of what parking does to reminders. The Fonso is unnamed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking it stops the reminders to the Fonso. The question stays open, and you can still answer it."
+          }
+        }
+      }
+    },
+    "park_form_explained__the_worker": {
+      "comment": "Explanation of what parking does to reminders. The worker and its lead are unnamed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking it stops the reminders to the worker. The question stays open, and you can still answer it."
+          }
+        }
+      }
+    },
+    "park_form_explained__worker_of": {
+      "comment": "Explanation of what parking does to reminders. The worker has no name; lead is the name of its Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking it stops the reminders to %(lead)@'s worker. The question stays open, and you can still answer it."
+          }
+        }
+      }
+    },
+    "park_note": {
+      "comment": "Placeholder in the optional note field shown before parking an ask, for what the reader wants to remember later.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A note for later, if you want one"
+          }
+        }
+      }
+    },
+    "park_saved_note": {
+      "comment": "Sentence introducing the note the reader saved when parking the ask; note: the reader's text, such as Check with Ada first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your note: %(note)@"
+          }
+        }
+      }
+    },
+    "park_state": {
+      "comment": "State label on an ask that was set aside, remains open, and has paused reminders to the asker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parked for later"
+          }
+        }
+      }
+    },
+    "photos_add": {
+      "comment": "VoiceOver label for the photo picker button beside an answer or clarification composer when that request accepts photos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add photos"
+          }
+        }
+      }
+    },
+    "photos_enough": {
+      "comment": "Error shown when a send would attach more than four photos to one answer or clarification follow-up.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only four photos can go with one answer."
+          }
+        }
+      }
+    },
+    "photos_left_behind": {
+      "comment": "One or more photos did not accompany a single answer; the count is not displayed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %#@count@ didn't go with it."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "photos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "photos_left_behind_with_answers": {
+      "comment": "One or more photos did not accompany form answers; the count is not displayed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %#@count@ didn't go with them."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "photo"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "photos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "photos_not_here": {
+      "comment": "Error when the computer refuses photos with this kind of answer, rather than a failure to load one particular photo.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos can't go with this kind of answer."
+          }
+        }
+      }
+    },
+    "photos_nothing_answered": {
+      "comment": "Error when photo uploads did not finish, so the app did not send the answer to the ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photos didn't finish sending. Nothing was answered. Try again."
+          }
+        }
+      }
+    },
+    "photos_nothing_asked": {
+      "comment": "Error when photo uploads did not finish, so the app did not send the clarification follow-up; the original ask is unaffected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photos didn't finish sending. Nothing was asked. Try again."
+          }
+        }
+      }
+    },
+    "photos_only": {
+      "comment": "Error when an attachment being sent with the answer is not recognized as a photo.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only photos can go with an answer."
+          }
+        }
+      }
+    },
+    "photos_send_failed": {
+      "comment": "Fallback error when the photos could not be sent with the answer and no more specific reason is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't send the photos with this answer."
+          }
+        }
+      }
+    },
+    "problem_allowed_steps": {
+      "comment": "Error under a numeric form question when the entered number is not on an allowed step and the app cannot show the exact interval.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter one of the allowed steps."
+          }
+        }
+      }
+    },
+    "problem_at_least": {
+      "comment": "Validation for a number below a formatted lower bound.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter %(low)@ or more."
+          }
+        }
+      }
+    },
+    "problem_at_most": {
+      "comment": "Validation for a number above a formatted upper bound.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter %(high)@ or less."
+          }
+        }
+      }
+    },
+    "problem_between": {
+      "comment": "Validation for a number outside two formatted bounds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a number from %(low)@ to %(high)@."
+          }
+        }
+      }
+    },
+    "problem_choose_one": {
+      "comment": "Error below a question that needs exactly one selected choice before the form can be sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose one."
+          }
+        }
+      }
+    },
+    "problem_not_a_number": {
+      "comment": "Error below a numeric form field when the app cannot read the input as a number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a number."
+          }
+        }
+      }
+    },
+    "problem_not_an_option": {
+      "comment": "Error below a form question when the chosen option is no longer available; choose again means select a current option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That choice is no longer offered. Choose again."
+          }
+        }
+      }
+    },
+    "problem_not_whole": {
+      "comment": "Error below a numeric form field when its value is not an integer and fractions are not allowed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a whole number."
+          }
+        }
+      }
+    },
+    "problem_off_step": {
+      "comment": "Validation when a number is not on the required step; values are formatted numbers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use steps of %(step)@, starting at %(first)@."
+          }
+        }
+      }
+    },
+    "problem_out_of_range": {
+      "comment": "Error below a numeric form question when the number falls outside the allowed range but the limits cannot be shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a number in the allowed range."
+          }
+        }
+      }
+    },
+    "problem_own_empty": {
+      "comment": "Error below a form question when the reader selected Write my own but did not type an answer or pick a listed option.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write your answer, or pick an option."
+          }
+        }
+      }
+    },
+    "problem_own_length": {
+      "comment": "Error below a choice question when the reader's written alternative exceeds 200 characters.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep it to 200 characters."
+          }
+        }
+      }
+    },
+    "problem_own_not_taken": {
+      "comment": "Validation message for an unsupported written form answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ can't take an answer of your own yet. Pick an option."
+          }
+        }
+      }
+    },
+    "problem_own_not_taken__the_computer": {
+      "comment": "Validation message for an unsupported written form answer. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer can't take an answer of your own yet. Pick an option."
+          }
+        }
+      }
+    },
+    "problem_own_repeated": {
+      "comment": "Error below a choice question when the form includes more than one written alternative for that same question.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only one answer of your own."
+          }
+        }
+      }
+    },
+    "problem_question_changed": {
+      "comment": "Error below a form question when the computer reports that the question changed; it means the updated question, not the answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This question changed. Check it again before sending."
+          }
+        }
+      }
+    },
+    "problem_refusal": {
+      "comment": "Fallback error below a form question when the computer refuses its answer; code: the unaltered refusal code, such as invalid_choice.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused this answer (%(code)@)."
+          }
+        }
+      }
+    },
+    "problem_too_long": {
+      "comment": "Error below an overlong text answer; limit: the maximum number of characters, such as 500.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shorten this to %(limit)lld characters or fewer."
+          }
+        }
+      }
+    },
+    "recipient_answered": {
+      "comment": "Outcome heading for an ask answered by another Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ answered"
+          }
+        }
+      }
+    },
+    "recipient_answered__another_fonso": {
+      "comment": "Outcome heading for an ask answered by another Fonso. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another Fonso answered"
+          }
+        }
+      }
+    },
+    "recipient_asked": {
+      "comment": "Banner on a read-only settled ask. Asker and recipient may include inline marks.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(asker)@ asked %(recipient)@, not you."
+          }
+        }
+      }
+    },
+    "recipient_asked__a_fonso": {
+      "comment": "Banner on a read-only settled ask. Asker and recipient may include inline marks. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso asked %(recipient)@, not you."
+          }
+        }
+      }
+    },
+    "recipient_asked_pending": {
+      "comment": "Banner on a read-only pending ask. Name is the recipient again, without an inline mark.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(asker)@ asked %(recipient)@, not you. %(name)@ answers it."
+          }
+        }
+      }
+    },
+    "recipient_asked_pending__a_fonso": {
+      "comment": "Banner on a read-only pending ask. Name is the recipient again, without an inline mark. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso asked %(recipient)@, not you. %(name)@ answers it."
+          }
+        }
+      }
+    },
+    "recipient_asked_unknown": {
+      "comment": "Banner on a read-only ask whose recipient is unnamed. The asker may include an inline mark.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(asker)@ asked another Fonso, not you."
+          }
+        }
+      }
+    },
+    "recipient_asked_unknown__a_fonso": {
+      "comment": "Banner on a read-only ask whose recipient is unnamed. The asker may include an inline mark. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso asked another Fonso, not you."
+          }
+        }
+      }
+    },
+    "recipient_earlier_answers": {
+      "comment": "Heading above the recorded answers from earlier rounds on a form that another Fonso is responsible for answering.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier answers"
+          }
+        }
+      }
+    },
+    "recipient_options_heading": {
+      "comment": "Heading above the available choices on a read-only ask assigned to another Fonso; the reader cannot select them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options"
+          }
+        }
+      }
+    },
+    "recipient_other_fonso_speaker": {
+      "comment": "Speaker label above a clarification message written by another Fonso when the writer's name is unavailable.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The other Fonso"
+          }
+        }
+      }
+    },
+    "recipient_questions_heading": {
+      "comment": "Heading of the read-only form question list; the count is not displayed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Question"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Questions"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "retire_action": {
+      "comment": "Destructive action in the retirement confirmation alert.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retire %(name)@"
+          }
+        }
+      }
+    },
+    "retire_confirm": {
+      "comment": "Title of the accessible retirement confirmation alert.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retire %(name)@?"
+          }
+        }
+      }
+    },
+    "retire_done": {
+      "comment": "Outcome line confirming that retirement succeeded; name: the Fonso that was retired, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is retired."
+          }
+        }
+      }
+    },
+    "retire_hold": {
+      "comment": "Button requiring a press and hold to retire the named Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold to retire %(name)@"
+          }
+        }
+      }
+    },
+    "retire_merged": {
+      "comment": "Outcome line when the Fonso had already merged into another one and no retirement was needed; name: the original Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ had been merged into another Fonso, so there was nothing to retire."
+          }
+        }
+      }
+    },
+    "retire_not": {
+      "comment": "Outcome line when the proposal ended without a successful retirement; name: the Fonso proposed for retirement, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ wasn't retired."
+          }
+        }
+      }
+    },
+    "retire_permanent": {
+      "comment": "Warning on the retirement page and in confirmation; name: the Fonso whose chat will close and whose name can be reused, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retiring is permanent. %(name)@’s chat is closed and can’t be opened again, and its name is freed."
+          }
+        }
+      }
+    },
+    "retire_proposes": {
+      "comment": "Heading for a retirement proposal; name is the proposer and who is the Fonso to retire.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ proposes retiring %(who)@"
+          }
+        }
+      }
+    },
+    "retire_proposes__a_fonso": {
+      "comment": "Heading for a retirement proposal; name is the proposer and who is the Fonso to retire. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso proposes retiring %(who)@"
+          }
+        }
+      }
+    },
+    "retire_reports": {
+      "comment": "Why a named Fonso could not retire; there is no list of names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ still has heads reporting to it. Move or retire them first."
+          }
+        }
+      }
+    },
+    "retire_reports_named": {
+      "comment": "Why a named Fonso could not retire; reports is a list of names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ still has heads reporting to it: %(reports)@. Move or retire them first."
+          }
+        }
+      }
+    },
+    "settling_back": {
+      "comment": "Status while the outcome of a clarification request is not yet known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This clarification request is still settling. The connection ended before the computer confirmed it, so it may already be recorded — reconnecting resolves it."
+          }
+        }
+      }
+    },
+    "settling_dismiss": {
+      "comment": "Status when the connection dropped after the dismissal may have reached the computer; whether the ask closed is still unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection dropped, so it's not known whether the ask was dismissed."
+          }
+        }
+      }
+    },
+    "settling_question": {
+      "comment": "Status when the connection dropped after the clarification follow-up may have reached the computer; your question means the follow-up.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection dropped, so it's not known whether your question arrived."
+          }
+        }
+      }
+    },
+    "step_place": {
+      "comment": "Visible position indicator in the attachment pager, starting at one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)lld of %(count)lld"
+          }
+        }
+      }
+    },
+    "talk_composer_heading": {
+      "comment": "Heading above the editor that lets the reader ask the Fonso a follow-up question instead of answering the ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask the Fonso a question"
+          }
+        }
+      }
+    },
+    "talk_field": {
+      "comment": "Placeholder inside the text box where the reader types a clarification follow-up to the Fonso that asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask for clarification"
+          }
+        }
+      }
+    },
+    "talk_other": {
+      "comment": "Fallback speaker label above a clarification message when its author is neither identified as the reader nor as the Fonso that asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        }
+      }
+    },
+    "talk_purpose": {
+      "comment": "Line below the clarification editor explaining what the follow-up does; this means sending the follow-up without answering or closing the original ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This asks for more information without sending an answer or closing the ask."
+          }
+        }
+      }
+    },
+    "talk_reached": {
+      "comment": "The clarification delivery receipt; day and time, when present, are already formatted. The name is the recipient Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached %(name)@ at %(time)@"
+          }
+        }
+      }
+    },
+    "talk_reached__the_fonso": {
+      "comment": "The clarification delivery receipt; day and time, when present, are already formatted. The Fonso is unnamed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached the Fonso at %(time)@"
+          }
+        }
+      }
+    },
+    "talk_reached__the_worker": {
+      "comment": "The clarification delivery receipt; day and time, when present, are already formatted. The worker and its lead are unnamed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached the worker at %(time)@"
+          }
+        }
+      }
+    },
+    "talk_reached__worker_of": {
+      "comment": "The clarification delivery receipt; day and time, when present, are already formatted. The worker has no name; lead is the name of its Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached %(lead)@'s worker at %(time)@"
+          }
+        }
+      }
+    },
+    "talk_reached_day": {
+      "comment": "The clarification delivery receipt; day and time, when present, are already formatted. The name is the recipient Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached %(name)@ on %(day)@ at %(time)@"
+          }
+        }
+      }
+    },
+    "talk_reached_day__the_fonso": {
+      "comment": "The clarification delivery receipt; day and time, when present, are already formatted. The Fonso is unnamed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached the Fonso on %(day)@ at %(time)@"
+          }
+        }
+      }
+    },
+    "talk_reached_day__the_worker": {
+      "comment": "The clarification delivery receipt; day and time, when present, are already formatted. The worker and its lead are unnamed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached the worker on %(day)@ at %(time)@"
+          }
+        }
+      }
+    },
+    "talk_reached_day__worker_of": {
+      "comment": "The clarification delivery receipt; day and time, when present, are already formatted. The worker has no name; lead is the name of its Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached %(lead)@'s worker on %(day)@ at %(time)@"
+          }
+        }
+      }
+    },
+    "talk_send": {
+      "comment": "Button that sends the reader's clarification follow-up, not the answer to the original ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send question"
+          }
+        }
+      }
+    },
+    "talk_sent": {
+      "comment": "Receipt for a clarification message that reached the computer but has not yet been confirmed delivered to the Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent"
+          }
+        }
+      }
+    },
+    "talk_title": {
+      "comment": "Heading above the thread of clarification questions and replies about this ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clarification"
+          }
+        }
+      }
+    },
+    "talk_you": {
+      "comment": "Speaker label above the current reader's own clarification message, not an instruction to this reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
+          }
+        }
+      }
+    },
+    "try_now": {
+      "comment": "Button below the connection warning to retry reaching the ask's computer now rather than waiting for an automatic retry.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try now"
+          }
+        }
+      }
+    },
+    "video_pending_detail": {
+      "comment": "Line below the unfinished-video heading; both uses of it mean the video, which can play when the Fonso finishes writing the file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It plays once your Fonso has finished it."
+          }
+        }
+      }
+    },
+    "video_pending_heading": {
+      "comment": "VoiceOver label for the hourglass icon on a video attachment that is still being written; Duration refers to the wait, not playback length.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration"
+          }
+        }
+      }
+    },
+    "video_pending_title": {
+      "comment": "Heading when the video file is still being written by the Fonso and cannot yet be played.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This video is still being written."
+          }
+        }
+      }
+    },
+    "video_play_failed": {
+      "comment": "Error heading after the attachment's video could not be played; the viewer may offer a retry beneath it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't play this video."
+          }
+        }
+      }
+    },
+    "video_stopped_heading": {
+      "comment": "VoiceOver label for the blocked icon when the video is unsupported; Stop is an icon description, not a playback command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "video_unsupported": {
+      "comment": "Error heading when this viewer cannot play the attached video; here means in the viewer on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This video can't be played here."
+          }
+        }
+      }
+    },
+    "who_a_fonso_asks": {
+      "comment": "Heading on a directly asked question when the Fonso that asked cannot be named.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso asks"
+          }
+        }
+      }
+    },
+    "who_asks": {
+      "comment": "Ask or approval page heading; name is the person, Fonso, session or module that is asking.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ asks"
+          }
+        }
+      }
+    },
+    "who_module_on_computer_asks": {
+      "comment": "Approval heading when a module asks on one of several paired computers; module: a module name such as Automations; computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ on %(computer)@ asks"
+          }
+        }
+      }
+    },
+    "who_unnamed_worker_asks": {
+      "comment": "Heading when a worker sent the ask and the app cannot identify or name the Fonso leading that worker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A worker asks"
+          }
+        }
+      }
+    },
+    "who_worker_asks": {
+      "comment": "Heading when a worker asks on behalf of a known lead; name: the lead Fonso, such as Ada, not the worker who asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One of %(name)@'s workers asks"
+          }
+        }
+      }
+    },
+    "who_worker_of_asks": {
+      "comment": "Heading when a worker's lead is shown with an ID qualifier; name: the full displayed lead label, such as Ada ‹agent_42›.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A worker of %(name)@ asks"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -113,25 +113,25 @@ final class RecoveryWordsPage: SettingsMenuSurfacePage {
         let titleFont = PaperText.font(.largeTitle, category: category, weight: .semibold, design: .rounded)
         let bylineFont = PaperText.font(.subheadline, category: category)
         var rows: [MenuBox] = [
-            .text("Your recovery words", titleFont, PaperPalette.ink, width: width, header: true),
-            SettingsRows.text("Recovery key \(shortKeyID)", font: bylineFont, color: PaperPalette.inkSoft, width: width).inset(top: 6),
+            .text(String(localized: .VaultRecovery.yourRecoveryWords), titleFont, PaperPalette.ink, width: width, header: true),
+            SettingsRows.text(String(localized: .VaultRecovery.recoveryKey(key: shortKeyID)), font: bylineFont, color: PaperPalette.inkSoft, width: width).inset(top: 6),
         ]
         if tookScreenshot {
-            rows.append(RecoveryPageLayout.note("A screenshot now holds your recovery words. Delete it from Photos.",
+            rows.append(RecoveryPageLayout.note(String(localized: .VaultRecovery.screenshotWarning),
                 symbol: "exclamationmark.triangle.fill", width: width, category: category,
                 style: .warm(radius: 18, fill: PaperPalette.amberWash,
                              border: PaperBorder(width: 0.75, color: PaperPalette.amberLine))).inset(top: 16))
         }
         if captured {
-            rows.append(RecoveryPageLayout.note("Hidden while the screen is recorded or shared.", symbol: "lock.fill",
+            rows.append(RecoveryPageLayout.note(String(localized: .VaultRecovery.wordsHidden), symbol: "lock.fill",
                 width: width, category: category, style: SettingsRows.cardStyle).inset(top: 18))
         } else {
             rows.append(wordGrid(width: width, category: category).inset(top: 18))
             rows.append(instructions(width: width, font: PaperText.font(.body, category: category)).inset(top: 16))
         }
-        rows.append(RecoveryPageLayout.note("Anyone with these words can open your vault. Don't take a screenshot.",
+        rows.append(RecoveryPageLayout.note(String(localized: .VaultRecovery.wordsWarning),
             symbol: "exclamationmark.triangle", width: width, category: category).inset(top: 12))
-        rows.append(RecoveryPageLayout.button("Done", width: width, category: category) { [weak self] in
+        rows.append(RecoveryPageLayout.button(String(localized: .VaultRecovery.doneCommand), width: width, category: category) { [weak self] in
             self?.finish()
         }.inset(top: 16))
         return rows
@@ -177,7 +177,7 @@ final class RecoveryWordsPage: SettingsMenuSurfacePage {
     /// computer also needs its backup, and the desktop can't restore yet, so
     /// the page names what is needed rather than a place to type them.
     private func instructions(width: CGFloat, font: UIFont) -> MenuBox {
-        .text("To restore your vault on a new computer, you need these words and a vault backup.", font, PaperPalette.ink,
+        .text(String(localized: .VaultRecovery.wordsUse), font, PaperPalette.ink,
               width: width)
     }
 }

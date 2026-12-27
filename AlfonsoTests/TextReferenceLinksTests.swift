@@ -7,7 +7,7 @@ import UIKit
 @Suite("Text reference links")
 struct TextReferenceLinksTests {
     static let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-        .appendingPathComponent("Fixtures/text-references-v4")
+        .appendingPathComponent("Fixtures/text-references-v4.3")
     static let project = ProjectInformation(
         id: "pj-test", repository: .init(host: "github.com", owner: "cortexkit", name: "occipital"))
 
@@ -21,7 +21,7 @@ struct TextReferenceLinksTests {
     @Test func replayAllRecordedSpans() throws {
         let manifest = try Data(contentsOf: Self.root.appendingPathComponent("SHA256SUMS"))
         #expect(SHA256.hash(data: manifest).map { String(format: "%02x", $0) }.joined()
-            == "4c018c131faf423fbfd3250a3636522dcaaae5e87a33f9650f9449ae207cdf9a")
+            == "d0720ecc04bea1510af2085501dcf72b9ebfeea10f51392d14590d74509d828e")
         for line in String(decoding: manifest, as: UTF8.self).split(separator: "\n") {
             let parts = line.split(separator: " ", omittingEmptySubsequences: true)
             let bytes = try Data(contentsOf: Self.root.appendingPathComponent(String(parts[1])))
@@ -58,18 +58,18 @@ struct TextReferenceLinksTests {
     }
 
     @MainActor @Test func anIdAloneInACodeSpanBecomesOneLinkThatKeepsItsCodeLook() throws {
-        let source = "Open `ask_1c9bc2164e7a3b05` or ask_1c9bc2164e7a3b05."
+        let source = "Open `ask_1234abcd1234abcd` or ask_1234abcd1234abcd."
         // Only room posts link ids; chats, asks and boards keep them as text.
         #expect(TextReferenceLinks.markdown(source) == source)
         #expect(TextReferenceLinks.markdown(source, tableLinks: false) == source)
         let linked = TextReferenceLinks.markdown(source, ids: true)
-        #expect(linked == "Open [ask_1c9bc2164e7a3b05](cortexkit-code-id:ask_1c9bc2164e7a3b05) or [ask_1c9bc2164e7a3b05](ask_1c9bc2164e7a3b05).")
+        #expect(linked == "Open [ask_1234abcd1234abcd](cortexkit-code-id:ask_1234abcd1234abcd) or [ask_1234abcd1234abcd](ask_1234abcd1234abcd).")
         let drawn = MarkdownAttributedText.inline(linked, font: .systemFont(ofSize: 17), lineSpacing: 0,
                                                   keepingLinks: true, underlineLinks: true)
         var links: [(text: String, monospaced: Bool)] = []
         drawn.enumerateAttribute(.link, in: NSRange(location: 0, length: drawn.length)) { value, range, _ in
             guard let url = value as? URL else { return }
-            #expect(ChatLinkTarget(url) == .ask(requestID: "ask_1c9bc2164e7a3b05"))
+            #expect(ChatLinkTarget(url) == .ask(requestID: "ask_1234abcd1234abcd"))
             // The text view draws an ask link as a chip while the ask waits;
             // an underline would show it as a link when it doesn't open.
             #expect(drawn.attribute(.underlineStyle, at: range.location, effectiveRange: nil) == nil)
@@ -78,8 +78,8 @@ struct TextReferenceLinksTests {
                           font?.fontName == UIFont.monospacedSystemFont(ofSize: 16, weight: .regular).fontName))
         }
         // No backtick or bracket shows: the code span is the link's label.
-        #expect(drawn.string == "Open ask_1c9bc2164e7a3b05 or ask_1c9bc2164e7a3b05.")
-        #expect(links.map(\.text) == ["ask_1c9bc2164e7a3b05", "ask_1c9bc2164e7a3b05"])
+        #expect(drawn.string == "Open ask_1234abcd1234abcd or ask_1234abcd1234abcd.")
+        #expect(links.map(\.text) == ["ask_1234abcd1234abcd", "ask_1234abcd1234abcd"])
         #expect(links.map(\.monospaced) == [true, false])
     }
 

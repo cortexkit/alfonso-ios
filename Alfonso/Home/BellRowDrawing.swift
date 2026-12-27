@@ -238,6 +238,7 @@ final class BellProseView: UITextView, UITextViewDelegate {
 
     func textView(_ textView: UITextView, primaryActionFor textItem: UITextItem, defaultAction: UIAction) -> UIAction? {
         guard case .link(let url) = textItem.content else { return nil }
-        return UIAction { _ in ChatLinks.shared.open(ChatLinkTarget(url)) }
+        let words = textView.attributedText.attributedSubstring(from: textItem.range).string
+        return UIAction { [weak textView] _ in ChatLinks.shared.open(ChatLinkTarget(url), words: words, source: textView) }
     }
 }

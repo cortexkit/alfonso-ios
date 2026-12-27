@@ -69,7 +69,7 @@ final class RoomMemberCard: UIView {
         name = RoomsUI.label(content.name, font: Self.nameFont(.large, content: content),
             color: content.invitingStatus == nil ? RoomsUI.Ink.ink : RoomsUI.Ink.inkSoft)
         chip = content.detail.map { RoomsUI.label($0, font: .systemFont(ofSize: 13), color: RoomsUI.Ink.inkSoft) }
-        remove = content.canRemove ? PaperButton("Remove", symbol: "person.badge.minus", style: .init(kind: .danger, compact: true), action: onRemove) : nil
+        remove = content.canRemove ? PaperButton(String(localized: .Rooms.memberRemove), symbol: "person.badge.minus", style: .init(kind: .danger, compact: true), action: onRemove) : nil
         surface = RoomSheetCard.wrap(UIView())
         super.init(frame: .zero)
         addSubview(surface)
@@ -87,7 +87,7 @@ final class RoomMemberCard: UIView {
         identity.accessibilityLabel = [content.name, content.detail].compactMap { $0 }.joined(separator: ", ")
         if let remove {
             surface.content.addSubview(remove)
-            identity.accessibilityCustomActions = [UIAccessibilityCustomAction(name: "Remove") { _ in onRemove(); return true }]
+            identity.accessibilityCustomActions = [UIAccessibilityCustomAction(name: String(localized: .Rooms.memberRemove)) { _ in onRemove(); return true }]
         }
     }
 
@@ -115,7 +115,7 @@ final class RoomMemberCard: UIView {
             let height = category.isAccessibilityCategory ? size.height + 0.33 : roundedUp(size.height)
             return CGSize(width: size.width + 20, height: height + 10)
         } ?? .zero
-        let remove = content.canRemove ? PaperButton.size(for: "Remove", width: inside, category: category, style: removeStyle, symbol: "person.badge.minus") : .zero
+        let remove = content.canRemove ? PaperButton.size(for: String(localized: .Rooms.memberRemove), width: inside, category: category, style: removeStyle, symbol: "person.badge.minus") : .zero
         return Metrics(name: name, chip: chip, remove: remove)
     }
 
@@ -149,8 +149,8 @@ final class RoomMemberCard: UIView {
 }
 
 final class RoomMemberEmpty: UIView {
-    private static let headline = "No members yet"
-    private static let detail = "This room's members show here once it has been read."
+    private static let headline = String(localized: .Rooms.membersNone)
+    private static let detail = String(localized: .Rooms.membersNoneExplained)
     private let icon = UIImageView()
     private let heading = UILabel()
     private let descriptionLabel = UILabel()
@@ -209,7 +209,7 @@ final class RoomMemberHeading: UIView {
     required init?(coder: NSCoder) { nil }
     override func layoutSubviews() {
         super.layoutSubviews()
-        let size = PaperSectionHeader.size(for: "ROOM ACTIONS", width: bounds.width, category: traitCollection.preferredContentSizeCategory)
+        let size = PaperSectionHeader.size(for: String(localized: .Rooms.membersCaptionActions), width: bounds.width, category: traitCollection.preferredContentSizeCategory)
         header.frame = RoomsUI.place(size, x: 0, y: 12)
     }
 }
@@ -245,7 +245,7 @@ final class RoomPendingActionView: UIView {
 }
 
 final class RoomLifecycleActionsView: UIView {
-    private static let waiting = "Waiting for the computer…"
+    private static let waiting = String(localized: .Rooms.actionsWait)
     private let state: RoomLifecycleControls.State
     private let leave: PaperButton?
     private let adjourn: PaperButton?
@@ -254,8 +254,8 @@ final class RoomLifecycleActionsView: UIView {
 
     init(state: RoomLifecycleControls.State, confirm: @escaping (RoomLifecycleControls.Kind) -> Void) {
         self.state = state
-        leave = state.canLeave ? PaperButton("Leave room", symbol: "rectangle.portrait.and.arrow.right") { confirm(.leave) } : nil
-        adjourn = state.canAdjourn ? PaperButton("Adjourn room", symbol: "moon", style: .init(kind: .danger)) { confirm(.adjourn) } : nil
+        leave = state.canLeave ? PaperButton(String(localized: .Rooms.memberLeave), symbol: "rectangle.portrait.and.arrow.right") { confirm(.leave) } : nil
+        adjourn = state.canAdjourn ? PaperButton(String(localized: .Rooms.memberAdjourn), symbol: "moon", style: .init(kind: .danger)) { confirm(.adjourn) } : nil
         super.init(frame: .zero)
         if let leave { leave.isEnabled = !state.leaving; addSubview(leave) }
         if let adjourn { adjourn.isEnabled = !state.adjourning; addSubview(adjourn) }
@@ -284,9 +284,9 @@ final class RoomLifecycleActionsView: UIView {
             defer { y += height + 12 }
             return CGRect(x: x, y: y, width: width, height: height)
         }
-        let leave = state.canLeave ? place(PaperButton.height(for: "Leave room", width: width, category: category,
+        let leave = state.canLeave ? place(PaperButton.height(for: String(localized: .Rooms.memberLeave), width: width, category: category,
             symbol: "rectangle.portrait.and.arrow.right"), width: width) : .zero
-        let adjourn = state.canAdjourn ? place(PaperButton.height(for: "Adjourn room", width: width, category: category,
+        let adjourn = state.canAdjourn ? place(PaperButton.height(for: String(localized: .Rooms.memberAdjourn), width: width, category: category,
             style: .init(kind: .danger), symbol: "moon"), width: width) : .zero
         let statusSize = RoomsUI.textSize(waiting, font: RoomFormFont.footnote(category), width: width - 28)
         let status = state.running ? place(max(20, statusSize.height), x: 28, width: statusSize.width) : .zero

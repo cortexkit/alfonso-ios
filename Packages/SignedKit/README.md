@@ -4,12 +4,24 @@ Reads approval cards that are answered with a signature: permissions, settings, 
 
 The reader is the Rust crate `phone-signed` from [cortexkit/alfonso-rules](https://github.com/cortexkit/alfonso-rules), the rules that the Alfonso apps share, so both phones say and sign the same thing. It's the app's only reader of permission cards. `AlfonsoTests/SignedKitParityTests` compares its reading of every recorded one with the table in `AlfonsoTests/Fixtures/signed-permission-readings-v1`, and sends the other kinds of cards also through the app's own Swift readers.
 
+## The approval machine
+
+`ApprovalMachine` wraps the stateful `phone-approval` crate. The app does not use it yet. One actor owns the handle and gives it every event in order. The machine returns the next actions, any changed page, and the steady time at which it needs a tick. The bridge never runs an action or sends a call itself. The caller must pass `ApprovalMachine.clientFeatures` on every approval call, including the list and its watch. A queued sealed answer must pass `sealedMayLeave(answer:)` in addition to its deadline check before dispatch.
+
+The C requests spell fields and variants as `snake_case`. Each event has one variant key; even an empty variant has an object. Nullable fields are present as `null`. Byte fields use padded standard base64, including a card's exact UTF-8 bytes. `Call.params` is already serialized JSON text and must be sent unchanged. Keep numbers with the handle that issued them. An invalid request is refused without advancing the machine, and a panic ends the handle. Requests and replies must not be logged.
+
+`bridge/fixtures/approval/replies.json` is produced by `approval::tests::stories::shared_replies_match_fixture` and read by `AlfonsoTests/ApprovalMachineTests`. Review changed replies before refreshing the fixture with `WRITE_APPROVAL_FIXTURES=1 cargo test --locked -p signed-kit shared_replies_match_fixture` on Linux.
+
 | Folder | What |
 |---|---|
 | `Cargo.toml` | Names the commit of the shared rules. |
 | `bridge` | The C interface and the JSON on both sides of it. |
 | `SignedCore.xcframework` | The built library with its header, for the iPhone and its simulator. |
 | `Sources/SignedKit` | The Swift side with typed values. |
+
+## Links
+
+`LinkWords.misled` is the crate `link-words`: whether the words of a link in a Fonso's text name another site than the one it leads to. `ChatLinks` asks it before it opens a web page. Its list of the endings under which sites are registered is part of the library.
 
 ## Names
 
@@ -26,7 +38,7 @@ The review of an installation has the names of a card, so it's read like one. A 
 
 ## Taking a new version of the crate
 
-1. Put the new commit of `cortexkit/alfonso-rules` into `Cargo.toml`, in both lines, and run `cargo update -p phone-signed`. Read what changed in the crate between the two commits: it decides what a person signs.
-2. Compare the versions in `Cargo.lock` with those of the shared repository, so that both phones build on the same crates. A fact that is new in the crate stops the build in `bridge/src/say.rs` until it's passed on, and then needs its place in `Sources/SignedKit/SignedCardContents.swift`.
+1. Put the same new commit of `cortexkit/alfonso-rules` into every matching dependency in `Cargo.toml` and run `cargo metadata`. Read what changed in the crates between the two commits: they decide what a person can allow and what is signed.
+2. Compare the versions in `Cargo.lock` with those of the shared repository, so that both phones build on the same crates. A new field or variant in a public approval type needs its place on both sides of the bridge. Signed facts are shared by the reader and the machine.
 3. On Linux: `cargo test --locked -p signed-kit`, then `scripts/build-xcframework.sh build`. The crate's own tests run in its repository.
 4. On macOS, with the build's `.build/archives`: `scripts/build-xcframework.sh pack`. `check` says whether the committed library is exactly that build.

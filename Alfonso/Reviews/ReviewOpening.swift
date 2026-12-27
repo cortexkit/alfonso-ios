@@ -89,7 +89,7 @@ enum ReviewOpening {
         let scope = ChatLinkScope(client: client)
         scope.computerName = computerName
         let name = await agentName(review.agentId)
-        scope.reviewTarget = ReviewTarget(agentID: review.agentId, agentName: name ?? "the Fonso")
+        scope.reviewTarget = ReviewTarget(agentID: review.agentId, agentName: name)
         return Opened(document: document, scope: scope)
     }
 
@@ -118,13 +118,13 @@ enum ReviewOpening {
         if let elsewhere = error as? FailedElsewhere {
             return sentence(for: elsewhere.error, computerName: elsewhere.computerName)
         }
-        if appNotConfirmed { return "Couldn't open that review. \(UnconfirmedAppWords.sentence(computerName))" }
+        if appNotConfirmed { return String(localized: .Reviews.reviewNotOpened) + " " + UnconfirmedAppWords.sentence(computerName) }
         return switch error as? Problem {
-        case .reviewGone?: "That review isn't on \(computerName ?? "the computer") anymore."
-        case .notAFile?: "That review can't be opened on the phone yet."
-        case .fileGone?: "The file that review is on isn't there anymore."
-        case .attachmentGone?: "The attachment that review is on isn't there anymore."
-        case nil: "Couldn't open that review. \(computerName ?? "The computer") didn't answer."
+        case .reviewGone?: String(localized: .Reviews.reviewGone(computer: computerName))
+        case .notAFile?: String(localized: .Reviews.reviewNotOnPhone)
+        case .fileGone?: String(localized: .Reviews.reviewFileGone)
+        case .attachmentGone?: String(localized: .Reviews.reviewAttachmentGone)
+        case nil: String(localized: .Reviews.reviewNoAnswer(computer: computerName))
         }
     }
 

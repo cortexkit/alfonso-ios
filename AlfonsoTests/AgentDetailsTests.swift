@@ -1133,7 +1133,7 @@ struct AgentTimelinePresentationTests {
     @Test func theTabsAreWiredToCoresCountsAndTheTimeline() throws {
         let home = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Alfonso/Home")
         let source = try String(contentsOf: home.appendingPathComponent("AgentDetailsPageController.swift"), encoding: .utf8)
-        let rows = try String(contentsOf: home.appendingPathComponent("AgentDetailsRows.swift"), encoding: .utf8)
+        let rows = try UserFacingCopyTests.sourceWithCatalogCopy(at: home.appendingPathComponent("AgentDetailsRows.swift"))
         #expect(source.contains("let kinds = AgentHistoryPresentation.chipKinds(counts: history.workCounts)"))
         #expect(!source.contains("let kinds = AgentHistoryPresentation.kinds(in: history.work)"),
                 "the chips went back to the kinds on the newest page")

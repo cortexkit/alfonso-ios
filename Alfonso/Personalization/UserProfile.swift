@@ -170,17 +170,6 @@ enum ProfileRefusal: Equatable, Sendable {
         default: self = .notSaved
         }
     }
-
-    var line: String {
-        switch self {
-        case let .tooLong(limit): "Use at most \(limit) characters."
-        case .lineBreak: "Use one line."
-        case .unknownTimeZone: "Choose a known time zone."
-        case .unknownScope: "This workspace or project is no longer available."
-        case .notSaved: "This change couldn’t be saved."
-        case .unconfirmed: "This change couldn’t be confirmed."
-        }
-    }
 }
 
 struct ProfileInventory: Decodable, Sendable {

@@ -23,10 +23,10 @@ final class PadAgentRail: UIViewController {
          openAgent: @escaping (String) -> Void, openBell: @escaping () -> Void, openSettings: @escaping () -> Void) {
         self.chrome = chrome
         self.openAgent = openAgent
-        menu = Self.icon("line.3.horizontal", label: "Menu", action: openMenu)
-        overview = Self.icon("square.grid.2x2", label: "All Fonsos", action: openGrid)
-        bell = Self.icon("bell", label: "Needs you", action: openBell)
-        settings = Self.icon("gearshape", label: "Settings", action: openSettings)
+        menu = Self.icon("line.3.horizontal", label: String(localized: .Home.menu), action: openMenu)
+        overview = Self.icon("square.grid.2x2", label: String(localized: .Home.deskAllFonsos), action: openGrid)
+        bell = Self.icon("bell", label: String(localized: .Home.bellTitle), action: openBell)
+        settings = Self.icon("gearshape", label: String(localized: .Home.menuSettings), action: openSettings)
         super.init(nibName: nil, bundle: nil)
     }
     required init?(coder: NSCoder) { nil }
@@ -94,7 +94,7 @@ final class PadAgentRail: UIViewController {
                 let button = PadFocusableButton(type: .custom)
                 button.layer.cornerRadius = 26
                 button.accessibilityLabel = item.spokenName
-                button.accessibilityValue = [item.waitingCount > 0 ? "\(item.waitingCount) waiting" : nil, item.quietMark?.name]
+                button.accessibilityValue = [item.waitingCount > 0 ? String(localized: .Home.deskWaitingCount(waiting: item.waitingCount)) : nil, item.quietMark?.name]
                     .compactMap { $0 }.joined(separator: ", ")
                 button.addSubview(portrait)
                 if focus == item.agentID {

@@ -73,7 +73,8 @@ struct AskPageKeyboardTests {
     /// VoiceOver omits the ellipsis, so the accessibility tree cannot check the visible spelling.
     @Test func theSendingCapsuleDrawsASingleEllipsis() throws {
         let furniture = try Self.source("Alfonso/Asks/AskPageFurniture.swift")
-        #expect(furniture.contains("AskPageUI.text(\"Sending…\""))
+        #expect(furniture.contains("AskPageUI.text(String(localized: .Asks.actionSending)"))
+        #expect(String(localized: .Asks.actionSending) == "Sending…")
     }
 
     @Test func theQuestionBoxComesFullyIntoView() throws {
@@ -511,8 +512,9 @@ struct AskSendProgressTests {
         #expect(abs(scroll.contentOffset.y - away) <= 1, "A reply should not move the reader back to the composer.")
     }
 
+    /// The long limit is for GitHub's small machines. Nothing waits for it that may stay false.
     private static func waitForLayout(_ message: String, _ ready: () throws -> Bool) async throws {
-        let deadline = ContinuousClock.now + .seconds(5)
+        let deadline = ContinuousClock.now + .seconds(30)
         while ContinuousClock.now < deadline {
             if try ready() { return }
             await nextLayoutFrame()

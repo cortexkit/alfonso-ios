@@ -398,6 +398,10 @@ struct MenuPagesReferenceTests {
                             UIKitComparison.accessibility(in: window).contains { $0.label == "Remove Studio from this phone?" }
                         })
                         try #require(await WatchTestSupport.stands(window))
+                    } else {
+                        _ = await WatchTestSupport.eventually {
+                            UIKitComparison.accessibility(in: window).contains { $0.label?.contains(state.contentLabel) == true }
+                        }
                     }
                     window.layoutIfNeeded()
                     let capture = try UIKitComparison.capture(window)

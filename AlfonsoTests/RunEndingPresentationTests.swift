@@ -291,6 +291,18 @@ extension RunEndingPresentationTests {
         }
     }
 
+    @Test func aTurnWhoseSpendingApprovalNoLongerFitsAsksForANewMessage() throws {
+        func words(_ cause: String?) throws -> String? {
+            var error: [String: Any] = ["class": "permanent", "providerCode": "account_selection_final"]
+            error["cause"] = cause
+            let run = try #require(AgentTranscriptDecoder.lastRun(from: ["state": "error", "runId": "run-1", "error": error]))
+            return run.reportingText(now: Self.now, calendar: Self.calendar, locale: Self.locale)
+        }
+        #expect(try words("spending_placement_changed")
+            == "No answer: the spending check was for a different key or cost. Send a new message to check the current cost.")
+        #expect(try words("something_new") == "No answer: none of the Fonso's accounts can take this turn.")
+    }
+
     @Test func taggedRunEndLimitsKeepTheirWindowAndExplainWhenItResets() throws {
         let fixtures = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appendingPathComponent("Fixtures/phone-reader-limit-window-v3")

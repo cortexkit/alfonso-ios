@@ -51,11 +51,11 @@ extension AgentDetailsRowPreparer {
                     let words = HarnessMoveWords.step(step, name: name, harness: move.to.harness)
                     let (icon, ink, meaning): (String, Ink, String)
                     switch step.state {
-                    case "done": (icon, ink, meaning) = ("checkmark.circle.fill", .moss, "Done")
-                    case "running": (icon, ink, meaning) = ("progress.indicator", .soft, "Running")
-                    case "waiting": (icon, ink, meaning) = ("clock", .amber, "Waiting")
-                    case "failed": (icon, ink, meaning) = ("exclamationmark.circle.fill", .brick, "Failed")
-                    default: (icon, ink, meaning) = ("circle", .faint, "Not started yet")
+                    case "done": (icon, ink, meaning) = ("checkmark.circle.fill", .moss, String(localized: .Home.moveStepDone))
+                    case "running": (icon, ink, meaning) = ("progress.indicator", .soft, String(localized: .Home.moveStepRunning))
+                    case "waiting": (icon, ink, meaning) = ("clock", .amber, String(localized: .Home.moveStepWaiting))
+                    case "failed": (icon, ink, meaning) = ("exclamationmark.circle.fill", .brick, String(localized: .Home.moveStepFailed))
+                    default: (icon, ink, meaning) = ("circle", .faint, String(localized: .Home.moveStepNotStarted))
                     }
                     let x = inset + 28
                     let width = w - x - inset

@@ -1,0 +1,2190 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "account_confirm": {
+      "comment": "Heading above the list of computers. The other way to pair, after “Scan or paste its pairing code”: another computer shows a code and you confirm it there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Or confirm on another computer"
+          }
+        }
+      }
+    },
+    "account_not_paired": {
+      "comment": "State beside a computer: this phone isn’t paired with it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not paired"
+          }
+        }
+      }
+    },
+    "account_offline": {
+      "comment": "State below a computer’s name: it can’t be reached at the moment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not online now"
+          }
+        }
+      }
+    },
+    "account_online": {
+      "comment": "State below a computer’s name: it’s connected and can be used now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Online"
+          }
+        }
+      }
+    },
+    "add_computer": {
+      "comment": "Title of the page that pairs this phone with one more computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a computer"
+          }
+        }
+      }
+    },
+    "add_this_phone": {
+      "comment": "Title of the page that waits for the account to approve this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add this phone"
+          }
+        }
+      }
+    },
+    "adding_phone": {
+      "comment": "While the account adds this phone, after the code was right.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adding this phone to your account…"
+          }
+        }
+      }
+    },
+    "batch_access": {
+      "comment": "Small print below the question whether to pair with more computers. Vault actions are changes to saved passwords and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each computer gives this phone its standard phone access. Its vault actions wait for confirmation on each computer."
+          }
+        }
+      }
+    },
+    "batch_all": {
+      "comment": "Title when every offered computer was paired.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Paired with your %(count)lld computer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Paired with your %(count)lld computers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "batch_all_text": {
+      "comment": "Below “Paired with your 3 computers”. Fonsos are the assistants of the app; the word stays as it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Their Fonsos now show on this phone."
+          }
+        }
+      }
+    },
+    "batch_already_paired": {
+      "comment": "State beside a computer in the list: this phone was paired with it before.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already paired"
+          }
+        }
+      }
+    },
+    "batch_answer_lost": {
+      "comment": "Reason below a computer. Nobody knows whether it was paired. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@'s answer didn't arrive."
+          }
+        }
+      }
+    },
+    "batch_earlier_unfinished": {
+      "comment": "State beside a computer in the list: an earlier try to pair with it was never finished.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier pairing not finished"
+          }
+        }
+      }
+    },
+    "batch_ended": {
+      "comment": "Title when the offer to pair with more computers is over before anybody accepted it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This offer ended. Nothing was paired."
+          }
+        }
+      }
+    },
+    "batch_from": {
+      "comment": "Below the question whether to pair with more computers. confirmer: the name of the computer where the person confirmed the first pairing, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(confirmer)@ confirmed these computers on its own screen."
+          }
+        }
+      }
+    },
+    "batch_intercepted": {
+      "comment": "Security warning. Somebody may be between the phone and the computer. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection to %(name)@ may have been intercepted. It wasn't paired. Don't pair with it until you know why."
+          }
+        }
+      }
+    },
+    "batch_keep_open": {
+      "comment": "Small print while the phone pairs with several computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Alfonso open until it finishes."
+          }
+        }
+      }
+    },
+    "batch_left_out": {
+      "comment": "Warning below the offer to pair with more computers. confirmer: the computer that made the offer; claimed: the name that it gave for the other computer, which nobody has checked; fingerprint: a short code that stands for a key, such as 4f2a 91c0.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(confirmer)@ offered “%(claimed)@” (key %(fingerprint)@), but your account's list doesn't show that key, so it was left out."
+          }
+        }
+      }
+    },
+    "batch_left_out_unnamed": {
+      "comment": "Warning below the offer to pair with more computers, when the offered computer has no name. confirmer: the computer that made the offer; fingerprint: a short code that stands for a key, such as 4f2a 91c0.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(confirmer)@ offered a computer (key %(fingerprint)@), but your account's list doesn't show that key, so it was left out."
+          }
+        }
+      }
+    },
+    "batch_mismatch": {
+      "comment": "Reason below a computer that wasn’t paired, for security: another key answered than the phone expected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its connection didn't match what this phone saw."
+          }
+        }
+      }
+    },
+    "batch_not_permitted": {
+      "comment": "Reason below a computer that wasn’t paired. computer and again: the same name, the computer that refused; confirmer and confirmer_again: the same name, the computer that offered it. “Add phones” is a switch and Computers a page in the desktop app; use their translated names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't let %(confirmer)@ add phones for it. On %(again)@, turn on \"Add phones\" for %(confirmer_again)@ in Computers, then try again."
+          }
+        }
+      }
+    },
+    "batch_not_reached": {
+      "comment": "Reason below a computer that wasn’t paired. confirmer: the computer that offered it; computer: the one that didn’t answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(confirmer)@ couldn't reach %(computer)@."
+          }
+        }
+      }
+    },
+    "batch_out_of_time": {
+      "comment": "Reason below a computer that wasn’t paired. computer: the one that took too long; confirmer: the computer where the person confirms pairings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ ran out of time. Start again on %(confirmer)@."
+          }
+        }
+      }
+    },
+    "batch_paired": {
+      "comment": "State beside a computer in the list: it worked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paired"
+          }
+        }
+      }
+    },
+    "batch_pairing": {
+      "comment": "State beside a computer in the list: the phone is pairing with it now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pairing…"
+          }
+        }
+      }
+    },
+    "batch_pairs": {
+      "comment": "Title while the phone pairs with several computers, one after the other.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pairing with %(count)lld computer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pairing with %(count)lld computers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "batch_some": {
+      "comment": "Title when only some of the offered computers were paired. paired: how many worked, in digits; count: how many were tried. It can be “0 of 1 computer”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Paired with %(paired)@ of %(count)lld computer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Paired with %(paired)@ of %(count)lld computers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "batch_title": {
+      "comment": "Title of a page. One computer was just paired, and it offers the person’s other computers. Yes pairs with all of them at once. count: how many it offers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pair with %(count)lld more computer?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pair with %(count)lld more computers?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "batch_unfinished": {
+      "comment": "Reason below a computer that wasn’t paired, when nothing more is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't finish."
+          }
+        }
+      }
+    },
+    "batch_waiting": {
+      "comment": "State beside a computer in the list: its turn comes after the ones before it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting"
+          }
+        }
+      }
+    },
+    "batch_yes": {
+      "comment": "Button that accepts the offer and pairs with all of them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pair with %(count)lld computer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pair with %(count)lld computers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "camera_open_settings": {
+      "comment": "Button. Opens the phone’s own settings, where the person can allow the camera.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "cancel": {
+      "comment": "Button that stops the pairing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "cannot_prove_text": {
+      "comment": "Below “This device can't prove that it runs the official Alfonso app”. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ is already paired with it, and stays paired. Only the check that this is the official app can't be done here."
+          }
+        }
+      }
+    },
+    "cannot_prove_title": {
+      "comment": "Heading. This device has no way to prove that the app is genuine, such as a simulator.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device can't prove that it runs the official Alfonso app"
+          }
+        }
+      }
+    },
+    "check_your_email": {
+      "comment": "Title of the page to type the code that was sent by email.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your email"
+          }
+        }
+      }
+    },
+    "code_placeholder": {
+      "comment": "In the empty field for the code from the email.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8-digit code"
+          }
+        }
+      }
+    },
+    "codes_did_not_match": {
+      "comment": "After the person said that the two codes differ.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing was paired. The codes didn't match."
+          }
+        }
+      }
+    },
+    "command_copied": {
+      "comment": "VoiceOver label for the copy button, for a moment after a tap: the command is on the clipboard.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied"
+          }
+        }
+      }
+    },
+    "compare_between": {
+      "comment": "Below “Compare the codes”. target: the computer that is added; confirmer: the computer that confirms it, where the other code stands.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(target)@ · confirmed on %(confirmer)@"
+          }
+        }
+      }
+    },
+    "compare_no": {
+      "comment": "Button. The digits differ, so nothing is paired.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The codes don't match"
+          }
+        }
+      }
+    },
+    "compare_text": {
+      "comment": "Below the code. confirmer: the name of the computer that shows the other code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check that %(confirmer)@ shows the same code, and confirm it there."
+          }
+        }
+      }
+    },
+    "compare_title": {
+      "comment": "Heading. Two screens show a code of digits, and the person compares them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare the codes"
+          }
+        }
+      }
+    },
+    "compare_yes": {
+      "comment": "Button. The same digits stand on both screens.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The codes match"
+          }
+        }
+      }
+    },
+    "computer_no_phones": {
+      "comment": "Why pairing failed: this computer is set up so that phones can’t connect to it. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't accept phones."
+          }
+        }
+      }
+    },
+    "computer_no_phones__the_computer": {
+      "comment": "Why pairing failed: the computer is set up so that phones can’t connect to it. Its name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't accept phones."
+          }
+        }
+      }
+    },
+    "confirm_declined": {
+      "comment": "The computer said no, or nobody answered there in time. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't add this phone. It was declined, ran out of time, or was cancelled."
+          }
+        }
+      }
+    },
+    "confirm_declined__the_computer": {
+      "comment": "The computer said no, or nobody answered there in time. The computer’s name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer didn't add this phone."
+          }
+        }
+      }
+    },
+    "confirm_first_here": {
+      "comment": "First step of pairing over another computer. “Add a phone or app” is a button and Computers a page in the desktop app; “Ready” is what the command prints. computer: the name of the one to add.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First, on a computer you're at, open Computers and choose Add a phone or app on %(computer)@'s card, or run the command below. When it says Ready, tap Continue and compare the codes."
+          }
+        }
+      }
+    },
+    "confirm_no_reply": {
+      "comment": "Error while pairing. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't answer in time."
+          }
+        }
+      }
+    },
+    "confirm_no_reply__the_computer": {
+      "comment": "Error while pairing. The computer’s name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer didn't answer in time."
+          }
+        }
+      }
+    },
+    "confirm_not_allowed": {
+      "comment": "Why pairing failed, and how to allow it. Computers is a page and “Add phones to this computer” a switch in the desktop app; use their translated names. computer and again: the same name. command: a command to type. Leave --classes phone,app as it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't let other computers add phones yet. On %(again)@, open Computers and turn on Add phones to this computer for the computer you're at, or run %(command)@ there. Use --classes phone,app if it should keep adding desktop apps too."
+          }
+        }
+      }
+    },
+    "confirm_not_allowed__the_computer": {
+      "comment": "Why pairing failed, and how to allow it, when the computer’s name isn’t known. Computers is a page and “Add phones to this computer” a switch in the desktop app; use their translated names. command: a command to type. Leave --classes phone,app as it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't let other computers add phones yet. On the computer, open Computers and turn on Add phones to this computer for the computer you're at, or run %(command)@ there. Use --classes phone,app if it should keep adding desktop apps too."
+          }
+        }
+      }
+    },
+    "confirm_not_started": {
+      "comment": "Why pairing failed. “Add a phone or app” is a button in the desktop app; use its translated name. computer: the name of the one to add.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Add a phone or app on another computer first, then try again. If you already did, check that %(computer)@ is on and reachable."
+          }
+        }
+      }
+    },
+    "confirm_not_started__the_computer": {
+      "comment": "Why pairing failed. “Add a phone or app” is a button in the desktop app; use its translated name. The name of the computer to add isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Add a phone or app on another computer first, then try again. If you already did, check that the computer is on and reachable."
+          }
+        }
+      }
+    },
+    "confirm_refused_phone": {
+      "comment": "Why pairing failed, when the computer gave no reason that the app knows. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ refused to add this phone."
+          }
+        }
+      }
+    },
+    "confirm_refused_phone__the_computer": {
+      "comment": "Why pairing failed, when the computer gave no reason that the app knows. Its name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused to add this phone."
+          }
+        }
+      }
+    },
+    "confirm_there_too": {
+      "comment": "Below “Waiting for Studio…”. The person has to say yes on that computer, too. confirmer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm on %(confirmer)@ if you haven't."
+          }
+        }
+      }
+    },
+    "confirm_title": {
+      "comment": "Heading above the steps to pair a computer that isn’t beside the phone: another computer confirms it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm on another computer"
+          }
+        }
+      }
+    },
+    "continue_proving": {
+      "comment": "Button that goes on with the check that this is the genuine app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "continue_to_code": {
+      "comment": "Button below the first step of pairing over another computer. Goes on to the code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "continue_to_pairing": {
+      "comment": "Button after the sign-in. Opens the page that pairs the phone with a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue to pairing"
+          }
+        }
+      }
+    },
+    "copy_command": {
+      "comment": "VoiceOver label for the button that copies a command to the clipboard.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy command"
+          }
+        }
+      }
+    },
+    "device_check_again": {
+      "comment": "Button. Asks the computer once more what became of a pairing whose answer never came.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again"
+          }
+        }
+      }
+    },
+    "device_name_note": {
+      "comment": "Above the field for this phone’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This name helps you recognize the phone when you approve it on another device."
+          }
+        }
+      }
+    },
+    "device_removed_title": {
+      "comment": "Title of the page that says that this phone was removed from the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device removed"
+          }
+        }
+      }
+    },
+    "did_it_accept": {
+      "comment": "Question, with the buttons “Yes, it accepted them” and “No, it didn't”. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ says it accepted this phone. Did it accept the words you typed there?"
+          }
+        }
+      }
+    },
+    "done_command": {
+      "comment": "Button that closes a page after something is finished.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "email_code": {
+      "comment": "Button that sends a code to the address the person typed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email me a code"
+          }
+        }
+      }
+    },
+    "enroll_failed": {
+      "comment": "Error when adding this phone to the account failed for no known reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't enroll this phone right now. Check your connection and try again."
+          }
+        }
+      }
+    },
+    "enrolling_device": {
+      "comment": "While the account adds this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enrolling this device…"
+          }
+        }
+      }
+    },
+    "enter_address": {
+      "comment": "Above the field for the email address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the address you use for email sign-in."
+          }
+        }
+      }
+    },
+    "enter_code": {
+      "comment": "Above the field for the code. address: the email address that the person typed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the 8-digit code we sent to %(address)@."
+          }
+        }
+      }
+    },
+    "get_started": {
+      "comment": "Button on the first page of the app. Opens the sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get started"
+          }
+        }
+      }
+    },
+    "hire_back": {
+      "comment": "Button that goes back to the page before.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "hire_unnamed_computer": {
+      "comment": "In the place of a computer’s name, when it sent none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unnamed computer"
+          }
+        }
+      }
+    },
+    "how_it_works": {
+      "comment": "Heading above the two steps on the first page of the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How it works"
+          }
+        }
+      }
+    },
+    "it_accepted": {
+      "comment": "Button. “It” is the computer, “them” are the four words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes, it accepted them"
+          }
+        }
+      }
+    },
+    "it_did_not_accept": {
+      "comment": "Button. “It” is the computer that the person typed the four words on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No, it didn't"
+          }
+        }
+      }
+    },
+    "legal_privacy": {
+      "comment": "Link to a web page, below the buttons to sign in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        }
+      }
+    },
+    "legal_terms": {
+      "comment": "Link to the web page with the terms of use, below the buttons to sign in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms"
+          }
+        }
+      }
+    },
+    "name_example": {
+      "comment": "Example in the empty field for this phone’s name. Robin is a person’s name; choose one that is common in the language. e.g. means “for example”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Robin's phone"
+          }
+        }
+      }
+    },
+    "name_required": {
+      "comment": "Error when the field for this phone’s name is empty.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give this phone a name so your other devices recognize it."
+          }
+        }
+      }
+    },
+    "name_title": {
+      "comment": "Title of the page to change this phone’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device name"
+          }
+        }
+      }
+    },
+    "new_to_cortexkit": {
+      "comment": "Small print below the buttons to sign in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New to CortexKit? Your first sign-in creates an account."
+          }
+        }
+      }
+    },
+    "new_with_passkey": {
+      "comment": "Small print below the buttons to sign in, right after “Your first sign-in creates an account.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use a passkey if you already have one."
+          }
+        }
+      }
+    },
+    "not_now": {
+      "comment": "Button that declines the offer to pair with more computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        }
+      }
+    },
+    "not_personal": {
+      "comment": "Error when somebody signs in with an account that belongs to a service or a bot, not to a person. To enroll a phone means to add it to the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This isn't a personal account. Alfonso pairs with your personal CortexKit account — service and bot accounts can't enroll a phone."
+          }
+        }
+      }
+    },
+    "not_proved_text": {
+      "comment": "Below “Studio didn't confirm this phone”. “There” is on the computer. command: a command to type; leave the two backticks around it. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look there for the reason. The two stay paired. To try again, run `%(command)@` on %(computer)@, then scan the code it shows."
+          }
+        }
+      }
+    },
+    "not_proved_title": {
+      "comment": "Heading. The check that this is the genuine app didn’t work. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't confirm this phone"
+          }
+        }
+      }
+    },
+    "nothing_to_check": {
+      "comment": "After “Check again” on a pairing that never got an answer: there is no open pairing any more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's nothing left to check."
+          }
+        }
+      }
+    },
+    "on_your_account": {
+      "comment": "Heading above the list of computers that belong to the person’s CortexKit account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On your account"
+          }
+        }
+      }
+    },
+    "other_way_note": {
+      "comment": "Small print below the field for the email address. The other ways are Apple, Google, GitHub and a passkey.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you usually sign in another way, go back and choose that method. Using the same email address won’t link the accounts."
+          }
+        }
+      }
+    },
+    "pair_account_unread": {
+      "comment": "Error on the page that lists the account’s computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check your account for computers."
+          }
+        }
+      }
+    },
+    "pair_after_deletion": {
+      "comment": "Below the card that says that the account is waiting to be deleted. The deletion must be cancelled before a computer can be paired.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can pair a computer once the deletion is cancelled."
+          }
+        }
+      }
+    },
+    "pair_it_too": {
+      "comment": "Button. Pairs with a second computer that has the same name as a paired one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair it too"
+          }
+        }
+      }
+    },
+    "pair_scan_row": {
+      "comment": "Row that opens the camera to read the QR code a computer shows. The code can be pasted, too.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan or paste its pairing code"
+          }
+        }
+      }
+    },
+    "pair_title": {
+      "comment": "Title of the page where a phone that was just added to an account pairs with its first computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair a computer"
+          }
+        }
+      }
+    },
+    "pair_your_phone": {
+      "comment": "Title of the first page of the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair your phone"
+          }
+        }
+      }
+    },
+    "pairing_cancelled": {
+      "comment": "After somebody cancelled the pairing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pairing was cancelled."
+          }
+        }
+      }
+    },
+    "pairing_connecting_to": {
+      "comment": "While the phone connects to the computer it is pairing with. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to %(computer)@…"
+          }
+        }
+      }
+    },
+    "pairing_declined": {
+      "comment": "Error after a scanned code. computer: its name; it said no, and shows why on its own screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't accept this phone. Look there for the reason."
+          }
+        }
+      }
+    },
+    "pairing_did_not_finish": {
+      "comment": "Notice about an earlier try to pair, when the computer isn’t known any more. The next button is “Check again”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pairing didn't finish"
+          }
+        }
+      }
+    },
+    "pairing_done_text": {
+      "comment": "Below the heading “Paired”. computer: its name, such as Studio. Asks are questions that the assistants on the computer have for the person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone and %(computer)@ now trust each other. Your asks are on the way."
+          }
+        }
+      }
+    },
+    "pairing_done_text__the_computer": {
+      "comment": "Below the heading “Paired”, when the computer’s name isn’t known. Asks are questions that the assistants on the computer have for the person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone and the computer now trust each other. Your asks are on the way."
+          }
+        }
+      }
+    },
+    "pairing_done_title": {
+      "comment": "Heading of the page that says that this phone and the first computer are paired now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paired"
+          }
+        }
+      }
+    },
+    "pairing_failed": {
+      "comment": "Why pairing failed, when nothing more is known. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pairing with %(computer)@ failed. Nothing was saved."
+          }
+        }
+      }
+    },
+    "pairing_failed__the_computer": {
+      "comment": "Why pairing failed, when nothing more is known, not even the computer’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pairing with the computer failed. Nothing was saved."
+          }
+        }
+      }
+    },
+    "pairing_not_confirmed": {
+      "comment": "Error after a scanned code: nobody confirmed the pairing on the computer in time. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't confirm in time. Show a new code on it and scan again."
+          }
+        }
+      }
+    },
+    "pairing_not_saved": {
+      "comment": "Why pairing failed: the phone’s own storage refused it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone couldn't save the pairing."
+          }
+        }
+      }
+    },
+    "pairing_stopped": {
+      "comment": "After the person said that the computer didn’t accept the words. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pairing stopped. %(computer)@ wasn't saved on this phone."
+          }
+        }
+      }
+    },
+    "pairing_unfinished": {
+      "comment": "Error after a scanned code. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pairing with %(computer)@ didn't finish. Show a new code on it and scan again."
+          }
+        }
+      }
+    },
+    "pairing_waiting": {
+      "comment": "While the computer has to answer. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for %(computer)@…"
+          }
+        }
+      }
+    },
+    "paste_code": {
+      "comment": "Button. Takes the pairing code that the person copied.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste"
+          }
+        }
+      }
+    },
+    "phone_added": {
+      "comment": "Title of the sign-in page after this phone was added to the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone added"
+          }
+        }
+      }
+    },
+    "phone_on_account": {
+      "comment": "State after a sign-in that worked. phone: the name of this phone, such as Robin’s phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(phone)@ is now on your account."
+          }
+        }
+      }
+    },
+    "phone_removed_readd": {
+      "comment": "Shown when the phone was removed from the account on another device. Re-add means to add it once more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device was removed — re-add to continue."
+          }
+        }
+      }
+    },
+    "proof_key_not_kept": {
+      "comment": "Error after a computer accepted this phone. App Attest is Apple’s name for the check that an app is genuine. computer and again: the same name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ accepted, but this phone couldn't store its App Attest key. Show a new code on %(again)@ and scan again."
+          }
+        }
+      }
+    },
+    "prove_text": {
+      "comment": "Below the heading that says that a computer is already paired with this phone. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you go on, %(computer)@ checks again that this is the official Alfonso app."
+          }
+        }
+      }
+    },
+    "prove_this_app": {
+      "comment": "Title of the page while a computer checks that this app is genuine.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prove this app"
+          }
+        }
+      }
+    },
+    "prove_title": {
+      "comment": "Heading. A code was scanned that a computer shows to check this phone once more. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ is already paired with this phone"
+          }
+        }
+      }
+    },
+    "proved_text": {
+      "comment": "Below “Studio has checked this phone”. “It” is the computer, “the two” are the phone and the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It knows now that this is the official Alfonso app. The two stay paired."
+          }
+        }
+      }
+    },
+    "proved_title": {
+      "comment": "Heading. The check that this is the genuine app worked. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ has checked this phone"
+          }
+        }
+      }
+    },
+    "readd_phone": {
+      "comment": "Button that starts the first steps again, to add this phone to the account once more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Re-add this phone"
+          }
+        }
+      }
+    },
+    "retry_notifications": {
+      "comment": "Button. Setting up notifications failed after the sign-in, and this tries it again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry notification setup"
+          }
+        }
+      }
+    },
+    "same_name_text": {
+      "comment": "Question after a scan. computer: a name that a paired computer has, too. The next button is “Pair it too”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A computer named %(computer)@ is already paired with this phone. This code has a different key, so it's another computer. Pair it only if you have two computers with that name."
+          }
+        }
+      }
+    },
+    "saving_computer": {
+      "comment": "While the phone saves the computer that it just paired with.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving the computer…"
+          }
+        }
+      }
+    },
+    "scan_account_unread": {
+      "comment": "Error after a code was scanned.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check your account, so this code wasn't used. Scan it again."
+          }
+        }
+      }
+    },
+    "scan_again": {
+      "comment": "Button that opens the camera once more, after an error.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan again"
+          }
+        }
+      }
+    },
+    "scan_asking": {
+      "comment": "While the phone asks the person whether the app may use the camera.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asking to use the camera…"
+          }
+        }
+      }
+    },
+    "scan_camera": {
+      "comment": "VoiceOver label for the camera picture that reads a QR code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera, scanning for a QR code"
+          }
+        }
+      }
+    },
+    "scan_camera_denied": {
+      "comment": "Above the button that opens the phone’s settings. Settings is the name of the phone’s own app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso can't use the camera. Copy and paste the code instead, or allow the camera in Settings."
+          }
+        }
+      }
+    },
+    "scan_checking": {
+      "comment": "While the phone asks the account whether the scanned code belongs to one of its computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking the code against your account…"
+          }
+        }
+      }
+    },
+    "scan_code_expired": {
+      "comment": "Error after a code was scanned.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This code has expired. Show a new one on the computer you're adding and scan again."
+          }
+        }
+      }
+    },
+    "scan_code_newer": {
+      "comment": "Error after a code was scanned.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This pairing code is newer than this app. Update Alfonso and scan again."
+          }
+        }
+      }
+    },
+    "scan_code_unreadable": {
+      "comment": "Error after a code was scanned.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This pairing code couldn't be read. Show a new one on the computer you're adding and scan again."
+          }
+        }
+      }
+    },
+    "scan_code_used": {
+      "comment": "Error after a pairing code was scanned a second time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This code was already used. Make a new one on the computer."
+          }
+        }
+      }
+    },
+    "scan_instructions": {
+      "comment": "How to get the code that this page scans. Computers is a page and “Add a phone” a button in the desktop app; use their translated names. command: a command to type, such as ck callosum pair --qr. It ends without a full stop, so that nobody types one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the computer you're adding, open Alfonso and choose Computers, then Add a phone. Then scan the code, or copy and paste it here.\n\nNo Alfonso app there? Run %(command)@"
+          }
+        }
+      }
+    },
+    "scan_no_camera_here": {
+      "comment": "On a device without a camera, or where another program holds it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device has no camera Alfonso can use. Copy and paste the code instead."
+          }
+        }
+      }
+    },
+    "scan_not_a_code": {
+      "comment": "Error after a QR code was scanned that has nothing to do with this app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This isn't a computer's pairing code."
+          }
+        }
+      }
+    },
+    "scan_not_on_account": {
+      "comment": "Error after a code was scanned: the computer belongs to somebody else’s account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This code isn't from a computer on your account."
+          }
+        }
+      }
+    },
+    "scan_not_reached": {
+      "comment": "Error after a code was scanned. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach %(computer)@. Check that it's online, show a new code on it, and scan again."
+          }
+        }
+      }
+    },
+    "scan_paired": {
+      "comment": "After pairing worked. computer: its name. Fonsos are the assistants of the app; the word stays as it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ is paired. Its Fonsos appear on the home screen once the phone has connected."
+          }
+        }
+      }
+    },
+    "scan_wrong_time": {
+      "comment": "Error after a code was scanned: the clock of this phone is set wrong.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check this phone's time. It's ahead, so every code looks expired."
+          }
+        }
+      }
+    },
+    "second_account_anyway": {
+      "comment": "Link below the notice that an address already has an account. Makes a new account and leaves the old one as it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a second account anyway"
+          }
+        }
+      }
+    },
+    "show_request": {
+      "comment": "Button. Another device has to approve this phone. The button opens the page with that request.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for your account — show the request"
+          }
+        }
+      }
+    },
+    "sign_in": {
+      "comment": "Button. Checks the code from the email and signs in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in"
+          }
+        }
+      }
+    },
+    "sign_in_again": {
+      "comment": "Title of the page for a phone whose sign-in is over.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in again"
+          }
+        }
+      }
+    },
+    "sign_in_apple": {
+      "comment": "Button, read by VoiceOver. Apple’s own button draws its words by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with Apple"
+          }
+        }
+      }
+    },
+    "sign_in_github_button": {
+      "comment": "Button to sign in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with GitHub"
+          }
+        }
+      }
+    },
+    "sign_in_google_button": {
+      "comment": "Button, read by VoiceOver. Google’s own picture stands on it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with Google"
+          }
+        }
+      }
+    },
+    "sign_in_linked_account": {
+      "comment": "Above the buttons to sign in again: another account than before won’t work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the CortexKit account already linked to this phone."
+          }
+        }
+      }
+    },
+    "sign_in_same_way": {
+      "comment": "Hint above the buttons to sign in with Apple, Google, GitHub, a passkey or email.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in the same way you did on the computer. Another method can create a separate account."
+          }
+        }
+      }
+    },
+    "sign_in_to_cortexkit": {
+      "comment": "Title of the page to sign in. CortexKit is the name of the service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to CortexKit"
+          }
+        }
+      }
+    },
+    "sign_in_unavailable": {
+      "comment": "Shown instead of the sign-in when another sign-in is already at work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in is unavailable."
+          }
+        }
+      }
+    },
+    "sign_in_with_email": {
+      "comment": "Button, and the title of the page that it opens: sign in with a code that comes by email.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with email"
+          }
+        }
+      }
+    },
+    "signed_in": {
+      "comment": "State after a sign-in that worked: this phone is on the account now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed in and enrolled"
+          }
+        }
+      }
+    },
+    "signing_in": {
+      "comment": "Title of the page while the sign-in runs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in"
+          }
+        }
+      }
+    },
+    "signing_in_with": {
+      "comment": "While the sign-in runs, also read by VoiceOver. company: Apple, Google or GitHub.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in with %(company)@…"
+          }
+        }
+      }
+    },
+    "signing_in_with_email": {
+      "comment": "While the sign-in with a code from an email runs, also read by VoiceOver.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in with Email…"
+          }
+        }
+      }
+    },
+    "signing_in_with_passkey": {
+      "comment": "While the sign-in with a passkey runs, also read by VoiceOver.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in with Passkey…"
+          }
+        }
+      }
+    },
+    "stopped_waiting": {
+      "comment": "After the person stopped the pairing before the computer had answered. “It” is the computer. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped waiting for %(computer)@. It may still have added this phone."
+          }
+        }
+      }
+    },
+    "that_computer": {
+      "comment": "Stands inside a command, where the name of a computer belongs: the one that the person is sitting at. Keep the angle brackets.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<that computer>"
+          }
+        }
+      }
+    },
+    "this_phone": {
+      "comment": "Row that opens the page to rename this phone. phone: its name, such as Robin’s phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone: %(phone)@"
+          }
+        }
+      }
+    },
+    "this_phones_fingerprint": {
+      "comment": "Stands inside a command, where the phone’s own code belongs when it isn’t known. Keep the angle brackets. Fingerprint: a short code that stands for a key.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<this phone's fingerprint>"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button that starts again after an error.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "type_words": {
+      "comment": "Above four English words that the person types on the computer. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type these four words on %(computer)@."
+          }
+        }
+      }
+    },
+    "use_passkey": {
+      "comment": "Button to sign in with a passkey that the phone or a password manager keeps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use a passkey"
+          }
+        }
+      }
+    },
+    "verify_and_enroll": {
+      "comment": "Button. Checks the code from the email and adds this phone to the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verify and enroll"
+          }
+        }
+      }
+    },
+    "welcome_step_add": {
+      "comment": "First of two numbered steps on the first page of the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Add this phone"
+          }
+        }
+      }
+    },
+    "welcome_step_add_text": {
+      "comment": "Below “1. Add this phone”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to your CortexKit account so this device is yours."
+          }
+        }
+      }
+    },
+    "welcome_step_pair": {
+      "comment": "Second of two numbered steps on the first page of the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Pair a computer"
+          }
+        }
+      }
+    },
+    "welcome_step_pair_text": {
+      "comment": "Below “2. Pair a computer”. The code is shown on both devices, and the person compares them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare a code with the computer you're adding so the two devices trust each other."
+          }
+        }
+      }
+    },
+    "welcome_steps": {
+      "comment": "Below the first sentence of the app: the steps in short, with arrows between them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add this phone → sign in → scan the computer's pairing code."
+          }
+        }
+      }
+    },
+    "welcome_tagline": {
+      "comment": "The one sentence at the top of the first page of the app. Home is the person’s own computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair once, in person; then reach home from anywhere."
+          }
+        }
+      }
+    },
+    "words_spoken": {
+      "comment": "VoiceOver label for the four words. words: the four, with commas, such as anchor, maple, river, stone. They are always English.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Words: %(words)@"
+          }
+        }
+      }
+    },
+    "wrong_computer_warning": {
+      "comment": "Security warning below “Waiting for Studio…”. computer: its name. “It” at the end is that other computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If %(computer)@ shows no prompt for the words, this phone reached some other computer. Cancel, and don't add it."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

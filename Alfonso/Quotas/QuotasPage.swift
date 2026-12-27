@@ -93,7 +93,7 @@ final class QuotasPage: MenuScrollPage {
         if let openBudgets {
             append(.empty(18))
             append(BudgetsLayout(width: width, category: category)
-                .link("For paid usage, see the Budgets page.", topPadding: 5, open: openBudgets))
+                .link(String(localized: .Quotas.quotasSeeBudgets), topPadding: 5, open: openBudgets))
         }
         return boxes
     }
@@ -118,16 +118,16 @@ final class QuotasPage: MenuScrollPage {
                 return view
             }
             let text = model.computers.count == 1
-                ? "\(model.computers.first?.name ?? "The computer") doesn't share quota readings yet."
-                : "These computers don't share quota readings yet."
+                ? String(localized: .Quotas.quotasNotOffered(computer: model.computers.first?.name))
+                : String(localized: .Quotas.quotasNotOfferedAny)
             rows = [icon, .text(text, .systemFont(ofSize: 15), PaperPalette.inkSoft, width: width, alignment: .center)]
         } else if model.readOnce {
-            rows = [.text("The quotas could not be read.", .systemFont(ofSize: 15), PaperPalette.inkSoft, width: width),
-                    MenuBox.text("Try again", MenuFurnitureLayout.rounded(15, .semibold), PaperPalette.ink, width: width)
-                        .action("Try again") { [model] in Task { await model.refresh() } }]
+            rows = [.text(String(localized: .Quotas.quotasUnread), .systemFont(ofSize: 15), PaperPalette.inkSoft, width: width),
+                    MenuBox.text(String(localized: .Quotas.tryAgain), MenuFurnitureLayout.rounded(15, .semibold), PaperPalette.ink, width: width)
+                        .action(String(localized: .Quotas.tryAgain)) { [model] in Task { await model.refresh() } }]
         } else {
             rows = [.spinner(category: category),
-                    .text("Reading quotas…", MenuFurnitureLayout.meta, PaperPalette.inkSoft, width: width)]
+                    .text(String(localized: .Quotas.quotasReading), MenuFurnitureLayout.meta, PaperPalette.inkSoft, width: width)]
         }
         return MenuBox.column(rows, gap: 12, centered: true, width: width).inset(top: 120)
     }

@@ -173,7 +173,7 @@ struct SessionRouteClient: ManagementClient {
 
     private static let supplementalChatReads: Set<String> = [
         FedOperation.usageStepsRead.rawValue, FedOperation.usageStepsSubscribe.rawValue,
-        FedOperation.usageCacheSteps.rawValue, FedOperation.sessionDataRead.rawValue,
+        FedOperation.usageCacheSteps.rawValue, FedOperation.usageStepsContext.rawValue, FedOperation.sessionDataRead.rawValue,
         FedOperation.contextCacheWhy.rawValue, FedOperation.contextSearch.rawValue,
         FedOperation.contextStates.rawValue,
         FedOperation.contextWatch.rawValue,

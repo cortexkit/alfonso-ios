@@ -121,7 +121,7 @@ struct PermissionsHolderTests {
     @Test func cingulateLabelsAndBareIDsBecomeNamedHolderGroups() async throws {
         let client = try PermissionHolderSamples.client(PermissionHolderSamples.cingulate())
         let decoded = try await client.permissionsListAll()
-        guard case let .inventory(_, modules) = decoded else {
+        guard case let .inventory(_, modules, _) = decoded else {
             Issue.record("Expected the producer inventory")
             return
         }
@@ -297,7 +297,7 @@ extension PermissionsHolderTests {
     @Test func federatedDenySampleReplaysThroughTheReaderAndPage() async throws {
         let client = try PermissionHolderSamples.client(PermissionHolderSamples.federatedDenial())
         let decoded = try await client.permissionsListAll()
-        guard case let .inventory(_, modules) = decoded,
+        guard case let .inventory(_, modules, _) = decoded,
               case let .listed(grants, unreadableRows) = try #require(modules.first).state else {
             Issue.record("Expected the provider's two readable rows")
             return

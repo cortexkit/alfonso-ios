@@ -54,21 +54,25 @@ final class SessionContextCard: UIView {
     final class Layout {
         private let breakdown: SessionContextReads.Breakdown
         private let providerTotal: Int64?
+        private let providerTotalIsEstimate: Bool
         private let summarizer: SummarizerProgress?
         private let measureText: TextMeasure
         private var measured: Measurement?
 
-        init(breakdown: SessionContextReads.Breakdown, providerTotal: Int64?, summarizer: SummarizerProgress? = nil,
+        init(breakdown: SessionContextReads.Breakdown, providerTotal: Int64?, providerTotalIsEstimate: Bool = false,
+             summarizer: SummarizerProgress? = nil,
              measureText: @escaping TextMeasure = { $0.size($1) }) {
             self.breakdown = breakdown
             self.providerTotal = providerTotal
+            self.providerTotalIsEstimate = providerTotalIsEstimate
             self.summarizer = summarizer
             self.measureText = measureText
         }
 
         private func measurement(width: CGFloat) -> Measurement {
             if let measured, measured.width == width { return measured }
-            let result = SessionContextCard.measure(breakdown, providerTotal: providerTotal, summarizer: summarizer,
+            let result = SessionContextCard.measure(breakdown, providerTotal: providerTotal,
+                                                    providerTotalIsEstimate: providerTotalIsEstimate, summarizer: summarizer,
                                                    width: width, measureText: measureText)
             measured = result
             return result
@@ -175,7 +179,7 @@ final class SessionContextCard: UIView {
         let elements: [Element]
     }
 
-    private static func measure(_ breakdown: SessionContextReads.Breakdown, providerTotal: Int64?,
+    private static func measure(_ breakdown: SessionContextReads.Breakdown, providerTotal: Int64?, providerTotalIsEstimate: Bool,
                                 summarizer: SummarizerProgress?, width: CGFloat, measureText: TextMeasure) -> Measurement {
         let inset: CGFloat = 16
         let inside = max(1, width - 2 * inset)
@@ -228,7 +232,8 @@ final class SessionContextCard: UIView {
         case .failed: line(ContextHeaderSummary.failedLine, size: 14, color: palette.inkSoft)
         case .unmanaged:
             if let providerTotal {
-                total(SessionDiagnosticsPresentation.tokens(providerTotal), trailing: "tokens in the last prompt")
+                total(SessionDiagnosticsPresentation.tokens(providerTotal, estimate: providerTotalIsEstimate),
+                      trailing: "tokens in the last prompt")
                 y += 14
             }
             line(providerTotal == nil ? ContextHeaderSummary.unmanagedLine

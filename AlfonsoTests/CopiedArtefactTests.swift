@@ -50,7 +50,7 @@ struct CopiedArtefactTests {
             .filter { $0.pathExtension == "swift" }
         try #require(files.contains { $0.lastPathComponent == "DiagnosticsNotificationsPage.swift" })
         for path in files + [root.appendingPathComponent("Alfonso/Fed/ConnectionSettingsView.swift")] {
-            let source = try String(contentsOf: path, encoding: .utf8)
+            let source = try UserFacingCopyTests.sourceWithCatalogCopy(at: path)
             for retired in ["TextCopyDestination", "UIPasteboard", "staticPublicKeyHex()", "PushSealingKey.shared",
                             "deviceTokenHex", "push_seal_pubkey_hex:", "apns_device_token_hex:"] {
                 #expect(!source.contains(retired), "\(path.lastPathComponent) uses retired device readback: \(retired)")

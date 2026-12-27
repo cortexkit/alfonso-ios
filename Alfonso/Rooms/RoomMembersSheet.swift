@@ -62,10 +62,10 @@ final class RoomMembersSheet: UIViewController {
         }
     }
 
-    static func removalConfirmation(name: String, room: String, confirm: @escaping () -> Void = {}) -> PaperConfirmationController {
-        PaperConfirmationController(.init(title: "Remove \(name) from \(room)?",
-            message: "\(name.isEmpty ? "It" : name) stops hearing this room. Its next wake tells it it was removed.",
-            confirmTitle: "Remove \(name)", multilineTextSpacing: 2.2),
+    static func removalConfirmation(name: String, room: String?, confirm: @escaping () -> Void = {}) -> PaperConfirmationController {
+        PaperConfirmationController(.init(title: String(localized: .Rooms.memberRemoveTitle(name: name, room: room)),
+            message: String(localized: .Rooms.memberRemoveText(name: name.isEmpty ? nil : name)),
+            confirmTitle: String(localized: .Rooms.memberRemoveYes(name: name)), multilineTextSpacing: 2.2),
             regularForm: RoomLifecycleControls.confirmationForm, onConfirm: confirm)
     }
 
@@ -85,7 +85,7 @@ final class RoomMembersSheet: UIViewController {
     /// The line under a member's name: "Chair", and where their invitation
     /// stands when it isn't accepted ("Invited" or "Declined").
     static func detail(_ row: RoomsViewModel.MemberRow) -> String? {
-        let parts = [row.isChair ? "Chair" : nil, row.invitation].compactMap { $0 }
+        let parts = [row.isChair ? String(localized: .Rooms.memberChair) : nil, row.invitation].compactMap { $0 }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }
@@ -114,7 +114,7 @@ private final class RoomMembersController: UIViewController {
             case let .refusal(row):
                 return RoomWriteRefusalCard.height(row, width: width, category: category)
             case .actionsTitle:
-                return 12 + PaperSectionHeader.height(for: "ROOM ACTIONS", width: width, category: category)
+                return 12 + PaperSectionHeader.height(for: String(localized: .Rooms.membersCaptionActions), width: width, category: category)
             case let .pending(text, kind, _):
                 return 44 + RoomsUI.textSize(text, font: RoomFormFont.body(category), width: inside).height
                     + PaperButton.height(for: RoomLifecycleWording.retryTitle(for: kind), width: inside, category: category)
@@ -132,8 +132,8 @@ private final class RoomMembersController: UIViewController {
     private var memberRows: [String: RoomsViewModel.MemberRow] = [:]
     private lazy var lifecycle = RoomLifecycleControls(model: model, changed: { [weak self] in self?.render() })
     private lazy var rows = RoomsCollection<Row> { [weak self] row in self?.make(row) ?? UIView() }
-    private lazy var closeItem = RoomMembersBarControl.item("Close", symbol: "xmark", drawnWidth: 26.67) { [weak self] in self?.close() }
-    private lazy var inviteItem = RoomMembersBarControl.item("Invite", symbol: "person.badge.plus", drawnWidth: 28,
+    private lazy var closeItem = RoomMembersBarControl.item(String(localized: .Rooms.roomPageClose), symbol: "xmark", drawnWidth: 26.67) { [weak self] in self?.close() }
+    private lazy var inviteItem = RoomMembersBarControl.item(String(localized: .Rooms.memberAdd), symbol: "person.badge.plus", drawnWidth: 28,
         identifier: "room-add-member") { [weak self] in self?.invite() }
     var snapshotsApplied: Int { rows.snapshotsApplied }
     var viewsConfigured: Int { rows.viewsConfigured }
@@ -181,7 +181,7 @@ private final class RoomMembersController: UIViewController {
         guard isViewLoaded else { return }
         let members = model.memberRows
         memberRows = Dictionary(uniqueKeysWithValues: members.map { ($0.id, $0) })
-        let title = members.count == 1 ? "1 member" : "\(members.count) members"
+        let title = String(localized: .Rooms.memberCount(count: members.count))
         if navigationItem.title != title { navigationItem.title = title }
         let offersInvite = (model.canInvite && model.takesMembers) || !model.unansweredInvites.isEmpty
         if (navigationItem.leftBarButtonItem != nil) != offersInvite {
@@ -243,7 +243,7 @@ private final class RoomMembersController: UIViewController {
                 Task { await model.dismissLifecycleRefusal(row) }
             }
         case .actionsTitle:
-            let header = PaperSectionHeader("ROOM ACTIONS")
+            let header = PaperSectionHeader(String(localized: .Rooms.membersCaptionActions))
             return RoomMemberHeading(header: header)
         case let .pending(text, kind, running):
             return RoomSheetCard.wrap(RoomPendingActionView(text: text, title: RoomLifecycleWording.retryTitle(for: kind), enabled: !running) { [weak self] in self?.lifecycle.complete(kind) })
@@ -253,7 +253,7 @@ private final class RoomMembersController: UIViewController {
     }
 
     private func confirm(_ kind: RoomLifecycleControls.Kind) {
-        let sheet = RoomLifecycleControls.confirmation(kind: kind, title: model.snapshot?.room.title ?? "this room") { [weak self] in
+        let sheet = RoomLifecycleControls.confirmation(kind: kind, title: model.snapshot?.room.title) { [weak self] in
             self?.lifecycle.complete(kind)
         }
         sheet.present(from: self)
@@ -261,7 +261,7 @@ private final class RoomMembersController: UIViewController {
 
     private func confirmRemoval(_ id: String) {
         guard let row = memberRows[id], RoomMembersSheet.offersRemove(row, model: model) else { return }
-        let sheet = RoomMembersSheet.removalConfirmation(name: row.removableName ?? "", room: model.snapshot?.room.title ?? "this room") { [weak self] in
+        let sheet = RoomMembersSheet.removalConfirmation(name: row.removableName ?? "", room: model.snapshot?.room.title) { [weak self] in
             guard let self else { return }
             Task {
                 guard let outcome = await model.remove(row) else { return }
@@ -350,7 +350,7 @@ final class RoomAddMemberList: UIViewController {
         self.failure = failure
         self.onAdded = onAdded
         super.init(nibName: nil, bundle: nil)
-        navigationItem.title = "Invite Fonsos"
+        navigationItem.title = String(localized: .Rooms.invitePageTitle)
         navigationItem.largeTitleDisplayMode = .never
     }
 
@@ -397,7 +397,7 @@ final class RoomAddMemberList: UIViewController {
         var y: CGFloat = 0
         for pending in state.pending {
             let text = RoomLifecycleWording.pending(.init(kind: .invite, agent: pending.name))
-            let content = RoomPendingActionView(text: text, title: "Try again", enabled: !pending.busy) { [weak self] in
+            let content = RoomPendingActionView(text: text, title: String(localized: .Rooms.tryAgain), enabled: !pending.busy) { [weak self] in
                 guard let self, let candidate = model.unansweredInvites.first(where: { $0.agentID == pending.agentID }) else { return }
                 add(candidate)
             }
@@ -430,14 +430,14 @@ final class RoomAddMemberList: UIViewController {
 
     private func choose(_ id: String) {
         guard let candidate = candidates.first(where: { $0.id == id }) else { return }
-        let sheet = Self.confirmation(name: candidate.name, room: model.snapshot?.room.title ?? "this room") { [weak self] in
+        let sheet = Self.confirmation(name: candidate.name, room: model.snapshot?.room.title) { [weak self] in
             self?.add(candidate)
         }
         sheet.present(from: self)
     }
 
-    static func confirmation(name: String, room: String, confirm: @escaping () -> Void = {}) -> PaperConfirmationController {
-        PaperConfirmationController(.init(title: "Add \(name) to \(room)?", confirmTitle: "Add \(name)", kind: .primary,
+    static func confirmation(name: String, room: String?, confirm: @escaping () -> Void = {}) -> PaperConfirmationController {
+        PaperConfirmationController(.init(title: String(localized: .Rooms.inviteTitle(name: name, room: room)), confirmTitle: String(localized: .Rooms.inviteYes(name: name)), kind: .primary,
             multilineTextSpacing: 2.2), regularForm: RoomLifecycleControls.confirmationForm, onConfirm: confirm)
     }
 

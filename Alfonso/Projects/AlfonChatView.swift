@@ -248,7 +248,7 @@ final class AlfonChatViewController: UIViewController {
     var chatNotReadable: Bool { routeLifetime?.chatNotReadable == true }
     var routeIsRetrying: Bool { sessionRoute == nil && routeLookupPending }
     var routeIsUnavailable: Bool { sessionRoute == nil && !routeLookupPending }
-    static let unavailableChatBody = "This chat can't be read from the phone."
+    static let unavailableChatBody = String(localized: .Projects.chatNotFromPhone)
     /// The checks of the files and artifacts this conversation's replies link
     /// to, made through `client`, which reaches the paired computer running
     /// the conversation; a link opens only once its check confirms it.
@@ -522,7 +522,7 @@ final class AlfonChatViewController: UIViewController {
         delay: .seconds(10), onVisibilityChange: { [weak self] isVisible in
             if isVisible { self?.refreshScreen() } // and the list's own change redraws once it's back
         })
-    static let freshnessIndicatorText = "Checking latest messages"
+    static let freshnessIndicatorText = String(localized: .Projects.chatChecking)
     static let freshnessIndicatorAccessibilityID = "conversation-freshness-check"
     /// The collection reports only this discrete answer; its offsets and item
     /// measurements remain owned by UIKit.
@@ -589,7 +589,7 @@ final class AlfonChatViewController: UIViewController {
     /// Holds the fade's top to the banner's top; active while a banner shows.
     var edgeScrimToBanner: NSLayoutConstraint?
     let jumpButton = ComposerControlStyle.jumpToNewestButton(
-        accessibilityLabel: "Jump to newest message")
+        accessibilityLabel: String(localized: .Projects.chatJump))
 
     var sender: any AlfonChatSender { composer.sender }
     var draft: String {

@@ -46,15 +46,15 @@ struct HiringPlace: Sendable {
     }
     var title: String {
         switch kind {
-        case .project(_, let head): "Into \(name) · reports to \(head.name)"
-        case .workspace: "A workspace head for the \(name) workspace"
+        case .project(_, let head): String(localized: .Hiring.hirePlaceProject(project: name, name: head.name))
+        case .workspace: String(localized: .Hiring.hirePlaceWorkspace(name: name))
         }
     }
-    var subtitle: String { isWorkspace ? "On the \(name) workspace" : title }
+    var subtitle: String { isWorkspace ? String(localized: .Hiring.hireOnWorkspace(name: name)) : title }
     var folderNote: String {
         switch kind {
-        case .project(_, let head): "The project’s folders. It changes code through workers, as \(head.name) does."
-        case .workspace: "The workspace's folder. It can start and read this workspace's project heads and message anyone here. It starts no workers."
+        case .project(_, let head): String(localized: .Hiring.hirePlaceProjectFolders(name: head.name))
+        case .workspace: String(localized: .Hiring.hireWorkspaceFoldersNote)
         }
     }
 

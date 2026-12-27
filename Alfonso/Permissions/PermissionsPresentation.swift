@@ -6,15 +6,15 @@ extension PermissionSection.Holder {
 
     var listTitle: String {
         switch self {
-        case .agent: "Unknown Fonso"
-        case .agentAndWorkers: Self.workersTitle("Unknown Fonso")
-        case .anyAlfonso: "Any Fonso"
-        case let .project(root, _): "Everyone in \(ComputerPath(root).parts.last.map(String.init) ?? ComputerPath(root).root)"
-        case .modules: "Modules"
-        case .enrolled: "Programs"
-        case .flows: "Flows"
-        case .operatorHeld: "Yours"
-        case .other: "Other holders"
+        case .agent: String(localized: .Permissions.permUnknownFonso)
+        case .agentAndWorkers: String(localized: .Permissions.holderWithWorkersUnknownFonso)
+        case .anyAlfonso: String(localized: .Permissions.permAnyFonso)
+        case let .project(root, _): String(localized: .Permissions.permEveryoneIn(project: ComputerPath(root).parts.last.map(String.init) ?? ComputerPath(root).root))
+        case .modules: String(localized: .Permissions.permHeadingModules)
+        case .enrolled: String(localized: .Permissions.permPrograms)
+        case .flows: String(localized: .Permissions.permHeadingFlows)
+        case .operatorHeld: String(localized: .Permissions.permHeadingYours)
+        case .other: String(localized: .Permissions.permOthers)
         }
     }
 
@@ -28,13 +28,67 @@ extension PermissionSection.Holder {
     }
 
     /// The entry's title given the Fonso's display name, which its own entry
-    /// shows as is.
-    func fonsoTitle(_ name: String) -> String {
+    /// shows as is, or nil for a Fonso without a known name.
+    func fonsoTitle(_ name: String?) -> String {
+        guard let name else { return listTitle }
         if case .agentAndWorkers = self { return Self.workersTitle(name) }
         return name
     }
 
-    static func workersTitle(_ name: String) -> String { "\(name) and its workers" }
+    static func workersTitle(_ name: String) -> String { String(localized: .Permissions.holderWithWorkers(name: name)) }
+}
+
+/// Who has to ask again once a permission is gone, or can act again once a refusal is. Each kind has its own sentences.
+enum PermissionAskingHolder: Equatable {
+    case named(String)
+    /// A Fonso and its workers. Nil without a known name.
+    case withWorkers(String?)
+    /// A module that the person installed, by its label and id.
+    case installedModule(String)
+    case fonso, anyFonso, flow, you, unknown
+
+    /// On a line of its own.
+    var title: String {
+        switch self {
+        case let .named(name): name
+        case let .withWorkers(name?): String(localized: .Permissions.holderWithWorkers(name: name))
+        case .withWorkers(nil): String(localized: .Permissions.holderWithWorkersTheFonso)
+        case let .installedModule(name): String(localized: .Permissions.permInstalledModule(name: name))
+        case .fonso: String(localized: .Permissions.theFonsoFirst)
+        case .anyFonso: String(localized: .Permissions.permAnyFonso)
+        case .flow: String(localized: .Permissions.permTheFlow)
+        case .you: String(localized: .Permissions.permYou)
+        case .unknown: String(localized: .Permissions.permItsHolder)
+        }
+    }
+
+    var willAskAgain: String {
+        switch self {
+        case let .named(name): String(localized: .Permissions.permWillAskAgain(holder: name))
+        case let .withWorkers(name?): String(localized: .Permissions.permWillAskAgainWithWorkers(holder: name))
+        case .withWorkers(nil): String(localized: .Permissions.permWillAskAgainTheFonsoWithWorkers)
+        case let .installedModule(name): String(localized: .Permissions.permWillAskAgainInstalledModule(holder: name))
+        case .fonso: String(localized: .Permissions.permWillAskAgainTheFonso)
+        case .anyFonso: String(localized: .Permissions.permWillAskAgainAnyFonso)
+        case .flow: String(localized: .Permissions.permWillAskAgainTheFlow)
+        case .you: String(localized: .Permissions.permWillAskAgainYou)
+        case .unknown: String(localized: .Permissions.permWillAskAgainItsHolder)
+        }
+    }
+
+    var canAgain: String {
+        switch self {
+        case let .named(name): String(localized: .Permissions.permCanAgain(holder: name))
+        case let .withWorkers(name?): String(localized: .Permissions.permCanAgainWithWorkers(holder: name))
+        case .withWorkers(nil): String(localized: .Permissions.permCanAgainTheFonsoWithWorkers)
+        case let .installedModule(name): String(localized: .Permissions.permCanAgainInstalledModule(holder: name))
+        case .fonso: String(localized: .Permissions.permCanAgainTheFonso)
+        case .anyFonso: String(localized: .Permissions.permCanAgainAnyFonso)
+        case .flow: String(localized: .Permissions.permCanAgainTheFlow)
+        case .you: String(localized: .Permissions.permCanAgainYou)
+        case .unknown: String(localized: .Permissions.permCanAgainItsHolder)
+        }
+    }
 }
 
 struct PermissionSearch {
@@ -65,22 +119,27 @@ struct PermissionSearch {
 enum PermissionsPresentation {
     static func checked(_ date: Date, now: Date) -> String {
         let minutes = Int(max(0, now.timeIntervalSince(date)) / 60)
-        if minutes == 0 { return "Checked just now" }
-        if minutes < 60 { return "Checked \(minutes) min ago" }
-        if minutes < 1_440 { return "Checked \(minutes / 60) hr ago" }
+        if minutes == 0 { return String(localized: .Permissions.permCheckedNow) }
+        if minutes < 60 { return String(localized: .Permissions.permCheckedMinutes(minutes: minutes)) }
+        if minutes < 1_440 { return String(localized: .Permissions.permCheckedHours(hours: minutes / 60)) }
         let days = minutes / 1_440
-        return days == 1 ? "Checked 1 day ago" : "Checked \(days) days ago"
+        return String(localized: .Permissions.permCheckedDays(count: days))
     }
 
     static func notChecked(_ date: Date, now: Date) -> String {
         let time = clock(date)
-        guard let day = otherDay(date, now: now) else { return "Not checked since \(time)" }
-        return "Not checked since \(day), \(time)"
+        guard let day = otherDay(date, now: now) else { return String(localized: .Permissions.permNotSince(time: time)) }
+        return String(localized: .Permissions.permNotSinceDay(day: day, time: time))
     }
 
-    /// "at 18:05", or "on 21 Dec at 18:05" for another day.
-    static func moment(_ date: Date, now: Date) -> String {
-        otherDay(date, now: now).map { "on \($0) at \(clock(date))" } ?? "at \(clock(date))"
+    /// What a module that is off held when it was read last: "… at 18:05.", or "… on 21 Dec at 18:05." for another day.
+    static func lastRead(_ date: Date, hadNone: Bool, now: Date) -> String {
+        let time = clock(date)
+        guard let day = otherDay(date, now: now) else {
+            return hadNone ? String(localized: .Permissions.permOffEmpty(time: time)) : String(localized: .Permissions.permOffRows(time: time))
+        }
+        return hadNone ? String(localized: .Permissions.permOffEmptyDay(day: day, time: time))
+            : String(localized: .Permissions.permOffRowsDay(day: day, time: time))
     }
 
     static func clock(_ date: Date) -> String {
@@ -98,7 +157,7 @@ enum PermissionsPresentation {
         if let millis = grant.expiresAtMs, grant.endsWithHolder != true,
            let tomorrow = calendar.date(byAdding: .day, value: 1, to: now),
            calendar.isDate(Date(timeIntervalSince1970: Double(millis) / 1_000), inSameDayAs: tomorrow) {
-            return "Ends tomorrow"
+            return String(localized: .Permissions.permEndsTomorrow)
         }
         return PermissionsViewModel.timing(for: grant, now: now).expiry
     }
@@ -116,33 +175,33 @@ extension PermissionGrant {
         guard let emailScope else {
             // A reply row without readable metadata keeps the provider's own subject and scope labels.
             guard isSendingEmailRule else { return nil }
-            return ["Sender and recipients unavailable.", "Rule ID: \(DisplayLiteral.text(id))"]
+            return [String(localized: .Permissions.permMailUnreadable), String(localized: .Permissions.permMailRuleId(id: DisplayLiteral.text(id)))]
         }
         if emailScope.isReply {
             guard isEmailReplyRule, let destination = emailScope.from.first else { return nil }
-            return ["Account: \(DisplayLiteral.text(emailScope.account.address))",
-                    "Only replies to mail sent to \(DisplayLiteral.text(destination))"]
+            return [String(localized: .Permissions.permMailAccount(address: DisplayLiteral.text(emailScope.account.address))),
+                    String(localized: .Permissions.permMailReplies(address: DisplayLiteral.text(destination)))]
         }
         guard isSendingEmailRule, let recipients = emailScope.recipients else { return nil }
         let recipient = switch recipients {
-        case .anyone: "Anyone"
-        case let .domain(value): "Anyone at \(value)"
+        case .anyone: String(localized: .Permissions.permMailToAnyone)
+        case let .domain(value): String(localized: .Permissions.permMailToDomain(domain: value))
         case let .exact(value): DisplayLiteral.text(value)
         }
-        var lines = ["Account: \(DisplayLiteral.text(emailScope.account.address))"]
+        var lines = [String(localized: .Permissions.permMailAccount(address: DisplayLiteral.text(emailScope.account.address)))]
         if emailScope.from.count > 1 {
-            lines += emailScope.from.map { "From: \(DisplayLiteral.text($0))" }
+            lines += emailScope.from.map { String(localized: .Permissions.permMailFrom(address: DisplayLiteral.text($0))) }
         }
-        return lines + ["To: \(recipient)"]
+        return lines + [String(localized: .Permissions.permMailTo(recipient: recipient))]
     }
 
     var permissionTitle: String {
         if isEmailReplyRule {
             guard emailScope != nil else { return subjectLabel }
-            return module == "plexus" ? "Reply to email with Gmail" : "Reply to email with Apple Mail"
+            return module == "plexus" ? String(localized: .Permissions.permMailReplyGmail) : String(localized: .Permissions.permMailReplyAppleMail)
         }
         guard isSendingEmailRule else { return subjectLabel }
-        return module == "plexus" ? "Send email with Gmail" : "Send email with Apple Mail"
+        return module == "plexus" ? String(localized: .Permissions.permMailSendGmail) : String(localized: .Permissions.permMailSendAppleMail)
     }
 }
 
@@ -212,7 +271,7 @@ extension PermissionsFleetViewModel {
         details += [places?.counts].compactMap { $0 } + (places?.others ?? [])
         details += [metadata.isEmpty ? nil : metadata, leftoverLine(for: row)].compactMap { $0 }
         if grant.isInForce, let methods = grant.methods, !methods.isEmpty {
-            details.append("only \(methods.joined(separator: ", "))")
+            details.append(String(localized: .Permissions.permOnlyMethods(methods: methods.joined(separator: ", "))))
         }
         let signing = signingAction(for: row), sent = sentLine(for: row)
         // A row that waits here can be in force on another computer, so its removal is always offered.
@@ -245,7 +304,7 @@ extension PermissionsFleetViewModel {
         }
         switch row.grant.keptRemoval {
         case .notKept: return ([], [])
-        case .local: return (["Removed on \(source)."], [])
+        case .local: return ([String(localized: .Permissions.permRemovedFrom(computer: source))], [])
         case let .awaitingRecord(computers), let .inProgress(computers):
             // The row is kept here because it's removed here. Of the others only their own word counts.
             let others = computers.filter { !$0.isThis }
@@ -253,35 +312,35 @@ extension PermissionsFleetViewModel {
             return ([PermissionRevokeWords.removed(on: [source] + others.filter { $0.state == .applied }.map(name))],
                     waiting.isEmpty ? [] : [PermissionRevokeWords.unconfirmed(waiting)])
         case let .complete(computers):
-            return (["Removed on all computers."] + lines(computers, status: Self.removalStateLabel), [])
+            return ([String(localized: .Permissions.permRemovedAll)] + lines(computers, status: Self.removalStateLabel), [])
         case let .failed(computers):
-            return (["Removed on \(source). Its removal elsewhere couldn’t be confirmed. Remove it on any computer below where it’s still active."]
+            return ([String(localized: .Permissions.permRemovedFailed(computer: source))]
                 + lines(computers, status: Self.grantStateLabel), [])
         case .unreadable:
-            return (["Removal status unavailable."], [])
+            return ([String(localized: .Permissions.permRemovalUnknown)], [])
         }
     }
 
     static func grantStateLabel(_ state: PermissionKeptRemoval.GrantState) -> String {
         switch state {
-        case .applied: "Active"
-        case .removed: "Removed"
-        case .expired: "Expired"
-        case .superseded: "Replaced"
-        case .queued: "Queued"
-        case .pending: "Pending"
-        case .unconfirmed: "Not confirmed"
-        case .unknown: "Status unavailable"
+        case .applied: String(localized: .Permissions.permStateActive)
+        case .removed: String(localized: .Permissions.permStateRemoved)
+        case .expired: String(localized: .Permissions.permStateExpired)
+        case .superseded: String(localized: .Permissions.permStateReplaced)
+        case .queued: String(localized: .Permissions.permStateWaiting)
+        case .pending: String(localized: .Permissions.permStateSent)
+        case .unconfirmed: String(localized: .Permissions.permStateNotConfirmed)
+        case .unknown: String(localized: .Permissions.permStateUnknown)
         }
     }
 
     private static func removalStateLabel(_ state: PermissionKeptRemoval.RemovalState) -> String {
         switch state {
-        case .applied: "Removed"
-        case .queued: "Queued"
-        case .pending: "Pending"
-        case .unconfirmed: "Not confirmed"
-        case .unknown: "Status unavailable"
+        case .applied: String(localized: .Permissions.permStateRemoved)
+        case .queued: String(localized: .Permissions.permStateWaiting)
+        case .pending: String(localized: .Permissions.permStateSent)
+        case .unconfirmed: String(localized: .Permissions.permStateNotConfirmed)
+        case .unknown: String(localized: .Permissions.permStateUnknown)
         }
     }
 }

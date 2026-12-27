@@ -11,7 +11,7 @@ final class AppPermissionsPage: SettingsPermissionsReaderPage {
 
     init(statuses: AppPermissionStatuses = [:], access: AppPermissionAccess? = nil,
          sceneState: UIScene.ActivationState = .foregroundActive, onBack: (() -> Void)? = nil) {
-        super.init(title: "App Permissions", statuses: statuses, access: access, sceneState: sceneState, onBack: onBack)
+        super.init(title: String(localized: .Settings.appPermissionsTitle), statuses: statuses, access: access, sceneState: sceneState, onBack: onBack)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -46,7 +46,7 @@ final class AppPermissionsPage: SettingsPermissionsReaderPage {
             .combined([permission.title, status?.title, permission.explanation].compactMap { $0 }.joined(separator: ", "))
         var boxes = [copy]
         if let action = permission.action(for: status) {
-            let title = action == .allow ? "Allow" : "Open iOS Settings"
+            let title = action == .allow ? String(localized: .Settings.actAllow) : String(localized: .Settings.openIosSettings)
             let font = PaperText.font(.footnote, category: category, weight: .semibold)
             boxes.append(MenuBox.capsule(title, font: font, width: inside, compact: true,
                                         enabled: action != .allow || requesting == nil) { [weak self] in

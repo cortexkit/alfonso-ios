@@ -100,7 +100,7 @@ struct SpendingMediaCard: Equatable, Sendable {
     static func read(_ record: ElicitationRecord, served: [String: Any]) -> SpendingMediaCard? {
         guard record.kind == "consent", record.target?.kind == "spend",
               let scope = served["scope"] as? [String: Any], scope["spend_kind"] as? String == "media",
-              hasOnlyOrdinaryParts(record), hasOnlyOrdinaryServedParts(served) else { return nil }
+              hasOnlyOrdinaryParts(record), hasOnlyOrdinaryServedParts(served, of: record) else { return nil }
         return SpendingMediaCard(scope: scope)
     }
 
@@ -108,8 +108,8 @@ struct SpendingMediaCard: Equatable, Sendable {
     /// form, even empty, unreadable or null, they make the card unreadable,
     /// so nothing the requester filed is hidden behind an approvable card.
     private static let undrawnParts: [String] = [
-        ElicitationWireKeys.preview, ElicitationWireKeys.explanation, ElicitationWireKeys.changes,
-        "warnings", "comparison", "capabilities", ElicitationWireKeys.sourceCode, ElicitationWireKeys.dryRunText,
+        ElicitationWireKeys.preview, ElicitationWireKeys.transientPreview, ElicitationWireKeys.explanation,
+        ElicitationWireKeys.changes, "warnings", "comparison", "capabilities", ElicitationWireKeys.sourceCode, ElicitationWireKeys.dryRunText,
         ElicitationWireKeys.cardPicks, ElicitationWireKeys.picksDigest, "package", ElicitationWireKeys.secretUse,
         ElicitationWireKeys.flowInstall,
     ]
@@ -119,7 +119,7 @@ struct SpendingMediaCard: Equatable, Sendable {
     /// with no `expiresAtMs` has no deadline; one whose `expiresAtMs` is text,
     /// a fraction, a boolean, negative or null has a deadline this build
     /// can't read, and may never be approved.
-    private static func hasOnlyOrdinaryServedParts(_ served: [String: Any]) -> Bool {
+    private static func hasOnlyOrdinaryServedParts(_ served: [String: Any], of record: ElicitationRecord) -> Bool {
         guard undrawnParts.allSatisfy({ served[$0] == nil }) else { return false }
         // An empty `inputs` list is the ordinary card with no field, and
         // `input_supplied` is only ever false before an answer.
@@ -132,7 +132,9 @@ struct SpendingMediaCard: Equatable, Sendable {
         }
         // An option's detail the decoder couldn't read would be dropped.
         guard let options = served[ElicitationWireKeys.options] as? [Any],
-              options.allSatisfy({ ($0 as? [String: Any])?[ElicitationWireKeys.optionDetail] == nil })
+              options.allSatisfy({ ($0 as? [String: Any])?[ElicitationWireKeys.optionDetail] == nil }),
+              // Nor does the media card say that a lasting permission stands behind a choice.
+              !record.options.contains(where: \.carriesPermission)
         else { return false }
         if let raw = served[ElicitationWireKeys.expiresAtMs] {
             guard let deadline = nanos(raw), deadline <= UInt64(Int64.max) else { return false }

@@ -110,6 +110,15 @@ enum SecretRequest {
         ["name": name]
     }
 
+    /// `secret.delete {name, computer, items}`, which asks for the statement
+    /// that deletes a password saved on another computer. It goes to the vault
+    /// that listed the password. Without `computer` and `items` the same vault
+    /// would delete its own secret of that name.
+    static func deleteRequest(_ password: SecretPasswordElsewhere) -> [String: any Sendable] {
+        let items: [[String: any Sendable]] = password.items.map { ["item_id": $0.itemID, "version": Int($0.version)] }
+        return ["name": password.name, "computer": password.memberID, "items": items]
+    }
+
     /// `secret.revoke_grant {grant_id}`. Unsigned — the phone's attested route
     /// is the authorisation — but the grant id is still a canonical ULID.
     static func revokeGrant(grantID: String) -> [String: String] {

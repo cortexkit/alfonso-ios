@@ -212,7 +212,7 @@ extension SendProblem {
            case let .string(code)? = fields["runnerCode"], ["harness_not_installed", "harness_broken"].contains(code) {
             var harness: String?
             if case let .string(name)? = fields["harness"] { harness = name }
-            if fields["cause"] == .string("switched_off") { return harnessOff(harness, since: now, computerName: computerName) }
+            if fields["cause"] == .string(switchedOffCause) { return harnessOff(harness, since: now, computerName: computerName) }
             return harnessMissing(harness, broken: code == "harness_broken", since: now, computerName: computerName)
         }
         if error.managementCode == "runner_refused", case let .object(fields)? = error.managementDetail,
@@ -232,6 +232,10 @@ extension SendProblem {
                                detail: detail, since: now)
             }
             func text(_ key: String) -> String? { if case let .string(value)? = fields[key] { value } else { nil } }
+            if SpendingChanged.isTheReason(runnerCode: code, cause: text("cause")) {
+                return SendProblem(kind: .triesEnded, title: notDelivered(since: now).title, explanation: SpendingChanged.unsent, detail: detail,
+                                   since: now)
+            }
             if let model = UnusableModel(runnerCode: code, provider: text("provider"), model: text("model")) {
                 return SendProblem(kind: .triesEnded, title: notDelivered(since: now).title,
                                    explanation: model.sentence(computerName: computerName), detail: detail, since: now)
@@ -430,14 +434,20 @@ extension SendProblem {
             harness: harness, isHarnessBroken: broken)
     }
 
+    static let switchedOffCause = "switched_off"
+
+    /// How a message gets to a chat whose program, if it's named, somebody switched off.
+    static func programOff(_ program: String?, computerName: String?) -> String {
+        "This chat needs \(program ?? "its program"), and it's switched off on \(computerName ?? "the computer"). "
+            + "Switch it on in Alfonso there, in the settings under Third-Party Harnesses, then send again."
+    }
+
     /// The person switched the program off, so installing it again wouldn't help and isn't offered.
     private static func harnessOff(_ harness: String?, since: Date, computerName: String?) -> SendProblem {
-        let program = harness.flatMap(HarnessMoveWords.Harness.init(rawValue:))?.title ?? "its program"
-        let computer = computerName ?? "the computer"
+        let program = harness.flatMap(HarnessMoveWords.Harness.init(rawValue:))?.title
         return SendProblem(
-            kind: .triesEnded, title: "\(program.prefix(1).uppercased())\(program.dropFirst()) is switched off",
-            explanation: "This chat needs \(program), and it's switched off on \(computer). Switch it on in Alfonso there, in the settings "
-                + "under Third-Party Harnesses, then send again. Your message stays here.",
+            kind: .triesEnded, title: "\(program ?? "Its program") is switched off",
+            explanation: programOff(program, computerName: computerName) + " Your message stays here.",
             detail: nil, since: since, reason: "harness_off")
     }
 

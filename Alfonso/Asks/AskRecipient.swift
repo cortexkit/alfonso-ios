@@ -57,16 +57,23 @@ struct AskRecipientFacts: Equatable {
         }
     }
 
-    /// Stands for "you" in the lines that speak of the one who is to answer.
-    var who: String { name ?? "the other Fonso" }
-
     /// Says whose question it is, and while it's open, who answers it.
     func line(isPending: Bool) -> AgentNameLine {
         AgentNameLine.write { names in
-            let asking = names.mark(askerName ?? "A Fonso", as: askerID)
-            guard let name else { return "\(asking) asked another Fonso, not you." }
-            let asked = "\(asking) asked \(names.mark(name, as: recipient.agentID)), not you."
-            return isPending ? "\(asked) \(name) answers it." : asked
+            let asking = askerName.map { names.mark($0, as: askerID) }
+            let resource: LocalizedStringResource
+            if let name {
+                let marked = names.mark(name, as: recipient.agentID)
+                switch (asking, isPending) {
+                case let (asking?, true): resource = .Asks.recipientAskedPending(asker: asking, recipient: marked, name: name)
+                case (nil, true): resource = .Asks.recipientAskedPendingAFonso(recipient: marked, name: name)
+                case let (asking?, false): resource = .Asks.recipientAsked(asker: asking, recipient: marked)
+                case (nil, false): resource = .Asks.recipientAskedAFonso(recipient: marked)
+                }
+            } else {
+                resource = .Asks.recipientAskedUnknown(asker: asking)
+            }
+            return String(localized: resource)
         }
     }
 
@@ -75,7 +82,7 @@ struct AskRecipientFacts: Equatable {
     @MainActor
     func outcome(_ ask: AskRequest) -> String {
         guard AskDetailView.terminalOutcome(ask) == .answered else { return AskDetailView.outcomeState(ask) }
-        return "\(answerer ?? "Another Fonso") answered"
+        return String(localized: .Asks.recipientAnswered(name: answerer))
     }
 }
 
@@ -103,17 +110,17 @@ extension AskDetailView {
     func readOnlyChoices(_ ask: AskRequest) -> UIView? {
         guard AskForm.isForm(ask) else {
             guard let options = ask.options, !options.isEmpty else { return nil }
-            return choiceList("Options", options.map {
+            return choiceList(String(localized: .Asks.recipientOptionsHeading), options.map {
                 choice($0.label, recommended: $0.recommended == true, detail: $0.description, tradeoff: $0.tradeoff)
             })
         }
         guard let round = AskForm.currentRound(of: ask), !round.questions.isEmpty else { return nil }
-        let questions = choiceList(round.questions.count == 1 ? "Question" : "Questions", round.questions.map(readOnlyQuestion))
+        let questions = choiceList(String(localized: .Asks.recipientQuestionsHeading(count: round.questions.count)), round.questions.map(readOnlyQuestion))
         let earlier = AskForm.earlierRounds(of: ask)
         guard !earlier.isEmpty else { return questions }
         let answers = AskFormAnswerList(rounds: earlier, project: referenceProject, mentions: .fleet(directory: referenceDirectory),
-                                        linkScope: linkScope, ownAnswer: "Own answer")
-        return UI.column([UI.block("Earlier answers", [answers]), questions], gap: 22)
+                                        linkScope: linkScope, ownAnswer: String(localized: .Asks.ownAnswerHeading))
+        return UI.column([UI.block(String(localized: .Asks.recipientEarlierAnswers), [answers]), questions], gap: 22)
     }
 
     private func choiceList(_ title: String, _ cards: [UIView]) -> UIView {
@@ -122,7 +129,7 @@ extension AskDetailView {
 
     private func choice(_ title: String, recommended: Bool, detail: String?, tradeoff: String? = nil) -> UIView {
         var lines: [UIView] = [AskPageLine(body: UI.text(title, Font.option),
-            trailing: recommended ? UI.text("Recommended", Font.meta, Pal.amber) : nil, topAligned: true, alignsTextBaseline: true)]
+            trailing: recommended ? UI.text(String(localized: .Asks.askRecommended), Font.meta, Pal.amber) : nil, topAligned: true, alignsTextBaseline: true)]
         if let detail, !detail.isEmpty { lines.append(inline(detail, color: Pal.inkSoft)) }
         if let tradeoff, !tradeoff.isEmpty { lines.append(UI.text(tradeoff, Font.meta, Pal.inkFaint)) }
         // An option that can be tapped casts a shadow. These lie flat.
@@ -143,7 +150,7 @@ extension AskDetailView {
             }
         } else if let recommended = question.recommended, recommended != .null {
             // For a text or a number, the answer that the asking Fonso proposes.
-            rows.append(choice(AskForm.answerText(recommended, for: question, own: "Own answer"), recommended: true, detail: nil))
+            rows.append(choice(AskForm.answerText(recommended, for: question, own: String(localized: .Asks.ownAnswerHeading)), recommended: true, detail: nil))
         }
         return AskPageCard(UI.column(rows, gap: 8), radius: 18)
     }

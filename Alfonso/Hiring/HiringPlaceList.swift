@@ -109,7 +109,9 @@ enum HiringPlaceList {
                 return (machine, reportedName.isEmpty ? HiringWords.unnamedComputer : reportedName, false)
             }
             return others.sorted { ($0.name, $0.machine) < ($1.name, $1.machine) }
-                .map { "Also on \($0.name)\($0.isAway ? " (away)" : "")" }
+                .map {
+                    $0.isAway ? String(localized: .Hiring.hireAlsoOnUnreachable(name: $0.name)) : String(localized: .Hiring.hireAlsoOn(name: $0.name))
+                }
         }
     }
 }

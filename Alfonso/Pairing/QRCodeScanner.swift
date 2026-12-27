@@ -36,7 +36,7 @@ final class QRCodeScannerController: UIViewController, AVCaptureMetadataOutputOb
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .black
-        view.accessibilityLabel = "Camera, scanning for a QR code"
+        view.accessibilityLabel = String(localized: .Pairing.scanCamera)
         #if DEBUG
         if fixtureCapture != nil {
             isConfigured = true

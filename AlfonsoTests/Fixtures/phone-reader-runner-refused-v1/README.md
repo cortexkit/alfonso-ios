@@ -6,7 +6,7 @@ later. Nothing is stored for a refused send, so resending it under the same `cli
 runs it at most once.
 
 Files `00` to `05` were recorded by the phone team on 2026-10-31 at 03:32Z on the Canary Head
-(harness `opencode`, session `ses_e82d035a7ffeFAtBg5sNRs6C7C`): a send, then the same
+(harness `opencode`, session `ses_00000000000000000000000002`): a send, then the same
 `clientMessageId` sent again 31 s later. Files `06` to `08` are synthetic, because neither
 refusal class can be produced on demand from the phone. A module test proves each synthetic
 file equals what the production mapping answers for that runner refusal, byte for byte after
@@ -47,3 +47,5 @@ The other send refusals (`not_found`, `unsupported`, `enqueue_not_authorized`, `
 Resend a `transient` refusal under the same `clientMessageId` after `retryAfterMs`, or after its
 own back-off when there is none. Hold a `final` refusal for the person to edit or delete. A
 resend that lands answers like `03`.
+
+The ids of the chats, workers and questions were replaced here by invented ones of the same length, so these files differ from the recording.

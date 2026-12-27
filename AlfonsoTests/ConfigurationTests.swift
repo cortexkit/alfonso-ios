@@ -505,7 +505,7 @@ struct ConfigurationModelTests {
         #expect(model.draft.count == 1)
         #expect(model.draft.plugins[plugin.package] == true)
         #expect(model.draft.saveTitle() == "Save")
-        #expect(model.pluginErrors[plugin.package] == "plugin-drive stays off. Verifying it’s you didn’t complete.")
+        #expect(model.pluginErrors[plugin.package] == "Drive files stays off. Verifying it’s you didn’t complete.")
         #expect(model.abilities?.first { $0.ability == ability.ability }?.state == "granted")
     }
 

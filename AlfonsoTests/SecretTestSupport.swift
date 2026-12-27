@@ -171,6 +171,10 @@ actor SecretFakeVault: ManagementClient {
         "secret.revoke_grant": .body(#"{"outcome":"revoked"}"#),
     ]
     var offered = true
+    /// Operations missing from the computer's list although `offered` is true.
+    private var withheld: Set<String> = []
+    /// What the vault module says that it can do beyond its operations.
+    private var provided: Set<String> = []
 
     /// When true, every tracked call is given a new effect id, as SubcFed
     /// gives a mutation one; otherwise tracked calls carry none.
@@ -267,6 +271,8 @@ actor SecretFakeVault: ManagementClient {
     }
 
     func setOffered(_ value: Bool) { offered = value }
+    func withhold(_ method: FedOperation) { withheld.insert(method.rawValue) }
+    func provide(_ capabilities: Set<String>) { provided = capabilities }
 
     func calls(_ method: FedOperation) -> [Call] {
         calls.filter { $0.method == method.rawValue }
@@ -282,7 +288,11 @@ actor SecretFakeVault: ManagementClient {
 
     func isOperationAvailable(_ method: String) async -> Bool {
         await catalogGate?.wait()
-        return offered
+        return offered && !withheld.contains(method)
+    }
+
+    func moduleProvides(_ capability: String, module: String) async -> Bool {
+        module == SecretModule.moduleID && provided.contains(capability)
     }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
@@ -375,6 +385,32 @@ struct SecretSessionFixture {
         return SecretVaultSession(
             client: client ?? vault, keyStore: keyStore, deviceFingerprint: { fingerprint }, journal: journal,
             clock: { SecretSessionFixture.issuedAt }, mintID: { ids.next() }, pairedComputers: { pairedComputers })
+    }
+}
+
+/// Most tests delete a secret of the vault's own, named by its list entry.
+extension SecretVaultSession {
+    func proposeDelete(of entry: SecretListEntry) async throws(SecretCallFailure) -> SecretDeleteProposal {
+        try await proposeDelete(of: .own(entry))
+    }
+}
+
+extension SecretsViewModel {
+    func reviewDelete(_ entry: SecretListEntry, on reviewed: SecretVaultSession?) async -> DeleteReview? {
+        await reviewDelete(.own(entry), on: reviewed)
+    }
+
+    func delete(_ entry: SecretListEntry, on reviewed: SecretVaultSession?) async {
+        await delete(.own(entry), on: reviewed)
+    }
+}
+
+extension SecretDeleteProposal {
+    /// The statement for a secret of the vault's own, or nil for another
+    /// computer's password.
+    var ownStatement: SecretDeleteStatement? {
+        guard case let .own(_, statement) = subject else { return nil }
+        return statement
     }
 }
 
@@ -518,6 +554,9 @@ actor VaultAccessTestClient: ManagementClient {
         vaultMemberID = vault.vaultMemberID
     }
     func isOperationAvailable(_ method: String) async -> Bool { await vault.isOperationAvailable(method) }
+    func moduleProvides(_ capability: String, module: String) async -> Bool {
+        await vault.moduleProvides(capability, module: module)
+    }
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         requests.append((method, try #require(SecretCanonicalJSON.encode(params))))
         return try await vault.call(method: method, params: params)

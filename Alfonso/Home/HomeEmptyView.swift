@@ -40,20 +40,20 @@ enum HomeEmptyState: Equatable {
 
     var message: String {
         switch self {
-        case .filterMatchesNone: "No Fonso matches your filters."
+        case .filterMatchesNone: String(localized: .Home.filterNoneHome)
         case let .connecting(computers):
-            if computers.count == 1, let name = computers[0] { "Connecting to \(name)…" } else { "Connecting…" }
+            if computers.count == 1, let name = computers[0] { String(localized: .Home.homeConnectingTo(computer: name)) } else { String(localized: .Home.homeConnecting) }
         case let .notAnswering(silent, total):
             if silent.count == 1 {
-                "\(silent[0] ?? "The computer") isn't answering."
+                String(localized: .Home.homeSilent(computer: silent[0]))
             } else if silent.count == total {
-                "None of the computers is answering."
+                String(localized: .Home.homeSilentAll)
             } else {
-                "\(silent.count) computers aren't answering."
+                String(localized: .Home.homeSilentSome(count: silent.count))
             }
         case let .unconfirmed(computers): UnconfirmedAppWords.title(computers) + "."
         case let .unpaired(computers): EndedPairingWords.title(computers) + "."
-        case .noFonsos: "No Fonsos yet."
+        case .noFonsos: String(localized: .Home.homeNoFonsos)
         }
     }
 
@@ -61,11 +61,15 @@ enum HomeEmptyState: Equatable {
         switch self {
         case .filterMatchesNone, .connecting: nil
         case let .notAnswering(silent, _):
-            "Your Fonsos show here as soon as \(silent.count == 1 ? "it's" : "they're") on and connected."
-        case let .unconfirmed(computers): UnconfirmedAppWords.comeLater("Your Fonsos", from: computers)
-        case let .unpaired(computers): "To see your Fonsos here again, pair \(computers.count == 1 ? "it" : "them") again."
+            String(localized: .Home.homeSilentDetail(count: silent.count))
+        case let .unconfirmed(computers): UnconfirmedAppWords.fonsosComeLater(from: computers)
+        case let .unpaired(computers): String(localized: .Home.homeUnpairedDetail(count: computers.count))
         case let .noFonsos(computers):
-            "Create the first one in Alfonso on \(computers.count == 1 ? computers[0] ?? "the computer" : "one of the computers"). It shows here by itself."
+            if computers.count == 1 {
+                computers[0].map { String(localized: .Home.homeCreateFirst(computer: $0)) } ?? String(localized: .Home.homeCreateFirstTheComputer)
+            } else {
+                String(localized: .Home.homeCreateFirstOneOfTheComputers)
+            }
         }
     }
 
@@ -150,7 +154,7 @@ final class HomeEmptyView: UIView {
 
     private func updateButtonConfiguration() {
         var configuration = UIButton.Configuration.glass()
-        configuration.title = state.action == .openComputers ? "Open Computers" : "Show all Fonsos"
+        configuration.title = state.action == .openComputers ? String(localized: .Home.openComputers) : String(localized: .Home.homeShowAll)
         configuration.titleAlignment = .center
         configuration.titleLineBreakMode = .byWordWrapping
         configuration.cornerStyle = .capsule

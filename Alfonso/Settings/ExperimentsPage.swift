@@ -8,7 +8,7 @@ final class ExperimentsPage: DiagnosticsMenuPage {
     init(navigator: ScreenNavigator, sendEffect: SendEffectSettings = .shared) {
         self.navigator = navigator
         self.sendEffect = sendEffect
-        super.init(title: "Experiments", onBack: navigator.close)
+        super.init(title: String(localized: .Settings.experimentsTitle), onBack: navigator.close)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -38,7 +38,7 @@ final class ExperimentsPage: DiagnosticsMenuPage {
                 menu.action(title, symbol: symbol, enabled: enabled, onTap: perform)
             },
             duration: layout.duration))
-        let measurement = menu.link("3D robots", symbol: "cube") { [weak self] in self?.openMeasurement() }
+        let measurement = menu.link(String(localized: .Settings.robotsMoving), symbol: "cube") { [weak self] in self?.openMeasurement() }
         return send + [menu.gap, menu.card([measurement])]
     }
 
@@ -75,7 +75,7 @@ final class ExperimentsPage: DiagnosticsMenuPage {
             let valueFont = SettingsRows.detailFont(category)
             let titleBox = SettingsRows.text(title, font: SettingsRows.valueFont(category), color: PaperPalette.ink,
                                              width: textWidth)
-            let valueBox = SettingsRows.text("2.0 s", font: valueFont, color: PaperPalette.inkSoft, width: textWidth)
+            let valueBox = SettingsRows.text(String(localized: .Settings.secondsShort(number: "2.0")), font: valueFont, color: PaperPalette.inkSoft, width: textWidth)
             let textHeight = titleBox.size.height + 4 + valueBox.size.height
             let size = CGSize(width: inner, height: max(44, stepper.height, textHeight))
             let top = (size.height - textHeight) / 2
@@ -192,7 +192,7 @@ final class DiagnosticsDurationControl: UIControl {
 
     private func show(_ seconds: TimeInterval) {
         let number = String(format: "%.1f", seconds)
-        valueLabel.text = "\(number) s"
-        accessibilityValue = "\(number) seconds"
+        valueLabel.text = String(localized: .Settings.secondsShort(number: number))
+        accessibilityValue = String(localized: .Settings.secondsSpoken(number: number))
     }
 }

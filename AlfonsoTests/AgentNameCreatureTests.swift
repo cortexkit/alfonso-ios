@@ -84,8 +84,8 @@ struct AgentNameCreatureTests {
         }
     }
 
-    /// Writes pictures of the nine places into .cortexkit/internal-docs/avatar-names-review, in light and dark, for a
-    /// person to look at. An ordinary run writes nothing.
+    /// Writes light and dark pictures of the nine places for review.
+    /// An ordinary run writes nothing.
     @Test(.enabled(if: ProcessInfo.processInfo.environment["ALFONSO_AVATAR_NAMES_REVIEW"] == "1"))
     func writePicturesForReview() async throws {
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()

@@ -73,7 +73,7 @@ final class ProfileZonePicker: UIView, UISearchBarDelegate, UITableViewDelegate,
         addSubview(search)
         addSubview(surface)
         surface.clipsToBounds = true
-        let phone = ProfileChoiceButton(title: "Use this phone's time zone", value: .text(phoneZone)) { [weak self] in
+        let phone = ProfileChoiceButton(title: String(localized: .Personalization.profileThisZone), value: .text(phoneZone)) { [weak self] in
             guard let self else { return }
             select(.text(phoneZone), phone: true)
         }

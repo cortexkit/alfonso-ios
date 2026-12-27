@@ -40,7 +40,7 @@ enum BoardLanePresentation {
     /// Says how many lanes couldn't be read, or nil when all could.
     static func unreadableLine(_ entries: [BoardLaneEntry]) -> String? {
         let count = unreadableCount(entries)
-        return count == 0 ? nil : "\(count) thread\(count == 1 ? "" : "s") could not be read by this build."
+        return count == 0 ? nil : String(localized: .Boards.boardUnreadableLanes(count: count))
     }
 
     /// Only wait-derived dates can put a lane aside. A manual estimate, an
@@ -122,17 +122,17 @@ enum BoardLanePresentation {
     static func details(for item: BoardLaneItem, now: Date) -> ItemDetails {
         let isDone = state(of: item) == .done
         let freshness = isDone ? nil : item.changedAtMs.map {
-            "updated \(BoardTime.relative($0, now: now))"
+            String(localized: .Boards.itemUpdated(time: BoardTime.relative($0, now: now)))
         }
         let eta: ETA?
         if !isDone, let etaMs = item.etaMs {
             let seconds = Double(etaMs) / 1_000 - now.timeIntervalSince1970
             if seconds == 0 {
-                eta = ETA(text: "due now", tone: .muted)
+                eta = ETA(text: String(localized: .Boards.itemDueNow), tone: .muted)
             } else if seconds > 0 {
-                eta = ETA(text: "due in \(compactDuration(seconds))", tone: .muted)
+                eta = ETA(text: String(localized: .Boards.itemDueIn(time: compactDuration(seconds))), tone: .muted)
             } else {
-                eta = ETA(text: "overdue \(compactDuration(-seconds))", tone: .warning)
+                eta = ETA(text: String(localized: .Boards.itemOverdue(time: compactDuration(-seconds))), tone: .warning)
             }
         } else {
             eta = nil
@@ -143,10 +143,10 @@ enum BoardLanePresentation {
     /// `BoardTime` uses whole compact units for ages; nonzero deadlines use at
     /// least one minute so a deadline never reads as “due in now”.
     private static func compactDuration(_ seconds: Double) -> String {
-        if seconds < 90 { return "1m" }
-        if seconds < 3_600 { return "\(Int(seconds / 60))m" }
-        if seconds < 86_400 { return "\(Int(seconds / 3_600))h" }
-        return "\(Int(seconds / 86_400))d"
+        if seconds < 90 { return String(localized: .Boards.ageMinutes(count: 1)) }
+        if seconds < 3_600 { return String(localized: .Boards.ageMinutes(count: Int(seconds / 60))) }
+        if seconds < 86_400 { return String(localized: .Boards.ageHours(count: Int(seconds / 3_600))) }
+        return String(localized: .Boards.ageDays(count: String(Int(seconds / 86_400))))
     }
 
     // MARK: Waits

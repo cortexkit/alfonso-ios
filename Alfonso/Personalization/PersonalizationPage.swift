@@ -9,15 +9,15 @@ final class PersonalizationPage: UIViewController {
 
         var title: String {
             switch self {
-            case .profile: "Personalization"
-            case .expertise: "What you know"
+            case .profile: String(localized: .Personalization.profileTitle)
+            case .expertise: String(localized: .Personalization.profileKnows)
             }
         }
 
         var detail: String {
             switch self {
-            case .profile: "Your Fonsos pick up changes within six hours."
-            case .expertise: "A project's line is used instead of its workspace's."
+            case .profile: String(localized: .Personalization.profileNote)
+            case .expertise: String(localized: .Personalization.profileKnowsNote)
             }
         }
     }

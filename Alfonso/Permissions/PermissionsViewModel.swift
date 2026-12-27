@@ -60,13 +60,13 @@ final class PermissionsViewModel {
         case available(canRevoke: Bool)
     }
 
-    nonisolated static let staleRefreshNotice = "Couldn't refresh. Showing the last list."
-    nonisolated static let unconfirmedRevokeNotice = "Couldn't confirm the revoke. Checking again."
-    nonisolated static let stoppingNotice = "Revoked. Stopping work that was using it."
-    nonisolated static let serviceUnavailableNotice = "Couldn't reach the permissions service. Try again."
-    nonisolated static let notSentNotice = "Couldn't reach the computer, so nothing was revoked. Try again."
+    nonisolated static let staleRefreshNotice = String(localized: .Permissions.secretsOld)
+    nonisolated static let unconfirmedRevokeNotice = String(localized: .Permissions.permRevokeUnconfirmedNoComputer)
+    nonisolated static let stoppingNotice = String(localized: .Permissions.permRevokeStoppingNoComputer)
+    nonisolated static let serviceUnavailableNotice = String(localized: .Permissions.permServiceUnreachableNoComputer)
+    nonisolated static let notSentNotice = String(localized: .Permissions.permRevokeNotSentTheComputer)
     /// Approvals answers a declined or failed device check with the same code, and nothing was removed.
-    nonisolated static let deviceCheckIncompleteNotice = "Not removed. Verifying it’s you didn’t complete."
+    nonisolated static let deviceCheckIncompleteNotice = String(localized: .Permissions.permRemoveNotVerified)
 
     private(set) var availability: Availability = .unknown
     /// The last inventory read, or nil before the first one succeeds.
@@ -89,6 +89,15 @@ final class PermissionsViewModel {
     }
     private var latestRevokeNotice: RevokeNotice?
     private(set) var agentNames: [String: String] = [:]
+
+    enum WentBackEnd: Equatable { case offered, underWay, failed }
+    private var latestWentBack: PermissionsWentBack?
+    /// The newest note that this phone has ended. A list read before that may still bring it.
+    private var endedWentBack: Int64 = -1
+    /// Set while the permissions are from an older day and nobody has dismissed that yet.
+    var wentBack: PermissionsWentBack? { latestWentBack.flatMap { $0.noticedAtMs > endedWentBack ? $0 : nil } }
+    /// Nil on a connection that can't end the note.
+    private(set) var wentBackEnd: WentBackEnd?
 
     private var hasRead = false
     /// Whether the rows are from the computer itself, by the latest read, and not from an earlier time.
@@ -154,6 +163,7 @@ final class PermissionsViewModel {
         checkedAt = saved.checkedAt
         version = saved.requiresFullRead == true ? nil : saved.version
         agentNames = saved.agentNames
+        latestWentBack = saved.wentBack
         adoptModules(saved.modules)
     }
 
@@ -213,6 +223,9 @@ final class PermissionsViewModel {
         }
         let revokeAvailable = await client.isOperationAvailable(FedOperation.permissionsRevoke.rawValue)
         guard !ruleRemoval.isRetired else { return }
+        let endAvailable = await client.isOperationAvailable(FedOperation.permissionsWentBackSeen.rawValue)
+        guard !ruleRemoval.isRetired else { return }
+        if endAvailable != (wentBackEnd != nil) { wentBackEnd = endAvailable ? .offered : nil }
         let signingAvailable = canSign ? await client.isOperationAvailable(FedOperation.permissionsPrepare.rawValue) : false
         guard !ruleRemoval.isRetired else { return }
         if offersSigning != signingAvailable { offersSigning = signingAvailable }
@@ -231,10 +244,10 @@ final class PermissionsViewModel {
             if let ruleSource {
                 if recheckRuleEffects { await ruleRemoval.recheckStandaloneRemovals(on: ruleSource) }
                 reply = try await ruleRemoval.readInventory(on: ruleSource, sinceVersion: since, includeEmailScope: true,
-                                                              includeLastRead: true, canSign: canSign)
+                                                              includeLastRead: true, canSign: canSign, includeWentBack: true)
             } else {
                 reply = try await client.permissionsListAll(sinceVersion: since, includeEmailScope: true, includeLastRead: true,
-                                                            canSign: canSign)
+                                                            canSign: canSign, includeWentBack: true)
             }
             guard !ruleRemoval.isRetired else { return }
             switch reply {
@@ -246,8 +259,9 @@ final class PermissionsViewModel {
                     throw ManagementCallError(message: "unchanged without a held list")
                 }
                 self.version = version
-            case let .inventory(version, modules):
+            case let .inventory(version, modules, wentBack):
                 self.version = version
+                if latestWentBack != wentBack { latestWentBack = wentBack }
                 adoptModules(modules)
                 if let pending, latestRevokeNotice?.pending == pending {
                     reconcilePendingNotice(pending, in: modules)
@@ -289,7 +303,22 @@ final class PermissionsViewModel {
     private func save() async {
         guard let cache, let computerID, let version, let modules, let checkedAt else { return }
         await cache.write(SavedPermissionsInventory(version: version, modules: modules, checkedAt: checkedAt,
-            agentNames: agentNames), computerID: computerID)
+            agentNames: agentNames, wentBack: wentBack), computerID: computerID)
+    }
+
+    /// Ends the note on every device. After a failure the note stays, and the next list says whether it was ended after all.
+    func dismissWentBack() async {
+        guard let note = wentBack, let end = wentBackEnd, end != .underWay else { return }
+        wentBackEnd = .underWay
+        do {
+            try await client.permissionsWentBackSeen(note)
+            endedWentBack = max(endedWentBack, note.noticedAtMs)
+            wentBackEnd = .offered
+            await save()
+        } catch {
+            wentBackEnd = .failed
+        }
+        await reload()
     }
 
     /// Revokes one grant, then reloads. The row stays on screen, marked as
@@ -482,7 +511,7 @@ final class PermissionsViewModel {
     }
 
     private func notice(for outcome: PermissionRevokeOutcome, module: String? = nil) -> String? {
-        if case let .refused(code) = outcome, let line = PermissionRevokeWords.refusal(code, on: computerName ?? "The computer") { return line }
+        if case let .refused(code) = outcome, let line = PermissionRevokeWords.refusal(code, on: computerName) { return line }
         return Self.notice(for: outcome, module: module, computerName: presentedComputerName)
     }
 
@@ -535,21 +564,16 @@ final class PermissionsViewModel {
                 // A saved list with no usable version omits sensitive rows by
                 // design. Only a fresh read can tell us what failed to decode.
                 if version == nil {
-                    let location = presentedComputerName.map { " on \($0)" } ?? ""
                     return UnreadablePermissionModule(module: reading.module,
-                        text: "The saved list doesn't include all permissions for \(name)\(location).")
+                        text: String(localized: .Permissions.permSavedIncomplete(module: name, computer: presentedComputerName)))
                 }
                 return UnreadablePermissionModule(
                     module: reading.module,
-                    text: presentedComputerName.map {
-                        "Couldn't read some of \(name)'s permissions on \($0)."
-                    } ?? "Couldn't read some of \(name)'s permissions")
+                    text: String(localized: .Permissions.permRowsUnread(module: name, computer: presentedComputerName)))
             case .listed, .lastRead:
                 guard reading.mayMissRows else { return nil }
-                let location = presentedComputerName.map { " on \($0)" } ?? ""
                 return UnreadablePermissionModule(module: reading.module,
-                    text: "Some permissions of \(ModuleNames.name(for: reading.module))\(location) couldn't be read. "
-                        + "They don't apply until they can be.")
+                    text: String(localized: .Permissions.permModuleIncomplete(module: ModuleNames.name(for: reading.module), computer: presentedComputerName)))
             }
         }
     }
@@ -564,14 +588,10 @@ final class PermissionsViewModel {
     func lastReadNotes(for shown: Set<String>? = nil) -> [String] {
         (modules ?? []).compactMap { reading in
             guard let date = reading.lastReadAt, shown?.contains(reading.module) ?? true else { return nil }
-            let location = presentedComputerName.map { " on \($0)" } ?? ""
-            let read = PermissionsPresentation.moment(date, now: currentDate())
-            let off = "\(ModuleNames.name(for: reading.module)) can't be reached\(location) right now."
-            guard !reading.grants.isEmpty || !reading.isComplete else {
-                return "\(off) It had no permissions when it was read \(read)."
-            }
-            return "\(off) These are its permissions as read \(read)."
-                + (canRevoke ? " What you revoke now takes effect when it's back." : "")
+            let hadNone = reading.grants.isEmpty && reading.isComplete
+            let off = String(localized: .Permissions.permModuleOff(module: ModuleNames.name(for: reading.module), computer: presentedComputerName))
+            return [off, PermissionsPresentation.lastRead(date, hadNone: hadNone, now: currentDate()),
+                    canRevoke && !hadNone ? String(localized: .Permissions.permOffRevoke) : nil].compactMap(\.self).joined(separator: " ")
         }
     }
 
@@ -583,14 +603,13 @@ final class PermissionsViewModel {
     /// since each module that couldn't be read has its own line saying why.
     var emptyLine: String? {
         guard let modules, sections.isEmpty else { return nil }
-        guard !modules.isEmpty else { return "No module on \(computerName ?? "the computer") lists its permissions yet." }
+        guard !modules.isEmpty else { return String(localized: .Permissions.permNoLists(computer: computerName)) }
         let readInFull = modules.compactMap { reading -> String? in
             if case .listed(_, 0) = reading.state, !reading.mayMissRows { return ModuleNames.name(for: reading.module) }
             return nil
         }
         guard !readInFull.isEmpty else { return nil }
-        let location = presentedComputerName.map { " on \($0)" } ?? ""
-        return "No standing permissions from \(Self.phrase(readInFull, joinedBy: "or"))\(location)."
+        return String(localized: .Permissions.permNoneStanding(modules: Self.phrase(readInFull, joinedBy: "or"), computer: presentedComputerName))
     }
 
     /// A last line under the listed grants naming the modules they were read
@@ -605,8 +624,7 @@ final class PermissionsViewModel {
             return nil
         }
         guard !answered.isEmpty else { return nil }
-        let location = presentedComputerName.map { " on \($0)" } ?? ""
-        return "Checked\(location): \(answered.joined(separator: ", "))."
+        return String(localized: .Permissions.permCheckedModules(computer: presentedComputerName, modules: answered.joined(separator: ", ")))
     }
 
     /// Names in a sentence: "a", "a or b", "a, b or c".
@@ -636,25 +654,26 @@ final class PermissionsViewModel {
     }
 
     /// The name the revoke confirmation uses for whoever will have to ask again.
-    func holderPhrase(for grant: PermissionGrant) -> String {
+    func holderPhrase(for grant: PermissionGrant) -> String { askingHolder(for: grant).title }
+
+    func askingHolder(for grant: PermissionGrant) -> PermissionAskingHolder {
         switch Self.holder(of: grant) {
-        case let .agent(agentID): return agentNames[agentID] ?? "The Fonso"
-        case let .agentAndWorkers(agentID): return PermissionSection.Holder.workersTitle(agentNames[agentID] ?? "The Fonso")
-        case .anyAlfonso: return "Any Fonso"
-        case .flows: return "The flow"
-        case .modules: return grant.programHolderTitle ?? ""
-        case .enrolled: return grant.holderLabel ?? grant.holderName ?? ""
-        case .other where grant.holderKind == "federated": return grant.holderLabel ?? "Its holder"
-        case .project: return "Its holder"
-        case .other: return "Its holder"
-        case .operatorHeld: return "You"
+        case let .agent(agentID): return agentNames[agentID].map(PermissionAskingHolder.named) ?? .fonso
+        case let .agentAndWorkers(agentID): return .withWorkers(agentNames[agentID])
+        case .anyAlfonso: return .anyFonso
+        case .flows: return .flow
+        case .modules: return grant.installedModuleName.map(PermissionAskingHolder.installedModule) ?? .named(grant.programHolderTitle ?? "")
+        case .enrolled: return .named(grant.holderLabel ?? grant.holderName ?? "")
+        case .other where grant.holderKind == "federated": return grant.holderLabel.map(PermissionAskingHolder.named) ?? .unknown
+        case .project, .other: return .unknown
+        case .operatorHeld: return .you
         }
     }
 
     private func title(for holder: PermissionSection.Holder, grants: [PermissionGrant]) -> String {
         if let agentID = holder.fonsoID, let name = agentNames[agentID] { return holder.fonsoTitle(name) }
         if case .project = holder, let label = grants.compactMap(\.holderLabel).min() {
-            return "Everyone in \(label)"
+            return String(localized: .Permissions.permEveryoneIn(project: label))
         }
         return holder.listTitle
     }
@@ -703,17 +722,10 @@ final class PermissionsViewModel {
     nonisolated static func text(for reason: PermissionModuleReading.Unreadable, module: String,
                                  computerName: String? = nil) -> String {
         let name = ModuleNames.name(for: module)
-        if let computerName {
-            switch reason {
-            case .unreachable: return "Couldn't check \(name) on \(computerName)."
-            case .unsupported: return "\(name) on \(computerName) doesn't list its permissions yet."
-            case .unreadableReply: return "Couldn't read \(name)'s answer on \(computerName)."
-            }
-        }
-        switch reason {
-        case .unreachable: return "Couldn't check \(name): not reachable"
-        case .unsupported: return "\(name) doesn't list its permissions yet"
-        case .unreadableReply: return "Couldn't check \(name): its answer couldn't be read"
+        return switch reason {
+        case .unreachable: String(localized: .Permissions.permModuleUnreachable(module: name, computer: computerName))
+        case .unsupported: String(localized: .Permissions.permModuleUnsupported(module: name, computer: computerName))
+        case .unreadableReply: String(localized: .Permissions.permModuleUnread(module: name, computer: computerName))
         }
     }
 
@@ -722,67 +734,65 @@ final class PermissionsViewModel {
     /// only thing on the page that says the revoke was saved.
     nonisolated static func notice(for outcome: PermissionRevokeOutcome, module: String? = nil,
                                    computerName: String? = nil) -> String? {
-        let location = computerName.map { " on \($0)" } ?? ""
         switch outcome {
         case .revoked, .alreadyGone:
             // The reload removes the row; that is the confirmation.
             return nil
         case .stopping:
-            return computerName == nil ? stoppingNotice : "Revoked\(location). Stopping work that was using it."
+            return String(localized: .Permissions.permRevokeStopping(computer: computerName))
         case .revokedMore(let message): return message
         case .pending(let message):
             if let message { return message }
-            let name = module.map(ModuleNames.name(for:)) ?? "The module"
-            return "Revoke pending\(location). \(name) applies it as soon as it can."
+            return [String(localized: .Permissions.permRevokePendingOn(computer: computerName)),
+                    String(localized: .Permissions.permRevokePendingWhen(module: module.map(ModuleNames.name(for:))))].joined(separator: " ")
         case .moduleUnreachable, .unknown:
-            return computerName == nil ? unconfirmedRevokeNotice : "Couldn't confirm the revoke\(location). Checking again."
+            return String(localized: .Permissions.permRevokeUnconfirmed(computer: computerName))
         case .refused(code: "operator_confirmation_declined"?):
             return deviceCheckIncompleteNotice
         case let .refused(code):
-            return "Couldn't revoke\(location) (\(refusalReason(code)))" + (computerName == nil ? "" : ".")
+            return refused(code, on: computerName)
         }
     }
 
     nonisolated static func notice(forRevokeError error: Error, computerName: String? = nil,
                                    includeComputerName: Bool = false) -> String {
         let presentedName = includeComputerName ? computerName : nil
-        let location = presentedName.map { " on \($0)" } ?? ""
         if let code = error.managementCode {
             // A coded error frame means cingulate refused the whole request.
             // With `permissions_unavailable` it called no provider, so trying
             // again is safe.
             if code == "permissions_unavailable" {
-                return presentedName == nil ? serviceUnavailableNotice : "Couldn't reach the permissions service\(location). Try again."
+                return String(localized: .Permissions.permServiceUnreachable(computer: presentedName))
             }
-            return "Couldn't revoke\(location) (\(refusalReason(code)))" + (presentedName == nil ? "" : ".")
+            return refused(code, on: presentedName)
         }
         switch SendFailureDisposition(error) {
         case .notEnqueued:
-            return computerName.map { "Couldn't reach \($0), so nothing was revoked. Try again." } ?? notSentNotice
+            return String(localized: .Permissions.permRevokeNotSent(computer: computerName))
         case .unknown:
             return notice(for: .unknown(nil), computerName: presentedName) ?? unconfirmedRevokeNotice
         }
     }
 
-    nonisolated static func refusalReason(_ code: String?) -> String {
+    private nonisolated static func refused(_ code: String?, on computerName: String?) -> String {
         switch code {
         case "not_a_provider":
-            return "that module no longer manages permissions"
+            return String(localized: .Permissions.permRevokeFailedNotProvider(computer: computerName))
         case "permissions_operator_required":
-            return "this connection isn't allowed to change permissions"
+            return String(localized: .Permissions.permRevokeFailedNotAllowed(computer: computerName))
         default:
-            return "the module refused the request"
+            return String(localized: .Permissions.permRevokeFailedRefused(computer: computerName))
         }
     }
 
     nonisolated static func loadFailureText(for error: Error) -> String {
         switch error.managementCode {
         case "permissions_operator_required":
-            return "This connection isn't allowed to view permissions."
+            return String(localized: .Permissions.permViewNotAllowedNoComputer)
         case "permissions_unavailable":
-            return "Couldn't reach the permissions service. Pull to try again."
+            return String(localized: .Permissions.permServiceUnreachablePullNoComputer)
         default:
-            return "Couldn't load permissions. Pull to try again."
+            return String(localized: .Permissions.permLoadFailed)
         }
     }
 
@@ -791,22 +801,19 @@ final class PermissionsViewModel {
         let nowMs = Int64(now.timeIntervalSince1970 * 1000)
         let age = nowMs - grant.grantedAtMs
         let granted = grant.grantedAtBound == "at_or_before"
-            ? "granted before \(grantDate(grant.grantedAtMs, now: now))"
-            : age < 60_000 ? "granted just now" : "granted \(compactDuration(age)) ago"
-        var expiry: String
-        if let expiresAtMs = grant.expiresAtMs {
-            expiry = expiresAtMs > nowMs
-                ? "expires in \(compactDuration(expiresAtMs - nowMs))" : "expired"
-        } else if grant.isHeldByFlow {
-            expiry = "while this flow version is installed"
-        } else {
-            expiry = "no expiry"
-        }
-        if grant.endsWithHolder == true, grant.expiresAtMs.map({ $0 > nowMs }) ?? true {
-            // The holder names who the permission belongs to, not what ends: for one program run it's the Fonso
-            // that started it.
-            let holderEnd = grant.isThroughWorker ? "Until this worker ends" : "Ends by itself"
-            expiry = grant.expiresAtMs == nil ? holderEnd : "\(holderEnd), or \(expiry)"
+            ? String(localized: .Permissions.permGrantedBefore(date: grantDate(grant.grantedAtMs, now: now)))
+            : age < 60_000 ? String(localized: .Permissions.permGrantedNow) : String(localized: .Permissions.permGrantedAgo(time: compactDuration(age)))
+        let left = grant.expiresAtMs.map { $0 - nowMs }
+        if let left, left <= 0 { return (granted, String(localized: .Permissions.permExpiryOver)) }
+        let time = left.map(compactDuration)
+        // The holder names who the permission belongs to, not what ends: for one program run it's the Fonso
+        // that started it.
+        let expiry: String = switch (grant.endsWithHolder == true, time) {
+        case let (true, time?) where grant.isThroughWorker: String(localized: .Permissions.permUntilWorkerOr(time: time))
+        case let (true, time?): String(localized: .Permissions.permByItselfOr(time: time))
+        case (true, nil): grant.isThroughWorker ? String(localized: .Permissions.permUntilWorker) : String(localized: .Permissions.permByItself)
+        case let (false, time?): String(localized: .Permissions.permExpiresIn(time: time))
+        case (false, nil): grant.isHeldByFlow ? String(localized: .Permissions.permExpiryFlow) : String(localized: .Permissions.permExpiryNone)
         }
         return (granted, expiry)
     }

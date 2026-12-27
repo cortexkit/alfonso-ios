@@ -12,7 +12,7 @@ final class AgentBoardCell: AgentPageCell<AgentBoardRow.Action> {
         }
         let hint: String?
         if case let .lane(_, opens)? = row.action {
-            hint = opens ? "Opens the thread" : "Folds the thread"
+            hint = opens ? String(localized: .Home.boardLaneOpens) : String(localized: .Home.boardLaneFolds)
         } else { hint = nil }
         draw(width: row.width, height: row.bodyHeight, before: row.before, pieces: row.pieces,
              card: row.card, radius: row.radius, tabs: row.id == .tabs, action: row.action,
@@ -21,7 +21,7 @@ final class AgentBoardCell: AgentPageCell<AgentBoardRow.Action> {
                  switch action {
                  case .ask:
                      if case .shape = piece.content { return (.init(), piece.accessibilityLabel, false) }
-                     return (.init(), piece.accessibilityLabel ?? "Open the ask waiting on your answer", true)
+                     return (.init(), piece.accessibilityLabel ?? String(localized: .Home.boardOpenAsk), true)
                   case .tab(let tab): return (.init(selected: piece.content == .capsule(.accent)), piece.accessibilityLabel ?? tab.title, false)
                   case .endQuiet: return (.init(), piece.accessibilityLabel, false)
                  default: return (.init(), nil, true)

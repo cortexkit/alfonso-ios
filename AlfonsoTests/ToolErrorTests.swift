@@ -30,8 +30,8 @@ struct ToolErrorTests {
 
     @Test func theSamplesMatchTheirPinnedDigests() throws {
         let sums = try Self.data("SHA256SUMS")
-        #expect(Self.digest(sums) == "61ff72da0dd759e1605b7e4565a7b680ffb5fba3971075901f81175cffb8c664")
-        #expect(Self.digest(try Self.data("README.md")) == "74ba0921b1503fcc3994acfd28878c7f1e0195ed293b8fc29e31cd1243782d00")
+        #expect(Self.digest(sums) == "48e81c3cd1420e039b48c9a74aa6ac938935fc6cb654bcf12b1190499806a1dd")
+        #expect(Self.digest(try Self.data("README.md")) == "d976450c96a871e8b0b7695c1c553b128a430aaac3e852a1617eb44a7066e52f")
         let lines = String(decoding: sums, as: UTF8.self).split(separator: "\n")
         #expect(lines.count == 21)
         for line in lines {

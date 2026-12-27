@@ -1,0 +1,593 @@
+use std::collections::BTreeMap;
+
+use p256::ecdsa::{Signature, SigningKey, signature::Signer as _};
+use phone_signed::{Pairing, Session};
+
+use super::*;
+
+fn recorded(path: &str) -> Value {
+    // Both fixture trees belong to the same pinned checkout, so no independent copy can grow stale.
+    phone_signed_fakes::sample(&format!("../../phone-approval/fixtures/{path}"))
+}
+
+fn starts_at(card: &Value) -> i64 {
+    card["createdAtMs"].as_i64().unwrap()
+}
+
+fn params(action: &Value) -> Value {
+    serde_json::from_str(action["call"]["params"].as_str().unwrap()).unwrap()
+}
+
+fn answer(walk: &mut Walk, reply: &Value, end: Value, direct: Answered) -> Value {
+    let number = action_number(reply, "answer", "number");
+    let id = walk.ids.answer(number).unwrap();
+    walk.step(
+        json!({"answered": {"number": number, "end": end}}),
+        Event::Answered(id, direct),
+    )
+}
+
+fn answer_from_computer(walk: &mut Walk, reply: &Value, body: &Value) -> Value {
+    let body = body.to_string().into_bytes();
+    let age = walk.age();
+    answer(
+        walk,
+        reply,
+        json!({"answered": {"body": STANDARD.encode(&body), "age": wire_age(age)}}),
+        Answered::Answered(body, age),
+    )
+}
+
+fn ordinary() -> Vec<Value> {
+    let recorded = recorded("card-check-setting-v1/phone.json");
+    let case = &recorded["website"]["tap_and_check"];
+    let card = &case["get"]["reply"]["result"];
+    let mut walk = Walk::new(starts_at(card));
+    let opened = walk.open(card, None);
+    walk.read_card(&opened, card);
+    walk.passes(1_000);
+    let checked = walk.tap("tap", "allow");
+    let check = action_number(&checked, "check", "number");
+    let closed = walk.step_empty("close", Event::Close);
+    assert_eq!(action(&closed, "end_check"), &json!({"number": check}));
+    assert_eq!(closed["page"], Value::Null);
+    assert_eq!(closed["is_same_page"], false);
+
+    let opened = walk.open(card, None);
+    // An old CheckId cannot be used as a ReadId, even while another reading is pending.
+    let wrong = walk.wire.event(
+        walk.now,
+        json!({"read": {"number": check, "end": {"failed": {}}}}),
+    );
+    assert_eq!(
+        wrong,
+        json!({"refused": {"bad_request": {"part": "number"}}})
+    );
+    walk.read_card(&opened, card);
+    let same = walk.tick();
+    assert_eq!(same["page"], Value::Null);
+    assert_eq!(same["is_same_page"], true);
+    walk.passes(1_000);
+    let check = walk.tap("tap", "allow");
+    let outgoing = walk.checked(&check);
+    let sent = action(&outgoing, "answer");
+    assert_eq!(sent["sealed"], false);
+    assert_eq!(sent["sealed_after_check"], false);
+    let sent = params(sent);
+    for field in ["elicitationId", "choiceId", "userPresence"] {
+        assert_eq!(sent[field], case["answer"]["params"][field]);
+    }
+    let refused = answer(
+        &mut walk,
+        &outgoing,
+        json!({"refused": {"code": "choice_not_offered", "message": PRIVATE}}),
+        Answered::Refused {
+            code: "choice_not_offered".into(),
+            message: PRIVATE.into(),
+        },
+    );
+    assert!(!refused.to_string().contains(PRIVATE));
+    walk.replies.push(wrong);
+    walk.replies
+}
+
+fn text() -> Vec<Value> {
+    let recording = recorded("transient-preview-v1/phone.json");
+    let card = &recording["get"]["reply"]["result"];
+    let mut walk = Walk::new(10_000);
+    let opened = walk.open(card, None);
+    let read = walk.read_card(&opened, card);
+    let opening = if read["actions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|a| a.get("open_text").is_some())
+    {
+        &read
+    } else {
+        &opened
+    };
+    let number = TextId(action_number(opening, "open_text", "number"));
+    let source = &recording["preview_open"]["reply"];
+    let challenge = source["result"]["challenge"].as_str().unwrap();
+    let body = source.to_string().into_bytes();
+    let shown = walk.step(json!({"text_came": {"number": number.0, "end": {"answered": {"body": STANDARD.encode(&body)}}}}),
+        Event::TextCame(number, TextEnd::Answered(body)));
+    assert_eq!(action(&shown, "show_text")["number"], number.0);
+    assert!(!shown.to_string().contains(challenge));
+    walk.passes(1_000);
+    assert!(
+        walk.tap("tap", "create_once")["actions"]
+            .as_array()
+            .unwrap()
+            .is_empty()
+    );
+    walk.step(
+        json!({"text_was_read": {"number": number.0}}),
+        Event::TextWasRead(number),
+    );
+    walk.passes(1_000);
+    let answer_call = walk.tap("tap", "create_once");
+    assert_eq!(
+        params(action(&answer_call, "answer"))["previewChallenge"],
+        challenge
+    );
+    let doubt = answer(
+        &mut walk,
+        &answer_call,
+        json!({"not_known": {"card": null}}),
+        Answered::NotKnown(None),
+    );
+    walk.read_card(&doubt, card);
+    assert!(!doubt.to_string().contains(challenge));
+    walk.replies
+}
+
+fn sealed_field() -> Vec<Value> {
+    let recording = recorded("sealed-text-v1.2/phone-card-reply.json");
+    let card = &recording["result"];
+    let mut walk = Walk::new(starts_at(card));
+    let opened = walk.open(card, None);
+    walk.read_card(&opened, card);
+    walk.passes(1_000);
+    let version = walk
+        .previous_page
+        .as_ref()
+        .unwrap()
+        .what
+        .as_ref()
+        .unwrap()
+        .field
+        .as_ref()
+        .unwrap()
+        .version;
+    let bytes = b"invented-sudo-password".len();
+    walk.step(
+        json!({"field_changed": {"version": version.0, "bytes": bytes}}),
+        Event::FieldChanged { version, bytes },
+    );
+    let seal = walk.tap("send", "allow_once");
+    let seal = action(&seal, "seal");
+    assert_eq!(seal["version"], version.0);
+    assert_eq!(
+        STANDARD
+            .decode(seal["public_key"].as_str().unwrap())
+            .unwrap()
+            .len(),
+        32
+    );
+    let request = recorded("sealed-text-v1.2/approve-request.json");
+    let input = &request["params"]["inputs"][0];
+    let envelope = Sealed {
+        enc: input["enc"].as_str().unwrap().into(),
+        ciphertext: input["ciphertext"].as_str().unwrap().into(),
+    };
+    let outgoing = walk.step(json!({"sealed": {"version": version.0, "sealed": {"enc": envelope.enc, "ciphertext": envelope.ciphertext}}}),
+        Event::Sealed { version, sealed: Some(envelope) });
+    let outgoing = if outgoing["actions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|a| a.get("check").is_some())
+    {
+        walk.checked(&outgoing)
+    } else {
+        outgoing
+    };
+    let sent = action(&outgoing, "answer");
+    let number = sent["number"].as_u64().unwrap();
+    assert_eq!(sent["sealed"], true);
+    assert_eq!(params(sent)["inputs"], request["params"]["inputs"]);
+    assert_eq!(walk.wire.may_leave(number), json!({"ok": true}));
+    let repeated = answer(
+        &mut walk,
+        &outgoing,
+        json!({"not_known": {"card": null}}),
+        Answered::NotKnown(None),
+    );
+    let repeat = action(&repeated, "answer");
+    assert_eq!(sent["call"]["params"], repeat["call"]["params"]);
+    assert_eq!(sent["until"], repeat["until"]);
+    assert_ne!(sent["number"], repeat["number"]);
+    assert_eq!(walk.wire.may_leave(number), json!({"ok": false}));
+    let end = recorded("sealed-text-v1.2/approve-repeat-reply.json");
+    answer_from_computer(&mut walk, &repeated, &end);
+    assert!(matches!(
+        walk.previous_page.as_ref().unwrap().state,
+        State::Settled(_)
+    ));
+    walk.replies
+}
+
+fn key(seed: u8) -> SigningKey {
+    SigningKey::from_slice(&[seed; 32]).unwrap()
+}
+
+fn public_key(key: &SigningKey) -> PublicKey {
+    PublicKey::new(key.verifying_key().to_encoded_point(false).as_bytes()).unwrap()
+}
+
+fn signing(walk: &mut Walk, key: &SigningKey, second: SecondKey) -> Value {
+    let about = walk.direct.signs_for().unwrap();
+    let key = public_key(key);
+    let pairing = "11111111111111111111111111111111";
+    let machine = "01".repeat(32);
+    let session = "garden:3";
+    let clock = walk.now.real - walk.now.steady;
+    let second_key = match &second {
+        SecondKey::Not => json!({"not": {}}),
+        SecondKey::New(key) => json!({"new": {"key": STANDARD.encode(key.to_bytes())}}),
+        SecondKey::Known(key) => json!({"known": {"key": STANDARD.encode(key.to_bytes())}}),
+    };
+    let wire = json!({"signing": {
+        "about": about.say(), "clock": clock, "second": second_key, "here": {"ready": {"signer": {
+            "key": STANDARD.encode(key.to_bytes()), "pairing": pairing,
+            "session": {"computer": machine, "pairing": pairing, "pairing_id": session}
+        }}}
+    }});
+    let pairing = Pairing::new(pairing).unwrap();
+    let here = SigningHere::Ready(Box::new(Signer {
+        key,
+        pairing: Some(pairing.clone()),
+        session: Some(Session::new(&machine, pairing, session).unwrap()),
+    }));
+    walk.step(
+        wire,
+        Event::Signing(Signing {
+            about,
+            here,
+            clock: Some(clock),
+            second,
+        }),
+    )
+}
+
+fn allow(walk: &mut Walk) -> Value {
+    let page = walk.previous_page.as_ref().unwrap();
+    let yes = page
+        .signed
+        .as_ref()
+        .unwrap()
+        .yes
+        .as_ref()
+        .expect("a signed yes is offered");
+    let allow = Allow {
+        version: page.version,
+        length: yes.choice.id.clone(),
+        things: yes.things.clone(),
+    };
+    walk.step(json!({"allow": {"version": allow.version.0, "length": allow.length, "things": allow.things}}), Event::Allow(allow))
+}
+
+fn sign_request(walk: &mut Walk) -> Value {
+    let first = allow(walk);
+    if first["actions"].as_array().unwrap().is_empty() {
+        walk.passes(800);
+        allow(walk)
+    } else {
+        first
+    }
+}
+
+fn sign_end(walk: &mut Walk, request: &Value, tag: &str, key: &SigningKey) -> Value {
+    let sign = action(request, tag);
+    let number = sign["id"].as_u64().unwrap();
+    let id = walk.ids.signed(number).unwrap();
+    let bytes = STANDARD.decode(sign["bytes"].as_str().unwrap()).unwrap();
+    let signature: Signature = key.sign(&bytes);
+    let der = signature.to_der().as_bytes().to_vec();
+    walk.step(
+        json!({"signed": {"id": number, "end": {"signature": {"bytes": STANDARD.encode(&der)}}}}),
+        Event::Signed(id, SignEnd::Signature(der)),
+    )
+}
+
+fn signed_yes() -> Vec<Value> {
+    let sample = recorded("bot-grants-served-v1/cases.json");
+    let case = &sample["cases"][0];
+    let card = &case["get"]["reply"]["result"];
+    let first = key(7);
+    let mut walk = Walk::new(starts_at(card));
+    let read = walk.open(card, None);
+    walk.read_card(&read, card);
+    signing(&mut walk, &first, SecondKey::Not);
+    walk.passes(1_000);
+
+    let sign = sign_request(&mut walk);
+    let number = action_number(&sign, "sign", "id");
+    let closed = walk.step_empty("close", Event::Close);
+    assert_eq!(action(&closed, "end_sign"), &json!({"id": number}));
+    let read = walk.open(card, None);
+    walk.read_card(&read, card);
+    signing(&mut walk, &first, SecondKey::Not);
+    walk.passes(1_000);
+    let sign = sign_request(&mut walk);
+    let wrong = sign_end(&mut walk, &sign, "sign", &key(30));
+    assert!(
+        action(&wrong, "note")["note"]
+            .get("wrong_signature")
+            .is_some()
+    );
+
+    walk.passes(1_000);
+    let sign = sign_request(&mut walk);
+    let sent = sign_end(&mut walk, &sign, "sign", &first);
+    let params = params(action(&sent, "answer"));
+    assert_eq!(params["elicitationId"], card["elicitationId"]);
+    assert_eq!(params["choiceId"], case["approve"]["params"]["choiceId"]);
+    answer_from_computer(&mut walk, &sent, &case["approve"]["reply"]);
+    walk.replies
+}
+
+fn vault_yes() -> Vec<Value> {
+    let sample = phone_signed_fakes::sample("secret-use-approval-v1/single-phone-get.json");
+    let card = &sample["result"];
+    let vault = "fed-computer:22222222222222222222222222222222";
+    let first = key(7);
+    let mut walk = Walk::new(starts_at(card));
+    let read = walk.open(card, Some(vault));
+    walk.read_card(&read, card);
+    let signing = signing(&mut walk, &first, SecondKey::Not);
+    assert_eq!(signing["knows_who_signs"], true);
+    walk.passes(1_000);
+    let thing = walk
+        .previous_page
+        .as_ref()
+        .unwrap()
+        .signed
+        .as_ref()
+        .unwrap()
+        .things[0]
+        .id
+        .clone()
+        .unwrap();
+    for on in [false, true] {
+        let version = walk.previous_page.as_ref().unwrap().version;
+        walk.step(
+            json!({"switch": {"version": version.0, "thing": thing, "on": on}}),
+            Event::Switch {
+                version,
+                thing: thing.clone(),
+                on,
+            },
+        );
+    }
+    let page = walk.previous_page.as_ref().unwrap();
+    let version = page.version;
+    let length = "hour".to_owned();
+    walk.step(
+        json!({"length": {"version": version.0, "length": length}}),
+        Event::Length { version, length },
+    );
+    walk.passes(1_000);
+    let sign = sign_request(&mut walk);
+    let sent = sign_end(&mut walk, &sign, "sign", &first);
+    let handed = action(&sent, "to_the_vault");
+    assert_eq!(handed["computer"], COMPUTER);
+    assert_eq!(handed["id"], card["elicitationId"]);
+    assert_eq!(handed["call"], "secret_approve");
+    let number = handed["number"].as_u64().unwrap();
+    let id = walk.ids.handed(number).unwrap();
+    walk.step(
+        json!({"handed": {"number": number, "end": "kept"}}),
+        Event::Handed(id, Handed::Kept),
+    );
+    let id = card["elicitationId"].as_str().unwrap();
+    let round = handed["round"].as_u64().unwrap();
+    walk.step(json!({"vault": {"computer": COMPUTER, "id": id, "round": round, "stage": {"allowed": {"left_out": [], "heard": true}}}}),
+        Event::Vault(VaultNews { computer: COMPUTER.into(), id: id.into(), round, stage: VaultStage::Allowed { left_out: vec![], heard: true } }));
+    walk.replies
+}
+
+fn tap_key() -> Vec<Value> {
+    let sample = phone_signed_fakes::sample("option-grant-v1/tap.json");
+    let result = &sample["option"]["list"]["reply"]["result"];
+    let card = [&result["records"][0], &result["elicitation"], result]
+        .into_iter()
+        .find(|card| card["elicitationId"].is_string())
+        .unwrap();
+    let first = key(7);
+    let second = key(30);
+    let mut walk = Walk::new(9_000);
+    let read = walk.open(card, None);
+    walk.read_card(&read, card);
+    signing(&mut walk, &first, SecondKey::New(public_key(&second)));
+    walk.passes(1_000);
+    let sign = walk.tap("tap", "always_exact");
+    let introduce = sign_end(&mut walk, &sign, "sign", &first);
+    let number = action_number(&introduce, "introduce", "id");
+    assert_eq!(number, action_number(&sign, "sign", "id"));
+    assert_eq!(
+        action(&introduce, "introduce")["statement"],
+        action(&sign, "sign")["bytes"]
+    );
+    let id = walk.ids.introduced(number).unwrap();
+    let by_tap = walk.step(
+        json!({"introduced": {"id": number, "end": "taken"}}),
+        Event::Introduced(id, Introduced::Taken),
+    );
+    assert_eq!(
+        action(&by_tap, "sign_by_tap")["key"],
+        STANDARD.encode(public_key(&second).to_bytes())
+    );
+    let answer = sign_end(&mut walk, &by_tap, "sign_by_tap", &second);
+    assert_eq!(
+        params(action(&answer, "answer"))["choiceId"],
+        "always_exact"
+    );
+    walk.replies
+}
+
+fn other_events() -> Vec<Value> {
+    let sandbox = recorded("sandbox-escape-v1/always.json");
+    let card = &sandbox["get-with-feature"]["reply"]["result"];
+    let mut walk = Walk::new(starts_at(card));
+    let opened = walk.open(card, None);
+    walk.read_card(&opened, card);
+    let proof = AppProof::Proven;
+    walk.step(
+        json!({"app_proof": {"computer": COMPUTER, "proof": "proven"}}),
+        Event::AppProof {
+            computer: COMPUTER.into(),
+            proof,
+        },
+    );
+    let version = walk.previous_page.as_ref().unwrap().version;
+    walk.step(
+        json!({"worktrees": {"version": version.0, "on": true}}),
+        Event::Worktrees { version, on: true },
+    );
+    let mut names = names(None);
+    names.computer = "Allotment studio".into();
+    walk.step(json!({"names": wire_names(&names)}), Event::Names(names));
+    let age = walk.age();
+    let came = came(card, age);
+    walk.step(json!({"listed": {"computer": COMPUTER, "cards": [STANDARD.encode(came.card.get())], "age": wire_age(age)}}),
+        Event::Listed(Listed { computer: COMPUTER.into(), cards: vec![came.card.clone()], age }));
+    walk.step(json!({"came": wire_came(&came)}), Event::Came(came));
+    walk.step(
+        json!({"in_front": {"is_in_front": false}}),
+        Event::InFront(false),
+    );
+    walk.step_empty("connection_ended", Event::ConnectionEnded);
+    walk.step_empty("look_again", Event::LookAgain);
+    walk.replies
+}
+
+fn choose_and_read_rows() -> Vec<Value> {
+    let sample = phone_signed_fakes::sample("option-grant-v1/tap.json");
+    let case = &sample["sections_with_one_everyday"];
+    let result = &case["answer_with_tap_refused"]["reply"]["result"];
+    let mut card = [&result["records"][0], &result["elicitation"], result]
+        .into_iter()
+        .find(|card| card["elicitationId"].is_string())
+        .unwrap()
+        .clone();
+    card["signatureList"] = true.into();
+    let mut walk = Walk::new(9_000);
+    let opened = walk.open(&card, None);
+    walk.read_card(&opened, &card);
+    signing(&mut walk, &key(7), SecondKey::Known(public_key(&key(30))));
+    walk.passes(1_000);
+    let grants = &case["picked_grants"];
+    for (section, things) in grants["params"]["selections"].as_object().unwrap() {
+        for thing in things.as_array().unwrap() {
+            let version = walk.previous_page.as_ref().unwrap().version;
+            walk.step(json!({"pick": {"version": version.0, "section": section, "thing": thing, "on": true}}),
+                Event::Pick { version, section: section.clone(), thing: thing.as_str().unwrap().into(), on: true });
+        }
+    }
+    walk.passes(300);
+    let read = walk.tick();
+    let number = action_number(&read, "read", "number");
+    let id = walk.ids.read(number).unwrap();
+    let age = walk.age();
+    let body = grants["reply"].to_string().into_bytes();
+    walk.step(json!({"read": {"number": number, "end": {"answered": {"body": STANDARD.encode(&body), "age": wire_age(age)}}}}),
+        Event::Read(id, Reading::Answered(body, age)));
+    let rows = walk
+        .previous_page
+        .as_ref()
+        .unwrap()
+        .options
+        .iter()
+        .find_map(|option| option.signs.as_ref()?.rows)
+        .unwrap();
+    walk.step(
+        json!({"rows_were_read": {"number": rows.id.0}}),
+        Event::RowsWereRead(rows.id),
+    );
+    walk.replies
+}
+
+#[test]
+fn shared_replies_match_fixture() {
+    let replies = [
+        ordinary(),
+        text(),
+        sealed_field(),
+        signed_yes(),
+        vault_yes(),
+        tap_key(),
+        other_events(),
+        choose_and_read_rows(),
+    ]
+    .concat();
+    let mut fixture = BTreeMap::new();
+    for reply in &replies {
+        if let Some(ok) = reply.get("ok") {
+            for action in ok["actions"].as_array().unwrap() {
+                let tag = action.as_object().unwrap().keys().next().unwrap();
+                fixture.entry(tag.as_str()).or_insert_with(|| reply.clone());
+            }
+            if ok["is_same_page"] == true {
+                fixture.entry("same_page").or_insert_with(|| reply.clone());
+            }
+            if ok["open"].is_null() {
+                fixture.entry("no_page").or_insert_with(|| reply.clone());
+            }
+        } else {
+            fixture
+                .entry("bad_request")
+                .or_insert_with(|| reply.clone());
+        }
+    }
+    let wire = Wire::new(now());
+    let panicked = panics(&wire);
+    fixture.insert("panicked", panicked);
+    fixture.insert("ended", wire.event(now(), json!({"tick": {}})));
+    assert_eq!(
+        fixture.keys().copied().collect::<Vec<_>>(),
+        [
+            "answer",
+            "bad_request",
+            "check",
+            "end_check",
+            "end_sign",
+            "ended",
+            "introduce",
+            "no_page",
+            "note",
+            "open_text",
+            "panicked",
+            "read",
+            "same_page",
+            "seal",
+            "show_text",
+            "sign",
+            "sign_by_tap",
+            "to_the_vault",
+        ]
+    );
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/approval/replies.json");
+    let expected = serde_json::to_string_pretty(&fixture).unwrap() + "\n";
+    if std::env::var_os("WRITE_APPROVAL_FIXTURES").is_some() {
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(&path, expected).unwrap();
+    } else {
+        assert!(
+            std::fs::read_to_string(path).is_ok_and(|found| found == expected),
+            "bridge replies changed; review and regenerate with WRITE_APPROVAL_FIXTURES=1"
+        );
+    }
+}

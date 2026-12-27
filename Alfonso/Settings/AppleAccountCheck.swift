@@ -10,11 +10,11 @@ import UIKit
 /// only. Nothing here logs, stores, sends, caches or copies them, and the
 /// Diagnostics page clears them when it closes or the app goes to the background.
 enum AppleAccountCheck {
-    static let title = "Apple account check"
-    static let actionTitle = "Check with Apple"
-    static let failure = "Couldn’t check with Apple."
-    static let codePrefix = "Comparison code: "
-    static let staysNote = "This code stays on this phone."
+    static let title = String(localized: .Settings.appleCompareTitle)
+    static let actionTitle = String(localized: .Settings.appleCompareAction)
+    static let failure = String(localized: .Settings.appleCompareFailed)
+    static let codePrefix = String(localized: .Settings.comparisonCode) + " "
+    static let staysNote = String(localized: .Settings.appleCompareStays)
 
     /// Mixed into the hash so the code can't be matched against any other
     /// digest of the same identifier.

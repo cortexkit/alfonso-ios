@@ -31,9 +31,9 @@ final class PermissionRuleRemovalCoordinator {
 
         func line(for grant: PermissionGrant) -> String {
             switch self {
-            case .checking: "Checking whether the rule was removed…"
+            case .checking: String(localized: .Permissions.permRuleChecking)
             case .pending(let message): message ?? PermissionRuleRemovalCopy.pending(for: grant)
-            case .unconfirmed: "Couldn’t confirm the removal."
+            case .unconfirmed: String(localized: .Permissions.permRuleUnconfirmed)
             }
         }
     }
@@ -135,7 +135,7 @@ final class PermissionRuleRemovalCoordinator {
         guard mayDispatch() else { return .changed }
         guard await computer.client.isOperationAvailable(FedOperation.permissionsRevoke.rawValue),
               mayDispatch(), !Task.isCancelled,
-              case let .inventory(_, modules)? = try? await readInventory(on: computer, includeEmailScope: reviewed.isEmailRule,
+              case let .inventory(_, modules, _)? = try? await readInventory(on: computer, includeEmailScope: reviewed.isEmailRule,
                                                                       includeLastRead: includeLastRead, canSign: canSign),
               let grants = Self.completeGrants(in: modules, module: reviewed.module) else { return .unverifiable }
         guard let current = grants.first(where: { $0.id == reviewed.id }) else { return .changed }
@@ -229,7 +229,7 @@ final class PermissionRuleRemovalCoordinator {
     /// leaves email removals alone: it is no evidence about their rows.
     func readInventory(on computer: PermissionsComputer, sinceVersion: String? = nil,
                        includeEmailScope: Bool = false, includeLastRead: Bool = false,
-                       canSign: Bool = false) async throws -> PermissionsListReply {
+                       canSign: Bool = false, includeWentBack: Bool = false) async throws -> PermissionsListReply {
         try checkActive()
         let keys = pending.keys.filter {
             guard $0.computerID == computer.id, let entry = pending[$0], entry.phase.canReadBack else { return false }
@@ -242,13 +242,14 @@ final class PermissionRuleRemovalCoordinator {
         }
         let since = keys.isEmpty ? sinceVersion : nil
         let reply = try await computer.client.permissionsListAll(sinceVersion: since, includeEmailScope: includeEmailScope,
-                                                                  includeLastRead: includeLastRead, canSign: canSign)
+                                                                  includeLastRead: includeLastRead, canSign: canSign,
+                                                                  includeWentBack: includeWentBack)
         try checkActive()
         if case .unchanged = reply, since == nil {
             throw ManagementCallError(message: "unchanged without a requested permissions version")
         }
         guard !keys.isEmpty, currentSource, computer.isCurrentRuleSource, !Task.isCancelled,
-              case let .inventory(_, modules) = reply else { return reply }
+              case let .inventory(_, modules, _) = reply else { return reply }
         for key in keys {
             // Each removal settles only from a complete reading of its own module.
             guard let entry = pending[key], entry.latestRead == readID,
@@ -291,23 +292,23 @@ final class PermissionRuleRemovalCoordinator {
 }
 
 enum PermissionRuleRemovalCopy {
-    static let unverifiable = "Can't verify this rule for removal."
-    static let changed = "This rule changed. Review it again."
+    static let unverifiable = String(localized: .Permissions.permRuleUnverifiable)
+    static let changed = String(localized: .Permissions.permRuleChanged)
 
     static func title(for grant: PermissionGrant) -> String {
-        grant.effect == "deny" ? "Remove this refusal?" : "Revoke \(grant.subjectLabel)?"
+        grant.effect == "deny" ? String(localized: .Permissions.permRefusalRemoveTitle) : String(localized: .Permissions.permRevokeTitle(permission: grant.subjectLabel))
     }
 
     static func message(for grant: PermissionGrant, computerName: String) -> String {
         if grant.effect == "deny" {
-            return "Removing this refusal on \(computerName) may allow this action. Other settings and rules will apply."
+            return String(localized: .Permissions.permRuleRefusalRemoveText(computer: computerName))
         }
-        return "Revoke this rule on \(computerName). Other settings and rules will apply."
+        return String(localized: .Permissions.permRuleRevokeText(computer: computerName))
     }
 
-    static func button(for grant: PermissionGrant) -> String { grant.effect == "deny" ? "Remove" : "Revoke" }
+    static func button(for grant: PermissionGrant) -> String { grant.effect == "deny" ? String(localized: .Permissions.permRemove) : String(localized: .Permissions.permRevokeAction) }
 
     static func pending(for grant: PermissionGrant) -> String {
-        grant.effect == "deny" ? "Removal pending. The refusal may still apply." : "Removal pending. Access may still be allowed."
+        grant.effect == "deny" ? String(localized: .Permissions.permRefusalRemovalPending) : String(localized: .Permissions.permRemovalPending)
     }
 }

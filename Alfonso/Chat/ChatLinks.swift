@@ -1,9 +1,10 @@
+import SignedKit
 import UIKit
 
 /// Where a link in an agent's message leads.
 ///
 /// Agents write references as markdown links with a human label:
-/// `[the question](ask_1c9bc216)` for an ask, `[report](art_12ab34cd)` for an
+/// `[the question](ask_00000001)` for an ask, `[report](art_12ab34cd)` for an
 /// artifact, `[File.swift](/abs/path/File.swift:12)` for a file on their
 /// computer. The markdown parser keeps the part in parentheses as the link's
 /// URL, and `init(_:)` sorts that URL into one of the cases below by what it
@@ -88,8 +89,13 @@ final class ChatLinks {
     /// Opens an ask's page. Until a screen that can show one sets it, no ask
     /// link opens.
     var openAsk: ((String) -> Void)?
-    /// Opens a web page in Safari; tests replace it.
+    /// Opens a web page in Safari; tests replace it. For a link that a Fonso has written use `openPage`.
     var openWeb: (URL) -> Void = { UIApplication.shared.open($0) }
+    /// Asks before a link opens whose words name another site; tests replace it.
+    var askAboutLink: (LinkWords, UIView?, @escaping () -> Void) -> Void = { link, source, open in
+        guard let presenter = ChatLinks.presenter(for: source) else { return }
+        PageConfirmationController(.misled(link), onConfirm: open).present(from: presenter)
+    }
 
     private let views = NSHashTable<SelectableMarkdownTextView>.weakObjects()
 
@@ -124,20 +130,35 @@ final class ChatLinks {
 
     /// Opens a link. A file or artifact opens in the reader, out of `source`,
     /// the view the link was tapped in; an artifact that only names a web page
-    /// opens that page in Safari.
-    func open(_ target: ChatLinkTarget, scope: ChatLinkScope? = nil, source: UIView? = nil) {
+    /// opens that page in Safari. `words` are what the person sees of the link.
+    func open(_ target: ChatLinkTarget, words: String, scope: ChatLinkScope? = nil, source: UIView? = nil) {
         guard opens(target, scope: scope) else { return }
         switch target {
-        case let .web(url): openWeb(url)
+        case let .web(url): openPage(url, words: words, source: source)
         case let .ask(requestID): openAsk?(requestID)
         case .artifact, .attachment, .file:
             if let page = scope?.webPage(of: target) {
-                openWeb(page)
+                openPage(page, words: words, source: source)
             } else {
                 scope?.openDocument(for: target, from: source)
             }
         case .other: break
         }
+    }
+
+    /// The one way to the browser for a link that a Fonso has written. Its words can name another site than the one it leads to; then the
+    /// person decides first.
+    func openPage(_ url: URL, words: String, source: UIView? = nil) {
+        guard let link = LinkWords.misled(words, address: url) else { return openWeb(url) }
+        askAboutLink(link, source) { [openWeb] in openWeb(url) }
+    }
+
+    /// The screen in front, over which the question comes.
+    private static func presenter(for source: UIView?) -> UIViewController? {
+        let window = source?.window ?? UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
+        var front = window?.rootViewController
+        while let next = front?.presentedViewController, !next.isBeingDismissed { front = next }
+        return front
     }
 
     /// Every link target in `text`, in order.

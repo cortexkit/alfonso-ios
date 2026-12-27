@@ -1,0 +1,1914 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "account_checking": {
+      "comment": "On the sheet that a notification about a device opens, while it loads.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking with your account…"
+          }
+        }
+      }
+    },
+    "account_sign_in_again": {
+      "comment": "Error on a card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account didn't accept this phone's sign-in. Sign in again."
+          }
+        }
+      }
+    },
+    "account_will_be_deleted": {
+      "comment": "Title of the card about an account that will be deleted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account will be deleted"
+          }
+        }
+      }
+    },
+    "act_approve": {
+      "comment": "Button on a card. Lets the device join the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve"
+          }
+        }
+      }
+    },
+    "answer_after_readding": {
+      "comment": "Note on a card that asks for a decision. This phone lost the right to decide.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can't answer this until it's added to your account again."
+          }
+        }
+      }
+    },
+    "approve_warning": {
+      "comment": "Warning on the sheet where a person types the code of a device that wants to join.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only approve if you asked to add this device. If you didn't, cancel the request."
+          }
+        }
+      }
+    },
+    "arrival_failed": {
+      "comment": "On the sheet that a notification about a device opens. The bell is the button on the home page that lists what waits for the person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check with your account. The request will show under the bell once this phone can check."
+          }
+        }
+      }
+    },
+    "arrival_nothing": {
+      "comment": "On the sheet that a notification about a device opens, when somebody has decided already.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This request is no longer waiting. Nothing to do here."
+          }
+        }
+      }
+    },
+    "calls_itself": {
+      "comment": "On a card about another device. Anybody can give a device any name, so the app says only that it calls itself so. The name is drawn darker than the words. No full stop. name: in quotation marks, such as “Robin’s phone”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calls itself %(name)@"
+          }
+        }
+      }
+    },
+    "cancel": {
+      "comment": "Button on a card. Stops the replacement of a device’s access token.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "cannot_answer_until_readded": {
+      "comment": "Message on a card. To answer means to press “Approve” or “Cancel request”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can't answer requests until it's added to your account again."
+          }
+        }
+      }
+    },
+    "cannot_approve_text": {
+      "comment": "Below “This phone can't approve”. An approval key is what this phone signs its answers with.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account holds a different approval key for this phone. This phone can't approve or cancel requests until it's added to your account again."
+          }
+        }
+      }
+    },
+    "cannot_approve_title": {
+      "comment": "Title of a card about this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can't approve"
+          }
+        }
+      }
+    },
+    "check_code_title": {
+      "comment": "Title of the sheet where a person types a code before a device may join.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the code"
+          }
+        }
+      }
+    },
+    "code_heading": {
+      "comment": "Small heading above a code of digits, in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CODE"
+          }
+        }
+      }
+    },
+    "code_placeholder": {
+      "comment": "In the empty field for the code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12-digit code"
+          }
+        }
+      }
+    },
+    "del_asked": {
+      "comment": "Label in a small table, beside the day and time when somebody made the request.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asked"
+          }
+        }
+      }
+    },
+    "del_cancel": {
+      "comment": "Button. The account is waiting to be deleted, and this stops it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel deletion"
+          }
+        }
+      }
+    },
+    "del_cancel_refused": {
+      "comment": "Error after somebody pressed “Cancel deletion”: the service said no.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The account service refused this. The deletion isn't cancelled. Try again, or cancel it on another device."
+          }
+        }
+      }
+    },
+    "del_cancel_unreachable": {
+      "comment": "Error after somebody pressed “Cancel deletion”: there was no connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach the account service. The deletion isn't cancelled. Try again."
+          }
+        }
+      }
+    },
+    "del_cancelled": {
+      "comment": "Short message after somebody stopped the deletion of the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletion cancelled."
+          }
+        }
+      }
+    },
+    "del_refused": {
+      "comment": "Error after somebody asked to delete the account: the service said no.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The account service refused this. Nothing was deleted. Try again later."
+          }
+        }
+      }
+    },
+    "del_starts": {
+      "comment": "On the card that says that the account will be deleted. time: a day and a time, such as Sun 17 Jan at 08:00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletion starts %(time)@. Any device can cancel it."
+          }
+        }
+      }
+    },
+    "del_starts_earliest": {
+      "comment": "On the card that says that the account will be deleted, when the service may still wait longer. time: a day and a time, such as Sun 17 Jan at 08:00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletion starts %(time)@ at the earliest. Any device can cancel it."
+          }
+        }
+      }
+    },
+    "del_unreachable": {
+      "comment": "Error after somebody asked to delete the account: there was no connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach the account service. Nothing was deleted. Try again."
+          }
+        }
+      }
+    },
+    "del_way_email": {
+      "comment": "How somebody proved who they are when they asked to delete the account. Stands beside “Sign-in”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email code"
+          }
+        }
+      }
+    },
+    "deletion_cancel_unsure": {
+      "comment": "Error after somebody pressed “Cancel deletion”. Nobody knows whether it arrived.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The account service didn't answer. The deletion may be cancelled already. Try again."
+          }
+        }
+      }
+    },
+    "deletion_starts": {
+      "comment": "On the account card in Settings. time: a day and a time, such as Sun 17 Jan at 08:00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletion starts %(time)@."
+          }
+        }
+      }
+    },
+    "deletion_starts_earliest": {
+      "comment": "On the account card in Settings, when the service may still wait longer. time: a day and a time, such as Sun 17 Jan at 08:00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletion starts %(time)@ at the earliest."
+          }
+        }
+      }
+    },
+    "deletion_unsure": {
+      "comment": "Error after somebody asked to delete the account. Nobody knows whether the request arrived. Settings is a page of this app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The account service didn't answer. Your account may be waiting to be deleted. Try again, or look in Settings."
+          }
+        }
+      }
+    },
+    "device_also_removes": {
+      "comment": "On the card about a device that joins in the place of an older one. name: the older device’s name in quotation marks, such as “Robin’s phone”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approving also removes %(name)@."
+          }
+        }
+      }
+    },
+    "device_also_removes__the_computer": {
+      "comment": "On the card about a computer that joins in the place of an older one without a name. “It” is the new computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approving also removes the computer it replaces."
+          }
+        }
+      }
+    },
+    "device_also_removes__the_device": {
+      "comment": "On the card about a device that joins in the place of an older one without a name. “It” is the new device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approving also removes the device it replaces."
+          }
+        }
+      }
+    },
+    "device_also_removes_this": {
+      "comment": "On the card about this phone, which joins in the place of an older device. “It” is this phone. name: the older device’s name in quotation marks, such as “Robin’s phone”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When it joins, %(name)@ is removed."
+          }
+        }
+      }
+    },
+    "device_also_removes_this__the_computer": {
+      "comment": "On the card about this device, which joins in the place of an older computer without a name. “It” is this device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When it joins, the computer it replaces is removed."
+          }
+        }
+      }
+    },
+    "device_also_removes_this__the_device": {
+      "comment": "On the card about this phone, which joins in the place of an older device without a name. “It” is this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When it joins, the device it replaces is removed."
+          }
+        }
+      }
+    },
+    "device_busy": {
+      "comment": "Error on a card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account is busy. Try again in a minute."
+          }
+        }
+      }
+    },
+    "device_cancel_removal": {
+      "comment": "Button on a card. The device stays in the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel removal"
+          }
+        }
+      }
+    },
+    "device_cancel_request": {
+      "comment": "Button on a card. Says no to a device that wants to join the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel request"
+          }
+        }
+      }
+    },
+    "device_changed": {
+      "comment": "Message on a card after somebody pressed a button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This request changed. Check it again before you decide."
+          }
+        }
+      }
+    },
+    "device_check_again": {
+      "comment": "Button. Looks whether an earlier answer or removal arrived at the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again"
+          }
+        }
+      }
+    },
+    "device_decided": {
+      "comment": "Error on a card: another device answered first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone already decided this."
+          }
+        }
+      }
+    },
+    "device_joins_this": {
+      "comment": "Title of a card about this phone itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone is waiting to join your account"
+          }
+        }
+      }
+    },
+    "device_links": {
+      "comment": "Title of a card: somebody asked to make one account of two.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two accounts are being linked"
+          }
+        }
+      }
+    },
+    "device_links_text": {
+      "comment": "Below “Two accounts are being linked”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone asked to link another account with yours. If it wasn't you, stop it."
+          }
+        }
+      }
+    },
+    "device_may_have_arrived": {
+      "comment": "Message on a card after somebody pressed a button. “Check again” is the button below it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your answer may not have reached your account. Check again to see what happened."
+          }
+        }
+      }
+    },
+    "device_no_room": {
+      "comment": "Error on a card after “Approve”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account has no room for another device. Remove one you don't use, then approve this one again."
+          }
+        }
+      }
+    },
+    "device_not_arrived": {
+      "comment": "Message on a card after somebody pressed a button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your answer didn't reach your account. Nothing changed. You can try again."
+          }
+        }
+      }
+    },
+    "device_not_finished": {
+      "comment": "Message on a card after somebody pressed “Remove now”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account has this removal but hasn't finished it. Remove it again to finish."
+          }
+        }
+      }
+    },
+    "device_not_now": {
+      "comment": "Error on a card. It isn’t the person’s fault, and trying again won’t help now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account can't take this right now. Nothing changed."
+          }
+        }
+      }
+    },
+    "device_not_signed_in": {
+      "comment": "Error on a card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone isn't signed in to an account."
+          }
+        }
+      }
+    },
+    "device_not_you": {
+      "comment": "On a card about this phone, such as its removal.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you didn't ask for this, cancel it."
+          }
+        }
+      }
+    },
+    "device_phone_removed": {
+      "comment": "Error on a card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can no longer answer for this account."
+          }
+        }
+      }
+    },
+    "device_remove_now": {
+      "comment": "Button on a card. Doesn’t wait for the time when a device is removed by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove now"
+          }
+        }
+      }
+    },
+    "device_removed_this": {
+      "comment": "Title of a card about this phone itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone is being removed from your account"
+          }
+        }
+      }
+    },
+    "device_replace_now": {
+      "comment": "Button on a card. Doesn’t wait for the time when a device gets a new access token by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace now"
+          }
+        }
+      }
+    },
+    "device_same_joins": {
+      "comment": "Note on a card about removing a device that asks to join as well.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device is also asking to join your account. Answer that request first."
+          }
+        }
+      }
+    },
+    "device_settled": {
+      "comment": "How a card ended, when nothing more is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already settled. Nothing to do here."
+          }
+        }
+      }
+    },
+    "device_signature_refused": {
+      "comment": "Error on a card. The signature is the phone’s proof that it was this phone that answered.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account didn't accept the signature. Nothing changed."
+          }
+        }
+      }
+    },
+    "device_stop_link": {
+      "comment": "Button on a card. The two accounts stay separate.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop linking"
+          }
+        }
+      }
+    },
+    "device_title_join": {
+      "comment": "Title of a card that is already decided: a device asked to join.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request to join your account"
+          }
+        }
+      }
+    },
+    "device_title_join_this": {
+      "comment": "Title of a card that is already decided: this phone asked to join.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone's request to join"
+          }
+        }
+      }
+    },
+    "device_title_link": {
+      "comment": "Title of a card that is already decided: two accounts were to become one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linking two accounts"
+          }
+        }
+      }
+    },
+    "device_title_remove": {
+      "comment": "Title of a card that is already decided: a device was to be removed from the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device removal"
+          }
+        }
+      }
+    },
+    "device_title_remove_this": {
+      "comment": "Title of a card that is already decided: this phone was to be removed from the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removing this phone"
+          }
+        }
+      }
+    },
+    "device_title_token": {
+      "comment": "Title of a card that is already decided: a device was to get a new access token.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access token replacement"
+          }
+        }
+      }
+    },
+    "device_token_this": {
+      "comment": "Title of a card about this phone itself. An access token is what a device shows to prove that it belongs to the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone's access token is being replaced"
+          }
+        }
+      }
+    },
+    "device_type_code": {
+      "comment": "Above the field for the code. name: what the other device calls itself, such as Robin’s phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type the code shown on “%(name)@”."
+          }
+        }
+      }
+    },
+    "device_type_code_new": {
+      "comment": "Above the field for the code, when the other device’s name isn’t shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type the code shown on the new device."
+          }
+        }
+      }
+    },
+    "device_unreadable_reply": {
+      "comment": "Error on a card. A newer version of the app may understand the answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account answered in a way this version of Alfonso can't read."
+          }
+        }
+      }
+    },
+    "device_whole_computer": {
+      "comment": "On the card about a computer that wants to join. “It” is the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approving lets it use your account and connect to your other devices."
+          }
+        }
+      }
+    },
+    "device_wrong": {
+      "comment": "Error below the field for the code. name: what the other device calls itself, such as Robin’s phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The code doesn't match. Check the code shown on “%(name)@”."
+          }
+        }
+      }
+    },
+    "device_wrong_new": {
+      "comment": "Error below the field for the code, when the other device’s name isn’t shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The code doesn't match. Check the code shown on the new device."
+          }
+        }
+      }
+    },
+    "earliest_time_note": {
+      "comment": "Below a sentence such as “Joins at 14:30 at the earliest, unless cancelled”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the earliest time. It may be later."
+          }
+        }
+      }
+    },
+    "email_undeliverable": {
+      "comment": "Error after somebody asked to delete the account: the code to confirm it can’t be sent to the account’s address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We can't send email to this address."
+          }
+        }
+      }
+    },
+    "first_answer_note": {
+      "comment": "Small print below the buttons of a card, when this phone has never approved anything. To ask means the phone’s question for a face, a fingerprint or a passcode.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first time, this phone asks twice: once to let Alfonso approve here, once for this request."
+          }
+        }
+      }
+    },
+    "it_joined": {
+      "comment": "How a card ended, by another device or by itself. “It” is the device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It has joined your account."
+          }
+        }
+      }
+    },
+    "it_kept": {
+      "comment": "How a card ended, by another device or by itself. “It” is the device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled. It keeps its access."
+          }
+        }
+      }
+    },
+    "it_kept_token": {
+      "comment": "How a card ended, by another device or by itself. “It” is the device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled. Its access token stays the same."
+          }
+        }
+      }
+    },
+    "it_linked": {
+      "comment": "How a card ended, by another device or by itself. “It” is the device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The accounts were linked."
+          }
+        }
+      }
+    },
+    "it_not_joined": {
+      "comment": "How a card ended, by another device or by itself. “It” is the device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled. It didn't join your account."
+          }
+        }
+      }
+    },
+    "it_removed": {
+      "comment": "How a card ended, by another device or by itself. “It” is the device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed from your account."
+          }
+        }
+      }
+    },
+    "it_removed_for_good": {
+      "comment": "How a card ended, by another device or by itself. “It” is the device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed. It no longer has access."
+          }
+        }
+      }
+    },
+    "it_replaced": {
+      "comment": "How a card ended, by another device or by itself. “It” is the device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its access token was replaced."
+          }
+        }
+      }
+    },
+    "it_stopped_link": {
+      "comment": "How a card ended, by another device or by itself. “It” is the device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped. The accounts stay separate."
+          }
+        }
+      }
+    },
+    "it_superseded": {
+      "comment": "How a card ended, by another device or by itself. “It” is the device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A newer request replaced this one."
+          }
+        }
+      }
+    },
+    "joining_no_connection": {
+      "comment": "Error on a card: there was no connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach your account. Try again."
+          }
+        }
+      }
+    },
+    "joins_earliest": {
+      "comment": "What happens if nobody decides: the device joins the account by itself, maybe later than said. No full stop. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joins %(time)@ at the earliest, unless cancelled"
+          }
+        }
+      }
+    },
+    "joins_overdue": {
+      "comment": "What happens if nobody decides: the device joins the account by itself. The time has passed already. No full stop at the end. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joins soon unless cancelled. It was due %(time)@"
+          }
+        }
+      }
+    },
+    "joins_title_computer": {
+      "comment": "Title of a card with the buttons “Approve” and “Cancel request”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A computer wants to join your account"
+          }
+        }
+      }
+    },
+    "joins_title_device": {
+      "comment": "Title of a card with the buttons “Approve” and “Cancel request”. The device is a phone or a tablet, or its kind isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A device wants to join your account"
+          }
+        }
+      }
+    },
+    "joins_unless_cancelled": {
+      "comment": "What happens if nobody decides: the device joins the account by itself. No full stop. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joins %(time)@ unless cancelled"
+          }
+        }
+      }
+    },
+    "key_mismatch": {
+      "comment": "Error. The phone needs a key of its own to approve requests, and nothing was made.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something didn't match your account. Nothing was set up."
+          }
+        }
+      }
+    },
+    "key_not_finished": {
+      "comment": "Error. The phone was making its key to approve requests.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set-up may not have finished. Try again."
+          }
+        }
+      }
+    },
+    "key_not_made": {
+      "comment": "Error. The phone needs a key of its own to approve requests.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone couldn't make a key for approvals."
+          }
+        }
+      }
+    },
+    "leave_keep": {
+      "comment": "Button that closes the sheet and leaves this phone in the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep it"
+          }
+        }
+      }
+    },
+    "leave_not_confirmed": {
+      "comment": "Error after “Remove this phone”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The removal may not have reached your account. It hasn't been confirmed."
+          }
+        }
+      }
+    },
+    "leave_phone": {
+      "comment": "Title of the sheet that asks before this phone is removed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this phone from your account?"
+          }
+        }
+      }
+    },
+    "leave_phone_text": {
+      "comment": "On the sheet that asks before this phone is removed. “It” is this phone. Asks are questions that the assistants on the computer have for the person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It stops getting asks and notifications until it's added again."
+          }
+        }
+      }
+    },
+    "leave_phone_yes": {
+      "comment": "Button and row in Settings. Takes this phone out of the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this phone"
+          }
+        }
+      }
+    },
+    "links_earliest": {
+      "comment": "What happens if nobody decides: two accounts are linked, maybe later than said. No full stop. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links them %(time)@ at the earliest, unless stopped"
+          }
+        }
+      }
+    },
+    "links_overdue": {
+      "comment": "What happens if nobody decides: two accounts are linked. The time has passed already. No full stop at the end. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links them soon unless stopped. It was due %(time)@"
+          }
+        }
+      }
+    },
+    "links_unless_stopped": {
+      "comment": "What happens if nobody decides: two accounts are linked. No full stop. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links them %(time)@ unless stopped"
+          }
+        }
+      }
+    },
+    "moment_day": {
+      "comment": "Stands inside other sentences, such as “Joins on Friday at 14:30 unless cancelled”, so it begins small. day: a weekday such as Friday, or a date such as January 2; time: such as 14:30.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on %(day)@ at %(time)@"
+          }
+        }
+      }
+    },
+    "moment_today": {
+      "comment": "Stands inside other sentences, such as “Joins at 14:30 unless cancelled”, so it begins small. time: a time of today, such as 14:30.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "at %(time)@"
+          }
+        }
+      }
+    },
+    "not_now": {
+      "comment": "Button that closes the sheet and changes nothing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        }
+      }
+    },
+    "not_you_cancel": {
+      "comment": "Warning on the sheet that asks before a device is removed or gets a new access token. Another sentence follows it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you didn't ask for this, cancel the request instead."
+          }
+        }
+      }
+    },
+    "platform_label": {
+      "comment": "Label in a small table, beside the name of a system such as macOS, Linux or Windows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform"
+          }
+        }
+      }
+    },
+    "reason_approve": {
+      "comment": "In the system’s own window that asks for a face, a fingerprint or a passcode: what the person is about to do.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve the new device"
+          }
+        }
+      }
+    },
+    "reason_cancel": {
+      "comment": "In the system’s own window that asks for a face, a fingerprint or a passcode: what the person is about to do. Says no to a device that wants to join.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel the device request"
+          }
+        }
+      }
+    },
+    "reason_keep": {
+      "comment": "In the system’s own window that asks for a face, a fingerprint or a passcode: what the person is about to do. The device stays in the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel the device removal"
+          }
+        }
+      }
+    },
+    "reason_remove": {
+      "comment": "In the system’s own window that asks for a face, a fingerprint or a passcode: what the person is about to do.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the device now"
+          }
+        }
+      }
+    },
+    "reason_remove_this": {
+      "comment": "In the system’s own window that asks for a face, a fingerprint or a passcode: what the person is about to do.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this phone from your account"
+          }
+        }
+      }
+    },
+    "reason_replace_token": {
+      "comment": "In the system’s own window that asks for a face, a fingerprint or a passcode: what the person is about to do.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace the device's access token"
+          }
+        }
+      }
+    },
+    "reason_set_up": {
+      "comment": "In the system’s own window that asks for a face, a fingerprint or a passcode, the first time this phone approves something.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up approvals on this phone"
+          }
+        }
+      }
+    },
+    "reason_stop_merge": {
+      "comment": "In the system’s own window that asks for a face, a fingerprint or a passcode: what the person is about to do. Two accounts stay separate.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop the account merge"
+          }
+        }
+      }
+    },
+    "refusal_deletion_pending": {
+      "comment": "Error when a device tries to join an account that will be deleted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account is waiting to be deleted. No device can join it until the deletion is cancelled."
+          }
+        }
+      }
+    },
+    "refusal_not_active": {
+      "comment": "Error on a card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account is no longer active."
+          }
+        }
+      }
+    },
+    "refusal_other": {
+      "comment": "Error on a card, for every other reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account refused this. Nothing changed."
+          }
+        }
+      }
+    },
+    "refusal_removed": {
+      "comment": "Message after this phone was removed from the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone was removed from your account."
+          }
+        }
+      }
+    },
+    "refusal_request_gone": {
+      "comment": "Error on a card: the request to join or to remove a device isn’t there any more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This request is gone."
+          }
+        }
+      }
+    },
+    "removal_changed": {
+      "comment": "Error after “Remove this phone”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something changed on your account. Try again."
+          }
+        }
+      }
+    },
+    "removal_not_arrived": {
+      "comment": "Error after “Remove this phone”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The removal didn't reach your account. Nothing changed. You can try again."
+          }
+        }
+      }
+    },
+    "removal_not_finished": {
+      "comment": "Error after “Remove this phone”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account has this removal but hasn't finished it. Try again to finish."
+          }
+        }
+      }
+    },
+    "removal_title_computer": {
+      "comment": "Title of a card with the buttons “Cancel removal” and “Remove now”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A computer is being removed from your account"
+          }
+        }
+      }
+    },
+    "removal_title_device": {
+      "comment": "Title of a card with the buttons “Cancel removal” and “Remove now”. The device is a phone or a tablet, or its kind isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A device is being removed from your account"
+          }
+        }
+      }
+    },
+    "remove_question": {
+      "comment": "Title of the sheet that asks before a device is removed from the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove it now?"
+          }
+        }
+      }
+    },
+    "removes_earliest": {
+      "comment": "What happens if nobody decides: another device is removed from the account, maybe later than said. No full stop. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removes its access %(time)@ at the earliest, unless cancelled"
+          }
+        }
+      }
+    },
+    "removes_overdue": {
+      "comment": "What happens if nobody decides: another device is removed from the account. The time has passed already. No full stop at the end. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removes its access soon unless cancelled. It was due %(time)@"
+          }
+        }
+      }
+    },
+    "removes_this_earliest": {
+      "comment": "What happens if nobody decides: this phone is removed from the account, maybe later than said. No full stop. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removes this phone's access %(time)@ at the earliest, unless cancelled"
+          }
+        }
+      }
+    },
+    "removes_this_overdue": {
+      "comment": "What happens if nobody decides: this phone is removed from the account. The time has passed already. No full stop at the end. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removes this phone's access soon unless cancelled. It was due %(time)@"
+          }
+        }
+      }
+    },
+    "removes_this_unless_cancelled": {
+      "comment": "What happens if nobody decides: this phone is removed from the account. No full stop. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removes this phone's access %(time)@ unless cancelled"
+          }
+        }
+      }
+    },
+    "removes_unless_cancelled": {
+      "comment": "What happens if nobody decides: another device is removed from the account. No full stop. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removes its access %(time)@ unless cancelled"
+          }
+        }
+      }
+    },
+    "removing_warning": {
+      "comment": "Second sentence of the warning before a device is removed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removing it stops its access right away."
+          }
+        }
+      }
+    },
+    "replace_token_question": {
+      "comment": "Title of the sheet that asks before a device gets a new access token.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace its access token now?"
+          }
+        }
+      }
+    },
+    "replaces_token_earliest": {
+      "comment": "What happens if nobody decides: a device gets a new access token, maybe later than said. No full stop. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replaces its access token %(time)@ at the earliest, unless cancelled"
+          }
+        }
+      }
+    },
+    "replaces_token_overdue": {
+      "comment": "What happens if nobody decides: a device gets a new access token. The time has passed already. No full stop at the end. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replaces its access token soon unless cancelled. It was due %(time)@"
+          }
+        }
+      }
+    },
+    "replaces_token_unless_cancelled": {
+      "comment": "What happens if nobody decides: a device gets a new access token and has to sign in again. No full stop. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replaces its access token %(time)@ unless cancelled"
+          }
+        }
+      }
+    },
+    "replacing_warning": {
+      "comment": "Second sentence of the warning before a device gets a new access token.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replacing its token makes it sign in again."
+          }
+        }
+      }
+    },
+    "retype_code": {
+      "comment": "On the sheet that asks before a device is removed or gets a new access token. The code stands below it, and the person types it. name: what the other device calls itself, such as Robin’s phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retype the code below for “%(name)@”."
+          }
+        }
+      }
+    },
+    "security_request": {
+      "comment": "Title of the sheet that a notification about a device opens.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Security request"
+          }
+        }
+      }
+    },
+    "sign_in_label": {
+      "comment": "Label in a small table, beside how the device or the person signed in, such as Google.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in"
+          }
+        }
+      }
+    },
+    "sign_in_way_email": {
+      "comment": "How the device signed in. Stands beside “Sign-in”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email"
+          }
+        }
+      }
+    },
+    "sign_in_way_passkey": {
+      "comment": "How the device or the person signed in. Stands beside “Sign-in”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passkey"
+          }
+        }
+      }
+    },
+    "sign_in_way_unknown": {
+      "comment": "Stands beside “Sign-in” when the account didn’t say how a device signed in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not recorded"
+          }
+        }
+      }
+    },
+    "still_waiting": {
+      "comment": "Error on a card: a phone that isn’t in the account yet can’t approve others.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone is still waiting to be approved."
+          }
+        }
+      }
+    },
+    "token_title_computer": {
+      "comment": "Title of a card. An access token is what a device shows to prove that it belongs to the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A computer's access token is being replaced"
+          }
+        }
+      }
+    },
+    "token_title_device": {
+      "comment": "Title of a card. An access token is what a device shows to prove that it belongs to the account. The device is a phone or a tablet, or its kind isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A device's access token is being replaced"
+          }
+        }
+      }
+    },
+    "trouble_expired": {
+      "comment": "Error on a card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That took too long. Try again."
+          }
+        }
+      }
+    },
+    "verify_close": {
+      "comment": "VoiceOver label for the button with a cross that closes the sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "waiting_text": {
+      "comment": "On the card about this phone, which waits to join the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another device has to approve this phone. If you didn't ask for this, cancel it."
+          }
+        }
+      }
+    },
+    "you_joined": {
+      "comment": "How a card ended: what this person decided on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You approved it. It has joined your account."
+          }
+        }
+      }
+    },
+    "you_joined_soon": {
+      "comment": "How a card ended: what this person decided on this phone. The computer looks for the approval only every few minutes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You approved it. This computer is being added. That can take some minutes."
+          }
+        }
+      }
+    },
+    "you_kept": {
+      "comment": "How a card ended: what this person decided on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You cancelled the removal. It keeps its access."
+          }
+        }
+      }
+    },
+    "you_kept_token": {
+      "comment": "How a card ended: what this person decided on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You cancelled it. Its access token stays the same."
+          }
+        }
+      }
+    },
+    "you_not_joined": {
+      "comment": "How a card ended: what this person decided on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You cancelled it. It won't join your account."
+          }
+        }
+      }
+    },
+    "you_removed": {
+      "comment": "How a card ended: what this person decided on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You removed it from your account."
+          }
+        }
+      }
+    },
+    "you_replaced": {
+      "comment": "How a card ended: what this person decided on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You replaced its access token."
+          }
+        }
+      }
+    },
+    "you_stopped_link": {
+      "comment": "How a card ended: what this person decided on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You stopped it. The accounts stay separate."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

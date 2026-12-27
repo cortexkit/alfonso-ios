@@ -40,6 +40,22 @@ final class SecretsOnOneComputer {
         var id: [String] { [place.key, entry.name] }
     }
 
+    /// The computer of a password for a program, as the page names it.
+    enum ProgramPlace: Equatable {
+        case paired(String)
+        /// This phone has no name for the computer, so the first digits of its
+        /// id tell it apart from another such computer.
+        case unpaired(digits: String)
+    }
+
+    /// A password for a program of a computer whose own list isn't on the page.
+    struct ProgramCard: Equatable {
+        let program: SecretProgramElsewhere
+        let place: ProgramPlace
+        /// What its Delete button deletes, or nil for a card without one.
+        let deletable: SecretPasswordElsewhere?
+    }
+
     struct Target: Hashable {
         let key: String
         let name: String
@@ -163,9 +179,32 @@ final class SecretsOnOneComputer {
         return (page?.programsElsewhere ?? []).filter { shown[$0.memberID]?.contains($0.name) != true }
     }
 
-    /// The paired computer's name, or nil for one that this phone isn't paired with.
-    func computerName(of program: SecretProgramElsewhere) -> String? {
-        computers.first { $0.client.vaultMemberID == program.memberID }.map { place($0.key).name }
+    /// The cards of those passwords. On a page over one vault alone none can be deleted: that page can't say which computers there
+    /// are, so the question before the deletion would call a paired one unpaired.
+    var programCards: [ProgramCard] {
+        let isOneVault = homeKey == nil
+        return programsWithoutCard.map {
+            ProgramCard(program: $0, place: programPlace($0.memberID), deletable: isOneVault ? nil : page?.deletable($0))
+        }
+    }
+
+    /// How the page names the computer whose vault goes by `memberID`.
+    func programPlace(_ memberID: String) -> ProgramPlace {
+        if let paired = pairedComputer(memberID) { return .paired(place(paired.key).name) }
+        let start = Self.digits(of: memberID, 8)
+        let hasNamesake = (page?.programsElsewhere ?? []).contains {
+            $0.memberID != memberID && Self.digits(of: $0.memberID, 8) == start && pairedComputer($0.memberID) == nil
+        }
+        return .unpaired(digits: hasNamesake ? Self.digits(of: memberID, 12) : start)
+    }
+
+    private func pairedComputer(_ memberID: String) -> SecretHomeComputer? {
+        computers.first { $0.client.vaultMemberID == memberID }
+    }
+
+    /// The first `count` digits of a member id, after its `fed-computer:`.
+    private static func digits(of memberID: String, _ count: Int) -> String {
+        String(memberID.dropFirst("fed-computer:".count).prefix(count))
     }
 
     /// The names that other computers keep alone, by the id of their vault.
@@ -506,15 +545,15 @@ extension SecretsOnOneComputer {
         struct Work: Equatable {
             let revoking: Set<String>
             let revokedElsewhere: Set<String>
-            let deleting: String?
-            let checkingDelete: String?
+            let deleting: SecretDeleteTarget.ID?
+            let checkingDelete: SecretDeleteTarget.ID?
             let fleet: SecretFleetPage?
         }
 
         let rows: [Row]
         let work: [String: Work]
         let keptNames: [String: Set<String>]
-        let programs: [SecretProgramElsewhere]
+        let programs: [ProgramCard]
         let notices: [String]
         let sending: Target?
     }
@@ -530,7 +569,7 @@ extension SecretsOnOneComputer {
                                        deleting: card.model.deleting, checkingDelete: card.model.checkingDelete,
                                        fleet: card.model.fleetPage))
             }, uniquingKeysWith: { first, _ in first }),
-            keptNames: keptNames, programs: programsWithoutCard, notices: notices, sending: sending)
+            keptNames: keptNames, programs: programCards, notices: notices, sending: sending)
     }
 
     /// What became of the last changes here and on the other computers' cards.

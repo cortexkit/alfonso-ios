@@ -105,7 +105,7 @@ enum HomeFleetAssembler {
             guard let row = rowsByID[input.agentID] else { return nil }
             return DockItem(
                 agentID: row.agentId,
-                displayName: row.displayName ?? "Fonso",
+                displayName: row.displayName ?? String(localized: .Home.fonso),
                 avatar: face(row),
                 waitingCount: input.pendingAskCount,
                 isBlocking: input.blockingAskCount > 0,

@@ -102,6 +102,12 @@ struct SummarizerPresentation {
     /// restarted, and goes on with the chat's next message: nothing failed,
     /// so that pause has the quiet waiting look and no failure words.
     private func paused(in place: Place, count: Count, detailsCount: String?) -> SummarizerProgress {
+        if let reason = value.pauseReason {
+            let next = value.untilMS.map { "It goes on after \(formatTime($0))." }
+            return .init(tone: .waiting, title: place == .card ? "Summarizing is paused." : "Summarizing history is paused.",
+                         count: place == .card ? count.text : detailsCount,
+                         detail: [reason, next].compactMap { $0 }.joined(separator: "\n"), fraction: count.fraction)
+        }
         guard let until = value.untilMS.map(formatTime) else {
             let next = "It carries on with the next message."
             switch place {

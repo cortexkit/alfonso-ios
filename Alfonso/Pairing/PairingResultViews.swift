@@ -1,7 +1,7 @@
 import UIKit
 
 final class PairingPairedController: UIViewController {
-    private let titleText = "Paired"
+    private let titleText = String(localized: .Pairing.pairingDoneTitle)
     private let message: String
     private let scroll = UIScrollView()
     private var content: UIView?
@@ -10,7 +10,7 @@ final class PairingPairedController: UIViewController {
     private(set) var viewsConfigured = 0
 
     init(model: PairingFlowModel) {
-        message = "This phone and \(model.pairedComputerName ?? "the computer") now trust each other. Your asks are on the way."
+        message = String(localized: .Pairing.pairingDoneText(computer: model.pairedComputerName))
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -58,7 +58,7 @@ final class PairingRevokedController: PairingPaperPage {
 
     init(model: PairingFlowModel) {
         self.model = model
-        super.init(title: "Device removed")
+        super.init(title: String(localized: .Pairing.deviceRemovedTitle))
     }
 
     required init?(coder: NSCoder) { nil }
@@ -68,6 +68,6 @@ final class PairingRevokedController: PairingPaperPage {
         let menu = PairingPaperMenu(width: width, category: category)
         let status = menu.status(PairingFlowModel.revokedMessage, symbol: "person.crop.circle.badge.xmark",
                                  color: PaperPalette.brick, textColor: PaperPalette.ink, symbolSize: 20)
-        return menu.advance([menu.card([status])], "Re-add this phone") { [weak model] in model?.restartFromRevoked() }
+        return menu.advance([menu.card([status])], String(localized: .Pairing.readdPhone)) { [weak model] in model?.restartFromRevoked() }
     }
 }

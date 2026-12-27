@@ -1,8 +1,14 @@
 import UIKit
 
-enum FlowBrowserTab: String, CaseIterable {
-    case flows = "Flows"
-    case templates = "Templates"
+enum FlowBrowserTab: CaseIterable {
+    case flows, templates
+
+    var title: String {
+        switch self {
+        case .flows: String(localized: .Flows.flowsTabFlows)
+        case .templates: String(localized: .Flows.flowsTabTemplates)
+        }
+    }
 }
 
 /// Keep the search fields attached while only the result rows change, so the
@@ -30,7 +36,7 @@ final class FlowBrowserControls: UIView {
 
     init(onTab: @escaping (FlowBrowserTab) -> Void, onQuery: @escaping (String) -> Void) {
         self.onQuery = onQuery
-        tabs = PaperTabs(FlowBrowserTab.allCases.map(\.rawValue)) { onTab(FlowBrowserTab.allCases[$0]) }
+        tabs = PaperTabs(FlowBrowserTab.allCases.map(\.title)) { onTab(FlowBrowserTab.allCases[$0]) }
         super.init(frame: .zero)
         addSubview(tabs)
         filter.showsMenuAsPrimaryAction = true
@@ -52,7 +58,7 @@ final class FlowBrowserControls: UIView {
 
     private func search(for tab: FlowBrowserTab) -> PaperSearchRow {
         if let search = searches[tab] { return search }
-        let prompt = tab == .flows ? "Search flows" : "Search templates"
+        let prompt = tab == .flows ? String(localized: .Flows.flowsSearchPrompt) : String(localized: .Flows.flowsSearchTemplatesPrompt)
         let search = PaperSearchRow(prompt: prompt, style: Self.searchStyle, compactGlyph: true)
         search.onQuery = onQuery
         searches[tab] = search
@@ -72,7 +78,7 @@ final class FlowBrowserControls: UIView {
 
         filter.isHidden = tab == .templates
         filter.menu = menu
-        filter.accessibilityLabel = "Filter: \(filterTitle)"
+        filter.accessibilityLabel = String(localized: .Flows.flowsFilterSpoken(filter: filterTitle))
         filterLabel.text = filterTitle
         filterLabel.font = font
         let natural = (filterTitle as NSString).size(withAttributes: [.font: font]).width + 68

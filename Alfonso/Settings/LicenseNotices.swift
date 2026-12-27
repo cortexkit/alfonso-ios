@@ -14,13 +14,13 @@ struct LicenseNotice: Hashable, Sendable {
     let links: [Link]
 
     var licenseLine: String { licenses.map(Self.words(for:)).joined(separator: " AND ") }
-    var rowLicense: String { licenses.count > 2 ? "Several licenses" : licenseLine }
+    var rowLicense: String { licenses.count > 2 ? String(localized: .Settings.severalLicenses) : licenseLine }
 
     /// The generator names terms that have no standard name `LicenseRef-…`, after the project they belong to.
     /// The full text is on the project's page; the short line only says what kind of terms they are.
     static func words(for license: String) -> String {
         guard license.hasPrefix("LicenseRef-") else { return license }
-        return license.hasSuffix("-Public-Domain") ? "Public domain" : "Its own license"
+        return license.hasSuffix("-Public-Domain") ? String(localized: .Settings.publicDomain) : String(localized: .Settings.itsOwnLicense)
     }
 
     func hash(into hasher: inout Hasher) {

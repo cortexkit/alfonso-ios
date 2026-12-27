@@ -5,7 +5,7 @@ final class PairingWelcomeController: PairingPaperPage {
 
     init(model: PairingFlowModel) {
         self.model = model
-        super.init(title: "Pair your phone")
+        super.init(title: String(localized: .Pairing.pairYourPhone))
     }
 
     required init?(coder: NSCoder) { nil }
@@ -13,7 +13,7 @@ final class PairingWelcomeController: PairingPaperPage {
     override func renderToken() -> MenuRenderToken { MenuRenderToken(true) }
 
     override func readingGroup(for element: UIView) -> Int {
-        firstPairingLabel(in: element) == "How it works" ? 1 : 0
+        firstPairingLabel(in: element) == String(localized: .Pairing.howItWorks) ? 1 : 0
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
@@ -27,11 +27,11 @@ final class PairingWelcomeController: PairingPaperPage {
         }
         let steps = menu.card([
             menu.row(menu.body(PairingFlowModel.welcomeSteps, color: PaperPalette.inkSoft)),
-            step("1. Add this phone", "Sign in to your CortexKit account so this device is yours."),
-            step("2. Pair a computer", "Compare a code with the computer you're adding so the two devices trust each other."),
+            step(String(localized: .Pairing.welcomeStepAdd), String(localized: .Pairing.welcomeStepAddText)),
+            step(String(localized: .Pairing.welcomeStepPair), String(localized: .Pairing.welcomeStepPairText)),
         ])
         let alfonso = MenuBox.picture("AlfonsoFigure").combined("Alfonso", traits: .image)
-        return menu.advance([alfonso, tagline, menu.section("How it works"), steps], "Get started") { [weak model] in
+        return menu.advance([alfonso, tagline, menu.section(String(localized: .Pairing.howItWorks)), steps], String(localized: .Pairing.getStarted)) { [weak model] in
             model?.continueFromWelcome()
         }
     }

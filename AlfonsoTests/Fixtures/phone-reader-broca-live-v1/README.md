@@ -4,7 +4,7 @@ These are the bytes the production harness module served to a phone-class caller
 while a real Broca worker was writing its reply. CKIOS's probe recorded them
 through Callosum, as the iOS simulator's device profile, on 2026-10-24 between
 10:36:36Z and 10:37:31Z. The module build was `a785c70e4` and Broca was 0.3.253.
-The session, `alfonso:bg_0efce9ddd8162c1f`, was a throwaway worker told to write
+The session, `alfonso:bg_0000000000000003`, was a throwaway worker told to write
 a long essay as plain reply text.
 
 Every `NN-*.request.json` holds the params the probe sent. Every `.reply.json`
@@ -43,3 +43,5 @@ the ring was still held for its short grace after the first watch ended. So no n
 Broca subscription opened, and its first notice is the baseline of the text so
 far: 2,086 characters from the start of `m2`. Seqs 45 to 48 arrived between the
 two watches and are inside that baseline.
+
+The ids of the chats, workers and questions were replaced here by invented ones of the same length, so these files differ from the recording.

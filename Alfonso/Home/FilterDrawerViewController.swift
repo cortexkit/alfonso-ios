@@ -9,7 +9,7 @@ import UIKit
 final class FilterDrawerViewController: MenuScrollPage, ClosableDrawer {
     let model: FilterDrawerModel
     private let titleFont = MenuFurnitureLayout.rounded(28, .bold)
-    private let titleLabel = PaperText.label("Filter", header: true)
+    private let titleLabel = PaperText.label(String(localized: .Home.homeFilter), header: true)
     private let closeButton = UIButton(type: .custom)
     private let portraits = NSMapTable<NSString, UIImageView>(keyOptions: .strongMemory, valueOptions: .weakMemory)
     private var headerHeight: CGFloat { max(30, PaperText.lineHeight(titleFont)) + 36 }
@@ -48,7 +48,7 @@ final class FilterDrawerViewController: MenuScrollPage, ClosableDrawer {
         closeButton.tintColor = PaperPalette.ink
         closeButton.backgroundColor = PaperPalette.ink.withAlphaComponent(0.07)
         closeButton.layer.cornerRadius = 15
-        closeButton.accessibilityLabel = "Close filter"
+        closeButton.accessibilityLabel = String(localized: .Home.filterClose)
         closeButton.addAction(UIAction { [weak self] _ in self?.requestClose?() }, for: .touchUpInside)
         view.addSubview(titleLabel)
         view.addSubview(closeButton)
@@ -60,7 +60,7 @@ final class FilterDrawerViewController: MenuScrollPage, ClosableDrawer {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         let safe = view.safeAreaLayoutGuide.layoutFrame
-        let titleSize = PaperText.size("Filter", font: titleFont, width: safe.width - 70, wraps: false)
+        let titleSize = PaperText.size(String(localized: .Home.homeFilter), font: titleFont, width: safe.width - 70, wraps: false)
         titleLabel.frame = CGRect(x: safe.minX + 24, y: safe.minY + 18,
                                   width: PaperText.drawingWidth(titleSize.width), height: titleSize.height)
         closeButton.frame = CGRect(x: safe.maxX - 46, y: safe.minY + (headerHeight - 30) / 2, width: 30, height: 30)
@@ -150,12 +150,12 @@ private extension FilterDrawerViewController {
         let inside = width - 32
         let serif = PaperText.font(19, design: .serif)
         let clearFont = Layout.rounded(15, .semibold)
-        let clear = MenuBox.text("Clear all", clearFont, PaperPalette.amber, width: inside, lines: 1)
+        let clear = MenuBox.text(String(localized: .Home.filterClearAll), clearFont, PaperPalette.amber, width: inside, lines: 1)
         let active = !model.filter.isEmpty
         let summary = MenuBox.text(model.summary, serif, PaperPalette.ink,
                                    width: inside - (active ? clear.size.width + 8 : 0))
         let header = active ? Layout.trailing(summary, font: serif,
-            clear.action("Clear all") { [weak self] in self?.model.clearAll() }, rightFont: clearFont, width: inside) : summary
+            clear.action(String(localized: .Home.filterClearAll)) { [weak self] in self?.model.clearAll() }, rightFont: clearFont, width: inside) : summary
         var rows = [header]
         let faces = model.survivingFaces
         if !faces.isEmpty { rows.append(faceStack(faces, width: inside)) }
@@ -193,17 +193,17 @@ private extension FilterDrawerViewController {
         let actionFont = Layout.rounded(13, .semibold)
         let header: MenuBox
         if section.selectedCount > 0 {
-            let clear = MenuBox.text("Clear", actionFont, PaperPalette.amber, width: inside, lines: 1)
-                .action("Clear \(section.axis.title.lowercased())") { [weak self] in self?.model.clear(section.axis) }
+            let clear = MenuBox.text(String(localized: .Home.filterClear), actionFont, PaperPalette.amber, width: inside, lines: 1)
+                .action(section.axis.clearLabel) { [weak self] in self?.model.clear(section.axis) }
             header = Layout.trailing(heading, font: Layout.rounded(12, .bold), clear, rightFont: actionFont, width: inside)
         } else {
-            let any = MenuBox.text("Any", Layout.meta, PaperPalette.inkFaint, width: inside, lines: 1)
+            let any = MenuBox.text(String(localized: .Home.filterAny), Layout.meta, PaperPalette.inkFaint, width: inside, lines: 1)
             header = Layout.trailing(heading, font: Layout.rounded(12, .bold), any, rightFont: Layout.meta, width: inside)
         }
         var rows = [header, Layout.chipFlow(section.chips.map { chipButton($0, axis: section.axis, width: inside) }, width: inside, gap: 8)]
         let unfolded = model.unfolded.contains(section.axis)
         if section.hiddenCount > 0 || unfolded {
-            let title = unfolded ? "Show fewer" : "Show all \(section.chips.count + section.hiddenCount)"
+            let title = unfolded ? String(localized: .Home.boardShowFewer) : String(localized: .Home.filterShowAll(count: String(section.chips.count + section.hiddenCount)))
             let action = MenuBox.text(title, Layout.rounded(14, .semibold), PaperPalette.inkSoft, width: inside, lines: 1)
                 .action(title) { [weak self] in
                     guard let self else { return }

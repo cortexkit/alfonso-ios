@@ -73,7 +73,7 @@ final class PairingSignInController: PhoneSignInPage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setPageBar(section?.login.step == .done ? "Phone added" : "Sign in to CortexKit", hasBack: false)
+        setPageBar(section?.login.step == .done ? String(localized: .Pairing.phoneAdded) : String(localized: .Pairing.signInToCortexkit), hasBack: false)
         registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (page: Self, _) in page.refresh() }
         observeStep()
     }
@@ -120,12 +120,12 @@ final class PairingSignInController: PhoneSignInPage {
         case .email: [.email]
         case .code(let address): section.login.opensSecondAccount ? [.code(address)] : [.email, .code(address)]
         case .enrolling: section.login.enrollmentIsFromEmail ? [.email, .progress] : [.progress]
-        case .addressHasAccount(let refused): [.addressHasAccount(refused, title: "Sign in to CortexKit")]
+        case .addressHasAccount(let refused): [.addressHasAccount(refused, title: String(localized: .Pairing.signInToCortexkit))]
         case .methods: current.first?.kind == .rename ? [.rename] : []
         case .done, .provider: []
         case .accountPreparing, .waitingForApproval: []
         }
-        setPageBar(step == .done ? "Phone added" : "Sign in to CortexKit", hasBack: false)
+        setPageBar(step == .done ? String(localized: .Pairing.phoneAdded) : String(localized: .Pairing.signInToCortexkit), hasBack: false)
         guard current.map(\.kind) != pages else { return }
         let next = pages.map { kind in current.first { $0.kind == kind } ?? makePage(kind, section: section) }
         // Model-driven changes (including the move to progress) do not pop
@@ -186,7 +186,7 @@ final class PairingSignInController: PhoneSignInPage {
         guard let section else { return [] }
         if section.login.step == .done {
             let name = section.login.deviceName.isEmpty ? model.deviceName : section.login.deviceName
-            var boxes = [menu.card([menu.status("\(name) is now on your account.", symbol: "checkmark.circle.fill",
+            var boxes = [menu.card([menu.status(String(localized: .Pairing.phoneOnAccount(phone: name)), symbol: "checkmark.circle.fill",
                                                 color: PaperPalette.moss, textColor: PaperPalette.ink)])]
             let warnings = section.notificationWarningRows(menu)
             if !warnings.isEmpty { boxes.append(menu.card(warnings)) }
@@ -194,7 +194,7 @@ final class PairingSignInController: PhoneSignInPage {
                 boxes.append(menu.card([menu.status(message, symbol: "exclamationmark.triangle", color: PaperPalette.brick)]))
             }
             if model.isEnrolling { return boxes + [MenuBox.spinner(category: category).inset(top: 10, width: width, centered: true)] }
-            return menu.advance(boxes, "Continue to pairing", enabled: !section.state.isBusy) { [weak model, weak section] in
+            return menu.advance(boxes, String(localized: .Pairing.continueToPairing), enabled: !section.state.isBusy) { [weak model, weak section] in
                 guard section?.login.step == .done else { return }
                 Task { await model?.signInContinue() }
             }
@@ -207,9 +207,9 @@ final class PairingSignInController: PhoneSignInPage {
             boxes.append(menu.row(menu.body(RemovedPhonePresentation.card(removal))).card(.lost))
         }
         if hasAlternatives {
-            boxes.append(menu.body("Sign in the same way you did on the computer. Another method can create a separate account.", width: width))
+            boxes.append(menu.body(String(localized: .Pairing.signInSameWay), width: width))
         }
-        let name = "This phone: \(model.deviceName)"
+        let name = String(localized: .Pairing.thisPhone(phone: model.deviceName))
         let chevron = menu.chevron()
         boxes.append(menu.card([menu.row(menu.trailing(menu.body(name, width: menu.inner - chevron.size.width - 8), chevron))
             .action(name, enabled: section.state.canChooseMethod) { [weak self] in self?.rename() }]))
@@ -224,15 +224,16 @@ final class PairingSignInController: PhoneSignInPage {
                                        symbol: "exclamationmark.triangle", color: PaperPalette.brick))
         }
         if !notices.isEmpty { boxes.append(menu.card(notices, retainRows: true)) }
-        let introduction = "New to CortexKit? Your first sign-in creates an account."
-        boxes.append(menu.footnote(methods.contains(.passkey) ? introduction + " Use a passkey if you already have one." : introduction))
+        let introduction = String(localized: .Pairing.newToCortexkit)
+        boxes.append(menu.footnote(methods.contains(.passkey)
+            ? introduction + " " + String(localized: .Pairing.newWithPasskey) : introduction))
         boxes.append(legalLinks(menu, width: width))
         return boxes
     }
 
     /// A first sign-in creates an account, so both pages are in reach before it.
     private func legalLinks(_ menu: PairingPaperMenu, width: CGFloat) -> MenuBox {
-        let links = [("Privacy policy", SettingsPage.privacyPolicy), ("Terms", SettingsPage.terms)].map { title, page in
+        let links = [(String(localized: .Pairing.legalPrivacy), SettingsPage.privacyPolicy), (String(localized: .Pairing.legalTerms), SettingsPage.terms)].map { title, page in
             menu.link(title) { [openWeb] in openWeb(page) }
         }
         let fits = links.reduce(0) { $0 + $1.size.width } <= width
@@ -315,7 +316,7 @@ class ReturningSignInController: PhoneSignInPage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setPageBar("Sign in again", hasBack: true)
+        setPageBar(String(localized: .Pairing.signInAgain), hasBack: true)
         registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (page: Self, _) in page.refresh() }
         let notifications = NotificationCenter.default
         notifications.addObserver(self, selector: #selector(sceneActivationChanged), name: UIScene.didActivateNotification, object: nil)
@@ -382,7 +383,7 @@ class ReturningSignInController: PhoneSignInPage {
         case .email: [.email]
         case .code(let address): login.opensSecondAccount ? [.code(address)] : [.email, .code(address)]
         case .enrolling: login.enrollmentIsFromEmail ? [.email, .progress] : [.progress]
-        case .addressHasAccount(let refused): [.addressHasAccount(refused, title: "Sign in again")]
+        case .addressHasAccount(let refused): [.addressHasAccount(refused, title: String(localized: .Pairing.signInAgain))]
         case .done: [.result]
         case .methods, .provider, .accountPreparing, .waitingForApproval: []
         }
@@ -447,15 +448,15 @@ class ReturningSignInController: PhoneSignInPage {
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let menu = PairingPaperMenu(width: width, category: category)
         let login = section.login
-        guard releaseAttempt != nil else { return [menu.body("Sign-in is unavailable.", width: width)] }
+        guard releaseAttempt != nil else { return [menu.body(String(localized: .Pairing.signInUnavailable), width: width)] }
         // The warning is about an earlier sign-in, so it stands there before anybody presses anything.
-        var introduction = [menu.body("Use the CortexKit account already linked to this phone.", width: width)]
+        var introduction = [menu.body(String(localized: .Pairing.signInLinkedAccount), width: width)]
         let warning = section.notificationWarningRows(menu)
         if !warning.isEmpty { introduction.append(menu.card(warning)) }
         let rows = section.phoneNoticeRows(menu)
         let notices = rows.isEmpty ? [] : [menu.card(rows, retainRows: true)]
         if login.showsApprovalWait {
-            return menu.advance(introduction + notices, "Waiting for your account — show the request") { [weak self] in self?.showApproval() }
+            return menu.advance(introduction + notices, String(localized: .Pairing.showRequest)) { [weak self] in self?.showApproval() }
         }
         let buttons = PhoneSignInMethodButton.list(section, menu: menu, dark: traitCollection.userInterfaceStyle == .dark) { [weak self] in
             guard let self else { return }
@@ -479,11 +480,11 @@ private final class PhoneSignInStepController: PhoneSignInPage {
 
         var title: String {
             switch self {
-            case .rename: "Device name"
-            case .email: "Sign in with email"
-            case .code: "Check your email"
-            case .progress: "Signing in"
-            case .result: "Phone added"
+            case .rename: String(localized: .Pairing.nameTitle)
+            case .email: String(localized: .Pairing.signInWithEmail)
+            case .code: String(localized: .Pairing.checkYourEmail)
+            case .progress: String(localized: .Pairing.signingIn)
+            case .result: String(localized: .Pairing.phoneAdded)
             case .addressHasAccount(_, let title): title
             }
         }
@@ -582,7 +583,7 @@ private final class PhoneSignInStepController: PhoneSignInPage {
         setPageBar(kind.title, hasBack: canGoBack)
         switch kind {
         case .rename:
-            var boxes = [menu.body("This name helps you recognize the phone when you approve it on another device.", width: width),
+            var boxes = [menu.body(String(localized: .Pairing.deviceNameNote), width: width),
                          menu.card([PairingTextEntry.box(.deviceName, menu: menu, value: { [weak self] in self?.draftName ?? "" }) {
                              [weak self] in self?.draftName = $0
                          }], retainRows: true)]
@@ -590,7 +591,7 @@ private final class PhoneSignInStepController: PhoneSignInPage {
                 boxes.append(menu.card([menu.status(PairingFlowModel.deviceNameRequiredMessage,
                                                     symbol: "exclamationmark.triangle", color: PaperPalette.brick)]))
             }
-            return menu.advance(boxes, "Done") { [weak self] in
+            return menu.advance(boxes, String(localized: .Pairing.doneCommand)) { [weak self] in
                 guard let self else { return }
                 let name = phoneSignInName(draftName)
                 guard !name.isEmpty else {
@@ -607,11 +608,11 @@ private final class PhoneSignInStepController: PhoneSignInPage {
                                              value: { [weak section] in section?.login.email ?? "" }) {
                 [weak section] in section?.login.editEmail($0)
             }
-            var boxes = [menu.body("Enter the address you use for email sign-in.", width: width), menu.card([field], retainRows: true)]
+            var boxes = [menu.body(String(localized: .Pairing.enterAddress), width: width), menu.card([field], retainRows: true)]
             if section.recovery == .gear, section.login.availability.methods.contains(where: { $0 != .email }) {
-                boxes.append(menu.footnote("If you usually sign in another way, go back and choose that method. Using the same email address won’t link the accounts."))
+                boxes.append(menu.footnote(String(localized: .Pairing.otherWayNote)))
             }
-            return menu.advance(boxes + noticeBoxes(menu), "Email me a code", enabled: section.login.canEditEmail) { [weak self] in
+            return menu.advance(boxes + noticeBoxes(menu), String(localized: .Pairing.emailCode), enabled: section.login.canEditEmail) { [weak self] in
                 guard let self, navigationController?.topViewController === self else { return }
                 view.endEditing(true)
                 section.sendCode()
@@ -621,9 +622,9 @@ private final class PhoneSignInStepController: PhoneSignInPage {
                                              value: { [weak section] in section?.login.code ?? "" }) {
                 [weak section] in section?.login.code = $0
             }
-            return menu.advance([menu.body("Enter the 8-digit code we sent to \(address).", width: width),
+            return menu.advance([menu.body(String(localized: .Pairing.enterCode(address: address)), width: width),
                                  menu.card([field], retainRows: true)] + noticeBoxes(menu),
-                                "Sign in", enabled: validCode && !section.state.isBusy) { [weak self] in
+                                String(localized: .Pairing.signIn), enabled: validCode && !section.state.isBusy) { [weak self] in
                 guard let self, navigationController?.topViewController === self else { return }
                 let name = section.recovery == .gear ? phoneSignInName(deviceName) : deviceName
                 guard section.recovery != .gear || !name.isEmpty else {
@@ -635,15 +636,15 @@ private final class PhoneSignInStepController: PhoneSignInPage {
                 section.verifyCode(deviceName: name)
             }
         case .progress:
-            return [menu.card([menu.row(menu.working("Adding this phone to your account…"))])]
+            return [menu.card([menu.row(menu.working(String(localized: .Pairing.addingPhone)))])]
         case .result:
-            var boxes = [menu.card([menu.status("\(deviceName) is now on your account.", symbol: "checkmark.circle.fill",
+            var boxes = [menu.card([menu.status(String(localized: .Pairing.phoneOnAccount(phone: deviceName)), symbol: "checkmark.circle.fill",
                                                 color: PaperPalette.moss, textColor: PaperPalette.ink)])]
             let notices = section.phoneNoticeRows(menu)
             if !notices.isEmpty { boxes.append(menu.card(notices, retainRows: true)) }
             let warning = section.notificationWarningRows(menu)
             if !warning.isEmpty { boxes.append(menu.card(warning)) }
-            return menu.advance(boxes, "Done") { [weak self] in self?.close?() }
+            return menu.advance(boxes, String(localized: .Pairing.doneCommand)) { [weak self] in self?.close?() }
         case .addressHasAccount(let refused, _):
             let canChoose = section.state.canChooseMethod
             var boxes = [menu.body(refused.refusal.sentence, width: width)]
@@ -651,7 +652,7 @@ private final class PhoneSignInStepController: PhoneSignInPage {
                 dark: traitCollection.userInterfaceStyle == .dark, enabled: canChoose) { [weak self] in self?.start?($0, false) }
             boxes += ways.enumerated().map { index, button in index == 0 ? button.inset(top: 10) : button }
             if refused.offersSecondAccount {
-                boxes.append(menu.link("Open a second account anyway", enabled: canChoose) { [weak self] in
+                boxes.append(menu.link(String(localized: .Pairing.secondAccountAnyway), enabled: canChoose) { [weak self] in
                     self?.start?(refused.method, true)
                 }.inset(top: 10))
             }
@@ -735,14 +736,14 @@ enum PhoneSignInMethodButton {
             return MenuBox(size: providerSize) {
                 let button = FocusableAppleSignInButton(type: .signIn, style: dark ? .white : .black)
                 button.cornerRadius = providerSize.height / 2
-                return configure(button, method, title: "Sign in with Apple", ink: dark ? .black : .white, enabled: enabled,
+                return configure(button, method, title: String(localized: .Pairing.signInApple), ink: dark ? .black : .white, enabled: enabled,
                                  isWorking: isWorking, action: action)
             }
         case .google:
             return MenuBox(size: providerSize) {
                 let button = FocusablePhoneSignInButton(type: .custom)
                 button.setImage(googleArtwork(size: providerSize, dark: dark), for: .normal)
-                return configure(button, method, title: "Sign in with Google", enabled: enabled, isWorking: isWorking, action: action)
+                return configure(button, method, title: String(localized: .Pairing.signInGoogleButton), enabled: enabled, isWorking: isWorking, action: action)
             }
         case .github, .passkey, .email:
             return localButton(method, menu: menu, dark: dark, enabled: enabled, isWorking: isWorking, action: action)
@@ -755,17 +756,17 @@ enum PhoneSignInMethodButton {
         let image: UIImage?
         switch method {
         case .github:
-            title = "Sign in with GitHub"
+            title = String(localized: .Pairing.signInGithubButton)
             image = UIImage(named: dark ? "PhoneSignInGitHubWhite" : "PhoneSignInGitHubBlack").map { mark in
                 let size = CGSize(width: 20, height: 20 * mark.size.height / mark.size.width)
                 return UIGraphicsImageRenderer(size: size).image { _ in mark.draw(in: CGRect(origin: .zero, size: size)) }
                     .withRenderingMode(.alwaysOriginal)
             }
         case .passkey:
-            title = "Use a passkey"
+            title = String(localized: .Pairing.usePasskey)
             image = UIImage(systemName: "person.badge.key.fill", withConfiguration: UIImage.SymbolConfiguration(pointSize: 18))
         case .email:
-            title = "Sign in with email"
+            title = String(localized: .Pairing.signInWithEmail)
             image = UIImage(systemName: "envelope.fill", withConfiguration: UIImage.SymbolConfiguration(pointSize: 18))
         case .apple, .google:
             preconditionFailure("Use the provider’s artwork for Apple and Google")
@@ -813,7 +814,7 @@ enum PhoneSignInMethodButton {
             // Apple's button speaks its own words whatever label it's given.
             button.accessibilityElementsHidden = true
             let spoken = PhoneSignInWorkingButton(button)
-            spoken.accessibilityLabel = "Signing in with \(method.name)…"
+            spoken.accessibilityLabel = method.signingIn
             return spoken
         }
         // A focused button fires its primary action when activated from a keyboard.

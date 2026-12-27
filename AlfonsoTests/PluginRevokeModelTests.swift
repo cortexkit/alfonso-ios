@@ -153,11 +153,11 @@ struct PluginRevokeModelTests {
         return model
     }
 
-    func switchButton(_ page: ConfigurationPage, _ title: String = "plugin-notion") throws -> UIButton {
+    func switchButton(_ page: ConfigurationPage, _ title: String = "Notion workspace") throws -> UIButton {
         try #require(drawnSwitch(page, title))
     }
 
-    private func drawnSwitch(_ page: ConfigurationPage, _ title: String = "plugin-notion") -> UIButton? {
+    private func drawnSwitch(_ page: ConfigurationPage, _ title: String = "Notion workspace") -> UIButton? {
         page.view.layoutIfNeeded()
         return ConfigurationModelTests.descendants(page.view).compactMap { $0 as? UIButton }.first { $0.accessibilityLabel == title }
     }
@@ -532,8 +532,9 @@ struct PluginRevokeModelTests {
         #expect(model.status == nil)
         #expect(model.canLeave && model.discardTitle == nil)
         // The page draws itself anew a moment after the model has changed.
-        try #require(await WatchTestSupport.eventually { drawnSwitch(page)?.isEnabled == false })
-        let button = try switchButton(page)
+        // This list doesn't say what the plugin is called, so its own name stands there.
+        try #require(await WatchTestSupport.eventually { drawnSwitch(page, "plugin-notion")?.isEnabled == false })
+        let button = try switchButton(page, "plugin-notion")
         #expect(button.accessibilityValue == "On" && !button.isEnabled)
         let labels: [String] = ConfigurationModelTests.descendants(page.view).compactMap { ($0 as? UILabel)?.text }
         #expect(labels.contains(pending))

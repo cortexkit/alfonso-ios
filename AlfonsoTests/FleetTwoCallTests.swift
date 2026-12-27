@@ -57,7 +57,7 @@ struct FleetTwoCallVectorTests {
             "join.json": "6103409df3e2cb28e9f44e0134b60d55888e9469d6608b0307970c127aa41fb6",
             "core-served.json": "87527ed4dfb2f8f89e6915dbb962673ffc82ec9d5b11ebf33ff97ce72dcfb1eb",
             "entorhinal-served.json": "827087ec724188ee99cc34b1bdbd6e3ec4fa454341116ade467a45efdbc6c8f1",
-            "README.md": "783516b26b9ca1eb004100bb27dafd5fc60c0eff6c3e4964a6664b0572466de8",
+            "README.md": "04bf808943cd3f98ec6168411190e80464225ca296724ee3d4f6c0e59e7a0398",
         ]
         for (file, hash) in hashes {
             let bytes = try Data(contentsOf: FleetVectors.root.appendingPathComponent(file))
@@ -79,7 +79,7 @@ struct FleetTwoCallVectorTests {
 
     @Test func heldFleetManifestIsPinned() throws {
         let manifest = try Data(contentsOf: FleetVectors.root.appendingPathComponent("SHA256SUMS"))
-        #expect(CoreWatchVectors.digest(manifest) == "748daa986e68a765bc9c2c81aeb217d77ade19f29bfbf48cd2420224aa974f07")
+        #expect(CoreWatchVectors.digest(manifest) == "34f9151cbb4fe9f7e111175240d971f1c128fa07e2a561359c21f5a31e621c8c")
     }
 
     @Test func realFullAndUnchangedRepliesDecodeAndEveryRefusalThrows() throws {

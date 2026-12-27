@@ -49,7 +49,7 @@ recorded frames, not additional fields on the wire.
   with a sign-in for CortexKit's GitHub app. `github_app.status` is `connected`,
   or `needs_sign_in` when CortexKit's server refused the sign-in and the person
   has to connect the app again. `repositories` counts what the app may see and
-  `watched` how many of them belong to exactly one project here. Both are absent
+  `watched` how many of them belong to at least one project here. Both are absent
   until this computer has read the list completely for the first time. Every
   computer with the sign-in reads it, so two computers can differ for up to about
   an hour. The whole member is absent without a sign-in; a client must read an
@@ -57,11 +57,12 @@ recorded frames, not additional fields on the wire.
   digest, so `connections.watch` reports it.
 - `overview-problems.json`: the body of `connections.overview {}` on a computer
   whose proxy doesn't answer and whose network inspects connections. While a row
-  is `degraded` because its service couldn't be reached for one of these causes, it
+  is `degraded` because its service couldn't be used for one of these causes, it
   has `problem: {code, text}`. `text` is finished: show it as it is. `code` is one of
   `proxy_unreachable`, `proxy_sign_in`, `proxy_refused`, `certificate_untrusted`,
-  `certificate_expired` and `certificate_wrong_host`; for one you don't know, `text`
-  still counts. Every other row has no `problem`, also a degraded one with another
+  `certificate_expired`, `certificate_wrong_host` and `sign_in_elsewhere` (the
+  sign-in is kept on another of the person's computers, which can't be reached; not
+  in this sample); for one you don't know, `text` still counts. Every other row has no `problem`, also a degraded one with another
   cause. It goes with the next health check that gets through. A problem that
   comes, changes or goes changes the digest, so `connections.watch` reports it.
 - `phone-overview.json`: the bind, request and response for the same overview
@@ -118,9 +119,8 @@ recorded frames, not additional fields on the wire.
   goes by the same name; when both come from servers, neither is offered),
   `invalid_name` (the name is too long or has characters a Fonso can't call),
   `invalid_schema` (Fonsos can't use the form in which it describes its
-  arguments) or `too_large` (all plugins' tools together don't fit one reply
-  to a Fonso, and this server's are the biggest, so all of them are left out;
-  no sample shows it). Every other row lacks the member. It says nothing about approval: `status` and
+  arguments) or `too_large` (this server's tools alone don't fit one reply
+  to a Fonso, so all of them are left out; no sample shows it). Every other row lacks the member. It says nothing about approval: `status` and
   `held_reason` are as they would be without it, so a row can be `active` and
   still not offered. Show a reason you don't know as "not offered".
   `overview_row` is the same connection's row in `connections.overview`: its
@@ -136,14 +136,21 @@ recorded frames, not additional fields on the wire.
   its own confirmation.
 - `tools-set.json`: switch a tool off or label it write or destructive without a
   revision or Verify it's you. Turning it back on or marking it read requires both.
+  Labelling a tool write whose label is destructive asks for Verify it's you, too,
+  because such a tool asks each time and can't be allowed. There the revision is
+  optional; one that is sent has to be current. `tools-set-less-strict.json` shows
+  it with its check. A declined check answers `{"outcome":"declined"}`, as with the
+  other changes.
 - `tools-stale-revision.json`: discovery changes the requested tool while
   Verify it's you is open, so the approval refuses with `tool_revision_changed`.
 - `mcp-add.json`: add an OAuth, API-key, or anonymous MCP server. The first
   waits for sign-in at its exact address. The other two queue discovery. The API
   key request contains only the scoped vault reference and its header name. The
-  reference is an `apikey:mcp-remote:` key whose label ends with the first 8
-  lowercase hex digits of the SHA-256 of the exact `url` string, so the key
-  names the server address it may be sent to.
+  reference is an `apikey:mcp-remote:` key whose label is the server's host
+  (its first 55 characters, with `-` for anything but ASCII letters, digits,
+  `.`, `_` and `-`), then `-` and the first 8 lowercase hex digits of the
+  SHA-256 of the exact `url` string, so the key names the server address it may
+  be sent to. A key with the right digits and another host is refused.
 - `mcp-add-refusals.json`: validation, address-bound key mismatch
   (`wrong_prefix`, `wrong_address`), an unknown picked Fonso
   (`unknown_pick`), duplicate address, and Verify it's you outcomes. The
@@ -215,8 +222,8 @@ before applying changes. For all three tool operations, the daemon must put
 Regenerate on Linux from the repository root:
 
 ```sh
-PLEXUS_REGENERATE_CONNECTIONS_APP_FIXTURES=1 cargo test --locked -p plexus-module --lib connections_app_tests::connections_app_samples -- --exact
-PLEXUS_REGENERATE_PHONE_TOOLS_FIXTURES=1 cargo test --locked -p plexus-module --lib connections_app_tests::tools::production_phone_can_review_and_change_server_tools -- --exact
+PLEXUS_REGENERATE_CONNECTIONS_APP_FIXTURES=1 cargo test --locked -p plexus-module --features plexus-module/test-support --lib connections_app_tests::connections_app_samples -- --exact
+PLEXUS_REGENERATE_PHONE_TOOLS_FIXTURES=1 cargo test --locked -p plexus-module --features plexus-module/test-support --lib connections_app_tests::tools::production_phone_can_review_and_change_server_tools -- --exact
 ```
 
 Each test regenerates its own samples and refreshes the shared `SHA256SUMS`.

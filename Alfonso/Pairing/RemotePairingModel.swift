@@ -114,7 +114,7 @@ struct RemotePairingHints {
     private(set) var isChecking = false
     var isWorking: Bool { operation != nil }
     var unfinishedText: String {
-        stoppedTarget.map { RemotePairingMessage.stoppedWaiting($0, canCheck: true).text } ?? "A pairing didn't finish"
+        stoppedTarget.map { RemotePairingMessage.stoppedWaiting($0, canCheck: true).text } ?? String(localized: .Pairing.pairingDidNotFinish)
     }
     @ObservationIgnored private let owner: RemotePairingOwner
     @ObservationIgnored private let hints: RemotePairingHints

@@ -28,7 +28,7 @@ enum WorkTranscriptViewController {
 }
 
 final class WorkTranscriptUnavailableController: UIViewController {
-    private let message = PaperText.label("This transcript can't be opened from this phone.", color: AgentPagePalette.UIColors.inkSoft)
+    private let message = PaperText.label(String(localized: .Home.transcriptNotHere), color: AgentPagePalette.UIColors.inkSoft)
 
     override func viewDidLoad() {
         super.viewDidLoad()

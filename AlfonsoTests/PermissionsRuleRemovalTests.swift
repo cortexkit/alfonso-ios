@@ -111,7 +111,7 @@ struct PermissionsRuleRemovalTests {
     private func reviewedRule(on client: RemovalFixtureClient, row: [String: Any]) async throws -> PermissionGrant {
         await client.enqueue(try fixture.list([row]))
         let reply = try await client.permissionsListAll()
-        guard case let .inventory(_, modules) = reply else { throw ManagementCallError(message: "fixture needs a full list") }
+        guard case let .inventory(_, modules, _) = reply else { throw ManagementCallError(message: "fixture needs a full list") }
         return try #require(modules.first?.grants.first)
     }
 

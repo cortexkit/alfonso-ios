@@ -78,6 +78,7 @@ final class DetailsScreen: ChatSidePage {
     private var sceneState: UIScene.ActivationState
     private var visible = false
     private var reading: Task<Void, Never>?
+    private var readingEarlier: Task<Void, Never>?
     #if DEBUG
     // ChatNotReadableTests checks that reactivating a refused page starts no reads.
     var isReadingForTesting: Bool { reading != nil }
@@ -121,6 +122,9 @@ final class DetailsScreen: ChatSidePage {
         let steps: [CacheStepRow]
         let breakdown: SessionContextReads.Breakdown
         let reasons: [UInt64: CacheWhyDecision]
+        var contextSize: SessionDiagnosticsPresentation.ContextSize? = nil
+        var hasEarlierSteps = false
+        var earlierPageState: SessionCacheSteps.EarlierPageState = .idle
         var summarizer: SummarizerProgress? = nil
         var fallback: ModelFallbackRound.Words? = nil
     }
@@ -195,6 +199,7 @@ final class DetailsScreen: ChatSidePage {
         configurationWatch?.cancel()
         configurationRead?.cancel()
         reading?.cancel()
+        readingEarlier?.cancel()
         readingAgent?.cancel()
         namingHead?.cancel()
         preparingMove?.cancel()
@@ -209,12 +214,14 @@ final class DetailsScreen: ChatSidePage {
         bar = top
         topPadding = 8
         bottomPadding = 40
+        list.onScroll = { [weak self] in self?.loadEarlierIfNearEnd() }
         refresh()
     }
 
     override func viewDidLayoutSubviews() {
         (bar as? PaperPageTopBar)?.paperExtensionAbove = view.safeAreaInsets.top
         super.viewDidLayoutSubviews()
+        loadEarlierIfNearEnd()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -482,11 +489,13 @@ final class DetailsScreen: ChatSidePage {
         updateSummarizerReading()
         updateColdHeadRead()
         if readPresentation?.isDenied == true {
+            readingEarlier?.cancel()
             reading?.cancel()
             reading = nil
             return
         }
         guard selectedTab == .context, visible, sceneState == .foregroundActive, let steps, let context else {
+            readingEarlier?.cancel()
             reading?.cancel()
             reading = nil
             return
@@ -497,6 +506,23 @@ final class DetailsScreen: ChatSidePage {
                 group.addTask { await steps.run() }
                 group.addTask { await context.run() }
             }
+        }
+    }
+
+    private func loadEarlierIfNearEnd() {
+        guard content?.earlierPageState == .idle, steps?.earlierPageState == .idle,
+              list.bounds.height > 0, list.contentSize.height > 0,
+              list.contentOffset.y + list.bounds.height >= list.contentSize.height - 60 else { return }
+        loadEarlier()
+    }
+
+    private func loadEarlier() {
+        guard selectedTab == .context, visible, sceneState == .foregroundActive,
+              readPresentation?.isDenied != true, let steps, steps.canLoadEarlier, readingEarlier == nil else { return }
+        readingEarlier = Task { [weak self] in
+            await steps.loadEarlier()
+            self?.readingEarlier = nil
+            self?.viewIfLoaded?.setNeedsLayout()
         }
     }
 
@@ -560,6 +586,8 @@ final class DetailsScreen: ChatSidePage {
             let rows = steps?.steps ?? []
             return Content(chatNotReadable: false, state: steps?.state, steps: rows, breakdown: context?.breakdown ?? .loading,
                            reasons: context?.reasonsUnavailable == false ? context?.reasons ?? [:] : [:],
+                           contextSize: SessionDiagnosticsPresentation.contextSize(rows, fallback: steps?.latestPrompt),
+                           hasEarlierSteps: steps?.hasEarlierSteps == true, earlierPageState: steps?.earlierPageState ?? .idle,
                            summarizer: summarizer.flatMap { SummarizerPresentation(value: $0).progress(in: .details) },
                            fallback: readPresentation?.fallback?.words(names: agents?.source.harnessMove.names))
         } onChange: { [weak self] in Task { @MainActor in self?.refresh() } }
@@ -745,8 +773,8 @@ final class DetailsScreen: ChatSidePage {
         }
         func contextCard() {
             section("Context")
-            let total = SessionDiagnosticsPresentation.contextTokens(content.steps)
-            let layout = SessionContextCard.Layout(breakdown: content.breakdown, providerTotal: total, summarizer: content.summarizer)
+            let layout = SessionContextCard.Layout(breakdown: content.breakdown, providerTotal: content.contextSize?.tokens,
+                                                   providerTotalIsEstimate: content.contextSize?.estimated == true, summarizer: content.summarizer)
             insert("breakdown", height: layout.height(width: inner)) {
                 SessionContextCard(layout: layout)
             }
@@ -773,6 +801,31 @@ final class DetailsScreen: ChatSidePage {
             gap(22)
             section("Cache")
             insert("summary", height: SessionCacheSummary.height) { SessionCacheSummary(steps: content.steps) }
+            let noteFont = PaperText.font(.caption1, category: category)
+            if let window = SessionDiagnosticsPresentation.cacheWindow(count: content.steps.count, hasEarlierSteps: content.hasEarlierSteps) {
+                box("cache-window", MenuBox.text(window, noteFont, PaperPalette.inkSoft, width: inner, alignment: .center)
+                    .inset(top: 6, width: inner, centered: true))
+            }
+            let tail: [ChatSideRow]
+            switch content.earlierPageState {
+            case .idle:
+                tail = []
+            case .loading, .failed:
+                let loading = content.earlierPageState == .loading
+                let note = MenuBox.text(loading ? "Reading earlier steps…" : "Couldn't read earlier steps.",
+                                        noteFont, PaperPalette.inkSoft, width: inner, alignment: .center)
+                let retry = MenuBox.text("Try again", noteFont, PaperPalette.info, width: inner, alignment: .center)
+                    .inset(top: 15, bottom: 15, width: inner, centered: true)
+                    .action("Try again") { [weak self] in self?.loadEarlier() }
+                let footer = MenuBox.column(loading ? [note] : [note, retry], gap: 0, centered: true, width: inner).inset(top: 12)
+                tail = [ChatSideRow(id: "earlier-steps", height: footer.size.height) {
+                    let wrapper = UIView()
+                    let child = footer.make()
+                    child.frame = CGRect(x: side, y: 0, width: inner, height: footer.size.height)
+                    wrapper.addSubview(child)
+                    return wrapper
+                }]
+            }
             if !content.steps.isEmpty {
                 gap(22)
                 section("Steps")
@@ -781,14 +834,15 @@ final class DetailsScreen: ChatSidePage {
                 let reasons = content.reasons
                 let scale = ChatSideText.displayScale
                 let hairline = DiagnosticsRowStyle.hairline
-                placeMeasuredRows(before: rows, inputs: Array(ordered.enumerated()), id: { "step-\($0.offset)" }, estimate: 76,
+                placeMeasuredRows(before: rows, inputs: Array(ordered.enumerated()), after: tail,
+                                  id: { Self.stepRowID($0.element) }, estimate: 76,
                                   measurement: .detached { item in
                     let layout = SessionStepRow.Layout(step: item.element, reason: item.element.viewVersion.flatMap { reasons[$0] }, now: instant)
                     let height = layout.height(width: inner, scale: scale) + (item.offset == 0 ? 0 : hairline)
                     return (layout, height)
                 }, draw: { item, measured in
                     let (layout, height) = measured
-                    return ChatSideRow(id: "step-\(item.offset)", height: height) {
+                    return ChatSideRow(id: Self.stepRowID(item.element), height: height) {
                         let wrapper = UIView()
                         let child = SessionStepsCard.row(layout, first: item.offset == 0, last: item.offset == ordered.count - 1)
                         child.frame = CGRect(x: side, y: 0, width: inner, height: height)
@@ -798,8 +852,13 @@ final class DetailsScreen: ChatSidePage {
                 })
                 return
             }
+            rows += tail
         }
         list.replace(with: rows)
+    }
+
+    private static func stepRowID(_ step: CacheStepRow) -> String {
+        "step-\(step.harness.utf8.count):\(step.harness)\(step.stepRef)"
     }
 
     private func updateMoveLayout(width: CGFloat, category: UIContentSizeCategory, scale: CGFloat) {

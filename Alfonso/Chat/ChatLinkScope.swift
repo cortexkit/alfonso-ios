@@ -241,7 +241,8 @@ final class ChatLinkScope {
         }
         guard opens(target) else { return false }
         if let page = webPage(of: target) {
-            links.openWeb(page)
+            // What the person has tapped is a row with the artifact's title.
+            links.openPage(page, words: artifactTitle(for: target) ?? "", source: source)
         } else {
             openDocument(for: target, from: source, asPage: asPage)
         }

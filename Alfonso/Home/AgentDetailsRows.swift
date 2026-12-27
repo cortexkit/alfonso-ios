@@ -268,7 +268,7 @@ extension AgentDetailsRowPreparer {
         switch input.content {
         case .unavailable: return rows
         case .unread:
-            rows.append(message("details-status", input.failed ? AgentDetailsPage.readFailureMessage : "Reading details…",
+            rows.append(message("details-status", input.failed ? AgentDetailsPage.readFailureMessage : String(localized: .Home.detailsReading),
                                 width: w, x: 2, loading: !input.failed))
             return rows
         default: break
@@ -285,7 +285,7 @@ extension AgentDetailsRowPreparer {
         if !body.isEmpty { body[0].before += 14 }
         rows += body
         if input.failed {
-            rows.append(message("stale-details", "Showing the last details read. The latest refresh failed.", width: w, before: 18))
+            rows.append(message("stale-details", String(localized: .Home.detailsOld), width: w, before: 18))
         }
         return rows
     }
@@ -433,7 +433,7 @@ extension AgentDetailsRowPreparer {
             }
             pieces.append(label(chip.text, .chip, ink, textX, 7, textWidth))
             if let count = chip.count { pieces.append(label(count, .tabCount, ink, textX + textWidth + 5, 8, countWidth)) }
-            let access = chip.count.map { "\(chip.text), \($0) running" } ?? chip.text
+            let access = chip.count.map { String(localized: .Home.detailsChipRunning(kind: chip.text, count: $0)) } ?? chip.text
             pieces.append(control(frame, access, chip.action, selected: chip.selected))
             x += w + 8
         }
@@ -444,17 +444,17 @@ extension AgentDetailsRowPreparer {
         let w = input.width
         var result: [Row] = []
         if !asks.open.isEmpty {
-            result.append(heading(.heading("open"), "Open", width: w, count: asks.open.count))
+            result.append(heading(.heading("open"), String(localized: .Home.detailsOpenAsks), width: w, count: asks.open.count))
             for item in asks.open { result.append(openNote(item, input: input, now: now)) }
         }
         if !asks.open.isEmpty || !asks.closed.isEmpty {
-            result.append(heading(.heading("closed"), "Closed", width: w, before: asks.open.isEmpty ? 0 : 22))
+            result.append(heading(.heading("closed"), String(localized: .Home.detailsClosed), width: w, before: asks.open.isEmpty ? 0 : 22))
         }
         if asks.closed.isEmpty {
-            result.append(message("no-asks", "No closed asks yet.", width: w, before: result.isEmpty ? 0 : 10))
+            result.append(message("no-asks", String(localized: .Home.detailsNoAsks), width: w, before: result.isEmpty ? 0 : 10))
         } else {
             result += asks.closed.map { closedAsk($0, input: input, now: now) }
-            if asks.more { result.append(older(.asks, "Show older asks", width: w, loading: asks.loading, before: 18)) }
+            if asks.more { result.append(older(.asks, String(localized: .Home.detailsOlderAsks), width: w, loading: asks.loading, before: 18)) }
         }
         return result
     }
@@ -514,7 +514,7 @@ extension AgentDetailsRowPreparer {
         pieces.append(label(clock.text(at: now), .meta, .faint, 35, y, w - 70))
         pieces.append(symbol("chevron.right", 11, .faint, w - 25, y, 9, h))
         return Row(id: .ask(ask.askId), width: w, bodyHeight: y + h + 16, before: 10, pieces: pieces,
-                   clock: [index: clock], card: .whole, action: .ask(ask.askId), accessibilityHint: "Opens the ask")
+                   clock: [index: clock], card: .whole, action: .ask(ask.askId), accessibilityHint: String(localized: .Home.detailsAskHint))
     }
 }
 
@@ -532,21 +532,21 @@ extension AgentDetailsRowPreparer {
             }, width: w))
         }
         if sections.running.isEmpty && sections.paused.isEmpty && sections.finished.isEmpty {
-            result.append(message("no-work", work.switching ? "Reading \(History.filterName(work.filter).lowercased())…" : "No delegated work yet.",
+            result.append(message("no-work", work.switching ? History.readingLine(work.filter) : String(localized: .Home.detailsNoWork),
                                   width: w, before: result.isEmpty ? 0 : 18, loading: work.switching))
             return result
         }
         let parents = AgentWorkTree.merging(work.entries + (work.running ?? []) + (work.paused ?? []), into: work.parents)
         if !sections.running.isEmpty {
             let tree = AgentWorkTree(sections.running, parents: parents, running: true)
-            result.append(heading(.heading("running"), "Running", width: w, before: result.isEmpty ? 0 : 18, count: sections.running.count))
+            result.append(heading(.heading("running"), String(localized: .Home.detailsRunning), width: w, before: result.isEmpty ? 0 : 18, count: sections.running.count))
             result += tree.rows.map { liveWork($0, section: .running, width: w, owner: input.agent.displayName, now: now,
                                              canOpen: work.transcripts.contains($0.id)) }
         }
         if !sections.paused.isEmpty {
             let tree = AgentWorkTree(sections.paused, parents: parents, paused: true)
             let count = History.pausedCount(counts: work.pausedCounts, loaded: sections.paused, kind: work.filter)
-            result.append(heading(.heading("paused"), "Paused", width: w, before: result.isEmpty ? 0 : 18, count: count))
+            result.append(heading(.heading("paused"), String(localized: .Home.detailsPaused), width: w, before: result.isEmpty ? 0 : 18, count: count))
             result += tree.rows.map { liveWork($0, section: .paused, width: w, owner: input.agent.displayName, now: now,
                                              canOpen: work.transcripts.contains($0.id)) }
         }
@@ -563,7 +563,7 @@ extension AgentDetailsRowPreparer {
                                             divider: dividesNextBranch, before: index == 0 ? 10 : 0))
             }
         }
-        if work.more { result.append(older(.work, "Show older work", width: w, loading: work.loading, before: 18)) }
+        if work.more { result.append(older(.work, String(localized: .Home.detailsOlderWork), width: w, loading: work.loading, before: 18)) }
         return result
     }
 
@@ -589,7 +589,7 @@ extension AgentDetailsRowPreparer {
         var y: CGFloat = 0
         var pieces: [Piece] = []
         if let parent = work.parentCaption {
-            let caption = label("in \(parent)", .meta, .soft, depth, 0, w - depth, lines: 0)
+            let caption = label(String(localized: .Home.workPartOf(parent: parent)), .meta, .soft, depth, 0, w - depth, lines: 0)
             pieces.append(caption)
             y = caption.frame.maxY + 4
         }
@@ -628,7 +628,7 @@ extension AgentDetailsRowPreparer {
         y = max(y, top + 54)
         if canOpen {
             let opening = History.opening(of: entry, running: true)
-            let text = WorkGraphRoute.opens(entry) ? opening.title : "Live transcript"
+            let text = WorkGraphRoute.opens(entry) ? opening.title : String(localized: .Home.workLiveTranscript)
             let h = lineHeight(.selectedTab) + 20
             let x = depth + 16
             let buttonWidth = w - x - 16
@@ -650,7 +650,7 @@ extension AgentDetailsRowPreparer {
                             stroke: active ? .accent : .hairline, strokeAlpha: active ? 0.35 : 1, strokeWidth: 1))
         if let rail = workRail(work.indent, height: y) { pieces.append(rail) }
         return Row(id: .work(work.id, section), width: w, bodyHeight: y, before: 10, pieces: pieces,
-                   clock: [clockIndex + 1: clock], action: .work(entry), accessibilityHint: "Show details")
+                   clock: [clockIndex + 1: clock], action: .work(entry), accessibilityHint: String(localized: .Home.workShowDetails))
     }
 
     private func finishedWork(_ work: AgentWorkTree.Row, width w: CGFloat, now: Date, position: AgentBoardRow.Position,
@@ -689,7 +689,7 @@ extension AgentDetailsRowPreparer {
             let y = (height - h) / 2
             pieces.append(shape(.accent, x, y, scoreWidth, h, radius: h / 2, alpha: 0.13))
             var label = label(score, .tabCount, .accent, x + 8, y + 3, scoreWidth - 16)
-            label.accessibilityLabel = "Score \(score)"
+            label.accessibilityLabel = String(localized: .Home.workScore(score: score))
             pieces.append(label)
         }
         pieces.append(symbol("chevron.right", 11, .faint, w - 24, 0, 10, height))
@@ -706,7 +706,7 @@ extension AgentDetailsRowPreparer {
     func timeline(_ timeline: AgentDetailsInput.Timeline, width w: CGFloat, now: Date) -> [Row] {
         let shown = timeline.entries.compactMap { entry in History.row(for: entry).map { (entry, $0) } }
         guard !shown.isEmpty else {
-            return [message("no-timeline", "Nothing yet. Status posts and board changes appear here as the Fonso makes them.", width: w)]
+            return [message("no-timeline", String(localized: .Home.detailsNoEvents), width: w)]
         }
         let newest = shown.first { if case .status = $0.1 { true } else { false } }?.0.id
         var previous: String?
@@ -745,7 +745,7 @@ extension AgentDetailsRowPreparer {
             if index < shown.count - 1 { parts.append(Piece(frame: box(8, 15, 2, height - 15), content: .line(.hairline, 1))) }
             rows.append(Row(id: .timeline(entry.id), width: w, bodyHeight: height, pieces: parts))
         }
-        if timeline.more { rows.append(older(.timeline, "Show older history", width: w, loading: timeline.loading, before: 4)) }
+        if timeline.more { rows.append(older(.timeline, String(localized: .Home.detailsOlderEvents), width: w, loading: timeline.loading, before: 4)) }
         return rows
     }
 
@@ -755,9 +755,9 @@ extension AgentDetailsRowPreparer {
             Chip(text: filter.title, icon: nil, count: nil, selected: shells.filter == filter, action: .shellFilter(filter))
         }, width: w)]
         if shells.entries.isEmpty {
-            if shells.hasList { rows.append(message("no-shells", "No shells in the last 30 minutes.", width: w, before: 14)) }
-            else if shells.failed { rows.append(message("shells-status", "Shells can't be read right now.", width: w, before: 14)) }
-            else { rows.append(message("shells-status", "Reading shells…", width: w, x: 0, before: 14, loading: true)) }
+            if shells.hasList { rows.append(message("no-shells", String(localized: .Home.shellsEmpty), width: w, before: 14)) }
+            else if shells.failed { rows.append(message("shells-status", String(localized: .Home.shellsUnread), width: w, before: 14)) }
+            else { rows.append(message("shells-status", String(localized: .Home.shellsBeingRead), width: w, x: 0, before: 14, loading: true)) }
             return rows
         }
         for (index, shell) in shells.entries.enumerated() {
@@ -771,18 +771,18 @@ extension AgentDetailsRowPreparer {
             let who: String
             let entry: AgentWorkEntry?
             switch shell.holder.kind {
-            case "agent": (who, entry) = (input.agent.displayName ?? "This Fonso", nil)
+            case "agent": (who, entry) = (input.agent.displayName ?? String(localized: .Home.shellByThisFonso), nil)
             case "worker":
                 entry = ShellsWording.work(for: shell, in: shells.work)
-                who = entry.map { "\(History.kindName($0.kind)) · \(History.title(of: $0))" } ?? "A worker"
-            default: (who, entry) = ("Someone else", nil)
+                who = entry.map { "\(History.kindName($0.kind)) · \(History.title(of: $0))" } ?? String(localized: .Home.shellByWorker)
+            default: (who, entry) = (String(localized: .Home.chatSomeoneElse), nil)
             }
             let link = entry.flatMap { shells.transcripts.contains($0.key) ? $0 : nil }
             let place = ShellsWording.place(shell, computerName: input.scopeComputer ?? input.computer)
             let y = command.frame.maxY + 5
             let meta = metaPair(who, ink: link == nil ? .faint : .accent, place, x: 16, y: y, width: w - 32, firstLimit: w * 0.65)
             var pieces = [title, Piece(frame: box(markX, markY, markWidth, lineHeight(.meta)), content: .shellMark(mark)), command] + meta
-            if let link { pieces.append(control(meta[0].frame, who, .transcript(link), hint: "Opens the worker")) }
+            if let link { pieces.append(control(meta[0].frame, who, .transcript(link), hint: String(localized: .Home.shellWorkerHint))) }
             let height = y + lineHeight(.meta) + 12
             let divided = index + 1 < shells.entries.count
             if divided { pieces.append(Piece(frame: box(16, height, w - 16, hairline), content: .line(.hairline, 1))) }
@@ -792,7 +792,7 @@ extension AgentDetailsRowPreparer {
                             card: position(index, shells.entries.count), radius: 22, action: .shell(shell, who),
                             opacity: shell.hasEnded ? 0.55 : 1))
         }
-        if shells.failed { rows.append(message("shells-failed", "Showing the last shells read. The latest refresh failed.", width: w, before: 14)) }
+        if shells.failed { rows.append(message("shells-failed", String(localized: .Home.shellsStale), width: w, before: 14)) }
         return rows
     }
 }

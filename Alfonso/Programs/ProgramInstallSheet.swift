@@ -291,9 +291,12 @@ private final class LinkedParagraph: UITextView, UITextViewDelegate {
         view.isEditable = false
         view.textDragInteraction?.isEnabled = false
         view.linkTextAttributes = [.foregroundColor: PaperPalette.inkSoft, .underlineStyle: NSUnderlineStyle.single.rawValue]
-        let words = NSMutableAttributedString(string: "\(text) \(terms.name) apply.",
+        let words = NSMutableAttributedString(string: "\(text) \(terms.sentence)",
                                               attributes: [.font: font, .foregroundColor: PaperPalette.inkSoft])
-        words.addAttribute(.link, value: terms.url, range: (words.string as NSString).range(of: terms.name, options: .backwards))
+        let sentence = NSRange(location: words.length - terms.sentence.utf16.count, length: terms.sentence.utf16.count)
+        let name = (words.string as NSString).range(of: terms.name, options: .backwards, range: sentence)
+        // A translation may bend the words inside its sentence. The whole sentence is the link then.
+        words.addAttribute(.link, value: terms.url, range: name.location == NSNotFound ? sentence : name)
         view.attributedText = words
         view.accessibilityCustomActions = [UIAccessibilityCustomAction(name: terms.name) { _ in
             openURL(terms.url)

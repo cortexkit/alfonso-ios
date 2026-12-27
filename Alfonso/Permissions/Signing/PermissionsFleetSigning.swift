@@ -135,7 +135,7 @@ extension PermissionsFleetViewModel {
         let told = shared.computers.filter { !($0.isThis && grant.hold != nil) }
         let counts = told.filter { $0.state == .applied }.map(name)
         return (counts.isEmpty ? nil : grant.isSharedRefusal ? PermissionSigningWords.notAllowed(on: counts)
-                    : "On \(PermissionSigningWords.list(counts))",
+                    : String(localized: .Permissions.connOnComputer(computer: PermissionSigningWords.list(counts))),
                 told.filter { $0.state != .applied }.map { "\(name($0)): \(Self.grantStateLabel($0.state))" })
     }
 }
@@ -149,18 +149,19 @@ extension RecordSigning.Content {
         guard !holders.isEmpty, !holders.contains(nil) else { return .everybody }
         func called(_ name: SignedCard.Named) -> String { name.needsIDBesideName ? "\(name.shown) ‹\(name.id)›" : name.shown }
         var fonsos: [String: String] = [:]
-        var others: Set<String> = []
+        var others: Set<PermissionSigningWords.Who> = []
         for case let holder? in holders {
             switch holder {
             // A refusal for a Fonso always covers its workers, too, so that isn't said.
             case let .fonso(name, _): fonsos[name.id] = called(name)
-            case let .project(name): others.insert("Everybody in \(called(name))")
-            case let .package(name): others.insert(called(name))
-            case .computer, .automation: others.insert("Whoever it’s for")
+            case let .project(name): others.insert(.project(called(name)))
+            case let .package(name): others.insert(.package(called(name)))
+            case .computer, .automation: others.insert(.whoever)
             }
         }
         if others.isEmpty, fonsos.count > 1 { return .fonsos(fonsos.count) }
         if others.isEmpty, let name = fonsos.values.first { return .fonso(name) }
-        return .other(fonsos.isEmpty && others.count == 1 ? others.first ?? "They" : "They")
+        if fonsos.isEmpty, others.count == 1, let one = others.first { return one }
+        return .several
     }
 }

@@ -3,9 +3,9 @@
 A failed tool call as the phone sees it, for both harnesses Thalamus serves, plus two
 calls that look like failures but aren't. CKIOS recorded it from an iOS simulator against
 the production harness module: the Broca files on 2026-10-28 (`thalamus-harness`
-`95d75e70f`, throwaway worker `alfonso:bg_9921ba0f4815a3bb`), the OpenCode head files on
+`95d75e70f`, throwaway worker `alfonso:bg_0000000000000007`), the OpenCode head files on
 2026-10-29 (`4d8ce0fc4`, the Canary Head, harness `opencode`, session
-`ses_e82d035a7ffeFAtBg5sNRs6C7C`).
+`ses_00000000000000000000000002`).
 
 The files are byte-identical to the recording except the user name in absolute paths in
 `04-head-newest-page.json`, `06-broca-exact-ord2.json`, `10-broca-newest-page.json` and
@@ -34,3 +34,5 @@ The files are byte-identical to the recording except the user name in absolute p
   outage text.
 - A tool that runs and reports a problem in its output (a non-zero exit, a missing file)
   has not failed: its output is the answer.
+
+The ids of the chats, workers and questions were replaced here by invented ones of the same length, so these files differ from the recording.

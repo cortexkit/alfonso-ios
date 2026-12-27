@@ -9,10 +9,10 @@ extension AlfonChatViewController {
         return [
             UIKeyCommand(
                 input: "\r", modifierFlags: .command, action: #selector(sendFromKeyboard),
-                discoverabilityTitle: "Send"),
+                discoverabilityTitle: String(localized: .Projects.shareSend)),
             UIKeyCommand(
                 input: "f", modifierFlags: .command, action: #selector(searchFromKeyboard),
-                discoverabilityTitle: "Search chat"),
+                discoverabilityTitle: String(localized: .Projects.chatSearchCommand)),
         ]
     }
 
@@ -146,7 +146,7 @@ extension AlfonChatViewController {
         composerContainer.onStopHint = { [weak self] in self?.showStopHoldHint() }
         composerContainer.onConfirmStop = { [weak self] confirm in
             guard let self, presentedViewController == nil else { return }
-            let sheet = PaperConfirmationController(.init(title: "Stop the reply?", confirmTitle: "Stop"), onConfirm: confirm)
+            let sheet = PaperConfirmationController(.init(title: String(localized: .Projects.chatStopQuestion), confirmTitle: String(localized: .Projects.chatStop)), onConfirm: confirm)
             sheet.present(from: self)
         }
         composerContainer.onRemoveAttachment = { [weak self] attachment in
@@ -270,8 +270,8 @@ extension AlfonChatViewController {
     /// nothing the generic wording does not.
     static func composerPlaceholder(for label: String) -> String {
         let trimmed = label.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, trimmed.count <= 24 else { return "Message" }
-        return "Message \(trimmed)"
+        let fits = !trimmed.isEmpty && trimmed.count <= 24
+        return String(localized: .Projects.writingMessage(name: fits ? trimmed : nil))
     }
 
     var canSend: Bool {
@@ -335,7 +335,7 @@ extension AlfonChatViewController {
     private func showStopHoldHint() {
         guard showsStop else { return }
         stopHoldHintTask?.cancel()
-        stopHoldHint = "Hold to stop"
+        stopHoldHint = String(localized: .Projects.chatHoldToStop)
         updateComposerBanner()
         stopHoldHintTask = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(1500))
@@ -415,7 +415,7 @@ extension AlfonChatViewController {
     }
 
     /// What the field says when this phone can't send to this conversation.
-    static let cannotSendPlaceholder = "Can't send from this phone"
+    static let cannotSendPlaceholder = String(localized: .Projects.chatCannotSend)
 
     func appendQuote(_ text: String) {
         guard !isReadOnly, routeIsActive,

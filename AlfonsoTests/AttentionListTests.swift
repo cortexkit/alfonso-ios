@@ -415,7 +415,8 @@ struct AttentionListTests {
     /// The title has one glass group with Order and a Close X. The Notices
     /// tab hides Order but still allows the reader to close the sheet.
     @Test func theTitleRowPillHoldsTheOrderButtonAndClose() throws {
-        let list = try Self.source("Alfonso/Home/AttentionListView.swift")
+        let list = try UserFacingCopyTests.sourceWithCatalogCopy(
+            at: UserFacingCopyTests.repositoryRoot.appendingPathComponent("Alfonso/Home/AttentionListView.swift"))
         let sheet = try Self.source("Alfonso/Navigation/AttentionSheetController.swift")
         #expect(list.contains("titleGlass.contentView.addSubview(orderButton)"))
         #expect(list.contains("titleGlass.contentView.addSubview(closeButton)"))

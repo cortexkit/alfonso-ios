@@ -10,4 +10,4 @@ Each state was captured in light and dark at 402 × 874 pt on iPhone 17, and at 
 - Form: recommended defaults, choice controls, a custom answer, an unknown kind, and earlier rounds. Choice controls and earlier content are captured after scrolling.
 - Minimum profile fixture: a 2,000-word Markdown body, six photo attachments, and six questions.
 
-Only accessibility JSON is tracked. The original images are under `.cortexkit/internal-docs/uikit-port/ask/before/`.
+Only accessibility JSON is tracked.

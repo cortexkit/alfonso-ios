@@ -27,10 +27,10 @@ enum RoomActionAvailability: Equatable {
     /// authority: an attempt that is genuinely refused still fails at the wire.
     var isPermitted: Bool { self == .unknown || self == .permitted }
 
-    static let postRefusalText = "The computer does not accept room posts from this device."
-    static let signalRefusalText = "The computer does not accept room signals from this device."
-    static let roomPostRefusalText = "You can't post in this room."
-    static let roomSignalRefusalText = "You can't agree in this room."
+    static let postRefusalText = String(localized: .Rooms.roomPostsRefused)
+    static let signalRefusalText = String(localized: .Rooms.roomSignalsRefused)
+    static let roomPostRefusalText = String(localized: .Rooms.roomCantPost)
+    static let roomSignalRefusalText = String(localized: .Rooms.roomCantAgree)
 
     /// The computer's code for a post or signal from a caller who isn't a
     /// member of the room.
@@ -38,8 +38,8 @@ enum RoomActionAvailability: Equatable {
     /// Shown when the computer refuses a post or an Agree for that reason. The
     /// computer's own refusal names the phone's internal identity and the
     /// room's id, which mean nothing to a reader.
-    static let postNotMemberText = "You aren't a member of this room, so your message wasn't sent."
-    static let signalNotMemberText = "You aren't a member of this room, so your agreement wasn't recorded."
+    static let postNotMemberText = String(localized: .Rooms.roomPostNotMember)
+    static let signalNotMemberText = String(localized: .Rooms.roomAgreeNotMember)
 
     /// Why posting is off, shown beside the disabled composer, or nil when
     /// posting works.

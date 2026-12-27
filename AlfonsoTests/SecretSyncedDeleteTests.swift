@@ -370,7 +370,7 @@ struct SecretSyncedDeleteTests {
     private static func expectStatement(
         _ review: SecretsViewModel.DeleteReview, _ facts: Samples.Statement, recorded: Samples.Step, _ name: String
     ) throws {
-        let statement = review.proposal.statement
+        let statement = try #require(review.proposal.ownStatement)
         #expect(try review.proposal.request.statement == Samples.statement(recorded), "\(name)")
         #expect(review.proposal.request.requestID == facts.requestID, "\(name)")
         #expect(statement.requestID == facts.requestID, "\(name)")
@@ -382,9 +382,9 @@ struct SecretSyncedDeleteTests {
     /// The sheet's title and message for a statement, as the approved words
     /// put them.
     private static func expectSheet(_ review: SecretsViewModel.DeleteReview, page: SecretsViewModel, _ name: String) {
-        let title = SecretsScreen.deleteTitle(review.proposal)
-        let message = SecretsScreen.deleteMessage(review.proposal, computer: page.computerLabel)
-        switch review.proposal.statement.syncedItems?.count {
+        let title = SecretsScreen.deleteTitle(review.proposal, place: { page.oneComputer.programPlace($0) })
+        let message = SecretsScreen.deleteMessage(review.proposal, computer: page.computerLabel, place: { page.oneComputer.programPlace($0) })
+        switch review.proposal.ownStatement?.syncedItems?.count {
         case nil:
             #expect(title == "Delete team-key?", "\(name)")
             #expect(message == "Desk removes it for good, with every grant on it. This phone asks you to verify it’s you.", "\(name)")
@@ -503,7 +503,7 @@ struct SecretSyncedDeleteTests {
         let page = rig.page
         let entry = try #require(page.entries.first)
         func title() -> String {
-            SecretListCards.deleteTitle("team-key", checking: page.checkingDelete, deleting: page.deleting)
+            SecretListCards.deleteTitle(.own("team-key"), checking: page.checkingDelete, deleting: page.deleting)
         }
         #expect(title() == "Delete team-key")
 
@@ -511,10 +511,10 @@ struct SecretSyncedDeleteTests {
         await rig.vault.hold(.secretDelete, on: asking)
         let request = Task { await page.reviewDelete(entry, on: page.session) }
         await asking.waitUntilEntered()
-        #expect(page.checkingDelete == "team-key")
+        #expect(page.checkingDelete == .own("team-key"))
         #expect(page.deleting == nil)
         #expect(title() == "Checking…")
-        #expect(SecretListCards.deleteTitle("other-key", checking: page.checkingDelete, deleting: page.deleting) == "Delete other-key")
+        #expect(SecretListCards.deleteTitle(.own("other-key"), checking: page.checkingDelete, deleting: page.deleting) == "Delete other-key")
         await asking.release()
         let review = try #require(await request.value)
         #expect(page.checkingDelete == nil)
@@ -524,7 +524,7 @@ struct SecretSyncedDeleteTests {
         await rig.vault.hold(.secretDelete, on: sending)
         let confirm = Task { await page.confirmDelete(review) }
         await sending.waitUntilEntered()
-        #expect(page.deleting == "team-key")
+        #expect(page.deleting == .own("team-key"))
         #expect(title() == "Deleting…")
         await sending.release()
         await confirm.value

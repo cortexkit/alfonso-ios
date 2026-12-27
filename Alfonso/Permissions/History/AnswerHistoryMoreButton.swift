@@ -22,7 +22,7 @@ final class AnswerHistoryMoreButton: UIButton {
             pointSize: 17, weight: .semibold, scale: .small))
         configuration = style
         showsMenuAsPrimaryAction = true
-        accessibilityLabel = "More"
+        accessibilityLabel = String(localized: .Permissions.answersMore)
         isHidden = true
     }
 
@@ -33,7 +33,7 @@ final class AnswerHistoryMoreButton: UIButton {
         let names = history.names
         return history.computers.filter { history.deletable.contains($0.id) }.map { computer in
             Computer(id: computer.id, title: history.computers.count > 1
-                ? "Delete history on \(names.computer(computer.id))…" : "Delete history…")
+                ? String(localized: .Permissions.answersDeleteMenuOn(computer: names.computer(computer.id))) : String(localized: .Permissions.answersDeleteMenu))
         }
     }
 

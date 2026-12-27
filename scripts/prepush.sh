@@ -231,6 +231,10 @@ scripts/check-dependency-state.sh
 python3 scripts/check-path-deps.py
 python3 scripts/check-sample-pins.py
 python3 scripts/check-fail-closed.py
+python3 scripts/check-nested-macros.py
+
+echo '==> string catalogs'
+python3 scripts/words.py check
 
 echo '==> license list matches the pinned packages'
 scripts/licenses.sh pins

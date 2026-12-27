@@ -203,7 +203,7 @@ struct AskNotesTests {
         // An answer whose reply was lost may be recorded, so only today's
         // words about it stand on the page.
         #expect(notes(engine).phase == (failure == .replyLost ? .waiting : .answerMissing))
-        #expect(notes(engine).sendTitle("Send answer") == "Send answer")
+        #expect(notes(engine).sendTitle(multiple: false) == "Send answer")
         #expect(engine.status(for: HarbourWalk.ask).message != nil, "today's explanation is gone")
 
         await computer.fail(.askPersistAnswer, nil)

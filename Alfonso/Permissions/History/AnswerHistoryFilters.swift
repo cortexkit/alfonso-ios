@@ -9,10 +9,10 @@ final class AnswerHistoryFilters: UIView {
         var fonsoID: String?
         var fonsos: [AnswerHistoryModel.Fonso] = []
 
-        static let allFonsos = "All Fonsos"
+        static let allFonsos = String(localized: .Permissions.answersAllFonsos)
         /// What the page starts with, which asks for the person's own answers.
         var isStart: Bool { answerer == .person && fonsoID == nil }
-        var fonsoTitle: String { fonsoID.map { id in fonsos.first { $0.id == id }?.name ?? "Unknown Fonso" } ?? Self.allFonsos }
+        var fonsoTitle: String { fonsoID.map { id in fonsos.first { $0.id == id }?.name ?? String(localized: .Permissions.permUnknownFonso) } ?? Self.allFonsos }
     }
 
     /// The space above and below a menu that still takes its tap.
@@ -30,7 +30,7 @@ final class AnswerHistoryFilters: UIView {
         super.init(frame: .zero)
         addSubview(answeredBy)
         addSubview(fonso)
-        answeredBy.accessibilityLabel = "Answered by"
+        answeredBy.accessibilityLabel = String(localized: .Permissions.answersAnsweredBy)
         fonso.accessibilityLabel = "Fonso"
         accessibilityElements = [answeredBy, fonso]
     }
@@ -51,7 +51,7 @@ final class AnswerHistoryFilters: UIView {
             answeredBy.accessibilityValue = choice.answerer.title
             fonso.accessibilityValue = choice.fonsoTitle
         }
-        let first = answeredBy.configure(caption: "Answered by", value: choice.answerer.title, width: width, category: category)
+        let first = answeredBy.configure(caption: String(localized: .Permissions.answersAnsweredBy), value: choice.answerer.title, width: width, category: category)
         let second = fonso.configure(caption: nil, value: choice.fonsoTitle, width: width, category: category)
         let stacked = first.width + 8 + second.width > width
         frames = [CGRect(origin: CGPoint(x: 0, y: Self.touch), size: first),

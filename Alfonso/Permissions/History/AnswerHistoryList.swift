@@ -27,9 +27,9 @@ struct AnswerHistoryList: Equatable {
         var rows: [Row]
     }
 
-    static let reading = "Reading history…"
-    static let empty = "Nothing here yet. When you answer a request, it appears here."
-    static let emptyFiltered = "Nothing here with this filter."
+    static let reading = String(localized: .Permissions.answersReading)
+    static let empty = String(localized: .Permissions.answersEmpty)
+    static let emptyFiltered = String(localized: .Permissions.answersEmptyFiltered)
 
     var days: [Day] = []
     var absences: [String] = []

@@ -331,8 +331,8 @@ final class RoomPostOutbox {
             } else if classified.kind == .uncertain {
                 // Prefrontal returns the original receipt for the same sendId without adding another post.
                 // See “Retry keys” in AlfonsoTests/Fixtures/rooms-operator-v1/README.md.
-                problem = SendProblem(kind: .waiting, title: "Connection dropped",
-                    explanation: "The connection dropped while this post was sending. Your phone keeps trying, and the post won't appear twice.",
+                problem = SendProblem(kind: .waiting, title: String(localized: .Rooms.postDropped),
+                    explanation: String(localized: .Rooms.postDroppedRoom),
                     detail: classified.detail, since: date)
             } else {
                 problem = classified
@@ -359,7 +359,7 @@ final class RoomPostOutbox {
 
     static func refusal(_ code: String?, at date: Date, computerName: String?, reply: Bool = false) -> SendProblem {
         SendProblem(kind: .refused, title: SharedRoomWording.refusedPost,
-            explanation: SharedRoomWording.reason(code, for: .post(reply: reply), computer: computerName ?? "the computer"),
+            explanation: SharedRoomWording.reason(code, for: .post(reply: reply), computer: computerName),
             detail: code, since: date)
     }
 

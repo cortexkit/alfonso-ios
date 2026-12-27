@@ -360,10 +360,10 @@ private extension AgentBoardRowPreparer {
         var rows = [header(input, now: now)]
         if let notes = input.needsYou, !notes.isEmpty || !input.agent.unavailableGroups.contains("asks") {
             let count = notes.count(where: \.countsAsWaiting)
-            rows.append(heading("needs-you", "NEEDS YOU", count: "\(count)", ink: .amber, width: w, before: 26))
+            rows.append(heading("needs-you", String(localized: .Home.boardHeadingNeedsYou), count: "\(count)", ink: .amber, width: w, before: 26))
             for item in notes.prefix(input.allNotes ? notes.count : 3) { rows.append(note(item, input, now: now)) }
             if notes.count > 3 {
-                rows.append(message("notes-more", input.allNotes ? "Show fewer" : "\(notes.count - 3) more",
+                rows.append(message("notes-more", input.allNotes ? String(localized: .Home.boardShowFewer) : String(localized: .Home.boardShowMore(count: notes.count - 3)),
                                     width: w, before: 10, ink: .amber, action: .notes))
             }
         }
@@ -374,12 +374,11 @@ private extension AgentBoardRowPreparer {
         }
         if let board = input.board {
             if tabs.count == 1 {
-                rows.append(heading("board", "BOARD", count: lanes.isEmpty ? nil : "\(lanes.count)", width: w, before: 26))
+                rows.append(heading("board", String(localized: .Home.boardHeading), count: lanes.isEmpty ? nil : "\(lanes.count)", width: w, before: 26))
             }
             if lanes.isEmpty {
                 // The desktop's words for an empty board.
-                let name = input.agent.displayName ?? "this Fonso"
-                rows.append(message("no-lanes", "No lanes yet. Each piece of work \(name) takes on shows here as a lane.",
+                rows.append(message("no-lanes", String(localized: .Home.boardEmpty(name: input.agent.displayName)),
                                     width: w, before: tabs.count > 1 ? 26 : 12))
             } else {
                 let current = lanes.filter { BoardLanePresentation.laterDate($0, now: now, parked: parked) == nil }
@@ -392,18 +391,18 @@ private extension AgentBoardRowPreparer {
                     gap = 10
                 }
                 if !later.isEmpty {
-                    let title = plain("Later", .title, .normal, 16, 16, 39)
+                    let title = plain(String(localized: .Home.boardLater), .title, .normal, 16, 16, 39)
                     let count = plain("\(later.count)", .meta, .faint, 63, 19, 80)
                     let arrow = Piece(frame: box(w - 28, 19, 12, 12), content: .symbol(
                         input.later ? "chevron.up" : "chevron.down", 11, .faint, bold: true))
                     rows.append(Row(id: .later, width: w, bodyHeight: title.frame.maxY + (input.later ? 16 : 0),
                                     before: gap, pieces: [title, count, arrow], card: input.later ? .whole : .first,
-                                    action: .later, accessibility: "Later, \(later.count), \(input.later ? "Expanded" : "Collapsed")"))
+                                    action: .later, accessibility: input.later ? String(localized: .Home.boardLaterOpen(count: later.count)) : String(localized: .Home.boardLaterFolded(count: later.count))))
                     for (index, entry) in later.enumerated() {
                         if input.later {
                             rows += laneRows(entry.0, input, now: now, later: true, before: 10)
                         } else {
-                            let text = "\(entry.0.title) · next: \(BoardLanePresentation.laterDateLabel(entry.1, now: now))"
+                            let text = String(localized: .Home.boardLaneNext(title: entry.0.title, day: BoardLanePresentation.laterDateLabel(entry.1, now: now)))
                             let preview = plain(text, .meta, .soft, 16, 10, w - 32)
                             let last = index == later.count - 1
                             rows.append(Row(id: .laterPreview(entry.0.id), width: w,
@@ -421,10 +420,10 @@ private extension AgentBoardRowPreparer {
             rows += boardNotices(board, input)
         } else if input.hasBoard {
             rows.append(input.boardFailed
-                ? message("failed-board", "The board could not be read yet.", width: w, before: 26)
-                : progress("reading-board", "Reading the board…", width: w, before: 26))
+                ? message("failed-board", String(localized: .Home.boardUnreadable), width: w, before: 26)
+                : progress("reading-board", String(localized: .Home.boardReading), width: w, before: 26))
         } else {
-            rows.append(message("missing-board", "This Fonso has no board.", width: w, before: 26))
+            rows.append(message("missing-board", String(localized: .Home.boardNone), width: w, before: 26))
         }
         return rows
     }
@@ -435,7 +434,7 @@ private extension AgentBoardRowPreparer {
             rows.append(message("degraded-board", line, width: input.width, before: 12))
         }
         if input.boardFailed {
-            rows.append(message("stale-board", "Showing the last board read. The latest refresh failed.", width: input.width, before: 12))
+            rows.append(message("stale-board", String(localized: .Home.boardOld), width: input.width, before: 12))
         }
         return rows
     }
@@ -458,7 +457,7 @@ private extension AgentBoardRowPreparer {
                 y = meta.frame.maxY + 3
             }
             if waits.count > 2 {
-                let more = plain("and \(waits.count - 2) more", .meta, .soft, 114, y, w - 130)
+                let more = plain(String(localized: .Home.boardMoreWaits(count: waits.count - 2)), .meta, .soft, 114, y, w - 130)
                 body.append(more)
                 y = more.frame.maxY
             } else { y -= 3 }
@@ -487,11 +486,10 @@ private extension AgentBoardRowPreparer {
         y = line.frame.maxY
         if let mark {
             let kind: AgentQuiet.Kind = quiet.sleep != nil ? .sleep : .doNotDisturb
-            let name = input.agent.displayName ?? "This Fonso"
-            if let text = AgentQuietWords.detail(kind, state: quiet[kind], name: name, onPage: true) {
+            if let text = AgentQuietWords.detail(kind, state: quiet[kind], name: input.agent.displayName, onPage: true) {
                 y += 5
                 let font: Font = .harnessMove(size: 12, strong: false, category: input.textSize)
-                let action = quiet[kind]?.canEnd == true ? (kind == .sleep ? "Wake" : "Turn off") : nil
+                let action = quiet[kind]?.canEnd == true ? (kind == .sleep ? String(localized: .Home.quietWake) : String(localized: .Home.quietTurnOff)) : nil
                 let buttonWidth = action.map { max(44, ceil(natural($0, font)) + 8) } ?? 0
                 let labelWidth = max(1, w - 119 - buttonWidth)
                 let label = plain(text, font, .soft, 119, y, min(labelWidth, ceil(natural(text, font)) + 1), lines: 0)
@@ -582,7 +580,7 @@ private extension AgentBoardRowPreparer {
             if marked { pieces.append(Piece(frame: box(start + nameWidth + countWidth + 5, 18, 6, 6), content: .capsule(.amber))) }
             pill.action = .tab(tab)
             pill.accessibilityLabel = AgentPageButtonStyle.label(tab.title, count: count.isEmpty ? nil : count,
-                                                               mark: marked ? "new replies" : nil)
+                                                               mark: marked ? String(localized: .Home.artifactsTabNew) : nil)
             pieces.append(pill)
         }
         return Row(id: .tabs, width: w, bodyHeight: 43, before: 26, pieces: pieces)
@@ -647,11 +645,11 @@ private extension AgentBoardRowPreparer {
             }
             x += 6
             if waits {
-                let width = natural("Your answer", .meta) + 1
-                pieces.append(plain("Your answer", .meta, .amber, x, y, width))
+                let width = natural(String(localized: .Home.itemYourAnswer), .meta) + 1
+                pieces.append(plain(String(localized: .Home.itemYourAnswer), .meta, .amber, x, y, width))
                 x += width + 10
             }
-            if overdue > 0 { pieces.append(plain("\(overdue) overdue", .meta, .brick, x, y, w - x - 16)) }
+            if overdue > 0 { pieces.append(plain(String(localized: .Home.laneOverdue(count: overdue)), .meta, .brick, x, y, w - x - 16)) }
             // Reserve the metadata line even at the instant a deadline elapses.
             y += max(9, textHeight("", .meta, w, 1))
         }
@@ -666,7 +664,7 @@ private extension AgentBoardRowPreparer {
             let finished = lane.items.filter { BoardLanePresentation.state(of: $0) == .done }
             let showFinished = input.finished.contains(lane.id)
             if !finished.isEmpty {
-                let label = plain(showFinished ? "Hide finished" : "\(finished.count) finished", .meta, .soft, 42, 0, w - 58)
+                let label = plain(showFinished ? String(localized: .Home.boardHideFinished) : String(localized: .Home.boardFinished(count: String(finished.count))), .meta, .soft, 42, 0, w - 58)
                 let height = label.frame.height + 10
                 items.append(Row(id: .finished(lane.id), width: w, bodyHeight: height,
                                  pieces: threadBead(.done, last: active.isEmpty && !showFinished, height: height) + [label],
@@ -683,7 +681,7 @@ private extension AgentBoardRowPreparer {
             }
             let workers = lane.attached?.filter { $0.terminal != true }.count ?? 0
             if workers > 0 {
-                let text = workers == 1 ? "1 worker on this thread" : "\(workers) workers on this thread"
+                let text = String(localized: .Home.boardWorkersOnLane(count: workers))
                 let label = plain(text, .meta, .faint, 41, 12, w - 57)
                 items.append(Row(id: .workers(lane.id), width: w, bodyHeight: label.frame.maxY,
                                  pieces: [Piece(frame: box(16, 12, 19, label.frame.height), content: .symbol("person.2", 12, .faint)), label], card: .middle))
@@ -745,7 +743,7 @@ private extension AgentBoardRowPreparer {
     func itemMeta(_ meta: AgentPagePresentation.ItemMeta, y: CGFloat, width: CGFloat) -> [Piece] {
         switch meta {
         case let .yourAnswer(askID, waited):
-            let text = "Your answer" + (waited.map { " · \($0)" } ?? "")
+            let text = String(localized: .Home.itemYourAnswer) + (waited.map { " · \($0)" } ?? "")
             let w = min(width - 58, natural(text, .meta) + (askID == nil ? 20 : 33))
             let label = plain(text, .meta, .amber, 51, y + 4, w - (askID == nil ? 18 : 31))
             var pill = Piece(frame: box(42, y, w, label.frame.height + 8), content: .capsule(.wash))
@@ -757,7 +755,7 @@ private extension AgentBoardRowPreparer {
         case let .waitingOn(label, id, waited):
             let icon = Piece(frame: box(42, y, 18, 18), content: id.map(Piece.Content.face)
                              ?? .symbol(label == "CI" ? "gearshape" : "hourglass", 10, .soft))
-            let text = "Waiting on \(label)" + (waited.map { " · \($0)" } ?? "")
+            let text = AgentPagePresentation.waitingLine(label) + (waited.map { " · \($0)" } ?? "")
             return [icon, plain(text, .meta, .soft, 65, y + 1, width - 81)]
         case let .waitEnded(label, ago):
             return [Piece(frame: box(42, y + 2, 10, 10), content: .symbol("checkmark", 9, .faint, bold: true)),
@@ -790,10 +788,10 @@ private extension AgentBoardRowPreparer {
             let mark = input.parkedWaitAsks[id]
             var arrow = plain("↳", .meta, .soft, 65, y + 4, 17)
             arrow.isDecorative = true
-            return [arrow] + answerPill(id, mark?.title(now: now) ?? "Your answer · \(age)", isParked: mark != nil,
+            return [arrow] + answerPill(id, mark?.title(now: now) ?? String(localized: .Home.itemYourAnswerSince(age: age)), isParked: mark != nil,
                                         x: x, y: y, width: input.width)
         case let .peer(id):
-            let name = input.names[id] ?? "another Fonso"
+            let name = input.names[id] ?? String(localized: .Home.anotherFonso)
             var arrow = plain("↳", .meta, .soft, 65, y + 1, 17)
             arrow.isDecorative = true
             return [arrow,
@@ -807,10 +805,10 @@ private extension AgentBoardRowPreparer {
         var rows: [Row] = []
         if input.newReplies.isEmpty && input.recent.isEmpty {
             rows.append(input.artifactPhase == .read
-                ? message("no-artifacts", "No artifacts yet. Files under review with this Fonso, and what it makes, show here.", width: w, before: 26)
-                : progress("reading-artifacts", "Reading artifacts…", width: w, before: 26))
+                ? message("no-artifacts", String(localized: .Home.artifactsNone), width: w, before: 26)
+                : progress("reading-artifacts", String(localized: .Home.artifactsReading), width: w, before: 26))
         } else {
-            for (id, title, entries) in [("new-replies", "NEW REPLIES", input.newReplies), ("recent", "RECENT", input.recent)] where !entries.isEmpty {
+            for (id, title, entries) in [("new-replies", String(localized: .Home.artifactsHeadingNew), input.newReplies), ("recent", String(localized: .Home.artifactsHeadingRecent), input.recent)] where !entries.isEmpty {
                 if !input.newReplies.isEmpty {
                     rows.append(heading(id, title, width: w, before: rows.isEmpty ? 26 : 18))
                 }
@@ -836,7 +834,7 @@ private extension AgentBoardRowPreparer {
             rows.append(message("artifact-problem", problem, width: w, before: 18))
         }
         if input.moreArtifacts {
-            let label = plain("Show older artifacts", .medium, .soft, 0, 10, w, alignment: .center)
+            let label = plain(String(localized: .Home.artifactsOlder), .medium, .soft, 0, 10, w, alignment: .center)
             var pieces = [label]
             if input.loadingArtifacts {
                 pieces.append(Piece(frame: box(w / 2 - 91, 9, 20, 20), content: .spinner))
@@ -845,7 +843,7 @@ private extension AgentBoardRowPreparer {
                             before: 18, pieces: pieces, action: input.loadingArtifacts ? nil : .olderArtifacts))
         }
         if input.artifactFailed && (!input.newReplies.isEmpty || !input.recent.isEmpty) {
-            rows.append(message("stale-artifacts", "Showing the last artifacts read. The latest refresh failed.", width: w, before: 18))
+            rows.append(message("stale-artifacts", String(localized: .Home.artifactsOld), width: w, before: 18))
         }
         return rows
     }

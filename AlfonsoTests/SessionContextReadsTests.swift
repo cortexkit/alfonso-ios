@@ -31,6 +31,11 @@ final class MagicContextFakeClient: ManagementClient, @unchecked Sendable {
         calls.filter { $0.method == operation.rawValue }
     }
 
+    func isOperationAvailable(_ method: String) async -> Bool {
+        guard method == FedOperation.usageStepsContext.rawValue else { return true }
+        return lock.withLock { scripts[method] != nil }
+    }
+
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         let answer: Answer? = lock.withLock {
             recorded.append(Call(method: method, params: params))

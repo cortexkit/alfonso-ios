@@ -27,6 +27,10 @@ struct SecretStatementSecret: Equatable, Sendable {
 ///
 /// The key set is closed, as the contract defines it: an unknown or missing
 /// key means a statement this build cannot vouch for, so it is refused.
+///
+/// `v3` deletes a password saved on another computer and has a type of its own
+/// (`SecretElsewhereDeleteStatement`). It answers a different request, so it
+/// is refused here, and `v1` and `v2` are refused there.
 struct SecretDeleteStatement: Equatable, Sendable {
     static let tag = "ck-secret-delete-statement/v1"
     /// The version a vault draws up for a name it syncs to every computer.
@@ -72,15 +76,25 @@ struct SecretDeleteStatement: Equatable, Sendable {
         syncedItems = synced ? try Self.items(root) : nil
     }
 
-    /// A `v2` statement's `items`, after checking its `all_computers` is the
-    /// JSON literal `true`.
-    private static func items(_ root: [String: Any]) throws(SecretReplyFault) -> [Item] {
+    /// The `items` of a `v2` or `v3` statement, after checking its
+    /// `all_computers` is the JSON literal `true`.
+    fileprivate static func items(_ root: [String: Any]) throws(SecretReplyFault) -> [Item] {
         try SecretStatementReader.requireTrue(root, "all_computers")
-        guard let values = root["items"] as? [Any], !values.isEmpty else { throw .malformed("items") }
-        var items: [Item] = []
+        return try Item.list(root["items"], keys: ["item_id", "version"])
+    }
+}
+
+extension SecretDeleteStatement.Item {
+    /// Reads a list of synced versions: at least one, and no item twice. With
+    /// `keys`, each has exactly those members, as in a statement. A
+    /// `secret.list` reply says more about each version, so it is read
+    /// without them.
+    static func list(_ value: Any?, keys: Set<String>? = nil) throws(SecretReplyFault) -> [Self] {
+        guard let values = value as? [Any], !values.isEmpty else { throw .malformed("items") }
+        var items: [Self] = []
         for value in values {
             guard let object = value as? [String: Any] else { throw .malformed("items") }
-            try SecretStatementReader.requireKeys(object, ["item_id", "version"], field: "items")
+            if let keys { try SecretStatementReader.requireKeys(object, keys, field: "items") }
             guard let itemID = object["item_id"] as? String,
                   itemID.utf8.count == 32, itemID.utf8.allSatisfy(SecretRules.isLowercaseHex),
                   // Each sync item is reviewed at one version, so an item
@@ -89,9 +103,52 @@ struct SecretDeleteStatement: Equatable, Sendable {
             else { throw .malformed("items") }
             let version = try SecretStatementReader.integer(object, "version")
             guard version >= 1 else { throw .malformed("items") }
-            items.append(Item(itemID: itemID, version: version))
+            items.append(Self(itemID: itemID, version: version))
         }
         return items
+    }
+}
+
+/// The delete statement for a password saved on another computer
+/// (`secret.delete {name, computer, items}`), read back from its bytes as
+/// strictly as `SecretDeleteStatement`.
+///
+/// The vault that lists the password draws it up. That vault has no record of
+/// the password beyond its synced versions, so `secret` names the other
+/// computer and no incarnation. `all_computers` must be `true`: the named
+/// versions are removed wherever they are synced to.
+struct SecretElsewhereDeleteStatement: Equatable, Sendable {
+    static let tag = "ck-secret-delete-statement/v3"
+
+    let requestID: String
+    /// The vault that drew the statement up, never the password's computer.
+    let memberID: String
+    /// The password, with the versions in the statement's own order. The vault
+    /// writes them in the ascending order of their ids.
+    let password: SecretPasswordElsewhere
+    let requestExpiresAtMillis: Int64
+
+    init(bytes: Data) throws(SecretReplyFault) {
+        let root = try SecretStatementReader.object(bytes)
+        guard SecretCanonicalJSON.encode(root) == bytes else { throw .malformed("statement") }
+        guard let version = root["v"] else { throw .missing("v") }
+        guard version as? String == Self.tag else { throw .malformed("v") }
+        try SecretStatementReader.requireKeys(root, [
+            "v", "request_id", "member_id", "secret", "request_expires_at_ms", "items", "all_computers",
+        ])
+        requestID = try SecretStatementReader.ulid(root, "request_id")
+        memberID = try SecretStatementReader.memberID(root)
+        requestExpiresAtMillis = try SecretStatementReader.integer(root, "request_expires_at_ms")
+        guard let secret = root["secret"] as? [String: Any] else { throw .malformed("secret") }
+        try SecretStatementReader.requireKeys(secret, ["kind", "name", "computer"], field: "secret")
+        // The name's grammar is checked here, too: a name with a character that
+        // can't be seen would look like another password's.
+        guard secret["kind"] as? String == SecretModule.Kind.localProgram.rawValue,
+              let name = secret["name"] as? String, (try? SecretRules.validateName(name)) != nil
+        else { throw .malformed("secret") }
+        password = SecretPasswordElsewhere(
+            memberID: try SecretStatementReader.memberID(secret, "computer"), name: name,
+            items: try SecretDeleteStatement.items(root))
     }
 }
 

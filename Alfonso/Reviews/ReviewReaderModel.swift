@@ -275,13 +275,13 @@ final class ReviewReaderModel {
     func issue(for item: ReviewDraftIssue.Item) -> String? {
         guard let itemIssue, itemIssue.item == item else { return nil }
         switch item {
-        case .state: return "This mark can't be sent."
-        case .reply where itemIssue.refusal == .noteNotFound: return "This note was removed, so the reply can't be sent."
+        case .state: return String(localized: .Reviews.noteMarkUnknown)
+        case .reply where itemIssue.refusal == .noteNotFound: return String(localized: .Reviews.noteRemoved)
         default: return Self.sentence(for: itemIssue.refusal, computerName: computerName)
         }
     }
 
-    static let markedRefusalSentence = "Not sent. Fix or remove the marked item, then send again."
+    static let markedRefusalSentence = String(localized: .Reviews.notesFixMarked)
 
     /// Sent notes and drafts on `file`: those whose passage is found, in the
     /// order of their passages, then the rest in the order they were written.
@@ -390,7 +390,7 @@ final class ReviewReaderModel {
 
     /// What the reader says in place of notes on an attachment prefrontal takes
     /// none on.
-    static let declinedSentence = "Only text documents take notes, so this attachment doesn't."
+    static let declinedSentence = String(localized: .Reviews.notesOnlyText)
 
     /// Whether `refusal` means the document takes no notes at all, so none
     /// are offered rather than a retry. Only an attachment is refused that
@@ -522,7 +522,7 @@ final class ReviewReaderModel {
             apply(try await outbox.send(key, target: destination, leavingEmptyNotes: leavingEmptyNotes))
         } catch {
             reloadDrafts()
-            actionProblem = "The notes couldn't be prepared to send."
+            actionProblem = String(localized: .Reviews.notesNotPrepared)
         }
     }
 
@@ -634,7 +634,7 @@ final class ReviewReaderModel {
             reloadDrafts()
             return true
         } catch {
-            actionProblem = "This note isn't saved yet. Keep the sheet open and try again."
+            actionProblem = String(localized: .Reviews.notesNotSavedYet)
             return false
         }
     }
@@ -643,32 +643,31 @@ final class ReviewReaderModel {
 
     static func sentence(for error: any Error, computerName: String? = nil) -> String {
         if let refused = error as? ReviewCallRefused { return sentence(for: refused.refusal, computerName: computerName) }
-        if error is UndispatchedCallError { return "\(computerName ?? "The computer") isn't answering." }
-        if error as? ReviewCheckError == .tooManyReviews { return "This attachment has too many reviews to look through." }
-        return "The connection dropped. Try again."
+        if error is UndispatchedCallError { return String(localized: .Reviews.versionNoAnswer(computer: computerName)) }
+        if error as? ReviewCheckError == .tooManyReviews { return String(localized: .Reviews.reviewTooMany) }
+        return String(localized: .Reviews.notesDropped)
     }
 
     static func sentence(for refusal: ReviewRefusal?, computerName: String? = nil) -> String {
         switch refusal {
-        case .reviewNotFound?: "\(computerName ?? "The computer") doesn't have this review anymore."
-        case .noteNotFound?: "\(computerName ?? "The computer") doesn't have this note anymore."
-        case .notParty?: "This Fonso isn't part of the review."
-        case .operatorRouteRequired?: "Only a paired phone can send notes."
-        case .fileUnreadable?: "\(computerName ?? "The computer") couldn't read the file."
-        case .ambiguousAttachmentAsk?: "\(computerName ?? "The computer") couldn't tell which question these notes are about, so it saved nothing."
-        case .attachmentDigestMismatch?: "The attachment changed since it was opened. Close it and open it again."
+        case .reviewNotFound?: String(localized: .Reviews.reviewNotThere(computer: computerName))
+        case .noteNotFound?: String(localized: .Reviews.noteGone(computer: computerName))
+        case .notParty?: String(localized: .Reviews.noteNotParty)
+        case .operatorRouteRequired?: String(localized: .Reviews.notesOnlyPaired)
+        case .fileUnreadable?: String(localized: .Reviews.noteFileUnread(computer: computerName))
+        case .ambiguousAttachmentAsk?: String(localized: .Reviews.noteWhichQuestion(computer: computerName))
+        case .attachmentDigestMismatch?: String(localized: .Reviews.noteAttachmentChanged)
         case let .tooLarge(field, _)?:
-            field.map { "The \(Self.fieldName($0)) is too long to send." } ?? "The notes are too long to send."
-        default: "\(computerName ?? "The computer") refused the notes."
+            field.map { Self.tooLong($0) } ?? String(localized: .Reviews.notesTooLong)
+        default: String(localized: .Reviews.notesRefused(computer: computerName))
         }
     }
 
-    private static func fieldName(_ field: String) -> String {
+    private static func tooLong(_ field: String) -> String {
         switch field {
-        case "text": "note"
-        case "replacement": "suggested text"
-        case "exact", "anchor": "quoted passage"
-        default: "note"
+        case "replacement": String(localized: .Reviews.noteSuggestionTooLong)
+        case "exact", "anchor": String(localized: .Reviews.notePassageTooLong)
+        default: String(localized: .Reviews.noteTextTooLong)
         }
     }
 }

@@ -108,9 +108,7 @@ enum PairingCommand {
 
     /// How a person gets a computer's pairing code. Alfonso shows it there; the
     /// command is for a computer without the app.
-    static let instructions = "On the computer you're adding, open Alfonso and choose Computers, then Add a phone. "
-        + "Then scan the code, or copy and paste it here."
-        + "\n\nNo Alfonso app there? Run \(text)"
+    static let instructions = String(localized: .Pairing.scanInstructions(command: text))
 
     /// The command for the screen only. It stays on one line where that fits. At
     /// the largest text sizes it breaks between its words, never inside `--qr`,

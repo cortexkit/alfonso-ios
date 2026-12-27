@@ -61,7 +61,7 @@ final class PairingFlowController: UINavigationController {
         case .approvalWait:
             guard let login = environment.loginModel else { return }
             let screen = JoiningApprovalScreen(login: login, accountRecovery: .gear)
-            screen.navigationItem.title = "Add this phone"
+            screen.navigationItem.title = String(localized: .Pairing.addThisPhone)
             screen.setSceneActive(sceneState == .foregroundActive)
             page = screen
         case .pairComputer:

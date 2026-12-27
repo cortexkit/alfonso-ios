@@ -124,7 +124,7 @@ struct RunnerRefusedTests: AsyncPredicateTestWaits, OutboxTestScheduling {
 
     @Test func everySampleIsPinned() throws {
         let sums = try RunnerRefusedSamples.data("SHA256SUMS")
-        #expect(RunnerRefusedSamples.digest(sums) == "818e5324d2ae023d520fdda42992be0448579d4b708a18b6c22ba77b07fa5eca")
+        #expect(RunnerRefusedSamples.digest(sums) == "27be2819cbaabdf29df5bebe69c289449e428429aee2386b3af3cd52e5ccf03e")
         let lines = String(decoding: sums, as: UTF8.self).split(separator: "\n")
         #expect(lines.count == 21)
         var names: Set<String> = ["README.md", "SHA256SUMS"]

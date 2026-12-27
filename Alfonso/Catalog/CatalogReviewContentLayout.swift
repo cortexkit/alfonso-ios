@@ -10,25 +10,25 @@ extension CatalogReviewContent {
     /// What a flow's card says about its access. New access that the person can allow stands at the top of the review instead.
     func flowUpdateAccess(_ access: CatalogReview.FlowUpdateAccess?) -> [MenuBox] {
         guard let access else {
-            return [warning("We couldn’t check what access changes in this version.", width: layout.inside)]
+            return [warning(String(localized: .Catalog.pkgAccessUnchecked), width: layout.inside)]
         }
         var boxes: [MenuBox] = []
         if access.clearsValues {
-            boxes.append(warning("This flow will erase its saved data the first time it runs after the update.",
+            boxes.append(warning(String(localized: .Catalog.pkgAccessErases),
                                  width: layout.inside))
         }
         if access.wider {
-            boxes.append(layout.words("New access", width: layout.inside, weight: .semibold))
+            boxes.append(layout.words(String(localized: .Catalog.pkgAccessNew), width: layout.inside, weight: .semibold))
             boxes += access.growth.map { growth($0, width: layout.inside) }
         } else {
-            boxes.append(layout.words("No additional access.", width: layout.inside))
+            boxes.append(layout.words(String(localized: .Catalog.pkgAccessNoMore), width: layout.inside))
         }
         return boxes
     }
 
     /// The operation's exact name stands below a sentence that its publisher wrote.
     private func growth(_ change: CatalogReview.FlowUpdateAccess.Growth, width: CGFloat) -> MenuBox {
-        let line = change.line(agentName: agentName) ?? "This flow requests additional access that Alfonso can’t describe."
+        let line = change.line(agentName: agentName) ?? String(localized: .Catalog.pkgGrowsUnknown)
         let words = layout.words(line, width: width)
         guard change.text != nil else { return words }
         let name = MenuBox.text(change.item, PaperText.font(.caption1, category: layout.category, design: .monospaced),
@@ -100,14 +100,14 @@ extension CatalogReviewContent {
     }
 
     /// A small line with the seal of a verified CortexKit version before it.
-    func sealed(_ line: String, width: CGFloat) -> MenuBox {
+    func sealed(_ line: String, spoken: String, width: CGFloat) -> MenuBox {
         let font = PaperText.font(.caption1, category: layout.category)
         let icon = MenuBox.icon("checkmark.seal.fill", size: font.pointSize, color: PaperPalette.inkSoft)
         let text = layout.note(line, width: max(1, width - icon.size.width - 5))
         let y = max(0, (font.lineHeight - icon.size.height) / 2)
         return .positioned([(icon, CGPoint(x: 0, y: y)), (text, CGPoint(x: icon.size.width + 5, y: 0))],
                            width: width, height: max(y + icon.size.height, text.size.height))
-            .combined("\(line), verified first-party version")
+            .combined(spoken)
     }
 
     func warning(_ text: String, width: CGFloat? = nil, details: [String] = []) -> MenuBox {
@@ -189,7 +189,7 @@ extension CatalogReviewContent {
         }
     }
 
-    func access(_ values: [String]) -> [String] { values.isEmpty ? ["Nothing"] : values }
+    func access(_ values: [String]) -> [String] { values.isEmpty ? [String(localized: .Catalog.pkgNothingValue)] : values }
 
     func agentName(_ id: String) -> String {
         guard let index = names.agents.index(forKey: id), names.agents[index].key.utf8.elementsEqual(id.utf8) else { return id }
@@ -198,36 +198,38 @@ extension CatalogReviewContent {
 
     /// The Fonsos that use what the update changes. `showAll` is there while the list stands cut.
     func usageCard(_ usage: CatalogReview.Usage?, showAll: (() -> Void)? = nil) -> MenuBox {
-        guard let usage else { return section("Used by", [layout.note("Usage not reported.", width: layout.inside)]) }
+        guard let usage else { return section(String(localized: .Catalog.pkgUsedBy), [layout.note(String(localized: .Catalog.pkgUsageNotReported), width: layout.inside)]) }
         // One Fonso can use several of the updated packages, and stands here once.
         var seen: Set<Data> = []
         let users = CatalogUserChips.User.agents(usage.entries.map(\.user.id).filter { seen.insert(Data($0.utf8)).inserted }, name: agentName)
         var rows = CatalogUserChips(layout: layout, creature: creature).rows(users, showAll: showAll)
         let missing = usage.total - usage.entries.count
-        if missing > 0 { rows.append(layout.note("\(missing) more \(missing == 1 ? "use isn’t" : "uses aren’t") listed.", width: layout.inside)) }
-        if rows.isEmpty { rows.append(layout.note("No Fonsos", width: layout.inside)) }
-        let title = usage.isPartial || users.isEmpty ? "Used by" : "Used by \(users.count) \(users.count == 1 ? "Fonso" : "Fonsos")"
+        if missing > 0 { rows.append(layout.note(String(localized: .Catalog.pkgUsesUnlisted(count: missing)), width: layout.inside)) }
+        if rows.isEmpty { rows.append(layout.note(String(localized: .Catalog.pkgUsedByNobody), width: layout.inside)) }
+        let title = usage.isPartial || users.isEmpty ? String(localized: .Catalog.pkgUsedBy) : String(localized: .Catalog.pkgUsedByFonsos(count: users.count))
         return section(title, [.column(rows, gap: 8, width: layout.inside)])
     }
 
     func comparison(_ comparison: CatalogReviewCompareReader.Comparison, showAllUsers: (() -> Void)? = nil) -> [MenuBox] {
         var boxes: [MenuBox] = []
         if case .incomplete(let filesArePartial) = comparison.completeness {
-            boxes.append(warning(filesArePartial ? "Comparison incomplete. File changes are partial." : "Comparison incomplete."))
+            boxes.append(warning(filesArePartial ? String(localized: .Catalog.pkgCompareCut) : String(localized: .Catalog.pkgCompareIncomplete)))
         }
         if !comparison.files.isEmpty {
-            boxes.append(heading("File changes"))
+            boxes.append(heading(String(localized: .Catalog.pkgFileChanges)))
             for file in comparison.files {
                 func side(_ value: CatalogReviewCompareReader.FileChange.File?) -> String {
-                    value.map { "\($0.size) bytes\n\($0.sha256)" } ?? "—"
+                    value.map { "\(String(localized: .Catalog.pkgFileSize(size: String($0.size), count: $0.size)))\n\($0.sha256)" } ?? "—"
                 }
                 let change = switch file.kind {
-                case .added: "Added"
-                case .removed: "Removed"
-                case .changed: "Changed"
+                case .added: String(localized: .Catalog.pkgChangeAdded)
+                case .removed: String(localized: .Catalog.pkgChangeRemoved)
+                case .changed: String(localized: .Catalog.pkgChangeChanged)
                 }
                 var rows = [layout.words(file.path, width: layout.inside, weight: .semibold),
-                            fact("Change", change), fact("Before", side(file.oldFile)), fact("After", side(file.newFile))]
+                            fact(String(localized: .Catalog.pkgChangeLabel), change),
+                            fact(String(localized: .Catalog.pkgBefore), side(file.oldFile)),
+                            fact(String(localized: .Catalog.pkgAfter), side(file.newFile))]
                 if let diff = file.textDiff { rows.append(listing(diff)) }
                 boxes.append(layout.group(rows, ruleStart: layout.cardInset))
             }

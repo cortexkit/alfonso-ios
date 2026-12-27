@@ -9,7 +9,7 @@ received yet, and sends that ended without being delivered.
 
 Files `00` to `09` were recorded by the phone team on 2026-10-28 against harness module
 `87d50e616` (placed at 18:46Z), on the Canary Head (harness `opencode`, session
-`ses_e82d035a7ffeFAtBg5sNRs6C7C`). Two sends went in 2 s apart, the second while the
+`ses_00000000000000000000000002`). Two sends went in 2 s apart, the second while the
 first's turn was running, so for a moment both were waiting. File `10` is synthetic and
 explained below. `SHA256SUMS` covers every file except this README.
 
@@ -59,3 +59,5 @@ the runner gave none. The member is an open string: show unknown values as "not 
 | `06-newest-page-while-queued`, `07-details-while-queued` | Both sends listed `queued`. |
 | `08-newest-page-after-delivery`, `09-details-after-delivery` | No `queuedSends`. Both user rows carry their `clientMessageId`. |
 | `10-unsent-entries.synthetic.json` | Synthetic, as a bare notice: two `unsent` entries (`hold_expired`, `not_sent`) and one `queued`. Nothing undelivered happened naturally in the recording, so this file shows the `unsent` shape. A Thalamus test checks that the module's own list function produces exactly this value from the same three sends. |
+
+The ids of the chats, workers and questions were replaced here by invented ones of the same length, so these files differ from the recording.

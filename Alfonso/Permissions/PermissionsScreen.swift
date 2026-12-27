@@ -5,9 +5,15 @@ import UIKit
 /// The holders' page has a second part, the history of answers, once a paired
 /// computer keeps one.
 final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
-    enum Part: String, CaseIterable {
-        case allowedNow = "Allowed now"
-        case history = "History"
+    enum Part: CaseIterable {
+        case allowedNow, history
+
+        var title: String {
+            switch self {
+            case .allowedNow: String(localized: .Permissions.permPartNow)
+            case .history: String(localized: .Permissions.permPartHistory)
+            }
+        }
     }
 
     private let model: PermissionsFleetViewModel
@@ -19,14 +25,14 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
     private var rowTops: [(id: LocatedAnswer.Key, top: CGFloat)] = []
     private var rowWidth: CGFloat = 0
     private var rowCategory = UIContentSizeCategory.unspecified
-    private lazy var parts = PaperTabs(Part.allCases.map(\.rawValue)) { [weak self] in self?.choose(Part.allCases[$0]) }
+    private lazy var parts = PaperTabs(Part.allCases.map(\.title)) { [weak self] in self?.choose(Part.allCases[$0]) }
     private lazy var filters = AnswerHistoryFilters(onAnswerer: { [weak self] answerer in
         self?.askHistory { await $0.choose(answerer) }
     }, onFonso: { [weak self] fonso in
         self?.askHistory { await $0.choose(fonsoID: fonso) }
     })
     private lazy var more = AnswerHistoryMoreButton { [weak self] in self?.confirmDeletion(on: $0) }
-    private let search = PaperSearchRow(prompt: "Search permissions")
+    private let search = PaperSearchRow(prompt: String(localized: .Permissions.permSearch))
     private let checkedLabel = UILabel()
     private var query = ""
     private var snapshot = Snapshot()
@@ -210,6 +216,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
         var nothing: [String] = []
         var confirmable: [PermissionsFleetViewModel.Waiting] = []
         var notices: [String] = []
+        var wentBack: [PermissionsFleetViewModel.WentBack] = []
         var hasParts = false
         var history: AnswerHistoryList?
         var deletable: [AnswerHistoryMoreButton.Computer] = []
@@ -235,6 +242,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
             if let date = model.checkedAt { next.checked = PermissionsPresentation.checked(date, now: now) }
             let coverage = model.coverageLines
             if !coverage.isEmpty { next.coverage = coverage.joined(separator: " ") }
+            next.wentBack = model.wentBack(now: now)
             next.query = query
             let filter = PermissionSearch(query)
             next.entries = sections.compactMap { section in
@@ -244,7 +252,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
                 if case let .project(root, _) = entry.id {
                     entry.projectDetail = root
                     if model.showsComputerNames, let computer = section.grants.first?.computerName {
-                        entry.projectDetail = "\(root) on \(computer)"
+                        entry.projectDetail = String(localized: .Permissions.permProjectOn(project: root, computer: computer))
                     }
                 }
                 if !filter.isEmpty {
@@ -290,7 +298,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
                 next.confirmable = model.waiting(among: grants)
             }
             if next.rows.isEmpty, !next.hasWorkerRows, next.lastRead.isEmpty, !next.loading, !next.waiting {
-                next.nothing = ["No permissions."] + model.computerNotices + model.unreadableModules
+                next.nothing = [String(localized: .Permissions.permNoneHeld)] + model.computerNotices + model.unreadableModules
             }
         }
         snapshot = next
@@ -336,6 +344,9 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
                     container.addSubview(checkedLabel)
                     return container
                 }.retainingView(for: "permissions-checked"))
+            }
+            for note in snapshot.wentBack {
+                result.append(layout.wentBack(note) { [model] in Task { await model.dismissWentBack(on: note.id) } }.inset(bottom: 12))
             }
             search.configure(query: query, category: category)
             result.append(MenuBox(size: CGSize(width: width, height: PaperSearchRow.height(category)), make: { [search] in search })
@@ -392,7 +403,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
     /// yet, so it never pushes rows down.
     private func reading(width: CGFloat, category: UIContentSizeCategory) -> MenuBox {
         .column([.spinner(PaperPalette.inkSoft, category: category),
-                 .text("Reading permissions…", PaperText.font(.footnote, category: category), PaperPalette.inkSoft,
+                 .text(String(localized: .Permissions.permReading), PaperText.font(.footnote, category: category), PaperPalette.inkSoft,
                        width: width, alignment: .center)],
                 gap: 12, centered: true, width: width)
     }
@@ -425,15 +436,15 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
         }
         let projectLinks = projects.isEmpty ? [] : [MenuBox.scrollGroup(links(projects, agents: false),
                                                                        width: layout.width, top: 20, style: .paper)]
-        return group("Fonsos", alfonsos, agents: true)
+        return group(String(localized: .Permissions.permHeadingFonsos), alfonsos, agents: true)
             + projectLinks
-            + group("Other", PermissionSection.Holder.otherHolders.compactMap { other[$0] }, agents: false)
+            + group(String(localized: .Permissions.permHeadingOther), PermissionSection.Holder.otherHolders.compactMap { other[$0] }, agents: false)
     }
 
     private func searchResults(layout: PermissionsLayout) -> [MenuBox] {
         let query = PermissionSearch(query)
         if snapshot.entries.isEmpty, !snapshot.waiting {
-            return [PaperSearchRow.emptyResult("No permissions match “\(snapshot.query)”", width: layout.width,
+            return [PaperSearchRow.emptyResult(String(localized: .Permissions.permNoMatch(query: snapshot.query)), width: layout.width,
                                                category: layout.category).inset(top: 18)]
         }
         var result: [MenuBox] = []
@@ -458,7 +469,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
 
     private func updateBar(section: FleetPermissionSection? = nil) {
         switch route {
-        case .holders: setBar("Permissions")
+        case .holders: setBar(String(localized: .Permissions.permTitle))
         case .holder(let id), .row(let id, _): setBar(section?.title ?? id.listTitle, image: creature(for: id))
         case .workers(let id): setBar(PermissionSourceGroupKind.workersAccess.title, image: creature(for: id))
         }

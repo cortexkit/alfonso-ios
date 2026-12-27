@@ -56,11 +56,11 @@ enum WorkerActivity: Equatable, Sendable {
 
     func word(ownerName: String?) -> String {
         switch self {
-        case .running: "Running"
-        case .paused: "Paused"
-        case .research: "Waiting for research"
-        case .answer: ownerName.map { "Waiting for \($0)" } ?? "Waiting"
-        case .waiting: "Waiting"
+        case .running: String(localized: .Home.detailsRunning)
+        case .paused: String(localized: .Home.detailsPaused)
+        case .research: String(localized: .Home.workWaitsForResearch)
+        case .answer: String(localized: .Home.workWaitsForAnswer(name: ownerName))
+        case .waiting: String(localized: .Home.workWaits)
         }
     }
 

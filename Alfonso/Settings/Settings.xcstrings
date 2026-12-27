@@ -1,0 +1,1146 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "act_allow": {
+      "comment": "Button beside a permission. The phone then asks the person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow"
+          }
+        }
+      }
+    },
+    "app_icon_heading": {
+      "comment": "Small heading in capitals above the choice of app icons.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APP ICON"
+          }
+        }
+      }
+    },
+    "app_permissions_title": {
+      "comment": "Title of a page and the row that opens it: what the person allowed this app on the phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Permissions"
+          }
+        }
+      }
+    },
+    "appearance_heading": {
+      "comment": "Small heading in capitals above the choice between light, dark and automatic.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APPEARANCE"
+          }
+        }
+      }
+    },
+    "apple_compare_action": {
+      "comment": "Button on a page for testers. Signs in with Apple and shows a code to compare.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check with Apple"
+          }
+        }
+      }
+    },
+    "apple_compare_failed": {
+      "comment": "Error after “Check with Apple”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t check with Apple."
+          }
+        }
+      }
+    },
+    "apple_compare_stays": {
+      "comment": "Below “Comparison code: 4f2a91c0”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This code stays on this phone."
+          }
+        }
+      }
+    },
+    "apple_compare_title": {
+      "comment": "Heading on a page for testers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple account check"
+          }
+        }
+      }
+    },
+    "avatars_moving": {
+      "comment": "Name of a switch. Avatars are the pictures of the assistants.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D avatars"
+          }
+        }
+      }
+    },
+    "avatars_moving_text": {
+      "comment": "Below the switch “3D avatars”. Board and Details are two pages of the app; use their translated names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animate avatars on Board and Details pages."
+          }
+        }
+      }
+    },
+    "call_camera": {
+      "comment": "Row about a permission: whether the app may use the camera.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera"
+          }
+        }
+      }
+    },
+    "cat_version_label": {
+      "comment": "Beside the name of an open-source project. version: such as 1.4.2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %(version)@"
+          }
+        }
+      }
+    },
+    "comparison_code": {
+      "comment": "Before a code of letters and digits, such as “Comparison code: 4f2a91c0”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparison code:"
+          }
+        }
+      }
+    },
+    "conn_rule_allowed": {
+      "comment": "State beside a permission: the person said yes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed"
+          }
+        }
+      }
+    },
+    "conn_rule_not_allowed": {
+      "comment": "State beside a permission: the person said no.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not allowed"
+          }
+        }
+      }
+    },
+    "del_code_title": {
+      "comment": "Heading above the field for a code, or above the buttons to sign in, before the account is deleted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm it's you"
+          }
+        }
+      }
+    },
+    "del_hold": {
+      "comment": "Button. The person has to hold it for a moment. The whole account is deleted, two days later.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold to delete account"
+          }
+        }
+      }
+    },
+    "del_hold_title": {
+      "comment": "Heading above the button that a person holds to delete the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletion starts 48 hours from now."
+          }
+        }
+      }
+    },
+    "del_not": {
+      "comment": "Second paragraph on the page that deletes the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is deleted on the account's computers or on this phone. They are signed out and keep their data."
+          }
+        }
+      }
+    },
+    "del_ok": {
+      "comment": "Button that closes a message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "del_only_admin": {
+      "comment": "In the place of the button to delete the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're the admin of an organization that has other members. Dissolve the organization or remove its other members first."
+          }
+        }
+      }
+    },
+    "del_stays": {
+      "comment": "Third paragraph on the page that deletes the account. The catalog is the public list of packages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What stays: usage and billing records, for 13 months. Packages you published in the catalog stay, and nothing new can be published under your name."
+          }
+        }
+      }
+    },
+    "del_title": {
+      "comment": "Question at the top of the page that deletes the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete your CortexKit account?"
+          }
+        }
+      }
+    },
+    "del_what": {
+      "comment": "First paragraph on the page that deletes the account. The computers for builds belong to the service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This deletes your account and everything CortexKit keeps for it online: sign-ins, devices, notifications, GitHub connections, the computers CortexKit lends you for builds, and cloud backups."
+          }
+        }
+      }
+    },
+    "del_when": {
+      "comment": "Last paragraph on the page that deletes the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It starts 48 hours after you confirm. Every device gets a notice, and you can cancel from any device or from the email. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days. An email tells you when your account is gone."
+          }
+        }
+      }
+    },
+    "delete_code_sent": {
+      "comment": "Above the field for the code. address: the account’s email address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We sent a code to %(address)@."
+          }
+        }
+      }
+    },
+    "delete_continue": {
+      "comment": "Button below the paragraphs about deleting the account. Goes on to the code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "delete_no_email": {
+      "comment": "Above the buttons to sign in with Apple, Google, GitHub or a passkey, before the account is deleted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account has no email address, so we can't send a code. Sign in the way you always do."
+          }
+        }
+      }
+    },
+    "delete_when_no_email": {
+      "comment": "Last paragraph on the page that deletes the account, for an account without an email address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It starts 48 hours after you confirm. Every device gets a notice, and you can cancel from any device. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days."
+          }
+        }
+      }
+    },
+    "experiments_title": {
+      "comment": "Title of a page for testers and the row that opens it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experiments"
+          }
+        }
+      }
+    },
+    "icon_automatic": {
+      "comment": "Name of an app icon: it follows light and dark mode. It stands among names of colors.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic"
+          }
+        }
+      }
+    },
+    "icon_black": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black"
+          }
+        }
+      }
+    },
+    "icon_butter": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Butter"
+          }
+        }
+      }
+    },
+    "icon_coral": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coral"
+          }
+        }
+      }
+    },
+    "icon_cream": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cream"
+          }
+        }
+      }
+    },
+    "icon_dawn": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dawn"
+          }
+        }
+      }
+    },
+    "icon_grey": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grey"
+          }
+        }
+      }
+    },
+    "icon_lagoon": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagoon"
+          }
+        }
+      }
+    },
+    "icon_lilac": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lilac"
+          }
+        }
+      }
+    },
+    "icon_lime": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lime"
+          }
+        }
+      }
+    },
+    "icon_mint": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mint"
+          }
+        }
+      }
+    },
+    "icon_night": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night"
+          }
+        }
+      }
+    },
+    "icon_peach": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peach"
+          }
+        }
+      }
+    },
+    "icon_pink": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pink"
+          }
+        }
+      }
+    },
+    "icon_plum": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plum"
+          }
+        }
+      }
+    },
+    "icon_sand": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sand"
+          }
+        }
+      }
+    },
+    "icon_sky": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sky"
+          }
+        }
+      }
+    },
+    "icon_sunrise": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunrise"
+          }
+        }
+      }
+    },
+    "icon_yellow": {
+      "comment": "Name of a color, for an app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yellow"
+          }
+        }
+      }
+    },
+    "its_own_license": {
+      "comment": "Beside the name of an open-source project: its license has no common name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its own license"
+          }
+        }
+      }
+    },
+    "legal_privacy": {
+      "comment": "Row that opens a web page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        }
+      }
+    },
+    "legal_terms": {
+      "comment": "Row that opens the web page with the terms of use.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms"
+          }
+        }
+      }
+    },
+    "lic_failed": {
+      "comment": "Error in the place of the list of licenses.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load the licenses."
+          }
+        }
+      }
+    },
+    "lic_text": {
+      "comment": "Above the list of open-source projects.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso contains open-source software from these projects."
+          }
+        }
+      }
+    },
+    "licenses_loading": {
+      "comment": "VoiceOver label while the list of licenses loads.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading licenses"
+          }
+        }
+      }
+    },
+    "look_haptics": {
+      "comment": "Name of a switch: whether the phone gives a short tap to the hand. Use Apple’s word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haptics"
+          }
+        }
+      }
+    },
+    "look_haptics_text": {
+      "comment": "Below the switch “Haptics”. The taps are felt in the hand.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taps when you send, confirm or hold."
+          }
+        }
+      }
+    },
+    "look_icon_failed": {
+      "comment": "Error after somebody chose another app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The icon couldn’t be changed. Try again."
+          }
+        }
+      }
+    },
+    "menu_settings": {
+      "comment": "Title of the page with the settings of this app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "open_ios_settings": {
+      "comment": "Button beside a permission. Opens the phone’s own settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iOS Settings"
+          }
+        }
+      }
+    },
+    "opens_website": {
+      "comment": "Read by VoiceOver after the name of a row: a tap opens a web page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the website"
+          }
+        }
+      }
+    },
+    "permission_camera_why": {
+      "comment": "Below “Camera”: what the app needs the permission for. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanning a computer's pairing code"
+          }
+        }
+      }
+    },
+    "permission_limited": {
+      "comment": "State beside a permission: the person allowed only some photos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limited"
+          }
+        }
+      }
+    },
+    "permission_local_network": {
+      "comment": "Row about a permission: whether the app may look for devices on the Wi-Fi. Use Apple’s word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local network"
+          }
+        }
+      }
+    },
+    "permission_local_network_why": {
+      "comment": "Below “Local network”: what the app needs the permission for. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finding paired computers on Wi-Fi"
+          }
+        }
+      }
+    },
+    "permission_microphone": {
+      "comment": "Row about a permission: whether the app may use the microphone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone"
+          }
+        }
+      }
+    },
+    "permission_microphone_why": {
+      "comment": "Below “Microphone”: what the app needs the permission for. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice messages and calls"
+          }
+        }
+      }
+    },
+    "permission_not_asked": {
+      "comment": "State beside a permission: the phone hasn’t asked the person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not asked yet"
+          }
+        }
+      }
+    },
+    "permission_notifications_why": {
+      "comment": "Below “Notifications”: what the app needs the permission for. Asks are questions that the assistants on the computer have for the person. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks, approvals and replies while the app is closed"
+          }
+        }
+      }
+    },
+    "permission_photos": {
+      "comment": "Row about a permission: whether the app may read the photo library. Use Apple’s word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos"
+          }
+        }
+      }
+    },
+    "permission_photos_why": {
+      "comment": "Below “Photos”: what the app needs the permission for. The library is the phone’s photo library. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending photos from your library"
+          }
+        }
+      }
+    },
+    "permission_quiet": {
+      "comment": "State beside “Notifications”: they come without a sound and only in the phone’s list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivered quietly"
+          }
+        }
+      }
+    },
+    "permission_speech": {
+      "comment": "Row about a permission: whether the phone may turn speech into text for the app. Use Apple’s word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition"
+          }
+        }
+      }
+    },
+    "permission_speech_why": {
+      "comment": "Below “Speech recognition”: what the app needs the permission for. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turning voice messages into text on this phone"
+          }
+        }
+      }
+    },
+    "permissions_denied": {
+      "comment": "Beside the row “App Permissions”: how many permissions the person said no to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld not allowed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld not allowed"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "profile_title": {
+      "comment": "Row that opens the page where the person tells the assistants about themselves.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalization"
+          }
+        }
+      }
+    },
+    "public_domain": {
+      "comment": "Beside the name of an open-source project: it belongs to everybody, and there is no license.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public domain"
+          }
+        }
+      }
+    },
+    "robots_moving": {
+      "comment": "Row on the page “Experiments”. Opens a page that measures how fast the assistants’ moving pictures are drawn.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D robots"
+          }
+        }
+      }
+    },
+    "seconds_short": {
+      "comment": "A duration on the page “Experiments”. s stands for seconds. number: such as 2.0.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)@ s"
+          }
+        }
+      }
+    },
+    "seconds_spoken": {
+      "comment": "The same duration, read by VoiceOver. number: such as 2.0.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)@ seconds"
+          }
+        }
+      }
+    },
+    "set_delete": {
+      "comment": "Title of a page and the row that opens it. The page asks the service to delete the whole account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete account"
+          }
+        }
+      }
+    },
+    "set_diagnostics": {
+      "comment": "Row that opens pages for finding a problem.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostics"
+          }
+        }
+      }
+    },
+    "set_licenses": {
+      "comment": "Title of a page and the row that opens it: the open-source projects in this app and their licenses.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenses"
+          }
+        }
+      }
+    },
+    "set_look": {
+      "comment": "Title of a page and the row that opens it: light or dark, moving pictures, vibration and the app icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look & Feel"
+          }
+        }
+      }
+    },
+    "set_notifications": {
+      "comment": "Row about a permission: whether the app may show notifications.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        }
+      }
+    },
+    "set_personal_text": {
+      "comment": "Below the row “Personalization”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your name, how technical you are, reply length and more"
+          }
+        }
+      }
+    },
+    "set_signed_in": {
+      "comment": "On the account card, in the place of the email address, when the account has none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed in"
+          }
+        }
+      }
+    },
+    "set_storage": {
+      "comment": "Row that opens a page about how much space the app uses on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage"
+          }
+        }
+      }
+    },
+    "several_licenses": {
+      "comment": "Beside the name of an open-source project, in the place of the licenses’ names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Several licenses"
+          }
+        }
+      }
+    },
+    "vault_recovery_row": {
+      "comment": "Row that opens the page for a recovery file. The vault is where passwords and keys are kept.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vault recovery"
+          }
+        }
+      }
+    },
+    "via_direct_internet": {
+      "comment": "On the page of a computer: how this phone is connected to it, over the internet with nothing in between.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct over the internet"
+          }
+        }
+      }
+    },
+    "via_local_network": {
+      "comment": "On the page of a computer: how this phone is connected to it, over the Wi-Fi at home.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local network"
+          }
+        }
+      }
+    },
+    "via_relay": {
+      "comment": "On the page of a computer: how this phone is connected to it. The relay is a server of the service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Through the relay"
+          }
+        }
+      }
+    },
+    "via_relay_no_local": {
+      "comment": "On the page of a computer: how this phone is connected to it. The relay is a server of the service. The Wi-Fi at home didn’t lead to the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Through the relay · local network didn't answer"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

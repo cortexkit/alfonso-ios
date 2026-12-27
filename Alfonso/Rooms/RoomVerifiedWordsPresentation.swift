@@ -1,3 +1,5 @@
+import Foundation
+
 extension RoomVerifiedWords {
     var askID: String? {
         let id: String
@@ -9,35 +11,37 @@ extension RoomVerifiedWords {
         return id.isEmpty ? nil : id
     }
 
-    func attribution(personName: String) -> String {
+    /// `personName` is nil for a reader whose name isn't known, whom the line calls "You".
+    func attribution(personName: String?) -> String {
         switch self {
         case let .ask(ask):
-            return "\(personName) answered\(Self.channelSuffix(ask.channel))"
+            switch ask.channel {
+            case "phone": return String(localized: .Rooms.verifiedAnsweredPhone(person: personName))
+            case "desktop_app": return String(localized: .Rooms.verifiedAnsweredDesktop(person: personName))
+            case "apps": return String(localized: .Rooms.verifiedAnsweredApp(person: personName))
+            default: return String(localized: .Rooms.verifiedAnswered(person: personName))
+            }
         case let .clarification(clarification):
-            return "\(personName) clarified\(Self.channelSuffix(clarification.channel))"
+            switch clarification.channel {
+            case "phone": return String(localized: .Rooms.verifiedClarifiedPhone(person: personName))
+            case "desktop_app": return String(localized: .Rooms.verifiedClarifiedDesktop(person: personName))
+            case "apps": return String(localized: .Rooms.verifiedClarifiedApp(person: personName))
+            default: return String(localized: .Rooms.verifiedClarified(person: personName))
+            }
         case .userMessage:
-            return "\(personName) wrote"
+            return String(localized: .Rooms.verifiedWrote(person: personName))
         }
     }
 
-    private static func channelSuffix(_ channel: String?) -> String {
-        switch channel {
-        case "phone": return " on the phone"
-        case "desktop_app": return " on the desktop app"
-        case "apps": return " in the app"
-        default: return ""
-        }
-    }
-
-    func accessibilityLabel(personName: String) -> String {
+    func accessibilityLabel(personName: String?) -> String {
         let heading = attribution(personName: personName)
         switch self {
         case let .ask(ask):
             let separator = ask.answer.last.map { ".!?".contains($0) } == true ? " " : ". "
-            return "\(heading): \(ask.answer)\(separator)Question: \(ask.question)"
+            return "\(heading): \(ask.answer)\(separator)" + String(localized: .Rooms.verifiedQuestion(question: ask.question))
         case let .clarification(clarification):
             let separator = clarification.text.last.map { ".!?".contains($0) } == true ? " " : ". "
-            return "\(heading): \(clarification.text)\(separator)Question: \(clarification.question)"
+            return "\(heading): \(clarification.text)\(separator)" + String(localized: .Rooms.verifiedQuestion(question: clarification.question))
         case let .userMessage(message): return "\(heading): \(message.text)"
         }
     }

@@ -378,7 +378,7 @@ struct SendMovedTests: AsyncPredicateTestWaits {
 
     private func sendReply(_ sample: String) throws -> Data {
         let set = Self.runnerMovingSamples.contains(sample)
-            ? "phone-reader-send-runner-moving-v2" : "phone-reader-send-moved-v1"
+            ? "phone-reader-send-runner-moving-v2" : "phone-reader-send-moved-v2"
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appendingPathComponent("Fixtures/\(set)")
         return try Data(contentsOf: folder.appendingPathComponent(sample + ".json"))

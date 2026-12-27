@@ -143,19 +143,19 @@ struct AskAttachmentFailure {
 
     func sentence(computerName: String?) -> String {
         if !canRetry {
-            guard let code else { return "This attachment can't be opened here." }
+            guard let code else { return String(localized: .Asks.attachmentUnopenable) }
             return ArtifactReadError.refusalSentence(code, computerName: computerName)
         }
-        guard code != nil else { return "Didn't load." }
-        return "\(computerName ?? "The computer") didn't send it."
+        guard code != nil else { return String(localized: .Asks.attachmentLoadFailed) }
+        return String(localized: .Asks.attachmentNotSent(computer: computerName))
     }
 
     func rowLine(computerName: String?) -> String {
-        sentence(computerName: computerName) + (canRetry ? " Tap to try again." : "")
+        sentence(computerName: computerName) + (canRetry ? " " + String(localized: .Asks.attachmentRetryHint) : "")
     }
 
     func rowLabel(title: String) -> String {
-        canRetry ? "Retry loading \(title)" : title
+        canRetry ? String(localized: .Asks.attachmentRetryNamed(title: title)) : title
     }
 }
 
@@ -243,7 +243,7 @@ struct SourceWindow: Equatable {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal
         func number(_ value: Int) -> String { formatter.string(from: NSNumber(value: value)) ?? String(value) }
-        note = "Lines \(number(start))–\(number(start + limit - 1)) of \(number(count))"
+        note = String(localized: .Asks.attachmentLineRange(first: number(start), last: number(start + limit - 1), total: number(count)))
     }
 
     /// The line numbers, one per line, right-aligned to the widest.

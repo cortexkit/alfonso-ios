@@ -68,7 +68,7 @@ enum ComputerMoveCard: Equatable {
 
     init(_ facts: Facts) {
         let name = facts.name, source = facts.source
-        let to = Self.shown(facts.record?.peerName) ?? facts.target ?? ComputerMoveWords.another
+        let to = Self.shown(facts.record?.peerName) ?? facts.target
         let title = ComputerMoveWords.moving(to: to)
         guard let move = facts.record else {
             guard let step = facts.startedStep else {
@@ -159,7 +159,7 @@ enum ComputerMoveCard: Equatable {
     }
 
     private static func steps(_ step: String, handed: Bool, current: (Step.Mark, String?), name: String, source: String,
-                              to: String) -> [Step] {
+                              to: String?) -> [Step] {
         let at = line(step, handed: handed)
         return (0..<5).map { line in
             let words = ComputerMoveWords.step(line, name: name, from: source, to: to)

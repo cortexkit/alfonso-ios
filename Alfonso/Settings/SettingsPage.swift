@@ -81,7 +81,7 @@ final class SettingsPage: SettingsPermissionsReaderPage {
         self.diagnosticsVisibility = diagnosticsVisibility
         self.navigator = navigator
         self.readStorage = readStorage
-        super.init(title: "Settings", statuses: statuses, access: access, sceneState: sceneState, clock: clock, onBack: navigator?.close)
+        super.init(title: String(localized: .Settings.menuSettings), statuses: statuses, access: access, sceneState: sceneState, clock: clock, onBack: navigator?.close)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -178,26 +178,26 @@ final class SettingsPage: SettingsPermissionsReaderPage {
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
-        let permissionValue = deniedCount > 0 ? "\(deniedCount) not allowed" : nil
+        let permissionValue = deniedCount > 0 ? String(localized: .Settings.permissionsDenied(count: deniedCount)) : nil
         func row(_ title: String, _ symbol: String, value: String? = nil, route: ScreenRoute) -> MenuBox {
             SettingsRows.menuRow(title, icon: symbol, value: value, width: width, category: category)
                 .action(title, value: value) { [weak self] in self?.navigator?.open(route) }
         }
         var rows = [
-            row("Look & Feel", "circle.lefthalf.filled", route: .lookAndFeel),
-            row("App Permissions", "hand.raised", value: permissionValue, route: .appPermissions),
-            row("Storage", "internaldrive", value: content.storageTotal, route: .storage),
-            row("Vault recovery", "key.horizontal.fill", route: .vaultRecovery),
-            row("Diagnostics", "stethoscope", route: .settings(.diagnostics)),
+            row(String(localized: .Settings.setLook), "circle.lefthalf.filled", route: .lookAndFeel),
+            row(String(localized: .Settings.appPermissionsTitle), "hand.raised", value: permissionValue, route: .appPermissions),
+            row(String(localized: .Settings.setStorage), "internaldrive", value: content.storageTotal, route: .storage),
+            row(String(localized: .Settings.vaultRecoveryRow), "key.horizontal.fill", route: .vaultRecovery),
+            row(String(localized: .Settings.setDiagnostics), "stethoscope", route: .settings(.diagnostics)),
         ]
         if diagnosticsVisibility.canOpenExperiments {
-            rows.append(row("Experiments", "flask", route: .settings(.experiments)))
+            rows.append(row(String(localized: .Settings.experimentsTitle), "flask", route: .settings(.experiments)))
         }
-        for (title, symbol, page) in [("Privacy policy", "lock.doc", Self.privacyPolicy), ("Terms", "signature", Self.terms)] {
+        for (title, symbol, page) in [(String(localized: .Settings.legalPrivacy), "lock.doc", Self.privacyPolicy), (String(localized: .Settings.legalTerms), "signature", Self.terms)] {
             rows.append(SettingsRows.menuRow(title, icon: symbol, opensWeb: true, width: width, category: category)
-                .action(title, value: "Opens the website") { [weak self] in self?.openWeb(page) })
+                .action(title, value: String(localized: .Settings.opensWebsite)) { [weak self] in self?.openWeb(page) })
         }
-        rows.append(row("Licenses", "doc.text", route: .settings(.licenses)))
+        rows.append(row(String(localized: .Settings.setLicenses), "doc.text", route: .settings(.licenses)))
         let list = SettingsRows.group(rows, width: width, ruleInset: SettingsRows.inset + SettingsRows.iconColumn)
         return [accountCard(width: width, category: category), .empty(SettingsRows.cardGap),
                 personalizationCard(width: width, category: category), .empty(SettingsRows.cardGap), list,
@@ -205,16 +205,16 @@ final class SettingsPage: SettingsPermissionsReaderPage {
     }
 
     private func personalizationCard(width: CGFloat, category: UIContentSizeCategory) -> MenuBox {
-        let detail = "Your name, how technical you are, reply length and more"
-        return SettingsRows.menuRow("Personalization", icon: "person.crop.circle", detail: detail, width: width, category: category)
+        let detail = String(localized: .Settings.setPersonalText)
+        return SettingsRows.menuRow(String(localized: .Settings.profileTitle), icon: "person.crop.circle", detail: detail, width: width, category: category)
             .card(SettingsRows.cardStyle)
-            .action("Personalization", value: detail) { [weak self] in self?.navigator?.open(.personalization) }
+            .action(String(localized: .Settings.profileTitle), value: detail) { [weak self] in self?.navigator?.open(.personalization) }
     }
 
     private func accountCard(width: CGFloat, category: UIContentSizeCategory) -> MenuBox {
         let inset = SettingsRows.inset
         let inside = width - 2 * inset
-        let email = content.email.isEmpty ? "Signed in" : content.email
+        let email = content.email.isEmpty ? String(localized: .Settings.setSignedIn) : content.email
         // An address can wrap at the domain boundary without splitting either word.
         let wrappingEmail = email.replacingOccurrences(of: "@", with: "@\u{200B}")
         let titleFont = PaperText.font(.title3, category: category, weight: .semibold)
@@ -252,7 +252,7 @@ final class SettingsPage: SettingsPermissionsReaderPage {
             phoneRemoval.view
         }
         guard offersDeletion else { return removal }
-        let title = "Delete account"
+        let title = String(localized: .Settings.setDelete)
         let deletion = SettingsRows.menuRow(title, icon: "person.crop.circle.badge.xmark", chevron: false, color: PaperPalette.brick,
                                            width: width, category: category).action(title) { [weak self] in
             self?.navigator?.open(.settings(.deleteAccount))

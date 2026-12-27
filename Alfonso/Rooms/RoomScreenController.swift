@@ -63,7 +63,7 @@ final class RoomScreenController: UIViewController, UITextViewDelegate {
         clearance: clearance, control: transcriptControl, openAsk: openAsk)
     private lazy var banner = RoomScreenNotice(symbol: "wifi.exclamationmark", filled: true)
     private lazy var faultBanner = RoomScreenNotice(symbol: "arrow.trianglehead.clockwise", filled: true,
-        action: ("Repair", { [weak self] in self?.confirmRepair() }))
+        action: (String(localized: .Rooms.memberRepair), { [weak self] in self?.confirmRepair() }))
     private lazy var hubBanner = RoomScreenNotice(symbol: "wifi.exclamationmark", filled: true, scalesText: true)
     private lazy var hubBand = UIStackView(arrangedSubviews: [hubBanner])
     private var hubAboveBar: NSLayoutConstraint?
@@ -73,14 +73,14 @@ final class RoomScreenController: UIViewController, UITextViewDelegate {
     private var hubNoticeHeight: CGFloat = 0
     private lazy var repairResult = RoomScreenNotice(symbol: "info.circle", filled: true)
     private lazy var actionRefusal = RoomScreenNotice(symbol: "exclamationmark.circle", filled: true,
-        action: ("Dismiss", { [weak self] in self?.dismissActionRefusal() }))
+        action: (String(localized: .Rooms.roomRefusalDismiss), { [weak self] in self?.dismissActionRefusal() }))
     private lazy var refusal = RoomScreenNotice(symbol: "lock", filled: false)
     private let field = ComposerTextField()
     private lazy var container = ScreenComposerContainer(field: field)
     private lazy var voiceInput = VoiceInputButton(field: field, transport: model.voiceTransport(forRoom: roomId))
     private let jumpBand = ControlOnlyHitTestView()
     private let jumpButton = ComposerControlStyle.jumpToNewestButton(
-        accessibilityLabel: "Jump to newest post")
+        accessibilityLabel: String(localized: .Rooms.roomToNewest))
     private var showsJumpButton = false
     private let mentionList = MentionSuggestionListView(sideMargin: RoomScreenController.urgencySideMargin)
     private var mentionHeight: NSLayoutConstraint?
@@ -165,7 +165,7 @@ final class RoomScreenController: UIViewController, UITextViewDelegate {
         self.unknownShares = unknownShares
         self.openAsk = openAsk
         super.init(nibName: nil, bundle: nil)
-        navigationItem.title = "Room"
+        navigationItem.title = String(localized: .Rooms.roomNameUnknown)
         navigationItem.largeTitleDisplayMode = .never
     }
 
@@ -182,7 +182,7 @@ final class RoomScreenController: UIViewController, UITextViewDelegate {
         view.backgroundColor = AgentPagePalette.UIColors.paper
         let members = UIBarButtonItem(image: UIImage(systemName: "person.2"), style: .plain,
                                       target: self, action: #selector(showMembers))
-        members.accessibilityLabel = "Members"
+        members.accessibilityLabel = String(localized: .Rooms.roomMembers)
         members.accessibilityIdentifier = "room-members"
         navigationItem.rightBarButtonItem = members
         // The room's stored posts are put in place before the transcript is
@@ -554,7 +554,7 @@ final class RoomScreenController: UIViewController, UITextViewDelegate {
     private func apply(_ next: ComposerState) {
         let previous = state
         state = next
-        if next.title != previous.title { navigationItem.title = next.title ?? "Room" }
+        if next.title != previous.title { navigationItem.title = next.title ?? String(localized: .Rooms.roomNameUnknown) }
         banner.show(next.creationStatus ?? next.statusMessage)
         hubBanner.show(next.hubLine)
         let hubTakesBarPlace = next.hubLine != nil && !next.mayPost
@@ -600,8 +600,8 @@ final class RoomScreenController: UIViewController, UITextViewDelegate {
 
     private func confirmRepair() {
         guard model.activeRoomId == roomId, model.offersRepair, presentedViewController == nil else { return }
-        let sheet = PaperConfirmationController(.init(title: "Repair this room?", message: model.repairConfirmation,
-            confirmTitle: "Repair", multilineTextSpacing: 2.2), regularForm: RoomLifecycleControls.confirmationForm) { [weak self] in
+        let sheet = PaperConfirmationController(.init(title: String(localized: .Rooms.memberRepairTitle), message: model.repairConfirmation,
+            confirmTitle: String(localized: .Rooms.memberRepair), multilineTextSpacing: 2.2), regularForm: RoomLifecycleControls.confirmationForm) { [weak self] in
                 guard let self, model.activeRoomId == roomId else { return }
                 Task { await model.repairRoom() }
             }
@@ -650,8 +650,8 @@ final class RoomScreenController: UIViewController, UITextViewDelegate {
     /// read in the field, as the chat names its agent.
     static func placeholder(forRoomTitled title: String?) -> String {
         let trimmed = title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        guard !trimmed.isEmpty, trimmed.count <= 24 else { return "Message the room" }
-        return "Message \(trimmed)"
+        guard !trimmed.isEmpty, trimmed.count <= 24 else { return String(localized: .Rooms.writingMessageRoom) }
+        return String(localized: .Rooms.writingMessage(name: trimmed))
     }
 
     private var hasText: Bool {
@@ -872,7 +872,7 @@ enum RoomFloatingCard {
 }
 
 final class RoomUrgencyCard: UIView {
-    private static let titleText = "Urgent"
+    private static let titleText = String(localized: .Rooms.roomUrgent)
     private static let switchSize = CGSize(width: 61, height: 28)
     private let surface = RoomFloatingCard.surface()
     private let bell = UIImageView()
@@ -911,7 +911,7 @@ final class RoomUrgencyCard: UIView {
         toggle.setOn(urgent, animated: false)
         bell.image = UIImage(systemName: urgent ? "bell.badge.fill" : "bell",
             withConfiguration: UIImage.SymbolConfiguration(pointSize: 15, weight: .semibold))
-        bellAccessibility.accessibilityLabel = urgent ? "bell.badge.fill" : "Notifications"
+        bellAccessibility.accessibilityLabel = urgent ? "bell.badge.fill" : String(localized: .Rooms.urgentBell)
         bell.tintColor = urgent ? RoomsUI.Ink.amber : RoomsUI.Ink.inkSoft
         subtitle.text = Self.detail(urgent: urgent, addressing: addressing)
         surface.backgroundColor = urgent ? RoomsUI.Ink.amberWash : RoomsUI.Ink.card
@@ -919,8 +919,8 @@ final class RoomUrgencyCard: UIView {
     }
 
     static func detail(urgent: Bool, addressing: RoomAddressing) -> String {
-        if urgent { return "Wakes them now, even in quiet hours." }
-        return addressing == .everyone ? "Reaches everyone at their next wake." : "Wakes them outside quiet hours."
+        if urgent { return String(localized: .Rooms.writingUrgentNow) }
+        return addressing == .everyone ? String(localized: .Rooms.writingUrgentEverybody) : String(localized: .Rooms.writingUrgentMembers)
     }
 
     private static func sizes(urgent: Bool, addressing: RoomAddressing, width: CGFloat, category: UIContentSizeCategory) -> (CGSize, CGSize) {
@@ -977,8 +977,8 @@ final class RoomUrgencyCard: UIView {
 /// A share with no conclusive reply is never sent again automatically.
 /// Edit and Delete act on the oldest waiting share.
 final class RoomShareCard: UIView {
-    private static let heading = "A share may already be posted"
-    private static let warning = "The share sheet couldn't confirm it reached the room. Check the room before posting it again."
+    private static let heading = String(localized: .Rooms.shareUnknown)
+    private static let warning = String(localized: .Rooms.shareUnknownExplained)
     private let surface = RoomFloatingCard.surface()
     private let question = RoomsUI.symbol("questionmark.circle.fill", size: 15, color: RoomsUI.Ink.amber)
     private lazy var questionAccessibility = UIAccessibilityElement(accessibilityContainer: question)
@@ -1025,7 +1025,7 @@ final class RoomShareCard: UIView {
         shareText = text
         self.more = more
         words.text = text
-        tail.text = "+\(more) more"
+        tail.text = String(localized: .Rooms.sharesMore(count: more))
         tail.isHidden = more == 0
         setNeedsLayout()
     }
@@ -1040,7 +1040,7 @@ final class RoomShareCard: UIView {
         let available = width - 2 * inset
         let actionFont = PaperText.font(.subheadline, category: category, weight: .semibold)
         let bodyFont = RoomFormFont.footnote(category)
-        let tail = more > 0 ? RoomsUI.textSize("+\(more) more", font: RoomStyle.meta, width: available, lines: 1) : .zero
+        let tail = more > 0 ? RoomsUI.textSize(String(localized: .Rooms.sharesMore(count: more)), font: RoomStyle.meta, width: available, lines: 1) : .zero
         let titleWidth = available - 34 - (more > 0 ? tail.width + 8 : 0)
         var title = RoomsUI.textSize(heading, font: actionFont, width: titleWidth)
         if title.height > PaperText.lineHeight(actionFont) {
@@ -1056,8 +1056,8 @@ final class RoomShareCard: UIView {
         let hint = Self.multilineSize(warning, font: bodyFont, width: available, category: category)
         let hintY = wordsY + quote.height + 8
         let actionY = hintY + hint.height + 10
-        let edit = RoomsUI.textSize("Edit", font: actionFont, width: available)
-        let delete = RoomsUI.textSize("Delete", font: actionFont, width: available)
+        let edit = RoomsUI.textSize(String(localized: .Rooms.shareEdit), font: actionFont, width: available)
+        let delete = RoomsUI.textSize(String(localized: .Rooms.shareDelete), font: actionFont, width: available)
         let questionY = headingY + 1.33 + max(0, actionFont.pointSize - 15) * 0.95
         return Frames(question: CGRect(x: inset, y: questionY, width: 18, height: 15.33),
             title: RoomsUI.place(title, x: inset + 26, y: headingY - 0.5),
@@ -1098,7 +1098,7 @@ final class RoomShareCard: UIView {
         tail.frame = frames.tail
         words.frame = frames.words
         hint.frame = frames.hint
-        for (button, text, frame) in [(edit, "Edit", frames.edit), (delete, "Delete", frames.delete)] {
+        for (button, text, frame) in [(edit, String(localized: .Rooms.shareEdit), frames.edit), (delete, String(localized: .Rooms.shareDelete), frames.delete)] {
             button.setAttributedTitle(NSAttributedString(string: text, attributes: [.font: actionFont, .foregroundColor: button.tintColor ?? RoomsUI.Ink.ink]), for: .normal)
             button.frame = frame
         }

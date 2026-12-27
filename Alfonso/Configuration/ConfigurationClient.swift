@@ -106,7 +106,7 @@ struct ConfigurationClient: Sendable {
     /// What `permissions.revoke` needs to end a plugin on all of the person's computers. The plugin list only says that its permission
     /// counts on several of them; the signed record's names stand in Approvals' list.
     func pluginReach(permissionID: String) async throws -> PluginReach {
-        guard case let .inventory(_, modules) = try await management.permissionsListAll(),
+        guard case let .inventory(_, modules, _) = try await management.permissionsListAll(),
               case let .listed(grants, _)? = modules.first(where: { $0.module == ConfigurationWire.pluginModule })?.state else { return .unclear }
         let rows = grants.filter { $0.grantsAccess && ConfigurationWire.Plugin.sameID($0.id, permissionID) }
         guard rows.count == 1, let scope = PermissionRevokeScope(.allComputers, of: rows[0]) else { return .unclear }

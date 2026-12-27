@@ -12,7 +12,7 @@ final class AskAttachmentHeader: UIView {
         let mark = AskPageUI.symbol("xmark", font: .systemFont(ofSize: 15, weight: .semibold), color: AgentPagePalette.UIColors.ink)
         let circle = AskPageCard(mark, radius: 19, fill: AgentPagePalette.UIColors.card,
             stroke: AgentPagePalette.UIColors.hairline, inset: 0, castsShadow: false, isCapsule: true)
-        self.close = AskPageButton("Close", content: circle, size: size, action: close)
+        self.close = AskPageButton(String(localized: .Asks.attachmentClose), content: circle, size: size, action: close)
         super.init(frame: .zero)
         icon.tintColor = AgentPagePalette.UIColors.inkSoft
         icon.contentMode = .center
@@ -41,8 +41,8 @@ final class AskAttachmentHeader: UIView {
         position.isHidden = current == nil
         var actions: [UIAccessibilityCustomAction] = []
         if let current {
-            if current.index > 0 { actions.append(UIAccessibilityCustomAction(name: "Previous attachment") { _ in move(-1) }) }
-            if current.index + 1 < current.count { actions.append(UIAccessibilityCustomAction(name: "Next attachment") { _ in move(1) }) }
+            if current.index > 0 { actions.append(UIAccessibilityCustomAction(name: String(localized: .Asks.attachmentPrevious)) { _ in move(-1) }) }
+            if current.index + 1 < current.count { actions.append(UIAccessibilityCustomAction(name: String(localized: .Asks.attachmentNext)) { _ in move(1) }) }
         }
         let leaves: [UIView] = current == nil ? [self.title, self.digest, close] : [self.title, position, self.digest, close]
         for leaf in leaves { leaf.accessibilityCustomActions = actions }
@@ -79,7 +79,7 @@ final class AskAttachmentMessage: UIView {
     private var pieces: [Piece] = []
     private let scalesSpinner: Bool
 
-    init(loading: String = "Fetching from the computer", scalesSpinner: Bool = false) {
+    init(loading: String = String(localized: .Asks.attachmentFetching), scalesSpinner: Bool = false) {
         self.scalesSpinner = scalesSpinner
         super.init(frame: .zero)
         let spinner = AskAttachmentSpinner(style: .medium)
@@ -112,7 +112,7 @@ final class AskAttachmentMessage: UIView {
             copy.textAlignment = .center
             install(copy, gap: 8)
         }
-        if let retry { install(AskPageUI.capsule("Try again", enabled: true, action: retry), gap: 14) }
+        if let retry { install(AskPageUI.capsule(String(localized: .Asks.attachmentRetry), enabled: true, action: retry), gap: 14) }
     }
 
     init(failed item: OpenAskAttachment, failure: AskAttachmentFailure, computerName: String?, retry: @escaping () -> Void) {
@@ -120,7 +120,7 @@ final class AskAttachmentMessage: UIView {
         super.init(frame: .zero)
         let isPicture = AskDetailView.isImage(mime: item.mime)
         let isPage = PageViewModel.isHTML(mime: item.mime, title: item.title)
-        let kind = isPicture ? "picture" : isPage ? "page" : "file"
+        let kind: LocalizedStringResource = isPicture ? .Asks.attachmentPicture : isPage ? .Asks.attachmentPage : .Asks.attachmentFile
         let symbol = isPage ? "doc.richtext" : AskDetailView.attachmentIcon(for: item.mime, title: item.title)
         let palette = AgentPagePalette.UIColors.self
         let mark = UIImageView(image: UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 26)))
@@ -130,16 +130,17 @@ final class AskAttachmentMessage: UIView {
         mark.layer.cornerRadius = 27
         mark.isAccessibilityElement = true
         mark.accessibilityTraits = .image
-        mark.accessibilityLabel = kind.capitalized
+        mark.accessibilityLabel = String(localized: kind)
         install(AskPageFixedView(mark, width: 54, height: 54), gap: 0)
-        let title = AskPageUI.text("Couldn't load this \(kind)", AskPageFonts.question)
+        let heading: LocalizedStringResource = isPicture ? .Asks.attachmentPictureFailed : isPage ? .Asks.attachmentPageFailed : .Asks.attachmentFileFailed
+        let title = AskPageUI.text(String(localized: heading), AskPageFonts.question)
         title.textAlignment = .center
         title.accessibilityTraits.insert(.header)
         install(title, gap: 14)
         let sentence = AskPageUI.text(failure.sentence(computerName: computerName), AskPageFonts.body, palette.inkSoft)
         sentence.textAlignment = .center
         install(sentence, gap: 7)
-        if failure.canRetry { install(AskPageUI.capsule("Try again", enabled: true, action: retry), gap: 18) }
+        if failure.canRetry { install(AskPageUI.capsule(String(localized: .Asks.attachmentRetry), enabled: true, action: retry), gap: 18) }
     }
 
     required init?(coder: NSCoder) { nil }

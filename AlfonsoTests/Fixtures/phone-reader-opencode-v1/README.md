@@ -3,7 +3,7 @@
 The phone reading and sending to an OpenCode session that Thalamus's own runner hosts.
 CKIOS recorded it on 2026-10-28 from an iOS simulator against the production harness
 module (`thalamus-harness` `50bf8b9f7`), on the throwaway "Canary Head", harness
-`opencode`, session `ses_e82d035a7ffeFAtBg5sNRs6C7C`. Every request names
+`opencode`, session `ses_00000000000000000000000002`. Every request names
 `harness: "opencode"`. The files are byte-identical to CKIOS's recording, and contain no
 personal data.
 
@@ -40,3 +40,5 @@ The two watches have `.open.txt` and `.end.txt`, plus one `.notice-N.json` and
   source in the runner's event stream isn't traced yet. A `display_gap` drops live text
   the phone hasn't placed, so repeats before the first text change nothing on screen.
 - **Ordering.** Show rows by `ordinal`, never by time, as for Broca.
+
+The ids of the chats, workers and questions were replaced here by invented ones of the same length, so these files differ from the recording.

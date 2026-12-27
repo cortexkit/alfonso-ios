@@ -159,7 +159,7 @@ struct DiagnosticsMenu {
 
     static func date(_ date: Date) -> String { dateFormatter.string(from: date) }
 
-    static func milliseconds<T: BinaryInteger>(_ milliseconds: T) -> String { "\(milliseconds) ms" }
+    static func milliseconds<T: BinaryInteger>(_ milliseconds: T) -> String { String(localized: .Diagnostics.millisecondsShort(value: String(milliseconds))) }
 
     private static let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()

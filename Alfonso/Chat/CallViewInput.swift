@@ -10,7 +10,7 @@ struct CallViewInput: Equatable, Sendable {
     /// `call` is the chat's row and `whole` the call as it was read by itself,
     /// which is missing while a call runs or when it couldn't be read.
     init?(call: AgentToolCall, whole: AgentToolCall?, records: ToolCallRecordsReply, detail: ToolCallDetailReply? = nil,
-          isRunning: Bool, author: (id: String, name: String)?, names: [String: String],
+          isRunning: Bool, author: (id: String, name: String?)?, names: [String: String],
           now: Date = Date(), zone: TimeZone = .current) {
         let shown = whole ?? call
         let held = call.callKey.flatMap { records.calls[$0] }

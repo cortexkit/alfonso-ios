@@ -27,13 +27,13 @@ struct CatalogUseNames {
         guard case let .paired(key) = labels.match(machineID: machineID), let name = labels.label(for: key),
               CatalogJSON.requiredString(computers[key]) != nil || HexEncoding.decode(key)?.count == 32 else {
             // Fixtures can stand in for a computer without providing a real pairing key.
-            return "Personal use on a computer"
+            return String(localized: .Catalog.catPersonalUnknown)
         }
-        return "Personal use on \(name)"
+        return String(localized: .Catalog.catPersonalOn(computer: name))
     }
 
     func computerName(_ key: String) -> String {
-        displayNames.label(for: key) ?? "Computer · Key \(key.prefix(8))"
+        displayNames.label(for: key) ?? String(localized: .Catalog.catComputerByKey(key: String(key.prefix(8))))
     }
 
     private var displayNames: ComputerDisplayNames {
@@ -68,15 +68,15 @@ struct CatalogUses {
     }
 
     var countLine: String? {
-        let counts = [(agents.count, "Fonso", "Fonsos"), (projects.count, "project", "projects")].compactMap {
-            count, one, many in count > 0 ? "\(count) \(count == 1 ? one : many)" : nil
-        }
-        return counts.isEmpty ? nil : "Used by " + counts.joined(separator: " and ")
+        var counts: [String] = []
+        if !agents.isEmpty { counts.append(String(localized: .Catalog.catUsedFonsos(count: agents.count))) }
+        if !projects.isEmpty { counts.append(String(localized: .Catalog.catUsedProjects(count: projects.count))) }
+        return counts.isEmpty ? nil : String(localized: .Catalog.catUsedBy(counts: counts.joined(separator: " and ")))
     }
 
     func people(names: CatalogUseNames) -> [Person] {
-        agents.map { .init(kind: .agent, id: $0, label: names.agents[$0] ?? "A Fonso") }
-            + projects.map { .init(kind: .project, id: $0, label: names.projects[$0] ?? "A project") }
+        agents.map { .init(kind: .agent, id: $0, label: names.agents[$0] ?? String(localized: .Catalog.aFonsoFirst)) }
+            + projects.map { .init(kind: .project, id: $0, label: names.projects[$0] ?? String(localized: .Catalog.catAProject)) }
             + computers.map { .init(kind: .computer, id: $0, label: names.personalUse(machineID: $0)) }
     }
 }
@@ -96,7 +96,7 @@ struct CatalogFact: Equatable {
             case "macos": "macOS"
             case "windows": "Windows"
             case "linux": "Linux"
-            default: "Other"
+            default: String(localized: .Catalog.catPlatformOther)
             }
         }.joined(separator: ", ")
     }
@@ -112,33 +112,34 @@ struct CatalogPublishedContent {
     init(listing: CatalogPublicPackage, id: CatalogPackageID) {
         latestVersion = listing.latestVersion
         publisherWarning = if listing.firstParty == false, let scope = id.scope {
-            "Not from CortexKit. \(scope) published this package and wrote what it says about itself. CortexKit hasn't reviewed it."
+            String(localized: .Catalog.catPublisherWarning(publisher: scope))
         } else { nil }
 
         var facts: [CatalogFact] = []
-        if listing.firstParty == true { facts.append(.init("Publisher", "CortexKit")) }
-        else if let scope = id.scope { facts.append(.init("Publisher", scope)) }
+        if listing.firstParty == true { facts.append(.init(String(localized: .Catalog.pkgAspectPublisher), "CortexKit")) }
+        else if let scope = id.scope { facts.append(.init(String(localized: .Catalog.pkgAspectPublisher), scope)) }
         let published = listing.publishedAt.flatMap(Self.date).map { date in
             let day = Date.FormatStyle.dateTime.day().month(.abbreviated)
-            return ", published \(date.formatted(Calendar.current.isDate(date, equalTo: .now, toGranularity: .year) ? day : day.year()))"
+            let shown = date.formatted(Calendar.current.isDate(date, equalTo: .now, toGranularity: .year) ? day : day.year())
+            return String(localized: .Catalog.catVersionPublished(version: listing.latestVersion, date: shown))
         }
-        facts.append(.init("Latest version", latestVersion + (published ?? "")))
-        if let role = listing.memory?.role { facts.append(.init("Role", role)) }
+        facts.append(.init(String(localized: .Catalog.catLatestVersion), published ?? latestVersion))
+        if let role = listing.memory?.role { facts.append(.init(String(localized: .Catalog.catRole), role)) }
         if let platforms = listing.ability?.platforms, !platforms.isEmpty {
-            facts.append(.init("Works on", CatalogFact.platforms(platforms)))
+            facts.append(.init(String(localized: .Catalog.catWorksOn), CatalogFact.platforms(platforms)))
         }
         self.facts = facts
 
         toolFacts = Self.tools(listing)
-        toolNote = listing.plugin?.toolsFromServer == true ? "Actions are listed when you connect." : nil
+        toolNote = listing.plugin?.toolsFromServer == true ? String(localized: .Catalog.catToolsLater) : nil
     }
 
     static func tools(_ listing: CatalogPublicPackage) -> [CatalogFact] {
         var tools: [CatalogFact] = []
-        if let reads = listing.ability?.reads { tools.append(.init("Read tools", String(reads))) }
-        if let acts = listing.ability?.acts { tools.append(.init("Action tools", String(acts))) }
-        if let reads = listing.plugin?.reads { tools.append(.init("Reads", String(reads))) }
-        if let writes = listing.plugin?.writes { tools.append(.init("Changes", String(writes))) }
+        if let reads = listing.ability?.reads { tools.append(.init(String(localized: .Catalog.catReadTools), String(reads))) }
+        if let acts = listing.ability?.acts { tools.append(.init(String(localized: .Catalog.catActionTools), String(acts))) }
+        if let reads = listing.plugin?.reads { tools.append(.init(String(localized: .Catalog.catReadsLabel), String(reads))) }
+        if let writes = listing.plugin?.writes { tools.append(.init(String(localized: .Catalog.catChangesLabel), String(writes))) }
         return tools
     }
 
@@ -152,21 +153,21 @@ extension CatalogInstalledVersion.UpdatePolicy {
     var explanation: String? {
         switch self {
         case .unclassified: return nil
-        case .eligible: return "Eligible for automatic updates"
+        case .eligible: return String(localized: .Catalog.catHowByItself)
         case let .manual(reason, afterMs):
             switch reason {
-            case "major": return "Major version change"
+            case "major": return String(localized: .Catalog.catReasonMajor)
             case "too_new":
-                guard let afterMs, let date = Self.date(afterMs) else { return "Needs a person" }
-                return "Eligible after \(date.formatted(date: .abbreviated, time: .shortened))"
-            case "publisher": return "Publisher approval required"
-            case "asks": return "Review access"
-            case "picks": return "Choices required"
-            case "needs": return "New connection required"
-            case "removes": return "Removes a package"
-            case "tried": return "Already tried"
-            case "review_incomplete": return "Review incomplete"
-            default: return "Needs a person"
+                guard let afterMs, let date = Self.date(afterMs) else { return String(localized: .Catalog.catReasonPerson) }
+                return String(localized: .Catalog.catReasonTooNew(date: date.formatted(date: .abbreviated, time: .shortened)))
+            case "publisher": return String(localized: .Catalog.catReasonPublisher)
+            case "asks": return String(localized: .Catalog.catReasonReviewsAccess)
+            case "picks": return String(localized: .Catalog.catReasonChoices)
+            case "needs": return String(localized: .Catalog.catReasonConnection)
+            case "removes": return String(localized: .Catalog.catReasonRemoves)
+            case "tried": return String(localized: .Catalog.catReasonTried)
+            case "review_incomplete": return String(localized: .Catalog.catReasonIncomplete)
+            default: return String(localized: .Catalog.catReasonPerson)
             }
         }
     }
@@ -210,10 +211,10 @@ struct CatalogVersionContent {
         readiness = snapshot.readiness(for: version.id) ?? .unknown
         approvalID = readiness == .needsApproval && snapshot.freshness == .current ? version.id : nil
         if let receipt = version.automaticInstall, let date = CatalogInstalledVersion.UpdatePolicy.date(receipt.atMs) {
-            automaticHistory = "Updated automatically on \(date.formatted(date: .abbreviated, time: .omitted))"
+            automaticHistory = String(localized: .Catalog.catCameByItself(date: date.formatted(date: .abbreviated, time: .omitted)))
         } else { automaticHistory = nil }
         if version.pinned == true, installation.offeredVersion?.id == version.id, let next = version.updateVersion {
-            updateLine = "Update available · \(next)"
+            updateLine = String(localized: .Catalog.catUpdateVersion(version: next))
             updateReason = version.updatePolicy?.explanation
         } else {
             updateLine = nil
@@ -223,35 +224,39 @@ struct CatalogVersionContent {
         selectionMatters = selection == .notSelected || installation.versions.count > 1
         let selected = installation.versions.filter { $0.pinned == true }.map(\.version)
         selectionLine = selection == .notSelected && !selected.isEmpty
-            ? "Selected: \(selected.joined(separator: ", "))" : selection.label
+            ? String(localized: .Catalog.catSelectedVersions(versions: selected.joined(separator: ", "))) : selection.label
         let complete = snapshot.freshness == .current && snapshot.answer?.isComplete(for: version.id.package) == true
         let uses = CatalogUses(versions: [version])
-        if snapshot.freshness == .stale { evidenceLine = "Showing earlier computer results." }
-        else if !complete || !uses.isComplete { evidenceLine = "Computer results are partial." }
+        if snapshot.freshness == .stale { evidenceLine = String(localized: .Catalog.catEarlierResults) }
+        else if !complete || !uses.isComplete { evidenceLine = String(localized: .Catalog.catComputerPartial) }
         else { evidenceLine = nil }
         people = uses.people(names: names)
         useLine = if people.isEmpty {
-            complete && uses.isComplete ? "Installed · Not in use" : "Use unknown"
+            complete && uses.isComplete ? String(localized: .Catalog.catNotInUse) : String(localized: .Catalog.catUseUnknown)
         } else { uses.countLine }
     }
 }
 
 extension CatalogDirectoryEntry {
-    static let reviewWarning = "Not reviewed by CortexKit. Its listing comes from the open MCP directory. A Fonso must ask you before each action."
+    static let reviewWarning = String(localized: .Catalog.catDirectoryWarning)
 
     var signIn: String {
         switch authMethod {
-        case "oauth": "Browser"
-        case "none": "None"
-        default: "Not reported"
+        case "oauth": String(localized: .Catalog.catSignInBrowser)
+        case "none": String(localized: .Catalog.answerNone)
+        default: String(localized: .Catalog.catSignInUnknown)
         }
     }
 
     var facts: [CatalogFact] {
+        (category.map { [CatalogFact(String(localized: .Catalog.catCategory), $0)] } ?? []) + factsBesideCategory
+    }
+
+    /// Without the category, for a line that begins with it.
+    var factsBesideCategory: [CatalogFact] {
         var result: [CatalogFact] = []
-        if let category { result.append(.init("Category", category)) }
-        if let platforms, !platforms.isEmpty { result.append(.init("Works on", CatalogFact.platforms(platforms))) }
-        result.append(.init("Sign-in", signIn))
+        if let platforms, !platforms.isEmpty { result.append(.init(String(localized: .Catalog.catWorksOn), CatalogFact.platforms(platforms))) }
+        result.append(.init(String(localized: .Catalog.catSignIn), signIn))
         return result
     }
 }

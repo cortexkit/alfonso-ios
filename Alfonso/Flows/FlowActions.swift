@@ -16,26 +16,26 @@ enum FlowAction: String, CaseIterable, Sendable {
 
     var title: String {
         switch self {
-        case .pause: "Pause"
-        case .resume: "Resume"
-        case .uninstall: "Uninstall"
+        case .pause: String(localized: .Flows.flowActionPause)
+        case .resume: String(localized: .Flows.flowActionResume)
+        case .uninstall: String(localized: .Flows.flowUninstall)
         }
     }
 
     /// What the button says between the tap and the computer's answer.
     var underwayTitle: String {
         switch self {
-        case .pause: "Pausing…"
-        case .resume: "Resuming…"
-        case .uninstall: "Uninstalling…"
+        case .pause: String(localized: .Flows.flowActionPausing)
+        case .resume: String(localized: .Flows.flowActionResuming)
+        case .uninstall: String(localized: .Flows.flowUninstalling)
         }
     }
 
     /// The line below the button.
     var note: String? {
         switch self {
-        case .pause: "Pausing also stops a run that's under way."
-        case .resume: "After Resume, it goes on from its next time."
+        case .pause: String(localized: .Flows.flowActionPauseNote)
+        case .resume: String(localized: .Flows.flowActionResumeNote)
         case .uninstall: nil
         }
     }

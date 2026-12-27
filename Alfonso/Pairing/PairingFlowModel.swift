@@ -132,15 +132,15 @@ final class PairingFlowModel {
 
 
     /// The welcome screen's one-line statement of the in-person-once design.
-    static let welcomeTagline = "Pair once, in person; then reach home from anywhere."
+    static let welcomeTagline = String(localized: .Pairing.welcomeTagline)
     /// The two steps, as the person will meet them.
-    static let welcomeSteps = "Add this phone → sign in → scan the computer's pairing code."
-    static let deviceNameRequiredMessage = "Give this phone a name so your other devices recognize it."
+    static let welcomeSteps = String(localized: .Pairing.welcomeSteps)
+    static let deviceNameRequiredMessage = String(localized: .Pairing.nameRequired)
     /// Shown when the account service refuses enrollment because the account is
     /// not a personal one. It is the only refusal a healthy account can hit, so
     /// it earns wording of its own rather than the generic failure message.
     static let notPersonalAccountMessage =
-        "This isn't a personal account. Alfonso pairs with your personal CortexKit account — service and bot accounts can't enroll a phone."
-    static let genericEnrollmentFailureMessage = "Couldn't enroll this phone right now. Check your connection and try again."
-    static let revokedMessage = "This device was removed — re-add to continue."
+        String(localized: .Pairing.notPersonal)
+    static let genericEnrollmentFailureMessage = String(localized: .Pairing.enrollFailed)
+    static let revokedMessage = String(localized: .Pairing.phoneRemovedReadd)
 }

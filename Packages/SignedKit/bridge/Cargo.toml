@@ -11,9 +11,12 @@ crate-type = ["staticlib", "rlib"]
 
 [dependencies]
 base64 = "0.22"
+link-words = { workspace = true }
+phone-approval = { workspace = true }
 phone-signed = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true, features = ["raw_value"] }
+service-answers = { workspace = true }
 
 [dev-dependencies]
 p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }

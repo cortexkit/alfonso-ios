@@ -113,8 +113,8 @@ struct PermissionGrant: Codable, Equatable, Sendable, Identifiable {
     var effectStatusLine: String? {
         switch effect {
         case nil: return nil
-        case "deny": return "Not allowed"
-        default: return "This app can't tell what this allows"
+        case "deny": return String(localized: .Permissions.permRefused)
+        default: return String(localized: .Permissions.permEffectUnknown)
         }
     }
 
@@ -139,11 +139,13 @@ struct PermissionGrant: Codable, Equatable, Sendable, Identifiable {
     /// person installed, is called. Its label is only what the module says
     /// about itself, so its id always stands beside it, and an id that equals
     /// an own module's never gets that module's name.
-    var installedModuleTitle: String? {
+    var installedModuleTitle: String? { installedModuleName.map { String(localized: .Permissions.permInstalledModule(name: $0)) } }
+
+    /// The module's label with its id, without the remark that the person installed it.
+    var installedModuleName: String? {
         guard holderKind == "installed_module", let id = programHolderID.map(DisplayLiteral.text) else { return nil }
         let label = holderLabel.map(DisplayLiteral.text)?.trimmingCharacters(in: .whitespaces) ?? ""
-        let name = label.isEmpty || label == id ? id : "\(label) (\(id))"
-        return "\(name), a module you installed"
+        return label.isEmpty || label == id ? id : "\(label) (\(id))"
     }
 
     /// Grant ids are opaque per provider, so a grant is only identified by its
@@ -245,11 +247,12 @@ struct PermissionModuleReading: Codable, Equatable, Sendable {
 enum PermissionsListReply: Equatable, Sendable {
     /// The inventory has not changed since `since_version`; keep what is shown.
     case unchanged(version: String)
-    case inventory(version: String, modules: [PermissionModuleReading])
+    /// `wentBack` comes only when the read asked for it.
+    case inventory(version: String, modules: [PermissionModuleReading], wentBack: PermissionsWentBack? = nil)
 
     var version: String {
         switch self {
-        case let .unchanged(version), let .inventory(version, _): return version
+        case let .unchanged(version), let .inventory(version, _, _): return version
         }
     }
 }
@@ -307,13 +310,15 @@ extension ManagementClient {
     /// Opt in to email scope only when the caller can show account-scoped email rules, including replies, and to
     /// the last read rows of a module that is off only when it says that they are old. The latter also asks which
     /// modules couldn't read some of their own permissions. `canSign` asks for the rows that wait for this phone's signature
-    /// and for the records of shared refusals. A build that can't sign never asks for them.
+    /// and for the records of shared refusals. A build that can't sign never asks for them. `includeWentBack` asks whether the
+    /// permissions are from an older day.
     func permissionsListAll(sinceVersion: String? = nil, includeEmailScope: Bool = false,
-                            includeLastRead: Bool = false, canSign: Bool = false) async throws -> PermissionsListReply {
+                            includeLastRead: Bool = false, canSign: Bool = false,
+                            includeWentBack: Bool = false) async throws -> PermissionsListReply {
         var params: [String: any Sendable] = [:]
         if let sinceVersion { params["since_version"] = sinceVersion }
         let features = (includeEmailScope ? ["email-scope", "email-scope-replies"] : []) + (includeLastRead ? ["last-read-permissions", "incomplete-permissions"] : [])
-            + (canSign ? [PermissionsPrepare.feature] : [])
+            + (canSign ? [PermissionsPrepare.feature] : []) + (includeWentBack ? [PermissionsWentBack.feature] : [])
         if !features.isEmpty { params["clientFeatures"] = features }
         let data = try await call(method: FedOperation.permissionsListAll.rawValue, params: params)
         return try PermissionsReplyParser.listReply(from: data, sinceVersion: sinceVersion)
@@ -399,7 +404,7 @@ enum PermissionsReplyParser {
         guard let modules = object["modules"] as? [Any] else {
             throw ManagementCallError(message: "permissions list reply had no modules")
         }
-        return .inventory(version: version, modules: try modules.map(moduleReading))
+        return .inventory(version: version, modules: try modules.map(moduleReading), wentBack: PermissionsWentBack(object["went_back"]))
     }
 
     private static func moduleReading(_ value: Any) throws -> PermissionModuleReading {

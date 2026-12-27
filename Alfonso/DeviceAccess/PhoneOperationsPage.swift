@@ -74,7 +74,7 @@ final class PhoneOperationsPage: MenuScrollPage {
 
         var boxes: [MenuBox] = []
         if case .modules = level {
-            let title = PhoneOperationsListLayout.text(.init("\(PhoneOperationsCopy.row) on \(visit.computerName)"),
+            let title = PhoneOperationsListLayout.text(.init(String(localized: .DeviceAccess.reachTitleOn(computer: visit.computerName))),
                 font: PaperText.font(.title2, category: category, weight: .semibold, design: .rounded),
                 color: PaperPalette.ink, width: width, header: true)
             let heading = [title] + (status.map { [note($0, width: width)] } ?? [])

@@ -124,6 +124,8 @@ struct EmptyModelListTests: AsyncPredicateTestWaits {
         // Routing hears of the new program some minutes later. Until then its answer doesn't mean a missing sign-in.
         await client.set(.openCode, ["state": "ready"])
         await stage.dismiss(form)
+        // The page asks by itself, but only at its next turn.
+        await ComputerPrograms.shared(by: client).read()
         #expect(await eventually {
             form.view.layoutIfNeeded()
             return stage.texts(in: form.view).contains("OpenCode 2 is still starting. Its models show in a few minutes.")

@@ -9,27 +9,29 @@ struct AppIconChoice: Equatable, Sendable {
     var iconName: String? { id.map { "AppIcon-\($0)" } }
     var previewName: String { "AppIconPreview-\(id ?? "automatic")" }
 
-    static let automatic = Self(id: nil, name: "Automatic")
-    static let all = [automatic] + [
-        "Cream",
-        "Sand",
-        "Butter",
-        "Yellow",
-        "Peach",
-        "Coral",
-        "Pink",
-        "Lilac",
-        "Sky",
-        "Mint",
-        "Lime",
-        "Grey",
-        "Sunrise",
-        "Dawn",
-        "Lagoon",
-        "Night",
-        "Black",
-        "Plum",
-    ].map { Self(id: $0.lowercased(), name: $0) }
+    static let automatic = Self(id: nil, name: String(localized: .Settings.iconAutomatic))
+    static let all: [Self] = [automatic] + colors.map { Self(id: $0.id, name: $0.name) }
+
+    private static let colors: [(id: String, name: String)] = [
+        ("cream", String(localized: .Settings.iconCream)),
+        ("sand", String(localized: .Settings.iconSand)),
+        ("butter", String(localized: .Settings.iconButter)),
+        ("yellow", String(localized: .Settings.iconYellow)),
+        ("peach", String(localized: .Settings.iconPeach)),
+        ("coral", String(localized: .Settings.iconCoral)),
+        ("pink", String(localized: .Settings.iconPink)),
+        ("lilac", String(localized: .Settings.iconLilac)),
+        ("sky", String(localized: .Settings.iconSky)),
+        ("mint", String(localized: .Settings.iconMint)),
+        ("lime", String(localized: .Settings.iconLime)),
+        ("grey", String(localized: .Settings.iconGrey)),
+        ("sunrise", String(localized: .Settings.iconSunrise)),
+        ("dawn", String(localized: .Settings.iconDawn)),
+        ("lagoon", String(localized: .Settings.iconLagoon)),
+        ("night", String(localized: .Settings.iconNight)),
+        ("black", String(localized: .Settings.iconBlack)),
+        ("plum", String(localized: .Settings.iconPlum)),
+    ]
 }
 
 /// The icon iOS shows for the app. iOS keeps the choice and confirms each change with its own alert.

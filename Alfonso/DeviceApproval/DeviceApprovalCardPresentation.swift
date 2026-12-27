@@ -94,9 +94,9 @@ struct DeviceApprovalClock {
     func moment(_ date: Date) -> String {
         let time = format(date, "jmm")
         return switch distance(to: date) {
-        case .today: "at \(time)"
-        case .week: "on \(format(date, "EEEE")) at \(time)"
-        case .further: "on \(format(date, "dMMMM")) at \(time)"
+        case .today: String(localized: .DeviceApproval.momentToday(time: time))
+        case .week: String(localized: .DeviceApproval.momentDay(day: format(date, "EEEE"), time: time))
+        case .further: String(localized: .DeviceApproval.momentDay(day: format(date, "dMMMM"), time: time))
         }
     }
 
@@ -212,7 +212,7 @@ struct DeviceApprovalCardPresentation: Equatable {
         switch keyStatus {
         case .successorRequired:
             canSign = false
-            keyNote = "This phone can't answer this until it's added to your account again."
+            keyNote = String(localized: .DeviceApproval.answerAfterReadding)
         case .unknown, .ready, .setupNeeded:
             canSign = true
             keyNote = nil
@@ -223,24 +223,24 @@ struct DeviceApprovalCardPresentation: Equatable {
         if outcome == .outcomeUnknown {
             // The answer may already have landed, so nothing is offered that
             // could send it twice; Check again only reads.
-            actions = [Action(button: .checkAgain, title: "Check again")]
+            actions = [Action(button: .checkAgain, title: String(localized: .DeviceApproval.deviceCheckAgain))]
         }
         let firstAnswerNote = keyStatus == .setupNeeded && outcome != .outcomeUnknown ? firstAnswerLine : nil
         let thisPhoneNote = subject.isThisPhone ? thisPhoneLine(subject) : nil
 
         switch subject {
         case let .enrollment(card):
-            let noun = noun(platformName: card.platformName, roster: card.view.target.roster)
+            let computer = isComputer(platformName: card.platformName, roster: card.view.target.roster)
             return DeviceApprovalCardPresentation(
-                title: card.isThisPhone ? "This phone is waiting to join your account"
-                    : "\(article(noun)) wants to join your account",
+                title: card.isThisPhone ? String(localized: .DeviceApproval.deviceJoinsThis)
+                    : computer ? String(localized: .DeviceApproval.joinsTitleComputer)
+                    : String(localized: .DeviceApproval.joinsTitleDevice),
                 deviceName: joiningName(card.deviceName),
                 code: nil,
                 summary: card.view.target.roster == .pair ? pairLine : nil,
                 rows: rows(signInMethod: card.signInMethod, platformName: card.platformName,
                            createdAt: card.createdAt, clock: clock),
-                deadline: deadlineLine("Joins", at: card.deadline, held: card.automaticHold != nil,
-                                       verb: "cancelled", clock: clock),
+                deadline: deadlineLine(.joins, at: card.deadline, held: card.automaticHold != nil, clock: clock),
                 holdNote: card.automaticHold == nil ? nil : holdLine,
                 predecessor: card.predecessor.map { _ in
                     predecessorLine(name: predecessorName, roster: card.view.target.roster, thisPhone: card.isThisPhone)
@@ -250,18 +250,20 @@ struct DeviceApprovalCardPresentation: Equatable {
                 resolved: nil,
                 actions: actions)
         case let .removal(card):
-            let noun = noun(platformName: card.platformName, roster: card.view.target.roster)
+            let computer = isComputer(platformName: card.platformName, roster: card.view.target.roster)
             let isRotation = card.kind == "rotate-token"
             let title: String
-            let lead: String
+            let happens: AtDeadline
             if isRotation {
-                title = card.isThisPhone ? "This phone's access token is being replaced"
-                    : "\(article(noun))'s access token is being replaced"
-                lead = "Replaces its access token"
+                title = card.isThisPhone ? String(localized: .DeviceApproval.deviceTokenThis)
+                    : computer ? String(localized: .DeviceApproval.tokenTitleComputer)
+                    : String(localized: .DeviceApproval.tokenTitleDevice)
+                happens = .replacesToken
             } else {
-                title = card.isThisPhone ? "This phone is being removed from your account"
-                    : "\(article(noun)) is being removed from your account"
-                lead = card.isThisPhone ? "Removes this phone's access" : "Removes its access"
+                title = card.isThisPhone ? String(localized: .DeviceApproval.deviceRemovedThis)
+                    : computer ? String(localized: .DeviceApproval.removalTitleComputer)
+                    : String(localized: .DeviceApproval.removalTitleDevice)
+                happens = card.isThisPhone ? .removesThisPhone : .removes
             }
             return DeviceApprovalCardPresentation(
                 title: title,
@@ -270,8 +272,7 @@ struct DeviceApprovalCardPresentation: Equatable {
                 summary: nil,
                 rows: rows(signInMethod: card.signInMethod, platformName: card.platformName,
                            createdAt: card.createdAt, clock: clock),
-                deadline: deadlineLine(lead, at: card.deadline, held: card.automaticHold != nil,
-                                       verb: "cancelled", clock: clock),
+                deadline: deadlineLine(happens, at: card.deadline, held: card.automaticHold != nil, clock: clock),
                 holdNote: card.automaticHold == nil ? nil : holdLine,
                 predecessor: nil,
                 note: keyNote ?? thisPhoneNote ?? (isAlsoJoining ? alsoJoiningLine : firstAnswerNote),
@@ -280,13 +281,12 @@ struct DeviceApprovalCardPresentation: Equatable {
                 actions: actions)
         case let .merge(card):
             return DeviceApprovalCardPresentation(
-                title: "Two accounts are being linked",
+                title: String(localized: .DeviceApproval.deviceLinks),
                 deviceName: nil,
                 code: nil,
-                summary: "Someone asked to link another account with yours. If it wasn't you, stop it.",
-                rows: [Row(label: "Asked", value: clock.text(card.createdAt))],
-                deadline: deadlineLine("Links them", at: card.deadline, held: card.automaticHold != nil,
-                                       verb: "stopped", clock: clock),
+                summary: String(localized: .DeviceApproval.deviceLinksText),
+                rows: [Row(label: String(localized: .DeviceApproval.delAsked), value: clock.text(card.createdAt))],
+                deadline: deadlineLine(.links, at: card.deadline, held: card.automaticHold != nil, clock: clock),
                 holdNote: card.automaticHold == nil ? nil : holdLine,
                 predecessor: nil,
                 note: keyNote ?? firstAnswerNote,
@@ -299,18 +299,17 @@ struct DeviceApprovalCardPresentation: Equatable {
 
     // MARK: Pieces
 
-    static let alsoJoiningLine = "This device is also asking to join your account. Answer that request first."
+    static let alsoJoiningLine = String(localized: .DeviceApproval.deviceSameJoins)
 
-    static let firstAnswerLine = "The first time, this phone asks twice: "
-        + "once to let Alfonso approve here, once for this request."
+    static let firstAnswerLine = String(localized: .DeviceApproval.firstAnswerNote)
 
-    static let holdLine = "This is the earliest time. It may be later."
+    static let holdLine = String(localized: .DeviceApproval.earliestTimeNote)
 
     /// A pair is a computer joining with both of its parts, its connection
     /// to the other devices and its account key, under one code. The card
     /// says what that lets it do and nothing about keys or parts: the person
     /// approves one computer. The desktop's card uses the same words.
-    static let pairLine = "Approving lets it use your account and connect to your other devices."
+    static let pairLine = String(localized: .DeviceApproval.deviceWholeComputer)
 
     /// A resolved card, or a done or settled outcome, ends the card.
     private static func implicitResolution(
@@ -331,13 +330,13 @@ struct DeviceApprovalCardPresentation: Equatable {
         let order: [DeviceApprovalAction] = [.cancel, .cancelRemoval, .vetoMerge, .approve, .authorizeRemoval]
         return order.filter(subject.actions.contains).map { action in
             switch action {
-            case .approve: return Action(button: .approve, title: "Approve")
-            case .cancel: return Action(button: .cancel, title: "Cancel request")
+            case .approve: return Action(button: .approve, title: String(localized: .DeviceApproval.actApprove))
+            case .cancel: return Action(button: .cancel, title: String(localized: .DeviceApproval.deviceCancelRequest))
             case .authorizeRemoval:
-                return Action(button: .authorizeRemoval, title: isRotation ? "Replace now" : "Remove now")
+                return Action(button: .authorizeRemoval, title: isRotation ? String(localized: .DeviceApproval.deviceReplaceNow) : String(localized: .DeviceApproval.deviceRemoveNow))
             case .cancelRemoval:
-                return Action(button: .cancelRemoval, title: isRotation ? "Cancel" : "Cancel removal")
-            case .vetoMerge: return Action(button: .vetoMerge, title: "Stop linking")
+                return Action(button: .cancelRemoval, title: isRotation ? String(localized: .DeviceApproval.cancel) : String(localized: .DeviceApproval.deviceCancelRemoval))
+            case .vetoMerge: return Action(button: .vetoMerge, title: String(localized: .DeviceApproval.deviceStopLink))
             }
         }
     }
@@ -345,19 +344,17 @@ struct DeviceApprovalCardPresentation: Equatable {
     private static func thisPhoneLine(_ subject: DeviceApprovalSubject) -> String {
         switch subject {
         case .enrollment:
-            return "Another device has to approve this phone. If you didn't ask for this, cancel it."
+            return String(localized: .DeviceApproval.waitingText)
         case .removal, .merge:
-            return "If you didn't ask for this, cancel it."
+            return String(localized: .DeviceApproval.deviceNotYou)
         }
     }
 
-    /// "computer" for a desktop platform, a machine or a computer pair,
-    /// "device" otherwise.
-    static func noun(platformName: String?, roster: DeviceApprovalRoster) -> String {
-        platformName != nil || roster == .machine || roster == .pair ? "computer" : "device"
+    /// Whether the cards call it a computer: a desktop platform, a machine or a
+    /// computer pair. They call everything else a device.
+    private static func isComputer(platformName: String?, roster: DeviceApprovalRoster) -> Bool {
+        platformName != nil || roster == .machine || roster == .pair
     }
-
-    static func article(_ noun: String) -> String { "A \(noun)" }
 
     /// Device names are chosen by whoever enrolled the device, so they are
     /// quoted and never read as the app's own label. Hidden characters that
@@ -375,52 +372,84 @@ struct DeviceApprovalCardPresentation: Equatable {
 
     static func signInName(_ method: String) -> String {
         switch method {
-        case "email": return "Email"
+        case "email": return String(localized: .DeviceApproval.signInWayEmail)
         case "github": return "GitHub"
-        case "passkey": return "Passkey"
+        case "passkey": return String(localized: .DeviceApproval.signInWayPasskey)
         case "apple": return "Apple"
         case "google": return "Google"
-        default: return "Not recorded"
+        default: return String(localized: .DeviceApproval.signInWayUnknown)
         }
     }
 
     private static func rows(
         signInMethod: String, platformName: String?, createdAt: Date, clock: DeviceApprovalClock
     ) -> [Row] {
-        var rows = [Row(label: "Sign-in", value: signInName(signInMethod))]
-        if let platformName { rows.append(Row(label: "Platform", value: platformName)) }
-        rows.append(Row(label: "Asked", value: clock.text(createdAt)))
+        var rows = [Row(label: String(localized: .DeviceApproval.signInLabel), value: signInName(signInMethod))]
+        if let platformName { rows.append(Row(label: String(localized: .DeviceApproval.platformLabel), value: platformName)) }
+        rows.append(Row(label: String(localized: .DeviceApproval.delAsked), value: clock.text(createdAt)))
         return rows
     }
+
+    /// What the account does by itself at the deadline, unless somebody stops it.
+    private enum AtDeadline { case joins, replacesToken, removesThisPhone, removes, links }
 
     /// "Joins on Tuesday at 14:30 unless cancelled". While the account holds the
     /// request the time is only the earliest, and the line says so.
     private static func deadlineLine(
-        _ lead: String, at deadline: Date, held: Bool, verb: String, clock: DeviceApprovalClock
+        _ happens: AtDeadline, at deadline: Date, held: Bool, clock: DeviceApprovalClock
     ) -> String {
         let moment = clock.moment(deadline)
-        if held { return "\(lead) \(moment) at the earliest, unless \(verb)" }
-        if deadline <= clock.now { return "\(lead) soon unless \(verb). It was due \(moment)" }
-        return "\(lead) \(moment) unless \(verb)"
+        let overdue = deadline <= clock.now
+        switch happens {
+        case .joins:
+            if held { return String(localized: .DeviceApproval.joinsEarliest(time: moment)) }
+            return String(localized: overdue ? .DeviceApproval.joinsOverdue(time: moment)
+                : .DeviceApproval.joinsUnlessCancelled(time: moment))
+        case .replacesToken:
+            if held { return String(localized: .DeviceApproval.replacesTokenEarliest(time: moment)) }
+            return String(localized: overdue ? .DeviceApproval.replacesTokenOverdue(time: moment)
+                : .DeviceApproval.replacesTokenUnlessCancelled(time: moment))
+        case .removesThisPhone:
+            if held { return String(localized: .DeviceApproval.removesThisEarliest(time: moment)) }
+            return String(localized: overdue ? .DeviceApproval.removesThisOverdue(time: moment)
+                : .DeviceApproval.removesThisUnlessCancelled(time: moment))
+        case .removes:
+            if held { return String(localized: .DeviceApproval.removesEarliest(time: moment)) }
+            return String(localized: overdue ? .DeviceApproval.removesOverdue(time: moment)
+                : .DeviceApproval.removesUnlessCancelled(time: moment))
+        case .links:
+            if held { return String(localized: .DeviceApproval.linksEarliest(time: moment)) }
+            return String(localized: overdue ? .DeviceApproval.linksOverdue(time: moment)
+                : .DeviceApproval.linksUnlessStopped(time: moment))
+        }
     }
 
     /// The predecessor is on the same roster as the device replacing it.
     private static func predecessorLine(name: String?, roster: DeviceApprovalRoster, thisPhone: Bool) -> String {
-        let named = name.map(quoted) ?? "the \(roster == .machine ? "computer" : "device") it replaces"
-        return thisPhone ? "When it joins, \(named) is removed." : "Approving also removes \(named)."
+        let computer = roster == .machine
+        if let name = name.map(quoted) {
+            return String(localized: thisPhone ? .DeviceApproval.deviceAlsoRemovesThis(name: name)
+                : .DeviceApproval.deviceAlsoRemoves(name: name))
+        }
+        if thisPhone {
+            return String(localized: computer ? .DeviceApproval.deviceAlsoRemovesThisTheComputer
+                : .DeviceApproval.deviceAlsoRemovesThisTheDevice)
+        }
+        return String(localized: computer ? .DeviceApproval.deviceAlsoRemovesTheComputer
+            : .DeviceApproval.deviceAlsoRemovesTheDevice)
     }
 
     /// One plain sentence for how an action ended, or nil for nothing to say.
     static func noticeLine(_ outcome: DeviceApprovalActionOutcome) -> String? {
         switch outcome {
         case .done, .settled, .notSigned: return nil
-        case .cardChanged: return "This request changed. Check it again before you decide."
-        case .notRecorded: return "Your answer didn't reach your account. Nothing changed. You can try again."
-        case .outcomeUnknown: return "Your answer may not have reached your account. Check again to see what happened."
-        case .removalStored: return "Your account has this removal but hasn't finished it. Remove it again to finish."
+        case .cardChanged: return String(localized: .DeviceApproval.deviceChanged)
+        case .notRecorded: return String(localized: .DeviceApproval.deviceNotArrived)
+        case .outcomeUnknown: return String(localized: .DeviceApproval.deviceMayHaveArrived)
+        case .removalStored: return String(localized: .DeviceApproval.deviceNotFinished)
         case .setupRequired: return refusalLine(.actionKeyRequired)
         case let .setupFailed(setup): return setupNotice(setup)
-        case .successorRequired: return "This phone can't answer requests until it's added to your account again."
+        case .successorRequired: return String(localized: .DeviceApproval.cannotAnswerUntilReadded)
         case let .refused(refusal): return refusalLine(refusal)
         case let .failed(error): return failureLine(error)
         }
@@ -431,9 +460,9 @@ struct DeviceApprovalCardPresentation: Equatable {
     static func setupNotice(_ outcome: DeviceApprovalSetupOutcome) -> String? {
         switch outcome {
         case .ready, .notSigned, .successorRequired: return nil
-        case .contextMismatch: return "Something didn't match your account. Nothing was set up."
-        case .outcomeUnknown: return "Set-up may not have finished. Try again."
-        case .keyUnavailable: return "This phone couldn't make a key for approvals."
+        case .contextMismatch: return String(localized: .DeviceApproval.keyMismatch)
+        case .outcomeUnknown: return String(localized: .DeviceApproval.keyNotFinished)
+        case .keyUnavailable: return String(localized: .DeviceApproval.keyNotMade)
         case let .refused(refusal): return refusalLine(refusal)
         case let .failed(error):
             // An unreadable reply can come after the signed registration was
@@ -447,33 +476,33 @@ struct DeviceApprovalCardPresentation: Equatable {
     /// reach your account" would send the person checking their network.
     static func failureLine(_ error: DeviceApprovalCallError) -> String {
         switch error {
-        case .notSignedIn: "This phone isn't signed in to an account."
+        case .notSignedIn: String(localized: .DeviceApproval.deviceNotSignedIn)
         case .malformedReply: unreadableLine
         case .appTooOld: AppTooOld.sentence
-        default: "Couldn't reach your account. Try again."
+        default: String(localized: .DeviceApproval.joiningNoConnection)
         }
     }
 
-    static let unreadableLine = "Your account answered in a way this version of Alfonso can't read."
+    static let unreadableLine = String(localized: .DeviceApproval.deviceUnreadableReply)
 
     static func refusalLine(_ refusal: DeviceApprovalRefusal) -> String {
         switch refusal {
-        case .actionKeyConflict: return "This phone can't answer requests until it's added to your account again."
-        case .devicePending: return "This phone is still waiting to be approved."
-        case .accountNotActive: return "This account is no longer active."
-        case .notAuthenticated: return "Your account didn't accept this phone's sign-in. Sign in again."
-        case .signatureInvalid: return "Your account didn't accept the signature. Nothing changed."
-        case .approverRemoved: return "This phone can no longer answer for this account."
-        case .approverChanged, .challengeExpired, .challengeSpent: return "That took too long. Try again."
-        case .operationNotFound: return "This request is gone."
-        case .operationChanged: return "This request changed. Check it again before you decide."
-        case .alreadyDecided: return "Someone already decided this."
+        case .actionKeyConflict: return String(localized: .DeviceApproval.cannotAnswerUntilReadded)
+        case .devicePending: return String(localized: .DeviceApproval.stillWaiting)
+        case .accountNotActive: return String(localized: .DeviceApproval.refusalNotActive)
+        case .notAuthenticated: return String(localized: .DeviceApproval.accountSignInAgain)
+        case .signatureInvalid: return String(localized: .DeviceApproval.deviceSignatureRefused)
+        case .approverRemoved: return String(localized: .DeviceApproval.devicePhoneRemoved)
+        case .approverChanged, .challengeExpired, .challengeSpent: return String(localized: .DeviceApproval.troubleExpired)
+        case .operationNotFound: return String(localized: .DeviceApproval.refusalRequestGone)
+        case .operationChanged: return String(localized: .DeviceApproval.deviceChanged)
+        case .alreadyDecided: return String(localized: .DeviceApproval.deviceDecided)
         case .accountFull:
-            return "Your account has no room for another device. Remove one you don't use, then approve this one again."
-        case .retryLater: return "Your account is busy. Try again in a minute."
-        case .sequenceExhausted: return "Your account can't take this right now. Nothing changed."
+            return String(localized: .DeviceApproval.deviceNoRoom)
+        case .retryLater: return String(localized: .DeviceApproval.deviceBusy)
+        case .sequenceExhausted: return String(localized: .DeviceApproval.deviceNotNow)
         case .actionKeyRequired, .invalidRequest, .payloadTooLarge, .other:
-            return "Your account refused this. Nothing changed."
+            return String(localized: .DeviceApproval.refusalOther)
         }
     }
 
@@ -489,21 +518,21 @@ struct DeviceApprovalCardPresentation: Equatable {
         let facts: [Row]
         switch subject {
         case let .enrollment(card):
-            title = card.isThisPhone ? "This phone's request to join" : "Request to join your account"
+            title = card.isThisPhone ? String(localized: .DeviceApproval.deviceTitleJoinThis) : String(localized: .DeviceApproval.deviceTitleJoin)
             deviceName = joiningName(card.deviceName)
             code = nil
             facts = rows(signInMethod: card.signInMethod, platformName: card.platformName,
                          createdAt: card.createdAt, clock: clock)
         case let .removal(card):
             let isRotation = card.kind == "rotate-token"
-            title = isRotation ? "Access token replacement" : (card.isThisPhone ? "Removing this phone" : "Device removal")
+            title = isRotation ? String(localized: .DeviceApproval.deviceTitleToken) : (card.isThisPhone ? String(localized: .DeviceApproval.deviceTitleRemoveThis) : String(localized: .DeviceApproval.deviceTitleRemove))
             deviceName = quoted(card.deviceName)
             code = isAlsoJoining ? nil : card.comparisonCode
             facts = rows(signInMethod: card.signInMethod, platformName: card.platformName,
                          createdAt: card.createdAt, clock: clock)
         case let .merge(card):
-            title = "Linking two accounts"
-            facts = [Row(label: "Asked", value: clock.text(card.createdAt))]
+            title = String(localized: .DeviceApproval.deviceTitleLink)
+            facts = [Row(label: String(localized: .DeviceApproval.delAsked), value: clock.text(card.createdAt))]
         }
         return DeviceApprovalCardPresentation(
             title: title, deviceName: deviceName, code: code, summary: nil, rows: facts,
@@ -520,17 +549,17 @@ struct DeviceApprovalCardPresentation: Equatable {
             case .approve:
                 // A computer still has to hear of the approval, and looks for it only every few minutes.
                 guard case let .enrollment(card) = subject,
-                      noun(platformName: card.platformName, roster: card.view.target.roster) == "computer" else {
-                    return "You approved it. It has joined your account."
+                      isComputer(platformName: card.platformName, roster: card.view.target.roster) else {
+                    return String(localized: .DeviceApproval.youJoined)
                 }
-                return "You approved it. This computer is being added. That can take some minutes."
-            case .cancel: return "You cancelled it. It won't join your account."
+                return String(localized: .DeviceApproval.youJoinedSoon)
+            case .cancel: return String(localized: .DeviceApproval.youNotJoined)
             case .authorizeRemoval:
-                return isRotation ? "You replaced its access token." : "You removed it from your account."
+                return isRotation ? String(localized: .DeviceApproval.youReplaced) : String(localized: .DeviceApproval.youRemoved)
             case .cancelRemoval:
-                return isRotation ? "You cancelled it. Its access token stays the same."
-                    : "You cancelled the removal. It keeps its access."
-            case .vetoMerge: return "You stopped it. The accounts stay separate."
+                return isRotation ? String(localized: .DeviceApproval.youKeptToken)
+                    : String(localized: .DeviceApproval.youKept)
+            case .vetoMerge: return String(localized: .DeviceApproval.youStoppedLink)
             }
         case let .ended(state):
             return endedLine(kind: subject.kind, state: state, isRotation: isRotation)
@@ -540,18 +569,18 @@ struct DeviceApprovalCardPresentation: Equatable {
     /// How an operation ended, from its family and final state alone.
     static func endedLine(kind: DeviceApprovalNotice.Kind, state: String?, isRotation: Bool) -> String {
         switch (kind, state) {
-        case (.approval, "active"?): return "It has joined your account."
-        case (.approval, "cancelled"?): return "Cancelled. It didn't join your account."
+        case (.approval, "active"?): return String(localized: .DeviceApproval.itJoined)
+        case (.approval, "cancelled"?): return String(localized: .DeviceApproval.itNotJoined)
         case (.removal, "cancelled"?):
-            return isRotation ? "Cancelled. Its access token stays the same." : "Cancelled. It keeps its access."
+            return isRotation ? String(localized: .DeviceApproval.itKeptToken) : String(localized: .DeviceApproval.itKept)
         // While it's retiring, a device that hasn't heard of the removal yet may still answer it.
-        case (.removal, "retiring"?): return "Removed from your account."
-        case (.removal, "removed"?): return "Removed. It no longer has access."
-        case (.removal, "rotated"?): return "Its access token was replaced."
-        case (.removal, "superseded"?): return "A newer request replaced this one."
-        case (.merge, "cancelled"?): return "Stopped. The accounts stay separate."
-        case (.merge, "closing"?), (.merge, "merged"?): return "The accounts were linked."
-        default: return "Already settled. Nothing to do here."
+        case (.removal, "retiring"?): return String(localized: .DeviceApproval.itRemoved)
+        case (.removal, "removed"?): return String(localized: .DeviceApproval.itRemovedForGood)
+        case (.removal, "rotated"?): return String(localized: .DeviceApproval.itReplaced)
+        case (.removal, "superseded"?): return String(localized: .DeviceApproval.itSuperseded)
+        case (.merge, "cancelled"?): return String(localized: .DeviceApproval.itStoppedLink)
+        case (.merge, "closing"?), (.merge, "merged"?): return String(localized: .DeviceApproval.itLinked)
+        default: return String(localized: .DeviceApproval.deviceSettled)
         }
     }
 }
@@ -567,6 +596,8 @@ struct DeviceApprovalConfirmation: Equatable {
     let lead: String
     /// Nil for a joining device whose name could be read as a code.
     let deviceName: String?
+    /// The same name without quotation marks, for a sentence that has its own.
+    private let bareName: String?
     /// Only removals display the expected code. A join must be checked from
     /// the joining device's screen, not copied from the approving phone.
     let code: String?
@@ -595,10 +626,9 @@ struct DeviceApprovalConfirmation: Equatable {
 
     func mismatchMessage(for entry: String) -> String? {
         guard Self.ungroup(entry).count == Self.codeLength, !matches(entry) else { return nil }
-        return "The code doesn't match. Check the code shown on \(deviceName ?? Self.unnamed)."
+        guard let bareName else { return String(localized: .DeviceApproval.deviceWrongNew) }
+        return String(localized: .DeviceApproval.deviceWrong(name: bareName))
     }
-
-    private static let unnamed = "the new device"
 
     private static func ungroup(_ entry: String) -> String {
         entry.replacingOccurrences(of: "-", with: "")
@@ -617,31 +647,36 @@ struct DeviceApprovalConfirmation: Equatable {
         case let (.enrollment(card), .approve):
             guard card.actions.contains(.approve) else { return nil }
             let name = DeviceApprovalCardPresentation.joiningName(card.deviceName)
+            let bareName = name == nil ? nil : VisibleCodes.display(card.deviceName)
             return DeviceApprovalConfirmation(
-                title: "Check the code",
-                lead: "Type the code shown on \(name ?? unnamed).",
+                title: String(localized: .DeviceApproval.checkCodeTitle),
+                lead: bareName.map { String(localized: .DeviceApproval.deviceTypeCode(name: $0)) }
+                    ?? String(localized: .DeviceApproval.deviceTypeCodeNew),
                 deviceName: name,
+                bareName: bareName,
                 code: nil,
                 expectedCode: card.comparisonCode,
-                warning: "Only approve if you asked to add this device. If you didn't, cancel the request.",
+                warning: String(localized: .DeviceApproval.approveWarning),
                 confirmTitle: VerificationWords.approve,
                 isDestructive: false,
-                otherTitle: "Cancel request",
+                otherTitle: String(localized: .DeviceApproval.deviceCancelRequest),
                 otherCancelsRequest: true)
         case let (.removal(card), .authorizeRemoval):
             guard card.actions.contains(.authorizeRemoval) else { return nil }
             let isRotation = card.kind == "rotate-token"
+            let bareName = VisibleCodes.display(card.deviceName)
             return DeviceApprovalConfirmation(
-                title: isRotation ? "Replace its access token now?" : "Remove it now?",
-                lead: "Retype the code below for \(DeviceApprovalCardPresentation.quoted(card.deviceName)).",
+                title: isRotation ? String(localized: .DeviceApproval.replaceTokenQuestion) : String(localized: .DeviceApproval.removeQuestion),
+                lead: String(localized: .DeviceApproval.retypeCode(name: bareName)),
                 deviceName: DeviceApprovalCardPresentation.quoted(card.deviceName),
+                bareName: bareName,
                 code: card.comparisonCode,
                 expectedCode: card.comparisonCode,
-                warning: "If you didn't ask for this, cancel the request instead. "
-                    + (isRotation ? "Replacing its token makes it sign in again." : "Removing it stops its access right away."),
-                confirmTitle: isRotation ? "Replace now" : "Remove now",
+                warning: String(localized: .DeviceApproval.notYouCancel) + " "
+                    + (isRotation ? String(localized: .DeviceApproval.replacingWarning) : String(localized: .DeviceApproval.removingWarning)),
+                confirmTitle: isRotation ? String(localized: .DeviceApproval.deviceReplaceNow) : String(localized: .DeviceApproval.deviceRemoveNow),
                 isDestructive: true,
-                otherTitle: "Not now",
+                otherTitle: String(localized: .DeviceApproval.notNow),
                 otherCancelsRequest: false)
         default:
             return nil
@@ -665,9 +700,8 @@ struct DeviceApprovalKeyPresentation: Equatable {
             // only another device's approval can replace the key the account
             // holds for this phone.
             return DeviceApprovalKeyPresentation(
-                title: "This phone can't approve",
-                body: "Your account holds a different approval key for this phone. "
-                    + "This phone can't approve or cancel requests until it's added to your account again.")
+                title: String(localized: .DeviceApproval.cannotApproveTitle),
+                body: String(localized: .DeviceApproval.cannotApproveText))
         case .unknown, .ready, .setupNeeded:
             return nil
         }
@@ -678,23 +712,23 @@ struct DeviceApprovalKeyPresentation: Equatable {
 
 /// The Settings row that removes this phone from the account, and its sheet.
 enum DeviceApprovalRemovePhonePresentation {
-    static let rowTitle = "Remove this phone"
-    static let sheetTitle = "Remove this phone from your account?"
-    static let sheetBody = "It stops getting asks and notifications until it's added again."
-    static let confirmTitle = "Remove this phone"
-    static let keepTitle = "Keep it"
+    static let rowTitle = String(localized: .DeviceApproval.leavePhoneYes)
+    static let sheetTitle = String(localized: .DeviceApproval.leavePhone)
+    static let sheetBody = String(localized: .DeviceApproval.leavePhoneText)
+    static let confirmTitle = String(localized: .DeviceApproval.leavePhoneYes)
+    static let keepTitle = String(localized: .DeviceApproval.leaveKeep)
 
     /// What the row says after the attempt, or nil for nothing.
     static func outcomeLine(_ outcome: DeviceApprovalActionOutcome) -> String? {
         switch outcome {
-        case .done, .settled: return "This phone was removed from your account."
+        case .done, .settled: return String(localized: .DeviceApproval.refusalRemoved)
         case .notSigned: return nil
         // Settings has no card that says it.
         case .setupFailed(.successorRequired): return DeviceApprovalCardPresentation.noticeLine(.successorRequired)
-        case .notRecorded: return "The removal didn't reach your account. Nothing changed. You can try again."
-        case .outcomeUnknown: return "The removal may not have reached your account. It hasn't been confirmed."
-        case .removalStored: return "Your account has this removal but hasn't finished it. Try again to finish."
-        case .cardChanged: return "Something changed on your account. Try again."
+        case .notRecorded: return String(localized: .DeviceApproval.removalNotArrived)
+        case .outcomeUnknown: return String(localized: .DeviceApproval.leaveNotConfirmed)
+        case .removalStored: return String(localized: .DeviceApproval.removalNotFinished)
+        case .cardChanged: return String(localized: .DeviceApproval.removalChanged)
         default: return DeviceApprovalCardPresentation.noticeLine(outcome)
         }
     }
@@ -705,12 +739,12 @@ enum DeviceApprovalRemovePhonePresentation {
 /// What the sheet a tapped security notification opens shows before, or
 /// instead of, a card.
 enum DeviceApprovalOpeningPresentation {
-    static let checking = "Checking with your account\u{2026}"
-    static let unavailable = "Couldn't check with your account. The request will show under the bell once this phone can check."
+    static let checking = String(localized: .DeviceApproval.accountChecking)
+    static let unavailable = String(localized: .DeviceApproval.arrivalFailed)
 
     /// The line for a notification whose request is no longer pending.
     static func settledLine(_ ending: DeviceApprovalEnding?) -> String {
-        guard let ending else { return "This request is no longer waiting. Nothing to do here." }
+        guard let ending else { return String(localized: .DeviceApproval.arrivalNothing) }
         return DeviceApprovalCardPresentation.endedLine(kind: ending.kind, state: ending.state, isRotation: false)
     }
 }

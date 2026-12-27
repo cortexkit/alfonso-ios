@@ -228,21 +228,6 @@ enum WorkGraphRefusal: String, Equatable, Sendable {
         guard let code, let refusal = Self(rawValue: code) else { return nil }
         self = refusal
     }
-
-    var sentence: String {
-        sentence(computerName: nil)
-    }
-
-    func sentence(computerName: String?) -> String {
-        switch self {
-        case .operatorCarrierRequired:
-            "\(computerName ?? "The computer") shows how this ran only to a phone it has paired with, and it didn't recognise this connection as one."
-        case .workNotFound:
-            "\(computerName ?? "The computer") has no record of this run any more."
-        case .invalidRequest:
-            "\(computerName ?? "The computer") couldn't understand the request for this run. Updating the app may help."
-        }
-    }
 }
 
 extension ManagementClient {

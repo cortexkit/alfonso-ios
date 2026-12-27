@@ -21,7 +21,7 @@ final class BudgetMediaCheckPage: MenuScrollPage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setBar("Check a Fonso")
+        setBar(String(localized: .Budgets.budgetCheck))
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
@@ -29,29 +29,28 @@ final class BudgetMediaCheckPage: MenuScrollPage {
         model.follow()
         let layout = BudgetsLayout(width: width, category: category)
         let reading = model.budgets.reading
-        let source = reading.map { " on \($0.computer.name)" } ?? ""
-        let introduction = "See which media rules apply to this Fonso\(source). This check runs no job and saves nothing."
+        let introduction = String(localized: .Budgets.budgetCheckIntro(computer: reading?.computer.name))
         var boxes = [layout.paragraph(introduction).inset(x: 2, top: 12, width: width), MenuBox.empty(16)]
         boxes.append(layout.card([alfonsoPicker(layout), projectPicker(layout)]))
         boxes.append(.empty(16))
         switch model.state {
         case .idle:
-            let words = reading == nil ? "Spending can't be read right now, so the rules can't be checked."
+            let words = reading == nil ? String(localized: .Budgets.budgetCheckNoComputer)
                 : model.agentID != nil ? ""
-                : names.agents.isEmpty ? "No Fonso names have arrived yet, so there is no one to check."
-                : "Choose a Fonso to see which rule decides each kind of media."
+                : names.agents.isEmpty ? String(localized: .Budgets.budgetCheckNoFonsos)
+                : String(localized: .Budgets.budgetCheckChoose)
             if !words.isEmpty { boxes.append(layout.note(words).inset(x: 2, top: 4, width: width)) }
         case .checking:
             boxes.append(.spinner(category: category).inset(top: 20, width: width, centered: true))
         case .unreadable:
-            boxes.append(layout.note("This check's answer can't be shown on this phone.").inset(x: 2, top: 4, width: width))
+            boxes.append(layout.note(String(localized: .Budgets.budgetCheckUnreadable)).inset(x: 2, top: 4, width: width))
         case .failed(let kind):
-            let computer = reading?.computer.name ?? "The computer"
+            let computer = reading?.computer.name
             let words = switch kind {
-            case .older: "\(computer)'s Spending Tracker can't check media rules yet. Update CortexKit on \(computer) to check them."
-            case .notOffered: "This phone can't check \(computer)'s media rules yet."
-            case .trackerDown: "\(computer)'s Spending Tracker isn't running right now, so the rules can't be checked."
-            case .notAnswering: "\(computer) isn't answering, so the rules can't be checked."
+            case .older: computer.map { String(localized: .Budgets.budgetCheckOlder(computer: $0, again: $0)) } ?? String(localized: .Budgets.budgetCheckOlderTheComputer)
+            case .notOffered: String(localized: .Budgets.budgetCheckClosed(computer: computer))
+            case .trackerDown: String(localized: .Budgets.budgetCheckDown(computer: computer))
+            case .notAnswering: String(localized: .Budgets.budgetCheckSilent(computer: computer))
             }
             boxes.append(layout.note(words).inset(x: 2, top: 4, width: width))
         case .checked(let check):
@@ -70,7 +69,7 @@ final class BudgetMediaCheckPage: MenuScrollPage {
     private func alfonsoPicker(_ layout: BudgetsLayout) -> MenuBox {
         let agents = names.agents.sorted { $0.value.name.localizedStandardCompare($1.value.name) == .orderedAscending }
         let selected = model.agentID.flatMap { names.agents[$0] }
-        let title = model.agentID == nil ? "Choose a Fonso" : selected?.name ?? "A Fonso"
+        let title = model.agentID == nil ? String(localized: .Budgets.budgetChooseFonso) : selected?.name ?? String(localized: .Budgets.aFonsoFirst)
         let actions = agents.map { id, agent in
             UIAction(title: agent.name, image: agent.creature, state: id == model.agentID ? .on : .off) { [weak self] _ in
                 self?.model.select(agent: id)
@@ -82,8 +81,8 @@ final class BudgetMediaCheckPage: MenuScrollPage {
 
     private func projectPicker(_ layout: BudgetsLayout) -> MenuBox {
         let projects = names.projects.sorted { $0.value.name.localizedStandardCompare($1.value.name) == .orderedAscending }
-        let title = model.projectID == nil ? "No project" : model.projectID.flatMap { names.projects[$0]?.name } ?? "A project"
-        let none = UIAction(title: "No project", state: model.projectID == nil ? .on : .off) { [weak self] _ in
+        let title = model.projectID == nil ? String(localized: .Budgets.budgetNoProject) : model.projectID.flatMap { names.projects[$0]?.name } ?? String(localized: .Budgets.budgetAProject)
+        let none = UIAction(title: String(localized: .Budgets.budgetNoProject), state: model.projectID == nil ? .on : .off) { [weak self] _ in
             self?.model.select(project: nil)
         }
         let actions = projects.map { id, project in
@@ -93,7 +92,7 @@ final class BudgetMediaCheckPage: MenuScrollPage {
         }
         // "No project" alone is no choice, so the button opens only when a
         // project is known.
-        return picker(layout, title: title, role: "Project", artwork: .symbol("folder"), actions: [none] + actions,
+        return picker(layout, title: title, role: String(localized: .Budgets.budgetCheckProject), artwork: .symbol("folder"), actions: [none] + actions,
             enabled: !actions.isEmpty)
     }
 

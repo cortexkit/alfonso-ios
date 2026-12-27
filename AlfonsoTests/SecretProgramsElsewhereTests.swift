@@ -10,7 +10,7 @@ struct SecretProgramsElsewhereTests {
     @Test(arguments: ["before_the_switch_to_fleet_permissions", "fleet_permissions"])
     func theVaultsRecordedListNamesTheComputer(_ name: String) throws {
         let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/secret-list-other-computers-v1-pretag/samples.json")
+            .appendingPathComponent("Fixtures/secret-list-other-computers-v1/samples.json")
         let samples = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
         let reply = try #require((samples["replies"] as? [String: Any])?[name])
         let inventory = try SecretReply.inventory(from: JSONSerialization.data(withJSONObject: reply))

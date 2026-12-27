@@ -44,16 +44,6 @@ struct CatalogKeyClient: Sendable {
             case .notReady, .other: false
             }
         }
-
-        func sentence(computerName: String) -> String {
-            switch self {
-            case .exists: "Nothing was replaced. To change the existing key, use \(computerName)."
-            case .connectionHasKey: "This connection already has its key. Nothing was saved."
-            case .conflict: "The computer refused this save. Nothing was replaced."
-            case .setupOnComputer, .notReady: "Finish setting up this key on \(computerName)."
-            case .invalid, .other: "The computer didn’t accept the key."
-            }
-        }
     }
 
     enum Outcome: Equatable, Sendable {

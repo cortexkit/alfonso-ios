@@ -1,0 +1,1924 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "a_fonso_first": {
+      "comment": "In place of the name of a Fonso that isn’t known, on a line of its own. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso"
+          }
+        }
+      }
+    },
+    "another_fonso_first": {
+      "comment": "In place of the name of a Fonso that isn’t known, as a row’s title. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another Fonso"
+          }
+        }
+      }
+    },
+    "budget_a_day": {
+      "comment": "What a rule allows to be spent on generated media, often after a middle dot. amount: such as $20.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(amount)@ a day"
+          }
+        }
+      }
+    },
+    "budget_a_month": {
+      "comment": "What a rule allows to be spent on generated media, often after a middle dot. amount: such as $20.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(amount)@ a month"
+          }
+        }
+      }
+    },
+    "budget_a_project": {
+      "comment": "In place of the name of a project that isn’t known, on a line of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A project"
+          }
+        }
+      }
+    },
+    "budget_a_rule": {
+      "comment": "Stands for a rule about generated media whose details aren’t known, before a middle dot: “A rule · Ask every time”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A rule"
+          }
+        }
+      }
+    },
+    "budget_a_workspace": {
+      "comment": "For whom a rule is, before a middle dot: “A workspace · Images”. A workspace is a group of projects; its name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A workspace"
+          }
+        }
+      }
+    },
+    "budget_all_media": {
+      "comment": "A kind of generated media, as a row’s title or after a middle dot: “Cedar · All generated media”. The rule is for every kind.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All generated media"
+          }
+        }
+      }
+    },
+    "budget_all_usage": {
+      "comment": "Name of the row with what everybody has spent together.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All paid usage"
+          }
+        }
+      }
+    },
+    "budget_all_usage_text": {
+      "comment": "Below “All paid usage”: what is added up there. A sign-in is what the computer has stored to use a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Fonso, project and sign-in together"
+          }
+        }
+      }
+    },
+    "budget_another_key": {
+      "comment": "In place of the name of a key whose provider isn’t known, as a row’s title. An API key is a secret with which a program reaches a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another API key"
+          }
+        }
+      }
+    },
+    "budget_another_project": {
+      "comment": "In place of the name of a project that isn’t known, as a row’s title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another project"
+          }
+        }
+      }
+    },
+    "budget_another_sign_in": {
+      "comment": "In place of the name of a sign-in that isn’t known, as a row’s title. A sign-in is what the computer has stored to use a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another sign-in"
+          }
+        }
+      }
+    },
+    "budget_api_key": {
+      "comment": "Below a provider’s name: what the computer signs in with. An API key is a secret with which a program reaches a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key"
+          }
+        }
+      }
+    },
+    "budget_api_key_named": {
+      "comment": "Below a provider’s name: what the computer signs in with. An API key is a secret with which a program reaches a service. label: the person’s own word for it, such as work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key · %(label)@"
+          }
+        }
+      }
+    },
+    "budget_ask_every_time": {
+      "comment": "What a rule says, often after a middle dot: each job needs the person’s approval.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask every time"
+          }
+        }
+      }
+    },
+    "budget_asked_first": {
+      "comment": "After the time of a reached limit and a middle dot: the person was asked whether more may be spent, and the question is over.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You were asked first"
+          }
+        }
+      }
+    },
+    "budget_asks_extra": {
+      "comment": "In the section that says what happens when a limit is used up, after the explanation that the person gets an approval card. A call: talking to a Fonso; a dictation: speaking instead of typing, on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A call or a dictation can't wait for a card. At a limit it ends, and says so."
+          }
+        }
+      }
+    },
+    "budget_asks_how": {
+      "comment": "In the section that says what happens when a limit is used up, below “At a limit: Ask me first”. An approval card is a question that the person answers in the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You get an approval card that says how much more the job may spend. You allow that much, or you don't."
+          }
+        }
+      }
+    },
+    "budget_calls": {
+      "comment": "Below the name of a key: how often it was used. A call is one request to the service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 call this month"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(calls)lld calls this month"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "budget_change_on": {
+      "comment": "Below the section that says what happens at a limit. Alfonso is the app’s name, here on the computer. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change this setting in Alfonso on %(computer)@."
+          }
+        }
+      }
+    },
+    "budget_check": {
+      "comment": "Title of the page that says what the media rules allow one Fonso, and the link that opens it. Generated media are pictures, videos, speech and music that a Fonso has made by a paid service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check a Fonso"
+          }
+        }
+      }
+    },
+    "budget_check_also": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. A second rule that is for the same kind of media. rule: for whom, what and how much, with middle dots between them, such as “Everyone · Images · $5.00 left”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also applies: %(rule)@"
+          }
+        }
+      }
+    },
+    "budget_check_choose": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. Nobody is chosen yet. The kinds are Images, Video, Speech, Transcription and Music.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a Fonso to see which rule decides each kind of media."
+          }
+        }
+      }
+    },
+    "budget_check_closed": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. The computer doesn’t offer this to phones. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can't check %(computer)@'s media rules yet."
+          }
+        }
+      }
+    },
+    "budget_check_closed__the_computer": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. The computer doesn’t offer this to phones. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can't check The computer's media rules yet."
+          }
+        }
+      }
+    },
+    "budget_check_default": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. No rule is for this kind of media, so each job needs the person’s approval. An allowance is an amount that may be spent without asking.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No allowance set · Ask every time (default)"
+          }
+        }
+      }
+    },
+    "budget_check_down": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. Spending Tracker is the part of CortexKit that counts what was spent. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@'s Spending Tracker isn't running right now, so the rules can't be checked."
+          }
+        }
+      }
+    },
+    "budget_check_down__the_computer": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. Spending Tracker is the part of CortexKit that counts what was spent. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer's Spending Tracker isn't running right now, so the rules can't be checked."
+          }
+        }
+      }
+    },
+    "budget_check_hidden": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. More rules are for this kind of media, but this version of the app can’t read them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Another limit can't be shown on this phone."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld other limits can't be shown on this phone."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "budget_check_intro": {
+      "comment": "At the top of the page “Check a Fonso”. Generated media are pictures, videos, speech and music that a Fonso has made by a paid service. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See which media rules apply to this Fonso on %(computer)@. This check runs no job and saves nothing."
+          }
+        }
+      }
+    },
+    "budget_check_intro__no_computer": {
+      "comment": "At the top of the page “Check a Fonso”. Generated media are pictures, videos, speech and music that a Fonso has made by a paid service. computer: a name, such as Studio. Use this form when no computer has answered yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See which media rules apply to this Fonso. This check runs no job and saves nothing."
+          }
+        }
+      }
+    },
+    "budget_check_no_computer": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. No computer has said yet what was spent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending can't be read right now, so the rules can't be checked."
+          }
+        }
+      }
+    },
+    "budget_check_no_fonsos": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. The list to choose from is still empty.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonso names have arrived yet, so there is no one to check."
+          }
+        }
+      }
+    },
+    "budget_check_older": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. Spending Tracker is the part of CortexKit that counts what was spent. computer and again: the same name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@'s Spending Tracker can't check media rules yet. Update CortexKit on %(again)@ to check them."
+          }
+        }
+      }
+    },
+    "budget_check_older__the_computer": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. Spending Tracker is the part of CortexKit that counts what was spent. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer's Spending Tracker can't check media rules yet. Update CortexKit on The computer to check them."
+          }
+        }
+      }
+    },
+    "budget_check_project": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. Label of the button that chooses a project.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project"
+          }
+        }
+      }
+    },
+    "budget_check_silent": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. The computer can’t be reached. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn't answering, so the rules can't be checked."
+          }
+        }
+      }
+    },
+    "budget_check_silent__the_computer": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. The computer can’t be reached. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer isn't answering, so the rules can't be checked."
+          }
+        }
+      }
+    },
+    "budget_check_unreadable": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. The computer answered in a way that this version of the app can’t read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This check's answer can't be shown on this phone."
+          }
+        }
+      }
+    },
+    "budget_choose_fonso": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. On the button that opens the list of Fonsos, before one is chosen. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a Fonso"
+          }
+        }
+      }
+    },
+    "budget_counts_nothing": {
+      "comment": "Below a computer’s amounts: its last report is from another day or month. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This report doesn’t count for today or this month."
+          }
+        }
+      }
+    },
+    "budget_every_fonso": {
+      "comment": "Name of the row with the limit that is for each Fonso by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Fonso"
+          }
+        }
+      }
+    },
+    "budget_every_fonso_text": {
+      "comment": "Below “Every Fonso”: for whom that limit counts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For a Fonso with no limit of its own"
+          }
+        }
+      }
+    },
+    "budget_everyone": {
+      "comment": "For whom a rule is, before a middle dot: “Everyone · Images”. The rule is for all Fonsos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyone"
+          }
+        }
+      }
+    },
+    "budget_fold_closed": {
+      "comment": "What VoiceOver says about a row that opens a list below it: the list is closed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapsed"
+          }
+        }
+      }
+    },
+    "budget_fold_open": {
+      "comment": "What VoiceOver says about a row that opens a list below it: the list is open.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
+          }
+        }
+      }
+    },
+    "budget_folded": {
+      "comment": "Row that opens the list of Fonsos or projects that cost nothing this month. count: how many. The English has no form of its own for 1; other languages may have one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld more haven't spent this month"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld more haven't spent this month"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "budget_goes_on": {
+      "comment": "Heading: what happens while this computer can’t ask the other ones how much they have spent. After the colon stands the setting’s name. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When %(computer)@ can't reach the others: Keep going"
+          }
+        }
+      }
+    },
+    "budget_goes_on_text": {
+      "comment": "Below the heading with “Keep going”: the computer goes on with what it knew last. The period is the day or the month.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check limits using the last totals reported for this period."
+          }
+        }
+      }
+    },
+    "budget_held": {
+      "comment": "Below what was spent today. Held: set aside, because the price isn’t known before a job ends. amount: such as $1.20.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(amount)@ of today's amount is held for jobs that are running now. It is counted until their real cost is known."
+          }
+        }
+      }
+    },
+    "budget_hit_day": {
+      "comment": "In the list of limits that were reached. limit: such as $20.00. name: a Fonso, a project or a sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ reached its daily limit of %(limit)@."
+          }
+        }
+      }
+    },
+    "budget_hit_day__a_fonso": {
+      "comment": "In the list of limits that were reached. limit: such as $20.00. Use this form for a Fonso without a known name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso reached its daily limit of %(limit)@."
+          }
+        }
+      }
+    },
+    "budget_hit_day__a_project": {
+      "comment": "In the list of limits that were reached. limit: such as $20.00. Use this form for a project without a known name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A project reached its daily limit of %(limit)@."
+          }
+        }
+      }
+    },
+    "budget_hit_day__a_sign_in": {
+      "comment": "In the list of limits that were reached. limit: such as $20.00. Use this form for a sign-in, which is what the computer has stored to use a service, without a known name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sign-in reached its daily limit of %(limit)@."
+          }
+        }
+      }
+    },
+    "budget_hit_day_all": {
+      "comment": "In the list of limits that were reached. limit: such as $20.00. What everybody has spent together reached it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All paid usage reached the daily limit of %(limit)@."
+          }
+        }
+      }
+    },
+    "budget_hit_month": {
+      "comment": "In the list of limits that were reached. limit: such as $20.00. name: a Fonso, a project or a sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ reached its monthly limit of %(limit)@."
+          }
+        }
+      }
+    },
+    "budget_hit_month__a_fonso": {
+      "comment": "In the list of limits that were reached. limit: such as $20.00. Use this form for a Fonso without a known name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso reached its monthly limit of %(limit)@."
+          }
+        }
+      }
+    },
+    "budget_hit_month__a_project": {
+      "comment": "In the list of limits that were reached. limit: such as $20.00. Use this form for a project without a known name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A project reached its monthly limit of %(limit)@."
+          }
+        }
+      }
+    },
+    "budget_hit_month__a_sign_in": {
+      "comment": "In the list of limits that were reached. limit: such as $20.00. Use this form for a sign-in, which is what the computer has stored to use a service, without a known name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sign-in reached its monthly limit of %(limit)@."
+          }
+        }
+      }
+    },
+    "budget_hit_month_all": {
+      "comment": "In the list of limits that were reached. limit: such as $20.00. What everybody has spent together reached it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All paid usage reached the monthly limit of %(limit)@."
+          }
+        }
+      }
+    },
+    "budget_images": {
+      "comment": "A kind of generated media, as a row’s title or after a middle dot: “Cedar · Images”. It means pictures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images"
+          }
+        }
+      }
+    },
+    "budget_includes_last": {
+      "comment": "Below a computer’s amounts, when its last report is old: the sum of all computers still has its amount from then.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This total includes the last amount reported."
+          }
+        }
+      }
+    },
+    "budget_left": {
+      "comment": "How much of a rule’s amount may still be spent, after a middle dot. amount: such as $12.50.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(amount)@ left"
+          }
+        }
+      }
+    },
+    "budget_mark_asks": {
+      "comment": "Badge beside a name whose limit is used up: the person is asked before more is spent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks you first"
+          }
+        }
+      }
+    },
+    "budget_mark_refuses": {
+      "comment": "Badge beside a name whose limit is used up: nothing more is spent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At its limit"
+          }
+        }
+      }
+    },
+    "budget_media_change": {
+      "comment": "Below the rules for generated media. They: these rules.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They are changed on a computer, not from the phone."
+          }
+        }
+      }
+    },
+    "budget_media_default": {
+      "comment": "The only rule for generated media when nobody has made one: each job needs the person’s approval.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask every time (default)"
+          }
+        }
+      }
+    },
+    "budget_media_default_text": {
+      "comment": "Below “Ask every time (default)”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applies when no rule matches."
+          }
+        }
+      }
+    },
+    "budget_media_hidden": {
+      "comment": "Below the rules for generated media: this version of the app can’t read some of them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "One rule can't be shown on this phone."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld rules can't be shown on this phone."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "budget_media_unreadable": {
+      "comment": "In place of the rules for generated media: this version of the app can’t read them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rules for generated media can't be shown on this phone."
+          }
+        }
+      }
+    },
+    "budget_music": {
+      "comment": "A kind of generated media, as a row’s title or after a middle dot: “Cedar · Music”. It means music.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music"
+          }
+        }
+      }
+    },
+    "budget_no_limit": {
+      "comment": "After an amount that was spent, or in its place: “$3.20 no limit”. It begins small.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no limit"
+          }
+        }
+      }
+    },
+    "budget_no_project": {
+      "comment": "On the page “Check a Fonso”, which says what the media rules allow one Fonso. Choice in the list of projects, and on its button: check the Fonso outside of any project.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No project"
+          }
+        }
+      }
+    },
+    "budget_no_report": {
+      "comment": "Below a computer’s name: it hasn’t said yet what it has spent. A noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No report yet"
+          }
+        }
+      }
+    },
+    "budget_not_priced": {
+      "comment": "Below what was spent today. A paid call is a request to a service that costs money; its price isn’t known yet. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ %#@calls@ priced yet, so today's amounts may rise."
+          },
+          "substitutions": {
+            "calls": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "paid call isn't"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "paid calls aren't"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "budget_not_synced": {
+      "comment": "Below a computer’s name: it hasn’t yet exchanged with the other ones what was spent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not synced yet"
+          }
+        }
+      }
+    },
+    "budget_of": {
+      "comment": "After an amount that was spent: “$3.20 of $20.00”. The two stand in different sizes, so they’re two texts. limit: such as $20.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of %(limit)@"
+          }
+        }
+      }
+    },
+    "budget_once": {
+      "comment": "What a rule allows to be spent on generated media, often after a middle dot. amount: such as $20.00. One-off: once in all, not again every day or month.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-off %(amount)@"
+          }
+        }
+      }
+    },
+    "budget_only_month": {
+      "comment": "Below a computer’s amounts: its last report is from another day or month. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This report counts for this month but not for today."
+          }
+        }
+      }
+    },
+    "budget_only_today": {
+      "comment": "Below a computer’s amounts: its last report is from another day or month. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This report counts for today but not for this month."
+          }
+        }
+      }
+    },
+    "budget_other_media": {
+      "comment": "A kind of generated media, as a row’s title or after a middle dot: “Cedar · Other media”. The kind isn’t known to this version of the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other media"
+          }
+        }
+      }
+    },
+    "budget_out_of_date": {
+      "comment": "Below a computer’s name: its amounts are old. A noun: the last report came at that time. time: a day and time, such as “today at 14:02” or “21 Dec at 14:02”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Out of date · Last report %(time)@"
+          }
+        }
+      }
+    },
+    "budget_own_limits": {
+      "comment": "Below a Fonso’s name: somebody has set limits only for this Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its own limits"
+          }
+        }
+      }
+    },
+    "budget_parts": {
+      "comment": "Below a computer’s amounts: what they’re made of. All three are amounts, such as $1.20. Held is set aside for jobs that are running; estimated is guessed, because the service names no price.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charged %(charged)@ · Held %(held)@ · Estimated %(estimated)@"
+          }
+        }
+      }
+    },
+    "budget_policy_asks": {
+      "comment": "Heading in the section that says what happens when a limit is used up: the person is asked. After the colon stands the setting’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At a limit: Ask me first"
+          }
+        }
+      }
+    },
+    "budget_policy_refuses": {
+      "comment": "Heading in the section that says what happens when a limit is used up: paid work stops. After the colon stands the setting’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At a limit: Refuse"
+          }
+        }
+      }
+    },
+    "budget_refused": {
+      "comment": "After the time of a reached limit and a middle dot: nothing more was spent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refused"
+          }
+        }
+      }
+    },
+    "budget_refuses_text": {
+      "comment": "In the section that says what happens when a limit is used up, below “At a limit: Refuse”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid work over a limit is refused. A running job pauses, and goes on when you raise the limit or the day or month ends."
+          }
+        }
+      }
+    },
+    "budget_report_day": {
+      "comment": "Stands in “Reported 21 Dec at 14:02”. day: such as 21 Dec; time: such as 14:02.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(day)@ at %(time)@"
+          }
+        }
+      }
+    },
+    "budget_report_today": {
+      "comment": "Stands in “Reported today at 14:02”, so it begins small. time: such as 14:02.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "today at %(time)@"
+          }
+        }
+      }
+    },
+    "budget_reported": {
+      "comment": "Below a computer’s name: when it last said what it has spent. time: a day and time, such as “today at 14:02” or “21 Dec at 14:02”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reported %(time)@"
+          }
+        }
+      }
+    },
+    "budget_say_how": {
+      "comment": "Button beside a key: opens the page where the person says how the provider charges for it. The three dots mean that a page follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say how it is paid…"
+          }
+        }
+      }
+    },
+    "budget_some": {
+      "comment": "For whom a rule is, before a middle dot: “Some Fonsos · Images”. This version of the app doesn’t know for which ones.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some Fonsos"
+          }
+        }
+      }
+    },
+    "budget_speech": {
+      "comment": "A kind of generated media, as a row’s title or after a middle dot: “Cedar · Speech”. It means spoken text that is made from written text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech"
+          }
+        }
+      }
+    },
+    "budget_spending_unread": {
+      "comment": "Below a computer’s name: it’s too old to say what it has spent. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its spending can't be read"
+          }
+        }
+      }
+    },
+    "budget_stops": {
+      "comment": "Heading: what happens while this computer can’t ask the other ones how much they have spent. After the colon stands the setting’s name. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When %(computer)@ can't reach the others: Stop paid work"
+          }
+        }
+      }
+    },
+    "budget_stops_media": {
+      "comment": "After the explanation of “Stop paid work”: amounts that are only for generated media go on with what was known last. Generated media are pictures, videos, speech and music that a Fonso has made by a paid service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media allowances alone use the last known totals."
+          }
+        }
+      }
+    },
+    "budget_stops_text": {
+      "comment": "Below the heading with “Stop paid work”. To sync: to exchange with the other computers what was spent. computer and again: the same name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If %(computer)@ hasn't synced for 60 seconds, work covered by a regular spending limit stops until %(again)@ syncs."
+          }
+        }
+      }
+    },
+    "budget_subscriptions": {
+      "comment": "Link below the sign-ins that charge per use. Quotas is the page about subscriptions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A subscription isn't listed. Its usage limits are on the Quotas page."
+          }
+        }
+      }
+    },
+    "budget_this_month": {
+      "comment": "Caption above what was spent this month.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month"
+          }
+        }
+      }
+    },
+    "budget_today": {
+      "comment": "Caption above what was spent today.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
+    "budget_transcription": {
+      "comment": "A kind of generated media, as a row’s title or after a middle dot: “Cedar · Transcription”. It means written text that is made from a recording.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcription"
+          }
+        }
+      }
+    },
+    "budget_uncounted": {
+      "comment": "Card about a key for which nobody has said how the provider charges, so its cost isn’t counted. A key is a secret with which a program reaches a service. name: the provider and the key’s own name, such as OpenAI · work; calls: how often it was used.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "No limit counts %(name)@: 1 call this month, and nobody said how it is paid."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "No limit counts %(name)@: %(calls)lld calls this month, and nobody said how it is paid."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "budget_uncounted__another_key": {
+      "comment": "Card about a key for which nobody has said how the provider charges, so its cost isn’t counted. A key is a secret with which a program reaches a service. calls: how often it was used. Use this form when the provider isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "No limit counts Another API key: 1 call this month, and nobody said how it is paid."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "No limit counts Another API key: %(calls)lld calls this month, and nobody said how it is paid."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "budget_uncounted_many": {
+      "comment": "Above a list of keys for which nobody has said how the provider charges, so their cost isn’t counted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No limit counts these keys, because nobody said how they are paid:"
+          }
+        }
+      }
+    },
+    "budget_unshown": {
+      "comment": "In place of what a rule allows, often after a middle dot: this version of the app can’t read it. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't be shown on this phone"
+          }
+        }
+      }
+    },
+    "budget_update_both": {
+      "comment": "Below a computer that can’t say what it has spent. This computer: the one in whose row it stands. computer: the one whose limits are shown, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update CortexKit on this computer and on %(computer)@."
+          }
+        }
+      }
+    },
+    "budget_uses_default": {
+      "comment": "Below a Fonso’s name: nobody has set limits only for this Fonso, so the ones in the row “Every Fonso” count.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uses the limit for every Fonso"
+          }
+        }
+      }
+    },
+    "budget_video": {
+      "comment": "A kind of generated media, as a row’s title or after a middle dot: “Cedar · Video”. It means films.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        }
+      }
+    },
+    "budget_waits": {
+      "comment": "After the time of a reached limit and a middle dot: the person has been asked whether more may be spent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for your answer"
+          }
+        }
+      }
+    },
+    "budgets_about": {
+      "comment": "At the top of the page Budgets: what it counts. An API key is a secret with which a program reaches a service; a gateway sells access to several services; a call is one request.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limits on money that is really charged: API keys, gateways, prepaid credit, paid media and paid searches. A call on a subscription counts as $0, because the plan's fee is fixed."
+          }
+        }
+      }
+    },
+    "budgets_another_computer": {
+      "comment": "In place of the name of a computer that isn’t known, as a row’s title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another computer"
+          }
+        }
+      }
+    },
+    "budgets_apply_on": {
+      "comment": "Second paragraph of the page Budgets. A sentence about the time zone follows. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These limits apply on %(computer)@. Totals include spending that other computers reported for the same day or month."
+          }
+        }
+      }
+    },
+    "budgets_by_computer": {
+      "comment": "Heading on the page Budgets, above what was spent on each computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By computer"
+          }
+        }
+      }
+    },
+    "budgets_closed": {
+      "comment": "On the page Budgets, in place of the amounts or above old ones: the computer doesn’t offer this to phones. name: the computer, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can't read %(name)@'s spending yet."
+          }
+        }
+      }
+    },
+    "budgets_differ_asks": {
+      "comment": "Below a computer’s name on the page Budgets: it has another setting than the one whose limits are shown. there: that computer; here: the one whose limits are shown. Both are names, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At a limit, %(there)@ asks you first. %(here)@ stops paid work."
+          }
+        }
+      }
+    },
+    "budgets_differ_asks__another_computer": {
+      "comment": "Below a computer’s name on the page Budgets: it has another setting than the one whose limits are shown. there: that computer; here: the one whose limits are shown. Both are names, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At a limit, Another computer asks you first. %(here)@ stops paid work."
+          }
+        }
+      }
+    },
+    "budgets_differ_on": {
+      "comment": "Warning on the page Budgets: that computer has other limits than the ones shown. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limits differ on %(computer)@."
+          }
+        }
+      }
+    },
+    "budgets_differ_on__another_computer": {
+      "comment": "Warning on the page Budgets: that computer has other limits than the ones shown. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limits differ on Another computer."
+          }
+        }
+      }
+    },
+    "budgets_differ_stops": {
+      "comment": "Below a computer’s name on the page Budgets: it has another setting than the one whose limits are shown. there: that computer; here: the one whose limits are shown. Both are names, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At a limit, %(there)@ stops paid work. %(here)@ asks you first."
+          }
+        }
+      }
+    },
+    "budgets_differ_stops__another_computer": {
+      "comment": "Below a computer’s name on the page Budgets: it has another setting than the one whose limits are shown. there: that computer; here: the one whose limits are shown. Both are names, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At a limit, Another computer stops paid work. %(here)@ asks you first."
+          }
+        }
+      }
+    },
+    "budgets_differ_unchecked_goes_on": {
+      "comment": "Below a computer’s name on the page Budgets: it has another setting than the one whose limits are shown. there: that computer; here: the one whose limits are shown. Both are names, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If spending can't be checked, %(there)@ goes on. %(here)@ stops paid work."
+          }
+        }
+      }
+    },
+    "budgets_differ_unchecked_goes_on__another_computer": {
+      "comment": "Below a computer’s name on the page Budgets: it has another setting than the one whose limits are shown. there: that computer; here: the one whose limits are shown. Both are names, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If spending can't be checked, Another computer goes on. %(here)@ stops paid work."
+          }
+        }
+      }
+    },
+    "budgets_differ_unchecked_stops": {
+      "comment": "Below a computer’s name on the page Budgets: it has another setting than the one whose limits are shown. there: that computer; here: the one whose limits are shown. Both are names, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If spending can't be checked, %(there)@ stops paid work. %(here)@ goes on."
+          }
+        }
+      }
+    },
+    "budgets_differ_unchecked_stops__another_computer": {
+      "comment": "Below a computer’s name on the page Budgets: it has another setting than the one whose limits are shown. there: that computer; here: the one whose limits are shown. Both are names, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If spending can't be checked, Another computer stops paid work. %(here)@ goes on."
+          }
+        }
+      }
+    },
+    "budgets_differ_zone": {
+      "comment": "Below a computer’s name on the page Budgets. It: that computer. there: its name, such as Studio; zone: a code, such as Europe/Madrid.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A day on %(there)@ starts at another hour. It uses the time zone %(zone)@."
+          }
+        }
+      }
+    },
+    "budgets_differ_zone__another_computer": {
+      "comment": "Below a computer’s name on the page Budgets. It: that computer. there: its name, such as Studio; zone: a code, such as Europe/Madrid. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A day on Another computer starts at another hour. It uses the time zone %(zone)@."
+          }
+        }
+      }
+    },
+    "budgets_down": {
+      "comment": "On the page Budgets, in place of the amounts or above old ones: Spending Tracker is the part of CortexKit that counts what was spent. name: the computer, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@'s Spending Tracker isn't running right now, so this page can't show what was spent. Limits set earlier are not enforced until it runs again."
+          }
+        }
+      }
+    },
+    "budgets_fonsos": {
+      "comment": "Heading on the page Budgets, above what each Fonso has spent. Fonsos are the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsos"
+          }
+        }
+      }
+    },
+    "budgets_media": {
+      "comment": "Heading on the page Budgets, above the rules for what may be spent on them. Generated media are pictures, videos, speech and music that a Fonso has made by a paid service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generated media"
+          }
+        }
+      }
+    },
+    "budgets_media_alone": {
+      "comment": "After “These rules apply on …”: what other computers spend isn’t added. An allowance is an amount that may be spent without asking. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media allowances count only spending on %(computer)@."
+          }
+        }
+      }
+    },
+    "budgets_media_apply_on": {
+      "comment": "First sentence below the heading “Generated media”. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These rules apply on %(computer)@."
+          }
+        }
+      }
+    },
+    "budgets_media_not_counted": {
+      "comment": "Last sentence below the heading “Generated media”: what the rules for media aren’t about. Dictation: speaking instead of typing; calls: talking to a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice messages, dictation and calls don't count."
+          }
+        }
+      }
+    },
+    "budgets_media_shared": {
+      "comment": "After “These rules apply on …”: what all computers spend is added up. The period is the day or the month.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media made by Fonsos counts across computers with the same rule and period."
+          }
+        }
+      }
+    },
+    "budgets_no_limits": {
+      "comment": "At the top of the page Budgets. Media rules are about generated pictures, videos, speech and music, and stand further down. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No general spending limits are set on %(computer)@. Media rules are separate."
+          }
+        }
+      }
+    },
+    "budgets_older": {
+      "comment": "On the page Budgets, in place of the amounts or above old ones: Spending Tracker is the part of CortexKit that counts what was spent. computer and again: the same name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@'s Spending Tracker can't limit spending yet. Update CortexKit on %(again)@ to set limits."
+          }
+        }
+      }
+    },
+    "budgets_overall": {
+      "comment": "Heading on the page Budgets, above what everybody has spent together.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overall"
+          }
+        }
+      }
+    },
+    "budgets_projects": {
+      "comment": "Heading on the page Budgets, above what was spent for each project.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projects"
+          }
+        }
+      }
+    },
+    "budgets_reached": {
+      "comment": "Heading on the page Budgets, above the times at which a limit was used up. Reached is the past form.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limits reached"
+          }
+        }
+      }
+    },
+    "budgets_sign_ins": {
+      "comment": "Heading on the page Budgets, above what was spent with each stored key. A sign-in is what the computer has stored to use a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-ins that charge per use"
+          }
+        }
+      }
+    },
+    "budgets_title": {
+      "comment": "Title of the page about money that Fonsos may spend.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budgets"
+          }
+        }
+      }
+    },
+    "budgets_unanswered": {
+      "comment": "On the page Budgets, in place of the amounts or above old ones: the only computer can’t be reached. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn't answering, so spending can't be shown."
+          }
+        }
+      }
+    },
+    "budgets_unanswered__another_computer": {
+      "comment": "On the page Budgets, in place of the amounts or above old ones: the only computer can’t be reached. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another computer isn't answering, so spending can't be shown."
+          }
+        }
+      }
+    },
+    "budgets_unanswered_all": {
+      "comment": "On the page Budgets, in place of the amounts or above old ones: none of several computers can be reached.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No computer is answering, so spending can't be shown."
+          }
+        }
+      }
+    },
+    "budgets_unanswered_all_old": {
+      "comment": "On the page Budgets, in place of the amounts or above old ones: none of several computers can be reached. time: such as 14:02.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No computer is answering, so these are the amounts as of %(time)@."
+          }
+        }
+      }
+    },
+    "budgets_unanswered_old": {
+      "comment": "On the page Budgets, in place of the amounts or above old ones: the only computer can’t be reached. time: such as 14:02. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn't answering, so these are the amounts as of %(time)@."
+          }
+        }
+      }
+    },
+    "budgets_unanswered_old__another_computer": {
+      "comment": "On the page Budgets, in place of the amounts or above old ones: the only computer can’t be reached. time: such as 14:02. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another computer isn't answering, so these are the amounts as of %(time)@."
+          }
+        }
+      }
+    },
+    "budgets_zone": {
+      "comment": "After “These limits apply on …”: when a day and a month begin. zone: a time zone’s name, such as Central European Time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days and months follow %(zone)@."
+          }
+        }
+      }
+    },
+    "day_today": {
+      "comment": "Before the time at which a limit was reached: “Today 14:02”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
+    "day_yesterday": {
+      "comment": "Before the time at which a limit was reached: “Yesterday 14:02”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday"
+          }
+        }
+      }
+    },
+    "open_card": {
+      "comment": "Button that opens the question whether more may be spent. A card is a question that the person answers in the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the card"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

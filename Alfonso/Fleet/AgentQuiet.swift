@@ -41,7 +41,6 @@ struct AgentQuiet: Equatable, Sendable {
     enum Kind: String, CaseIterable, Sendable {
         case doNotDisturb, sleep
 
-        var title: String { self == .sleep ? "Sleep" : "Do not disturb" }
         var scope: String { self == .sleep ? "agent_move" : "agent" }
     }
 

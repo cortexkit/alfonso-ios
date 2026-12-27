@@ -1,0 +1,37 @@
+{
+  "case": "deposit.placeholder_text",
+  "reply": {
+    "result": {
+      "error": {
+        "class": "permanent",
+        "code": "secret_key_unusable",
+        "detail": {
+          "causes": [
+            {
+              "code": "secret_key_placeholder",
+              "group": "input",
+              "started": "no"
+            }
+          ]
+        },
+        "reason": "placeholder_text"
+      }
+    }
+  },
+  "reply_b64url": "eyJyZXN1bHQiOnsiZXJyb3IiOnsiY2xhc3MiOiJwZXJtYW5lbnQiLCJjb2RlIjoic2VjcmV0X2tleV91bnVzYWJsZSIsImRldGFpbCI6eyJjYXVzZXMiOlt7ImNvZGUiOiJzZWNyZXRfa2V5X3BsYWNlaG9sZGVyIiwiZ3JvdXAiOiJpbnB1dCIsInN0YXJ0ZWQiOiJubyJ9XX0sInJlYXNvbiI6InBsYWNlaG9sZGVyX3RleHQifX19",
+  "reply_frame_type": "response",
+  "reply_sha256": "0bdc1bbe0822a3215984279dc9c59b52c40a0c5bd4a61b4a5c1c470dc5418f65",
+  "request": {
+    "method": "secret.deposit",
+    "params": {
+      "ciphertext_b64url": "jUaH1kAQrMihIncJaick8XXADUR6F5l6WAACHA7e5L8z7OzOfBb6ZcXJPPJfAPFHdD-DEkQz7dE_CabTBS2uZF7amzOng8GtOTUMpUpnYLE_93mlE28VmA",
+      "deposit_id": "01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "enc_b64url": "0_vt24sUrJtHzJMRhKkuA7CAd628uXGRAeAQWvTGSlw",
+      "host": "x.test",
+      "kind": "agent_api_key",
+      "location": "header:X-Api-Key",
+      "member_id": "fed-computer:00000000000000000000000000000011",
+      "name": "service-sample"
+    }
+  }
+}

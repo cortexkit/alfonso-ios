@@ -35,9 +35,10 @@ enum AlfonChatSource {
         .deletingLastPathComponent().deletingLastPathComponent()
         .appendingPathComponent("Alfonso/Projects")
 
+    /// The source with the sentences of the area's catalog back in their places.
     static func read() throws -> String {
         try files.map {
-            try String(contentsOf: directory.appendingPathComponent($0), encoding: .utf8)
+            try UserFacingCopyTests.sourceWithCatalogCopy(at: directory.appendingPathComponent($0))
         }.joined(separator: "\n")
     }
 }

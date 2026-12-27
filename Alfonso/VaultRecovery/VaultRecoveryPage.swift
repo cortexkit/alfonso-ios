@@ -9,7 +9,7 @@ final class VaultRecoveryPage: SettingsMenuSurfacePage, UIDocumentPickerDelegate
 
     init(passkey: any RecoveryPasskeyAuthorizing = SystemRecoveryPasskeyAuthorizer(), close: @escaping () -> Void) {
         self.passkey = passkey
-        super.init(title: "Vault recovery", onBack: close)
+        super.init(title: String(localized: .VaultRecovery.vaultRecoveryTitle), onBack: close)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -25,17 +25,17 @@ final class VaultRecoveryPage: SettingsMenuSurfacePage, UIDocumentPickerDelegate
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let body = PaperText.font(.body, category: category)
-        let introduction = "Your recovery file holds your recovery key, not your vault. Open it here to see your 24 recovery words. If you lose every computer, you'll also need a vault backup."
+        let introduction = String(localized: .VaultRecovery.recoveryIntroduction)
         let copy = SettingsRows.text(introduction, font: body, color: PaperPalette.ink, width: width - 32)
             .inset(x: 16, top: 16, bottom: 16, width: width).card(SettingsRows.cardStyle)
-        let button = RecoveryPageLayout.button("Open a recovery file", symbol: "folder", width: width, category: category) {
+        let button = RecoveryPageLayout.button(String(localized: .VaultRecovery.openRecoveryFile), symbol: "folder", width: width, category: category) {
             [weak self] in self?.pickFile()
         }
         var rows = [copy, button.inset(top: 20)]
         if let failure {
             let message = switch failure {
-            case .invalidFile: "This isn't a recovery file."
-            case .invalidInput: "This file doesn't open with your passkeys."
+            case .invalidFile: String(localized: .VaultRecovery.notARecoveryFile)
+            case .invalidInput: String(localized: .VaultRecovery.fileNotOpened)
             }
             rows.append(RecoveryPageLayout.note(message, symbol: "exclamationmark.triangle", width: width,
                                                 category: category, style: SettingsRows.cardStyle).inset(top: 16))

@@ -13,7 +13,7 @@ final class DiagnosticsNotificationsPage: DiagnosticsLocalSnapshotPage<Diagnosti
         self.permissions = permissions
         self.sceneNotifications = sceneNotifications
         self.onHistory = onHistory
-        super.init(title: "Notifications", read: read, onBack: onBack)
+        super.init(title: String(localized: .Diagnostics.setNotifications), read: read, onBack: onBack)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -48,7 +48,7 @@ final class DiagnosticsNotificationsPage: DiagnosticsLocalSnapshotPage<Diagnosti
         guard let snapshot else { return [permission] }
 
         let registration: String = switch snapshot.registration {
-        case .registered: "Registered with iOS"
+        case .registered: String(localized: .Diagnostics.registeredWithIos)
         case let .status(status): status.title
         }
         let lastRegistration: String = switch snapshot.registrationTime {
@@ -67,24 +67,24 @@ final class DiagnosticsNotificationsPage: DiagnosticsLocalSnapshotPage<Diagnosti
                 self?.onHistory(history)
             }
         }
-        return [permission, menu.gap] + menu.section("Delivery", [
-            menu.value("Registration", registration),
-            menu.value("Registration time", lastRegistration),
-        ] + delivery) + [menu.note("Delivery history stays on this phone. It isn’t part of the connection log.")]
+        return [permission, menu.gap] + menu.section(String(localized: .Diagnostics.deliveryHeading), [
+            menu.value(String(localized: .Diagnostics.registrationLabel), registration),
+            menu.value(String(localized: .Diagnostics.registrationTime), lastRegistration),
+        ] + delivery) + [menu.note(String(localized: .Diagnostics.deliveryNote))]
     }
 
     private func permissionRows(_ menu: DiagnosticsMenu) -> [MenuBox] {
         switch snapshot?.permission {
         case .notAllowed:
-            [menu.status("Notifications are off", detail: "Allow notifications in iOS Settings to get alerts while Alfonso is closed.",
+            [menu.status(String(localized: .Diagnostics.notificationsOffTitle), detail: String(localized: .Diagnostics.notificationsOffText),
                          symbol: "exclamationmark.triangle.fill", tone: .warning),
-             menu.action("Open iOS Settings") { [weak self] in self?.permissions.openSettings() }]
+             menu.action(String(localized: .Diagnostics.openIosSettings)) { [weak self] in self?.permissions.openSettings() }]
         case .notAsked:
-            [menu.status(AppPermissionStatus.notAsked.title, detail: "Allow notifications to get alerts while Alfonso is closed.",
+            [menu.status(AppPermissionStatus.notAsked.title, detail: String(localized: .Diagnostics.notificationsAskText),
                          symbol: "bell"),
-             menu.action("Allow notifications", enabled: !requestTask.isRunning) { [weak self] in self?.requestPermission() }]
+             menu.action(String(localized: .Diagnostics.allowNotifications), enabled: !requestTask.isRunning) { [weak self] in self?.requestPermission() }]
         case let permission?:
-            [menu.status(permission.title, detail: "Permission doesn’t show whether notifications have been delivered.", symbol: "bell")]
+            [menu.status(permission.title, detail: String(localized: .Diagnostics.permissionNote), symbol: "bell")]
         case nil:
             [menu.status(DiagnosticsStatus.notChecked.title, symbol: "bell")]
         }
@@ -107,9 +107,9 @@ enum DiagnosticsNotificationHistory: Hashable {
 
     var title: String {
         switch self {
-        case .delivered: "Recently delivered"
-        case .unreadable: "Unreadable notifications"
-        case .withdrawn: "Withdrawn notifications"
+        case .delivered: String(localized: .Diagnostics.deliveredTitle)
+        case .unreadable: String(localized: .Diagnostics.unreadableTitle)
+        case .withdrawn: String(localized: .Diagnostics.withdrawnTitle)
         }
     }
 
@@ -136,16 +136,16 @@ final class DiagnosticsNotificationHistoryPage: DiagnosticsMenuPage {
         let menu = DiagnosticsMenu(width: width, category: category)
         switch history {
         case let .delivered(dates):
-            let rows = dates.map { menu.value("Delivered", DiagnosticsMenu.date($0)) }
-            return [menu.card(rows.isEmpty ? [menu.value("No notifications currently listed")] : rows),
-                    menu.note("Only notifications still listed in Notification Center are shown.")]
+            let rows = dates.map { menu.value(String(localized: .Diagnostics.deliveredLabel), DiagnosticsMenu.date($0)) }
+            return [menu.card(rows.isEmpty ? [menu.value(String(localized: .Diagnostics.noNotifications))] : rows),
+                    menu.note(String(localized: .Diagnostics.notificationCenterNote))]
         case let .unreadable(entries):
             guard let entries else { return [menu.card([menu.value(DiagnosticsStatus.notRecorded.title)])] }
             let rows = entries.map { menu.described(DiagnosticsMenu.date($0.time), detail: $0.reason) }
-            return [menu.card(rows.isEmpty ? [menu.value("No failures recorded")] : rows)]
+            return [menu.card(rows.isEmpty ? [menu.value(String(localized: .Diagnostics.noFailures))] : rows)]
         case let .withdrawn(entries):
             let rows = entries.map { menu.value(DiagnosticsMenu.date($0.time), $0.count.formatted()) }
-            return [menu.card(rows.isEmpty ? [menu.value("No withdrawals recorded")] : rows)]
+            return [menu.card(rows.isEmpty ? [menu.value(String(localized: .Diagnostics.noWithdrawals))] : rows)]
         }
     }
 }

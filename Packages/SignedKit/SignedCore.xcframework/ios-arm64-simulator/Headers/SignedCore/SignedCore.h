@@ -14,7 +14,7 @@ extern "C" {
 // with one member: "ok" with what was asked for, or "refused" with an object whose only member is named after the reason.
 // bridge/src/lib.rs has the forms, and Sources/SignedKit reads them.
 //
-// A handle never changes, so several threads may use one at the same time. It may be freed only when none of them does.
+// SignedKit handles never change, so several threads may use one at the same time. Free only when none does.
 // No input pointer is kept after a call.
 
 // One reading of one card. What it says and what is signed come from it, never from a second reading.
@@ -39,6 +39,21 @@ typedef struct {
     uint8_t *bytes;
     size_t len;
 } SignedKitReply;
+
+// One state machine, owned by a single actor. Calls on the same handle must not overlap.
+typedef struct RulesApproval RulesApproval;
+
+// NULL means the initial clock could not be read or the library failed to start.
+RulesApproval *rules_approval_new(const uint8_t *now, size_t len);
+// Overwrites reply. Free it with signed_kit_free_reply, including on refusal.
+void rules_approval_handle(RulesApproval *approval, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_approval_sealed_may_leave(const RulesApproval *approval, const uint8_t *request, size_t len, SignedKitReply *reply);
+// The features for every call about approvals, including the list and its watch, in the shared crate's order.
+void rules_approval_client_features(SignedKitReply *reply);
+void rules_approval_free(RulesApproval *approval);
+
+// Whether a link's words name another site than the one it leads to. `request` is {words, address}.
+void rules_link_misled(const uint8_t *request, size_t len, SignedKitReply *reply);
 
 // One of several inputs of a call.
 typedef struct {

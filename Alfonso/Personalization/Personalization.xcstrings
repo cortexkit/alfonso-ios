@@ -1,0 +1,450 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "conn_saving": {
+      "comment": "On the button, while an answer is being saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving…"
+          }
+        }
+      }
+    },
+    "expertise_lines": {
+      "comment": "Beside the row “What you know”: for how many workspaces and projects the person wrote a text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld line"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld lines"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "expertise_text": {
+      "comment": "Below “What you know”. A workspace and a project are folders that the assistants work in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you know in each workspace or project, so explanations fit it."
+          }
+        }
+      }
+    },
+    "profile_balanced": {
+      "comment": "Choice for “Reply length”: neither short nor long.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balanced"
+          }
+        }
+      }
+    },
+    "profile_called": {
+      "comment": "Row that opens the field for the name that the assistants use.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What Fonsos call you"
+          }
+        }
+      }
+    },
+    "profile_called_text": {
+      "comment": "Below “What Fonsos call you”. “They” are the assistants.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name they use when they speak to you."
+          }
+        }
+      }
+    },
+    "profile_concise": {
+      "comment": "Choice for “Reply length”: short replies.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concise"
+          }
+        }
+      }
+    },
+    "profile_detailed": {
+      "comment": "Choice for “Reply length”: long replies.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detailed"
+          }
+        }
+      }
+    },
+    "profile_everyday": {
+      "comment": "Choice for “How technical you are”: a person who uses a computer for everyday things.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyday"
+          }
+        }
+      }
+    },
+    "profile_hacker": {
+      "comment": "Choice for “How technical you are”: a person who knows everything about computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacker"
+          }
+        }
+      }
+    },
+    "profile_knows": {
+      "comment": "Row and title of a page with one text for each workspace or project.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you know"
+          }
+        }
+      }
+    },
+    "profile_knows_note": {
+      "comment": "Small print on the page “What you know”. A line is the text that the person wrote for a workspace or a project.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A project's line is used instead of its workspace's."
+          }
+        }
+      }
+    },
+    "profile_length": {
+      "comment": "Row that opens a choice of three: concise, balanced, detailed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply length"
+          }
+        }
+      }
+    },
+    "profile_length_text": {
+      "comment": "Below “Reply length”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How long your Fonsos' replies are."
+          }
+        }
+      }
+    },
+    "profile_locked": {
+      "comment": "Below the list, when no computer can be reached.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change these when a paired computer answers."
+          }
+        }
+      }
+    },
+    "profile_name": {
+      "comment": "Row that opens the field for the person’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your name"
+          }
+        }
+      }
+    },
+    "profile_name_text": {
+      "comment": "Below “Your name”. Fonsos are the assistants of the app; the word stays as it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your full name, as your Fonsos write it."
+          }
+        }
+      }
+    },
+    "profile_no_zone": {
+      "comment": "Error below the list of time zones.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a known time zone."
+          }
+        }
+      }
+    },
+    "profile_not_confirmed": {
+      "comment": "Error below a field: the computer’s answer never came, so nobody knows whether it was saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This change couldn’t be confirmed."
+          }
+        }
+      }
+    },
+    "profile_not_saved": {
+      "comment": "Error below a field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This change couldn’t be saved."
+          }
+        }
+      }
+    },
+    "profile_note": {
+      "comment": "Small print on the page “Personalization”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Fonsos pick up changes within six hours."
+          }
+        }
+      }
+    },
+    "profile_one_line": {
+      "comment": "Error below a field: a line break isn’t possible.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use one line."
+          }
+        }
+      }
+    },
+    "profile_place_gone": {
+      "comment": "Error below a field: the place that the text is for was deleted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This workspace or project is no longer available."
+          }
+        }
+      }
+    },
+    "profile_pronouns": {
+      "comment": "Row that opens the field for the person’s pronouns, such as she/her.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronouns"
+          }
+        }
+      }
+    },
+    "profile_pronouns_text": {
+      "comment": "Below “Pronouns”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used when a Fonso writes about you."
+          }
+        }
+      }
+    },
+    "profile_savvy": {
+      "comment": "Choice for “How technical you are”: a person who knows computers well.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer-savvy"
+          }
+        }
+      }
+    },
+    "profile_technical": {
+      "comment": "Row that opens a choice of three: everyday, computer-savvy, hacker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How technical you are"
+          }
+        }
+      }
+    },
+    "profile_technical_text": {
+      "comment": "Below “How technical you are”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much detail your Fonsos and the apps show you."
+          }
+        }
+      }
+    },
+    "profile_this_zone": {
+      "comment": "First choice in the list of time zones.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use this phone's time zone"
+          }
+        }
+      }
+    },
+    "profile_title": {
+      "comment": "Title of the page where the person tells the assistants about themselves.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalization"
+          }
+        }
+      }
+    },
+    "profile_too_long": {
+      "comment": "Error below a field. limit: the largest number of characters, such as 64.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use at most %(limit)lld characters."
+          }
+        }
+      }
+    },
+    "profile_zone": {
+      "comment": "Row that opens a list of time zones.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time zone"
+          }
+        }
+      }
+    },
+    "profile_zone_text": {
+      "comment": "Below “Time zone”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The zone your Fonsos use for your times and dates."
+          }
+        }
+      }
+    },
+    "project_not_set": {
+      "comment": "In the place of an answer that the person hasn’t given.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not set"
+          }
+        }
+      }
+    },
+    "sign_in_save": {
+      "comment": "Button that saves the answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "verify_close": {
+      "comment": "VoiceOver label for the button with a cross that closes the sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

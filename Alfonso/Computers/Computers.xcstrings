@@ -1,0 +1,546 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "account_not_read": {
+      "comment": "Error below the list of computers on the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check your account for other computers."
+          }
+        }
+      }
+    },
+    "account_offline": {
+      "comment": "State below a computer’s name: it can’t be reached at the moment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not online now"
+          }
+        }
+      }
+    },
+    "account_online": {
+      "comment": "State below a computer’s name: it’s connected to the account at the moment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Online"
+          }
+        }
+      }
+    },
+    "add_computer": {
+      "comment": "Button below the list of computers, and the title of the page that it opens.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a computer"
+          }
+        }
+      }
+    },
+    "answer_lost": {
+      "comment": "Row on the page to add a computer. Nobody knows whether this one was paired. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@'s answer didn't arrive."
+          }
+        }
+      }
+    },
+    "bell_computer_shows_last": {
+      "comment": "Below the state of a computer that doesn’t answer. Fonsos are the assistants on that computer; the word stays as it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its Fonsos show what it last sent."
+          }
+        }
+      }
+    },
+    "cat_used_fonsos": {
+      "comment": "After a computer’s state and a middle dot, such as “Connected · 3 Fonsos”: how many assistants it has. Fonso is the app’s word for an assistant; its plural in English is Fonsos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld Fonso"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld Fonsos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "check_again_for": {
+      "comment": "VoiceOver label for the button “Check again” of one computer. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again, %(computer)@"
+          }
+        }
+      }
+    },
+    "computer_alerts": {
+      "comment": "Name of a switch on the page of a computer. “It” is the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alert me when it isn't answering"
+          }
+        }
+      }
+    },
+    "computer_alerts_text": {
+      "comment": "Below the switch “Alert me when it isn't answering”. The bell is the button on the home page that lists what waits for the person. name: the computer’s, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When this is off, the bell never lists %(name)@, even while it isn't answering."
+          }
+        }
+      }
+    },
+    "computer_alerts_text__the_computer": {
+      "comment": "Below the switch “Alert me when it isn't answering”. The bell is the button on the home page that lists what waits for the person. The computer’s name isn’t known; the capital letter in the English is not on purpose.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When this is off, the bell never lists The computer, even while it isn't answering."
+          }
+        }
+      }
+    },
+    "computer_key_mark": {
+      "comment": "Stands after the name of a computer when two have the same name, such as “Studio · Key 4f2a91c0”. key: the first letters and digits of the computer’s code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key %(key)@"
+          }
+        }
+      }
+    },
+    "computer_without_name": {
+      "comment": "In the place of a computer’s name, when it has none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer"
+          }
+        }
+      }
+    },
+    "computers_alerts_off": {
+      "comment": "After a computer’s state and a middle dot, such as “Connected · Alerts off”: the bell on the home page never lists this computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alerts off"
+          }
+        }
+      }
+    },
+    "copies_command_hint": {
+      "comment": "VoiceOver hint of a command that stands on the page: what a tap does. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies the command"
+          }
+        }
+      }
+    },
+    "device_check_again": {
+      "comment": "Button. Asks the computer once more what became of a pairing whose answer never came.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again"
+          }
+        }
+      }
+    },
+    "done_command": {
+      "comment": "Button that closes the page to add a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "folders_checking": {
+      "comment": "State of a computer in a list: nobody knows yet whether it answers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking…"
+          }
+        }
+      }
+    },
+    "identity_changed": {
+      "comment": "Warning on the page of a computer. It proves itself with another key than before, for example after it was set up anew. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The identity of %(computer)@ has changed since you paired it, so its alerts don't open on this phone. Remove it below, then pair it again."
+          }
+        }
+      }
+    },
+    "identity_changed__the_computer": {
+      "comment": "Warning on the page of a computer. It proves itself with another key than before, for example after it was set up anew. The computer’s name isn’t known; the capital letter in the English is not on purpose.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The identity of The computer has changed since you paired it, so its alerts don't open on this phone. Remove it below, then pair it again."
+          }
+        }
+      }
+    },
+    "member_remove": {
+      "comment": "Button in the small window that asks whether to remove a computer from this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "no_app_question": {
+      "comment": "Row that shows another way with a command to type. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Alfonso app on %(computer)@?"
+          }
+        }
+      }
+    },
+    "no_app_question__the_computer": {
+      "comment": "Row that shows another way with a command to type. The computer’s name isn’t known; the capital letter in the English is not on purpose.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Alfonso app on The computer?"
+          }
+        }
+      }
+    },
+    "on_your_account": {
+      "comment": "Heading above the list of computers that belong to the person’s CortexKit account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On your account"
+          }
+        }
+      }
+    },
+    "on_your_account_note": {
+      "comment": "Small print below the list of computers on the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computers on your account that this phone hasn't paired."
+          }
+        }
+      }
+    },
+    "pair_again": {
+      "comment": "Button. Pairs this phone with the computer once more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair again"
+          }
+        }
+      }
+    },
+    "paired_heading": {
+      "comment": "Small heading above the list of computers, in capitals. count: how many computers this phone is paired with.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PAIRED · %(count)lld"
+          }
+        }
+      }
+    },
+    "proof_how": {
+      "comment": "On the page of a computer that hasn’t confirmed this app, after another sentence. Computers is a page and “Check this phone again” a button in the desktop app; use their translated names. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Alfonso on %(computer)@ and choose Computers, then Check this phone again. Scan the code it shows."
+          }
+        }
+      }
+    },
+    "proof_how__the_computer": {
+      "comment": "On the page of a computer that hasn’t confirmed this app, after another sentence. Computers is a page and “Check this phone again” a button in the desktop app; use their translated names. The computer’s name isn’t known; the capital letter in the English is not on purpose.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Alfonso on The computer and choose Computers, then Check this phone again. Scan the code it shows."
+          }
+        }
+      }
+    },
+    "proof_missing_all": {
+      "comment": "On the page of a computer that hasn’t confirmed this app. Another sentence follows. Fonsos are the assistants on that computer; the word stays as it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Until then, this phone gets nothing from it: no Fonsos, no chats, no questions."
+          }
+        }
+      }
+    },
+    "proof_missing_some": {
+      "comment": "On the page of a computer that hasn’t confirmed this app. Another sentence follows. The sandbox is what keeps a program away from the rest of the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some approvals only count from a confirmed Alfonso app, such as running a command outside its sandbox."
+          }
+        }
+      }
+    },
+    "proof_without_app": {
+      "comment": "Above a command to type. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without the Alfonso app, on a server for example, run this on %(computer)@ instead:"
+          }
+        }
+      }
+    },
+    "proof_without_app__the_computer": {
+      "comment": "Above a command to type. The computer’s name isn’t known; the capital letter in the English is not on purpose.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without the Alfonso app, on a server for example, run this on The computer instead:"
+          }
+        }
+      }
+    },
+    "removal_loses": {
+      "comment": "In the small window that asks whether to remove a computer from this phone. Fonsos are the assistants on that computer; asks are their questions; approval cards are requests to allow something.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its Fonsos, asks, approval cards and rooms leave this phone until you pair it again."
+          }
+        }
+      }
+    },
+    "remove_computer_title": {
+      "comment": "Question in a small window. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %(computer)@ from this phone?"
+          }
+        }
+      }
+    },
+    "remove_computer_title__the_computer": {
+      "comment": "Question in a small window. The computer’s name isn’t known; the capital letter in the English is not on purpose.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove The computer from this phone?"
+          }
+        }
+      }
+    },
+    "remove_from_phone": {
+      "comment": "Button. This phone forgets the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from this phone"
+          }
+        }
+      }
+    },
+    "scan_code_button": {
+      "comment": "Button. Opens the camera to read the code that the computer shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan the code"
+          }
+        }
+      }
+    },
+    "scan_row": {
+      "comment": "Row that opens the camera to read the QR code a computer shows. The code can be pasted, too.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan or paste a pairing code"
+          }
+        }
+      }
+    },
+    "state_connected": {
+      "comment": "State of a computer in a list: it answers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
+          }
+        }
+      }
+    },
+    "still_knows_phone": {
+      "comment": "In the small window that asks whether to remove a computer from this phone, after another sentence. computer and again: the same name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ still knows this phone and goes on sending it alerts. To stop that, unpair the phone on %(again)@, too."
+          }
+        }
+      }
+    },
+    "still_knows_phone__the_computer": {
+      "comment": "In the small window that asks whether to remove a computer from this phone, after another sentence. The computer’s name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer still knows this phone and goes on sending it alerts. To stop that, unpair the phone on the computer, too."
+          }
+        }
+      }
+    },
+    "the_computer_first": {
+      "comment": "Title of a computer’s page and of its row in the list, when it has no name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button below the state of a computer that doesn’t answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

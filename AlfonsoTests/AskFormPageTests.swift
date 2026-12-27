@@ -45,7 +45,7 @@ struct AskFormPageTests {
             let rounds = AskDetailView.outcomeFormRounds(ask)
             if !rounds.isEmpty {
                 children.append(AskFormAnswerList(rounds: rounds, project: project, mentions: mentions, linkScope: linkScope,
-                                                  ownAnswer: recipient == nil ? "Your answer" : "Own answer"))
+                                                  ownAnswer: recipient == nil ? String(localized: .Asks.ownWordsAnswer) : String(localized: .Asks.ownAnswerHeading)))
             } else if let label = AskDetailView.outcomeNoteLabel(ask), let answer = ask.answer {
             """)))
     }

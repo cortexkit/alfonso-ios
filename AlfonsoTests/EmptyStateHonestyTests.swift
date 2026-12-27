@@ -116,6 +116,6 @@ struct EmptyStateHonestyTests {
             .deletingLastPathComponent()
             .deletingLastPathComponent()
             .appendingPathComponent(relativePath)
-        return try String(contentsOf: url, encoding: .utf8)
+        return try UserFacingCopyTests.sourceWithCatalogCopy(at: url)
     }
 }

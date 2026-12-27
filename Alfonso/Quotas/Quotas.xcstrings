@@ -1,0 +1,1636 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "age_d_ago": {
+      "comment": "How long ago the figures were read, after a label or after “Last reading”, so it begins small. h stands for hours, d for days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(days)lld d ago"
+          }
+        }
+      }
+    },
+    "age_h_ago": {
+      "comment": "How long ago the figures were read, after a label or after “Last reading”, so it begins small. h stands for hours, d for days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)lld h ago"
+          }
+        }
+      }
+    },
+    "age_just_now": {
+      "comment": "How long ago the figures were read, after a label or after “Last reading”, so it begins small. h stands for hours, d for days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "just now"
+          }
+        }
+      }
+    },
+    "age_min_ago": {
+      "comment": "How long ago the figures were read, after a label or after “Last reading”, so it begins small. h stands for hours, d for days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lld min ago"
+          }
+        }
+      }
+    },
+    "ahead_days": {
+      "comment": "How long until a limit starts over, after a middle dot, so it begins small. m stands for minutes, h for hours, d for days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in %(days)lldd"
+          }
+        }
+      }
+    },
+    "ahead_days_hours": {
+      "comment": "How long until a limit starts over, after a middle dot, so it begins small. m stands for minutes, h for hours, d for days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in %(days)lldd %(hours)lldh"
+          }
+        }
+      }
+    },
+    "ahead_hours": {
+      "comment": "How long until a limit starts over, after a middle dot, so it begins small. m stands for minutes, h for hours, d for days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in %(hours)lldh"
+          }
+        }
+      }
+    },
+    "ahead_hours_minutes": {
+      "comment": "How long until a limit starts over, after a middle dot, so it begins small. m stands for minutes, h for hours, d for days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in %(hours)lldh %(minutes)lldm"
+          }
+        }
+      }
+    },
+    "ahead_minutes": {
+      "comment": "How long until a limit starts over, after a middle dot, so it begins small. m stands for minutes, h for hours, d for days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in %(minutes)lldm"
+          }
+        }
+      }
+    },
+    "ahead_under_minute": {
+      "comment": "How long until a limit starts over, after a middle dot, so it begins small. m stands for minutes, h for hours, d for days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in under a minute"
+          }
+        }
+      }
+    },
+    "conn_on_computer": {
+      "comment": "Below an account’s name when two accounts look the same: which computer knows this one. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %(computer)@"
+          }
+        }
+      }
+    },
+    "quota_account_hint": {
+      "comment": "VoiceOver hint of an account’s row: what a tap does. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows everything known about this account"
+          }
+        }
+      }
+    },
+    "quota_accounts": {
+      "comment": "Beside a provider’s name, such as “2 accounts · 1 key”. count: how many accounts are listed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 account"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld accounts"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_back": {
+      "comment": "After “Used up” and a middle dot, so it begins small: when the limit starts over. countdown: such as in 3h 53m.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "back %(countdown)@"
+          }
+        }
+      }
+    },
+    "quota_checking": {
+      "comment": "In place of the button’s text: the app asks what became of an earlier press.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking the last reset…"
+          }
+        }
+      }
+    },
+    "quota_computers": {
+      "comment": "Label before the name or names of the computers that know this account. count: how many; it isn’t shown, only chooses the word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Computer"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Computers"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_credit": {
+      "comment": "On a provider’s tile, in place of a limit’s name: the provider has only money or credits. A noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credit"
+          }
+        }
+      }
+    },
+    "quota_credit_left": {
+      "comment": "Beside an account’s money or credits. amount: such as $192.19 or 55,598 credits.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(amount)@ left"
+          }
+        }
+      }
+    },
+    "quota_credit_of": {
+      "comment": "Beside an account’s money or credits: how much is left of how much. Both: such as $5.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(left)@ of %(total)@"
+          }
+        }
+      }
+    },
+    "quota_day": {
+      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “Day left”. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        }
+      }
+    },
+    "quota_days": {
+      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “3 days left”. days: a whole number. The English has no form of its own for 1; other languages may have one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(days)lld days"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(days)lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_expires": {
+      "comment": "Below an account’s money or credits, often after a middle dot, so it begins small: until when they can be used. day: such as 25 Oct.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "expires %(day)@"
+          }
+        }
+      }
+    },
+    "quota_expires_first": {
+      "comment": "Below a saved reset: until when it can be used. day: such as 25 Oct.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expires %(day)@"
+          }
+        }
+      }
+    },
+    "quota_failing": {
+      "comment": "After the label “Refresh”: reading the figures again doesn’t work at the moment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "failing"
+          }
+        }
+      }
+    },
+    "quota_failing_since": {
+      "comment": "After the label “Refresh”: reading the figures again doesn’t work. age: when that began, such as 5 min ago.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "failing since %(age)@"
+          }
+        }
+      }
+    },
+    "quota_five_hours": {
+      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “5 hours left”. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 hours"
+          }
+        }
+      }
+    },
+    "quota_funding_bought": {
+      "comment": "Below an account’s money or credits: where they’re from. The person paid for them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bought"
+          }
+        }
+      }
+    },
+    "quota_funding_granted": {
+      "comment": "Below an account’s money or credits: where they’re from. The provider gave them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Granted"
+          }
+        }
+      }
+    },
+    "quota_funding_plan": {
+      "comment": "Below an account’s money or credits: where they’re from. The subscription brings them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Included in the plan"
+          }
+        }
+      }
+    },
+    "quota_head_credit": {
+      "comment": "Heading in capitals on an account’s page, above the money or credits that the account still has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CREDIT"
+          }
+        }
+      }
+    },
+    "quota_head_limits": {
+      "comment": "Heading in capitals on an account’s page, above the limits of the subscription, such as the one for a week.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LIMITS"
+          }
+        }
+      }
+    },
+    "quota_head_pools": {
+      "comment": "Heading in capitals on an account’s page, above kinds of use for which the provider doesn’t say how much is left. A pool is an amount that several models share.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "POOLS"
+          }
+        }
+      }
+    },
+    "quota_head_reading": {
+      "comment": "Heading in capitals on an account’s page, above when and where these figures were read. A noun: the reading of the figures, as from a meter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "READING"
+          }
+        }
+      }
+    },
+    "quota_head_resets": {
+      "comment": "Heading in capitals on an account’s page, above the resets that the person can use. A saved reset is a voucher of the provider that makes a limit start over at once.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SAVED RESETS"
+          }
+        }
+      }
+    },
+    "quota_hold": {
+      "comment": "Button that has to be held for a moment. It uses a saved reset, which makes a limit start over at once.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold to reset now"
+          }
+        }
+      }
+    },
+    "quota_hold_hint": {
+      "comment": "VoiceOver hint of the button “Hold to reset now”: how to press it, and what it costs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold for a second and a half. Uses one saved reset, and can't be undone."
+          }
+        }
+      }
+    },
+    "quota_hours": {
+      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “3 hours left”. hours: a whole number. The English has no form of its own for 1; other languages may have one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(hours)lld hours"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(hours)lld hours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_keys": {
+      "comment": "Beside a provider’s name, such as “2 accounts · 1 key”. count: how many stored keys are listed. A key is a secret with which a program reaches the provider.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 key"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld keys"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_last_reading": {
+      "comment": "Below an account’s name when its figures are old. age: such as 5 min ago.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last reading %(age)@"
+          }
+        }
+      }
+    },
+    "quota_left": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. limit: its name, such as Week or 5 hours.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(limit)@ left"
+          }
+        }
+      }
+    },
+    "quota_limit": {
+      "comment": "Name of a limit whose length isn’t known, beside how much of it is used. It also stands in “Limit left”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit"
+          }
+        }
+      }
+    },
+    "quota_minutes": {
+      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “3 minutes left”. minutes: a whole number. The English has no form of its own for 1; other languages may have one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(minutes)lld minutes"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(minutes)lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_month": {
+      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “Month left”. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month"
+          }
+        }
+      }
+    },
+    "quota_no_reading_fault": {
+      "comment": "After “No reading.”, in place of an account’s figures: Usage Limits is the part of CortexKit that reads these figures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usage Limits has a fault."
+          }
+        }
+      }
+    },
+    "quota_no_reading_program": {
+      "comment": "After “No reading.”, in place of an account’s figures: it means the sign-in, which another program on the computer keeps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The program on the computer that it comes from can't be read."
+          }
+        }
+      }
+    },
+    "quota_no_reading_refused": {
+      "comment": "After “No reading.”, in place of an account’s figures: the provider is the company behind the account, such as OpenAI.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider refused the sign-in or key."
+          }
+        }
+      }
+    },
+    "quota_no_reading_unclear": {
+      "comment": "After “No reading.”, in place of an account’s figures: Usage Limits is the part of CortexKit that reads these figures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider answered in a way that Usage Limits doesn't understand."
+          }
+        }
+      }
+    },
+    "quota_no_reading_unreachable": {
+      "comment": "After “No reading.”, in place of an account’s figures: Credential Vault is the part of CortexKit that keeps sign-ins.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider or the Credential Vault can't be reached right now."
+          }
+        }
+      }
+    },
+    "quota_no_reading_unusable": {
+      "comment": "After “No reading.”, in place of an account’s figures: what the computer has stored for the account doesn’t work. A key is a secret with which a program reaches the provider.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sign-in or key can't be used."
+          }
+        }
+      }
+    },
+    "quota_of_left": {
+      "comment": "Beside a limit that several accounts share out: how many accounts’ worth is left together, such as “2.2 of 5 left”. accounts: how many there are.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(left)@ of %(accounts)lld left"
+          }
+        }
+      }
+    },
+    "quota_pay_as_you_go": {
+      "comment": "In place of a figure: the provider doesn’t say how much is left, and every use costs money.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pay as you go"
+          }
+        }
+      }
+    },
+    "quota_person": {
+      "comment": "Below an account’s name when two accounts have the same one. id: the provider’s code for the person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Person ID: %(id)@"
+          }
+        }
+      }
+    },
+    "quota_person_unknown": {
+      "comment": "Below an account’s name when two accounts have the same one. The provider hasn’t said whose account it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Person not known yet"
+          }
+        }
+      }
+    },
+    "quota_reading_none": {
+      "comment": "In place of an account’s figures: they couldn’t be read. The next sentence can say why.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reading."
+          }
+        }
+      }
+    },
+    "quota_refresh_failing": {
+      "comment": "Below an account’s name when its figures can’t be read again and nobody knows how old they are. The reason can follow after a middle dot.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh failing"
+          }
+        }
+      }
+    },
+    "quota_reset_anthropic_no": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. Anthropic is the company behind Claude.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic didn't allow this reset."
+          }
+        }
+      }
+    },
+    "quota_reset_anthropic_refused": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. Anthropic is the company behind Claude; it gave no reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic refused the reset."
+          }
+        }
+      }
+    },
+    "quota_reset_codex_only": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. The computer can use no others. Codex is a product’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only a Codex account's saved resets can be used."
+          }
+        }
+      }
+    },
+    "quota_reset_cooldown": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. They can’t be used for a while. time: such as 18:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved resets for this account are cooling down until %(time)@."
+          }
+        }
+      }
+    },
+    "quota_reset_done": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. Reset: it worked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset. This account's usage starts over now."
+          }
+        }
+      }
+    },
+    "quota_reset_earlier": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. An earlier press had already gone through. time: its day, such as 21 Dec.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An earlier reset from %(time)@ finished. No saved reset was used now. Hold again to use one."
+          }
+        }
+      }
+    },
+    "quota_reset_forbidden": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. The computer doesn’t take this phone for one of the person’s own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only a paired phone can use saved resets."
+          }
+        }
+      }
+    },
+    "quota_reset_full": {
+      "comment": "Name of a kind of saved reset on the page of a Claude account; it makes this limit start over: both limits.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5-hour and weekly reset"
+          }
+        }
+      }
+    },
+    "quota_reset_gone": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. computer: a name, such as Studio. login: Claude or Codex.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ no longer has a %(login)@ login for this account."
+          }
+        }
+      }
+    },
+    "quota_reset_gone__the_computer": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. computer: a name, such as Studio. login: Claude or Codex. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer no longer has a %(login)@ login for this account."
+          }
+        }
+      }
+    },
+    "quota_reset_model": {
+      "comment": "Name of a kind of saved reset on the page of a Claude account; it makes this limit start over: the weekly limit of one AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model weekly reset"
+          }
+        }
+      }
+    },
+    "quota_reset_model_note": {
+      "comment": "Below “Model weekly reset”: what it does. A model is an AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resets one model's own weekly limit."
+          }
+        }
+      }
+    },
+    "quota_reset_none_left": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. Nothing happened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account had no saved reset left, so nothing was used."
+          }
+        }
+      }
+    },
+    "quota_reset_not_for_plan": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. Anthropic is the company behind Claude; plan: the kind of subscription.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic didn't allow this reset for this account's plan."
+          }
+        }
+      }
+    },
+    "quota_reset_not_here": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. The computer can’t use those of a Claude account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account's saved resets can't be used here."
+          }
+        }
+      }
+    },
+    "quota_reset_not_reached": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. The request never left the phone. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach %(computer)@. No saved reset was used."
+          }
+        }
+      }
+    },
+    "quota_reset_not_reached__the_computer": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. The request never left the phone. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach the computer. No saved reset was used."
+          }
+        }
+      }
+    },
+    "quota_reset_not_understood": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. Alfonso is the app’s name. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ answered with a result this version of Alfonso doesn't know. Check this account's saved resets."
+          }
+        }
+      }
+    },
+    "quota_reset_not_understood__the_computer": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. Alfonso is the app’s name. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer answered with a result this version of Alfonso doesn't know. Check this account's saved resets."
+          }
+        }
+      }
+    },
+    "quota_reset_nothing": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. Nothing happened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to reset: no limit was reached, so no saved reset was used."
+          }
+        }
+      }
+    },
+    "quota_reset_openai_said": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. OpenAI is the company behind Codex. reason: its own words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI refused the reset: “%(reason)@”"
+          }
+        }
+      }
+    },
+    "quota_reset_other": {
+      "comment": "Name of a saved reset of a kind that this version of the app doesn’t know.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another saved reset"
+          }
+        }
+      }
+    },
+    "quota_reset_recently": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. Only one can be used in 30 minutes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account was reset less than 30 minutes ago. Try again later."
+          }
+        }
+      }
+    },
+    "quota_reset_recently_at": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. Only one can be used in 30 minutes. time and again: times, such as 18:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account was reset at %(time)@. Try again after %(again)@."
+          }
+        }
+      }
+    },
+    "quota_reset_refused": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. company: who said no: Anthropic, OpenAI, or the name of the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(company)@ refused the reset."
+          }
+        }
+      }
+    },
+    "quota_reset_refused__the_computer": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. Use this form for a computer whose name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused the reset."
+          }
+        }
+      }
+    },
+    "quota_reset_session": {
+      "comment": "Name of a kind of saved reset on the page of a Claude account; it makes this limit start over: the limit for five hours.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5-hour reset"
+          }
+        }
+      }
+    },
+    "quota_reset_silent": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. company: Anthropic or OpenAI. Repeating it is safe.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(company)@ isn't answering right now. Hold again to retry: a repeat can't use a second reset."
+          }
+        }
+      }
+    },
+    "quota_reset_unsure": {
+      "comment": "Below the button “Hold to reset now”, after it was held. A saved reset is a voucher of the provider that makes a limit start over at once. The request was sent, but no answer came. Repeating it is safe.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reply was lost, so the reset may have gone through. Hold again to find out: a repeat can't use a second reset."
+          }
+        }
+      }
+    },
+    "quota_reset_weekly": {
+      "comment": "Name of a kind of saved reset on the page of a Claude account; it makes this limit start over: the limit for a week.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly reset"
+          }
+        }
+      }
+    },
+    "quota_resets": {
+      "comment": "On the page of a Codex account: how many saved resets are left. A saved reset makes a limit start over at once.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 reset to use"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld resets to use"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_saved": {
+      "comment": "Badge beside an account’s name: it has saved resets, which make a limit start over at once. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+1 reset"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+%(count)lld resets"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_sign_ins": {
+      "comment": "Beside a provider’s name, such as “2 accounts · 1 key”. count: how many sign-ins are listed whose account nobody could name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 sign-in"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld sign-ins"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_starts_over": {
+      "comment": "Below a limit on an account’s page: when it begins again and everything is free. time: a day and time, such as 21 Dec 2026 at 18:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starts over %(time)@"
+          }
+        }
+      }
+    },
+    "quota_tile_credit": {
+      "comment": "What VoiceOver reads for a provider’s tile at the top of the page. provider: such as Claude. It has no limit, only money or credits.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(provider)@, credit"
+          }
+        }
+      }
+    },
+    "quota_tile_left": {
+      "comment": "What VoiceOver reads for a provider’s tile at the top of the page. provider: such as Claude. percent: 0 to 100; limit: a limit’s name, such as Week or 5 hours.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(provider)@, %(percent)lld percent of %(limit)@ left"
+          }
+        }
+      }
+    },
+    "quota_tops_up": {
+      "comment": "Below an account’s money or credits, often after a middle dot, so it begins small: when the amount is filled up again. countdown: such as in 4d 15h.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tops up %(countdown)@"
+          }
+        }
+      }
+    },
+    "quota_unknown": {
+      "comment": "In place of a figure: the provider doesn’t say how much is left, but the plan includes this use.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quota unknown"
+          }
+        }
+      }
+    },
+    "quota_use_any": {
+      "comment": "VoiceOver label of the button “Hold to reset now” on the page of a Claude account. A saved reset makes a limit start over at once; no kind is named.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use saved reset for this Claude account"
+          }
+        }
+      }
+    },
+    "quota_use_codex": {
+      "comment": "VoiceOver label of the button “Hold to reset now” on the page of a Codex account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset this Codex account's usage limit now"
+          }
+        }
+      }
+    },
+    "quota_use_full": {
+      "comment": "VoiceOver label of the button “Hold to reset now” on the page of a Claude account. A saved reset makes a limit start over at once; this one is for both limits.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use 5-hour and weekly reset for this Claude account"
+          }
+        }
+      }
+    },
+    "quota_use_model": {
+      "comment": "VoiceOver label of the button “Hold to reset now” on the page of a Claude account. A saved reset makes a limit start over at once; this one is for the weekly limit of one AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Model weekly reset for this Claude account"
+          }
+        }
+      }
+    },
+    "quota_use_other": {
+      "comment": "VoiceOver label of the button “Hold to reset now” on the page of a Claude account. A saved reset makes a limit start over at once; its kind isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Another saved reset for this Claude account"
+          }
+        }
+      }
+    },
+    "quota_use_session": {
+      "comment": "VoiceOver label of the button “Hold to reset now” on the page of a Claude account. A saved reset makes a limit start over at once; this one is for the limit of five hours.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use 5-hour reset for this Claude account"
+          }
+        }
+      }
+    },
+    "quota_use_weekly": {
+      "comment": "VoiceOver label of the button “Hold to reset now” on the page of a Claude account. A saved reset makes a limit start over at once; this one is for the limit of a week.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Weekly reset for this Claude account"
+          }
+        }
+      }
+    },
+    "quota_used_up": {
+      "comment": "In place of a percentage: nothing is left of this limit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used up"
+          }
+        }
+      }
+    },
+    "quota_uses_codex": {
+      "comment": "Below the button “Hold to reset now” on the page of a Codex account. count: how many saved resets there are before the press. The form for one says that it’s the last.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Resets this Codex account's usage limit now, using your last saved reset. This can't be undone."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Resets this Codex account's usage limit now, using 1 of your %(count)lld saved resets. This can't be undone."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_uses_kind": {
+      "comment": "Below the kinds of saved resets on the page of a Claude account. Each hold: each time a button “Hold to reset now” is held.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each hold uses one saved reset of that kind. This can't be undone."
+          }
+        }
+      }
+    },
+    "quota_week": {
+      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “Week left”. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week"
+          }
+        }
+      }
+    },
+    "quota_why_fault": {
+      "comment": "Why the figures can’t be read again, after a middle dot or the label “Why”, so it begins small and has no full stop. Usage Limits is the part of CortexKit that reads these figures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usage Limits has a fault"
+          }
+        }
+      }
+    },
+    "quota_why_limits": {
+      "comment": "Why the figures can’t be read again, after a middle dot or the label “Why”, so it begins small and has no full stop. The provider allows only so many questions about the figures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the provider is limiting reads"
+          }
+        }
+      }
+    },
+    "quota_why_program": {
+      "comment": "Why the figures can’t be read again, after a middle dot or the label “Why”, so it begins small and has no full stop. It means the sign-in, which another program on the computer keeps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the program it comes from can't be read"
+          }
+        }
+      }
+    },
+    "quota_why_refused": {
+      "comment": "Why the figures can’t be read again, after a middle dot or the label “Why”, so it begins small and has no full stop. The provider said no.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the sign-in was refused"
+          }
+        }
+      }
+    },
+    "quota_why_silent": {
+      "comment": "Why the figures can’t be read again, after a middle dot or the label “Why”, so it begins small and has no full stop. The provider is the company behind the account, such as OpenAI.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the provider isn't answering"
+          }
+        }
+      }
+    },
+    "quota_why_unclear": {
+      "comment": "Why the figures can’t be read again, after a middle dot or the label “Why”, so it begins small and has no full stop. It came in a form that nobody understands.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the provider's answer can't be read"
+          }
+        }
+      }
+    },
+    "quota_why_unusable": {
+      "comment": "Why the figures can’t be read again, after a middle dot or the label “Why”, so it begins small and has no full stop. What the computer has stored for the account doesn’t work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the sign-in or key can't be used"
+          }
+        }
+      }
+    },
+    "quota_working": {
+      "comment": "In place of the button’s text while the saved reset is being used.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resetting…"
+          }
+        }
+      }
+    },
+    "quotas_not_offered": {
+      "comment": "In place of the list: the computer is too old to say how much is left. Quota readings are the figures on this page. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't share quota readings yet."
+          }
+        }
+      }
+    },
+    "quotas_not_offered__the_computer": {
+      "comment": "In place of the list: the computer is too old to say how much is left. Quota readings are the figures on this page. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't share quota readings yet."
+          }
+        }
+      }
+    },
+    "quotas_not_offered_any": {
+      "comment": "In place of the list: all computers are too old to say how much is left. Quota readings are the figures on this page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These computers don't share quota readings yet."
+          }
+        }
+      }
+    },
+    "quotas_plan": {
+      "comment": "Label before the name of the account’s subscription, such as Pro.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        }
+      }
+    },
+    "quotas_read": {
+      "comment": "Label before how long ago the figures were read, such as “5 min ago”. The past form of the verb.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read"
+          }
+        }
+      }
+    },
+    "quotas_reading": {
+      "comment": "Below a spinner while the figures are read for the first time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading quotas…"
+          }
+        }
+      }
+    },
+    "quotas_refresh": {
+      "comment": "Label before “failing since 5 min ago”: reading the figures again doesn’t work. A noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        }
+      }
+    },
+    "quotas_see_budgets": {
+      "comment": "Link below the list. Budgets is the page about money; this page is about subscriptions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For paid usage, see the Budgets page."
+          }
+        }
+      }
+    },
+    "quotas_silent_read": {
+      "comment": "Below the list: this computer couldn’t be asked. The page still shows what it said before. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't answer. This shows its last reading."
+          }
+        }
+      }
+    },
+    "quotas_silent_unread": {
+      "comment": "Below the list: this computer couldn’t be asked. It hasn’t said anything yet. Only it: only that computer. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't answer. Accounts that only it knows aren't shown."
+          }
+        }
+      }
+    },
+    "quotas_unread": {
+      "comment": "In place of the list, above the button Try again. A quota is how much of a subscription may be used.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The quotas could not be read."
+          }
+        }
+      }
+    },
+    "quotas_why": {
+      "comment": "Label before the reason why reading the figures again fails, such as “the provider isn’t answering”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button that repeats what just failed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -52,18 +52,17 @@ final class DeleteHistorySheet: MenuScrollPage {
         sheetPresentationController?.invalidateDetents()
     }
 
-    private var name: String { history.names.computer(computer.id) }
+    private var name: String? { history.names.computer(computer.id) }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let body = PaperText.font(.subheadline, category: category)
         let strong = PaperText.font(.subheadline, category: category, weight: .semibold)
         let buttonFont = PaperText.font(.body, category: category, weight: .semibold)
         var result = [
-            MenuBox.text("Delete the history on \(name)?", PaperSheetStyle.titleFont(category), PaperPalette.ink, width: width, header: true),
-            AnswerHistoryLayout.runs([("Deletes the list of your answers that \(name) keeps. ", body, PaperPalette.inkSoft),
-                                      ("Your permissions stay as they are.", strong, PaperPalette.ink)], width: width).inset(top: 10),
-            MenuBox.text("Backups keep these entries until newer backups replace them. "
-                + "One line stays in the list: that you deleted it, when, and from where.", body, PaperPalette.inkSoft, width: width)
+            MenuBox.text(String(localized: .Permissions.answersDeleteTitle(computer: name)), PaperSheetStyle.titleFont(category), PaperPalette.ink, width: width, header: true),
+            AnswerHistoryLayout.runs([(String(localized: .Permissions.answersDeleteWhat(computer: name)) + " ", body, PaperPalette.inkSoft),
+                                      (String(localized: .Permissions.answersDeletePermissionsStay), strong, PaperPalette.ink)], width: width).inset(top: 10),
+            MenuBox.text(String(localized: .Permissions.answersDeleteBackups), body, PaperPalette.inkSoft, width: width)
                 .inset(top: 12),
         ]
         if case let .asking(notice?) = stage {
@@ -72,7 +71,7 @@ final class DeleteHistorySheet: MenuScrollPage {
         let waits: Bool = if case .asking = stage { false } else { true }
         isModalInPresentation = waits
         result.append(deleteButton(width: width, font: buttonFont, category: category).inset(top: 20))
-        result.append(MenuBox.capsule("Cancel", font: buttonFont, width: width, fullWidth: true, enabled: !waits) { [weak self] in
+        result.append(MenuBox.capsule(String(localized: .Permissions.cancel), font: buttonFont, width: width, fullWidth: true, enabled: !waits) { [weak self] in
             self?.dismiss(animated: true)
         }.inset(top: 10))
         return result
@@ -85,10 +84,10 @@ final class DeleteHistorySheet: MenuScrollPage {
         let title: String
         switch stage {
         case .asking:
-            title = "Delete with \(ownerCheck.name)"
+            title = String(localized: .Permissions.answersDeleteButton(check: ownerCheck.biometry))
             words = .text(title, font, ink, width: width - 36, alignment: .center)
         case .verifying, .deleting:
-            title = stage == .verifying ? VerificationWords.waiting : "Deleting…"
+            title = stage == .verifying ? VerificationWords.waiting : String(localized: .Permissions.answersDeleting)
             let spinner = MenuBox.spinner(ink, category: category)
             words = .line([spinner, .text(title, font, ink, width: width - 36 - spinner.size.width - 8)], gap: 8)
         }
@@ -106,8 +105,8 @@ final class DeleteHistorySheet: MenuScrollPage {
     func delete() async {
         guard case .asking = stage else { return }
         show(.verifying)
-        guard await confirmOwner("Delete the history of your answers on \(name)") else {
-            show(.asking(notice: "Not deleted. \(VerificationWords.incomplete)"))
+        guard await confirmOwner(String(localized: .Permissions.answersDeleteReason(computer: name))) else {
+            show(.asking(notice: String(localized: .Permissions.answersNotDeleted(why: VerificationWords.incomplete))))
             return
         }
         show(.deleting)
@@ -115,13 +114,11 @@ final class DeleteHistorySheet: MenuScrollPage {
         case .deleted:
             dismiss(animated: true)
         case .refused:
-            show(.asking(notice: "Not deleted. \(startOfSentence) refused it."))
+            show(.asking(notice: String(localized: .Permissions.answersDeleteRefused(computer: name))))
         case .notSent:
-            show(.asking(notice: "Not deleted. Couldn’t reach \(name)."))
+            show(.asking(notice: String(localized: .Permissions.answersDeleteNotSent(computer: name))))
         case .unconfirmed:
-            show(.asking(notice: "\(startOfSentence) stopped answering, so this may not be deleted yet. Refresh to see."))
+            show(.asking(notice: String(localized: .Permissions.answersDeleteUnsure(computer: name))))
         }
     }
-
-    private var startOfSentence: String { name == AnswerHistoryNames.unnamedComputer ? "The computer" : name }
 }

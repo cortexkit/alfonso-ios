@@ -58,7 +58,7 @@ final class PermissionRevokeSheet: MenuScrollPage {
                 .inset(top: 12))
         }
         boxes.append(button(choice, width: width, category: category).inset(top: 20))
-        boxes.append(MenuBox.capsule("Cancel", font: PaperText.font(.body, category: category, weight: .semibold), width: width, fullWidth: true) {
+        boxes.append(MenuBox.capsule(String(localized: .Permissions.cancel), font: PaperText.font(.body, category: category, weight: .semibold), width: width, fullWidth: true) {
             [weak self] in self?.dismiss(animated: true)
         }.inset(top: 10))
         return boxes

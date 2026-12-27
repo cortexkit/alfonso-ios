@@ -51,12 +51,12 @@ struct SecureEnclaveDeviceApprovalSigner: DeviceApprovalSigning {
 /// app's own words for the action, never a device name or anything else the
 /// service sent, so nobody can put words in the prompt.
 enum DeviceApprovalPromptReason {
-    static let approve = "Approve the new device"
-    static let cancel = "Cancel the device request"
-    static let authorizeRemoval = "Remove the device now"
-    static let replaceToken = "Replace the device's access token"
-    static let cancelRemoval = "Cancel the device removal"
-    static let vetoMerge = "Stop the account merge"
-    static let removeThisPhone = "Remove this phone from your account"
-    static let register = "Set up approvals on this phone"
+    static let approve = String(localized: .DeviceApproval.reasonApprove)
+    static let cancel = String(localized: .DeviceApproval.reasonCancel)
+    static let authorizeRemoval = String(localized: .DeviceApproval.reasonRemove)
+    static let replaceToken = String(localized: .DeviceApproval.reasonReplaceToken)
+    static let cancelRemoval = String(localized: .DeviceApproval.reasonKeep)
+    static let vetoMerge = String(localized: .DeviceApproval.reasonStopMerge)
+    static let removeThisPhone = String(localized: .DeviceApproval.reasonRemoveThis)
+    static let register = String(localized: .DeviceApproval.reasonSetUp)
 }

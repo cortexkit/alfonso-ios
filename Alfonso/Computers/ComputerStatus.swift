@@ -32,7 +32,7 @@ struct ComputerStatus: Equatable, Identifiable {
     var id: String { key }
 
     /// The computer's name, or "The computer" when it has none.
-    var title: String { name ?? "The computer" }
+    var title: String { name ?? String(localized: .Computers.theComputerFirst) }
 
     /// Every paired computer, in the saved order. `computers` are their keys
     /// and names. `unpaired` holds the indexes of those that have ended the
@@ -81,9 +81,9 @@ struct ComputerStatus: Equatable, Identifiable {
         var parts: [String]
         switch state {
         case .checking:
-            parts = ["Checking…"]
+            parts = [String(localized: .Computers.foldersChecking)]
         case .answering:
-            parts = ["Connected"]
+            parts = [String(localized: .Computers.stateConnected)]
         case .notAnswering(_, .notInAccount):
             parts = [ComputerAbsenceWords.notInAccount]
         case let .notAnswering(lastAnswered, _):
@@ -98,9 +98,9 @@ struct ComputerStatus: Equatable, Identifiable {
         // holds from before are counted, never "0 Fonsos".
         let saysHowMany = state != .unconfirmed && state != .unpaired
         if state != .checking, saysHowMany || agentCount > 0 {
-            parts.append(agentCount == 1 ? "1 Fonso" : "\(agentCount) Fonsos")
+            parts.append(String(localized: .Computers.catUsedFonsos(count: agentCount)))
         }
-        if alertsOff { parts.append("Alerts off") }
+        if alertsOff { parts.append(String(localized: .Computers.computersAlertsOff)) }
         return parts.joined(separator: " · ")
     }
 }

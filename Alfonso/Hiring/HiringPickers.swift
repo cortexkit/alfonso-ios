@@ -13,7 +13,7 @@ final class HiringPlacesSheet: HiringSheet {
 
     init(entries: [Entry]) {
         self.entries = entries
-        super.init(title: "Hire a Fonso")
+        super.init(title: String(localized: .Hiring.hireAFonsoTitle))
     }
 
     deinit { locationReads.forEach { $0.cancel() } }
@@ -54,7 +54,7 @@ final class HiringPlacesSheet: HiringSheet {
     override func boxes(_ layout: HiringLayout) -> (content: MenuBox, footer: MenuBox) {
         let rows = entries.enumerated().map { index, entry in
             let place = entry.place
-            let detail = ["On \(entry.computerName)"] + entry.otherLocations + (place.enabled ? [] : [HiringWords.folderSetup])
+            let detail = [String(localized: .Hiring.connOnComputer(computer: entry.computerName))] + entry.otherLocations + (place.enabled ? [] : [HiringWords.folderSetup])
             let symbol = place.isWorkspace ? "person.crop.circle.badge.plus" : "folder"
             return layout.row(place.title, detail: detail.joined(separator: "\n"), leading: .icon(symbol, size: 19),
                               trailing: place.enabled ? layout.chevron() : nil)
@@ -62,7 +62,7 @@ final class HiringPlacesSheet: HiringSheet {
                     if let self { entry.open(self, entries[index].computerName) }
                 }
         }
-        return (layout.group(rows, ruleStart: layout.cardInset), layout.button("Cancel") { [weak self] in self?.dismiss(animated: true) })
+        return (layout.group(rows, ruleStart: layout.cardInset), layout.button(String(localized: .Hiring.cancel)) { [weak self] in self?.dismiss(animated: true) })
     }
 }
 
@@ -112,6 +112,6 @@ final class HiringChoiceSheet: HiringSheet {
             }
         }
         return (layout.group(rows, ruleStart: layout.cardInset + (personRows ? 36 + layout.leadingGap : 0)),
-                layout.button("Back") { [weak self] in self?.dismiss(animated: true) })
+                layout.button(String(localized: .Hiring.hireBack)) { [weak self] in self?.dismiss(animated: true) })
     }
 }

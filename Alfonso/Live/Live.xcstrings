@@ -1,0 +1,210 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "ask_answered_elsewhere": {
+      "comment": "First line of a small notice at the top of the screen, above the question itself. Somebody answered it on another device or on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answered elsewhere"
+          }
+        }
+      }
+    },
+    "ask_gone_answered": {
+      "comment": "VoiceOver reads it as a notice on the page where the person has just looked at the ask, which now closes. An ask is a question that a Fonso, one of their AI partners, put to them. Elsewhere: on another device or on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ask was answered elsewhere."
+          }
+        }
+      }
+    },
+    "ask_gone_proceeded": {
+      "comment": "VoiceOver reads it as a notice on the page where the person has just looked at the ask, which now closes. An ask is a question that a Fonso, one of their AI partners, put to them. The time to answer ran out, and the Fonso went on by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ask proceeded without an answer."
+          }
+        }
+      }
+    },
+    "ask_gone_withdrawn": {
+      "comment": "VoiceOver reads it as a notice on the page where the person has just looked at the ask, which now closes. An ask is a question that a Fonso, one of their AI partners, put to them. The Fonso took the question back.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ask was withdrawn."
+          }
+        }
+      }
+    },
+    "ask_news_follow_up": {
+      "comment": "VoiceOver reads it as a notice, wherever the person is in the app; the question follows as a sentence of its own. An ask is a question that a Fonso, one of their AI partners, put to them. The Fonso wrote more about one that is still open.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New follow-up on an ask."
+          }
+        }
+      }
+    },
+    "ask_news_not_open": {
+      "comment": "VoiceOver reads it as a notice, wherever the person is in the app; the question follows as a sentence of its own. An ask is a question that a Fonso, one of their AI partners, put to them. It’s not known why it closed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An ask is no longer open."
+          }
+        }
+      }
+    },
+    "ask_news_proceeded": {
+      "comment": "VoiceOver reads it as a notice, wherever the person is in the app; the question follows as a sentence of its own. An ask is a question that a Fonso, one of their AI partners, put to them. The time to answer ran out, and the Fonso went on by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An ask proceeded without an answer."
+          }
+        }
+      }
+    },
+    "ask_news_waiting": {
+      "comment": "VoiceOver reads it as a notice, wherever the person is in the app; the question follows as a sentence of its own. An ask is a question that a Fonso, one of their AI partners, put to them. A new one waits for an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New ask waiting."
+          }
+        }
+      }
+    },
+    "ask_news_withdrawn": {
+      "comment": "VoiceOver reads it as a notice, wherever the person is in the app; the question follows as a sentence of its own. An ask is a question that a Fonso, one of their AI partners, put to them. The Fonso took it back.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An ask was withdrawn."
+          }
+        }
+      }
+    },
+    "ask_note_kept": {
+      "comment": "Last line of a notice, after the sentence that an ask was closed. An ask is a question that a Fonso, one of the person’s AI partners, put to them. Note: what they had typed as an answer but not sent; the app keeps it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your unsent note was kept."
+          }
+        }
+      }
+    },
+    "ask_notice_follow_up": {
+      "comment": "First line of a small notice at the top of the screen, above the question itself. The Fonso wrote more about a question that it had asked before.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New follow-up"
+          }
+        }
+      }
+    },
+    "ask_notice_new": {
+      "comment": "First line of a small notice at the top of the screen, above the question itself. A Fonso, an AI partner of the person, has asked them something. Ask is a noun here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New ask"
+          }
+        }
+      }
+    },
+    "ask_notice_not_open": {
+      "comment": "First line of a small notice at the top of the screen, above the question itself. The question can’t be answered any more, and it’s not known why.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No longer open"
+          }
+        }
+      }
+    },
+    "ask_notice_went_ahead": {
+      "comment": "First line of a small notice at the top of the screen, above the question itself. The time to answer ran out, and the Fonso, an AI partner of the person, went on by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Went ahead without an answer"
+          }
+        }
+      }
+    },
+    "ask_notice_withdrawn": {
+      "comment": "First line of a small notice at the top of the screen, above the question itself. The Fonso took the question back.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Withdrawn"
+          }
+        }
+      }
+    },
+    "cant_not_open": {
+      "comment": "VoiceOver reads it as a notice on the page where the person has just looked at the ask, which now closes. An ask is a question that a Fonso, one of their AI partners, put to them. It’s not known why it closed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ask is no longer open."
+          }
+        }
+      }
+    },
+    "notices_dismiss": {
+      "comment": "Action that VoiceOver offers on a small notice at the top of the screen: puts the notice away. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -77,6 +77,13 @@ struct QuotaEntry: Decodable, Equatable, Sendable {
     /// The vault account id, a UUID or an email. Absent for a provider read by
     /// an API key.
     let account: String?
+    /// The stored key or sign-in that the entry was read with, which is all that tells two keys of one provider apart.
+    let credentialRef: String?
+    /// The person's own word for the key, such as "server".
+    var label: String?
+    /// The same on every computer that holds this key. Nothing else says that two computers have the same one, so anything that isn't
+    /// 32 hexadecimal digits counts as absent: two computers with the same wrong value must not join two people's keys.
+    let sameKey: String?
     /// The vault's person ID, when known. It is not the workspace or sign-in ID.
     var personId: String? { personIDBytes.map { String(decoding: $0, as: UTF8.self) } }
     // Keep byte equality in both the sheet lookup and the page's render token.
@@ -112,9 +119,10 @@ struct QuotaEntry: Decodable, Equatable, Sendable {
          plan: String? = nil, fetchedAt: Date? = nil, windows: [QuotaWindow] = [],
          unmeteredPools: [QuotaUnmeteredPool] = [], pools: [QuotaPool] = [],
          savedResets: QuotaSavedResets? = nil, stale: QuotaStale? = nil, errorClass: String? = nil,
-         connected: Bool = true) {
+         connected: Bool = true, credentialRef: String? = nil, label: String? = nil, sameKey: String? = nil) {
         self.provider = provider
         self.account = account
+        (self.credentialRef, self.label, self.sameKey) = (credentialRef, label, sameKey)
         personIDBytes = personId.map { Data($0.utf8) }
         self.email = email
         self.organisation = organisation
@@ -133,6 +141,10 @@ struct QuotaEntry: Decodable, Equatable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         provider = try container.decode(String.self, forKey: .provider)
         account = try container.decodeIfPresent(String.self, forKey: .account)
+        credentialRef = try container.decodeIfPresent(String.self, forKey: .credentialRef)
+        label = try container.decodeIfPresent(String.self, forKey: .label)
+        sameKey = (try? container.decodeIfPresent(String.self, forKey: .sameKey))
+            .flatMap { $0 }.flatMap { $0.wholeMatch(of: /[0-9a-f]{32}/) == nil ? nil : $0 }
         personIDBytes = try container.decodeIfPresent(String.self, forKey: .personId).map { Data($0.utf8) }
         let info = try container.decodeIfPresent(AccountInfo.self, forKey: .accountInfo)
         email = info?.email
@@ -152,22 +164,29 @@ struct QuotaEntry: Decodable, Equatable, Sendable {
         }
     }
 
+    /// A key or sign-in that nobody has matched to an account. Two of them can belong to one, so they're never added up.
+    var isWithoutAccount: Bool { account == nil && credentialRef != nil }
+
     struct Identity: Hashable {
         let provider: Data
         let account: Data?
         let person: Data?
+        /// Only for an entry without an account: which stored key it is.
+        let key: Data?
     }
 
     var identity: Identity {
-        Identity(provider: Data(provider.utf8), account: account.map { Data($0.utf8) }, person: personIDBytes)
+        Identity(provider: Data(provider.utf8), account: account.map { Data($0.utf8) }, person: personIDBytes,
+                 key: account == nil ? (sameKey ?? credentialRef).map { Data($0.utf8) } : nil)
     }
 
+    /// Whether another computer's entry with the same identity is about the same account or key.
     var canShareAcrossComputers: Bool {
-        account != nil && (provider != "codex" || personIDBytes != nil)
+        account == nil ? sameKey != nil : provider != "codex" || personIDBytes != nil
     }
 
     private enum CodingKeys: String, CodingKey {
-        case provider, account, personId, accountInfo, fetchedAt, usage, spend, savedResets, stale, errorClass, error, credentialRef
+        case provider, account, personId, accountInfo, fetchedAt, usage, spend, savedResets, stale, errorClass, error, credentialRef, label, sameKey
     }
 
     private struct AccountInfo: Decodable {
@@ -364,15 +383,15 @@ struct QuotaSavedResets: Decodable, Equatable, Sendable {
         var isKnown: Bool { Self.order.contains(kind) }
         var name: String {
             switch kind {
-            case "session": "5-hour reset"
-            case "weekly": "Weekly reset"
-            case "full": "5-hour and weekly reset"
-            case "model_weekly": "Model weekly reset"
-            default: "Another saved reset"
+            case "session": String(localized: .Quotas.quotaResetSession)
+            case "weekly": String(localized: .Quotas.quotaResetWeekly)
+            case "full": String(localized: .Quotas.quotaResetFull)
+            case "model_weekly": String(localized: .Quotas.quotaResetModel)
+            default: String(localized: .Quotas.quotaResetOther)
             }
         }
         var explanation: String? {
-            kind == "model_weekly" ? "Resets one model's own weekly limit." : nil
+            kind == "model_weekly" ? String(localized: .Quotas.quotaResetModelNote) : nil
         }
 
         init(kind: String, availableCount: Int, soonestExpiresAt: Date? = nil) {

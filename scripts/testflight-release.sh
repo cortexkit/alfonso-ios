@@ -91,9 +91,7 @@ STAGE="$WORK/alfonso-release"
 # beats reading the last one back from the server. It is unique, and it is also
 # twelve digits nobody can hold in their head — and because Apple only accepts a
 # build number ABOVE the highest already uploaded in a version, one accidental
-# timestamp permanently forecloses the short numbers beneath it. That happened:
-# a run without an argument spent 202608221344 and cost a version bump to get
-# readable numbers back.
+# timestamp permanently forecloses the short numbers beneath it.
 #
 # A default that is usually wrong is worse than no default, because the day it is
 # taken is the day nobody meant to take it.

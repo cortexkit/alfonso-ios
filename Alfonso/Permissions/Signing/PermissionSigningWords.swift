@@ -5,151 +5,164 @@ import SignedKit
 enum PermissionSigningWords {
     // MARK: On the page
 
-    static let confirm = "Confirm…"
-    static let allowAgain = "Allow again…"
+    static let confirm = String(localized: .Permissions.permSignConfirmAction)
+    static let allowAgain = String(localized: .Permissions.permSignLiftAction)
 
-    static func needsConfirmation(on computer: String) -> String { "Needs your confirmation on \(computer)" }
-    static func needConfirmation(_ count: Int, on computer: String) -> String { "\(count) need your confirmation on \(computer)" }
+    static func needsConfirmation(on computer: String) -> String { String(localized: .Permissions.permSignNeeded(computer: computer)) }
+    static func needConfirmation(_ count: Int, on computer: String) -> String { String(localized: .Permissions.permSignNeededCount(count: count, computer: computer)) }
 
     static func confirm(_ taken: Int, of count: Int) -> String {
-        taken < count ? "Confirm \(taken) of \(count)" : "Confirm all \(count)"
+        taken < count ? String(localized: .Permissions.permSignConfirmSome(taken: taken, count: count)) : String(localized: .Permissions.permSignConfirmAll(count: count))
     }
 
-    static func doesntCount(on computer: String) -> String { "Doesn't count on \(computer). Update Alfonso to see why." }
-    static func stopped(by line: String) -> String { "Stopped by “\(line)”" }
-    static func stopped(on computer: String) -> String { "Stopped on \(computer)." }
-    static func notAllowed(on computers: [String]) -> String { "Not allowed on \(list(computers))" }
+    static func doesntCount(on computer: String) -> String { String(localized: .Permissions.permHoldUnknown(computer: computer)) }
+    static func stopped(by line: String) -> String { String(localized: .Permissions.permHoldStoppedBy(refusal: line)) }
+    static func stopped(on computer: String) -> String { String(localized: .Permissions.permHoldStopped(computer: computer)) }
+    static func notAllowed(on computers: [String]) -> String { String(localized: .Permissions.permNotAllowedOn(computers: list(computers))) }
 
     /// In place of the button, until the list says more.
     static func sent(_ action: PreparedRecords.Action, computer: String) -> String {
         switch action {
-        case .confirm: "Confirmed. Waiting for \(computer) to apply it."
-        case .lift: "Sent. Waiting for the computers to apply it."
+        case .confirm: String(localized: .Permissions.permSignSent(computer: computer))
+        case .lift: String(localized: .Permissions.permSignLiftSent)
         }
     }
 
     static func list(_ names: [String]) -> String {
         guard let last = names.last, names.count > 1 else { return names.first ?? "" }
-        return "\(names.dropLast().joined(separator: ", ")) and \(last)"
+        return String(localized: .Permissions.listTwo(first: names.dropLast().joined(separator: ", "), second: last))
     }
 
     // MARK: On the sheet
 
-    static func confirmTitle(_ count: Int) -> String { count == 1 ? "Confirm this permission?" : "Confirm these \(count) permissions?" }
-    static func confirmReason(_ count: Int, computer: String, check: String) -> String {
-        "\(computer) asks for \(check) before \(count == 1 ? "it counts" : "they count") there."
+    static func confirmTitle(_ count: Int) -> String { String(localized: .Permissions.permSignConfirmTitle(count: count)) }
+    static func confirmReason(_ count: Int, computer: String, check: DeviceOwnerCheck) -> String {
+        String(localized: .Permissions.permSignConfirmReason(computer: computer, check: check.biometry, count: count))
     }
 
     /// Whose "no" goes away.
-    enum Who: Equatable {
+    enum Who: Hashable {
         case everybody
         /// This phone's own name for a Fonso, or another name with its id.
         case fonso(String)
         case fonsos(Int)
-        /// Whoever it is, as the beginning of a sentence.
-        case other(String)
+        /// Everybody who works in a project, by its name.
+        case project(String)
+        /// A program, by its name.
+        case package(String)
+        /// One holder that has no name.
+        case whoever
+        /// Several that have no word in common.
+        case several
     }
 
     static func liftTitle(_ who: Who) -> String {
         switch who {
-        case .everybody: "Let your Fonsos ask again?"
-        case let .fonso(name): "Let \(name) ask again?"
-        case let .fonsos(count): "Let \(count) Fonsos ask again?"
-        case .other: liftTitle
+        case .everybody: String(localized: .Permissions.permLiftTitleAll)
+        case let .fonso(name): String(localized: .Permissions.permLiftTitleOne(fonso: name))
+        case let .fonsos(count): String(localized: .Permissions.permLiftTitleSome(count: count))
+        case .project, .package, .whoever, .several: liftTitle
         }
     }
     /// Also until it's known who it is for.
-    static let liftTitle = "Allow this again?"
+    static let liftTitle = String(localized: .Permissions.permLiftTitle)
 
     /// An earlier yes that the refusal held back counts again at once, so this never promises a question.
     static func liftEffect(_ who: Who, computers: [String]?) -> String {
-        let place = computers.map { "on \(list($0))" } ?? "on all your computers"
-        let name = switch who {
-        case .everybody: "Your Fonsos"
-        case .fonsos: "They"
-        case let .fonso(name), let .other(name): name
+        let place = String(localized: .Permissions.permLiftWhere(computers: computers.map(list)))
+        let effect = switch who {
+        case .everybody: String(localized: .Permissions.permCanAgainYourFonsos)
+        case .fonsos, .several: String(localized: .Permissions.permCanAgainThey)
+        case let .fonso(name), let .package(name): String(localized: .Permissions.permCanAgain(holder: name))
+        case let .project(name): String(localized: .Permissions.permCanAgainEverybodyIn(project: name))
+        case .whoever: String(localized: .Permissions.permCanAgainWhoever)
         }
-        return "This “no” goes away \(place). \(name) can then do again what you allowed before, unless another refusal covers it."
+        return "\(place) \(effect)"
     }
 
     /// The title for plugins. `who` comes from the signed bytes.
     static func turnOnTitle(_ who: Who, plugins: Int) -> String {
-        let start = plugins == 1 ? "Turn this on" : "Turn these on"
-        return if case let .fonso(name) = who { "\(start) for \(name)?" } else { "\(start)?" }
+        if case let .fonso(name) = who { String(localized: .Permissions.permTurnOnFor(fonso: name, count: plugins)) } else { String(localized: .Permissions.permTurnOn(count: plugins)) }
     }
 
     static func belongTogether(_ action: PreparedRecords.Action, _ count: Int) -> String {
         switch action {
-        case .confirm: "These \(count) belong together, so you confirm all of them."
-        case .lift: "These \(count) belong together, so all of them go away."
+        case .confirm: String(localized: .Permissions.permSignTogetherConfirm(count: count))
+        case .lift: String(localized: .Permissions.permSignTogetherLift(count: count))
         }
     }
 
-    static func left(_ count: Int) -> String { count == 1 ? "1 is left after this." : "\(count) are left after this." }
-    static func button(_ purpose: RecordSigningPurpose, check: String) -> String {
+    static func left(_ count: Int) -> String { String(localized: .Permissions.permSignLeft(count: count)) }
+    static func button(_ purpose: RecordSigningPurpose, check: DeviceOwnerCheck) -> String {
         switch purpose {
-        case .confirm: "Confirm with \(check)"
-        case .lift: "Allow again with \(check)"
-        case .turnOn: "Allow with \(check)"
+        case .confirm: String(localized: .Permissions.permSignButtonConfirm(check: check.biometry))
+        case .lift: String(localized: .Permissions.permSignButtonLift(check: check.biometry))
+        case .turnOn: String(localized: .Permissions.permSignButtonTurnOn(check: check.biometry))
         }
     }
     static func sending(_ purpose: RecordSigningPurpose) -> String {
         switch purpose {
-        case .confirm: "Confirming…"
-        case .lift: "Allowing again…"
-        case .turnOn: "Saving…"
+        case .confirm: String(localized: .Permissions.permSignConfirming)
+        case .lift: String(localized: .Permissions.permSignLifting)
+        case .turnOn: String(localized: .Permissions.makeupSaving)
         }
     }
 
-    static let reading = "Reading…"
-    static let tryAgain = "Try again"
-    static let unreadable = "This can't be read whole. Update Alfonso."
-    static let changed = "This changed in the meantime."
-    static let oneByOne = "These can't be confirmed together. Confirm them one by one."
-    static let keyFailed = "This phone couldn't use its approval key."
+    static let reading = String(localized: .Permissions.permSignReading)
+    static let tryAgain = String(localized: .Permissions.tryAgain)
+    static let unreadable = String(localized: .Permissions.permSignUnreadable)
+    static let changed = String(localized: .Permissions.permSignChanged)
+    static let oneByOne = String(localized: .Permissions.permSignOneByOne)
+    static let keyFailed = String(localized: .Permissions.permSignKeyFailed)
 
     static func notDone(_ purpose: RecordSigningPurpose, _ why: String) -> String {
         switch purpose {
-        case .confirm: "Not confirmed. \(why)"
-        case .lift: "Not allowed again. \(why)"
+        case .confirm: String(localized: .Permissions.permSignNotConfirmed(why: why))
+        case .lift: String(localized: .Permissions.permSignNotLifted(why: why))
         case .turnOn: "\(ConfigurationWords.notSaved) \(why)"
         }
     }
 
     static func someChanged(_ count: Int) -> String {
-        count == 1 ? "1 changed in the meantime and isn't part of this." : "\(count) changed in the meantime and aren't part of this."
+        String(localized: .Permissions.permSignSomeChanged(count: count))
     }
 
     static func unreachable(_ module: String, on computer: String) -> String {
-        "\(ModuleNames.name(for: module)) on \(computer) doesn't answer."
+        String(localized: .Permissions.permSignModuleSilent(module: ModuleNames.name(for: module), computer: computer))
     }
     static func notAProvider(_ module: String, on computer: String) -> String {
-        "\(ModuleNames.name(for: module)) on \(computer) no longer manages permissions."
+        String(localized: .Permissions.permSignModuleGone(module: ModuleNames.name(for: module), computer: computer))
     }
-    static func notReached(_ computer: String) -> String { "Couldn't reach \(computer)." }
-    static func notSent(_ computer: String) -> String { "Couldn't reach \(computer), so nothing was sent." }
-    static func unconfirmed(_ computer: String) -> String { "Couldn't confirm that \(computer) has it." }
-    static func refused(_ computer: String) -> String { "\(computer) refused it, so nothing changed." }
+    static func notReached(_ computer: String) -> String { String(localized: .Permissions.permSignNotReached(computer: computer)) }
+    static func notSent(_ computer: String) -> String { String(localized: .Permissions.permSignNotSent(computer: computer)) }
+    static func unconfirmed(_ computer: String) -> String { String(localized: .Permissions.permSignUnsure(computer: computer)) }
+    static func refused(_ computer: String) -> String { String(localized: .Permissions.permSignRefused(computer: computer)) }
     static func refusedThisTime(_ computer: String) -> String {
-        "\(computer) refused it this time. It may already have it from an earlier try."
+        String(localized: .Permissions.permSignRefusedAgain(computer: computer))
     }
 
-    private static func onceMore(_ purpose: RecordSigningPurpose, startsSentence: Bool = true) -> String {
-        let please = startsSentence ? "Please" : "please"
-        return switch purpose {
-        case .confirm: "\(please) confirm it again."
-        case .lift, .turnOn: "\(please) allow it again."
+    private static func onceMore(_ purpose: RecordSigningPurpose) -> String {
+        switch purpose {
+        case .confirm: String(localized: .Permissions.permSignPleaseConfirm)
+        case .lift, .turnOn: String(localized: .Permissions.permSignPleaseAllow)
         }
     }
     static func otherKey(_ purpose: RecordSigningPurpose) -> String {
-        "This phone's approval key has changed, so nothing was sent. \(onceMore(purpose))"
+        String(localized: .Permissions.permSignKeyChanged(request: onceMore(purpose)))
     }
     static func otherKeyAgain(_ purpose: RecordSigningPurpose, _ computer: String) -> String {
-        "This phone's approval key has changed. \(computer) may already have this. "
-            + "If it still waits in a moment, \(onceMore(purpose, startsSentence: false))"
+        switch purpose {
+        case .confirm: String(localized: .Permissions.permSignKeyChangedConfirm(computer: computer))
+        case .lift, .turnOn: String(localized: .Permissions.permSignKeyChangedAllow(computer: computer))
+        }
     }
     static func tooLate(_ purpose: RecordSigningPurpose) -> String {
-        "It's too late to send this, so nothing was sent. \(onceMore(purpose))"
+        String(localized: .Permissions.permSignTooLate(request: onceMore(purpose)))
     }
-    static func tooLateAgain(_ computer: String) -> String { "It's too late to send this again. \(computer) may already have it." }
+    static func tooLateAgain(_ computer: String) -> String { String(localized: .Permissions.permSignTooLateAgain(computer: computer)) }
+}
+
+extension DeviceOwnerCheck {
+    /// The name of the check, or nil for the passcode, for which the sentences have a form of their own.
+    var biometry: String? { self == .passcode ? nil : name }
 }

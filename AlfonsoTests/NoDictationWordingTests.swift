@@ -23,7 +23,9 @@ struct NoDictationWordingTests {
         for file in files {
             let path = file.path.replacingOccurrences(of: UserFacingCopyTests.repositoryRoot.path + "/", with: "")
             if Self.mentions(path) { offenders.append(path) }
-            var source = try String(contentsOf: file, encoding: .utf8)
+            // Sentences that stand in a catalog count for the file that uses them.
+            let words = try UserFacingCopyTests.catalogLiterals(in: file).map(\.text)
+            var source = try ([String(contentsOf: file, encoding: .utf8)] + words).joined(separator: "\n")
             for phrase in Self.allowed[file.lastPathComponent] ?? [] {
                 #expect(source.contains(phrase), "\(path) no longer needs \(phrase)")
                 source = source.replacingOccurrences(of: phrase, with: "")

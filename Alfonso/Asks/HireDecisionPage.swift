@@ -44,9 +44,9 @@ extension AskDetailView {
             pageSections = [(.opening, unavailable)]
             return [.init(view: unavailable)]
         }
-        let head = input.head ?? "A Fonso"
+        let head = input.head
         let retiring = proposal.action == "retire"
-        let title = retiring ? "\(head) proposes retiring \(proposal.name)" : "\(head) proposes hiring a Fonso"
+        let title = String(localized: retiring ? .Asks.retireProposes(name: head, who: proposal.name) : .Asks.hireProposes(name: head))
         var sections: [PageSectionRow] = [(.opening, layout.callout(title))]
         if let recipient = recipientFacts(ask) {
             sections.append((.recipient, recipientSection(recipient, isPending: ask.isPending)))
@@ -61,7 +61,7 @@ extension AskDetailView {
                 })))
         }
         if let reason = ask.whyItMatters, !reason.isEmpty {
-            sections.append((.hireReason, layout.facts([layout.fact("\(head)'s reason", layout.text(reason))])))
+            sections.append((.hireReason, layout.facts([layout.fact(String(localized: .Asks.hireReason(name: head)), layout.text(reason))])))
         }
         if retiring { sections.append((.hireNote, layout.note(layout.retireNote(proposal.name)))) }
 
@@ -76,37 +76,37 @@ extension AskDetailView {
             }
             if case let .hireStopped(code, resultAgentId) = outcome, resultAgentId != nil,
                ["runner_unsupported", "rootless_workspace_unavailable", "start_failed"].contains(code ?? "") {
-                ending.append(layout.note("\(proposal.name) exists, with no chat yet."))
+                ending.append(layout.note(String(localized: .Asks.hireExistsNoChat(name: proposal.name))))
             }
             if case .declined = outcome, let reply = proposal.reply, !reply.isEmpty { ending.append(layout.text(reply)) }
-            ending.append(layout.capsule("Close") { [weak self] in self?.finishClose() })
+            ending.append(layout.capsule(String(localized: .Asks.hireClose)) { [weak self] in self?.finishClose() })
             sections.append((.hireActions, ApprovalUI.column(ending, gap: 16)))
         } else if isOpen {
             let labels = Set(ask.options?.map(\.label) ?? [])
             if !retiring && proposal.undisplayedChangeCount > 0 {
-                sections.append((.hireNote, layout.note("You can’t approve a hire until you can review every change.")))
+                sections.append((.hireNote, layout.note(String(localized: .Asks.hireReviewAllChanges))))
             }
             if input.declining && labels.contains("Decline") {
                 sections.append((.hireActions, makeHireReply(ask, head: input.head, layout: layout)))
             } else {
                 var controls: [UIView] = []
-                let decline = labels.contains("Decline") ? layout.capsule("Decline…", enabled: canSend) { [weak self] in
+                let decline = labels.contains("Decline") ? layout.capsule(String(localized: .Asks.hireDecline), enabled: canSend) { [weak self] in
                     self?.showHireReply()
                 } : nil
                 if proposal.canApprove && labels.contains("Approve") {
                     if retiring {
-                        let hold = HireDecisionHold("Hold to retire \(proposal.name)", traits: layout.traits, enabled: canSend,
+                        let hold = HireDecisionHold(String(localized: .Asks.retireHold(name: proposal.name)), traits: layout.traits, enabled: canSend,
                             accessibleConfirmation: { [weak self] in self?.confirmAccessibleRetirement(ask, name: proposal.name) },
                             approved: { [weak self] in self?.sendHireAnswer("Approve", ask: ask) })
                         controls.append(hold)
                     } else {
-                        controls.append(layout.capsule("Hire \(proposal.name)", kind: .primary, enabled: canSend) { [weak self] in
+                        controls.append(layout.capsule(String(localized: .Asks.hireButton(name: proposal.name)), kind: .primary, enabled: canSend) { [weak self] in
                             self?.sendHireAnswer("Approve", ask: ask)
                         })
                     }
                 }
                 if !retiring && proposal.canApprove && input.canChange {
-                    let edit = layout.capsule("Change first…", enabled: canSend) { [weak self] in self?.changeHireProposal?(ask, proposal) }
+                    let edit = layout.capsule(String(localized: .Asks.hireChangeFirst), enabled: canSend) { [weak self] in self?.changeHireProposal?(ask, proposal) }
                     controls.append(decline.map { layout.pair(edit, $0) } ?? edit)
                 } else if let decline { controls.append(decline) }
                 sections += controls.map { (.hireActions, $0) }
@@ -132,7 +132,7 @@ extension AskDetailView {
     }
 
     private func makeHireReply(_ ask: AskRequest, head: String?, layout: HireDecisionLayout) -> UIView {
-        let prompt = "Tell \(head ?? "the Fonso") why (optional)"
+        let prompt = String(localized: .Asks.hireTellWhy(name: head))
         let editor = mentionEditors[hireReplyKey] ?? MentionTextBoxView(placeholder: "", text: freeText,
             font: PaperText.font(.subheadline, category: layout.traits.preferredContentSizeCategory),
             accessibilityIdentifier: hireReplyKey, source: mentionSource)
@@ -144,11 +144,11 @@ extension AskDetailView {
             editor?.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height ?? 0
         }
         let card = AskPageCard(ApprovalUI.padded(row, horizontally: 2), radius: 18, castsShadow: false)
-        let back = layout.capsule("Back", enabled: canSend) { [weak self, weak editor] in
+        let back = layout.capsule(String(localized: .Asks.hireBack), enabled: canSend) { [weak self, weak editor] in
             editor?.editor.resignFirstResponder()
             self?.hireDeclining = false
         }
-        let decline = layout.capsule("Decline", kind: .destructive, enabled: canSend && replyFits(freeText)) { [weak self] in
+        let decline = layout.capsule(String(localized: .Asks.actDecline), kind: .destructive, enabled: canSend && replyFits(freeText)) { [weak self] in
             guard let self else { return }
             sendHireAnswer("Decline", ask: ask, reply: freeText)
         }
@@ -187,9 +187,9 @@ extension AskDetailView {
 
     private func confirmAccessibleRetirement(_ ask: AskRequest, name: String) {
         let words = HireDecisionLayout(traits: traitCollection)
-        let alert = UIAlertController(title: "Retire \(name)?", message: words.retireNote(name), preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Back", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Retire \(name)", style: .destructive) { [weak self] _ in
+        let alert = UIAlertController(title: String(localized: .Asks.retireConfirm(name: name)), message: words.retireNote(name), preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: String(localized: .Asks.hireBack), style: .cancel))
+        alert.addAction(UIAlertAction(title: String(localized: .Asks.retireAction(name: name)), style: .destructive) { [weak self] _ in
             self?.sendHireAnswer("Approve", ask: ask)
         })
         present(alert, animated: true)

@@ -32,23 +32,23 @@ final class HomeKeyboardCommandTarget: NSObject {
             UIKeyCommand(
                 input: String(number), modifierFlags: .command,
                 action: #selector(openNumberedAgent(_:)),
-                discoverabilityTitle: "Fonso \(number)")
+                discoverabilityTitle: String(localized: .Home.keyFonsoNumber(number: number)))
         }
         let navigation = [
             UIKeyCommand(
                 input: "[", modifierFlags: .command, action: #selector(moveAgent(_:)),
-                discoverabilityTitle: "Previous Fonso"),
+                discoverabilityTitle: String(localized: .Home.keyPreviousFonso)),
             UIKeyCommand(
                 input: "]", modifierFlags: .command, action: #selector(moveAgent(_:)),
-                discoverabilityTitle: "Next Fonso"),
+                discoverabilityTitle: String(localized: .Home.keyNextFonso)),
             UIKeyCommand(
                 input: "b", modifierFlags: .command, action: #selector(openNeedsYou),
-                discoverabilityTitle: "Needs you"),
+                discoverabilityTitle: String(localized: .Home.bellTitle)),
         ]
         guard openGrid != nil else { return agents + navigation }
         return agents + navigation + [UIKeyCommand(
             input: "0", modifierFlags: .command, action: #selector(openAllAgents),
-            discoverabilityTitle: "All Fonsos")]
+            discoverabilityTitle: String(localized: .Home.deskAllFonsos))]
     }
 
     @objc private func openNumberedAgent(_ command: UIKeyCommand) {
@@ -82,7 +82,7 @@ enum HomeKeyboardEscape {
     static func command(target: AnyObject, action: Selector) -> UIKeyCommand {
         UIKeyCommand(
             input: UIKeyCommand.inputEscape, modifierFlags: [], action: action,
-            discoverabilityTitle: "Back")
+            discoverabilityTitle: String(localized: .Home.keyBack))
     }
 
     static func close(in window: UIWindow?) {

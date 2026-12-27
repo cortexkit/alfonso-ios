@@ -6,38 +6,25 @@ import Foundation
 /// computer that is off waits until that computer is there.
 enum FonsoMoveWords {
     static func moving(_ name: String?) -> String {
-        "\(named(name)) is moving to another computer. Try again once the move is done."
+        String(localized: .Fleet.fonsoMoving(name: named(name)))
     }
 
     /// The Fonso's line on its pages.
     static func state(_ move: AgentComputerMove) -> String {
-        move.waits ? "Waiting for \(move.computer ?? "the other computer")" : "Moving to \(move.computer ?? "another computer")"
+        move.waits ? String(localized: .Fleet.fonsoWaitsFor(computer: move.computer)) : String(localized: .Fleet.fonsoMovingTo(computer: move.computer))
     }
 
     static func sentence(_ move: AgentComputerMove, of name: String) -> String {
-        let moving = "\(name) is moving to \(move.computer ?? "another computer")"
-        return move.waits ? "\(moving), which hasn't taken over yet." : "\(moving)."
+        move.waits ? String(localized: .Fleet.fonsoMoveNotTaken(name: name, computer: move.computer))
+            : String(localized: .Fleet.fonsoIsMovingTo(name: name, computer: move.computer))
     }
 
     static func moved(_ name: String?) -> String {
-        "\(named(name)) has moved to another computer."
+        String(localized: .Fleet.fonsoMoved(name: named(name)))
     }
 
-    /// `undone` says what didn't happen, as the end of a sentence without its
-    /// full stop, such as "your answer wasn't recorded".
-    static func moving(_ name: String?, undone: String) -> String {
-        "\(named(name)) is moving to another computer, so \(undone). Try again once the move is done."
-    }
-
-    /// For a question its computer no longer has, while another computer that
-    /// may have it can't be read.
-    static func mayHaveMoved(_ name: String?, undone: String) -> String {
-        "\(named(name)) may have moved to a computer that can't be reached right now. "
-            + "\(undone.prefix(1).uppercased() + undone.dropFirst())."
-    }
-
-    private static func named(_ name: String?) -> String {
-        guard let name, !name.isEmpty else { return "The Fonso" }
+    private static func named(_ name: String?) -> String? {
+        guard let name, !name.isEmpty else { return nil }
         return name
     }
 }

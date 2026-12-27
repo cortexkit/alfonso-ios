@@ -9,7 +9,7 @@ enum QuietMark: Equatable, Sendable {
         else { return nil }
     }
 
-    var name: String { self == .doNotDisturb ? "Do not disturb" : "Asleep" }
+    var name: String { self == .doNotDisturb ? String(localized: .Home.quietMarkDisturb) : String(localized: .Home.quietMarkAsleep) }
 
     var symbol: String {
         switch self {

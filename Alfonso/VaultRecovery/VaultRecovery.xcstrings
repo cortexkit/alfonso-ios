@@ -1,0 +1,150 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "done_command": {
+      "comment": "Button that closes the page with the recovery words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "file_not_opened": {
+      "comment": "Error after somebody chose a file. Passkeys are kept by the phone or a password manager.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file doesn't open with your passkeys."
+          }
+        }
+      }
+    },
+    "not_a_recovery_file": {
+      "comment": "Error after somebody chose a file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This isn't a recovery file."
+          }
+        }
+      }
+    },
+    "open_recovery_file": {
+      "comment": "Button. Opens the phone’s list of files.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a recovery file"
+          }
+        }
+      }
+    },
+    "recovery_introduction": {
+      "comment": "On the page “Vault recovery”, above its button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your recovery file holds your recovery key, not your vault. Open it here to see your 24 recovery words. If you lose every computer, you'll also need a vault backup."
+          }
+        }
+      }
+    },
+    "recovery_key": {
+      "comment": "Below the title of the page with the recovery words. key: the first letters and digits of the key’s code, such as 4f2a91c0.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recovery key %(key)@"
+          }
+        }
+      }
+    },
+    "screenshot_warning": {
+      "comment": "Warning on the page with the recovery words, after somebody took a screenshot. Photos is the name of the phone’s own app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A screenshot now holds your recovery words. Delete it from Photos."
+          }
+        }
+      }
+    },
+    "vault_recovery_title": {
+      "comment": "Title of the page that opens a recovery file. The vault is where passwords and keys are kept.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vault recovery"
+          }
+        }
+      }
+    },
+    "words_hidden": {
+      "comment": "In the place of the recovery words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidden while the screen is recorded or shared."
+          }
+        }
+      }
+    },
+    "words_use": {
+      "comment": "Below the recovery words. The vault is where passwords and keys are kept.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To restore your vault on a new computer, you need these words and a vault backup."
+          }
+        }
+      }
+    },
+    "words_warning": {
+      "comment": "Warning below the recovery words. The vault is where passwords and keys are kept.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anyone with these words can open your vault. Don't take a screenshot."
+          }
+        }
+      }
+    },
+    "your_recovery_words": {
+      "comment": "Title of the page that shows 24 words. The words open the vault, where passwords and keys are kept.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your recovery words"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

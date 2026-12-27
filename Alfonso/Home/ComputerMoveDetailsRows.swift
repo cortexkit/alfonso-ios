@@ -96,11 +96,11 @@ extension DetailsTabRows {
         let body = PaperText.font(.subheadline, category: category)
         let mark: MenuBox, meaning: String
         switch step.mark {
-        case .done: (mark, meaning) = (.icon("checkmark.circle.fill", size: 15, color: PaperPalette.moss), "Done")
-        case .running: (mark, meaning) = (.spinner(category: category), "Running")
-        case .waiting: (mark, meaning) = (.icon("clock", size: 15, color: PaperPalette.warning), "Waiting")
-        case .failed: (mark, meaning) = (.icon("exclamationmark.circle.fill", size: 15, color: PaperPalette.brick), "Failed")
-        case .notStarted: (mark, meaning) = (.icon("circle", size: 15), "Not started yet")
+        case .done: (mark, meaning) = (.icon("checkmark.circle.fill", size: 15, color: PaperPalette.moss), String(localized: .Home.moveStepDone))
+        case .running: (mark, meaning) = (.spinner(category: category), String(localized: .Home.moveStepRunning))
+        case .waiting: (mark, meaning) = (.icon("clock", size: 15, color: PaperPalette.warning), String(localized: .Home.moveStepWaiting))
+        case .failed: (mark, meaning) = (.icon("exclamationmark.circle.fill", size: 15, color: PaperPalette.brick), String(localized: .Home.moveStepFailed))
+        case .notStarted: (mark, meaning) = (.icon("circle", size: 15), String(localized: .Home.moveStepNotStarted))
         }
         // Every mark stands in the same column, so the words don't move when a step goes on.
         let column = max(20, MenuBox.spinner(category: category).size.width)

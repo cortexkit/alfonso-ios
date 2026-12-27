@@ -7,10 +7,10 @@ enum ReviewNoteKind: String, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .comment: "Comment"
-        case .question: "Ask"
-        case .change: "Suggest change"
-        case .finding: "Finding"
+        case .comment: String(localized: .Reviews.noteComment)
+        case .question: String(localized: .Reviews.noteAsk)
+        case .change: String(localized: .Reviews.noteChange)
+        case .finding: String(localized: .Reviews.noteFinding)
         }
     }
 }

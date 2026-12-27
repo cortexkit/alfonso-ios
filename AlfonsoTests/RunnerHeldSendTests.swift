@@ -139,6 +139,8 @@ struct RunnerHeldSendTests: AsyncPredicateTestWaits {
     @Test(arguments: [
         ("provider_not_signed_in", nil, "No key or sign-in is left for this Fonso's model. Add one on Studio or choose another model, then send again."),
         ("model_unknown", nil, "This Fonso's model isn't available any more. Choose another model, then send again."),
+        ("account_selection_final", "spending_placement_changed",
+         "The spending check was for a different key or cost. Send it again to check the current cost."),
         ("session_restoring", "needs_owner",
          "You can read this chat, but it takes no messages: nobody on Studio answers for its account yet."),
     ] as [(String, String?, String)])

@@ -124,7 +124,7 @@ struct AnswerHistoryPageTests: AsyncPredicateTestWaits {
                     : clockFrame.minX >= titleFrame.maxX && clockFrame.minY < titleFrame.midY, "\(size)")
                 #expect(row.bounds.contains(titleFrame) && row.bounds.contains(clockFrame))
                 // The segments shrink their words at the largest sizes, as on every page that has them.
-                let cuts = UIKitComparison.truncations(in: stage.window).filter { PermissionsScreen.Part(rawValue: $0.text) == nil }
+                let cuts = UIKitComparison.truncations(in: stage.window).filter { cut in !PermissionsScreen.Part.allCases.contains { $0.title == cut.text } }
                 #expect(cuts.isEmpty, "\(size): \(cuts.map(\.text))")
                 try Self.render(stage.window, "list-\(size)-\(style == .dark ? "dark" : "light")")
             }

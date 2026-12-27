@@ -24,8 +24,8 @@ The agent reads the file with its own tools. Nothing is inlined into the model's
 
 | Files | Shows |
 |---|---|
-| `00`-`04` | A Broca worker (`alfonso:bg_bf62751b4de7829e`). `upload.begin` carries `harness: "broca"`, the file lands under the worker's project in `.cortexkit/uploads/2026-10-28/probe-image.png`, the send's text carries that path, and on the page the user row `m8` echoes the send's `clientMessageId` and the worker's reply `m9` names the file. |
-| `10`-`14` | The Canary Head (`ses_e82d035a7ffeFAtBg5sNRs6C7C`), hosted by Thalamus's OpenCode runner. `upload.begin` carries `harness: "opencode"`, the file lands under the head's project, the stored user row echoes the send's `clientMessageId`, and the head's reply names the file. The two rows before it on that page are from an earlier recording. |
+| `00`-`04` | A Broca worker (`alfonso:bg_0000000000000008`). `upload.begin` carries `harness: "broca"`, the file lands under the worker's project in `.cortexkit/uploads/2026-10-28/probe-image.png`, the send's text carries that path, and on the page the user row `m8` echoes the send's `clientMessageId` and the worker's reply `m9` names the file. |
+| `10`-`14` | The Canary Head (`ses_00000000000000000000000002`), hosted by Thalamus's OpenCode runner. `upload.begin` carries `harness: "opencode"`, the file lands under the head's project, the stored user row echoes the send's `clientMessageId`, and the head's reply names the file. The two rows before it on that page are from an earlier recording. |
 
 `upload.begin` resolves the session the way reads and sends do: without `harness`, or
 with `"broca"`, it is a Broca session; any other harness is routed by the runner
@@ -33,3 +33,5 @@ Entorhinal records. `upload.chunk` and `upload.finish` work from the upload id.
 
 The macOS user name in paths is replaced with `user-redact`, the same length, in files
 `02`, `03`, `04`, `12`, `13` and `14`.
+
+The ids of the chats, workers and questions were replaced here by invented ones of the same length, so these files differ from the recording.

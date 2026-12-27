@@ -257,9 +257,9 @@ private final class RoomRowBuilder {
     private func earlier(loading: Bool, width: CGFloat) -> Draw {
         let spinner = Draw(frame: CGRect(x: 0, y: 0, width: 16, height: 16), graphic: .spinner)
         let mark = loading ? spinner : icon("arrow.up", color: Ink.inkSoft, pointSize: 12.5)
-        let title = label("Show earlier posts", font: Self.line, color: Ink.inkSoft, width: width - 50)
+        let title = label(String(localized: .Rooms.roomEarlier), font: Self.line, color: Ink.inkSoft, width: width - 50)
         let capsule = box(pair(mark, title, gap: 6), insets: (12, 7), fill: Ink.card, border: Ink.hairline, radius: 30)
-        let item = loading ? capsule.accessible("Show earlier posts") : capsule.accessible("Show earlier posts").button(.earlier)
+        let item = loading ? capsule.accessible(String(localized: .Rooms.roomEarlier)) : capsule.accessible(String(localized: .Rooms.roomEarlier)).button(.earlier)
         return place(item, width: width, top: 4, bottom: 0)
     }
 
@@ -277,7 +277,7 @@ private final class RoomRowBuilder {
         let proseBlocks = markdown(shown, measuring: measurements, mentions: post.mentions, width: bodyWidth, style: .room)
         if !proseBlocks.isEmpty { parts.append(stack(proseBlocks, gap: 6)) }
         if fold.foldedAway {
-            let title = post.unfolded ? "Show less" : "Show more"
+            let title = post.unfolded ? String(localized: .Rooms.postFold) : String(localized: .Rooms.postUnfold)
             let action: Draw.Action = if case .post(let sequence) = id { .fold(sequence) } else { .foldPending(id) }
             parts.append(label(title, font: Self.line, color: post.mine ? Ink.inkSoft : accent, width: bodyWidth)
                 .accessible(title).button(action))
@@ -324,7 +324,7 @@ private final class RoomRowBuilder {
         switch quote {
         case .earlier:
             return pair(icon("arrowshape.turn.up.left", color: Ink.inkFaint, pointSize: 12),
-                label("Reply to an earlier post", font: Self.meta, color: Ink.inkFaint, width: width - 20), gap: 6)
+                label(String(localized: .Rooms.roomAnswersEarlier), font: Self.meta, color: Ink.inkFaint, width: width - 20), gap: 6)
         case let .held(sequence, author, excerpt):
             let accent = author.tint.accentColor
             let name = author.name
@@ -333,14 +333,14 @@ private final class RoomRowBuilder {
             let quoted = stack([heading,
                 label(excerpt, font: .systemFont(ofSize: 13), color: Ink.inkSoft, width: width - 11, lines: 2)], gap: 1)
             let line = bar(accent.withAlphaComponent(0.7), width: 3, height: quoted.height, radius: 1.5)
-            return pair(line, quoted, gap: 8).accessible("Reply to \(name)").button(.quote(sequence))
+            return pair(line, quoted, gap: 8).accessible(String(localized: author.isCalledYou ? .Rooms.replyToReadersPost : .Rooms.replyToPost(name: name))).button(.quote(sequence))
         }
     }
 
     func verified(_ entry: RoomRowInput.Verified, width: CGFloat) -> Draw {
         let space = width - 24
         let words = entry.words
-        let name = entry.person.name
+        let name = entry.person.isCalledYou ? nil : entry.person.name
         var heading = label(words.attribution(personName: name), font: Self.meta, color: Ink.inkSoft,
             width: space - (entry.askID == nil ? 0 : 17))
         if entry.askID != nil { heading = pair(heading, icon("chevron.right", color: Ink.inkFaint, pointSize: 9), gap: 6) }
@@ -369,7 +369,7 @@ private final class RoomRowBuilder {
             let name = label(reaction.names, font: Self.smallBold, color: Ink.inkSoft,
                 width: space - 16 - icon.width - 6)
             let chip = box(pair(icon, name, gap: 6), insets: (8, 4), fill: Ink.paper, border: Ink.hairline, radius: 30)
-                .accessible("\(reaction.names) \(reaction.verb)")
+                .accessible(reaction.spoken)
             chips.append(chip.at(x, 0))
             x += chip.width + 6
         }

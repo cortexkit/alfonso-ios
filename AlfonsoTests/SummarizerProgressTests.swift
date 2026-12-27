@@ -112,7 +112,7 @@ struct SummarizerProgressTests {
 
     /// Magic Context's own recordings of a chat whose summaries no model may write.
     @Test func aMissingModelIsNamedInPlaceOfAPauseOrAWait() throws {
-        let folder = MagicContextV10Samples.folder.deletingLastPathComponent().appendingPathComponent("mc-app-read-summarizer-cause-v1")
+        let folder = MagicContextV10Samples.folder.deletingLastPathComponent().appendingPathComponent("mc-app-read-summarizer-cause-v2-pretag")
         func presentation(_ name: String) throws -> SummarizerPresentation {
             let sample = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent(name + ".session-data.reply.json"))) as? [String: Any])
             let reply = try FedManagementClient.decodeReply(body: JSONSerialization.data(withJSONObject: #require(sample["response"])),
@@ -128,6 +128,15 @@ struct SummarizerProgressTests {
         }
         #expect(try presentation("waiting").joinNotice?.title == "Summarizing is paused.")
         #expect(try presentation("cleared").progress(in: .details) == nil)
+
+        // A pause that passes by itself says why, and that nothing failed.
+        let spending = try #require(try presentation("spending-placement-changed").progress(in: .details))
+        #expect(spending.title == "Summarizing history is paused." && spending.tone == .waiting && spending.count == "36 waiting")
+        #expect(spending.detail == "The spending approval no longer covers this summary. The next one asks for the current cost.\nIt goes on after 14:05.")
+        // A cause that comes later brings its own sentence.
+        let newer = try SummarizerSamples.presentation(SummarizerSamples.wireState(
+            ["state": "paused", "cause": ["code": "something_new", "message": "The model list is being read."]]))
+        #expect(newer.progress(in: .card)?.detail == "The model list is being read.")
 
         // Without a sentence the settings are named, and a cause that isn't known changes nothing.
         let silent = try SummarizerSamples.presentation(SummarizerSamples.wireState(["state": "waiting", "on": "capacity", "cause": ["code": "no_model"]]))

@@ -1162,7 +1162,7 @@ final class ConfigurationModel {
         let watched = pluginRemovals.filter { shown($0.key, $0.value) }
         guard !watched.isEmpty else { return }
         let reply = try? await client.management.permissionsListAll()
-        guard epoch == pluginRecheckEpoch, case let .inventory(_, modules)? = reply,
+        guard epoch == pluginRecheckEpoch, case let .inventory(_, modules, _)? = reply,
               let reading = modules.first(where: { $0.module == Wire.pluginModule }),
               case let .listed(grants, 0) = reading.state else { return }
         for (package, removal) in watched {

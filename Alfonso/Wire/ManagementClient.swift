@@ -280,6 +280,10 @@ protocol ManagementClient: Sendable {
     /// `isOperationAvailable` answers true.
     func listsOperation(_ method: String) async -> Bool?
 
+    /// Whether a module on this computer says that it can do something for which its operations have no name of their own, such as a smaller
+    /// answer to a known request. False until the computer has said so, because an older module refuses what it doesn't know.
+    func moduleProvides(_ capability: String, module: String) async -> Bool
+
     /// Whether the open connection to the computer also withstands somebody who
     /// records it today and has a quantum computer later. False without an open
     /// connection, and if the phone or the computer can't do it.
@@ -494,6 +498,8 @@ extension ManagementClient {
     /// Clients with no catalog (fixtures, doubles) serve everything they
     /// implement.
     func isOperationAvailable(_ method: String) async -> Bool { true }
+
+    func moduleProvides(_ capability: String, module: String) async -> Bool { false }
 
     func hasQuantumSafeLink() async -> Bool { false }
 

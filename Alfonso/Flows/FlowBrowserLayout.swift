@@ -68,7 +68,7 @@ struct FlowBrowserLayout {
         let badgeText = group.badge(personaName: personaName) ?? ""
         let count = MenuBox.text(group.count, metaFont, PaperPalette.inkSoft, width: inner)
         var badges = [badge(badgeText, width: inner), count]
-        let failed = group.failed == 0 ? nil : "\(group.failed) failed"
+        let failed = group.failed == 0 ? nil : String(localized: .Flows.flowGroupFailed(count: group.failed))
         if let failed { badges.append(badge(failed, width: inner, failed: true)) }
         let location = showComputer ? group.singleComputer : nil
         let rows = [title, group.purpose.map { .text($0, bodyFont, PaperPalette.inkSoft, width: inner) },
@@ -80,7 +80,7 @@ struct FlowBrowserLayout {
     func template(_ item: FlowCatalogIndex.Listed, makers: String, showComputer: Bool, search: PermissionSearch,
                   open: @escaping () -> Void) -> MenuBox {
         let inner = width - 28
-        let count = item.copies == 0 ? "None made" : "\(item.copies) made"
+        let count = item.copies == 0 ? String(localized: .Flows.flowTemplateNoneMade) : String(localized: .Flows.flowTemplateMade(count: item.copies))
         let trailing = MenuBox.text(count, badgeFont, PaperPalette.inkSoft, width: inner)
         let title = titleLine(item.title, icon: item.template.icon, arrow: false, end: trailing, width: inner, search: search)
         let purpose = item.template.purpose
@@ -146,11 +146,11 @@ struct FlowBrowserLayout {
             runLine = FlowPresentation.cardRun(run, now: now)
         }
         let stateLine = AgentNameLine.write(agentName: lookup.agentName) { names in
-            let audience = FlowPresentation.audienceLabel(of: flow, agentName: names.name)
-            let state = FlowPresentation.cardStatus(flow, audience: audience, agentName: names.name)
+            let audience = FlowPresentation.audience(of: flow, agentName: names.name)
+            let state = FlowPresentation.cardStatus(flow, audience: audience.title, agentName: names.name)
             var status = [FlowPresentation.statusWithVersion(state, for: flow)]
             if style != .preview && style != .removed && flow.persona?.off != true {
-                status.append("Reaches \(audience)")
+                status.append(audience.reaches)
             }
             if update == nil, let runLine { status.append(runLine) }
             return status.joined(separator: " · ")
@@ -226,9 +226,9 @@ struct FlowBrowserLayout {
         }
         var rows = facts.map { fact($0.0, $0.1) }
         if let currentVersion {
-            rows.append(fact("Current version", [AgentNameLine("\(currentVersion)")], update: update))
+            rows.append(fact(String(localized: .Flows.flowVersionNow), [AgentNameLine("\(currentVersion)")], update: update))
         } else if let update {
-            rows.append(fact("Update", [], update: update))
+            rows.append(fact(String(localized: .Flows.flowUpdateLabel), [], update: update))
         }
         return MenuBox.column(rows, gap: 9).inset(x: 14, top: 14, bottom: 14, width: width).card(Self.panel)
     }

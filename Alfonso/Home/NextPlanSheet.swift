@@ -21,7 +21,7 @@ final class NextPlanSheet: UIViewController {
     private let spinner = UIActivityIndicatorView(style: .medium)
     private lazy var bar = PaperSheetBarView(
         title: NextPlanWords.title(model.name),
-        leading: .init(title: "Close", symbol: "xmark", style: .init(compact: true)) { [weak self] in
+        leading: .init(title: String(localized: .Home.pkgClose), symbol: "xmark", style: .init(compact: true)) { [weak self] in
             self?.dismiss(animated: true)
         })
     private var labels: [UILabel] = []
@@ -347,10 +347,10 @@ final class NextPlanSheet: UIViewController {
                 switch line {
                 case let .deletion(text):
                     view = label("\u{2212} " + text, style: .subheadline, color: PaperPalette.brick)
-                    spoken.append("minus " + text)
+                    spoken.append(String(localized: .Home.planSpokenMinus(text: text)))
                 case let .addition(text):
                     view = label("+ " + text, style: .subheadline, color: PaperPalette.moss)
-                    spoken.append("plus " + text)
+                    spoken.append(String(localized: .Home.planSpokenPlus(text: text)))
                 case let .label(text):
                     view = label(text, style: .footnote, weight: .semibold, color: PaperPalette.inkSoft)
                     spoken.append(text)
@@ -377,7 +377,7 @@ final class NextPlanSheet: UIViewController {
         control.accessibilityIdentifier = "next-plan-row-\(row.id)"
         control.isAccessibilityElement = true
         control.accessibilityLabel = spoken.joined(separator: ", ")
-        control.accessibilityValue = isOpen ? "Expanded" : "Collapsed"
+        control.accessibilityValue = isOpen ? String(localized: .Home.rowExpanded) : String(localized: .Home.rowCollapsed)
         control.accessibilityTraits = .button
         column.translatesAutoresizingMaskIntoConstraints = false
         control.addSubview(column)

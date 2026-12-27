@@ -1,6 +1,6 @@
 # Menu furniture accessibility references
 
-These 206 dumps record the original SwiftUI screens and the existing UIKit menu at `c33e9abb5922f5ff9eea2fb65542f4a4b95e8089`, using offline fixtures added without changing the screens. The first 194 were recorded in `1f143ad031ae53a755febe286912527219932bf7`. The folded, expanded and no-match captures were recorded by replaying the original code at that recording commit. The 2× before pictures are uncommitted under `.cortexkit/internal-docs/uikit-port/menu-furniture/before/`.
+These 206 dumps record the original SwiftUI screens and the existing UIKit menu at `c33e9abb5922f5ff9eea2fb65542f4a4b95e8089`, using offline fixtures added without changing the screens. The first 194 were recorded in `1f143ad031ae53a755febe286912527219932bf7`. The folded, expanded and no-match captures were recorded by replaying the original code at that recording commit.
 
 - Quotas: loading, unavailable (one or more computers), retry after a failure, stale readings, 20 accounts with shared limits and an unreadable account, and multiple computers.
 - Account content: limits, credit, Codex hold/checking/reset/unconfirmed, and Claude per-kind holds (including an unrecognised kind), checking with other kinds blocked, and a reset result that remains visible after a kind disappears from the reading. Account content is shown at full height to expose the controls.

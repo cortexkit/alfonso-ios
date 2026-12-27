@@ -1,4 +1,5 @@
 import Observation
+import SignedKit
 import UIKit
 
 /// The reader's switch between an HTML file's page and its source, page first.
@@ -229,6 +230,8 @@ final class PageConfirmationController: UIViewController {
     enum Prompt {
         case address(PageAddressTarget)
         case runFully
+        /// A link whose words name another site than the one it leads to.
+        case misled(LinkWords)
     }
 
     private struct Text {
@@ -244,15 +247,21 @@ final class PageConfirmationController: UIViewController {
     private let scroll = UIScrollView()
     private var pieces: [(Text, UIView)] = []
     private lazy var cancel = PaperButton("Cancel", style: .init(kind: .quiet)) { [weak self] in self?.cancelled() }
-    private lazy var confirm = PaperButton(actionTitle, style: .init(kind: .primary)) { [weak self] in self?.confirmed() }
+    private lazy var confirm = PaperButton(actionTitle, style: .init(kind: stacksActions ? .quiet : .primary)) { [weak self] in self?.confirmed() }
     private var measuredHeight: CGFloat = 280
     private var acted = false
     private var formTransition: PaperConfirmationFormTransition?
     private let regularForm = PaperConfirmationController.RegularForm(width: 580, bottomBelowWindowCenter: 320)
     private static let sideInset: CGFloat = 24
     private var actionTitle: String {
-        switch prompt { case .runFully: "Run fully"; case .address: "Open" }
+        switch prompt {
+        case .runFully: "Run fully"
+        case .address: "Open"
+        case .misled(let link): "Open \(link.leads)"
+        }
     }
+    /// The answer with the site's name needs the whole width, and neither of the two stands out.
+    private var stacksActions: Bool { if case .misled = prompt { true } else { false } }
 
     init(_ prompt: Prompt, onConfirm: @escaping () -> Void) {
         self.prompt = prompt
@@ -305,6 +314,14 @@ final class PageConfirmationController: UIViewController {
                 .init(value: "The page asked to open it. Your browser opens it with your usual sign-ins.",
                     font: AskPageFonts.meta, color: colors.inkSoft, gap: 16),
             ]
+        case .misled(let link):
+            text = [
+                .init(value: "Open this link?", font: AskPageFonts.option, color: colors.ink, gap: 0),
+                .init(value: "This link says \(link.says), but it leads to \(link.leads).", font: .systemFont(ofSize: 15),
+                    color: colors.ink, gap: 12),
+                .init(value: link.address, font: .monospacedSystemFont(ofSize: 13, weight: .regular), color: colors.inkSoft, gap: 10,
+                    selectable: true),
+            ]
         }
         view.backgroundColor = colors.paper
         scroll.contentInsetAdjustmentBehavior = .never
@@ -335,7 +352,7 @@ final class PageConfirmationController: UIViewController {
             defer { y += size.height }
             return CGRect(origin: CGPoint(x: x, y: y), size: size)
         }
-        let buttonWidth = max(1, (usable - 12) / 2)
+        let buttonWidth = stacksActions ? usable : max(1, (usable - 12) / 2)
         let category = traits.preferredContentSizeCategory
         // The sheet keeps its original fitted height; only the paint and
         // typography within the two action frames use the app's buttons.
@@ -354,6 +371,11 @@ final class PageConfirmationController: UIViewController {
         let confirmHeight = buttonHeight(actionTitle)
         let rowHeight = max(cancelHeight, confirmHeight)
         let rowTop = y + 20
+        if stacksActions {
+            let open = CGRect(x: x, y: rowTop, width: usable, height: confirmHeight)
+            let close = CGRect(x: x, y: open.maxY + 12, width: usable, height: cancelHeight)
+            return (frames, close, open, close.maxY + x)
+        }
         let first = CGRect(x: x, y: rowTop + (rowHeight - cancelHeight) / 2, width: buttonWidth, height: cancelHeight)
         let second = CGRect(x: first.maxX + 12, y: rowTop + (rowHeight - confirmHeight) / 2,
                             width: buttonWidth, height: confirmHeight)

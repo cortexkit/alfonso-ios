@@ -430,8 +430,8 @@ final class AgentBoardPageController: UIViewController, HomeBoardPage, UICollect
             let opened = await scope.confirmAndOpen(target, from: nil, asPage: artifact.opensAsPage)
             guard let self, !opened else { return }
             self.artifactProblem = self.source.reach == .unconfirmed
-                ? "\(artifact.title) couldn't be opened. \(UnconfirmedAppWords.sentence(self.source.holderName))"
-                : "\(artifact.title) couldn't be opened. It may have moved, or the computer isn't answering."
+                ? String(localized: .Home.artifactNotOpened(title: artifact.title)) + " " + UnconfirmedAppWords.sentence(self.source.holderName)
+                : String(localized: .Home.artifactNotOpened(title: artifact.title)) + " " + String(localized: .Home.artifactNotOpenedWhy)
             self.refresh()
         }
     }

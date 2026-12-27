@@ -1,6 +1,6 @@
 # Shell references before the UIKit port
 
-Each stem has a committed `.ax.json` dump in layout points. `ShellReferenceTests` records the existing SwiftUI stack and presents the bell as a real sheet. Its normal run checks the 78 accessibility references without reading any pictures. The matching 2x before PNGs are uncommitted review artifacts under `.cortexkit/internal-docs/uikit-port/shell/`.
+Each stem has a committed `.ax.json` dump in layout points. `ShellReferenceTests` records the existing SwiftUI stack and presents the bell as a real sheet. Its normal run checks the 78 accessibility references without reading any pictures.
 
 The `chat-details` stems now record the native Details page on its Context tab. The phone's home title button also names Details.
 

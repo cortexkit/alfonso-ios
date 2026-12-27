@@ -4,48 +4,63 @@ import UIKit
 /// Words the review screens share.
 enum ReviewNotesPresentation {
     static func label(for mark: ReviewMark, status: String? = nil) -> String {
-        var parts = ["Note \(mark.number)", mark.kind.title]
+        var parts = [String(localized: .Reviews.noteSays(number: mark.number)), mark.kind.title]
         if let status { parts.append(status) }
-        else if mark.isDraft { parts.append("new, not sent yet") } else if !mark.isOpen { parts.append("done") }
-        if mark.isOutdated { parts.append("not in this version") }
+        else if mark.isDraft { parts.append(String(localized: .Reviews.noteNew)) } else if !mark.isOpen { parts.append(String(localized: .Reviews.noteClosed)) }
+        if mark.isOutdated { parts.append(String(localized: .Reviews.noteElsewhere)) }
         return parts.joined(separator: ", ")
     }
 
     /// Who wrote a note or reply: "You", or the agent by name.
-    static func author(_ author: ReviewAuthor, agentName: String) -> String {
-        author.kind == "user" ? "You" : agentName
+    static func author(_ author: ReviewAuthor, agentName: String?) -> String {
+        author.kind == "user" ? String(localized: .Reviews.talkYou) : agentName ?? String(localized: .Reviews.theFonso)
     }
 
     /// Waiting edits count by kind; the open count still describes sent notes.
     static func barTitle(drafts: Int, replies: Int, marks: Int, open: Int, unplaced: Int, total: Int) -> String {
-        let changed = unplaced > 0 ? " · \(unplaced) on changed text" : ""
-        let waiting = [(drafts, "note"), (replies, "reply"), (marks, "mark")].compactMap { count, noun -> String? in
-            guard count > 0 else { return nil }
-            let plural = noun == "reply" ? "replies" : noun + "s"
-            return "\(count) \(count == 1 ? noun : plural)"
+        let openNotes = String(localized: .Reviews.notesOpen(count: open))
+        let changed = unplaced > 0 ? " · " + String(localized: .Reviews.notesOnChangedText(count: unplaced)) : ""
+        if let unsent = waiting(drafts: drafts, replies: replies, marks: marks) {
+            return unsent + (open > 0 ? " · " + openNotes + changed : "")
         }
-        if let last = waiting.last {
-            let kinds = waiting.count == 1 ? last : waiting.dropLast().joined(separator: ", ") + " and " + last
-            return kinds + " not sent" + (open > 0 ? " · \(open) open" + changed : "")
-        }
-        if open == 0 { return total == 1 ? "1 note" : "\(total) notes" }
-        if unplaced > 0 { return "\(open) open" + changed }
-        return open == 1 ? "1 open note" : "\(open) open notes"
+        if open == 0 { return String(localized: .Reviews.noteCount(count: total)) }
+        if unplaced > 0 { return openNotes + changed }
+        return String(localized: .Reviews.notesOpenCount(count: open))
     }
 
-    static func sendTitle(agentName: String) -> String { "Send to \(agentName)" }
+    /// The notes, replies and marks that aren't sent yet, or nil when all are.
+    /// One kind has a sentence of its own; several are listed.
+    private static func waiting(drafts: Int, replies: Int, marks: Int) -> String? {
+        switch (drafts > 0, replies > 0, marks > 0) {
+        case (false, false, false): return nil
+        case (true, false, false): return String(localized: .Reviews.noteWaits(count: drafts))
+        case (false, true, false): return String(localized: .Reviews.repliesWait(count: replies))
+        case (false, false, true): return String(localized: .Reviews.marksWait(count: marks))
+        default:
+            var kinds: [String] = []
+            if drafts > 0 { kinds.append(String(localized: .Reviews.noteCount(count: drafts))) }
+            if replies > 0 { kinds.append(String(localized: .Reviews.replyCount(count: replies))) }
+            if marks > 0 { kinds.append(String(localized: .Reviews.markCount(count: marks))) }
+            let list = kinds.count == 2
+                ? String(localized: .Reviews.listTwo(first: kinds[0], second: kinds[1]))
+                : String(localized: .Reviews.listThree(first: kinds[0], second: kinds[1], third: kinds[2]))
+            return String(localized: .Reviews.notesNotSent(what: list))
+        }
+    }
+
+    /// `agentName` is nil for a Fonso whose name isn't known.
+    static func sendTitle(agentName: String?) -> String { String(localized: .Reviews.notesSendTo(name: agentName)) }
 
     /// How the answers and marks made in a thread leave the phone.
-    static func threadHint(agentName: String, goesWithAnswer: Bool) -> String {
-        let send = "“\(sendTitle(agentName: agentName))”"
-        return "Answers and marks go with " + (goesWithAnswer ? "your answer or \(send)." : "the next \(send).")
+    static func threadHint(agentName: String?, goesWithAnswer: Bool) -> String {
+        String(localized: goesWithAnswer ? .Reviews.noteGoesWithAnswer(name: agentName) : .Reviews.noteGoesAlong(name: agentName))
     }
 
     static func state(_ state: ReviewNoteState) -> String {
         switch state {
-        case .open: "Open"
-        case .done: "Done"
-        case .wontFix: "Won't fix"
+        case .open: String(localized: .Reviews.markOpen)
+        case .done: String(localized: .Reviews.markDone)
+        case .wontFix: String(localized: .Reviews.markWontFix)
         }
     }
 
@@ -55,15 +70,15 @@ enum ReviewNotesPresentation {
     static func threadStatus(_ note: ReviewNote) -> String {
         let answers = note.replies.count
         guard answers > 0 else { return state(note.state) }
-        return state(note.state) + " · " + (answers == 1 ? "1 answer" : "\(answers) answers")
+        return state(note.state) + " · " + String(localized: .Reviews.notesAnswers(count: answers))
     }
 
     static func noteStatus(_ note: ReviewNote, waiting: ReviewNoteState?, draftedReplies: Int) -> String {
         var parts = [state(waiting ?? note.state)]
-        if waiting != nil { parts.append("not sent") }
+        if waiting != nil { parts.append(String(localized: .Reviews.markWaits)) }
         let total = note.replies.count + draftedReplies
-        if total > 0 { parts.append(total == 1 ? "1 reply" : "\(total) replies") }
-        if draftedReplies > 0 { parts.append("\(draftedReplies) not sent") }
+        if total > 0 { parts.append(String(localized: .Reviews.replyCount(count: total))) }
+        if draftedReplies > 0 { parts.append(String(localized: .Reviews.repliesNotSent(count: draftedReplies))) }
         return parts.joined(separator: " · ")
     }
 
@@ -106,7 +121,7 @@ final class ReviewNotesList: ReviewSheetController {
         super.viewDidLoad()
         rows.rowInsets = UIEdgeInsets(top: 20, left: 20, bottom: 20, right: 20)
         rows.paragraphSpacing = 12
-        setBar(title: "Notes", trailing: .init(title: "Done", style: .init(kind: .primary), perform: close))
+        setBar(title: String(localized: .Reviews.notesTitle), trailing: .init(title: String(localized: .Reviews.sheetDone), style: .init(kind: .primary), perform: close))
         refresh()
     }
 
@@ -124,14 +139,16 @@ final class ReviewNotesList: ReviewSheetController {
         let sent = placed.filter { !$0.isDraft }
         let gone = current.marks.filter(\.isOutdated)
         var content: [ReviewRow] = []
-        if !drafts.isEmpty { content += [section("Not sent")] + drafts.map(row) }
+        if !drafts.isEmpty { content += [section(String(localized: .Reviews.noteNotSent))] + drafts.map(row) }
         if !sent.isEmpty { content += [sentHeading(current.creature)] + sent.map(row) }
-        if !gone.isEmpty { content += [section("Not in this version")] + gone.map(row) }
+        if !gone.isEmpty { content += [section(String(localized: .Reviews.notesElsewhere))] + gone.map(row) }
         rows.install(content)
     }
 
     private func sentHeading(_ creature: UIImage?) -> ReviewRow {
-        let title = AgentNameLine.write { "Sent to \($0.mark(model.target.agentName, as: model.target.agentID))" }
+        let title = AgentNameLine.write { names in
+            String(localized: .Reviews.notesSentTo(name: model.target.agentName.map { names.mark($0, as: model.target.agentID) }))
+        }
         guard let creature else { return section(title.text) }
         return .label(title, font: { PaperSectionHeader.font($0, scales: true) },
                       side: { InlineCreature.scaled(InlineCreature.side, .caption1, $0) }, color: PaperPalette.inkSoft,
@@ -223,7 +240,7 @@ final class ReviewNotesBar: UIView {
             trailing = spinner
             trailingTitle = nil
         case .waiting, .uncertain:
-            let status = sending == .waiting ? "Waiting for \(model.computerName ?? "the computer")" : "Sending again"
+            let status = String(localized: sending == .waiting ? .Reviews.journeyStepWaitsAway(a: model.computerName) : .Reviews.notesSendingAgain)
             let text = PaperText.label(status, color: PaperPalette.inkSoft)
             text.font = reviewMetaFont
             let spinner = UIActivityIndicatorView(style: .medium)
@@ -235,7 +252,7 @@ final class ReviewNotesBar: UIView {
             trailingTitle = nil
         case .refused, .idle where model.hasDrafts:
             let send = sending == .idle || model.itemIssue != nil
-            let label = send ? ReviewNotesPresentation.sendTitle(agentName: model.target.agentName) : "Edit"
+            let label = send ? ReviewNotesPresentation.sendTitle(agentName: model.target.agentName) : String(localized: .Reviews.notesEditRefused)
             trailing = ReviewControl(label: label) {
                 if send { Task { await model.send() } }
                 else { model.editRefused() }
@@ -411,7 +428,7 @@ final class ReviewNoteComposer: ReviewFormSheetController {
         editor = MentionTextBoxView(placeholder: Self.textPlaceholder(draft.kind), text: draft.text ?? "",
                                     font: .systemFont(ofSize: 17), lines: 3...12, accessibilityIdentifier: "review-note-field",
                                     source: mentionSource)
-        replacement = ReviewPlainField("New wording", text: draft.replacement ?? "", font: .systemFont(ofSize: 17), lines: 3...12)
+        replacement = ReviewPlainField(String(localized: .Reviews.noteNewWording), text: draft.replacement ?? "", font: .systemFont(ofSize: 17), lines: 3...12)
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -420,11 +437,11 @@ final class ReviewNoteComposer: ReviewFormSheetController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setBar(title: "Note", leading: .init(title: "Discard", style: .init(kind: .danger)) { [weak self] in
+        setBar(title: String(localized: .Reviews.noteTitle), leading: .init(title: String(localized: .Reviews.noteDiscard), style: .init(kind: .danger)) { [weak self] in
             guard let self else { return }
             try? model.discard(draft)
             close()
-        }, trailing: .init(title: "Done", style: .init(kind: .primary)) { [weak self] in self?.finish() })
+        }, trailing: .init(title: String(localized: .Reviews.sheetDone), style: .init(kind: .primary)) { [weak self] in self?.finish() })
         editorCard.addSubview(editorRow)
         replacementCard.addSubview(replacementRow)
         editor.onHeightChange = { [weak self] in self?.view.setNeedsLayout() }
@@ -502,7 +519,7 @@ final class ReviewNoteComposer: ReviewFormSheetController {
         var content: [ReviewRow] = []
         if let quote = draft.anchor?.file?.exact { content.append(quoted(quote)) }
         let kinds = ReviewNoteKind.written
-        let choices = PaperChipGroup(label: "Kind", chips: kinds.map { kind in
+        let choices = PaperChipGroup(label: String(localized: .Reviews.noteKind), chips: kinds.map { kind in
             PaperChip(kind.title, selected: kind == draft.kind) { [weak self] in self?.choose(kind) }
         })
         content.append(.existing(choices) { width, category in
@@ -510,12 +527,12 @@ final class ReviewNoteComposer: ReviewFormSheetController {
         })
         let heading = PaperText.font(12, weight: .semibold, design: .rounded, monoDigits: true)
         if draft.kind == .change {
-            content.append(.label("Replace it with", font: heading, color: PaperPalette.inkSoft))
+            content.append(.label(String(localized: .Reviews.noteReplaceHeading), font: heading, color: PaperPalette.inkSoft))
             content.append(.existing(replacementCard) { [replacementRow] width, _ in
                 replacementRow.sizeThatFits(CGSize(width: width - 24, height: .greatestFiniteMagnitude)).height + 24
             })
-            content.append(.label("Leave it empty to suggest deleting the passage.", font: reviewMetaFont, color: PaperPalette.inkSoft))
-            content.append(.label("Why (optional)", font: heading, color: PaperPalette.inkSoft))
+            content.append(.label(String(localized: .Reviews.noteWordingHint), font: reviewMetaFont, color: PaperPalette.inkSoft))
+            content.append(.label(String(localized: .Reviews.noteWhy), font: heading, color: PaperPalette.inkSoft))
         }
         content.append(.existing(editorCard) { [editorRow] width, _ in
             editorRow.sizeThatFits(CGSize(width: width - 24, height: .greatestFiniteMagnitude)).height + 24
@@ -564,13 +581,13 @@ final class ReviewNoteComposer: ReviewFormSheetController {
 
     static func textPlaceholder(_ kind: ReviewNoteKind) -> String {
         switch kind {
-        case .question: "Your question"
-        case .change: "Why this change"
-        case .comment, .finding: "Your note"
+        case .question: String(localized: .Reviews.noteHintQuestion)
+        case .change: String(localized: .Reviews.noteHintChange)
+        case .comment, .finding: String(localized: .Reviews.noteHint)
         }
     }
 
-    private static let notSaved = "This note isn't saved yet. Keep the sheet open and try again."
+    private static let notSaved = String(localized: .Reviews.notesNotSavedYet)
 
     private func save() {
         let issue = model.issue(for: .note(draft.clientNoteId))
@@ -668,7 +685,7 @@ final class ReviewNoteThread: ReviewFormSheetController {
     private let close: () -> Void
     private let showOrigin: ((ReviewNoteOrigin) -> Void)?
     private let creature: (String) -> UIImage?
-    private let answer = ReviewPlainField("Answer", text: "", font: .systemFont(ofSize: 16), lines: 1...6)
+    private let answer = ReviewPlainField(String(localized: .Reviews.noteAnswer), text: "", font: .systemFont(ofSize: 16), lines: 1...6)
     private lazy var voiceInput = VoiceInputButton(field: answer, transport: model.voiceTransport, agentID: model.target.agentID)
     private var composer: ReviewAnswerView?
     private var input: Input?
@@ -724,15 +741,15 @@ final class ReviewNoteThread: ReviewFormSheetController {
             || previous?.mark != next.mark || previous?.canEdit != next.canEdit || previous?.isLive != next.isLive {
             let done: PaperSheetBarView.Action?
             if let note = next.note, next.mark == nil, next.canEdit, next.isLive {
-                done = .init(title: note.state == .open ? "Mark done" : "Reopen", style: .init(kind: .primary)) { [weak self] in
+                done = .init(title: note.state == .open ? String(localized: .Reviews.noteMarkDone) : String(localized: .Reviews.noteReopen), style: .init(kind: .primary)) { [weak self] in
                     guard let self, let current = input?.note else { return }
                     model.setState(of: current, to: current.state == .open ? .done : .open)
                 }
             } else { done = nil }
-            setBar(title: next.note?.kind.title ?? "Note", leading: .init(title: "Close", perform: close), trailing: done)
+            setBar(title: next.note?.kind.title ?? String(localized: .Reviews.noteTitle), leading: .init(title: String(localized: .Reviews.reviewPageClose), perform: close), trailing: done)
         }
         guard let note = next.note else {
-            setFields([ReviewRow.label("This note isn't on \(model.computerName ?? "the computer") anymore.",
+            setFields([ReviewRow.label(String(localized: .Reviews.noteDeletedThere(computer: model.computerName)),
                 font: .systemFont(ofSize: 16), color: PaperPalette.inkSoft, centered: true)
                 .inset(UIEdgeInsets(top: 12, left: 12, bottom: 12, right: 12))])
             return
@@ -756,13 +773,13 @@ final class ReviewNoteThread: ReviewFormSheetController {
         var content: [ReviewRow] = []
         if let quote = note.anchor?.file?.exact { content.append(quoted(quote)) }
         if let showOrigin, let origin = model.history?.whereThisWas(note, shown: model.file) {
-            content.append(ReviewActionRow.inline("Show where this was", symbol: "clock.arrow.circlepath", font: PaperText.font(14, weight: .semibold, design: .rounded),
+            content.append(ReviewActionRow.inline(String(localized: .Reviews.noteShowWhere), symbol: "clock.arrow.circlepath", font: PaperText.font(14, weight: .semibold, design: .rounded),
                                                    color: PaperPalette.amber) { showOrigin(origin) })
         }
         content += stateRows(note)
         content.append(bubble(author: note.author, text: note.text))
         if note.kind == .change {
-            let replacement = note.replacement.map { $0.isEmpty ? "Suggests deleting it." : "Replace with: \($0)" } ?? ""
+            let replacement = note.replacement.map { $0.isEmpty ? String(localized: .Reviews.noteDeletes) : String(localized: .Reviews.noteSuggestsWording(words: $0)) } ?? ""
             if !replacement.isEmpty { content.append(.label(replacement, font: .systemFont(ofSize: 15))) }
         }
         return .column(content, spacing: 10)
@@ -773,10 +790,10 @@ final class ReviewNoteThread: ReviewFormSheetController {
     private func stateRows(_ note: ReviewNote) -> [ReviewRow] {
         var content: [ReviewRow] = []
         if let waiting = input?.mark {
-            let label = "\(ReviewNotesPresentation.state(waiting)) · not sent"
+            let label = String(localized: .Reviews.markNotSent(mark: ReviewNotesPresentation.state(waiting)))
             let status = ReviewRow.label(label, font: reviewMetaFont, color: PaperPalette.inkFaint)
             if input?.canEdit == true {
-                let undo = ReviewActionRow.inline("Undo", font: Self.actionFont, color: PaperPalette.amber) { [weak self] in
+                let undo = ReviewActionRow.inline(String(localized: .Reviews.noteUndo), font: Self.actionFont, color: PaperPalette.amber) { [weak self] in
                     self?.model.undoState(on: note.id)
                 }
                 let width = PaperText.size(label, font: reviewMetaFont, width: .greatestFiniteMagnitude, wraps: false).width
@@ -793,7 +810,7 @@ final class ReviewNoteThread: ReviewFormSheetController {
     }
 
     private func bubble(author: ReviewAuthor, text: String, drafted: Bool = false) -> ReviewRow {
-        let name = drafted ? "You · Not sent" : ReviewNotesPresentation.author(author, agentName: model.target.agentName)
+        let name = drafted ? String(localized: .Reviews.answerNotSent) : ReviewNotesPresentation.author(author, agentName: model.target.agentName)
         var heading = ReviewRow.label(name, font: reviewMetaFont, color: PaperPalette.inkSoft)
         if !drafted, author.kind != "user", let creature = input?.creature {
             // The name keeps its size at every text size, so the creature does too.
@@ -815,13 +832,13 @@ final class ReviewNoteThread: ReviewFormSheetController {
             rows.append(ReviewRow.label(issue, font: reviewMetaFont, color: PaperPalette.brick).inset(inset))
         }
         if input?.canEdit == true {
-            let edit = ReviewActionRow.inline("Edit", font: Self.actionFont, color: PaperPalette.amber) { [weak self] in self?.edit(reply) }
-            let delete = ReviewActionRow.inline("Delete", font: Self.actionFont, color: PaperPalette.brick) { [weak self] in
+            let edit = ReviewActionRow.inline(String(localized: .Reviews.replyEdit), font: Self.actionFont, color: PaperPalette.amber) { [weak self] in self?.edit(reply) }
+            let delete = ReviewActionRow.inline(String(localized: .Reviews.replyDelete), font: Self.actionFont, color: PaperPalette.brick) { [weak self] in
                 guard let self else { return }
                 if answerEdit?.draft.id == reply.id { finishEdit(); answer.resignFirstResponder() }
                 model.deleteReply(reply)
             }
-            let width = PaperText.size("Edit", font: Self.actionFont, width: .greatestFiniteMagnitude, wraps: false).width
+            let width = PaperText.size(String(localized: .Reviews.replyEdit), font: Self.actionFont, width: .greatestFiniteMagnitude, wraps: false).width
             rows.append(Self.inline(edit, width: width, delete, gap: 18).inset(inset))
         }
         return .column(rows, spacing: 6)
@@ -895,7 +912,7 @@ private final class ReviewAnswerView: UIView {
     init(answer: ReviewPlainField, voice: VoiceInputButton, send: @escaping () -> Void) {
         self.answer = answer
         self.voice = voice
-        self.send = ReviewControl(label: "Add reply", action: send)
+        self.send = ReviewControl(label: String(localized: .Reviews.replyAdd), action: send)
         super.init(frame: .zero)
         addSubview(card)
         card.addSubview(answer)
@@ -915,7 +932,7 @@ private final class ReviewAnswerView: UIView {
     required init?(coder: NSCoder) { nil }
 
     func setStatus(editing: Bool, enabled: Bool) {
-        send.accessibilityLabel = editing ? "Done" : "Add reply"
+        send.accessibilityLabel = editing ? String(localized: .Reviews.sheetDone) : String(localized: .Reviews.replyAdd)
         image.image = UIImage(systemName: editing ? "checkmark.circle.fill" : "plus.circle.fill",
                               withConfiguration: UIImage.SymbolConfiguration(pointSize: 28))
         send.isEnabled = enabled

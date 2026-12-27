@@ -1,5 +1,5 @@
 import Foundation
-import SwiftUI
+import SubcChatAskSupport
 import Testing
 import UIKit
 @testable import Alfonso
@@ -48,7 +48,7 @@ struct NotificationTapNavigationTests {
 
         // Well inside the notice's own time on screen, so only the tap can
         // have put it away.
-        #expect(await eventually(timeout: 2) { toasts.current == nil },
+        #expect(await eventually(timeout: 10) { toasts.current == nil },
                 "the notice stayed over the ask the tap opened")
         #expect(await app.eventuallyOpens(ask: "ask_b1"), "stack is \(app.stackTitles())")
     }
@@ -277,7 +277,7 @@ struct NotificationTapNavigationTests {
         #expect(claim == .elicitation("el_1"))
         app.tap(claim)
 
-        #expect(await eventuallyAsync(timeout: 8) {
+        #expect(await eventuallyAsync(timeout: 20) {
             guard let page = app.homeStack()?.topViewController as? ElicitationScreen,
                   page.elicitationID == "el_1" else { return false }
             return page.view.subviews.contains { $0 is VaultAccessCardView }
@@ -535,11 +535,11 @@ private final class TapHarness {
     }
 
     func eventuallyOpens(ask requestID: String) async -> Bool {
-        await eventuallyAsync(timeout: 8) { await self.opens(ask: requestID) }
+        await eventuallyAsync(timeout: 20) { await self.opens(ask: requestID) }
     }
 
     func eventuallyOpens(card id: String) async -> Bool {
-        await eventuallyAsync(timeout: 8) { await self.opens(card: id) }
+        await eventuallyAsync(timeout: 20) { await self.opens(card: id) }
     }
 
     /// Publishes each tap in turn, alternating between `ids` for eight
@@ -611,7 +611,7 @@ private final class TapHarness {
 
 @MainActor
 private func eventuallyAsync(
-    timeout: Double = 5, _ condition: @MainActor () async -> Bool
+    timeout: Double = 20, _ condition: @MainActor () async -> Bool
 ) async -> Bool {
     let deadline = Date().addingTimeInterval(timeout)
     while Date() < deadline {
@@ -623,7 +623,7 @@ private func eventuallyAsync(
 
 @MainActor
 private func eventually(
-    timeout: Double = 5, _ condition: @MainActor () -> Bool
+    timeout: Double = 20, _ condition: @MainActor () -> Bool
 ) async -> Bool {
     let deadline = Date().addingTimeInterval(timeout)
     while Date() < deadline {

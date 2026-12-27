@@ -110,8 +110,8 @@ final class FlowsPage: MenuScrollPage {
         if served.contains(where: { $0?.overview != nil }) { return nil }
         if !served.isEmpty, served.allSatisfy({ $0?.unavailable == true }) {
             return .unavailable(inScope.count == 1
-                ? "\(inScope.first?.name ?? "The computer") doesn't share its flows with this phone."
-                : "These computers don't share their flows with this phone.")
+                ? String(localized: .Flows.flowNoteClosed(computer: inScope.first?.name))
+                : String(localized: .Flows.flowNoteClosedAll))
         }
         if served.contains(where: { $0?.lastReadFailed == true }) { return .failed }
         return .reading
@@ -173,7 +173,7 @@ final class FlowsPage: MenuScrollPage {
                 rows.append(copyCard(copy, style: .standalone, layout: layout, lookup: lookup, search: search))
             } else if narrowed {
                 let heading = layout.heading(group.title, search: search)
-                let label = filter == .failed ? layout.note("\(located.count) of \(group.copies.count) failed") : nil
+                let label = filter == .failed ? layout.note(String(localized: .Flows.flowsFailedOf(count: String(located.count), all: String(group.copies.count)))) : nil
                 rows.append(MenuBox.column([heading, label].compactMap { $0 }, gap: 4).inset(top: 10))
                 rows += located.map { copyCard($0, style: .search, layout: layout, lookup: lookup, search: search) }
             } else {
@@ -183,7 +183,7 @@ final class FlowsPage: MenuScrollPage {
             }
         }
         if !hasResults {
-            if !search.isEmpty { rows.append(layout.note("No flows match “\(query)”")) }
+            if !search.isEmpty { rows.append(layout.note(String(localized: .Flows.flowsNoMatch(query: query)))) }
             else if groups.isEmpty, model.unreadable.isEmpty { rows.append(layout.note(emptyText)) }
         }
         rows += model.unreadable.map { layout.note(FlowPresentation.unreadable($0.count, computerName: $0.computer.name)) }
@@ -199,7 +199,7 @@ final class FlowsPage: MenuScrollPage {
             let counts = model.unfilteredOverviews.compactMapValues(\.removedCount)
             let total = counts.values.reduce(0, +)
             if total > 0 {
-                let title = "Removed · \(total)"
+                let title = String(localized: .Flows.flowsRemoved(total: String(total)))
                 let arrow = MenuBox.icon("chevron.right", size: 12, weight: .semibold)
                 let label = MenuBox.text(title, layout.titleFont, PaperPalette.ink, width: layout.width - 44)
                 let content = MenuBox.line([label, arrow], gap: 8).inset(x: 14, top: 11, bottom: 11, width: layout.width)
@@ -222,10 +222,10 @@ final class FlowsPage: MenuScrollPage {
         }
         if rows.isEmpty {
             let answered = catalog.entries.values.contains { if case .available = $0 { return true }; return false }
-            if answered { rows.append(layout.note(search.isEmpty ? "No templates." : "No templates match “\(query)”")) }
+            if answered { rows.append(layout.note(search.isEmpty ? String(localized: .Flows.flowsNoTemplates) : String(localized: .Flows.flowsNoTemplateMatch(query: query)))) }
         }
         rows += catalog.unavailableNames(computers: model.computers, answered: model.answeredComputers).map {
-            layout.note("Templates aren't available on \($0).")
+            layout.note(String(localized: .Flows.flowNoteNoTemplates(computer: $0)))
         }
         return rows
     }
@@ -234,15 +234,15 @@ final class FlowsPage: MenuScrollPage {
         let alfonso: String? = switch model.filter {
         case .none: nil
         case let .agent(id, _): agentName(id) ?? id
-        case let .workspace(id): model.workspaces.first { $0.id == id }?.name ?? "A workspace"
+        case let .workspace(id): model.workspaces.first { $0.id == id }?.name ?? String(localized: .Flows.flowAWorkspace)
         }
-        if filter == .all { return alfonso ?? "All flows" }
-        return [filter.rawValue, alfonso].compactMap { $0 }.joined(separator: " · ")
+        if filter == .all { return alfonso ?? String(localized: .Flows.flowsAll) }
+        return [filter.title, alfonso].compactMap { $0 }.joined(separator: " · ")
     }
 
     private func filterMenu() -> UIMenu {
         let states = FlowListFilter.allCases.map { choice in
-            UIAction(title: choice.rawValue, state: choice == filter ? .on : .off) { [weak self] _ in
+            UIAction(title: choice.title, state: choice == filter ? .on : .off) { [weak self] _ in
                 self?.selectState(choice)
             }
         }
@@ -252,7 +252,7 @@ final class FlowsPage: MenuScrollPage {
                 self?.refresh()
             }
         }
-        let alfonsos = [option("Every Fonso", .none)] + agents.map {
+        let alfonsos = [option(String(localized: .Flows.flowEveryFonso), .none)] + agents.map {
             option($0.name, .agent(id: $0.id, computerID: $0.computerID))
         }
         return UIMenu(children: [UIMenu(options: .displayInline, children: states), UIMenu(options: .displayInline, children: alfonsos)])
@@ -267,14 +267,14 @@ final class FlowsPage: MenuScrollPage {
     private func placeholderBox(_ placeholder: Placeholder, width: CGFloat) -> MenuBox {
         let content: [MenuBox] = switch placeholder {
         case .reading:
-            [.spinner(), .text("Reading flows…", FlowRow.meta, PaperPalette.inkSoft, width: width)]
+            [.spinner(), .text(String(localized: .Flows.flowsReading), FlowRow.meta, PaperPalette.inkSoft, width: width)]
         case .unavailable(let message):
             [.workflowIcon(),
              .text(message, PaperText.font(15), PaperPalette.inkSoft, width: width, alignment: .center)]
         case .failed:
-            [.text("The flows could not be read.", PaperText.font(15), PaperPalette.inkSoft, width: width),
-             .text("Try again", PaperText.font(15, weight: .semibold, design: .rounded), PaperPalette.ink, width: width)
-                .action("Try again") { [model] in Task { await model.refresh() } }]
+            [.text(String(localized: .Flows.flowsUnread), PaperText.font(15), PaperPalette.inkSoft, width: width),
+             .text(String(localized: .Flows.tryAgain), PaperText.font(15, weight: .semibold, design: .rounded), PaperPalette.ink, width: width)
+                .action(String(localized: .Flows.tryAgain)) { [model] in Task { await model.refresh() } }]
         }
         return .column(content, gap: 12, centered: true, width: width)
     }
@@ -324,20 +324,15 @@ final class FlowsPage: MenuScrollPage {
         openFlowPage(RemovedFlowsPage(model: model, browser: browser, clock: clock))
     }
 
-    nonisolated static let membershipNote = "The computer couldn't tell which workspace this Fonso is in, "
-        + "so flows that reach it only through a workspace are missing."
-
     nonisolated static func membershipNote(computerName: String?) -> String {
-        guard let computerName else { return membershipNote }
-        return "\(computerName) couldn't tell which workspace this Fonso is in, "
-            + "so flows that reach it only through a workspace are missing."
+        String(localized: .Flows.makeupFlowsIncomplete(computer: computerName))
     }
 
     private var emptyText: String {
         switch model.filter {
-        case .none: model.showRemoved ? "No flows." : "No flows are installed."
-        case .workspace: "No flows reach this workspace."
-        case .agent: "No flows reach this Fonso."
+        case .none: model.showRemoved ? String(localized: .Flows.flowsNoneHere) : String(localized: .Flows.flowsNone)
+        case .workspace: String(localized: .Flows.flowsNoneReachWorkspace)
+        case .agent: String(localized: .Flows.flowsNoneReach)
         }
     }
 

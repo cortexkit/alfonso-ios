@@ -267,7 +267,7 @@ final class FlowSheet: MenuScrollPage {
         var sections = [header(layout), facts(layout)]
         if summary.waitingOn != "keys", let keys = keyRows(layout) { sections.append(keys) }
         if let persona = summary.persona, let (client, target) = configurationTarget?(summary) {
-            let title = "Open \(target.name)’s flow settings"
+            let title = String(localized: .Flows.flowOpenSettings(name: target.name))
             let link = MenuBox.text(title, layout.bodyFont, PaperPalette.info, width: width)
             let padding = max(0, (44 - link.size.height) / 2)
             sections.append(link.inset(top: padding, bottom: padding, width: width).action(title) { [weak self] in
@@ -275,13 +275,13 @@ final class FlowSheet: MenuScrollPage {
             })
         } else if let persona = summary.persona {
             let module = ModuleNames.name(for: persona.module ?? "prefrontal")
-            sections.append(layout.note("\(module) puts this flow back if it's removed."))
+            sections.append(layout.note(String(localized: .Flows.flowKeptBy(module: module))))
         }
-        if let changes = details?.changes { sections.append(authorText("WHAT CHANGED", changes, width)) }
-        if let explanation = details?.explanation { sections.append(authorText("WHAT IT DOES", explanation, width)) }
+        if let changes = details?.changes { sections.append(authorText(String(localized: .Flows.flowHeadChanges), changes, width)) }
+        if let explanation = details?.explanation { sections.append(authorText(String(localized: .Flows.flowHeadExplanation), explanation, width)) }
         sections.append(runs(width))
         if let installs = details?.installs, !installs.isEmpty {
-            sections.append(.column([section("INSTALLS", width),
+            sections.append(.column([section(String(localized: .Flows.flowHeadInstalls), width),
                 FlowRow.card(installs.map { installRow($0, width) }, width: width, radius: 20, dividerInset: 0)], gap: 10))
         }
         if let text = details?.manifestText { sections.append(manifest(text, width)) }
@@ -315,7 +315,7 @@ final class FlowSheet: MenuScrollPage {
         let headline: MenuBox
         if showsClose {
             let close = MenuBox.icon("xmark", size: 12, weight: .semibold, color: PaperPalette.inkSoft)
-                .inset(top: 15, bottom: 15, width: 44, centered: true).action("Close") { [weak self] in
+                .inset(top: 15, bottom: 15, width: 44, centered: true).action(String(localized: .Flows.verifyClose)) { [weak self] in
                     self?.dismiss(animated: true)
                 }
             headline = .positioned([(title, .zero), (close, CGPoint(x: width - 44, y: 0))],
@@ -344,15 +344,15 @@ final class FlowSheet: MenuScrollPage {
         if let origin = AgentNameLine.writeIfAny(agentName: named, { names in
             FlowPresentation.cameFrom(summary, template: template, personaName: personaName, agentName: names.name,
                                       installs: details?.installs ?? [], dates: dates)
-        }) { facts.append(("Came from", [origin])) }
-        facts.append(("Reaches", [AgentNameLine(name: audience, agentID: audienceAgent)]))
+        }) { facts.append((String(localized: .Flows.flowCameFrom), [origin])) }
+        facts.append((String(localized: .Flows.flowReaches), [AgentNameLine(name: audience, agentID: audienceAgent)]))
         if let trigger = FlowPresentation.scheduleText(summary, dates: dates) {
-            facts.append((summary.when?.singleTime != nil ? "Fires" : "Runs on", [AgentNameLine(trigger)]))
+            facts.append((summary.when?.singleTime != nil ? String(localized: .Flows.flowFires) : String(localized: .Flows.flowRunsOn), [AgentNameLine(trigger)]))
         }
-        if let stop = FlowPresentation.stopText(summary) { facts.append(("Stops", [AgentNameLine(stop)])) }
-        if let computerName, showsComputer { facts.append(("Computer", [AgentNameLine(computerName)])) }
+        if let stop = FlowPresentation.stopText(summary) { facts.append((String(localized: .Flows.flowStops), [AgentNameLine(stop)])) }
+        if let computerName, showsComputer { facts.append((String(localized: .Flows.flowComputer), [AgentNameLine(computerName)])) }
         if isRemoved {
-            if let version = summary.version { facts.append(("Version", [AgentNameLine("\(version)")])) }
+            if let version = summary.version { facts.append((String(localized: .Flows.flowVersionLabel), [AgentNameLine("\(version)")])) }
             return layout.facts(facts, creature: creature)
         }
         return layout.facts(facts, currentVersion: FlowPresentation.currentVersion(summary),
@@ -378,7 +378,7 @@ private extension FlowSheet {
             return layout.keyNeed(need, computer: route.displayName, open: open)
         }
         if !rows.isEmpty {
-            boxes.append(.section("Key needed", width: layout.width, category: layout.category, scales: true, header: true))
+            boxes.append(.section(String(localized: .Flows.flowKeyNeeded), width: layout.width, category: layout.category, scales: true, header: true))
             boxes.append(FlowRow.card(rows, width: layout.width, radius: 18, dividerInset: 14))
         }
         return boxes.isEmpty ? nil : .column(boxes, gap: 8, width: layout.width)
@@ -421,7 +421,7 @@ private extension FlowSheet {
     }
 
     func keyRequestChanged(_ need: FlowKeyNeed) {
-        let message = "This key request changed. Check the flow again."
+        let message = String(localized: .Flows.flowKeyChanged)
         withdrawnNeed = need
         keyNotice = message
         refresh()
@@ -447,23 +447,23 @@ private extension FlowSheet {
     }
 
     func runs(_ width: CGFloat) -> MenuBox {
-        var rows = [section("RECENT RUNS", width)]
+        var rows = [section(String(localized: .Flows.flowHeadRuns), width)]
         if let details {
-            rows.append(details.runs.isEmpty ? note("No runs yet.", width) :
+            rows.append(details.runs.isEmpty ? note(String(localized: .Flows.flowNoRuns), width) :
                 FlowRow.card(details.runs.map { runRow($0, width) }, width: width, radius: 20, dividerInset: 0))
         } else if loadFailed {
-            let retry = MenuBox.text("Try again", PaperText.font(15, weight: .semibold, design: .rounded), PaperPalette.ink, width: width)
-                .action("Try again") { [weak self] in self?.load() }
-            rows.append(.column([note("The flow's details could not be read.", width), retry], gap: 8))
+            let retry = MenuBox.text(String(localized: .Flows.tryAgain), PaperText.font(15, weight: .semibold, design: .rounded), PaperPalette.ink, width: width)
+                .action(String(localized: .Flows.tryAgain)) { [weak self] in self?.load() }
+            rows.append(.column([note(String(localized: .Flows.flowDetailsUnread), width), retry], gap: 8))
         } else {
-            rows.append(MenuBox.line([.spinner(), .text("Reading the flow…", FlowRow.meta, PaperPalette.inkSoft, width: width - 30)], gap: 8).inset(x: 2))
+            rows.append(MenuBox.line([.spinner(), .text(String(localized: .Flows.flowDetailsReading), FlowRow.meta, PaperPalette.inkSoft, width: width - 30)], gap: 8).inset(x: 2))
         }
         return .column(rows, gap: 10)
     }
 
     func runRow(_ run: FlowRun, _ width: CGFloat) -> MenuBox {
         let visibleWidth = width - 32
-        let label = run.outcome.map(FlowPresentation.runOutcomeLabel) ?? "Running"
+        let label = run.outcome.map(FlowPresentation.runOutcomeLabel) ?? String(localized: .Flows.flowRunRunning)
         let age = (run.endedAtMs ?? run.admittedAtMs).map { FlowPresentation.age(of: $0, now: now) }
         let tint: UIColor = switch run.outcome {
         case "succeeded": PaperPalette.moss
@@ -488,7 +488,7 @@ private extension FlowSheet {
 
     func installRow(_ install: FlowInstall, _ width: CGFloat) -> MenuBox {
         let visibleWidth = width - 32
-        let version = "Version \(install.version)"
+        let version = String(localized: .Flows.flowVersion(version: String(install.version)))
         let state = FlowPresentation.installStateLabel(install)
         let age = (install.decidedAtMs ?? install.requestedAtMs).map { FlowPresentation.age(of: $0, now: now) }
         let left = MenuBox.line([.text(version, PaperText.font(15, weight: .semibold, design: .rounded), PaperPalette.ink, width: visibleWidth),
@@ -518,12 +518,12 @@ private extension FlowSheet {
     func manifest(_ text: String, _ width: CGFloat) -> MenuBox {
         let inside = width - 32
         let layout = FlowBrowserLayout(width: width, category: traitCollection.preferredContentSizeCategory)
-        let title = MenuBox.text("Manifest", layout.font(15, .headline, weight: .semibold, rounded: true), PaperPalette.ink, width: inside - 28)
+        let title = MenuBox.text(String(localized: .Flows.flowManifest), layout.font(15, .headline, weight: .semibold, rounded: true), PaperPalette.ink, width: inside - 28)
         let icon = MenuBox.icon(manifestOpen ? "chevron.down" : "chevron.right", size: 12, weight: .semibold)
         let line = MenuBox.line([title, icon], gap: 8)
         let padding = max(0, (26 - line.size.height) / 2)
         let header = line.inset(top: padding, bottom: padding, width: inside)
-            .action("Manifest") { [weak self] in
+            .action(String(localized: .Flows.flowManifest)) { [weak self] in
                 guard let self else { return }
                 manifestOpen.toggle()
                 refresh()
@@ -659,10 +659,10 @@ private extension FlowSheet {
 extension FlowSheet {
     static func uninstallPrompt(title: String, computerName: String?, isGlobal: Bool = false) -> PaperConfirmationContent.Prompt {
         let message = isGlobal
-            ? "It stops for every Fonso on \(computerName ?? HiringWords.unnamedComputer). Its history stays."
-            : "It stops running on \(computerName ?? "the computer"). Its history stays."
-        return .init(title: "Uninstall \u{201C}\(title)\u{201D}?",
-            message: message, confirmTitle: "Uninstall")
+            ? String(localized: .Flows.flowUninstallStopsEvery(computer: computerName))
+            : String(localized: .Flows.flowUninstallStops(computer: computerName))
+        return .init(title: String(localized: .Flows.flowUninstallAsk(title: title)),
+            message: message, confirmTitle: String(localized: .Flows.flowUninstall))
     }
 
     static func date(_ epochMs: Int64) -> String {

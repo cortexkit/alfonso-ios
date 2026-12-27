@@ -53,7 +53,7 @@ final class NoticeAttachmentActions {
 
     func open(_ attachment: UserNotice.Attachment) {
         if attachment.kind == .url {
-            if let target = presentation(for: attachment).target { ChatLinks.shared.open(target) }
+            if let target = presentation(for: attachment).target { ChatLinks.shared.open(target, words: presentation(for: attachment).title) }
             return
         }
         guard opening == nil else { return }
@@ -72,7 +72,7 @@ final class NoticeAttachmentActions {
         guard let unconfirmed = model?.problems.first(where: {
             $0.kind == .unconfirmed && $0.computerKey == row.id.computer
         }) else { return presentation.openFailure }
-        return "\(presentation.title) couldn't be opened. \(unconfirmed.title)."
+        return presentation.refusal + " \(unconfirmed.title)."
     }
 
     private func openFile(_ attachment: UserNotice.Attachment) async -> Bool {
@@ -151,7 +151,7 @@ struct NoticeRowLayout {
         parts.append((CGRect(x: x, y: centeredY(name.height), width: name.width, height: name.height), .label(content.name, nameFont, ink)))
         if notice.severity == "urgent" {
             parts.append((CGRect(x: x + name.width + 9, y: centeredY(12), width: 12, height: 12),
-                          .symbol("exclamationmark.circle.fill", .systemFont(ofSize: 12), Ink.warning, "Urgent")))
+                          .symbol("exclamationmark.circle.fill", .systemFont(ofSize: 12), Ink.warning, String(localized: .Notices.noticesIsUrgent))))
         }
         if content.unread && !expanded {
             parts.append((CGRect(x: width - pad - ageSize.width - 13, y: centeredY(5), width: 5, height: 5), .dot))
@@ -184,7 +184,7 @@ struct NoticeRowLayout {
             }
         }
         if notice.state == "resolved" {
-            label("✓ Resolved" + (notice.resolution.map { " · \($0)" } ?? ""), font: .systemFont(ofSize: 13), color: Ink.inkSoft)
+            label(notice.resolution.map { String(localized: .Notices.noticesResolvedWith(resolution: $0)) } ?? String(localized: .Notices.noticesResolved), font: .systemFont(ofSize: 13), color: Ink.inkSoft)
         }
         if let attachments = notice.attachments, !attachments.isEmpty {
             var x = pad
@@ -205,20 +205,20 @@ struct NoticeRowLayout {
             if let problem = actions?.problem { label(problem, font: .systemFont(ofSize: 12), color: Ink.inkSoft) }
         }
         if expanded {
-            label("Created \(content.age(notice.createdAt)) · Updated \(age)", font: ageFont, color: Ink.inkSoft)
+            label(String(localized: .Notices.noticesCreatedUpdated(created: content.age(notice.createdAt), updated: age)), font: ageFont, color: Ink.inkSoft)
             parts.append((CGRect(x: pad, y: y + 2, width: w, height: 0.5), .divider))
             y += gap + 4.5
             if content.model.notices != nil {
-                let dismissHeight = PaperButton.height(for: "Dismiss", width: w, category: category)
+                let dismissHeight = PaperButton.height(for: String(localized: .Notices.noticesDismiss), width: w, category: category)
                 parts.append((CGRect(x: pad, y: y, width: w, height: dismissHeight), .dismiss))
                 y += dismissHeight + 10
                 if !notice.muteScopes.isEmpty {
                     let style = PaperButton.Style()
                     let font = PaperButton.font(category, style: style)
                     let imageWidth = BellDrawing.image("bell.slash", font: font)?.size.width ?? 0
-                    let title = BellDrawing.size("Mute notices like this", font, max(1, w - 36 - 6 - imageWidth))
+                    let title = BellDrawing.size(String(localized: .Notices.noticesMuteLike), font, max(1, w - 36 - 6 - imageWidth))
                     let wrappedLineSpace = title.height > BellDrawing.line(font) ? 1.333 : 0.0
-                    let height = max(title.height + 24 + wrappedLineSpace, PaperButton.height(for: "Mute notices like this", width: w,
+                    let height = max(title.height + 24 + wrappedLineSpace, PaperButton.height(for: String(localized: .Notices.noticesMuteLike), width: w,
                         category: category, symbol: "bell.slash"))
                     parts.append((CGRect(x: pad, y: y, width: w, height: height), .mute))
                     y += height + 10
@@ -280,7 +280,7 @@ struct NoticeRowLayout {
                 dot.backgroundColor = Ink.info
                 dot.layer.cornerRadius = 2.5
                 dot.isAccessibilityElement = true
-                dot.accessibilityLabel = "Unread"
+                dot.accessibilityLabel = String(localized: .Notices.noticesIsUnread)
                 view = dot
             case .divider:
                 view = UIView(frame: frame)
@@ -297,18 +297,18 @@ struct NoticeRowLayout {
                 if presentation.target == nil { control.isUserInteractionEnabled = false; control.accessibilityTraits = .staticText }
                 view = control
             case .dismiss:
-                let button = PaperButton("Dismiss", action: dismiss)
+                let button = PaperButton(String(localized: .Notices.noticesDismiss), action: dismiss)
                 button.frame = frame
                 button.isEnabled = !disabled
                 view = button
             case .mute:
-                let button = PaperButton("Mute notices like this", symbol: "bell.slash", action: mute)
+                let button = PaperButton(String(localized: .Notices.noticesMuteLike), symbol: "bell.slash", action: mute)
                 button.frame = frame
                 button.isEnabled = !disabled
                 view = button
             }
             if view.isAccessibilityElement, let open {
-                view.accessibilityCustomActions = [UIAccessibilityCustomAction(name: "Open notice") { _ in open(); return true }]
+                view.accessibilityCustomActions = [UIAccessibilityCustomAction(name: String(localized: .Notices.noticeOpen)) { _ in open(); return true }]
             }
             surface.content.addSubview(view)
         }

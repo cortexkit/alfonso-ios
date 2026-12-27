@@ -116,7 +116,7 @@ final class PairingLoginSection {
     func notificationWarningRows(_ menu: PairingPaperMenu) -> [MenuBox] {
         guard let warning = state.warning else { return [] }
         return noticeRows(warning, menu: menu, warning: true, sentence: warning.firstUseSentence) + [
-            menu.row(menu.button("Retry notification setup", .quiet, width: menu.inner, enabled: !state.isBusy) { [weak login] in
+            menu.row(menu.button(String(localized: .Pairing.retryNotifications), .quiet, width: menu.inner, enabled: !state.isBusy) { [weak login] in
                 Task { await login?.retryPushRoute() }
             }),
         ]
@@ -136,34 +136,34 @@ final class PairingLoginSection {
         var rows: [MenuBox]
         switch state.step {
         case .methods, .addressHasAccount:
-            rows = [menu.row(menu.button("Sign in with email", .quiet, width: menu.inner,
+            rows = [menu.row(menu.button(String(localized: .Pairing.signInWithEmail), .quiet, width: menu.inner,
                                          enabled: state.canChooseMethod) { [weak login] in login?.chooseEmail() })]
         case .email:
             rows = [field(.email, in: menu, enabled: !state.isBusy) { [weak login] in login?.editEmail($0) },
-                    menu.row(menu.button("Email me a code", .quiet, width: menu.inner, enabled: !state.isBusy) { [weak self] in
+                    menu.row(menu.button(String(localized: .Pairing.emailCode), .quiet, width: menu.inner, enabled: !state.isBusy) { [weak self] in
                         self?.startSignIn { await $0.sendCode() }
                     })]
         case let .code(email):
             rows = [menu.row(menu.meta(email)),
                     field(.code, in: menu, version: state.codeFieldVersion ?? 0) { [weak login] in login?.code = $0 },
-                    menu.row(menu.button("Verify and enroll", .quiet, width: menu.inner, enabled: !state.isBusy) { [weak self] in
+                    menu.row(menu.button(String(localized: .Pairing.verifyAndEnroll), .quiet, width: menu.inner, enabled: !state.isBusy) { [weak self] in
                         guard let self else { return }
                         login.deviceName = deviceName()
                         startSignIn { await $0.verifyCode() }
                      })]
         case let .provider(method):
-            rows = [menu.row(menu.working("Signing in with \(method.name)…"))]
+            rows = [menu.row(menu.working(method.signingIn))]
         case .enrolling:
-            rows = [menu.row(menu.working("Enrolling this device…"))]
+            rows = [menu.row(menu.working(String(localized: .Pairing.enrollingDevice)))]
         case .accountPreparing, .waitingForApproval:
-            rows = [menu.row(menu.button("Waiting for your account — show the request", .quiet,
+            rows = [menu.row(menu.button(String(localized: .Pairing.showRequest), .quiet,
                                          width: menu.inner, action: showWait))]
         case .done:
-            rows = [menu.status("Signed in and enrolled", symbol: "checkmark.circle.fill", color: PaperPalette.moss,
+            rows = [menu.status(String(localized: .Pairing.signedIn), symbol: "checkmark.circle.fill", color: PaperPalette.moss,
                                 textColor: PaperPalette.ink)]
             if let warning = state.warning {
                 rows += noticeRows(warning, menu: menu, warning: true)
-                rows.append(menu.row(menu.button("Retry notification setup", .quiet, width: menu.inner, enabled: !state.isBusy) { [weak login] in
+                rows.append(menu.row(menu.button(String(localized: .Pairing.retryNotifications), .quiet, width: menu.inner, enabled: !state.isBusy) { [weak login] in
                     Task { await login?.retryPushRoute() }
                 }))
             }
@@ -199,9 +199,9 @@ final class PairingTextEntry: UIView {
         case deviceName, email, code
         var placeholder: String {
             switch self {
-            case .deviceName: "e.g. Robin's phone"
+            case .deviceName: String(localized: .Pairing.nameExample)
             case .email: "you@example.com"
-            case .code: "8-digit code"
+            case .code: String(localized: .Pairing.codePlaceholder)
             }
         }
         var keyboard: UIKeyboardType {
@@ -260,5 +260,17 @@ final class PairingTextEntry: UIView {
         input.field.attributedPlaceholder = NSAttributedString(string: kind.placeholder, attributes: [
             .font: input.field.font ?? UIFont.preferredFont(forTextStyle: .body), .foregroundColor: PaperPalette.inkFaint,
         ])
+    }
+}
+
+extension LoginMethod {
+    /// Said while the sign-in runs. “Passkey” and “Email” are words of ours and not
+    /// names, so each has a sentence of its own.
+    var signingIn: String {
+        switch self {
+        case .apple, .google, .github: String(localized: .Pairing.signingInWith(company: name))
+        case .passkey: String(localized: .Pairing.signingInWithPasskey)
+        case .email: String(localized: .Pairing.signingInWithEmail)
+        }
     }
 }

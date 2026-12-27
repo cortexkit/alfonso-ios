@@ -54,9 +54,11 @@ struct CardAuditPreviewTests {
 
         // Leave Details folded on the long page so its full explanation and choices fit in the snapshot.
         if card == .maxExplanation {
-            try #require(try #require(basalElement("Show all", in: window)).accessibilityActivate())
+            let more = try #require(basalElement("Show all", in: window))
+            try #require(more.accessibilityActivate())
         } else {
-            try #require(try #require(basalElement("Details", in: window)).accessibilityActivate())
+            let more = try #require(basalElement("Details", in: window))
+            try #require(more.accessibilityActivate())
         }
         try await Task.sleep(for: .milliseconds(700))
         window.layoutIfNeeded()

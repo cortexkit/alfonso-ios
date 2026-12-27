@@ -158,6 +158,11 @@ enum BudgetWire {
         FedOperation.spendLimitsMediaCheck.rawValue: "astrocyte",
     ]
 
+    /// A tracker that says this answers `spend.limits.status` with what this page shows, and `spend.limits.events` with the newest ones.
+    static let screenReads = "budget-screen/v1"
+    /// How many decisions the page keeps. It has no way further back.
+    static let shownEvents = 50
+
     static func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
@@ -174,8 +179,11 @@ enum BudgetWire {
 }
 
 extension ManagementClient {
+    func hasBudgetScreenReads() async -> Bool { await moduleProvides(BudgetWire.screenReads, module: "astrocyte") }
+
     func budgetStatus() async throws -> BudgetStatus {
-        let data = try await call(method: FedOperation.spendLimitsStatus.rawValue, params: [:])
+        let params: [String: any Sendable] = await hasBudgetScreenReads() ? ["view": "budgets"] : [:]
+        let data = try await call(method: FedOperation.spendLimitsStatus.rawValue, params: params)
         return try BudgetWire.decode(BudgetStatus.self, from: data)
     }
 
@@ -183,6 +191,12 @@ extension ManagementClient {
         var params: [String: any Sendable] = [:]
         if let cursor { params["after"] = cursor }
         let data = try await call(method: FedOperation.spendLimitsEvents.rawValue, params: params)
+        return try BudgetWire.decode(BudgetEvents.self, from: data)
+    }
+
+    /// The last ones, oldest first. `through` is where to go on, also when there are none.
+    func newestBudgetEvents() async throws -> BudgetEvents {
+        let data = try await call(method: FedOperation.spendLimitsEvents.rawValue, params: ["newest": true, "limit": BudgetWire.shownEvents])
         return try BudgetWire.decode(BudgetEvents.self, from: data)
     }
 }

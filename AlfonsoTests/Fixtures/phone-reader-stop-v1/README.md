@@ -3,7 +3,7 @@
 The phone stopping a running turn with `session.stop`. CKIOS recorded it on 2026-10-29
 from an iOS simulator against the production harness module (`thalamus-harness`
 `b310d1655`), on the Canary Head (harness `opencode`, session
-`ses_e82d035a7ffeFAtBg5sNRs6C7C`), with one Broca worker for the refusal.
+`ses_00000000000000000000000002`), with one Broca worker for the refusal.
 
 The files are byte-identical to the recording; none carries a user name.
 
@@ -32,3 +32,5 @@ The files are byte-identical to the recording; none carries a user name.
   running. Either way, read `lastRun` for what happened.
 - A repeat with the same `clientRequestId` gets the first answer.
 - The text the model wrote before the stop stays in the transcript as a finished reply.
+
+The ids of the chats, workers and questions were replaced here by invented ones of the same length, so these files differ from the recording.

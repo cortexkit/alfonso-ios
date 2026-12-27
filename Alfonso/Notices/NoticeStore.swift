@@ -7,7 +7,8 @@ import Observation
 final class NoticeStore {
     struct Computer: Sendable {
         let id: String
-        var name = "the computer"
+        /// Nil for a computer without a name.
+        var name: String? = nil
         let client: any ManagementClient
     }
     private let computers: [Computer]
@@ -93,7 +94,7 @@ final class NoticeStore {
     }
     var readFailureSentences: [String] {
         computers.filter { failedReads.contains($0.id) }.map {
-            "Couldn't read notices from \($0.name). Trying again."
+            String(localized: .Notices.noticesNotRead(name: $0.name))
         }
     }
     var showsEmptyNotices: Bool { notices.isEmpty && failedReads.isEmpty }
@@ -254,7 +255,7 @@ final class NoticeStore {
             case let .applied(read, next) where read == cursor:
                 guard let next else {
                     opened = nil
-                    sentence = "This notice is no longer available."
+                    sentence = String(localized: .Notices.noticesGone)
                     return
                 }
                 if visited.insert(next).inserted { cursor = next } else { isUnreadable = true }
@@ -358,9 +359,9 @@ final class NoticeStore {
                 switch error.managementCode {
                 case "notice.not_found":
                     remove(key)
-                    sentence = "This notice is no longer available."
-                case "notice.mute_invalid": sentence = "These notices can’t be muted with that choice."
-                default: sentence = "The computer hasn’t confirmed the change. The notices have been refreshed."
+                    sentence = String(localized: .Notices.noticesGone)
+                case "notice.mute_invalid": sentence = String(localized: .Notices.noticesNotMuted)
+                default: sentence = String(localized: .Notices.noticeChangeUnconfirmed)
                 }
             }
         }

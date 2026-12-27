@@ -69,7 +69,7 @@ impl<T: Say> Say for [T] {
 /// An object with these members. It's one function for all types, because written out in each it would be a tenth of the
 /// library.
 #[inline(never)]
-fn object(members: &[(&str, &dyn Say)]) -> Value {
+pub(crate) fn object(members: &[(&str, &dyn Say)]) -> Value {
     let member = |(name, value): &(&str, &dyn Say)| ((*name).to_owned(), value.say());
     Value::Object(members.iter().map(member).collect())
 }
@@ -117,6 +117,8 @@ macro_rules! words {
         }
     )*};
 }
+
+pub(crate) use {enums, members, structs, words};
 
 impl Say for SignedCard {
     fn say(&self) -> Value {

@@ -18,3 +18,5 @@ The files are exactly as recorded. `SHA256SUMS` lists every one.
 A stamped row's text uses Occipital's catalog: one Badge, one Callout and a three-row
 Table. Draw a row rich only when it carries `richUi`, and match its `catalogDigest` to
 the catalog the app holds.
+
+The ids of the chats, workers and questions were replaced here by invented ones of the same length, so these files differ from the recording.

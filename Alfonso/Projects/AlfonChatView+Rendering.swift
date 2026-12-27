@@ -203,7 +203,7 @@ extension AlfonChatViewController {
         }
     }
 
-    static let keptCopyNotice = "Showing the last messages saved on this device."
+    static let keptCopyNotice = String(localized: .Projects.chatKeptCopy)
 
     func renderChatNotReadable() {
         updateSummarizerVisibility(forceClosed: true)

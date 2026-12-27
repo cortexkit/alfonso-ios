@@ -59,7 +59,7 @@ struct PermissionsSourceTests {
     @Test func grantSourceSampleReplaysThroughTheReaderAndPage() async throws {
         let client = try PermissionSourceSamples.client(PermissionSourceSamples.rows())
         let reply = try await client.permissionsListAll()
-        guard case let .inventory(_, modules) = reply,
+        guard case let .inventory(_, modules, _) = reply,
               case let .listed(grants, unreadable) = try #require(modules.first).state else {
             Issue.record("Expected the four readable worker rows")
             return
@@ -202,7 +202,7 @@ struct PermissionsSourceTests {
     @Test func holderLifetimeSampleReplaysThroughTheReaderAndPage() async throws {
         let client = try PermissionSourceSamples.client(PermissionSourceSamples.rows("provider-list-ends-with-holder"))
         let decoded = try await client.permissionsListAll()
-        guard case let .inventory(_, modules) = decoded,
+        guard case let .inventory(_, modules, _) = decoded,
               case let .listed(grants, unreadable) = try #require(modules.first).state else {
             Issue.record("Expected the three readable lifetime rows")
             return

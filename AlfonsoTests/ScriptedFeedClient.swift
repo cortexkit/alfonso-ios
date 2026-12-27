@@ -62,6 +62,11 @@ final class ScriptedFeedClient: ManagementClient, @unchecked Sendable {
         case code(_ code: String, through: String? = nil)
     }
 
+    enum ContextAnswer: Sendable {
+        case reply(Data, gate: ReadGate? = nil)
+        case refusal(String)
+    }
+
     /// What the computer answers one subscription attempt with.
     enum SubscribeAnswer: Sendable {
         case watch(any ManagementWatch)
@@ -90,6 +95,8 @@ final class ScriptedFeedClient: ManagementClient, @unchecked Sendable {
         var rows: [Row] = []
         var feedRefusals: [Refusal] = []
         var history: [String] = []
+        var context: [ContextAnswer]?
+        var contextProbes = 0
         var subscribes: [SubscribeAnswer] = []
         var available = true
         var unofferedOperations: Set<String> = []
@@ -101,6 +108,7 @@ final class ScriptedFeedClient: ManagementClient, @unchecked Sendable {
         var allowedFeedReads = 0
         var nextReadGate: ReadGate?
         var activeFeedReads = 0
+        var completedFeedReads = 0
         var heldFeedReads = 0
         var maximumConcurrentFeedReads = 0
     }
@@ -146,6 +154,8 @@ final class ScriptedFeedClient: ManagementClient, @unchecked Sendable {
     /// unexpected read, not an implicit empty history.
     func script(history replies: [String]) { state.withLock { $0.history = replies } }
 
+    func script(context answers: [ContextAnswer]) { state.withLock { $0.context = answers } }
+
     /// Caps how many rows one page holds, so a small feed can still span
     /// several pages.
     func setPageLimit(_ rows: Int) { state.withLock { $0.pageLimit = rows } }
@@ -182,8 +192,11 @@ final class ScriptedFeedClient: ManagementClient, @unchecked Sendable {
 
     var feedReads: [Call] { calls(FedOperation.usageStepsRead) }
     var historyReads: [Call] { calls(FedOperation.usageCacheSteps) }
+    var contextReads: [Call] { calls(FedOperation.usageStepsContext) }
+    var contextProbes: Int { state.withLock { $0.contextProbes } }
     var subscribeAttempts: Int { calls(FedOperation.usageStepsSubscribe).count }
     var activeFeedReads: Int { state.withLock { $0.activeFeedReads } }
+    var completedFeedReads: Int { state.withLock { $0.completedFeedReads } }
     var heldFeedReads: Int { state.withLock { $0.heldFeedReads } }
     var maximumConcurrentFeedReads: Int { state.withLock { $0.maximumConcurrentFeedReads } }
 
@@ -205,7 +218,12 @@ final class ScriptedFeedClient: ManagementClient, @unchecked Sendable {
                 defer { state.nextReadGate = nil }
                 return state.nextReadGate
             }
-            defer { state.withLock { $0.activeFeedReads -= 1 } }
+            defer {
+                state.withLock {
+                    $0.activeFeedReads -= 1
+                    $0.completedFeedReads += 1
+                }
+            }
             let answer = try answerFeed(params)
             if let gate {
                 state.withLock { $0.heldFeedReads += 1 }
@@ -215,13 +233,34 @@ final class ScriptedFeedClient: ManagementClient, @unchecked Sendable {
             return answer
         case FedOperation.usageCacheSteps.rawValue:
             return try answerHistory()
+        case FedOperation.usageStepsContext.rawValue:
+            let answer: ContextAnswer? = state.withLock {
+                guard $0.context?.isEmpty == false else { return nil }
+                return $0.context?.removeFirst()
+            }
+            switch answer {
+            case let .reply(data, gate):
+                try await gate?.wait()
+                return data
+            case let .refusal(code):
+                throw Self.refusal(code: code, through: nil)
+            case nil:
+                Issue.record("Unexpected joined context read")
+                throw ScriptedFeedError.broken
+            }
         default:
             throw ManagementCallError(message: "\(method) is not scripted")
         }
     }
 
     func isOperationAvailable(_ method: String) async -> Bool {
-        state.withLock { $0.available && !$0.unofferedOperations.contains(method) }
+        state.withLock {
+            if method == FedOperation.usageStepsContext.rawValue {
+                $0.contextProbes += 1
+                if $0.context == nil { return false }
+            }
+            return $0.available && !$0.unofferedOperations.contains(method)
+        }
     }
 
     func watch(method: String, params: [String: any Sendable]) async throws -> any ManagementWatch {

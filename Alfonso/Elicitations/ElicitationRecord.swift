@@ -1173,6 +1173,10 @@ extension ElicitationRecord {
             else { inputsUnreadable = true; return }
             permissionCard = card
         }
+        // What is signed decides what a yes means. On a card of another kind nobody reads it, so that one could ask in ordinary
+        // words for something else.
+        let signedParts = ["grant": "grant", K.secretUse: K.kindSecretUse, "configPlan": ConfigPlanCard.kind, "vaultAccess": VaultAccessCard.kind]
+        if signedParts.contains(where: { kind != $0.value && !(object[$0.key] is NSNull?) }) { inputsUnreadable = true }
     }
 
     /// Names can resolve between reads, even within a round. The computer

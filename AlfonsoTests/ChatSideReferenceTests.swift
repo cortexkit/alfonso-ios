@@ -159,7 +159,13 @@ struct ChatSideReferenceTests {
         }
         func search(_ reading: Fixture.Reading, query: String = "plan") async -> UIViewController {
             let model = Fixture.searchModel(reading)
-            if !query.isEmpty, reading != .loading { await model.search(query) }
+            if reading == .loading {
+                // The computer doesn't answer in this state. The page would start the search only after a moment.
+                Task { await model.search(query) }
+                #expect(await WatchTestSupport.eventually { model.state == .loading })
+            } else if !query.isEmpty {
+                await model.search(query)
+            }
             return Fixture.searchPage(model, query: query)
         }
         let root: UIViewController

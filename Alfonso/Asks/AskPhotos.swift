@@ -38,18 +38,18 @@ enum AskPhotos {
         case "attachment_unknown", "attachment_incomplete", "attachment_expired":
             unfinishedText(clarification: clarification)
         case "attachment_not_image":
-            "Only photos can go with an answer."
+            String(localized: .Asks.photosOnly)
         case "attachments_not_supported_for_ask":
-            "Photos can't go with this kind of answer."
+            String(localized: .Asks.photosNotHere)
         default:
-            "Couldn't send the photos with this answer."
+            String(localized: .Asks.photosSendFailed)
         }
     }
 
     static func unfinishedText(clarification: Bool = false) -> String {
         clarification
-            ? "The photos didn't finish sending. Nothing was asked. Try again."
-            : "The photos didn't finish sending. Nothing was answered. Try again."
+            ? String(localized: .Asks.photosNothingAsked)
+            : String(localized: .Asks.photosNothingAnswered)
     }
 
     /// Whether a recorded answer has exactly the photos that were sent with an
@@ -63,7 +63,7 @@ enum AskPhotos {
     }
 
     static func leftBehindText(_ count: Int, answers: Bool = false) -> String {
-        "Your \(count == 1 ? "photo" : "photos") didn't go with \(answers ? "them" : "it")."
+        String(localized: answers ? .Asks.photosLeftBehindWithAnswers(count: count) : .Asks.photosLeftBehind(count: count))
     }
 
     /// A fresh attempt starts fresh uploads. No refused or expired reference is
@@ -105,7 +105,7 @@ enum AskPhotoSendError: Error {
 
     func sentence(clarification: Bool = false) -> String {
         switch self {
-        case .tooMany: "Only four photos can go with one answer."
+        case .tooMany: String(localized: .Asks.photosEnough)
         case .unfinished: AskPhotos.unfinishedText(clarification: clarification)
         case let .refused(code): AskPhotos.failureText(code: code, clarification: clarification)
         }

@@ -1,6 +1,6 @@
 # Work references
 
-The SwiftUI references were rendered from `c367ed8dbd612025401b244383cbb062d431f3f2` with the fixture and capture harness but before editing either screen. The committed references contain accessibility only. The corresponding PNGs are in the review artifacts at `.cortexkit/internal-docs/uikit-port/work/before/`.
+The SwiftUI references were rendered with the fixture and capture harness before editing either screen. The committed references contain accessibility only.
 
 | Screen | States |
 | --- | --- |

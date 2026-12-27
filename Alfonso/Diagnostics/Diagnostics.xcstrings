@@ -1,0 +1,2202 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "account_inactive": {
+      "comment": "State on the page about the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account is inactive"
+          }
+        }
+      }
+    },
+    "account_not_paired": {
+      "comment": "In the place of a computer’s details, when it isn’t paired any more, or of an empty list of computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not paired"
+          }
+        }
+      }
+    },
+    "account_title": {
+      "comment": "Title of a Diagnostics page about this phone’s account, and the row that opens it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        }
+      }
+    },
+    "allow_notifications": {
+      "comment": "Button. The phone then asks the person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow notifications"
+          }
+        }
+      }
+    },
+    "appear_note": {
+      "comment": "Small print below the facts about the message sent last.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This measures how soon the message appeared on this phone, not when it arrived on the computer."
+          }
+        }
+      }
+    },
+    "apple_check_action": {
+      "comment": "Button on a page for testers. Signs in with Apple once more, only to compare. The dots say that a question comes first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check Apple sign-in with CortexKit…"
+          }
+        }
+      }
+    },
+    "apple_check_different": {
+      "comment": "Result of the test sign-in with Apple.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple sign-in returned a different account."
+          }
+        }
+      }
+    },
+    "apple_check_failed": {
+      "comment": "Result of the test sign-in with Apple.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t verify Apple sign-in."
+          }
+        }
+      }
+    },
+    "apple_check_matched": {
+      "comment": "Result of the test sign-in with Apple.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple sign-in matched this phone’s account."
+          }
+        }
+      }
+    },
+    "apple_check_question": {
+      "comment": "Question in a small window, before the test sign-in with Apple.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check Apple sign-in?"
+          }
+        }
+      }
+    },
+    "apple_check_text": {
+      "comment": "Below the question “Check Apple sign-in?”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit will count a sign-in. It may update your email or create an account if it doesn’t recognize your Apple account. This phone will stay signed in as it is."
+          }
+        }
+      }
+    },
+    "approval_readiness": {
+      "comment": "Label beside a state, such as “Ready”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approval readiness"
+          }
+        }
+      }
+    },
+    "approvals_heading": {
+      "comment": "Heading above one line about approvals. An approval lets an assistant do something that it asked for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approvals"
+          }
+        }
+      }
+    },
+    "approvals_need_device": {
+      "comment": "Beside “Approval readiness”: this phone has to be added to the account again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another device needs to approve"
+          }
+        }
+      }
+    },
+    "approvals_not_set_up": {
+      "comment": "Beside “Approval readiness”: this phone has no key to approve requests.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not set up yet"
+          }
+        }
+      }
+    },
+    "approvals_ready": {
+      "comment": "Beside “Approval readiness”: this phone can approve requests.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready"
+          }
+        }
+      }
+    },
+    "ask_attachments": {
+      "comment": "Heading above the list of photos and files that couldn’t be sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attachments"
+          }
+        }
+      }
+    },
+    "attachments_note": {
+      "comment": "Small print below the list of photos and files that couldn’t be sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the reasons and file types are shown. File names and contents stay private."
+          }
+        }
+      }
+    },
+    "attempt_interrupted": {
+      "comment": "Beside “Connection attempt”: the phone put the app to sleep in the middle of it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interrupted"
+          }
+        }
+      }
+    },
+    "attempt_started": {
+      "comment": "Label beside the time when a connection began.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started"
+          }
+        }
+      }
+    },
+    "audio_limit": {
+      "comment": "Label beside a number: how many sound files couldn’t be sent, because one message had too many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio limit exceeded"
+          }
+        }
+      }
+    },
+    "audio_not_supported": {
+      "comment": "Label beside a number: how many sound files couldn’t be sent, because the chat takes none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio not supported"
+          }
+        }
+      }
+    },
+    "audio_other_failure": {
+      "comment": "Label beside a number: how many sound files couldn’t be sent for another reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other audio failure"
+          }
+        }
+      }
+    },
+    "audio_type_unsupported": {
+      "comment": "Label beside a number: how many sound files couldn’t be sent, because the computer doesn’t take this type.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported audio type"
+          }
+        }
+      }
+    },
+    "avatar_failed": {
+      "comment": "Label beside a date and a time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avatar couldn’t be shown"
+          }
+        }
+      }
+    },
+    "avatars_title": {
+      "comment": "Title of a page and the row that opens it. Avatars are the pictures of the assistants.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avatars"
+          }
+        }
+      }
+    },
+    "check_account": {
+      "comment": "Button. Asks the account whether this phone belongs to it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check account"
+          }
+        }
+      }
+    },
+    "check_connection": {
+      "comment": "Button. Asks the computer for an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check connection"
+          }
+        }
+      }
+    },
+    "computer_answered": {
+      "comment": "Result of a test: the computer replied.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answered"
+          }
+        }
+      }
+    },
+    "computer_not_answering": {
+      "comment": "State beside a label or a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not answering"
+          }
+        }
+      }
+    },
+    "computer_without_name": {
+      "comment": "In the place of a computer’s name, when it has none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer"
+          }
+        }
+      }
+    },
+    "computers_heading": {
+      "comment": "Heading above the list of paired computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computers"
+          }
+        }
+      }
+    },
+    "connection_attempt": {
+      "comment": "Label beside “Interrupted”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection attempt"
+          }
+        }
+      }
+    },
+    "connection_setup": {
+      "comment": "Heading above how long each step of the last connection took.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection setup"
+          }
+        }
+      }
+    },
+    "connection_timing": {
+      "comment": "Title of a page and the row that opens it. It shows how long each step of a connection took.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection timing"
+          }
+        }
+      }
+    },
+    "connection_upgrade": {
+      "comment": "Label beside the second result of the internet test: whether the web address can also hold a lasting connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection upgrade"
+          }
+        }
+      }
+    },
+    "delivered_label": {
+      "comment": "Label beside a date and a time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivered"
+          }
+        }
+      }
+    },
+    "delivered_title": {
+      "comment": "Title of a page with a list of notifications, and the row that opens it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recently delivered"
+          }
+        }
+      }
+    },
+    "delivery_heading": {
+      "comment": "Heading above facts about the delivery of notifications.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivery"
+          }
+        }
+      }
+    },
+    "delivery_note": {
+      "comment": "Small print below the facts about the delivery of notifications.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivery history stays on this phone. It isn’t part of the connection log."
+          }
+        }
+      }
+    },
+    "device_check_again": {
+      "comment": "Button. Asks the account once more whether this phone belongs to it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again"
+          }
+        }
+      }
+    },
+    "diag_attempts": {
+      "comment": "On the page “Connection log”, which says what a file for the support holds before it’s shared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection attempts"
+          }
+        }
+      }
+    },
+    "diag_computers": {
+      "comment": "On the page “Connection log”, which says what a file for the support holds before it’s shared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computers"
+          }
+        }
+      }
+    },
+    "diag_empty": {
+      "comment": "On the page “Connection log”, when there is nothing to share.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connections logged in the last 30 minutes"
+          }
+        }
+      }
+    },
+    "diag_failed": {
+      "comment": "Error on the page “Connection log”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t prepare the connection log"
+          }
+        }
+      }
+    },
+    "diag_included": {
+      "comment": "On the page “Connection log”, which says what a file for the support holds before it’s shared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What’s included"
+          }
+        }
+      }
+    },
+    "diag_last": {
+      "comment": "On the page “Connection log”, which says what a file for the support holds before it’s shared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 30 minutes"
+          }
+        }
+      }
+    },
+    "diag_log": {
+      "comment": "Title of a page and the row that opens it. The log is a file with the connections of the last 30 minutes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection log"
+          }
+        }
+      }
+    },
+    "diag_names_hidden": {
+      "comment": "On the page “Connection log”, which says what a file for the support holds before it’s shared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Names hidden"
+          }
+        }
+      }
+    },
+    "diag_networks": {
+      "comment": "On the page “Connection log”, which says what a file for the support holds before it’s shared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network types and timings"
+          }
+        }
+      }
+    },
+    "diag_not_included": {
+      "comment": "On the page “Connection log”, which says what a file for the support holds before it’s shared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No messages, file contents, account details, keys or network addresses."
+          }
+        }
+      }
+    },
+    "diag_nothing_sent": {
+      "comment": "On the page “Connection log”, which says what a file for the support holds before it’s shared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Includes this app and the share sheet. Nothing is sent until you choose where to share it."
+          }
+        }
+      }
+    },
+    "diag_preview": {
+      "comment": "Title of the page that shows the file with the connection log, and the row that opens it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview file"
+          }
+        }
+      }
+    },
+    "diag_requests": {
+      "comment": "On the page “Connection log”, which says what a file for the support holds before it’s shared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request types and error codes"
+          }
+        }
+      }
+    },
+    "diag_share": {
+      "comment": "Button. Opens the phone’s own sheet to send a file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share connection log"
+          }
+        }
+      }
+    },
+    "diag_share_failed": {
+      "comment": "Error after “Share connection log”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t prepare the file for sharing."
+          }
+        }
+      }
+    },
+    "direct_check": {
+      "comment": "Label beside the result of a test of the direct connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct connection check"
+          }
+        }
+      }
+    },
+    "direct_check_past": {
+      "comment": "Label beside the result of a test of a direct connection that isn’t used any more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past direct check"
+          }
+        }
+      }
+    },
+    "file_limit": {
+      "comment": "Label beside a number: how many files couldn’t be sent, because one message had too many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File limit exceeded"
+          }
+        }
+      }
+    },
+    "file_not_supported": {
+      "comment": "Label beside a number: how many files couldn’t be sent, because the chat takes none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File not supported"
+          }
+        }
+      }
+    },
+    "file_other_failure": {
+      "comment": "Label beside a number: how many files couldn’t be sent for another reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other file failure"
+          }
+        }
+      }
+    },
+    "file_type_unsupported": {
+      "comment": "Label beside a number: how many files couldn’t be sent, because the computer doesn’t take this type.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported file type"
+          }
+        }
+      }
+    },
+    "internet_access": {
+      "comment": "Label beside the result of the internet test.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet access"
+          }
+        }
+      }
+    },
+    "internet_test": {
+      "comment": "Label beside the state of the internet test.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet test"
+          }
+        }
+      }
+    },
+    "internet_test_note": {
+      "comment": "Small print below the internet test. CortexKit is the name of the service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The internet test checks whether this phone can reach CortexKit. It doesn’t test the computer."
+          }
+        }
+      }
+    },
+    "last_attempt": {
+      "comment": "Heading above the steps of the last connection to a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last connection attempt"
+          }
+        }
+      }
+    },
+    "last_change": {
+      "comment": "Heading above how long the last change on the computer took.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last change"
+          }
+        }
+      }
+    },
+    "last_check": {
+      "comment": "Label beside the result of the last test.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last check"
+          }
+        }
+      }
+    },
+    "last_checked": {
+      "comment": "Label beside the time of the last test.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last checked"
+          }
+        }
+      }
+    },
+    "last_checked_at": {
+      "comment": "Below the state of the account. time: a date and a time, such as Dec 27, 2026 at 2:30 PM.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last checked: %(time)@."
+          }
+        }
+      }
+    },
+    "last_message": {
+      "comment": "Heading above facts about the message sent last.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last message"
+          }
+        }
+      }
+    },
+    "last_read": {
+      "comment": "Heading above how long the last question to the computer took.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last read"
+          }
+        }
+      }
+    },
+    "last_renewal": {
+      "comment": "Label beside the date when the sign-in was renewed the last time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last renewal"
+          }
+        }
+      }
+    },
+    "last_tested": {
+      "comment": "Label beside the time of the last internet test.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last tested"
+          }
+        }
+      }
+    },
+    "local_network_unavailable": {
+      "comment": "Below the way of a connection that goes over the internet. The local network is the Wi-Fi at home.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local network is unavailable."
+          }
+        }
+      }
+    },
+    "log_omitted": {
+      "comment": "On the page “Connection log”: entries of the log that the file doesn’t have. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld entry omitted"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld entries omitted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "log_row_text": {
+      "comment": "Below the row “Connection log”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the last 30 minutes before sharing."
+          }
+        }
+      }
+    },
+    "log_unrecognizable": {
+      "comment": "On the page “Connection log”: the entries were written by another version of the app. How many were left out stands below it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No recognizable entries"
+          }
+        }
+      }
+    },
+    "make_sure_awake": {
+      "comment": "Below the state “Not answering”. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make sure %(computer)@ is awake and connected to the internet. Then try again."
+          }
+        }
+      }
+    },
+    "make_sure_awake__the_computer": {
+      "comment": "Below the state “Not answering”. The computer’s name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make sure the computer is awake and connected to the internet. Then try again."
+          }
+        }
+      }
+    },
+    "messages_and_files": {
+      "comment": "Title of a page and the row that opens it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages and files"
+          }
+        }
+      }
+    },
+    "milliseconds_short": {
+      "comment": "How long something took. ms stands for milliseconds, a thousandth of a second. value: digits, such as 312.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(value)@ ms"
+          }
+        }
+      }
+    },
+    "more_checks": {
+      "comment": "Heading above more tests of the connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More checks"
+          }
+        }
+      }
+    },
+    "next_expiry": {
+      "comment": "Label beside the date until which the sign-in is valid.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next expiry"
+          }
+        }
+      }
+    },
+    "no_failures": {
+      "comment": "In the place of an empty list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No failures recorded"
+          }
+        }
+      }
+    },
+    "no_notifications": {
+      "comment": "In the place of an empty list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No notifications currently listed"
+          }
+        }
+      }
+    },
+    "no_withdrawals": {
+      "comment": "In the place of an empty list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No withdrawals recorded"
+          }
+        }
+      }
+    },
+    "notification_center_note": {
+      "comment": "Small print below a list. Notification Center is the name of the phone’s own list; use Apple’s word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only notifications still listed in Notification Center are shown."
+          }
+        }
+      }
+    },
+    "notifications_ask_text": {
+      "comment": "Below “Not asked yet”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow notifications to get alerts while Alfonso is closed."
+          }
+        }
+      }
+    },
+    "notifications_finished": {
+      "comment": "Message after “Retry notification setup”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notification setup finished."
+          }
+        }
+      }
+    },
+    "notifications_off": {
+      "comment": "Beside the row “Notifications”: the person didn’t allow them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "notifications_off_text": {
+      "comment": "Below “Notifications are off”. iOS Settings is the phone’s own app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow notifications in iOS Settings to get alerts while Alfonso is closed."
+          }
+        }
+      }
+    },
+    "notifications_off_title": {
+      "comment": "State on the page about notifications: the person didn’t allow them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are off"
+          }
+        }
+      }
+    },
+    "notifications_unfinished": {
+      "comment": "Error after “Retry notification setup”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t finish notification setup."
+          }
+        }
+      }
+    },
+    "on_account": {
+      "comment": "State on the page about the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone is on your account"
+          }
+        }
+      }
+    },
+    "on_this_phone": {
+      "comment": "Heading above the rows about this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On this phone"
+          }
+        }
+      }
+    },
+    "open_ios_settings": {
+      "comment": "Button. Opens the phone’s own settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iOS Settings"
+          }
+        }
+      }
+    },
+    "open_request": {
+      "comment": "Button. Opens the page that waits until another device approves this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open approval request"
+          }
+        }
+      }
+    },
+    "other_account_allowed": {
+      "comment": "Message after “Allow a different account”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can use a different account the next time you sign in."
+          }
+        }
+      }
+    },
+    "other_account_failed": {
+      "comment": "Error after “Allow a different account”: the phone’s own storage refused it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t change the account setting on this phone."
+          }
+        }
+      }
+    },
+    "permission_note": {
+      "comment": "Below the state of the permission for notifications.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permission doesn’t show whether notifications have been delivered."
+          }
+        }
+      }
+    },
+    "phase_failed": {
+      "comment": "Beside the name of a step of a connection, before a middle dot and how long it took, such as “Failed · 312 ms”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        }
+      }
+    },
+    "photo_limit": {
+      "comment": "Label beside a number: how many photos couldn’t be sent, because one message had too many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo limit exceeded"
+          }
+        }
+      }
+    },
+    "photo_not_supported": {
+      "comment": "Label beside a number: how many photos couldn’t be sent, because the chat takes none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo not supported"
+          }
+        }
+      }
+    },
+    "photo_other_failure": {
+      "comment": "Label beside a number: how many photos couldn’t be sent for another reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other photo failure"
+          }
+        }
+      }
+    },
+    "photo_type_unsupported": {
+      "comment": "Label beside a number: how many photos couldn’t be sent, because the computer doesn’t take this type.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported photo type"
+          }
+        }
+      }
+    },
+    "reached_cortexkit": {
+      "comment": "Beside “Internet access”: the test worked. CortexKit is the name of the service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached CortexKit"
+          }
+        }
+      }
+    },
+    "refresh_interval": {
+      "comment": "Label beside a duration, such as 5 seconds: how often the app asks for news.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh interval"
+          }
+        }
+      }
+    },
+    "refresh_log": {
+      "comment": "Button. Makes the connection log once more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        }
+      }
+    },
+    "registered_with_ios": {
+      "comment": "Beside “Registration”: this phone can get notifications.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registered with iOS"
+          }
+        }
+      }
+    },
+    "registration_label": {
+      "comment": "Label beside a state, such as “Registered with iOS”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registration"
+          }
+        }
+      }
+    },
+    "registration_time": {
+      "comment": "Label beside a date and a time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registration time"
+          }
+        }
+      }
+    },
+    "rendering_failures": {
+      "comment": "Heading above a list of dates.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent rendering failures"
+          }
+        }
+      }
+    },
+    "renews_sign_in": {
+      "comment": "Small print below the dates of the sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso renews your sign-in automatically."
+          }
+        }
+      }
+    },
+    "repair_before_text": {
+      "comment": "Below “Before you make changes”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If a computer is offline, signing in again won’t bring it back online. Check the connection first."
+          }
+        }
+      }
+    },
+    "repair_before_title": {
+      "comment": "Title of a note at the top of the page “Repair options”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before you make changes"
+          }
+        }
+      }
+    },
+    "repair_notifications_text": {
+      "comment": "Explains “Retry notification setup”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try to finish setting up notifications on this phone. This won’t ask for notification permission."
+          }
+        }
+      }
+    },
+    "repair_notifications_title": {
+      "comment": "Row and title of a page that explains it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry notification setup"
+          }
+        }
+      }
+    },
+    "repair_notifications_yes": {
+      "comment": "Button below the explanation.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry notification setup"
+          }
+        }
+      }
+    },
+    "repair_options": {
+      "comment": "Title of a page and the row that opens it. It has ways to repair the connection to the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repair options"
+          }
+        }
+      }
+    },
+    "repair_other_account_text": {
+      "comment": "Explains “Allow a different account”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only for a phone added to the wrong account. This allows a different account at the next sign-in. It doesn’t delete the account."
+          }
+        }
+      }
+    },
+    "repair_other_account_title": {
+      "comment": "Row and title of a page that explains it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow a different account"
+          }
+        }
+      }
+    },
+    "repair_other_account_yes": {
+      "comment": "Button below the explanation. This phone forgets which account it belongs to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow a different account"
+          }
+        }
+      }
+    },
+    "repair_sign_in_text": {
+      "comment": "Explains “Sign in again”. The notification key is what computers seal notifications with.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconfirm this phone with the same account and replace its notification key. Another device may need to approve."
+          }
+        }
+      }
+    },
+    "repair_sign_in_title": {
+      "comment": "Row and title of a page that explains what signing in again does.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in again"
+          }
+        }
+      }
+    },
+    "repair_sign_in_yes": {
+      "comment": "Button below the explanation. Opens the sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue to sign in"
+          }
+        }
+      }
+    },
+    "send_history_size": {
+      "comment": "Label beside a size, such as 14 KB: how much this phone keeps about sent messages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send history size"
+          }
+        }
+      }
+    },
+    "set_notifications": {
+      "comment": "Title of a Diagnostics page about notifications, and the row that opens it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        }
+      }
+    },
+    "show_details": {
+      "comment": "Button. Opens the page about the request to add this phone to the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show details"
+          }
+        }
+      }
+    },
+    "show_progress": {
+      "comment": "Button. Opens the page that waits for the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show progress"
+          }
+        }
+      }
+    },
+    "sign_in_heading": {
+      "comment": "Heading above the dates of this phone’s sign-in to the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in"
+          }
+        }
+      }
+    },
+    "sign_in_needed": {
+      "comment": "State on the page about the account: this phone’s sign-in is over.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in again"
+          }
+        }
+      }
+    },
+    "sign_in_renewal_needed": {
+      "comment": "State on the page about the account: this phone’s sign-in has run out.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in renewal needed"
+          }
+        }
+      }
+    },
+    "sign_in_unavailable": {
+      "comment": "Small print in the place of a button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in is unavailable."
+          }
+        }
+      }
+    },
+    "slow_requests": {
+      "comment": "Heading above a list of dates and durations.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slow requests"
+          }
+        }
+      }
+    },
+    "started_check": {
+      "comment": "Label beside the time when the running test began.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started check"
+          }
+        }
+      }
+    },
+    "status_checking": {
+      "comment": "State beside a label, while a test runs. No dots.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking"
+          }
+        }
+      }
+    },
+    "status_couldnt_check": {
+      "comment": "State beside a label: the test gave no answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check"
+          }
+        }
+      }
+    },
+    "status_not_checked": {
+      "comment": "State beside a label: nobody has tested it yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not checked"
+          }
+        }
+      }
+    },
+    "status_not_recorded": {
+      "comment": "State beside a label: the app has no note of it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not recorded"
+          }
+        }
+      }
+    },
+    "status_refused": {
+      "comment": "State beside a label: the other side said no.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refused"
+          }
+        }
+      }
+    },
+    "step_connect_securely": {
+      "comment": "Name of a step of a connection, beside how long it took: both sides agree on a key.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect securely"
+          }
+        }
+      }
+    },
+    "step_device_identity": {
+      "comment": "Name of a step of a connection, beside how long it took: loads this phone’s own key.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device identity"
+          }
+        }
+      }
+    },
+    "step_direct_internet": {
+      "comment": "Name of a step of a connection, beside how long it took: tries the computer’s address on the internet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct internet"
+          }
+        }
+      }
+    },
+    "step_discovered_routes": {
+      "comment": "Name of a step of a connection, beside how long it took: tries the addresses found on the Wi-Fi.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discovered local routes"
+          }
+        }
+      }
+    },
+    "step_discovery": {
+      "comment": "Name of a step of a connection, beside how long it took: looks for the computer on the Wi-Fi.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local discovery"
+          }
+        }
+      }
+    },
+    "step_find_routes": {
+      "comment": "Name of a step of a connection, beside how long it took: looks for ways without a server in between.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find direct routes"
+          }
+        }
+      }
+    },
+    "step_known_routes": {
+      "comment": "Name of a step of a connection, beside how long it took: tries the addresses that worked before.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Known local routes"
+          }
+        }
+      }
+    },
+    "step_other": {
+      "comment": "Name of a step of a connection, beside how long it took.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other connection step"
+          }
+        }
+      }
+    },
+    "step_relay_access": {
+      "comment": "Name of a step of a connection, beside how long it took: asks for the way through a server of the service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relay access"
+          }
+        }
+      }
+    },
+    "step_service": {
+      "comment": "Name of a step of a connection, beside how long it took: reaches the service that knows where the computer is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection service"
+          }
+        }
+      }
+    },
+    "support_heading": {
+      "comment": "Heading above the rows that help with a problem.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        }
+      }
+    },
+    "test_direct_connection": {
+      "comment": "Button. Tests the connection that goes to the computer without the service in between.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test current direct connection"
+          }
+        }
+      }
+    },
+    "test_internet": {
+      "comment": "Button. Tests whether this phone reaches the internet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test internet access"
+          }
+        }
+      }
+    },
+    "time_to_appear": {
+      "comment": "Label beside a duration, such as 12 ms: how long the message took to show on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time to appear"
+          }
+        }
+      }
+    },
+    "timing_handling": {
+      "comment": "Label beside a duration, such as 312 ms: how long the computer worked on it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handling"
+          }
+        }
+      }
+    },
+    "timing_queued": {
+      "comment": "Label beside a duration, such as 312 ms: how long the request stood in line on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queued"
+          }
+        }
+      }
+    },
+    "timing_ready": {
+      "comment": "Label beside a duration, such as 312 ms.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection ready"
+          }
+        }
+      }
+    },
+    "timing_received_actions": {
+      "comment": "Label beside a duration, such as 312 ms: the computer told this phone what it can do.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Received available actions"
+          }
+        }
+      }
+    },
+    "timing_replied": {
+      "comment": "Label beside a duration, such as 312 ms.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer replied"
+          }
+        }
+      }
+    },
+    "timing_round_trip": {
+      "comment": "Label beside a duration, such as 312 ms: from this phone to the computer and back.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Round trip"
+          }
+        }
+      }
+    },
+    "timing_sent_actions": {
+      "comment": "Label beside a duration, such as 312 ms: this phone told the computer what it can do.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent available actions"
+          }
+        }
+      }
+    },
+    "timing_total": {
+      "comment": "Label beside a duration, such as 312 ms.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total time"
+          }
+        }
+      }
+    },
+    "timing_verified": {
+      "comment": "Label beside a duration, such as 312 ms: the computer checked that this is the genuine app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App verification"
+          }
+        }
+      }
+    },
+    "timing_wait": {
+      "comment": "Label beside a duration, such as 312 ms: how long the request stood in line on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait before sending"
+          }
+        }
+      }
+    },
+    "unreadable_title": {
+      "comment": "Title of a page with a list of notifications, and the row that opens it. This phone couldn’t open what they said.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unreadable notifications"
+          }
+        }
+      }
+    },
+    "unsent_audio_too_large": {
+      "comment": "Label beside a number: how many sound files couldn’t be sent for this reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio too large"
+          }
+        }
+      }
+    },
+    "unsent_file_too_large": {
+      "comment": "Label beside a number: how many files couldn’t be sent for this reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File too large"
+          }
+        }
+      }
+    },
+    "unsent_photo_too_large": {
+      "comment": "Label beside a number: how many photos couldn’t be sent for this reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo too large"
+          }
+        }
+      }
+    },
+    "unsent_video_too_large": {
+      "comment": "Label beside a number: how many videos couldn’t be sent for this reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video too large"
+          }
+        }
+      }
+    },
+    "updates_heading": {
+      "comment": "Heading above how often the app asks for news.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates"
+          }
+        }
+      }
+    },
+    "upgrade_succeeded": {
+      "comment": "Beside “Connection upgrade”: the test worked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Succeeded"
+          }
+        }
+      }
+    },
+    "via_direct_internet": {
+      "comment": "Beside a computer: how this phone is connected to it, over the internet with nothing in between.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct internet"
+          }
+        }
+      }
+    },
+    "via_local_network": {
+      "comment": "Beside a computer: how this phone is connected to it, over the Wi-Fi at home.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local network"
+          }
+        }
+      }
+    },
+    "via_relay": {
+      "comment": "Beside a computer: how this phone is connected to it, through a server of the service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relay"
+          }
+        }
+      }
+    },
+    "video_limit": {
+      "comment": "Label beside a number: how many videos couldn’t be sent, because one message had too many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video limit exceeded"
+          }
+        }
+      }
+    },
+    "video_not_supported": {
+      "comment": "Label beside a number: how many videos couldn’t be sent, because the chat takes none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video not supported"
+          }
+        }
+      }
+    },
+    "video_other_failure": {
+      "comment": "Label beside a number: how many videos couldn’t be sent for another reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other video failure"
+          }
+        }
+      }
+    },
+    "video_type_unsupported": {
+      "comment": "Label beside a number: how many videos couldn’t be sent, because the computer doesn’t take this type.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported video type"
+          }
+        }
+      }
+    },
+    "waiting_detail": {
+      "comment": "Below “Waiting for approval”. The request is the one to add this phone to the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another device needs to approve this phone. Open the request to check its status."
+          }
+        }
+      }
+    },
+    "waiting_title": {
+      "comment": "Title of a page. Another device has to approve this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for approval"
+          }
+        }
+      }
+    },
+    "withdrawn_title": {
+      "comment": "Title of a page with a list of dates, and the row that opens it: when a computer took notifications back.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Withdrawn notifications"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

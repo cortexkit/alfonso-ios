@@ -6,4 +6,4 @@ The capture matrix uses light and dark on the 402 × 874 pt iPhone 17 Pro and th
 
 The stems name the original branches: missing and empty target listings, blank content, picked targets, titled/untitled links, overlong text, no matching search, progress, the twenty-target list (including its end while scrolled), target cap, one and several photos, file and mixed attachments, attachment refusal, uncertain results and editable rejected text, delivery, hand-off, mixed success, and confirmation overflow. The picker holds its result rows on screen when at least one result is uncertain or refused. The existing render tests also exercise reduced-motion confirmation.
 
-The matching PNGs are local under `.cortexkit/internal-docs/uikit-port/share/before/`, not part of git. A missing PNG does not skip the accessibility comparison.
+A missing PNG does not skip the accessibility comparison.

@@ -2,23 +2,25 @@ import SubcFed
 import UIKit
 
 struct AccountDeletionPresentation: Equatable {
-    static let cancelTitle = "Cancel deletion"
-    static let cancelled = "Deletion cancelled."
-    static let joinRefused = "This account is waiting to be deleted. No device can join it until the deletion is cancelled."
+    static let cancelTitle = String(localized: .DeviceApproval.delCancel)
+    static let cancelled = String(localized: .DeviceApproval.delCancelled)
+    static let joinRefused = String(localized: .DeviceApproval.refusalDeletionPending)
 
-    static let unreachable = "Couldn't reach the account service. Nothing was deleted. Try again."
-    static let refused = "The account service refused this. Nothing was deleted. Try again later."
+    static let unreachable = String(localized: .DeviceApproval.delUnreachable)
+    static let refused = String(localized: .DeviceApproval.delRefused)
     /// The page can't change the address, so it gives no advice about it.
-    static let undeliverableEmail = "We can't send email to this address."
+    static let undeliverableEmail = String(localized: .DeviceApproval.emailUndeliverable)
     /// For a request that may have been accepted although no answer came.
-    static let unanswered = "The account service didn't answer. Your account may be waiting to be deleted. Try again, or look in Settings."
+    static let unanswered = String(localized: .DeviceApproval.deletionUnsure)
 
-    static let cancelUnreachable = "Couldn't reach the account service. The deletion isn't cancelled. Try again."
-    static let cancelRefused = "The account service refused this. The deletion isn't cancelled. Try again, or cancel it on another device."
+    static let cancelUnreachable = String(localized: .DeviceApproval.delCancelUnreachable)
+    static let cancelRefused = String(localized: .DeviceApproval.delCancelRefused)
     /// For a cancellation that may have been recorded although no answer came.
-    static let cancelUnanswered = "The account service didn't answer. The deletion may be cancelled already. Try again."
+    static let cancelUnanswered = String(localized: .DeviceApproval.deletionCancelUnsure)
 
     let starts: String
+    /// The same with a second sentence, for the card that offers to cancel it.
+    let summary: String
     let method: String
     let asked: String
     let isCancelling: Bool
@@ -33,15 +35,21 @@ struct AccountDeletionPresentation: Equatable {
         func time(_ milliseconds: UInt64) -> String {
             date.string(from: Date(timeIntervalSince1970: Double(milliseconds) / 1_000))
         }
-        let suffix = view.automaticHold == nil ? "." : " at the earliest."
-        starts = "Deletion starts \(time(start))\(suffix)"
+        let starting = time(start)
+        if view.automaticHold == nil {
+            starts = String(localized: .DeviceApproval.deletionStarts(time: starting))
+            summary = String(localized: .DeviceApproval.delStarts(time: starting))
+        } else {
+            starts = String(localized: .DeviceApproval.deletionStartsEarliest(time: starting))
+            summary = String(localized: .DeviceApproval.delStartsEarliest(time: starting))
+        }
         asked = time(created)
         method = switch view.requestedMethod {
         case .github: "GitHub"
         case .google: "Google"
         case .apple: "Apple"
-        case .email: "Email code"
-        case .passkey: "Passkey"
+        case .email: String(localized: .DeviceApproval.delWayEmail)
+        case .passkey: String(localized: .DeviceApproval.signInWayPasskey)
         }
         self.isCancelling = isCancelling
         self.failureSentence = failureSentence
@@ -50,9 +58,9 @@ struct AccountDeletionPresentation: Equatable {
     @MainActor
     func approvalCard(width: CGFloat, cancel: @escaping () -> Void) -> MenuBox {
         let card = DeviceApprovalCardPresentation(
-            title: "Your account will be deleted", deviceName: nil, code: nil,
-            summary: "\(starts) Any device can cancel it.",
-            rows: [.init(label: "Sign-in", value: method), .init(label: "Asked", value: asked)],
+            title: String(localized: .DeviceApproval.accountWillBeDeleted), deviceName: nil, code: nil,
+            summary: summary,
+            rows: [.init(label: String(localized: .DeviceApproval.signInLabel), value: method), .init(label: String(localized: .DeviceApproval.delAsked), value: asked)],
             deadline: nil, holdNote: nil, predecessor: nil, note: nil, notice: failureSentence, resolved: nil,
             actions: [.init(button: .cancel, title: Self.cancelTitle)])
         return DeviceApprovalCardContent(presentation: card, isWorking: isCancelling,

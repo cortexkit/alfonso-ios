@@ -145,7 +145,7 @@ enum AlfonChatAvailability: Equatable {
 
     func explanation(computerName: String?) -> String? {
         self == .notPermitted
-            ? "\(computerName ?? "The computer") is not set up to receive messages from this device."
+            ? String(localized: .Projects.chatSendNotPermitted(computer: computerName))
             : nil
     }
 }

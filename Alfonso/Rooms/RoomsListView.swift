@@ -6,7 +6,7 @@ final class RoomsListController: UIViewController {
     private typealias Ink = AgentPagePalette.UIColors
 
     private enum Row: Equatable {
-        case section(String, toggle: String? = nil)
+        case section(String, toggle: String? = nil, isOpen: Bool = false)
         case room(RoomCardView.Content)
         case creation(RoomPendingCreation)
         case status(String, symbol: String?)
@@ -15,7 +15,7 @@ final class RoomsListController: UIViewController {
 
         @MainActor func height(width: CGFloat, category: UIContentSizeCategory) -> CGFloat {
             switch self {
-            case let .section(title, toggle):
+            case let .section(title, toggle, _):
                 return (toggle == nil ? 8 : 14) + PaperSectionHeader.height(for: title, width: width, category: category)
             case let .room(content): return RoomCardView.height(content, width: width)
             case let .creation(row): return RoomCreationCard.height(row, width: width, category: category)
@@ -219,13 +219,15 @@ final class RoomsListController: UIViewController {
                 add("hub-\(line.computer)", .hub(line.text, traitCollection.preferredContentSizeCategory))
             }
             for row in creations { add("create-\(row.id)", .creation(row)) }
-            if live.isEmpty && creations.isEmpty { add("no-live", .status("No live rooms.", symbol: nil)) }
-            for (title, group) in [("CHANNELS", channels), ("MEETINGS", meetings)] where !group.isEmpty {
-                add(title, .section("\(title) · \(group.count)"))
+            if live.isEmpty && creations.isEmpty { add("no-live", .status(String(localized: .Rooms.roomsNoneLive), symbol: nil)) }
+            for (id, title, group) in [("channels", String(localized: .Rooms.roomsCaptionChannels), channels),
+                                       ("meetings", String(localized: .Rooms.roomsCaptionMeetings), meetings)] where !group.isEmpty {
+                add(id, .section("\(title) · \(group.count)"))
                 for row in group { add("room-\(row.room.roomId)", .room(.init(row, now: instant))) }
             }
             if !ended.isEmpty {
-                add("ended", .section("ENDED · \(ended.count)", toggle: showsEnded ? "Hide ended rooms" : "Show \(ended.count) ended rooms"))
+                let toggle = String(localized: showsEnded ? .Rooms.roomHideEnded : .Rooms.roomShowEnded(count: ended.count))
+                add("ended", .section(String(localized: .Rooms.roomsCaptionEnded) + " · \(ended.count)", toggle: toggle, isOpen: showsEnded))
                 if showsEnded {
                     for row in ended { add("room-\(row.room.roomId)", .room(.init(row, isEnded: true, now: instant))) }
                 }
@@ -275,11 +277,11 @@ final class RoomsListController: UIViewController {
             if let unconfirmed {
                 empty = RoomsEmptyContent(title: unconfirmed.title, symbol: unconfirmed.symbol, detail: unconfirmed.detail)
             } else if let message = model.status.message {
-                empty = RoomsEmptyContent(title: "Rooms unavailable", symbol: "wifi.exclamationmark",
-                    detail: "Your rooms could not be read just now. They will fill in when the connection recovers.", message: message)
+                empty = RoomsEmptyContent(title: String(localized: .Rooms.roomsFailed), symbol: "wifi.exclamationmark",
+                    detail: String(localized: .Rooms.roomsFailedExplained), message: message)
             } else {
-                empty = RoomsEmptyContent(title: "No rooms yet", symbol: "bubble.left.and.bubble.right",
-                    detail: "When a Fonso opens a channel or calls a meeting, it shows up here.")
+                empty = RoomsEmptyContent(title: String(localized: .Rooms.roomNone), symbol: "bubble.left.and.bubble.right",
+                    detail: String(localized: .Rooms.roomNoneText))
             }
             emptyMessage = shownMessage
             if let empty { rows.view.addSubview(empty) }
@@ -289,7 +291,7 @@ final class RoomsListController: UIViewController {
 
     private func makeView(_ row: Row) -> UIView {
         switch row {
-        case let .section(title, toggle):
+        case let .section(title, toggle, isOpen):
             let label = PaperSectionHeader(title)
             let content = RoomListSection(label: label, action: toggle.map { _ in { [weak self] in
                 guard let self else { return }
@@ -297,7 +299,7 @@ final class RoomsListController: UIViewController {
                 render()
             } })
             content.accessibilityLabel = toggle ?? title
-            content.indicator = toggle.map { $0.hasPrefix("Hide") ? "chevron.up" : "chevron.down" }
+            if toggle != nil { content.indicator = isOpen ? "chevron.up" : "chevron.down" }
             return content
         case let .room(card):
             return RoomCardView(content: card) { [weak self] in self?.openRoom(RoomRoute(roomID: card.roomID)) }
@@ -306,7 +308,7 @@ final class RoomsListController: UIViewController {
                 guard let self, presentedViewController == nil else { return }
                 let title = SharedRoomWording.pendingLine(waiting: row.create.waiting, otherwise: SharedRoomWording.creatingRoom)
                 let alert = UIAlertController(title: title, message: nil, preferredStyle: .alert)
-                alert.addAction(UIAlertAction(title: "OK", style: .default))
+                alert.addAction(UIAlertAction(title: String(localized: .Rooms.roomCreatingOk), style: .default))
                 present(alert, animated: true)
             }, dismiss: { [weak self] in
                 guard let self else { return }

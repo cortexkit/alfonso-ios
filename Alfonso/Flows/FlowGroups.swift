@@ -53,7 +53,7 @@ struct FlowDisplayGroup: Equatable, Identifiable {
         case let .persona(id, _):
             FlowPresentation.personaLabel(
                 copies.lazy.compactMap { FlowPresentation.displayText($0.flow.persona?.title) }.first ?? personaName(id))
-        case .template: "Template"
+        case .template: String(localized: .Flows.flowTemplate)
         case .standalone: nil
         }
     }
@@ -62,17 +62,23 @@ struct FlowDisplayGroup: Equatable, Identifiable {
         switch id {
         case .persona:
             let agents = Set(copies.compactMap { $0.flow.owner ?? FlowPresentation.agentReached($0.flow) }).count
-            return agents == 1 ? "1 Fonso" : "\(agents) Fonsos"
+            return String(localized: .Flows.catUsedFonsos(count: agents))
         case .template, .standalone: return "\(copies.count)"
         }
     }
 }
 
-enum FlowListFilter: String, CaseIterable {
-    case all = "All"
-    case running = "Running"
-    case paused = "Paused"
-    case failed = "Failed"
+enum FlowListFilter: CaseIterable {
+    case all, running, paused, failed
+
+    var title: String {
+        switch self {
+        case .all: String(localized: .Flows.flowsFilterAll)
+        case .running: String(localized: .Flows.flowsFilterRunning)
+        case .paused: String(localized: .Flows.flowsFilterPaused)
+        case .failed: String(localized: .Flows.flowsFilterFailed)
+        }
+    }
 
     func includes(_ flow: FlowSummary) -> Bool {
         switch self {

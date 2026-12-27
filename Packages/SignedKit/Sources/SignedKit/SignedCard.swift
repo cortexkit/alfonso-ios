@@ -396,7 +396,7 @@ enum Bridge {
 
     /// The library's names are those of its Rust fields. `machine_id` becomes `machineID`, as this app writes it. Names
     /// from a card are never keys, so none of them can be changed by it.
-    private static func decoder() -> JSONDecoder {
+    static func decoder() -> JSONDecoder {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .custom { path in
             let name = path.last?.stringValue ?? ""

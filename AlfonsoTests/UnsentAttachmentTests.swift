@@ -40,6 +40,14 @@ struct UnsentAttachmentTests {
         return try OutboxPersistence(directory: outboxFolder).copyDraft(from: source.appending(path: name))
     }
 
+    /// What the app finds when it's started anew. A store looks after files that no draft names when it starts, and in the app there's only one,
+    /// so the next change waits until it's through with that.
+    private func reopened() async -> UnsentDraftStore {
+        let store = store()
+        await store.settledForTesting()
+        return store
+    }
+
     private func document(_ bytes: String = "document bytes") throws -> StagedComposerAttachment {
         StagedComposerAttachment(attachment: MessageAttachment(
             mime: "application/pdf", filename: "Private report.pdf", file: try pickedFile("Private report.pdf", bytes),
@@ -197,13 +205,13 @@ struct UnsentAttachmentTests {
         drafts.setDraft("", attachments: [], for: key)
         await drafts.settledForTesting()
         #expect(drafts.attachments(for: key).isEmpty, "the running app shows the file twice")
-        #expect(store().text(for: key) == "Look at this")
-        #expect(bytes(store().attachments(for: key)) == ["document bytes"])
+        #expect(await reopened().text(for: key) == "Look at this")
+        #expect(await bytes(reopened().attachments(for: key)) == ["document bytes"])
 
         preparing = photo(id: preparing.id)
         drafts.updateSending([preparing, ready])
         await drafts.settledForTesting()
-        #expect(bytes(store().attachments(for: key)) == ["photo bytes", "document bytes"])
+        #expect(await bytes(reopened().attachments(for: key)) == ["photo bytes", "document bytes"])
 
         let persistence = OutboxPersistence(directory: outboxFolder)
         let outbox = MessageOutbox(persistence: persistence)
@@ -220,8 +228,8 @@ struct UnsentAttachmentTests {
         drafts.updateSending([photo("late", id: preparing.id), ready])
         await drafts.settledForTesting()
 
-        #expect(store().text(for: key).isEmpty)
-        #expect(store().attachments(for: key).isEmpty)
+        #expect(await reopened().text(for: key).isEmpty)
+        #expect(await reopened().attachments(for: key).isEmpty)
         #expect(draftFiles().isEmpty && records().isEmpty)
         let held = try #require(await persistence.loadAll().first?.attachments)
         #expect(held.map { String(decoding: $0.data, as: UTF8.self) } == ["photo bytes", "document bytes"])

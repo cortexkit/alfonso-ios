@@ -149,7 +149,7 @@ struct PermissionsVectorTests {
             let client = PermissionsFixtureClient()
             try await client.enqueue(.permissionsListAll, vector: name)
             let reply = try await client.permissionsListAll()
-            guard case let .inventory(version, modules) = reply else {
+            guard case let .inventory(version, modules, _) = reply else {
                 Issue.record("\(name) did not decode as an inventory")
                 continue
             }
@@ -181,7 +181,7 @@ struct PermissionsVectorTests {
             await client.enqueue(.permissionsListAll, try listEnvelope(version: name, modules: [PermissionsCorpus.projectModule(name)]))
         }
         for hasProject in [true, true, false] {
-            guard case let .inventory(_, modules) = try await client.permissionsListAll(),
+            guard case let .inventory(_, modules, _) = try await client.permissionsListAll(),
                   case let .listed(grants, 0) = modules.first?.state else {
                 Issue.record("expected a fully readable project provider")
                 return
@@ -205,7 +205,7 @@ struct PermissionsVectorTests {
               "subjectLabel":"git","scope":"programs","scopeLabel":"Always allow git","grantedAtMs":1000000
             }]}]}
             """.utf8)
-        guard case let .inventory(_, modules) = try PermissionsReplyParser.listReply(from: body) else {
+        guard case let .inventory(_, modules, _) = try PermissionsReplyParser.listReply(from: body) else {
             Issue.record("expected a project inventory")
             return
         }
@@ -217,7 +217,7 @@ struct PermissionsVectorTests {
     @Test func listAllUnreachableNamesTheModuleWithoutGrants() async throws {
         let client = PermissionsFixtureClient()
         try await client.enqueue(.permissionsListAll, vector: "list-all-unreachable")
-        guard case let .inventory(_, modules) = try await client.permissionsListAll() else {
+        guard case let .inventory(_, modules, _) = try await client.permissionsListAll() else {
             Issue.record("expected an inventory")
             return
         }
@@ -237,7 +237,7 @@ struct PermissionsVectorTests {
     @Test func listAllUnsupportedNamesTheModuleWithoutGrants() async throws {
         let client = PermissionsFixtureClient()
         try await client.enqueue(.permissionsListAll, vector: "list-all-unsupported")
-        guard case let .inventory(_, modules) = try await client.permissionsListAll() else {
+        guard case let .inventory(_, modules, _) = try await client.permissionsListAll() else {
             Issue.record("expected an inventory")
             return
         }
@@ -355,7 +355,7 @@ struct PermissionsVectorTests {
                 ]],
             ],
         ])))
-        guard case let .inventory(_, modules) = try await client.permissionsListAll() else {
+        guard case let .inventory(_, modules, _) = try await client.permissionsListAll() else {
             Issue.record("expected an inventory")
             return
         }
@@ -390,7 +390,7 @@ struct PermissionsVectorTests {
             ["module": "cerebellum", "status": "ok", "grants": [row]]
         ]])
         let data = try FedManagementClient.decodeReply(body: list, method: FedOperation.permissionsListAll.rawValue)
-        guard case let .inventory(_, modules) = try PermissionsReplyParser.listReply(from: data) else {
+        guard case let .inventory(_, modules, _) = try PermissionsReplyParser.listReply(from: data) else {
             Issue.record("Expected the permission inventory")
             return
         }

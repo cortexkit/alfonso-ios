@@ -107,9 +107,9 @@ enum AgentPagePresentation {
     /// that was ninety seconds ago or more. A shorter age reads as "now", and
     /// "last seen now" would only restate "not answering".
     static func notAnsweringText(lastAnswered: Date?, now: Date) -> String {
-        guard let last = lastAnswered, now.timeIntervalSince(last) >= 90 else { return "Not answering" }
+        guard let last = lastAnswered, now.timeIntervalSince(last) >= 90 else { return String(localized: .Home.computerNotAnswering) }
         let ms = Int64(last.timeIntervalSince1970 * 1_000)
-        return "Not answering · last seen \(BoardTime.relative(ms, now: now))"
+        return String(localized: .Home.computerNotAnsweringSince(age: BoardTime.relative(ms, now: now)))
     }
 
     /// One line saying where the agent stands. The agent directory can place
@@ -145,40 +145,40 @@ enum AgentPagePresentation {
         if let move = row.computerMove { return StateLine(text: FonsoMoveWords.state(move), tone: .quiet) }
         if showingChatStart, let status = row.chatStartStatus {
             switch status.state {
-            case .failed: return StateLine(text: "Chat didn't start", tone: .fault)
+            case .failed: return StateLine(text: String(localized: .Home.standingChatFailed), tone: .fault)
             case .waiting:
-                return StateLine(text: status.waitsForAPermission ? "Waits for a permission" : "Starting its chat", tone: .quiet)
+                return StateLine(text: status.waitsForAPermission ? String(localized: .Home.standingChatPermission) : String(localized: .Home.standingChatStarting), tone: .quiet)
             }
         }
         switch row.state {
         case .unknown:
-            if let holderName { return StateLine(text: "On \(holderName) · status unknown", tone: .away) }
-            return StateLine(text: "Location unknown", tone: .away)
+            if let holderName { return StateLine(text: String(localized: .Home.standingElsewhere(computer: holderName)), tone: .away) }
+            return StateLine(text: String(localized: .Home.standingUnknown), tone: .away)
         case .notRunning:
             guard let release = row.releasedHere else {
-                return StateLine(text: "Not running", tone: .away)
+                return StateLine(text: String(localized: .Home.standingNotRunning), tone: .away)
             }
             let age = BoardTime.relative(release.atMs, now: now)
             switch release.reason {
             case "held_elsewhere", "moved":
-                return StateLine(text: "Moved to another computer · \(age)", tone: .away)
+                return StateLine(text: String(localized: .Home.standingMoved(age: age)), tone: .away)
             default:
-                return StateLine(text: "Not running · ended \(age)", tone: .away)
+                return StateLine(text: String(localized: .Home.standingNotRunningSince(age: age)), tone: .away)
             }
         case .running:
             break
         }
         switch row.activity {
         case "busy":
-            return StateLine(text: "Working", tone: .working)
+            return StateLine(text: String(localized: .Home.standingWorking), tone: .working)
         case "idle":
-            guard let ended = row.activityAtMs else { return StateLine(text: "Idle", tone: .quiet) }
-            return StateLine(text: "Idle · active \(BoardTime.relative(ended, now: now))", tone: .quiet)
+            guard let ended = row.activityAtMs else { return StateLine(text: String(localized: .Home.standingIdle), tone: .quiet) }
+            return StateLine(text: String(localized: .Home.standingIdleSince(age: BoardTime.relative(ended, now: now))), tone: .quiet)
         default:
             switch row.board?.statusState {
-            case "working": return StateLine(text: "Working", tone: .working)
-            case "blocked": return StateLine(text: "Blocked", tone: .quiet)
-            default: return StateLine(text: "Idle", tone: .quiet)
+            case "working": return StateLine(text: String(localized: .Home.standingWorking), tone: .working)
+            case "blocked": return StateLine(text: String(localized: .Home.standingBlocked), tone: .quiet)
+            default: return StateLine(text: String(localized: .Home.standingIdle), tone: .quiet)
             }
         }
     }
@@ -286,9 +286,9 @@ enum AgentPagePresentation {
     /// known.
     static func placeItems(project: String?, computer: String?) -> [PlaceItem] {
         var items: [PlaceItem] = []
-        if let project { items.append(PlaceItem(label: "Project", symbol: "folder", value: project)) }
+        if let project { items.append(PlaceItem(label: String(localized: .Home.placeProject), symbol: "folder", value: project)) }
         if let computer {
-            items.append(PlaceItem(label: "Computer", symbol: "desktopcomputer", value: computer))
+            items.append(PlaceItem(label: String(localized: .Home.placeComputer), symbol: "desktopcomputer", value: computer))
         }
         return items
     }
@@ -308,9 +308,9 @@ enum AgentPagePresentation {
     static func emptyBoardText(for row: AgentFleetRow, holderName: String? = nil) -> String {
         // Unread is not empty: the quiet line under the bubble says why, so the
         // bubble itself only holds the place.
-        if row.unavailableGroups.contains("board") { return "…" }
-        if row.state == .unknown, let holderName { return "No board from \(holderName) yet." }
-        return "Nothing posted yet."
+        if row.unavailableGroups.contains("board") { return String(localized: .Home.speechUnreadable) }
+        if row.state == .unknown, let holderName { return String(localized: .Home.speechNotFrom(computer: holderName)) }
+        return String(localized: .Home.speechNothing)
     }
 
     /// Combine failed groups so the page has one quiet note, not a warning for
@@ -320,10 +320,20 @@ enum AgentPagePresentation {
     ) -> String? {
         let groups = shown.filter { row.unavailableGroups.contains($0) }
         guard !groups.isEmpty else { return nil }
-        let subject = "the " + (groups.count == 1 ? groups[0]
-            : groups.dropLast().joined(separator: ", ") + " and " + groups[groups.count - 1])
+        let names = groups.map(partName)
+        let parts = names.count == 1 ? names[0]
+            : String(localized: .Home.listTwo(first: names.dropLast().joined(separator: ", "), second: names[names.count - 1]))
         let computer = computerName?.trimmingCharacters(in: .whitespacesAndNewlines)
-        return "Couldn't read \(subject) from \(computer.flatMap { $0.isEmpty ? nil : $0 } ?? "the computer")."
+        return String(localized: .Home.notReadFrom(parts: parts, computer: computer.flatMap { $0.isEmpty ? nil : $0 }))
+    }
+
+    private static func partName(_ group: String) -> String {
+        switch group {
+        case "board": String(localized: .Home.partBoard)
+        case "asks": String(localized: .Home.partAsks)
+        case "work": String(localized: .Home.partWork)
+        default: group
+        }
     }
 
     /// What the agent says its current status is waiting on: the `waits` the
@@ -403,11 +413,11 @@ enum AgentPagePresentation {
 
     /// The note's words for an unreadable ask whose question couldn't be
     /// salvaged either.
-    static let unreadableAskQuestion = "An ask this app can't read"
+    static let unreadableAskQuestion = String(localized: .Home.bellUnreadableAsk)
     /// The same for an unreadable consent card.
-    static let unreadableConsentQuestion = "An approval this app can't read"
+    static let unreadableConsentQuestion = String(localized: .Home.bellUnreadableApproval)
     /// What the reader can do about a note that can't be opened here.
-    static let unreadableAdvice = "This version of Alfonso can’t show the details."
+    static let unreadableAdvice = String(localized: .Home.bellUnreadableDo)
 
     /// Whether an ask belongs to the agent `agentID`, whose session is
     /// `session` while it runs and nil while it doesn't.
@@ -551,7 +561,7 @@ enum AgentPagePresentation {
         let groups = HomeFleetAssembler.uniqueByAgent(rows).compactMap { row -> NeedsYouGroup? in
             guard let items = index.needsYou(agentID: row.agentId)
             else { return nil }
-            return NeedsYouGroup(agentID: row.agentId, name: row.displayName ?? "Fonso", items: items)
+            return NeedsYouGroup(agentID: row.agentId, name: row.displayName ?? String(localized: .Home.fonso), items: items)
         }
         return ordered(groups, .oldestFirst)
     }
@@ -648,8 +658,8 @@ enum AgentPagePresentation {
 
         var title: String {
             switch self {
-            case .oldestFirst: "Oldest first"
-            case .newestFirst: "Newest first"
+            case .oldestFirst: String(localized: .Home.bellOldestFirst)
+            case .newestFirst: String(localized: .Home.bellNewestFirst)
             }
         }
     }
@@ -747,11 +757,11 @@ enum AgentPagePresentation {
     /// name: calling an unknown state finished would report work as done that
     /// may not be.
     static func foldedSummary(_ lane: BoardLaneBlock, now: Date) -> String {
-        guard !lane.items.isEmpty else { return "No items" }
+        guard !lane.items.isEmpty else { return String(localized: .Home.laneNoItems) }
         let open = lane.items.filter { BoardLanePresentation.state(of: $0) != .done }.count
-        var parts = [open == 0 ? "All done" : "\(open) open"]
+        var parts = [open == 0 ? String(localized: .Home.laneAllDone) : String(localized: .Home.laneOpen(count: open))]
         let overdue = overdueCount(lane, now: now)
-        if overdue > 0 { parts.append("\(overdue) overdue") }
+        if overdue > 0 { parts.append(String(localized: .Home.laneOverdue(count: overdue))) }
         return parts.joined(separator: " · ")
     }
 
@@ -870,7 +880,7 @@ enum AgentPagePresentation {
             case "ci":
                 return .waitingOn(label: "CI", agentID: nil, waited: waited)
             case "external":
-                return .waitingOn(label: "something outside", agentID: nil, waited: waited)
+                return .waitingOn(label: waitingOutside, agentID: nil, waited: waited)
             default:
                 let (label, agentID) = waitedAgent(wait, agentName: agentName)
                 return .waitingOn(label: label, agentID: agentID, waited: waited)
@@ -880,7 +890,7 @@ enum AgentPagePresentation {
         if let eta = details.eta { return .eta(eta.text, overdue: eta.tone == .warning) }
         if let changed = item.changedAtMs {
             let age = compactAge(changed, now: now)
-            return .updated(age == "now" ? "just now" : "\(age) ago")
+            return .updated(age == "now" ? String(localized: .Home.ageJustNow) : String(localized: .Home.ageAgo(age: age)))
         }
         return .none
     }
@@ -894,23 +904,37 @@ enum AgentPagePresentation {
         let agentID = wait.agentId.flatMap { $0.isEmpty ? nil : $0 }
         let label = wait.displayName.flatMap { $0.isEmpty ? nil : $0 }
             ?? agentID.flatMap(agentName)
-            ?? (BoardLanePresentation.isAgentID(wait.on) ? "another Fonso" : wait.on)
+            ?? (BoardLanePresentation.isAgentID(wait.on) ? waitingOnNameless : wait.on)
         return (label, agentID)
+    }
+
+    /// The labels of a wait on somebody without a name. They're marks and never shown: `waitingLine` and
+    /// `endedWaitLabel` have a whole sentence for each.
+    static let waitingOnReader = "you", waitingOnNameless = "another Fonso", waitingOutside = "something outside"
+
+    static func waitingLine(_ label: String) -> String {
+        switch label {
+        case waitingOnReader: String(localized: .Home.itemWaitingYou)
+        case waitingOnNameless: String(localized: .Home.itemWaitingAnotherFonso)
+        case waitingOutside: String(localized: .Home.itemWaitingSomethingOutside)
+        default: String(localized: .Home.itemWaiting(what: label))
+        }
     }
 
     /// What an item says once nothing is left to wait for.
     static func endedWaitLabel(_ wait: BoardLaneWait, agentName: (String) -> String?) -> String {
         switch wait.on {
         case BoardLanePresentation.waitOnUser:
-            return "No longer waiting on you"
+            return String(localized: .Home.endedYou)
         case "ci":
-            return "CI finished"
+            return String(localized: .Home.endedCi)
         case "external":
-            return "The outside wait is over"
+            return String(localized: .Home.endedOutside)
         default:
             let label = waitedAgent(wait, agentName: agentName).label
             // A part that its owner took off the board was never finished.
-            return label.prefix(1).uppercased() + label.dropFirst() + (wait.refEnd == "removed" ? "'s part was removed" : "'s part is done")
+            let name: String? = label == waitingOnNameless ? nil : label.prefix(1).uppercased() + label.dropFirst()
+            return wait.refEnd == "removed" ? String(localized: .Home.endedFonsoRemoved(name: name)) : String(localized: .Home.endedFonso(name: name))
         }
     }
 
@@ -934,7 +958,7 @@ enum AgentPagePresentation {
                 counts[attachment.kind, default: 0] += 1
             }
         }
-        guard !counts.isEmpty else { return "No delegated work running" }
+        guard !counts.isEmpty else { return String(localized: .Home.boardNoWork) }
         // Workers first, consults second, anything newer after them in the
         // order it was met.
         let ranked = kindOrder.enumerated().sorted { left, right in
@@ -945,8 +969,8 @@ enum AgentPagePresentation {
         return ranked.map { kind in
             let count = counts[kind] ?? 0
             switch kind {
-            case "work": return "\(count) worker\(count == 1 ? "" : "s") running"
-            case "consult": return "\(count) consult\(count == 1 ? "" : "s")"
+            case "work": return String(localized: .Home.boardWorkers(count: count))
+            case "consult": return String(localized: .Home.boardConsults(count: count))
             default: return "\(count) \(kind)"
             }
         }.joined(separator: " · ")

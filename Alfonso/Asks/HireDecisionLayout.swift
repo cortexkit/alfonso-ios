@@ -38,44 +38,50 @@ struct HireDecisionLayout {
         return HireDecisionButtonPair(first, second)
     }
 
-    func hireFacts(_ proposal: HireDecision, place: HireProposalPlace, head: String, computer: String?,
+    func hireFacts(_ proposal: HireDecision, place: HireProposalPlace, head: String?, computer: String?,
                    files: [OpenAskAttachment], open: @escaping (OpenAskAttachment, UIView) -> Void) -> UIView {
-        var placement = [fact("Name", value(proposal.name))]
-        let placeName = proposal.placement?.role == "workspace_head" ? place.workspace.map { "\($0) workspace" } : place.project
+        var placement = [fact(String(localized: .Asks.hireName), value(proposal.name))]
+        let placeName = proposal.placement?.role == "workspace_head"
+            ? place.workspace.map { String(localized: .Asks.hireWorkspace(name: $0)) } : place.project
         if let location = location(placeName, supervisor: place.supervisor) { placement.append(location) }
-        if let computer { placement.append(fact("Computer", value(computer))) }
-        if let folder = proposal.startFolder { placement.append(fact("Starts in", value(folder))) }
-        if let purpose = proposal.purpose, !purpose.isEmpty { placement.append(fact("In charge of", text(purpose))) }
+        if let computer { placement.append(fact(String(localized: .Asks.hireComputer), value(computer))) }
+        if let folder = proposal.startFolder { placement.append(fact(String(localized: .Asks.hireStartsIn), value(folder))) }
+        if let purpose = proposal.purpose, !purpose.isEmpty { placement.append(fact(String(localized: .Asks.hireInCharge), text(purpose))) }
 
         let hidden = proposal.undisplayedChangeCount
         let changes = proposal.namedChanges
         let count = changes.count + hidden
-        let title = count == 0 ? "The persona's defaults"
-            : "\(count) \(count == 1 ? "change" : "changes") from the persona's defaults"
+        let title = count == 0 ? String(localized: .Asks.hireDefaults)
+            : String(localized: .Asks.hireChanges(count: count))
         var changeRows = [value(title)] + changes.map(note)
         if hidden > 0 {
-            changeRows.append(note("\(hidden) more \(hidden == 1 ? "change" : "changes") this phone can't show yet."))
+            changeRows.append(note(String(localized: .Asks.hireHidden(count: hidden))))
         }
         let madeOf = ApprovalUI.column(changeRows, gap: 3)
-        let personaRows = facts([fact("Persona", persona(proposal, workspace: place.workspace, head: head, files: files, open: open)),
-                                 fact("Made of", madeOf)])
+        let personaRows = facts([fact(String(localized: .Asks.hirePersona), persona(proposal, workspace: place.workspace, head: head, files: files, open: open)),
+                                 fact(String(localized: .Asks.hireMadeOf), madeOf)])
 
         var boxes = [facts(placement), personaRows]
         var runner: [UIView] = []
         if let harness = proposal.harness {
-            runner.append(value(HarnessMoveWords.Harness(rawValue: harness)?.title ?? "Another runner"))
+            runner.append(value(HarnessMoveWords.Harness(rawValue: harness)?.title ?? String(localized: .Asks.hireOtherRunner)))
         }
         if let model = proposal.model { runner.append(text(AgentHistoryPresentation.modelName(id: model.id).model)) }
-        if !runner.isEmpty { boxes.append(facts([fact("Runs on", ApprovalUI.column(runner, gap: 3))])) }
+        if !runner.isEmpty { boxes.append(facts([fact(String(localized: .Asks.hireRunsOn), ApprovalUI.column(runner, gap: 3))])) }
         return ApprovalUI.column(boxes, gap: 16)
     }
 
-    private func persona(_ proposal: HireDecision, workspace: String?, head: String, files: [OpenAskAttachment],
+    private func persona(_ proposal: HireDecision, workspace: String?, head: String?, files: [OpenAskAttachment],
                          open: @escaping (OpenAskAttachment, UIView) -> Void) -> UIView {
         var rows: [UIView] = []
         if let composed = proposal.persona?.compose {
-            let place = workspace.map { "the \($0) workspace" } ?? "its workspace"
-            rows = [value(composed.title), note("New persona, written by \(head). Saved in \(place) if you hire.")]
+            let description: LocalizedStringResource = switch (head, workspace) {
+            case let (head?, workspace?): .Asks.hirePersonaNew(name: head, workspace: workspace)
+            case let (head?, nil): .Asks.hirePersonaNewItsWorkspace(name: head)
+            case let (nil, workspace?): .Asks.hirePersonaNewAFonso(workspace: workspace)
+            case (nil, nil): .Asks.hirePersonaNewAFonsoItsWorkspace
+            }
+            rows = [value(composed.title), note(String(localized: description))]
             rows += files.filter { $0.mime == "text/markdown" }.map { item in
                 let line = AskPageLine(leading: AskPageUI.symbol("doc.text", font: .systemFont(ofSize: 14), color: ApprovalUI.Palette.inkSoft),
                     body: value(item.title), trailing: AskPageUI.symbol("chevron.right", font: .systemFont(ofSize: 10, weight: .semibold),
@@ -85,15 +91,15 @@ struct HireDecisionLayout {
                 return button
             }
         } else if let persona = proposal.persona, HiringWire.StandardPersona.matches(persona.reference ?? persona.package?.package) {
-            rows = [value("Fonso"), note(persona.package?.version ?? "Built in.")]
+            rows = [value("Fonso"), note(persona.package?.version ?? String(localized: .Asks.hirePersonaBuiltin))]
         } else if let package = proposal.persona?.package {
             rows = [value(package.package)]
             if let version = package.version { rows.append(note(version)) }
             if proposal.picks != nil {
-                rows.append(note("This persona asks you to choose options when it's installed. Install it from the Catalog first, then hire it."))
+                rows.append(note(String(localized: .Asks.hireHasChoices)))
             }
         } else {
-            rows = [value("Another persona")]
+            rows = [value(String(localized: .Asks.hireOtherPersona))]
         }
         return ApprovalUI.column(rows, gap: 4)
     }
@@ -101,9 +107,9 @@ struct HireDecisionLayout {
     private func location(_ name: String?, supervisor: String?) -> UIView? {
         var lines: [UIView] = []
         if let name, !name.isEmpty { lines.append(value(name)) }
-        if let supervisor, !supervisor.isEmpty { lines.append(note("Reports to \(supervisor)")) }
+        if let supervisor, !supervisor.isEmpty { lines.append(note(String(localized: .Asks.hireReportsTo(name: supervisor)))) }
         guard !lines.isEmpty else { return nil }
-        return fact("In", ApprovalUI.column(lines, gap: 3))
+        return fact(String(localized: .Asks.hirePlace), ApprovalUI.column(lines, gap: 3))
     }
 
     func retireFacts(_ name: String, facts details: RetireProposalFacts?, creature: UIImage?) -> UIView {
@@ -111,13 +117,13 @@ struct HireDecisionLayout {
         let face = creature.map { CreatureImageView(side: 28, shape: .natural, image: $0) }
         let nameRow = face.map { AskPageLine(leading: AskPageFixedView($0, width: 28, height: 28), body: nameView, gap: 10) }
         var rows = [fact("Fonso", nameRow.map { $0 as UIView } ?? nameView)]
-        if let purpose = details?.purpose, !purpose.isEmpty { rows.append(fact("In charge of", text(purpose))) }
+        if let purpose = details?.purpose, !purpose.isEmpty { rows.append(fact(String(localized: .Asks.hireInCharge), text(purpose))) }
         if let location = location(details?.place, supervisor: details?.supervisor) { rows.append(location) }
         return facts(rows)
     }
 
     func retireNote(_ name: String) -> String {
-        "Retiring is permanent. \(name)’s chat is closed and can’t be opened again, and its name is freed."
+        String(localized: .Asks.retirePermanent(name: name))
     }
 }
 

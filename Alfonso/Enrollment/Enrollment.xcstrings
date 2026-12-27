@@ -1,0 +1,2082 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "account_changed": {
+      "comment": "Error after a sign-in: another part of the app wrote down another account at the same time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The recorded account changed during sign-in."
+          }
+        }
+      }
+    },
+    "account_changing_minute": {
+      "comment": "Error while this phone is added to the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account is changing how it approves new devices. Try again in a minute."
+          }
+        }
+      }
+    },
+    "account_changing_notice": {
+      "comment": "Message on the page that waits for the account. Another sentence follows, such as “Trying again at 14:30.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account is changing its settings."
+          }
+        }
+      }
+    },
+    "account_changing_text": {
+      "comment": "On the page that waits for the account. Another sentence follows, such as “Alfonso will try again at 14:30.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account is changing how it approves new devices, so it can't add this phone right now."
+          }
+        }
+      }
+    },
+    "account_changing_title": {
+      "comment": "Title of the page that waits for the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account is changing its settings"
+          }
+        }
+      }
+    },
+    "account_full": {
+      "comment": "Error during the sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account has no room for another device. Remove one you don't use, then sign in again."
+          }
+        }
+      }
+    },
+    "account_key_changed": {
+      "comment": "Security warning below “Can't finish adding this phone”. The signing key is what the account proves itself with. “Forget the recorded account key” and “Withdraw request” are the buttons below it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone was approved, but your account's signing key isn't the one this phone recorded when it last joined. If you know the account's key was changed, forget the recorded key to finish. Otherwise withdraw the request."
+          }
+        }
+      }
+    },
+    "account_mismatch": {
+      "comment": "Error after a sign-in with another account. recorded and signing_in: the codes of the two accounts, such as acct_4f2a91c0.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device is recorded under account %(recorded)@, and this sign-in is for %(signing_in)@. Moving it would hide the computer from this device."
+          }
+        }
+      }
+    },
+    "account_pin_malformed": {
+      "comment": "Error after a sign-in: what the phone keeps about its account is damaged.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The recorded account is invalid."
+          }
+        }
+      }
+    },
+    "account_settings_unreadable": {
+      "comment": "Error after a sign-in: the phone’s own storage gave nothing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The stored account settings could not be read."
+          }
+        }
+      }
+    },
+    "account_unverifiable": {
+      "comment": "Error after a sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The account could not be verified."
+          }
+        }
+      }
+    },
+    "address_known": {
+      "comment": "On the page that says that an address has an account already. Another sentence follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This address already has a CortexKit account."
+          }
+        }
+      }
+    },
+    "approved_lead": {
+      "comment": "Below the title of the page that waits for the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account approved this phone."
+          }
+        }
+      }
+    },
+    "cannot_finish_title": {
+      "comment": "Title of the page that waits for the account, when something went wrong after the approval.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't finish adding this phone"
+          }
+        }
+      }
+    },
+    "checking_again": {
+      "comment": "On the page that waits for the account, right after another sentence. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trying again %(time)@."
+          }
+        }
+      }
+    },
+    "checking_again_now": {
+      "comment": "On the page that waits for the account, right after another sentence.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trying again now."
+          }
+        }
+      }
+    },
+    "code_heading": {
+      "comment": "Small heading above a code of digits, in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CODE"
+          }
+        }
+      }
+    },
+    "code_length": {
+      "comment": "Error below the field for the code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The code is 8 digits."
+          }
+        }
+      }
+    },
+    "code_not_requested": {
+      "comment": "Error when a code is typed and none was asked for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request a code first."
+          }
+        }
+      }
+    },
+    "code_sent": {
+      "comment": "Message after “Email me a code”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We emailed you an 8-digit code."
+          }
+        }
+      }
+    },
+    "code_too_many": {
+      "comment": "Error below the field for the code from the email.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many attempts. Request a new code."
+          }
+        }
+      }
+    },
+    "code_wrong": {
+      "comment": "Error below the field for the code from the email.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That code didn't match. Check the digits and try again."
+          }
+        }
+      }
+    },
+    "count_answers": {
+      "comment": "Stands in the list in “Not sent, and now lost: 2 messages and 1 half-written answer.” count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld half-written answer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld half-written answers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count_drafts": {
+      "comment": "Stands in the list in “Not sent, and now lost: 2 messages and 1 half-written message.” count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld half-written message"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld half-written messages"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count_messages": {
+      "comment": "Stands in the list in “Not sent, and now lost: 2 messages and 1 note.” count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld message"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld messages"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count_voice": {
+      "comment": "Stands in the list in “Not sent, and now lost: 2 messages and 1 voice message.” count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld voice message"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld voice messages"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "del_not_now": {
+      "comment": "Short message after somebody asked to delete the account: the service doesn’t offer it at the moment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting an account isn't available right now."
+          }
+        }
+      }
+    },
+    "different_account_first": {
+      "comment": "Error after a sign-in with another account than before, on the first pages of the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That’s a different account. This phone is still linked to the original one."
+          }
+        }
+      }
+    },
+    "email_missing": {
+      "comment": "Below the field for the email address, when it holds none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the email for your CortexKit account."
+          }
+        }
+      }
+    },
+    "email_undeliverable": {
+      "comment": "Error after “Email me a code”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We can't send email to this address. Check the spelling."
+          }
+        }
+      }
+    },
+    "email_undeliverable_other_way": {
+      "comment": "Error after “Email me a code”. The other ways are Apple, Google, GitHub and a passkey.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We can't send email to this address. Check the spelling, or sign in another way."
+          }
+        }
+      }
+    },
+    "enrolled_sync_pending": {
+      "comment": "Message on a Diagnostics page after a sign-in. The device registry is the account’s list of devices, which the phone hasn’t read yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enrolled. Device registry sync pending."
+          }
+        }
+      }
+    },
+    "expired_provider": {
+      "comment": "Error after a sign-in that took too long. company: Apple, Google or GitHub.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(company)@ sign-in expired. Sign in again."
+          }
+        }
+      }
+    },
+    "expired_provider_email": {
+      "comment": "Error after a sign-in with a code from an email that took too long.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email sign-in expired. Sign in again."
+          }
+        }
+      }
+    },
+    "expired_provider_passkey": {
+      "comment": "Error after a sign-in with a passkey that took too long.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passkey sign-in expired. Sign in again."
+          }
+        }
+      }
+    },
+    "failed_enroll": {
+      "comment": "Error during the sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't finish adding this phone."
+          }
+        }
+      }
+    },
+    "failed_notifications": {
+      "comment": "Error at the end of the sign-in: this phone is on the account, but gets no notifications.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't finish setting up notifications."
+          }
+        }
+      }
+    },
+    "failed_preflight": {
+      "comment": "Error during the sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check whether this phone can be added."
+          }
+        }
+      }
+    },
+    "failed_provider": {
+      "comment": "Error after a sign-in. company: Apple, Google or GitHub.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t sign in with %(company)@. Try again."
+          }
+        }
+      }
+    },
+    "failed_provider_email": {
+      "comment": "Error after a sign-in with a code from an email.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t sign in with Email. Try again."
+          }
+        }
+      }
+    },
+    "failed_provider_passkey": {
+      "comment": "Error after a sign-in with a passkey.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t sign in with Passkey. Try again."
+          }
+        }
+      }
+    },
+    "failed_send_code": {
+      "comment": "Error after “Email me a code”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't email you a code."
+          }
+        }
+      }
+    },
+    "failed_verify_code": {
+      "comment": "Error after somebody typed the code from the email.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't verify the code."
+          }
+        }
+      }
+    },
+    "file_count": {
+      "comment": "Stands after a colon, in the place of a message that has files and no text. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "finishing_joining": {
+      "comment": "While this phone is added to the account, after another device approved it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finishing adding this phone…"
+          }
+        }
+      }
+    },
+    "flow_or": {
+      "comment": "Two ways to sign in, such as “Google or a passkey”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(first)@ or %(second)@"
+          }
+        }
+      }
+    },
+    "folders_approved": {
+      "comment": "Title of the page that waits for the account: another device has approved this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approved"
+          }
+        }
+      }
+    },
+    "forget_key_button": {
+      "comment": "Button below the warning that the account’s key isn’t the one this phone knows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget the recorded account key"
+          }
+        }
+      }
+    },
+    "forget_key_text": {
+      "comment": "Below the question “Forget the recorded account key?”. The signing key is what the account proves itself with.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do this only if you know your account's signing key was changed. This phone then trusts the key the account sends next."
+          }
+        }
+      }
+    },
+    "forget_key_title": {
+      "comment": "Question in a small window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget the recorded account key?"
+          }
+        }
+      }
+    },
+    "forget_key_yes": {
+      "comment": "Button in the small window that asks whether to forget the account’s key.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget the key"
+          }
+        }
+      }
+    },
+    "join_try_again": {
+      "comment": "On the page that waits for the account, right after another sentence. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso will try again %(time)@."
+          }
+        }
+      }
+    },
+    "join_try_again__shortly": {
+      "comment": "On the page that waits for the account, right after another sentence, when no time is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso will try again shortly."
+          }
+        }
+      }
+    },
+    "joined_lead": {
+      "comment": "Below “Added to your account”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone is now one of your account's devices."
+          }
+        }
+      }
+    },
+    "joined_title": {
+      "comment": "Title of the page that waited for the account, at the end.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added to your account"
+          }
+        }
+      }
+    },
+    "joining_check_failed": {
+      "comment": "Error on the page that waits for the account. Another sentence follows, such as “Trying again at 14:30.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check with your account."
+          }
+        }
+      }
+    },
+    "joining_code_note": {
+      "comment": "Below a code of digits that this phone shows. A device that is in the account already asks for it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type this code on the device that approves this phone."
+          }
+        }
+      }
+    },
+    "joining_listed_as": {
+      "comment": "On the page that waits for the account. The name is drawn darker than the words. No full stop. name: this phone’s name in quotation marks, such as “Robin’s phone”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone is listed as %(name)@"
+          }
+        }
+      }
+    },
+    "joins_by_itself": {
+      "comment": "On the page that waits for the account; “it” is the request. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If nobody approves or cancels it, this phone joins by itself %(time)@."
+          }
+        }
+      }
+    },
+    "joins_by_itself_earliest": {
+      "comment": "On the page that waits for the account; “it” is the request. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If nobody approves or cancels it, this phone joins by itself %(time)@ at the earliest."
+          }
+        }
+      }
+    },
+    "joins_by_itself_soon": {
+      "comment": "On the page that waits for the account, when the time to join by itself has come.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone joins by itself soon unless someone cancels the request."
+          }
+        }
+      }
+    },
+    "leave_keep": {
+      "comment": "Button in the small window that asks whether to forget the account’s key. The phone goes on trusting only the key it knows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep it"
+          }
+        }
+      }
+    },
+    "linked_elsewhere": {
+      "comment": "Error after a sign-in with another account than before. Another sentence follows that says how to switch.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone is linked to a different account."
+          }
+        }
+      }
+    },
+    "list_two": {
+      "comment": "The end of a list, such as “2 messages and 1 note”. first: one or more things with commas; second: the last one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(first)@ and %(second)@"
+          }
+        }
+      }
+    },
+    "lost_answer": {
+      "comment": "Line in the list of what is lost: an answer to an assistant’s question.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An answer you had begun"
+          }
+        }
+      }
+    },
+    "lost_list": {
+      "comment": "On the sign-in page, after this phone left the account. list: such as “2 messages and 1 note”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sent, and now lost: %(list)@."
+          }
+        }
+      }
+    },
+    "lost_notes": {
+      "comment": "Line in the list of what is lost. Notes are remarks on places in a text. name: the assistant’s name, such as Cedar; count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "To %(name)@: %(count)lld note not sent"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "To %(name)@: %(count)lld notes not sent"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "lost_notes__a_fonso": {
+      "comment": "Line in the list of what is lost. Notes are remarks on places in a text. Fonso is the app’s word for an assistant, whose name isn’t known here. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "To a Fonso: %(count)lld note not sent"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "To a Fonso: %(count)lld notes not sent"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "lost_title": {
+      "comment": "Heading above a list, on the sheet that asks before this phone leaves the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lost if you remove this phone"
+          }
+        }
+      }
+    },
+    "lost_to_fonso": {
+      "comment": "Line in the list of what is lost: a message that wasn’t sent. name: the assistant’s name, such as Cedar; text: the beginning of the message, or a number of files such as “2 files”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To %(name)@: %(text)@"
+          }
+        }
+      }
+    },
+    "lost_to_fonso__a_fonso": {
+      "comment": "Line in the list of what is lost: a message to an assistant whose name isn’t known. Fonso is the app’s word for an assistant. text: the beginning of the message, or a number of files such as “2 files”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To a Fonso: %(text)@"
+          }
+        }
+      }
+    },
+    "lost_to_room": {
+      "comment": "Line in the list of what is lost. A room is a chat of several people and assistants. text: the beginning of the message, or a number of files such as “2 files”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To a room: %(text)@"
+          }
+        }
+      }
+    },
+    "lost_voice": {
+      "comment": "Line in the list of what is lost. A voice message is turned into text before it’s sent. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld voice message that isn't text yet"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld voice messages that aren't text yet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mail_code_expired": {
+      "comment": "Error below the field for the code from the email.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That code expired. Request a new one."
+          }
+        }
+      }
+    },
+    "new_phone_text": {
+      "comment": "On the sign-in page, when the app was moved to a new phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a new phone. Sign in and pair it with each computer again."
+          }
+        }
+      }
+    },
+    "not_confirmed_account": {
+      "comment": "Error after a sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone couldn’t confirm the account. Sign in again."
+          }
+        }
+      }
+    },
+    "not_personal_account": {
+      "comment": "Error after a sign-in with an account that belongs to a service or a bot.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This isn't a personal account. Sign in with your own CortexKit account."
+          }
+        }
+      }
+    },
+    "note_count": {
+      "comment": "Stands in the list in “Not sent, and now lost: 2 messages and 1 note.” Notes are remarks on places in a text. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld note"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notification_key_lost": {
+      "comment": "Error on the page that waits for the account. “Withdraw request” is the button below it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone no longer has the notification key for this request. Withdraw the request to sign in again."
+          }
+        }
+      }
+    },
+    "on_the_way": {
+      "comment": "On the sheet that asks before this phone leaves the account. No full stop. list: what the person asked for lately, with commas, such as “a message to Cedar, creating a room”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still on the way. This phone won't hear what comes of it: %(list)@"
+          }
+        }
+      }
+    },
+    "others_unknown": {
+      "comment": "On the sign-in page, after this phone left the account and before an answer came. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "It isn't known whether %(count)lld other thing you asked for was done."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "It isn't known whether %(count)lld other things you asked for were done."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pending_agreeing": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. The person agreed with a post in a room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agreeing to a post"
+          }
+        }
+      }
+    },
+    "pending_answer": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. An ask is a question that an assistant has for the person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your answer to an ask"
+          }
+        }
+      }
+    },
+    "pending_approvals": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. An approval is a request that the person allowed or refused. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "your answer to an approval"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld approvals"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pending_command": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. A command is one that the person typed for an assistant.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "running a command"
+          }
+        }
+      }
+    },
+    "pending_creating_room": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "creating a room"
+          }
+        }
+      }
+    },
+    "pending_dismissal": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. To dismiss an assistant’s question means to close it without an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dismissing an ask"
+          }
+        }
+      }
+    },
+    "pending_ending_room": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. The room is closed for everybody.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ending a room"
+          }
+        }
+      }
+    },
+    "pending_harness_move": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. A harness is the program that an assistant runs in, such as Claude Code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "moving a Fonso to another harness"
+          }
+        }
+      }
+    },
+    "pending_inviting": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. Fonso is the app’s word for an assistant.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inviting a Fonso to a room"
+          }
+        }
+      }
+    },
+    "pending_leaving_room": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "leaving a room"
+          }
+        }
+      }
+    },
+    "pending_message": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. name: the assistant’s name, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a message to %(name)@"
+          }
+        }
+      }
+    },
+    "pending_message__a_fonso": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. Fonso is the app’s word for an assistant, whose name isn’t known here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a message to a Fonso"
+          }
+        }
+      }
+    },
+    "pending_notes": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”. Notes are remarks on places in a text. count: how many; name: the assistant’s name, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld note to %(name)@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notes to %(name)@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pending_notes__a_fonso": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”. Notes are remarks on places in a text. Fonso is the app’s word for an assistant, whose name isn’t known here. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld note to a Fonso"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notes to a Fonso"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pending_parking": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. To park an assistant’s question means to answer it later, without reminders.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "parking an ask"
+          }
+        }
+      }
+    },
+    "pending_permission": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "changing a permission"
+          }
+        }
+      }
+    },
+    "pending_plan": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. The plan is a piece of work that an assistant shall do next.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "handing a plan to a Fonso"
+          }
+        }
+      }
+    },
+    "pending_post": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. A room is a chat of several people and assistants.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a post to a room"
+          }
+        }
+      }
+    },
+    "pending_question": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. The person asked back about an assistant’s question.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your question about an ask"
+          }
+        }
+      }
+    },
+    "pending_quiet_off": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. Do not disturb is a setting of an assistant.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turning off Do not disturb"
+          }
+        }
+      }
+    },
+    "pending_quiet_on": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. Do not disturb is a setting of an assistant.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turning on Do not disturb"
+          }
+        }
+      }
+    },
+    "pending_removing": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. Fonso is the app’s word for an assistant.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "removing a Fonso from a room"
+          }
+        }
+      }
+    },
+    "pending_saved_reset": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. A saved reset lets the usage limit of a subscription start over early.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "using a saved reset of a subscription"
+          }
+        }
+      }
+    },
+    "pending_something_else": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "something else you asked for"
+          }
+        }
+      }
+    },
+    "pending_stopping_harness_move": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. A harness is the program that an assistant runs in, such as Claude Code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stopping a Fonso's move to another harness"
+          }
+        }
+      }
+    },
+    "pending_stopping_reply": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. The person stopped an assistant while it was writing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stopping a reply"
+          }
+        }
+      }
+    },
+    "pending_unmuting": {
+      "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. Notices are short messages from an assistant.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unmuting notices"
+          }
+        }
+      }
+    },
+    "proofs_ready": {
+      "comment": "Message on a Diagnostics page for developers. The proofs are data that show that this phone may join; the person can check them with a tool before “Enroll”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preflight proofs ready — verify externally, then enroll."
+          }
+        }
+      }
+    },
+    "refusal_other_account": {
+      "comment": "Error during the sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone still belongs to another account. Remove it there first."
+          }
+        }
+      }
+    },
+    "refusal_removed": {
+      "comment": "Title and first sentence after this phone left the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone was removed from your account."
+          }
+        }
+      }
+    },
+    "removed_elsewhere": {
+      "comment": "On the sign-in page. Other sentences about what is lost may follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone was removed from your account on another device."
+          }
+        }
+      }
+    },
+    "renewal_failed": {
+      "comment": "On a Diagnostics page, for every other reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't renew the account token. We'll try again when you reopen the app."
+          }
+        }
+      }
+    },
+    "renewal_key_refused": {
+      "comment": "On a Diagnostics page. The key is what this phone signs its requests with.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't renew: the account rejected this phone's key. Re-enroll."
+          }
+        }
+      }
+    },
+    "renewal_not_active": {
+      "comment": "On a Diagnostics page. The account is suspended or waits to be deleted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account is not active. Restore your account, then re-enroll this phone."
+          }
+        }
+      }
+    },
+    "renewal_not_saved": {
+      "comment": "On a Diagnostics page. The phone’s own storage refused the new token.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save the renewed account token. We'll try again when you reopen the app."
+          }
+        }
+      }
+    },
+    "renewal_paused": {
+      "comment": "On a Diagnostics page, about the account token. time: such as 2:30 PM, or Dec 27, 2026 at 2:30 PM.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renewal paused: try again after %(time)@."
+          }
+        }
+      }
+    },
+    "renewal_removed": {
+      "comment": "On a Diagnostics page. To re-enroll means to add this phone to the account again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone was removed from your account. Re-enroll to reconnect."
+          }
+        }
+      }
+    },
+    "renewal_revoked": {
+      "comment": "On a Diagnostics page. To re-enroll means to add this phone to the account again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone's sign-in is no longer valid. Re-enroll to reconnect."
+          }
+        }
+      }
+    },
+    "renewal_token_refused": {
+      "comment": "On a Diagnostics page. The token is what this phone shows to prove that it belongs to the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't renew: the account no longer accepts this phone's token. Re-enroll."
+          }
+        }
+      }
+    },
+    "renewal_unclear": {
+      "comment": "On a Diagnostics page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't renew: the account returned an unexpected reply. We'll try again when you reopen the app."
+          }
+        }
+      }
+    },
+    "renewed_on": {
+      "comment": "On a Diagnostics page, about the account token, which this phone renews by itself. date: such as Dec 27, 2026.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renewed on %(date)@."
+          }
+        }
+      }
+    },
+    "renewed_today": {
+      "comment": "On a Diagnostics page, about the account token, which this phone renews by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renewed today."
+          }
+        }
+      }
+    },
+    "renews_around": {
+      "comment": "On a Diagnostics page, about the account token. date: such as Dec 27, 2026.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renews automatically around %(date)@."
+          }
+        }
+      }
+    },
+    "renews_next_open": {
+      "comment": "On a Diagnostics page, about the account token.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renews automatically the next time the app opens."
+          }
+        }
+      }
+    },
+    "request_cancelled_again": {
+      "comment": "Error when this phone asks to join the account. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last request from this phone was cancelled. You can ask again %(time)@."
+          }
+        }
+      }
+    },
+    "request_cancelled_again__in_a_day": {
+      "comment": "Error when this phone asks to join the account, when the service gave no time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last request from this phone was cancelled. You can ask again in a day."
+          }
+        }
+      }
+    },
+    "request_cancelled_lead": {
+      "comment": "Below “Request cancelled”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The request to add this phone was cancelled. Sign in again to send a new one."
+          }
+        }
+      }
+    },
+    "request_cancelled_title": {
+      "comment": "Title of the page that waits for the account, when another device said no.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request cancelled"
+          }
+        }
+      }
+    },
+    "request_gone_lead": {
+      "comment": "Below “Request no longer available”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account no longer has this phone's request. Sign in again to send a new one."
+          }
+        }
+      }
+    },
+    "request_gone_title": {
+      "comment": "Title of the page that waits for the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request no longer available"
+          }
+        }
+      }
+    },
+    "request_unreadable": {
+      "comment": "Error during the sign-in. The request is the one to add this phone to the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the request this phone sent. Sign in again."
+          }
+        }
+      }
+    },
+    "request_withdrawn_lead": {
+      "comment": "Below “Request withdrawn”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone won't join your account. Sign in again to send a new request."
+          }
+        }
+      }
+    },
+    "request_withdrawn_title": {
+      "comment": "Title of the page that waits for the account, after “Withdraw request”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request withdrawn"
+          }
+        }
+      }
+    },
+    "rotation_no_credential": {
+      "comment": "Error on a Diagnostics page, after somebody replaced the key for notifications.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The new notification key was enrolled, but its device credential could not be read. Retry; both keys were kept."
+          }
+        }
+      }
+    },
+    "rotation_no_token": {
+      "comment": "Error on a Diagnostics page, after somebody replaced the key for notifications. APNs is Apple’s notification service. “Check push registration” is a button on another Diagnostics page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The new notification key was enrolled, but no APNs token is available. Run Check push registration, then retry; both keys were kept."
+          }
+        }
+      }
+    },
+    "session_expired": {
+      "comment": "Error during the sign-in, when it took too long.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session expired — request a new code."
+          }
+        }
+      }
+    },
+    "sign_in": {
+      "comment": "Button. Opens the sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in"
+          }
+        }
+      }
+    },
+    "sign_in_again": {
+      "comment": "Button. Opens the sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in again"
+          }
+        }
+      }
+    },
+    "sign_in_as_before": {
+      "comment": "On the page that says that an address has an account already. ways: one or more ways to sign in, such as “Google or a passkey”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with %(ways)@, as you did before."
+          }
+        }
+      }
+    },
+    "sign_in_failed_status": {
+      "comment": "Error after a sign-in. status: a short code from the service, such as locked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in failed (%(status)@)."
+          }
+        }
+      }
+    },
+    "stop_and_sign_in_later": {
+      "comment": "Button. Leaves the page that waits for the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop and sign in later"
+          }
+        }
+      }
+    },
+    "switch_account_gear": {
+      "comment": "Second sentence of the error that says that this phone belongs to another account. The gear opens the settings; “Repair options” is a page there and “Allow a different account” a button on it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To switch, tap the gear, then Repair options, then Allow a different account."
+          }
+        }
+      }
+    },
+    "switch_account_repair": {
+      "comment": "Second sentence of the error that says that this phone belongs to another account. “Repair options” is a page and “Allow a different account” a button on it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To switch, return to Repair options and tap Allow a different account."
+          }
+        }
+      }
+    },
+    "token_expired": {
+      "comment": "Warning on a Diagnostics page. To re-enroll means to add this phone to the account again. date: such as Dec 27, 2026.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account token expired on %(date)@. Re-enroll to reconnect."
+          }
+        }
+      }
+    },
+    "token_expires": {
+      "comment": "On a Diagnostics page. No full stop. date: such as Dec 27, 2026.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account token expires %(date)@"
+          }
+        }
+      }
+    },
+    "token_expires_days": {
+      "comment": "Warning on a Diagnostics page. The account token is what this phone shows to prove that it belongs to the account. To re-enroll means to add this phone to the account again. days: how many are left.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Account token expires in %(days)lld day. Re-enroll from this screen to keep connecting away from home."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Account token expires in %(days)lld days. Re-enroll from this screen to keep connecting away from home."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "token_expiry_unknown": {
+      "comment": "On a Diagnostics page. The account token is what this phone shows to prove that it belongs to the account; it’s valid for a while.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account token expiry unknown."
+          }
+        }
+      }
+    },
+    "too_many_tries": {
+      "comment": "Error when this phone asks to join the account. time: such as “at 14:30” or “on Friday at 14:30”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many tries just now. Try again %(time)@."
+          }
+        }
+      }
+    },
+    "too_many_tries__in_a_few_minutes": {
+      "comment": "Error when this phone asks to join the account, when the service gave no time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many tries just now. Try again in a few minutes."
+          }
+        }
+      }
+    },
+    "too_many_waiting": {
+      "comment": "Error when this phone asks to join the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many devices are already waiting for your approval. Answer one of them on another device, then try again."
+          }
+        }
+      }
+    },
+    "unlock_to_continue": {
+      "comment": "On the page that waits for the account, while the phone is locked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock this phone to continue waiting for approval."
+          }
+        }
+      }
+    },
+    "waiting_lead": {
+      "comment": "Below the title “Waiting for approval”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account needs another of its devices to approve this phone before it can join. Approve the request on that device."
+          }
+        }
+      }
+    },
+    "waiting_title": {
+      "comment": "Title of the page that waits until another device approves this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for approval"
+          }
+        }
+      }
+    },
+    "way_email": {
+      "comment": "Stands in the list of ways in “Sign in with Google or a code by email, as you did before.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a code by email"
+          }
+        }
+      }
+    },
+    "way_passkey": {
+      "comment": "Stands in the list of ways in “Sign in with Google or a passkey, as you did before.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a passkey"
+          }
+        }
+      }
+    },
+    "ways_more": {
+      "comment": "Three or more ways to sign in, such as “Apple, Google, or a passkey”. list: all but the last, with commas; last: the last one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(list)@, or %(last)@"
+          }
+        }
+      }
+    },
+    "withdraw_failed": {
+      "comment": "Error after “Withdraw request”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't withdraw the request. Check your connection and try again."
+          }
+        }
+      }
+    },
+    "withdraw_request": {
+      "comment": "Button. This phone doesn’t want to join the account any more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Withdraw request"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

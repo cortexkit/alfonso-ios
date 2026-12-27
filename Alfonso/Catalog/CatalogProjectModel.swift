@@ -9,13 +9,12 @@ import Observation
             case unreadable, unset, unavailable, notLocal, unknown
 
             func label(on computer: String?) -> String {
-                let name = computer ?? HiringWords.unnamedComputer
-                return switch self {
-                case .unreadable: "Couldn't read the memory pack"
-                case .unset: "Not set"
-                case .unavailable: "Unavailable on \(name)"
-                case .notLocal: "Not on \(name)"
-                case .unknown: "Status unknown"
+                switch self {
+                case .unreadable: String(localized: .Catalog.projectPackUnread)
+                case .unset: String(localized: .Catalog.projectNotSet)
+                case .unavailable: String(localized: .Catalog.projectPackUnavailable(computer: computer))
+                case .notLocal: String(localized: .Catalog.projectPackNotThere(computer: computer))
+                case .unknown: String(localized: .Catalog.catStateUnknown)
                 }
             }
         }
@@ -120,8 +119,8 @@ import Observation
     var kindLine: String? {
         switch domain {
         case nil: nil
-        case .failure: "Couldn't read the kind"
-        case .success(nil): "Not set"
+        case .failure: String(localized: .Catalog.projectKindUnread)
+        case .success(nil): String(localized: .Catalog.projectNotSet)
         case .success(let id?): kindTitle(id)
         }
     }
@@ -336,7 +335,7 @@ extension CatalogProjectModel {
         }
         guard !choices.isEmpty else { return nil }
         // The computer accepts an explicit null domain. Use the page's words for it.
-        choices.append(.init(domain: nil, title: "Not set", isCurrent: current == nil))
+        choices.append(.init(domain: nil, title: String(localized: .Catalog.projectNotSet), isCurrent: current == nil))
         return choices
     }
 
@@ -349,13 +348,13 @@ extension CatalogProjectModel {
         var rows: [Action.PackChoice] = []
         switch (choices.checked, assignment) {
         case (.followsDefault?, .followsDefault):
-            rows.append(.init(target: nil, title: "Use the default", name: nil, version: nil, scope: nil, isCertified: false, isCurrent: true))
+            rows.append(.init(target: nil, title: String(localized: .Catalog.projectUseDefault), name: nil, version: nil, scope: nil, isCertified: false, isCurrent: true))
         case (.explicit(let current)?, .explicit):
             rows.append(.init(target: nil, title: Self.label(current.installed?.title, name: current.name), name: current.name,
                               version: current.version, scope: current.installed?.publisherScope,
                               isCertified: current.isCertified, isCurrent: true))
             if writable([.projectPackChangePreview, .projectClearPack]) != nil {
-                rows.append(.init(target: .followDefault, title: "Use the default", name: nil, version: nil, scope: nil,
+                rows.append(.init(target: .followDefault, title: String(localized: .Catalog.projectUseDefault), name: nil, version: nil, scope: nil,
                                   isCertified: false, isCurrent: false))
             }
         default:

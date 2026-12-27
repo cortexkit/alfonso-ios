@@ -48,8 +48,7 @@ final class AgentPageSource {
                 guard let writeQuiet else { throw AgentQuietWriteProblem.noHolder }
                 row.quietLayers = try await writeQuiet(change)
             } catch {
-                let name = row.displayName ?? "This Fonso"
-                quietNotices[change.kind] = AgentQuietWords.refusal(error, kind: change.kind, name: name)
+                quietNotices[change.kind] = AgentQuietWords.refusal(error, kind: change.kind, name: row.displayName)
             }
             quietChange = nil
         }

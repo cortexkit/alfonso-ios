@@ -1,0 +1,4258 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "a_fonso_first": {
+      "comment": "Who asked, on a line of its own, when the Fonso’s name isn’t known. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso"
+          }
+        }
+      }
+    },
+    "answers_about_a_fonso": {
+      "comment": "An entry in a list of names, after “for”, when the name of a Fonso isn’t known: “Credential Vault, for Cedar, Marble, and a Fonso”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a Fonso"
+          }
+        }
+      }
+    },
+    "answers_about_more": {
+      "comment": "Last entry in a list of names, after “for”: “Credential Vault, for Cedar, Marble, and 5 more”. count: the Fonsos that aren’t named, at least 2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld more"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld more"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "answers_all_fonsos": {
+      "comment": "First choice in the menu that filters the history of answered requests by Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Fonsos"
+          }
+        }
+      }
+    },
+    "answers_allowed": {
+      "comment": "Heading above the parts of a request that were allowed, when others were refused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed"
+          }
+        }
+      }
+    },
+    "answers_another_device": {
+      "comment": "Where an answer came from, if the person answered on a phone or tablet whose name the computer doesn’t know.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another device"
+          }
+        }
+      }
+    },
+    "answers_answer_of": {
+      "comment": "Heading above an answer that a Fonso gave for one of its workers. fonso: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(fonso)@’s answer"
+          }
+        }
+      }
+    },
+    "answers_answer_of__a_fonso": {
+      "comment": "Heading above an answer that a Fonso gave for one of its workers. Use this form when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a Fonso’s answer"
+          }
+        }
+      }
+    },
+    "answers_answer_of__the_asker": {
+      "comment": "Heading above an answer that a Fonso gave for its own worker, when the phone knows that Fonso, but not its name. The same as “a Fonso’s answer”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso’s answer"
+          }
+        }
+      }
+    },
+    "answers_answer_quoted": {
+      "comment": "The answer that was given, if only the text of the pressed button is known, in quotation marks. label: a button’s text, such as Allow once.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(label)@”"
+          }
+        }
+      }
+    },
+    "answers_answered_by": {
+      "comment": "Caption on the menu that filters the history by who answered. The chosen value stands right after it: You, Your Fonsos or Everybody. Also the menu’s VoiceOver label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answered by"
+          }
+        }
+      }
+    },
+    "answers_answerer_everybody": {
+      "comment": "Choice in the menu “Answered by”: answers by the person and by Fonsos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everybody"
+          }
+        }
+      }
+    },
+    "answers_answerer_fonsos": {
+      "comment": "Choice in the menu “Answered by”: only what the person’s Fonsos have answered for their workers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Fonsos"
+          }
+        }
+      }
+    },
+    "answers_answerer_you": {
+      "comment": "Choice in the menu “Answered by”: only what the person using the phone has answered.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
+          }
+        }
+      }
+    },
+    "answers_asked_for": {
+      "comment": "Who asked and for whom, on one line without a full stop. asker: a program or a Fonso as it stands alone, such as Credential Vault. fonsos: a list, such as Cedar and Marble.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(asker)@, for %(fonsos)@"
+          }
+        }
+      }
+    },
+    "answers_asked_on": {
+      "comment": "Below the title of an answered request: who asked, then on which computer; no full stop at the end. asker: a program or a Fonso as it stands alone, such as Cedar’s worker. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(asker)@. Asked on %(computer)@"
+          }
+        }
+      }
+    },
+    "answers_asked_on__the_computer": {
+      "comment": "Below the title of an answered request: who asked, then on which computer; no full stop at the end. asker: a program or a Fonso as it stands alone, such as Cedar’s worker. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(asker)@. Asked on the computer"
+          }
+        }
+      }
+    },
+    "answers_asker_worker": {
+      "comment": "Who asked: a worker, which is a helper that a Fonso starts for one task. fonso: the name of the Fonso that started it, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(fonso)@’s worker"
+          }
+        }
+      }
+    },
+    "answers_asker_worker__a_fonso": {
+      "comment": "Who asked: a worker, which is a helper that a Fonso starts for one task. fonso: the name of the Fonso that started it, such as Cedar. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso’s worker"
+          }
+        }
+      }
+    },
+    "answers_asker_worker_titled": {
+      "comment": "Who asked: a worker, which is a helper that a Fonso starts for one task. fonso: the name of the Fonso that started it, such as Cedar; title: the worker’s task, such as Repair the import.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(fonso)@’s worker “%(title)@”"
+          }
+        }
+      }
+    },
+    "answers_asker_worker_titled__a_fonso": {
+      "comment": "Who asked: a worker, which is a helper that a Fonso starts for one task. fonso: the name of the Fonso that started it, such as Cedar; title: the worker’s task, such as Repair the import. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso’s worker “%(title)@”"
+          }
+        }
+      }
+    },
+    "answers_by": {
+      "comment": "After an answer, when a Fonso gave it for one of its workers, as in “Allowed · by Cedar”. fonso: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "by %(fonso)@"
+          }
+        }
+      }
+    },
+    "answers_by__a_fonso": {
+      "comment": "After an answer, when a Fonso gave it for one of its workers, as in “Allowed · by a Fonso”. Use this form when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "by a Fonso"
+          }
+        }
+      }
+    },
+    "answers_by__the_asker": {
+      "comment": "After an answer, when a Fonso gave it for its own worker and the phone knows that Fonso, but not its name. The same as “by a Fonso”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "by A Fonso"
+          }
+        }
+      }
+    },
+    "answers_delete_backups": {
+      "comment": "On the sheet that asks before the list of answered requests on one computer is deleted: what is left afterwards. Entries are the answered requests.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backups keep these entries until newer backups replace them. One line stays in the list: that you deleted it, when, and from where."
+          }
+        }
+      }
+    },
+    "answers_delete_button": {
+      "comment": "Red button that deletes the list of answered requests after the person has proved that it’s them. check: Face ID or Touch ID.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete with %(check)@"
+          }
+        }
+      }
+    },
+    "answers_delete_button__passcode": {
+      "comment": "Red button that deletes the list of answered requests after the person has proved that it’s them. check: Face ID or Touch ID. Use this form when the phone asks for its passcode instead.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete with your passcode"
+          }
+        }
+      }
+    },
+    "answers_delete_menu": {
+      "comment": "Menu item that asks before it deletes the list of answered requests. The three dots mean that a question follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete history…"
+          }
+        }
+      }
+    },
+    "answers_delete_menu_on": {
+      "comment": "Menu item for one of several computers; it asks before it deletes the list of answered requests there. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete history on %(computer)@…"
+          }
+        }
+      }
+    },
+    "answers_delete_menu_on__the_computer": {
+      "comment": "Menu item for one of several computers; it asks before it deletes the list of answered requests there. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete history on the computer…"
+          }
+        }
+      }
+    },
+    "answers_delete_not_sent": {
+      "comment": "Red line on the sheet: the request never left the phone, so the list is still there. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not deleted. Couldn’t reach %(computer)@."
+          }
+        }
+      }
+    },
+    "answers_delete_not_sent__the_computer": {
+      "comment": "Red line on the sheet: the request never left the phone, so the list is still there. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not deleted. Couldn’t reach the computer."
+          }
+        }
+      }
+    },
+    "answers_delete_permissions_stay": {
+      "comment": "On the sheet that asks before the list of answered requests on one computer is deleted: nobody loses or gets a permission by it. In bold, after the sentence that says what is deleted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your permissions stay as they are."
+          }
+        }
+      }
+    },
+    "answers_delete_reason": {
+      "comment": "What the system’s Face ID or passcode prompt says that the person is about to do; no full stop. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the history of your answers on %(computer)@"
+          }
+        }
+      }
+    },
+    "answers_delete_reason__the_computer": {
+      "comment": "What the system’s Face ID or passcode prompt says that the person is about to do; no full stop. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the history of your answers on the computer"
+          }
+        }
+      }
+    },
+    "answers_delete_refused": {
+      "comment": "Red line on the sheet: the computer said no, so the list is still there. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not deleted. %(computer)@ refused it."
+          }
+        }
+      }
+    },
+    "answers_delete_refused__the_computer": {
+      "comment": "Red line on the sheet: the computer said no, so the list is still there. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not deleted. The computer refused it."
+          }
+        }
+      }
+    },
+    "answers_delete_title": {
+      "comment": "Title of the sheet that asks before the list of answered requests on one computer is deleted. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the history on %(computer)@?"
+          }
+        }
+      }
+    },
+    "answers_delete_title__the_computer": {
+      "comment": "Title of the sheet that asks before the list of answered requests on one computer is deleted. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the history on the computer?"
+          }
+        }
+      }
+    },
+    "answers_delete_unsure": {
+      "comment": "Red line on the sheet: the request was sent, but no answer came. Refresh means reading the list again. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ stopped answering, so this may not be deleted yet. Refresh to see."
+          }
+        }
+      }
+    },
+    "answers_delete_unsure__the_computer": {
+      "comment": "Red line on the sheet: the request was sent, but no answer came. Refresh means reading the list again. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer stopped answering, so this may not be deleted yet. Refresh to see."
+          }
+        }
+      }
+    },
+    "answers_delete_what": {
+      "comment": "On the sheet that asks before the list of answered requests on one computer is deleted: what is deleted. The next sentence says what stays. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletes the list of your answers that %(computer)@ keeps."
+          }
+        }
+      }
+    },
+    "answers_delete_what__the_computer": {
+      "comment": "On the sheet that asks before the list of answered requests on one computer is deleted: what is deleted. The next sentence says what stays. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletes the list of your answers that the computer keeps."
+          }
+        }
+      }
+    },
+    "answers_deleting": {
+      "comment": "In place of the button’s text while the list is being deleted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting…"
+          }
+        }
+      }
+    },
+    "answers_device_removed": {
+      "comment": "Where an answer came from: a phone or tablet that is no longer connected to the computer. name: its name, such as Zoe’s old phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ (removed)"
+          }
+        }
+      }
+    },
+    "answers_empty": {
+      "comment": "In place of the list when nobody has answered a request yet. A request is something that a Fonso or a program asked the person to allow or decide.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing here yet. When you answer a request, it appears here."
+          }
+        }
+      }
+    },
+    "answers_empty_filtered": {
+      "comment": "In place of the list when the chosen filters leave no answered request.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing here with this filter."
+          }
+        }
+      }
+    },
+    "answers_for": {
+      "comment": "For whom something was asked, when nobody knows who asked. fonsos: a list of names, such as Cedar and Marble.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For %(fonsos)@"
+          }
+        }
+      }
+    },
+    "answers_from": {
+      "comment": "Label before the phone, tablet or computer on which the answer was given.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From"
+          }
+        }
+      }
+    },
+    "answers_more": {
+      "comment": "VoiceOver label of the round button with three dots that opens a menu. The menu’s only action deletes the history.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
+    "answers_not_allowed": {
+      "comment": "Heading above the parts of a request that were refused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not allowed"
+          }
+        }
+      }
+    },
+    "answers_not_deleted": {
+      "comment": "Red line on the sheet after nothing was deleted. why: a whole sentence with its full stop that gives the reason, such as “Verifying it’s you didn’t complete.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not deleted. %(why)@"
+          }
+        }
+      }
+    },
+    "answers_not_kept": {
+      "comment": "In the history of answered requests, a line about a computer whose answers can’t be shown, because its CortexKit is too old to keep them. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn’t keep a history yet."
+          }
+        }
+      }
+    },
+    "answers_not_kept__the_computer": {
+      "comment": "In the history of answered requests, a line about a computer whose answers can’t be shown, because its CortexKit is too old to keep them. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn’t keep a history yet."
+          }
+        }
+      }
+    },
+    "answers_not_verified": {
+      "comment": "Value after the label “Verify it’s you”: this answer needed no proof with Face ID or a passcode.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not asked for"
+          }
+        }
+      }
+    },
+    "answers_on_alfonso": {
+      "comment": "Where an answer came from: the Alfonso app on a computer. Alfonso is the app’s name; computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso on %(computer)@"
+          }
+        }
+      }
+    },
+    "answers_on_alfonso__the_computer": {
+      "comment": "Where an answer came from: the Alfonso app on a computer. Alfonso is the app’s name; computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso on the computer"
+          }
+        }
+      }
+    },
+    "answers_permissions_of": {
+      "comment": "Button that opens the page with everything this Fonso is allowed to do. fonso: its name, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(fonso)@’s permissions"
+          }
+        }
+      }
+    },
+    "answers_permissions_of__a_fonso": {
+      "comment": "Button that opens the page with everything this Fonso is allowed to do. fonso: its name, such as Cedar. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso’s permissions"
+          }
+        }
+      }
+    },
+    "answers_picked": {
+      "comment": "Label before the choices that were picked from a list in the request. The choices stand after it, one on each line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picked"
+          }
+        }
+      }
+    },
+    "answers_reading": {
+      "comment": "Beside a spinner while the list of answered requests is read for the first time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading history…"
+          }
+        }
+      }
+    },
+    "answers_request_shortened": {
+      "comment": "Note below a request whose text was cut because the history keeps only the beginning of long texts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long texts are shortened in the history."
+          }
+        }
+      }
+    },
+    "answers_request_title": {
+      "comment": "Title of the page that shows one request and how it was answered.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answered request"
+          }
+        }
+      }
+    },
+    "answers_silent": {
+      "comment": "In the history of answered requests, a line about a computer whose answers are missing, because it can’t be reached now. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn’t answer. Its history isn’t in this list."
+          }
+        }
+      }
+    },
+    "answers_silent__the_computer": {
+      "comment": "In the history of answered requests, a line about a computer whose answers are missing, because it can’t be reached now. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn’t answer. Its history isn’t in this list."
+          }
+        }
+      }
+    },
+    "answers_silent_partly": {
+      "comment": "In the history of answered requests, a line about a computer whose answers are only partly in the list, because it can’t be reached now. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn’t answer. Some of its history isn’t in this list."
+          }
+        }
+      }
+    },
+    "answers_silent_partly__the_computer": {
+      "comment": "In the history of answered requests, a line about a computer whose answers are only partly in the list, because it can’t be reached now. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn’t answer. Some of its history isn’t in this list."
+          }
+        }
+      }
+    },
+    "answers_this_device": {
+      "comment": "Where an answer came from: this very phone or tablet. device: the maker’s word for it, such as iPhone or iPad.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This %(device)@"
+          }
+        }
+      }
+    },
+    "answers_unreachable": {
+      "comment": "In place of the list, when the only computer’s answers can’t be read because it can’t be reached. Pull means dragging the page down. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t reach %(computer)@. Pull to try again."
+          }
+        }
+      }
+    },
+    "answers_unreachable__the_computer": {
+      "comment": "In place of the list, when the only computer’s answers can’t be read because it can’t be reached. Pull means dragging the page down. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t reach the computer. Pull to try again."
+          }
+        }
+      }
+    },
+    "answers_unreadable": {
+      "comment": "In the history of answered requests, a line about a computer whose answers are missing, because reading them failed. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read the history on %(computer)@. It isn’t in this list."
+          }
+        }
+      }
+    },
+    "answers_unreadable__the_computer": {
+      "comment": "In the history of answered requests, a line about a computer whose answers are missing, because reading them failed. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read the history on the computer. It isn’t in this list."
+          }
+        }
+      }
+    },
+    "answers_unreadable_only": {
+      "comment": "In place of the list, when the only computer’s answers couldn’t be read. Pull means dragging the page down. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read the history on %(computer)@. Pull to try again."
+          }
+        }
+      }
+    },
+    "answers_unreadable_only__the_computer": {
+      "comment": "In place of the list, when the only computer’s answers couldn’t be read. Pull means dragging the page down. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read the history on the computer. Pull to try again."
+          }
+        }
+      }
+    },
+    "answers_verified": {
+      "comment": "Value after the label “Verify it’s you”: the person proved with Face ID or a passcode that it’s them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmed"
+          }
+        }
+      }
+    },
+    "answers_when": {
+      "comment": "Label before the day and time of an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When"
+          }
+        }
+      }
+    },
+    "approval_on": {
+      "comment": "Below the title of an answered request: on which computer it was asked, when nobody knows who asked. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %(computer)@"
+          }
+        }
+      }
+    },
+    "approval_on__the_computer": {
+      "comment": "Below the title of an answered request: on which computer it was asked, when nobody knows who asked. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the computer"
+          }
+        }
+      }
+    },
+    "ask_answer": {
+      "comment": "Label before the answer that was given, such as Allowed once. A noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer"
+          }
+        }
+      }
+    },
+    "ask_your_answer": {
+      "comment": "Heading above the answer that the person gave.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your answer"
+          }
+        }
+      }
+    },
+    "cancel": {
+      "comment": "Button that closes a sheet without doing what it asks about.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "conn_on_computer": {
+      "comment": "Below a permission: the computers on which it counts. No full stop. computer: one name or a list, such as Home and Mini.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %(computer)@"
+          }
+        }
+      }
+    },
+    "day_today": {
+      "comment": "Heading above the answers that were given today.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
+    "day_yesterday": {
+      "comment": "Heading above the answers that were given yesterday.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday"
+          }
+        }
+      }
+    },
+    "holder_with_workers": {
+      "comment": "Heading of a list, or who holds a permission: a Fonso together with the helpers that it starts, which are called workers. name: the Fonso’s name, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ and its workers"
+          }
+        }
+      }
+    },
+    "holder_with_workers__the_fonso": {
+      "comment": "Heading of a list, or who holds a permission: a Fonso together with the helpers that it starts, which are called workers. Use this form in the question before a permission ends, when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso and its workers"
+          }
+        }
+      }
+    },
+    "holder_with_workers__unknown_fonso": {
+      "comment": "Heading of a list, or who holds a permission: a Fonso together with the helpers that it starts, which are called workers. Use this form in the list when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown Fonso and its workers"
+          }
+        }
+      }
+    },
+    "list_two": {
+      "comment": "Joins the last two names of a list. first: a name, or several with commas between them, such as Home, Mini; second: the last name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(first)@ and %(second)@"
+          }
+        }
+      }
+    },
+    "makeup_plugin_cannot_revoke_all": {
+      "comment": "After the person took back a permission. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ can't revoke this on all computers. Revoke it on each computer instead."
+          }
+        }
+      }
+    },
+    "makeup_plugin_cannot_revoke_all__the_computer": {
+      "comment": "After the person took back a permission. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer can't revoke this on all computers. Revoke it on each computer instead."
+          }
+        }
+      }
+    },
+    "makeup_plugin_unclear_revoke_target": {
+      "comment": "After the person took back a permission. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ couldn't tell which permission was meant, so nothing was revoked."
+          }
+        }
+      }
+    },
+    "makeup_plugin_unclear_revoke_target__the_computer": {
+      "comment": "After the person took back a permission. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't tell which permission was meant, so nothing was revoked."
+          }
+        }
+      }
+    },
+    "makeup_saving": {
+      "comment": "On the button while turned-on plugins are being saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving…"
+          }
+        }
+      }
+    },
+    "notices_dismiss": {
+      "comment": "Button that takes a note off the page. It changes nothing else.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss"
+          }
+        }
+      }
+    },
+    "perm_any_fonso": {
+      "comment": "Heading of the permissions that every Fonso may use, or who holds such a permission. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso"
+          }
+        }
+      }
+    },
+    "perm_broad": {
+      "comment": "Red badge beside the title of a permission that allows a lot at once.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Broad access"
+          }
+        }
+      }
+    },
+    "perm_by_itself": {
+      "comment": "Below a permission: it ends without anybody taking it back, such as when the program that has it stops.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends by itself"
+          }
+        }
+      }
+    },
+    "perm_by_itself_or": {
+      "comment": "Below a permission: it ends without anybody taking it back, or after a time, whichever comes first. time: a short span, such as 20m.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends by itself, or expires in %(time)@"
+          }
+        }
+      }
+    },
+    "perm_can_again": {
+      "comment": "Second sentence in the question before a refusal is removed: earlier permissions count again then. holder: a name, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(holder)@ can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_can_again__any_fonso": {
+      "comment": "Second sentence in the question before a refusal is removed: earlier permissions count again then. Use this form when it’s for every Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_can_again__everybody_in": {
+      "comment": "Second sentence on the sheet on which a refusal is taken back: earlier permissions count again then. Use this form for everybody who works in one project; project: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everybody in %(project)@ can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_can_again__installed_module": {
+      "comment": "Second sentence in the question before a refusal is removed: earlier permissions count again then. Use this form for a program from somebody else that the person has added to CortexKit; holder: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(holder)@, a module you installed, can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_can_again__its_holder": {
+      "comment": "Second sentence in the question before a refusal is removed: earlier permissions count again then. Use this form when nobody knows who holds it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its holder can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_can_again__the_flow": {
+      "comment": "Second sentence in the question before a refusal is removed: earlier permissions count again then. Use this form when it’s for a flow, which is a small automatic routine.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flow can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_can_again__the_fonso": {
+      "comment": "Second sentence in the question before a refusal is removed: earlier permissions count again then. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_can_again__the_fonso_with_workers": {
+      "comment": "Second sentence in the question before a refusal is removed: earlier permissions count again then. Use this form for a Fonso whose name isn’t known, with the helpers that it starts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso and its workers can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_can_again__they": {
+      "comment": "Second sentence on the sheet on which a refusal is taken back: earlier permissions count again then. Use this form for several Fonsos or programs; they stand in the lines above.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_can_again__whoever": {
+      "comment": "Second sentence on the sheet on which a refusal is taken back: earlier permissions count again then. Use this form for one holder that has no name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whoever it’s for can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_can_again__with_workers": {
+      "comment": "Second sentence in the question before a refusal is removed: earlier permissions count again then. Use this form with the helpers that it starts, which are called workers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(holder)@ and its workers can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_can_again__you": {
+      "comment": "Second sentence in the question before a refusal is removed: earlier permissions count again then. Use this form when it belongs to the person using the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_can_again__your_fonsos": {
+      "comment": "Second sentence on the sheet on which a refusal is taken back: earlier permissions count again then. Use this form when the refusal was for all Fonsos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Fonsos can then do again what you allowed before, unless another refusal covers it."
+          }
+        }
+      }
+    },
+    "perm_checked_days": {
+      "comment": "At the top of the Permissions page: when the list was read last. count: whole days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Checked 1 day ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Checked %(count)lld days ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_checked_hours": {
+      "comment": "At the top of the Permissions page: when the list was read last. hours: 1 to 23.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked %(hours)lld hr ago"
+          }
+        }
+      }
+    },
+    "perm_checked_minutes": {
+      "comment": "At the top of the Permissions page: when the list was read last. minutes: 1 to 59.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked %(minutes)lld min ago"
+          }
+        }
+      }
+    },
+    "perm_checked_modules": {
+      "comment": "What VoiceOver says about a list: which parts of CortexKit were asked for it. modules: their names with commas between them. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked on %(computer)@: %(modules)@."
+          }
+        }
+      }
+    },
+    "perm_checked_modules__no_computer": {
+      "comment": "What VoiceOver says about a list: which parts of CortexKit were asked for it. modules: their names with commas between them. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked: %(modules)@."
+          }
+        }
+      }
+    },
+    "perm_checked_now": {
+      "comment": "At the top of the Permissions page: when the list was read last.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked just now"
+          }
+        }
+      }
+    },
+    "perm_computer_silent": {
+      "comment": "On the Permissions page, in place of a computer’s list. Grants: the permissions on that computer. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn't answering, so its grants aren't listed here."
+          }
+        }
+      }
+    },
+    "perm_effect_unknown": {
+      "comment": "Line below the title of a row on the Permissions page, when a newer computer sent a kind of rule that this version of the app doesn’t know. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app can't tell what this allows"
+          }
+        }
+      }
+    },
+    "perm_ends_tomorrow": {
+      "comment": "Below a permission that ends by itself tomorrow. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends tomorrow"
+          }
+        }
+      }
+    },
+    "perm_everyone_in": {
+      "comment": "Heading of the permissions for everybody who works in one project. project: its folder’s name, such as website.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyone in %(project)@"
+          }
+        }
+      }
+    },
+    "perm_everywhere_button": {
+      "comment": "On the sheet that asks where a permission is taken back: the button when “On all computers” is chosen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke on all computers"
+          }
+        }
+      }
+    },
+    "perm_everywhere_button_one": {
+      "comment": "On the sheet that asks where a permission is taken back: the button when one computer is chosen. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke on %(computer)@"
+          }
+        }
+      }
+    },
+    "perm_everywhere_choice": {
+      "comment": "On the sheet that asks where a permission is taken back: the first choice.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On all computers"
+          }
+        }
+      }
+    },
+    "perm_everywhere_offline": {
+      "comment": "On the sheet that asks where a permission is taken back: a warning below the choice “On all computers”. The last sentence means: the removal waits for that computer as long as it takes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An offline computer may still have access until it reconnects. The removal never expires."
+          }
+        }
+      }
+    },
+    "perm_everywhere_title": {
+      "comment": "Title of the sheet that asks where a permission is taken back: on all computers or only on one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke this permission?"
+          }
+        }
+      }
+    },
+    "perm_expires_in": {
+      "comment": "Below a permission: when it ends. It begins small, because it can stand after a middle dot. time: a short span, such as 45s, 20m, 3h or 3d.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "expires in %(time)@"
+          }
+        }
+      }
+    },
+    "perm_expiry_flow": {
+      "comment": "Below a permission: when it ends. It begins small, because it can stand after a middle dot. A flow is a small automatic routine; an update of it ends the permission.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "while this flow version is installed"
+          }
+        }
+      }
+    },
+    "perm_expiry_none": {
+      "comment": "Below a permission: when it ends. It begins small, because it can stand after a middle dot. It has no end.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no expiry"
+          }
+        }
+      }
+    },
+    "perm_expiry_over": {
+      "comment": "Below a permission: when it ends. It begins small, because it can stand after a middle dot. Its time has run out.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "expired"
+          }
+        }
+      }
+    },
+    "perm_granted_ago": {
+      "comment": "Below a permission: how long ago it was given. It begins small, because it can stand after a middle dot. time: a short span, such as 45s, 20m, 3h or 3d.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "granted %(time)@ ago"
+          }
+        }
+      }
+    },
+    "perm_granted_before": {
+      "comment": "Below a permission: how long ago it was given. It begins small, because it can stand after a middle dot. The exact day isn’t known. date: such as 3 Dec.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "granted before %(date)@"
+          }
+        }
+      }
+    },
+    "perm_granted_now": {
+      "comment": "Below a permission: how long ago it was given. It begins small, because it can stand after a middle dot. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "granted just now"
+          }
+        }
+      }
+    },
+    "perm_heading_flows": {
+      "comment": "Heading of the permissions that flows hold. A flow is a small automatic routine that wakes a Fonso, such as a reminder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flows"
+          }
+        }
+      }
+    },
+    "perm_heading_fonsos": {
+      "comment": "Heading above the list of Fonsos, each with its permissions. Fonsos are the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsos"
+          }
+        }
+      }
+    },
+    "perm_heading_modules": {
+      "comment": "Heading of the permissions that parts of CortexKit hold themselves. A module is one such part.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modules"
+          }
+        }
+      }
+    },
+    "perm_heading_other": {
+      "comment": "Heading below the Fonsos and projects, above everybody else who has permissions, such as programs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        }
+      }
+    },
+    "perm_heading_yours": {
+      "comment": "Heading of the permissions that belong to the person using the app, not to a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yours"
+          }
+        }
+      }
+    },
+    "perm_hold_stopped": {
+      "comment": "Below a permission that isn’t in force on this computer because a refusal forbids it. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_hold_stopped_by": {
+      "comment": "Below a permission that isn’t in force because a refusal forbids the same thing. A tap leads to that refusal. No full stop. refusal: its text, such as Don’t allow Cedar to send email.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped by “%(refusal)@”"
+          }
+        }
+      }
+    },
+    "perm_hold_unknown": {
+      "comment": "Below a permission that isn’t in force on this computer, for a reason that this version of the app doesn’t know. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doesn't count on %(computer)@. Update Alfonso to see why."
+          }
+        }
+      }
+    },
+    "perm_installed_module": {
+      "comment": "Who holds a permission: a program from somebody else that the person has added to CortexKit. The remark warns that its name is only what it says about itself. name: such as Web Indexer (web-indexer).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@, a module you installed"
+          }
+        }
+      }
+    },
+    "perm_its_holder": {
+      "comment": "Who holds a permission, on a line of its own, when nobody knows who it is. Its: the permission’s.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its holder"
+          }
+        }
+      }
+    },
+    "perm_left": {
+      "comment": "Below a permission that stayed behind when its Fonso moved. Left means that the permission was left there. computer: where the permission is; name: the Fonso; other: the computer to which it moved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left on %(computer)@. %(name)@ now runs on %(other)@."
+          }
+        }
+      }
+    },
+    "perm_lift_title": {
+      "comment": "Title of the sheet on which a refusal is taken back, when it isn’t for a Fonso or nobody knows yet for whom it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow this again?"
+          }
+        }
+      }
+    },
+    "perm_lift_title_all": {
+      "comment": "Title of the sheet on which a refusal for all Fonsos is taken back. A refusal is a lasting “no” to a Fonso; without it, the Fonso may ask for the permission again. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let your Fonsos ask again?"
+          }
+        }
+      }
+    },
+    "perm_lift_title_one": {
+      "comment": "Title of the sheet on which a refusal for one Fonso is taken back. A refusal is a lasting “no” to a Fonso; without it, the Fonso may ask for the permission again. fonso: its name, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let %(fonso)@ ask again?"
+          }
+        }
+      }
+    },
+    "perm_lift_title_some": {
+      "comment": "Title of the sheet on which a refusal for several Fonsos is taken back. A refusal is a lasting “no” to a Fonso; without it, the Fonso may ask for the permission again. count: how many, at least 2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Let %(count)lld Fonso ask again?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Let %(count)lld Fonsos ask again?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_lift_where": {
+      "comment": "First sentence on the sheet on which a refusal is taken back: where it ends. computers: one name or a list, such as Home and Mini.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This “no” goes away on %(computers)@."
+          }
+        }
+      }
+    },
+    "perm_lift_where__everywhere": {
+      "comment": "First sentence on the sheet on which a refusal is taken back: where it ends. computers: one name or a list, such as Home and Mini. Use this form when it ends on every computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This “no” goes away on all your computers."
+          }
+        }
+      }
+    },
+    "perm_load_failed": {
+      "comment": "On the Permissions page, in place of a computer’s list. Reading it failed for an unknown reason. Pull means dragging the page down.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load permissions. Pull to try again."
+          }
+        }
+      }
+    },
+    "perm_mail_account": {
+      "comment": "Line below a rule for sending email. address: the email address of the account that sends.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account: %(address)@"
+          }
+        }
+      }
+    },
+    "perm_mail_connection": {
+      "comment": "Line below a rule for sending email. name: what the person called the connection to Gmail, such as Work mail, or “Unknown connection”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection: %(name)@"
+          }
+        }
+      }
+    },
+    "perm_mail_connection_id": {
+      "comment": "Line below a rule for sending email. Tells two connections with the same name apart. id: a code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection ID: %(id)@"
+          }
+        }
+      }
+    },
+    "perm_mail_connection_unknown": {
+      "comment": "Stands after “Connection:” when the person’s name for the connection to Gmail isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown connection"
+          }
+        }
+      }
+    },
+    "perm_mail_from": {
+      "comment": "Line below a rule for sending email. One of several addresses of the account from which it may be sent. address: an email address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From: %(address)@"
+          }
+        }
+      }
+    },
+    "perm_mail_refusal_text": {
+      "comment": "Last line in the question before a refusal for sending email is removed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removing this refusal may allow sending. Other rules still apply."
+          }
+        }
+      }
+    },
+    "perm_mail_refusal_title": {
+      "comment": "Title of the question before a refusal for sending email is removed. service: Gmail or Apple Mail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this %(service)@ refusal?"
+          }
+        }
+      }
+    },
+    "perm_mail_replies": {
+      "comment": "Line below a rule for sending email. It allows only answers to email that came to this address. address: an email address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only replies to mail sent to %(address)@"
+          }
+        }
+      }
+    },
+    "perm_mail_reply_apple_mail": {
+      "comment": "Title of a permission or refusal: what may be done, and with which service. Apple Mail is a product’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply to email with Apple Mail"
+          }
+        }
+      }
+    },
+    "perm_mail_reply_gmail": {
+      "comment": "Title of a permission or refusal: what may be done, and with which service. Gmail is a product’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply to email with Gmail"
+          }
+        }
+      }
+    },
+    "perm_mail_rule_id": {
+      "comment": "Line below a rule for sending email. id: the code by which support can find the rule.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rule ID: %(id)@"
+          }
+        }
+      }
+    },
+    "perm_mail_rule_text": {
+      "comment": "Last line in the question before a permission for sending email is taken back.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other email rules still apply."
+          }
+        }
+      }
+    },
+    "perm_mail_rule_title": {
+      "comment": "Title of the question before a permission for sending email is taken back. service: Gmail or Apple Mail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke this %(service)@ rule?"
+          }
+        }
+      }
+    },
+    "perm_mail_send_apple_mail": {
+      "comment": "Title of a permission or refusal: what may be done, and with which service. Apple Mail is a product’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send email with Apple Mail"
+          }
+        }
+      }
+    },
+    "perm_mail_send_gmail": {
+      "comment": "Title of a permission or refusal: what may be done, and with which service. Gmail is a product’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send email with Gmail"
+          }
+        }
+      }
+    },
+    "perm_mail_to": {
+      "comment": "Line below a rule for sending email. To whom it may be sent. recipient: an email address, or “Anyone”, or “Anyone at example.com”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To: %(recipient)@"
+          }
+        }
+      }
+    },
+    "perm_mail_to_anyone": {
+      "comment": "Stands after “To:” in a rule for sending email: it may go to every address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anyone"
+          }
+        }
+      }
+    },
+    "perm_mail_to_domain": {
+      "comment": "Stands after “To:” in a rule for sending email: it may go to every address of one company or provider. domain: what stands behind the @, such as example.com.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anyone at %(domain)@"
+          }
+        }
+      }
+    },
+    "perm_mail_unreadable": {
+      "comment": "Line below a rule for sending email. The computer didn’t say from which account and to whom.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sender and recipients unavailable."
+          }
+        }
+      }
+    },
+    "perm_module_incomplete": {
+      "comment": "Below a list: the module itself can’t read some of its own permissions. The last words mean: until they can be read. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some permissions of %(module)@ on %(computer)@ couldn't be read. They don't apply until they can be."
+          }
+        }
+      }
+    },
+    "perm_module_incomplete__no_computer": {
+      "comment": "Below a list: the module itself can’t read some of its own permissions. The last words mean: until they can be read. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some permissions of %(module)@ couldn't be read. They don't apply until they can be."
+          }
+        }
+      }
+    },
+    "perm_module_off": {
+      "comment": "Above rows that are from an earlier read, because the module that holds them is off. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ can't be reached on %(computer)@ right now."
+          }
+        }
+      }
+    },
+    "perm_module_off__no_computer": {
+      "comment": "Above rows that are from an earlier read, because the module that holds them is off. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ can't be reached right now."
+          }
+        }
+      }
+    },
+    "perm_module_unreachable": {
+      "comment": "Below a list: one module didn’t answer, so its rows are missing. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check %(module)@ on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_module_unreachable__no_computer": {
+      "comment": "Below a list: one module didn’t answer, so its rows are missing. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check %(module)@: not reachable"
+          }
+        }
+      }
+    },
+    "perm_module_unread": {
+      "comment": "Below a list: one module answered, but this version of the app can’t read it. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read %(module)@'s answer on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_module_unread__no_computer": {
+      "comment": "Below a list: one module answered, but this version of the app can’t read it. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check %(module)@: its answer couldn't be read"
+          }
+        }
+      }
+    },
+    "perm_module_unsupported": {
+      "comment": "Below a list: one module is too old to say what it has allowed. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ on %(computer)@ doesn't list its permissions yet."
+          }
+        }
+      }
+    },
+    "perm_module_unsupported__no_computer": {
+      "comment": "Below a list: one module is too old to say what it has allowed. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ doesn't list its permissions yet"
+          }
+        }
+      }
+    },
+    "perm_no_lists": {
+      "comment": "In place of the list: every part of CortexKit on the computer is too old to say what it has allowed. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No module on %(computer)@ lists its permissions yet."
+          }
+        }
+      }
+    },
+    "perm_no_lists__the_computer": {
+      "comment": "In place of the list: every part of CortexKit on the computer is too old to say what it has allowed. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No module on the computer lists its permissions yet."
+          }
+        }
+      }
+    },
+    "perm_no_match": {
+      "comment": "In place of the list when a search finds nothing. query: what the person typed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No permissions match “%(query)@”"
+          }
+        }
+      }
+    },
+    "perm_none_held": {
+      "comment": "On the page of one Fonso or program that isn’t allowed anything.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No permissions."
+          }
+        }
+      }
+    },
+    "perm_none_standing": {
+      "comment": "In place of the list when there are none. Standing means lasting, not for one time only. modules: names of the parts of CortexKit that were asked, with “or” before the last one. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No standing permissions from %(modules)@ on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_none_standing__no_computer": {
+      "comment": "In place of the list when there are none. Standing means lasting, not for one time only. modules: names of the parts of CortexKit that were asked, with “or” before the last one. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No standing permissions from %(modules)@."
+          }
+        }
+      }
+    },
+    "perm_not_allowed_on": {
+      "comment": "Below a refusal: where it counts. No full stop. computers: one name or a list, such as Home and Mini.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not allowed on %(computers)@"
+          }
+        }
+      }
+    },
+    "perm_not_since": {
+      "comment": "Below a row that may be out of date, because its computer or module can’t be reached. time: a time of today, such as 18:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not checked since %(time)@"
+          }
+        }
+      }
+    },
+    "perm_not_since_day": {
+      "comment": "Below a row that may be out of date, because its computer or module can’t be reached. day: such as 21 Dec; time: such as 18:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not checked since %(day)@, %(time)@"
+          }
+        }
+      }
+    },
+    "perm_not_viewable": {
+      "comment": "On the Permissions page, in place of a computer’s list. The connection between this phone and the computer doesn’t carry them. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissions can't be viewed on %(computer)@ through this connection."
+          }
+        }
+      }
+    },
+    "perm_off_empty": {
+      "comment": "After the sentence that a module can’t be reached. It: the module. time: a time of today, such as 18:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It had no permissions when it was read at %(time)@."
+          }
+        }
+      }
+    },
+    "perm_off_empty_day": {
+      "comment": "After the sentence that a module can’t be reached. It: the module. day: such as 21 Dec; time: such as 18:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It had no permissions when it was read on %(day)@ at %(time)@."
+          }
+        }
+      }
+    },
+    "perm_off_revoke": {
+      "comment": "Last sentence above rows whose module is off: a permission can be taken back now, and that counts once the module runs again. It: the module.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you revoke now takes effect when it's back."
+          }
+        }
+      }
+    },
+    "perm_off_rows": {
+      "comment": "After the sentence that a module can’t be reached. Its: the module’s. These: the rows below. time: a time of today, such as 18:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These are its permissions as read at %(time)@."
+          }
+        }
+      }
+    },
+    "perm_off_rows_day": {
+      "comment": "After the sentence that a module can’t be reached. Its: the module’s. These: the rows below. day: such as 21 Dec; time: such as 18:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These are its permissions as read on %(day)@ at %(time)@."
+          }
+        }
+      }
+    },
+    "perm_on_all_computers": {
+      "comment": "On the sheet that asks for a signature, below a permission: where it counts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On all your computers"
+          }
+        }
+      }
+    },
+    "perm_only_methods": {
+      "comment": "Line below a permission for a service: only these of its actions. methods: technical names with commas between them, such as messages.list, messages.get.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "only %(methods)@"
+          }
+        }
+      }
+    },
+    "perm_others": {
+      "comment": "Heading of the permissions whose holder is none of the kinds that have a heading of their own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other holders"
+          }
+        }
+      }
+    },
+    "perm_part_history": {
+      "comment": "Second tab at the top of the Permissions page: the requests that were answered so far.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
+          }
+        }
+      }
+    },
+    "perm_part_now": {
+      "comment": "First tab at the top of the Permissions page: what is allowed at this moment. The other tab is History.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed now"
+          }
+        }
+      }
+    },
+    "perm_pending": {
+      "comment": "Below a row: the computer has taken in that this permission ends, but hasn’t carried it out yet. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke pending"
+          }
+        }
+      }
+    },
+    "perm_programs": {
+      "comment": "Heading of the permissions that other programs on the computer hold.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programs"
+          }
+        }
+      }
+    },
+    "perm_project_on": {
+      "comment": "Below the heading of a project’s permissions: its folder and the computer on which it is. project: a path, such as /home/zoe/website. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(project)@ on %(computer)@"
+          }
+        }
+      }
+    },
+    "perm_reading": {
+      "comment": "Below a spinner while the list is read for the first time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading permissions…"
+          }
+        }
+      }
+    },
+    "perm_refusal_removal_pending": {
+      "comment": "Below a refusal whose removal the computer has taken in but not yet carried out.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removal pending. The refusal may still apply."
+          }
+        }
+      }
+    },
+    "perm_refusal_remove_on": {
+      "comment": "First sentence in the question before a refusal is removed. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this refusal on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_refusal_remove_title": {
+      "comment": "Title of the question before a refusal is removed. A refusal is a lasting “no”; without it the action may be allowed again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this refusal?"
+          }
+        }
+      }
+    },
+    "perm_refused": {
+      "comment": "Line below the title of a row on the Permissions page that is a refusal, not a permission.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not allowed"
+          }
+        }
+      }
+    },
+    "perm_removal_pending": {
+      "comment": "Below a permission whose removal the computer has taken in but not yet carried out.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removal pending. Access may still be allowed."
+          }
+        }
+      }
+    },
+    "perm_removal_unknown": {
+      "comment": "Below a permission that was removed: the computer’s report about it can’t be read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removal status unavailable."
+          }
+        }
+      }
+    },
+    "perm_remove": {
+      "comment": "Button that removes a refusal, on the row and in the question. The opposite, taking back a permission, is the button Revoke.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "perm_remove_not_verified": {
+      "comment": "After the person wanted to remove a refusal, but the check with Face ID or a passcode was cancelled or failed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not removed. Verifying it’s you didn’t complete."
+          }
+        }
+      }
+    },
+    "perm_removed_all": {
+      "comment": "Below a permission that was removed. After it stand the computers, one on each line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed on all computers."
+          }
+        }
+      }
+    },
+    "perm_removed_failed": {
+      "comment": "Below a permission that was removed. Other computers didn’t confirm that it’s gone there; they stand below this line, each with its state. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed on %(computer)@. Its removal elsewhere couldn’t be confirmed. Remove it on any computer below where it’s still active."
+          }
+        }
+      }
+    },
+    "perm_removed_from": {
+      "comment": "Below a permission that was removed. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_removed_on": {
+      "comment": "Below a permission that was removed: the computers that have confirmed it. No full stop. computers: one name or a list, such as Home and Mini.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed on %(computers)@"
+          }
+        }
+      }
+    },
+    "perm_revoke_action": {
+      "comment": "Button that takes back a permission, on the row and in the question. A verb.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke"
+          }
+        }
+      }
+    },
+    "perm_revoke_changed": {
+      "comment": "After the person took back a permission. It’s different from what the person saw, so it stays.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This changed in the meantime, so nothing was revoked."
+          }
+        }
+      }
+    },
+    "perm_revoke_failed_not_allowed": {
+      "comment": "After the person took back a permission. The reason in brackets: the connection between this phone and the computer may only read. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't revoke on %(computer)@ (this connection isn't allowed to change permissions)."
+          }
+        }
+      }
+    },
+    "perm_revoke_failed_not_allowed__no_computer": {
+      "comment": "After the person took back a permission. The reason in brackets: the connection between this phone and the computer may only read. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't revoke (this connection isn't allowed to change permissions)"
+          }
+        }
+      }
+    },
+    "perm_revoke_failed_not_provider": {
+      "comment": "After the person took back a permission. The reason in brackets: the part of CortexKit that held the permission doesn’t do that any more. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't revoke on %(computer)@ (that module no longer manages permissions)."
+          }
+        }
+      }
+    },
+    "perm_revoke_failed_not_provider__no_computer": {
+      "comment": "After the person took back a permission. The reason in brackets: the part of CortexKit that held the permission doesn’t do that any more. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't revoke (that module no longer manages permissions)"
+          }
+        }
+      }
+    },
+    "perm_revoke_failed_refused": {
+      "comment": "After the person took back a permission. The reason in brackets: the part of CortexKit that holds the permission said no. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't revoke on %(computer)@ (the module refused the request)."
+          }
+        }
+      }
+    },
+    "perm_revoke_failed_refused__no_computer": {
+      "comment": "After the person took back a permission. The reason in brackets: the part of CortexKit that holds the permission said no. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't revoke (the module refused the request)"
+          }
+        }
+      }
+    },
+    "perm_revoke_not_sent": {
+      "comment": "After the person took back a permission. The request never left the phone. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach %(computer)@, so nothing was revoked. Try again."
+          }
+        }
+      }
+    },
+    "perm_revoke_not_sent__the_computer": {
+      "comment": "After the person took back a permission. The request never left the phone. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach the computer, so nothing was revoked. Try again."
+          }
+        }
+      }
+    },
+    "perm_revoke_on": {
+      "comment": "First sentence in the question before a permission is taken back. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_revoke_pending_on": {
+      "comment": "After the person took back a permission. The computer has taken it in but hasn’t carried it out. The next sentence says when that happens. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke pending on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_revoke_pending_on__no_computer": {
+      "comment": "After the person took back a permission. The computer has taken it in but hasn’t carried it out. The next sentence says when that happens. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke pending."
+          }
+        }
+      }
+    },
+    "perm_revoke_pending_when": {
+      "comment": "After the sentence that taking back a permission is pending. It: the change, first; the module, at the end. module: the name of a part of CortexKit, such as Service Connections.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ applies it as soon as it can."
+          }
+        }
+      }
+    },
+    "perm_revoke_pending_when__the_module": {
+      "comment": "After the sentence that taking back a permission is pending. It: the change, first; the module, at the end. module: the name of a part of CortexKit, such as Service Connections. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The module applies it as soon as it can."
+          }
+        }
+      }
+    },
+    "perm_revoke_stopping": {
+      "comment": "After the person took back a permission. It worked, and whatever was using it is being stopped. It: the permission. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoked on %(computer)@. Stopping work that was using it."
+          }
+        }
+      }
+    },
+    "perm_revoke_stopping__no_computer": {
+      "comment": "After the person took back a permission. It worked, and whatever was using it is being stopped. It: the permission. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoked. Stopping work that was using it."
+          }
+        }
+      }
+    },
+    "perm_revoke_title": {
+      "comment": "Title of the question before a permission is taken back. permission: its title as the computer sends it, such as Send email.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke %(permission)@?"
+          }
+        }
+      }
+    },
+    "perm_revoke_unconfirmed": {
+      "comment": "After the person took back a permission. Nobody knows yet whether it worked, and the app reads the list again. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't confirm the revoke on %(computer)@. Checking again."
+          }
+        }
+      }
+    },
+    "perm_revoke_unconfirmed__no_computer": {
+      "comment": "After the person took back a permission. Nobody knows yet whether it worked, and the app reads the list again. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't confirm the revoke. Checking again."
+          }
+        }
+      }
+    },
+    "perm_revoking": {
+      "comment": "Below a row while its permission is being taken back.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoking…"
+          }
+        }
+      }
+    },
+    "perm_rows_unread": {
+      "comment": "Below a list: some rows are missing, because this version of the app can’t read them. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read some of %(module)@'s permissions on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_rows_unread__no_computer": {
+      "comment": "Below a list: some rows are missing, because this version of the app can’t read them. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read some of %(module)@'s permissions"
+          }
+        }
+      }
+    },
+    "perm_rule_changed": {
+      "comment": "After the person pressed the button to remove a rule that is different by now, so nothing was removed. A rule is a lasting permission or refusal for a connected service, such as Gmail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This rule changed. Review it again."
+          }
+        }
+      }
+    },
+    "perm_rule_checking": {
+      "comment": "Below a rule after its removal was sent and before the computer has confirmed it. A rule is a lasting permission or refusal for a connected service, such as Gmail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking whether the rule was removed…"
+          }
+        }
+      }
+    },
+    "perm_rule_refusal_remove_text": {
+      "comment": "In the question before a refusing rule is removed: what may happen then. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removing this refusal on %(computer)@ may allow this action. Other settings and rules will apply."
+          }
+        }
+      }
+    },
+    "perm_rule_revoke_text": {
+      "comment": "In the question before an allowing rule is taken back: what happens then. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke this rule on %(computer)@. Other settings and rules will apply."
+          }
+        }
+      }
+    },
+    "perm_rule_unconfirmed": {
+      "comment": "Below a rule when nobody knows whether its removal went through. A rule is a lasting permission or refusal for a connected service, such as Gmail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t confirm the removal."
+          }
+        }
+      }
+    },
+    "perm_rule_unverifiable": {
+      "comment": "Below a rule that has no button to remove it, because this version of the app can’t read all of it. A rule is a lasting permission or refusal for a connected service, such as Gmail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't verify this rule for removal."
+          }
+        }
+      }
+    },
+    "perm_saved_incomplete": {
+      "comment": "Below a list that was kept on the phone from an earlier read: some rows of one module aren’t kept there on purpose. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved list doesn't include all permissions for %(module)@ on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_saved_incomplete__no_computer": {
+      "comment": "Below a list that was kept on the phone from an earlier read: some rows of one module aren’t kept there on purpose. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved list doesn't include all permissions for %(module)@."
+          }
+        }
+      }
+    },
+    "perm_search": {
+      "comment": "Placeholder in the search field on the Permissions page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search permissions"
+          }
+        }
+      }
+    },
+    "perm_service_unreachable": {
+      "comment": "After the person took back a permission. Nothing was taken back, because a program on the computer didn’t answer. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach the permissions service on %(computer)@. Try again."
+          }
+        }
+      }
+    },
+    "perm_service_unreachable__no_computer": {
+      "comment": "After the person took back a permission. Nothing was taken back, because a program on the computer didn’t answer. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach the permissions service. Try again."
+          }
+        }
+      }
+    },
+    "perm_service_unreachable_pull": {
+      "comment": "On the Permissions page, in place of a computer’s list. The permissions service is a program on the computer. Pull means dragging the page down. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach the permissions service on %(computer)@. Pull to try again."
+          }
+        }
+      }
+    },
+    "perm_service_unreachable_pull__no_computer": {
+      "comment": "On the Permissions page, in place of a computer’s list. The permissions service is a program on the computer. Pull means dragging the page down. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach the permissions service. Pull to try again."
+          }
+        }
+      }
+    },
+    "perm_sign_button_confirm": {
+      "comment": "Button that confirms the permissions on the sheet. The phone then checks with Face ID, Touch ID or its passcode that it’s the person. check: Face ID or Touch ID.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm with %(check)@"
+          }
+        }
+      }
+    },
+    "perm_sign_button_confirm__passcode": {
+      "comment": "Button that confirms the permissions on the sheet. The phone then checks with Face ID, Touch ID or its passcode that it’s the person. check: Face ID or Touch ID. Use this form when the phone asks for its passcode instead.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm with your passcode"
+          }
+        }
+      }
+    },
+    "perm_sign_button_lift": {
+      "comment": "Button that takes back the refusals on the sheet. The phone then checks with Face ID, Touch ID or its passcode that it’s the person. check: Face ID or Touch ID.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow again with %(check)@"
+          }
+        }
+      }
+    },
+    "perm_sign_button_lift__passcode": {
+      "comment": "Button that takes back the refusals on the sheet. The phone then checks with Face ID, Touch ID or its passcode that it’s the person. check: Face ID or Touch ID. Use this form when the phone asks for its passcode instead.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow again with your passcode"
+          }
+        }
+      }
+    },
+    "perm_sign_button_turn_on": {
+      "comment": "Button that turns on the plugins on the sheet. The phone then checks with Face ID, Touch ID or its passcode that it’s the person. check: Face ID or Touch ID.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow with %(check)@"
+          }
+        }
+      }
+    },
+    "perm_sign_button_turn_on__passcode": {
+      "comment": "Button that turns on the plugins on the sheet. The phone then checks with Face ID, Touch ID or its passcode that it’s the person. check: Face ID or Touch ID. Use this form when the phone asks for its passcode instead.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow with your passcode"
+          }
+        }
+      }
+    },
+    "perm_sign_changed": {
+      "comment": "On the sheet: the permission is no longer what the person pressed on, so nothing was done.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This changed in the meantime."
+          }
+        }
+      }
+    },
+    "perm_sign_confirm_action": {
+      "comment": "Button on a permission that doesn’t count yet. A permission that counts on several computers must be confirmed on this phone, with Face ID or a passcode. The three dots mean that a sheet follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm…"
+          }
+        }
+      }
+    },
+    "perm_sign_confirm_all": {
+      "comment": "Button that confirms all waiting permissions together. count: how many, at least 2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm all %(count)lld"
+          }
+        }
+      }
+    },
+    "perm_sign_confirm_reason": {
+      "comment": "On the sheet, why the person is asked. computer: a name, such as Studio. count: how many permissions are confirmed; it isn’t shown, only chooses between “it counts” and “they count”. check: Face ID or Touch ID.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ asks for %(check)@ before %#@count@ there."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "it counts"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "they count"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_sign_confirm_reason__passcode": {
+      "comment": "On the sheet, why the person is asked. computer: a name, such as Studio. count: how many permissions are confirmed; it isn’t shown, only chooses between “it counts” and “they count”. Use this form when the phone asks for its passcode instead.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ asks for your passcode before %#@count@ there."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "it counts"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "they count"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_sign_confirm_some": {
+      "comment": "Button that confirms permissions together, when not all fit into one go. taken: how many are confirmed now, such as 32; count: how many wait, such as 40.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm %(taken)lld of %(count)lld"
+          }
+        }
+      }
+    },
+    "perm_sign_confirm_title": {
+      "comment": "Title of the sheet on which permissions are confirmed. A permission that counts on several computers must be confirmed on this phone, with Face ID or a passcode. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Confirm this permission?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Confirm these %(count)lld permissions?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_sign_confirming": {
+      "comment": "On the button while confirmed permissions are being sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirming…"
+          }
+        }
+      }
+    },
+    "perm_sign_key_changed": {
+      "comment": "Red line on the sheet. The approval key is a secret on this phone with which it signs what the person allows. request: a whole sentence, “Please confirm it again.” or “Please allow it again.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone's approval key has changed, so nothing was sent. %(request)@"
+          }
+        }
+      }
+    },
+    "perm_sign_key_changed_allow": {
+      "comment": "Red line on the sheet. After a second try. The approval key is a secret on this phone with which it signs what the person allows. This and it: the signed permission. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone's approval key has changed. %(computer)@ may already have this. If it still waits in a moment, please allow it again."
+          }
+        }
+      }
+    },
+    "perm_sign_key_changed_confirm": {
+      "comment": "Red line on the sheet. After a second try. The approval key is a secret on this phone with which it signs what the person allows. This and it: the signed permission. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone's approval key has changed. %(computer)@ may already have this. If it still waits in a moment, please confirm it again."
+          }
+        }
+      }
+    },
+    "perm_sign_key_failed": {
+      "comment": "Reason why nothing was confirmed. The approval key is a secret on this phone with which it signs what the person allows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone couldn't use its approval key."
+          }
+        }
+      }
+    },
+    "perm_sign_left": {
+      "comment": "On the sheet that confirms permissions, when not all fit into one go. count: how many still wait afterwards.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 is left after this."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld are left after this."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_sign_lift_action": {
+      "comment": "Button on a refusal: takes the “no” back. The three dots mean that a sheet follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow again…"
+          }
+        }
+      }
+    },
+    "perm_sign_lift_sent": {
+      "comment": "In place of the button after a refusal was taken back, until the computers’ lists say so, too.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent. Waiting for the computers to apply it."
+          }
+        }
+      }
+    },
+    "perm_sign_lifting": {
+      "comment": "On the button while refusals are being taken back.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowing again…"
+          }
+        }
+      }
+    },
+    "perm_sign_module_gone": {
+      "comment": "Red line on the sheet. That part of CortexKit has stopped keeping permissions, so nothing can be changed there. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ on %(computer)@ no longer manages permissions."
+          }
+        }
+      }
+    },
+    "perm_sign_module_silent": {
+      "comment": "Red line on the sheet. module: the name of a part of CortexKit, such as Service Connections. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ on %(computer)@ doesn't answer."
+          }
+        }
+      }
+    },
+    "perm_sign_needed": {
+      "comment": "Below a permission that doesn’t count on this computer yet. No full stop. A permission that counts on several computers must be confirmed on this phone, with Face ID or a passcode. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs your confirmation on %(computer)@"
+          }
+        }
+      }
+    },
+    "perm_sign_needed_count": {
+      "comment": "Above the list of permissions, beside a button that confirms them. count: permissions, at least 2. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld needs your confirmation on %(computer)@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld need your confirmation on %(computer)@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_sign_not_confirmed": {
+      "comment": "Red line on the sheet that confirms permissions. why: a whole sentence with its full stop that gives the reason, such as “This phone couldn’t use its approval key.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not confirmed. %(why)@"
+          }
+        }
+      }
+    },
+    "perm_sign_not_lifted": {
+      "comment": "Red line on the sheet that takes refusals back: the “no” is still there. why: a whole sentence with its full stop that gives the reason, such as “This phone couldn’t use its approval key.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not allowed again. %(why)@"
+          }
+        }
+      }
+    },
+    "perm_sign_not_reached": {
+      "comment": "Red line on the sheet. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_sign_not_sent": {
+      "comment": "Red line on the sheet. The signed permission never left the phone. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach %(computer)@, so nothing was sent."
+          }
+        }
+      }
+    },
+    "perm_sign_one_by_one": {
+      "comment": "On the sheet that confirms several permissions: they’re too many or too long for one go.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These can't be confirmed together. Confirm them one by one."
+          }
+        }
+      }
+    },
+    "perm_sign_please_allow": {
+      "comment": "After a sentence that says why something allowed was not sent. It: what the person allowed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please allow it again."
+          }
+        }
+      }
+    },
+    "perm_sign_please_confirm": {
+      "comment": "After a sentence that says why a confirmed permission was not sent. It: the permission.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please confirm it again."
+          }
+        }
+      }
+    },
+    "perm_sign_reading": {
+      "comment": "Beside a spinner on the sheet while the permissions are being read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading…"
+          }
+        }
+      }
+    },
+    "perm_sign_refused": {
+      "comment": "Red line on the sheet. It: the signed permission. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ refused it, so nothing changed."
+          }
+        }
+      }
+    },
+    "perm_sign_refused_again": {
+      "comment": "Red line on the sheet. After a second try. In the second sentence, the first It is the computer, the second it is the signed permission. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ refused it this time. It may already have it from an earlier try."
+          }
+        }
+      }
+    },
+    "perm_sign_sent": {
+      "comment": "In place of the button after a permission was confirmed, until the computer’s list says so, too. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmed. Waiting for %(computer)@ to apply it."
+          }
+        }
+      }
+    },
+    "perm_sign_some_changed": {
+      "comment": "Red line on the sheet that confirms several permissions: some were left out because they’re different by now. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 changed in the meantime and isn't part of this."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld changed in the meantime and aren't part of this."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_sign_together_confirm": {
+      "comment": "On the sheet that confirms permissions: they can’t be confirmed one by one. count: how many, at least 2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These %(count)lld belong together, so you confirm all of them."
+          }
+        }
+      }
+    },
+    "perm_sign_together_lift": {
+      "comment": "On the sheet that takes refusals back: they can’t be taken back one by one. count: how many, at least 2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These %(count)lld belong together, so all of them go away."
+          }
+        }
+      }
+    },
+    "perm_sign_too_late": {
+      "comment": "Red line on the sheet. What the person signed counts only for some days, and they’re over. request: a whole sentence, “Please confirm it again.” or “Please allow it again.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's too late to send this, so nothing was sent. %(request)@"
+          }
+        }
+      }
+    },
+    "perm_sign_too_late_again": {
+      "comment": "Red line on the sheet. What the person signed counts only for some days, and they’re over. It was sent once, but no answer came. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's too late to send this again. %(computer)@ may already have it."
+          }
+        }
+      }
+    },
+    "perm_sign_unreadable": {
+      "comment": "On the sheet or a row: this version of the app doesn’t understand every part of a permission, so it lets nobody confirm it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This can't be read whole. Update Alfonso."
+          }
+        }
+      }
+    },
+    "perm_sign_unsure": {
+      "comment": "Red line on the sheet. It was sent, but no answer came. It: the signed permission. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't confirm that %(computer)@ has it."
+          }
+        }
+      }
+    },
+    "perm_state_active": {
+      "comment": "State of a permission on one computer, after its name and a colon: “Studio: Active”. It’s in force there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        }
+      }
+    },
+    "perm_state_expired": {
+      "comment": "State of a permission on one computer, after its name and a colon: “Studio: Expired”. Its time has run out there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expired"
+          }
+        }
+      }
+    },
+    "perm_state_not_confirmed": {
+      "comment": "State of a permission on one computer, after its name and a colon: “Studio: Not confirmed”. The computer hasn’t said whether the change was carried out.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not confirmed"
+          }
+        }
+      }
+    },
+    "perm_state_removed": {
+      "comment": "State of a permission on one computer, after its name and a colon: “Studio: Removed”. It’s gone there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed"
+          }
+        }
+      }
+    },
+    "perm_state_replaced": {
+      "comment": "State of a permission on one computer, after its name and a colon: “Studio: Replaced”. A newer permission took its place there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replaced"
+          }
+        }
+      }
+    },
+    "perm_state_sent": {
+      "comment": "State of a permission on one computer, after its name and a colon: “Studio: Pending”. The change was sent there but hasn’t been carried out.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pending"
+          }
+        }
+      }
+    },
+    "perm_state_unknown": {
+      "comment": "State of a permission on one computer, after its name and a colon: “Studio: Status unavailable”. The computer sent a state that this version of the app doesn’t know.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status unavailable"
+          }
+        }
+      }
+    },
+    "perm_state_waiting": {
+      "comment": "State of a permission on one computer, after its name and a colon: “Studio: Queued”. The change waits until it can be sent there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queued"
+          }
+        }
+      }
+    },
+    "perm_stays": {
+      "comment": "Below the choice of one computer: where the permission stays. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ keeps this permission."
+          }
+        }
+      }
+    },
+    "perm_stays_others": {
+      "comment": "Below the choice of one computer: where the permission stays. computer: a name, such as Studio. count: how many computers there are besides it, at least 3.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(computer)@ and %(count)lld other keep this permission."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(computer)@ and %(count)lld others keep this permission."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_stays_several": {
+      "comment": "Below the choice of one computer: where the permission stays. computers: two or three names, such as Home and Mini.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computers)@ keep this permission."
+          }
+        }
+      }
+    },
+    "perm_the_flow": {
+      "comment": "Who holds a permission, on a line of its own: a flow, which is a small automatic routine that wakes a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flow"
+          }
+        }
+      }
+    },
+    "perm_title": {
+      "comment": "Title of the page with everything that is allowed to Fonsos and programs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissions"
+          }
+        }
+      }
+    },
+    "perm_turn_on": {
+      "comment": "Title of the sheet on which plugins are turned on. A plugin gives Fonsos access to a service. count: how many plugins; it isn’t shown, only chooses between “this” and “these”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Turn this on?"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Turn these on?"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_turn_on_for": {
+      "comment": "Title of the sheet on which plugins are turned on. A plugin gives Fonsos access to a service. count: how many plugins; it isn’t shown, only chooses between “this” and “these”. fonso: the name of the Fonso that gets the access, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@ for %(fonso)@?"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Turn this on"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Turn these on"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_unconfirmed": {
+      "comment": "Below a permission that was removed: computers that haven’t said that it’s gone there. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ hasn't confirmed the removal. It may still have access."
+          }
+        }
+      }
+    },
+    "perm_unconfirmed_others": {
+      "comment": "Below a permission that was removed: computers that haven’t said that it’s gone there. computer: a name, such as Studio. count: how many computers there are besides it, at least 3.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(computer)@ and %(count)lld other haven't confirmed the removal. They may still have access."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(computer)@ and %(count)lld others haven't confirmed the removal. They may still have access."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_unconfirmed_several": {
+      "comment": "Below a permission that was removed: computers that haven’t said that it’s gone there. computers: two or three names, such as Home and Mini.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computers)@ haven't confirmed the removal. They may still have access."
+          }
+        }
+      }
+    },
+    "perm_unknown_fonso": {
+      "comment": "Stands for a Fonso whose name the phone doesn’t know: a heading, or the chosen value of a filter. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown Fonso"
+          }
+        }
+      }
+    },
+    "perm_unnamed_computer": {
+      "comment": "Stands for the name of a computer that didn’t send a usable one, in a list of computers and their states: “Computer: Removed”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer"
+          }
+        }
+      }
+    },
+    "perm_until_worker": {
+      "comment": "Below a permission: it ends together with the worker, a helper that a Fonso starts for one task.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Until this worker ends"
+          }
+        }
+      }
+    },
+    "perm_until_worker_or": {
+      "comment": "Below a permission: it ends with the worker, a helper that a Fonso starts for one task, or after a time, whichever comes first. time: a short span, such as 20m.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Until this worker ends, or expires in %(time)@"
+          }
+        }
+      }
+    },
+    "perm_view_not_allowed": {
+      "comment": "On the Permissions page, in place of a computer’s list. Connection: the one between this phone and the computer. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This connection isn't allowed to view permissions on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_view_not_allowed__no_computer": {
+      "comment": "On the Permissions page, in place of a computer’s list. Connection: the one between this phone and the computer. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This connection isn't allowed to view permissions."
+          }
+        }
+      }
+    },
+    "perm_went_back": {
+      "comment": "Note at the top of the Permissions page after a computer was put back to an older backup. computer: a name, such as Studio. day: the backup’s day, such as 20 December.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The permissions on %(computer)@ were restored from %(day)@. Some that you removed since then may be back."
+          }
+        }
+      }
+    },
+    "perm_went_back_not_dismissed": {
+      "comment": "Below a note, after its button Dismiss failed. This: the note.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This couldn’t be dismissed. Try again."
+          }
+        }
+      }
+    },
+    "perm_will_ask_again": {
+      "comment": "Second sentence in the question before a permission is taken back: this one needs a new permission then. holder: a name, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(holder)@ will have to ask again."
+          }
+        }
+      }
+    },
+    "perm_will_ask_again__any_fonso": {
+      "comment": "Second sentence in the question before a permission is taken back: this one needs a new permission then. Use this form when it’s for every Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso will have to ask again."
+          }
+        }
+      }
+    },
+    "perm_will_ask_again__installed_module": {
+      "comment": "Second sentence in the question before a permission is taken back: this one needs a new permission then. Use this form for a program from somebody else that the person has added to CortexKit; holder: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(holder)@, a module you installed, will have to ask again."
+          }
+        }
+      }
+    },
+    "perm_will_ask_again__its_holder": {
+      "comment": "Second sentence in the question before a permission is taken back: this one needs a new permission then. Use this form when nobody knows who holds it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its holder will have to ask again."
+          }
+        }
+      }
+    },
+    "perm_will_ask_again__the_flow": {
+      "comment": "Second sentence in the question before a permission is taken back: this one needs a new permission then. Use this form when it’s for a flow, which is a small automatic routine.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flow will have to ask again."
+          }
+        }
+      }
+    },
+    "perm_will_ask_again__the_fonso": {
+      "comment": "Second sentence in the question before a permission is taken back: this one needs a new permission then. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso will have to ask again."
+          }
+        }
+      }
+    },
+    "perm_will_ask_again__the_fonso_with_workers": {
+      "comment": "Second sentence in the question before a permission is taken back: this one needs a new permission then. Use this form for a Fonso whose name isn’t known, with the helpers that it starts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso and its workers will have to ask again."
+          }
+        }
+      }
+    },
+    "perm_will_ask_again__with_workers": {
+      "comment": "Second sentence in the question before a permission is taken back: this one needs a new permission then. Use this form with the helpers that it starts, which are called workers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(holder)@ and its workers will have to ask again."
+          }
+        }
+      }
+    },
+    "perm_will_ask_again__you": {
+      "comment": "Second sentence in the question before a permission is taken back: this one needs a new permission then. Use this form when it belongs to the person using the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You will have to ask again."
+          }
+        }
+      }
+    },
+    "perm_workers_access": {
+      "comment": "Heading, and the title of a page, with the permissions that a Fonso’s workers hold themselves. A worker is a helper that a Fonso starts for one task.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workers' access"
+          }
+        }
+      }
+    },
+    "perm_you": {
+      "comment": "Who holds a permission, on a line of its own: the person using the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
+          }
+        }
+      }
+    },
+    "secrets_old": {
+      "comment": "Above a list that couldn’t be read again and so may be out of date.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't refresh. Showing the last list."
+          }
+        }
+      }
+    },
+    "sign_in_only_on": {
+      "comment": "On the sheet that asks where a permission is taken back: the choice of one computer. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only on %(computer)@"
+          }
+        }
+      }
+    },
+    "the_fonso_first": {
+      "comment": "Who holds a permission, on a line of its own, when the Fonso’s name isn’t known. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button that repeats what just failed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "verify_close": {
+      "comment": "Button that closes the sheet when nothing more can be done on it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

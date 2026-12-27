@@ -37,14 +37,14 @@ final class CatalogProjectPage: MenuScrollPage {
     }
 
     required init?(coder: NSCoder) { nil }
-    private static let reading = "Reading…"
+    private static let reading = String(localized: .Catalog.projectReadingFacts)
     override var sides: CGFloat { 20 }
     override var topPadding: CGFloat { 8 }
     override var bottomPadding: CGFloat { 24 }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setBar(route.name ?? "Project")
+        setBar(route.name ?? String(localized: .Catalog.programsProject))
         scroll.rowGap = 20
         model.start(on: route.computerKey)
     }
@@ -88,20 +88,20 @@ final class CatalogProjectPage: MenuScrollPage {
         let folders = FolderApprovalLayout(width: width, category: category)
         let computer = computerName()
         if let computer { boxes.append(folders.computer(computer)) }
-        boxes.append(folderSection(folders, computer: computer ?? "Computer"))
+        boxes.append(folderSection(folders, computer: computer ?? String(localized: .Catalog.projectComputer)))
         var facts: [MenuBox] = []
         let displayed = model.displayID
         let kindChoices = model.kindChoices
         let packChoices = model.packChoices
         if let kind = model.kindLine {
             if kindChoices != nil {
-                let row = changeRow(layout) { layout.row("Kind", detail: kind, trailing: $0) }
-                facts.append(row.action("Change kind", value: kind, enabled: !model.isBusy) { [weak self] in self?.openKinds() })
+                let row = changeRow(layout) { layout.row(String(localized: .Catalog.projectKind), detail: kind, trailing: $0) }
+                facts.append(row.action(String(localized: .Catalog.projectChangeKind), value: kind, enabled: !model.isBusy) { [weak self] in self?.openKinds() })
             } else {
-                facts.append(layout.row("Kind", detail: kind))
+                facts.append(layout.row(String(localized: .Catalog.projectKind), detail: kind))
             }
         } else if model.isReadingFacts {
-            facts.append(layout.row("Kind", detail: Self.reading))
+            facts.append(layout.row(String(localized: .Catalog.projectKind), detail: Self.reading))
         }
         if let pack = model.packLine {
             let status = pack.status?.label(on: computer)
@@ -109,17 +109,17 @@ final class CatalogProjectPage: MenuScrollPage {
                 let row = changeRow(layout) { link in
                     layout.row(trailing: link) { packRow(pack, status: status, layout: layout, width: $0) }
                 }
-                facts.append(row.action("Change memory pack", value: pack.name ?? status, enabled: !model.isBusy) {
+                facts.append(row.action(String(localized: .Catalog.projectChangePack), value: pack.name ?? status, enabled: !model.isBusy) {
                     [weak self] in self?.openPacks()
                 })
             } else {
                 facts.append(packRow(pack, status: status, layout: layout, width: layout.inside))
             }
         } else if model.isReadingFacts {
-            facts.append(layout.row("Memory pack", detail: Self.reading))
+            facts.append(layout.row(String(localized: .Catalog.projectPack), detail: Self.reading))
         }
         if let back = model.backTo {
-            let title = "Back to \(back.target == CatalogProjectAction.PackTarget.followDefault ? "the kind’s default" : back.title)…"
+            let title = String(localized: .Catalog.projectReturnTo(pack: back.target == CatalogProjectAction.PackTarget.followDefault ? nil : back.title))
             facts.append(layout.words(title, width: layout.inside, color: PaperPalette.info).action(title) { [weak self] in
                 guard let self else { return }
                 model.returnToFormer(displayed: displayed)
@@ -127,12 +127,12 @@ final class CatalogProjectPage: MenuScrollPage {
             })
         }
         if model.sheetHidden, let step = model.step {
-            let status = if case .sending = step { "Waiting for the computer to check a change." }
-                else { "The last change needs attention." }
-            let row = layout.row(trailing: layout.words("Show", width: layout.inside / 3, color: PaperPalette.info)) {
+            let status = if case .sending = step { String(localized: .Catalog.projectStatusChecking) }
+                else { String(localized: .Catalog.projectStatusEnded) }
+            let row = layout.row(trailing: layout.words(String(localized: .Catalog.projectShow), width: layout.inside / 3, color: PaperPalette.info)) {
                 layout.words(status, width: $0)
             }
-            facts.append(row.action(status, value: "Show") { [weak self] in
+            facts.append(row.action(status, value: String(localized: .Catalog.projectShow)) { [weak self] in
                 self?.model.showSheet()
                 self?.presentSheet()
             })
@@ -141,12 +141,12 @@ final class CatalogProjectPage: MenuScrollPage {
             var column = [layout.group(facts)]
             // Without a control the page stays read-only and says where changes are made.
             if kindChoices == nil && packChoices == nil && !model.isReadingFacts {
-                column.append(layout.note("Change the kind or memory pack in Alfonso on a computer."))
+                column.append(layout.note(String(localized: .Catalog.projectOnlyThere)))
             }
             boxes.append(.column(column, gap: 6, width: width))
         }
         if !route.members.isEmpty {
-            boxes.append(layout.section("Fonsos", route.members.map { member in
+            boxes.append(layout.section(String(localized: .Catalog.projectFonsos), route.members.map { member in
                 let id = member.id
                 let leading = id.map { layout.creature(creature($0), side: 24) }
                 let row = layout.row(member.name, detail: member.detail, leading: leading,
@@ -165,12 +165,12 @@ final class CatalogProjectPage: MenuScrollPage {
         // where its state appears, so nothing below it moves.
         let isReading = currentRows == nil && approvals.map { $0.state == .idle || $0.state == .reading } == true
         let presentation = approvals.map { FolderApprovalLayout.Presentation(model: $0, rows: currentRows ?? []) }
-        var boxes = [layout.heading("Folders")]
+        var boxes = [layout.heading(String(localized: .Catalog.projectFolders))]
         if let currentRows, let presentation {
             if !currentRows.isEmpty {
                 boxes.append(layout.group(presentation.entries(currentRows), computer: computer, placement: .belowPath))
             } else {
-                boxes.append(layout.message("No folders for this project."))
+                boxes.append(layout.message(String(localized: .Catalog.projectNoFolders)))
             }
         } else if !route.roots.isEmpty {
             let entries = route.roots.map { root in
@@ -193,10 +193,10 @@ final class CatalogProjectPage: MenuScrollPage {
         if let notice = approvals?.notice { boxes.append(layout.message(notice.message)) }
         switch approvals?.state {
         case .idle, .reading:
-            if isReading, route.roots.isEmpty { boxes.append(layout.message("Reading folders…")) }
+            if isReading, route.roots.isEmpty { boxes.append(layout.message(String(localized: .Catalog.projectReadingFolders))) }
         case .unreadable, .loaded:
             if currentRows == nil {
-                boxes.append(layout.message(FolderApprovalModel.unreadableMessage, action: "Try again") { [weak model] in
+                boxes.append(layout.message(FolderApprovalModel.unreadableMessage, action: String(localized: .Catalog.tryAgain)) { [weak model] in
                     model?.readFolders()
                 })
             }
@@ -208,8 +208,8 @@ final class CatalogProjectPage: MenuScrollPage {
     private func changeRow(_ layout: HiringLayout, row: (MenuBox?) -> MenuBox) -> MenuBox {
         // Keep both rows aligned. At large text sizes a fixed trailing
         // column can split even “Change…” across lines.
-        let link = layout.words("Change…", width: layout.inside, color: PaperPalette.info)
-        let heading = layout.words("Memory pack", width: layout.inside, weight: .semibold)
+        let link = layout.words(String(localized: .Catalog.projectChangeLink), width: layout.inside, color: PaperPalette.info)
+        let heading = layout.words(String(localized: .Catalog.projectPack), width: layout.inside, weight: .semibold)
         if heading.size.width + layout.leadingGap + link.size.width > layout.inside {
             return .column([row(nil), link], gap: 6, width: layout.inside)
         }
@@ -232,7 +232,7 @@ final class CatalogProjectPage: MenuScrollPage {
     }
 
     private func packRow(_ pack: CatalogProjectModel.Pack, status: String?, layout: HiringLayout, width: CGFloat) -> MenuBox {
-        var lines = [layout.words("Memory pack", width: width, weight: .semibold)]
+        var lines = [layout.words(String(localized: .Catalog.projectPack), width: width, weight: .semibold)]
         if let name = pack.name {
             if let installed = pack.installed, installed.displayTitle != name {
                 lines.append(layout.words(installed.displayTitle, width: width))
@@ -240,11 +240,11 @@ final class CatalogProjectPage: MenuScrollPage {
             lines.append(.text(name, PaperText.font(.caption1, category: layout.category, design: .monospaced),
                                PaperPalette.inkSoft, width: width))
         }
-        if let version = pack.version { lines.append(layout.note("Version \(version)", width: width)) }
+        if let version = pack.version { lines.append(layout.note(String(localized: .Catalog.catVersionLabel(version: version)), width: width)) }
         if let status { lines.append(layout.note(status, width: width)) }
         if pack.installed?.isCertified == true {
             let seal = MenuBox.icon("checkmark.seal.fill", size: 14, color: PaperPalette.inkSoft)
-            let label = "Verified first-party version"
+            let label = String(localized: .Catalog.projectCertified)
             lines.append(.line([seal, layout.note(label, width: width - seal.size.width - 5)], gap: 5,
                                centered: false).combined(label))
         }

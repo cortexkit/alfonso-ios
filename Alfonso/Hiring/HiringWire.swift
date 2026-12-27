@@ -143,16 +143,6 @@ enum HiringWire {
                 case id, title, description, source, selectable
                 case isDefault = "default"
             }
-
-            var sourceLine: String? {
-                if source?.kind == "builtin" { return "Built in." }
-                guard source?.kind == "catalog", let package = source?.package, title != package else { return nil }
-                let parts = package.split(separator: "/", omittingEmptySubsequences: false)
-                guard parts.count == 2, !parts[1].isEmpty else { return nil }
-                let scope = parts[0]
-                guard scope.hasPrefix("@"), scope.count > 1, scope != "@cortexkit" else { return nil }
-                return "From \(scope)."
-            }
         }
         let choices: [Choice]
 

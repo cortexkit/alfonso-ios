@@ -85,6 +85,8 @@ jobs:
           name: built
           path: ${{ runner.temp }}
       - name: Test
+        # A part takes about a quarter of an hour. One that waits for ever ends here, and its log below says for what.
+        timeout-minutes: 35
         working-directory: alfonso-ios
         env:
           PART: ${{ matrix.part }}

@@ -8,10 +8,10 @@ struct SecretListCards {
     let now: Date
     let revoking: Set<String>
     let revokedElsewhere: Set<String>
-    let deleting: String?
+    let deleting: SecretDeleteTarget.ID?
     /// The secret whose delete statement is being asked for, before the
     /// confirmation sheet can show.
-    var checkingDelete: String? = nil
+    var checkingDelete: SecretDeleteTarget.ID? = nil
     let loadingFlowID: String?
     let flowNotices: [String: String]
     let directory: AgentCreatureDirectory
@@ -37,7 +37,7 @@ struct SecretListCards {
     /// The other computer these cards belong to, or nil for the page's own list.
     var otherComputerKey: String? = nil
     let revoke: (SecretGrantSummary) -> Void
-    let delete: (SecretListEntry) -> Void
+    let delete: (SecretDeleteTarget) -> Void
     let openFlow: (SecretFlowGrantSummary, String) -> Void
 
     private var inner: CGFloat { max(1, width - 32) }
@@ -46,10 +46,12 @@ struct SecretListCards {
     /// The words on a secret's Delete button: "Checking…" while its delete
     /// statement is being asked for, "Deleting…" while the signed delete is
     /// on its way, and the button's own words otherwise.
-    static func deleteTitle(_ name: String, checking: String?, deleting: String?) -> String {
-        if checking == name { return "Checking…" }
-        if deleting == name { return "Deleting…" }
-        return "Delete \(name)"
+    static func deleteTitle(_ target: SecretDeleteTarget.ID, checking: SecretDeleteTarget.ID?, deleting: SecretDeleteTarget.ID?) -> String {
+        if checking == target { return "Checking…" }
+        if deleting == target { return "Deleting…" }
+        return switch target {
+        case let .own(name), let .elsewhere(_, name): "Delete \(name)"
+        }
     }
 
     func secret(_ entry: SecretListEntry) -> MenuBox {
@@ -109,8 +111,12 @@ struct SecretListCards {
                                          oneLineRadius: true) { press(offer, entry) }
                 .modifyingSecretView { ($0 as? SecretActionButton)?.actionID = offer })
         }
-        if offersDelete(entry) { buttons.append(deleteButton(entry)) }
-        guard !buttons.isEmpty else { return nil }
+        if offersDelete(entry) { buttons.append(deleteButton(.own(entry), enabled: !isChanging(entry))) }
+        return buttons.isEmpty ? nil : buttonRow(buttons)
+    }
+
+    /// Buttons side by side, or on more lines where they don't fit on one.
+    private func buttonRow(_ buttons: [MenuBox]) -> MenuBox {
         // The buttons are the row's own children, so that each stays in place
         // while the card is drawn again.
         var pieces: [(MenuBox, CGPoint)] = []
@@ -130,16 +136,16 @@ struct SecretListCards {
         return MenuBox.positioned(pieces, width: width, height: y + lineHeight + 12).retainingView(for: RowID.actions)
     }
 
-    private func deleteButton(_ entry: SecretListEntry) -> MenuBox {
-        let busy = deleting == entry.name || checkingDelete == entry.name
+    private func deleteButton(_ target: SecretDeleteTarget, enabled: Bool = true) -> MenuBox {
+        let busy = deleting == target.id || checkingDelete == target.id
         var mark = busy ? SecretGrantRow.spinner(size: 15, color: Palette.brick) :
             layout.icon("trash", size: SecretTypography.chip.font(layout.category).pointSize, color: Palette.brick)
         if !busy, layout.category.isAccessibilityCategory {
             mark = mark.inset(top: 1.17, bottom: 1.17, width: mark.size.width + 1, centered: true)
         }
-        return layout.button(Self.deleteTitle(entry.name, checking: checkingDelete, deleting: deleting), .destructive,
-                             width: inner, compact: true, enabled: deleting == nil && checkingDelete == nil && !isChanging(entry),
-                             leading: mark, oneLineRadius: true) { delete(entry) }
+        return layout.button(Self.deleteTitle(target.id, checking: checkingDelete, deleting: deleting), .destructive,
+                             width: inner, compact: true, enabled: deleting == nil && checkingDelete == nil && enabled,
+                             leading: mark, oneLineRadius: true) { delete(target) }
     }
 
     /// A card for a secret only other computers hold: its name and the
@@ -152,13 +158,24 @@ struct SecretListCards {
         return retainedCards.box(for: .elsewhere(secretName), rows: rows, width: width, watermark: true, gap: 0, padding: 0)
     }
 
-    /// A card for a password of another computer's program. It has no buttons: only that computer can use or delete it.
-    func program(_ program: SecretProgramElsewhere, computer: String?) -> MenuBox {
+    /// A card for a password of another computer's program. Only that computer can use it. Delete stands on it when the vault that
+    /// listed it can delete it; without the button the card says no more about an unpaired computer than that it isn't paired.
+    func program(_ card: SecretsOnOneComputer.ProgramCard) -> MenuBox {
+        let program = card.program
+        let computer = switch card.place {
+        case let .paired(name): name
+        case let .unpaired(digits): card.deletable == nil ? SecretFleetPresentation.unpairedInLine : SecretFleetPresentation.unpairedWithDigits(digits)
+        }
         var rows = [name(program.name, kind: SecretPresentation.kindLabel(SecretModule.Kind.localProgram.rawValue),
-                         tag: SignInsWords.onlyOn(computer ?? SecretFleetPresentation.unpairedInLine), header: true)]
+                         tag: SignInsWords.onlyOn(computer), header: true)]
         if let scope = program.scope { rows.append(layout.scopedDetails(SecretPresentation.useDetails(.localProgram(scope)), width: inner)) }
-        return retainedCards.box(for: .program(on: program.memberID, name: program.name), rows: rows.map { $0.inset(x: 16, width: width) },
-                                 width: width, watermark: nil, gap: 8, padding: 16)
+        let id = SecretInventoryCards.ID.program(on: program.memberID, name: program.name)
+        guard let deletable = card.deletable else {
+            return retainedCards.box(for: id, rows: rows.map { $0.inset(x: 16, width: width) }, width: width, watermark: nil, gap: 8, padding: 16)
+        }
+        return retainedCards.box(for: id, rows: [MenuBox.column(rows, gap: 8, width: inner).inset(x: 16, top: 16, bottom: 14),
+                                                 layout.divider(width: width), buttonRow([deleteButton(.elsewhere(deletable))])],
+                                 width: width, watermark: nil, gap: 0, padding: 0)
     }
 
     func sshKey(_ key: SecretSSHKeySummary) -> MenuBox {

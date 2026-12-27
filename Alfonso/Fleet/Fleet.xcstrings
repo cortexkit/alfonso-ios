@@ -1,0 +1,174 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "fonso_is_moving_to": {
+      "comment": "Why a message to a Fonso waits, below a heading. A sentence about when the message goes out follows it. A Fonso is one of the person’s AI partners. name: its name, such as Cedar. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is moving to %(computer)@."
+          }
+        }
+      }
+    },
+    "fonso_is_moving_to__another_computer": {
+      "comment": "Why a message to a Fonso waits, below a heading. A sentence about when the message goes out follows it. A Fonso is one of the person’s AI partners. name: its name, such as Cedar. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is moving to another computer."
+          }
+        }
+      }
+    },
+    "fonso_move_not_taken": {
+      "comment": "Why a message to a Fonso waits, below a heading. A sentence about when the message goes out follows it. The other computer is off or can’t be reached yet, so the move waits for it. A Fonso is one of the person’s AI partners. name: its name, such as Cedar. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is moving to %(computer)@, which hasn't taken over yet."
+          }
+        }
+      }
+    },
+    "fonso_move_not_taken__another_computer": {
+      "comment": "Why a message to a Fonso waits, below a heading. A sentence about when the message goes out follows it. The other computer is off or can’t be reached yet, so the move waits for it. A Fonso is one of the person’s AI partners. name: its name, such as Cedar. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is moving to another computer, which hasn't taken over yet."
+          }
+        }
+      }
+    },
+    "fonso_moved": {
+      "comment": "Error after the person tried to change something of a Fonso; nothing was changed. A Fonso is one of the person’s AI partners. name: its name, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ has moved to another computer."
+          }
+        }
+      }
+    },
+    "fonso_moved__the_fonso": {
+      "comment": "Error after the person tried to change something of a Fonso; nothing was changed. Use this form when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso has moved to another computer."
+          }
+        }
+      }
+    },
+    "fonso_moving": {
+      "comment": "Error after the person tried to change something of a Fonso; nothing was changed. A Fonso is one of the person’s AI partners. name: its name, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is moving to another computer. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "fonso_moving__the_fonso": {
+      "comment": "Error after the person tried to change something of a Fonso; nothing was changed. Use this form when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso is moving to another computer. Try again once the move is done."
+          }
+        }
+      }
+    },
+    "fonso_moving_to": {
+      "comment": "State of a Fonso, one of the person’s AI partners, below its name. It moves to another computer now; most moves take less than a minute. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moving to %(computer)@"
+          }
+        }
+      }
+    },
+    "fonso_moving_to__another_computer": {
+      "comment": "State of a Fonso, one of the person’s AI partners, below its name. It moves to another computer now; most moves take less than a minute. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moving to another computer"
+          }
+        }
+      }
+    },
+    "fonso_waits_for": {
+      "comment": "State of a Fonso, one of the person’s AI partners, below its name. It moves to another computer, but that computer is off or can’t be reached yet. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for %(computer)@"
+          }
+        }
+      }
+    },
+    "fonso_waits_for__the_other_computer": {
+      "comment": "State of a Fonso, one of the person’s AI partners, below its name. It moves to another computer, but that computer is off or can’t be reached yet. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the other computer"
+          }
+        }
+      }
+    },
+    "quiet_name_disturb": {
+      "comment": "Name of a switch on the page of a Fonso, one of the person’s AI partners: it keeps others from disturbing the Fonso until a time or until it’s turned off. Use the words with which the phone names its own switch of this kind.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do not disturb"
+          }
+        }
+      }
+    },
+    "quiet_name_sleep": {
+      "comment": "Name of a switch on the page of a Fonso, one of the person’s AI partners: while it sleeps, it does nothing until it’s woken. A noun, and the name that other sentences use for it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

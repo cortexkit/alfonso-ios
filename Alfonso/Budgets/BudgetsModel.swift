@@ -18,7 +18,8 @@ final class BudgetsModel {
 
     struct Failure {
         let kind: BudgetUnavailable
-        let computerName: String
+        /// Nil when no computer was asked.
+        let computerName: String?
     }
 
     let computers: [Computer]
@@ -75,7 +76,7 @@ final class BudgetsModel {
                 return Failure(kind: error.kind, computerName: computers[index].name)
             }
             failure = failures.first { $0.kind != .notAnswering }
-                ?? failures.first ?? Failure(kind: .notAnswering, computerName: "Another computer")
+                ?? failures.first ?? Failure(kind: .notAnswering, computerName: nil)
             if failure?.kind != .notAnswering { reading = nil }
             return
         }
@@ -111,14 +112,17 @@ final class BudgetsModel {
 
     private func watchAll(enqueue: AsyncStream<Void>.Continuation) async {
         await watches.run(Array(computers.indices)) { index, opened in
-            WatchLoop(client: computers[index].client,
+            let client = computers[index].client
+            return WatchLoop(client: client,
                 request: { (FedOperation.spendLimitsSubscribe.rawValue, [:]) },
                 apply: { data in
                     _ = try BudgetWire.decode(BudgetNotice.self, from: data)
                     enqueue.yield(())
                 }, openChanged: { open in
                     opened(open)
-                    if !open { enqueue.yield(()) }
+                    // The first reading may have been over before the watch was open, and a decision between the two is announced to
+                    // nobody. An older tracker isn't read twice for that: its whole answer is large.
+                    if !open { enqueue.yield(()) } else { Task { if await client.hasBudgetScreenReads() { enqueue.yield(()) } } }
                 })
         }
     }
@@ -136,6 +140,11 @@ final class BudgetsModel {
         while !Task.isCancelled {
             let page: BudgetEvents
             do {
+                if history.after == nil, await client.hasBudgetScreenReads() {
+                    page = try await client.newestBudgetEvents()
+                    history = EventHistory(after: page.through, rows: page.rows)
+                    return history
+                }
                 page = try await client.budgetEvents(after: history.after)
             } catch {
                 // A tracker can reset its ledger. Only a cursor refusal warrants
@@ -149,7 +158,7 @@ final class BudgetsModel {
             }
             guard let last = page.rows.last, last.cursor != history.after else { return history }
             history.after = last.cursor
-            history.rows = Array((history.rows + page.rows).suffix(50))
+            history.rows = Array((history.rows + page.rows).suffix(BudgetWire.shownEvents))
             if last.cursor == page.through { return history }
         }
         return history

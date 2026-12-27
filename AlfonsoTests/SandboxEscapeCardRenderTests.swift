@@ -54,7 +54,7 @@ struct SandboxEscapeCardRenderTests {
     /// Code Tools couldn't read the whole command. The computer's sentence about it stands between the command and its folder.
     @Test func aPartlyReadCommandSaysSoRightUnderIt() async throws {
         let sample = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/sandbox-escape-v1.4-pretag/partly-read.json")
+            .appendingPathComponent("Fixtures/sandbox-escape-v1/partly-read.json")
         let cases = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: sample)) as? [String: [String: Any]])
         let client = ScriptedConsentClient()
         await client.setGet(try F.decode(#require(cases["phone-get"])))

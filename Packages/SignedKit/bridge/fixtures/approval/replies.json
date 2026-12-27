@@ -1,0 +1,1762 @@
+{
+  "answer": {
+    "ok": {
+      "actions": [
+        {
+          "answer": {
+            "number": 5,
+            "call": {
+              "computer": "garden-computer",
+              "service": "cingulate",
+              "operation": "consent.answer",
+              "params": "{\"elicitationId\":\"el_1\",\"choiceId\":\"allow\",\"clientFeatures\":[\"option-group\",\"sandbox-escape-approval\",\"sandbox-escape-always\",\"served-time\",\"transient-preview\",\"transient-preview-once\",\"option-presence\",\"option-grant\",\"grant-card\",\"grant-card-groups\",\"grant-card-secrets\",\"grant-card-alternatives\",\"secret-rule-port\",\"grant-card-batch\",\"config-plan\",\"config-plan-files\",\"secret-use-approval\",\"secret-use-envelope\",\"secret-hour\",\"secret-sign-in\",\"flow-install-grants\",\"flow-install-entry-statements\",\"flow-install-fleet-statements\",\"vault-access-approval\",\"vault-recovery-passkey\"],\"userPresence\":\"verified\"}"
+            },
+            "until": 5011998,
+            "sealed": false,
+            "sealed_after_check": false
+          }
+        }
+      ],
+      "page": {
+        "id": "el_1",
+        "version": 12,
+        "choices": 7,
+        "state": {
+          "sending": {
+            "option": "allow"
+          }
+        },
+        "place": {
+          "on": {
+            "computer": "Garden studio"
+          }
+        },
+        "who": {
+          "fonso": {
+            "fonso": {
+              "id": "agent-alf",
+              "name": "ALF",
+              "needs_id": true
+            }
+          }
+        },
+        "request_calls_itself": null,
+        "what": {
+          "kind": {
+            "consent": {}
+          },
+          "title": "Use garden.example",
+          "prompt": "Let ALF browse garden.example?",
+          "target": {
+            "kind": "website",
+            "label": "garden.example",
+            "id": null
+          },
+          "command": null,
+          "tool": null,
+          "note": null,
+          "facts": [],
+          "explanation": null,
+          "changes": null,
+          "warnings": [],
+          "comparison": null,
+          "capabilities": [],
+          "preview": null,
+          "source": null,
+          "dry_run": null,
+          "field": null,
+          "has_sign_in": false,
+          "media": null
+        },
+        "end": {
+          "at": {
+            "steady": 5599969
+          }
+        },
+        "continue_until": null,
+        "silence": {
+          "option": {
+            "option": "Don't allow"
+          }
+        },
+        "sections": [],
+        "ticks_allow": null,
+        "text": null,
+        "programs": null,
+        "has_lookalikes": false,
+        "options": [
+          {
+            "id": "allow",
+            "label": "Allow",
+            "detail": null,
+            "allows": true,
+            "is_dangerous": false,
+            "takes_two_taps": false,
+            "is_armed": false,
+            "needs_check": true,
+            "then_a_tap_is_enough": false,
+            "signs": null,
+            "pale": null,
+            "is_ready": true,
+            "waits_for_the_end": false
+          },
+          {
+            "id": "deny",
+            "label": "Don't allow",
+            "detail": null,
+            "allows": false,
+            "is_dangerous": false,
+            "takes_two_taps": false,
+            "is_armed": false,
+            "needs_check": false,
+            "then_a_tap_is_enough": false,
+            "signs": null,
+            "pale": null,
+            "is_ready": true,
+            "waits_for_the_end": false
+          }
+        ],
+        "only_decline": null,
+        "signed": null,
+        "line": null
+      },
+      "is_same_page": false,
+      "wake_at": 5092000,
+      "open": {
+        "computer": "garden-computer",
+        "id": "el_1",
+        "round": 0
+      },
+      "signs_for": null,
+      "knows_who_signs": false,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  },
+  "bad_request": {
+    "refused": {
+      "bad_request": {
+        "part": "number"
+      }
+    }
+  },
+  "check": {
+    "ok": {
+      "actions": [
+        {
+          "check": {
+            "number": 2,
+            "question": "Let ALF browse garden.example?",
+            "who": {
+              "fonso": {
+                "fonso": {
+                  "id": "agent-alf",
+                  "name": "ALF",
+                  "needs_id": true
+                }
+              }
+            },
+            "place": {
+              "on": {
+                "computer": "Garden studio"
+              }
+            },
+            "option": "Allow",
+            "about": {
+              "the_card": {}
+            }
+          }
+        }
+      ],
+      "page": {
+        "id": "el_1",
+        "version": 5,
+        "choices": 2,
+        "state": {
+          "checking": {
+            "option": "allow"
+          }
+        },
+        "place": {
+          "on": {
+            "computer": "Garden studio"
+          }
+        },
+        "who": {
+          "fonso": {
+            "fonso": {
+              "id": "agent-alf",
+              "name": "ALF",
+              "needs_id": true
+            }
+          }
+        },
+        "request_calls_itself": null,
+        "what": {
+          "kind": {
+            "consent": {}
+          },
+          "title": "Use garden.example",
+          "prompt": "Let ALF browse garden.example?",
+          "target": {
+            "kind": "website",
+            "label": "garden.example",
+            "id": null
+          },
+          "command": null,
+          "tool": null,
+          "note": null,
+          "facts": [],
+          "explanation": null,
+          "changes": null,
+          "warnings": [],
+          "comparison": null,
+          "capabilities": [],
+          "preview": null,
+          "source": null,
+          "dry_run": null,
+          "field": null,
+          "has_sign_in": false,
+          "media": null
+        },
+        "end": {
+          "at": {
+            "steady": 5599969
+          }
+        },
+        "continue_until": null,
+        "silence": {
+          "option": {
+            "option": "Don't allow"
+          }
+        },
+        "sections": [],
+        "ticks_allow": null,
+        "text": null,
+        "programs": null,
+        "has_lookalikes": false,
+        "options": [
+          {
+            "id": "allow",
+            "label": "Allow",
+            "detail": null,
+            "allows": true,
+            "is_dangerous": false,
+            "takes_two_taps": false,
+            "is_armed": false,
+            "needs_check": true,
+            "then_a_tap_is_enough": false,
+            "signs": null,
+            "pale": null,
+            "is_ready": true,
+            "waits_for_the_end": false
+          },
+          {
+            "id": "deny",
+            "label": "Don't allow",
+            "detail": null,
+            "allows": false,
+            "is_dangerous": false,
+            "takes_two_taps": false,
+            "is_armed": false,
+            "needs_check": false,
+            "then_a_tap_is_enough": false,
+            "signs": null,
+            "pale": null,
+            "is_ready": true,
+            "waits_for_the_end": false
+          }
+        ],
+        "only_decline": null,
+        "signed": null,
+        "line": null
+      },
+      "is_same_page": false,
+      "wake_at": 5599969,
+      "open": {
+        "computer": "garden-computer",
+        "id": "el_1",
+        "round": 0
+      },
+      "signs_for": null,
+      "knows_who_signs": false,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  },
+  "end_check": {
+    "ok": {
+      "actions": [
+        {
+          "end_check": {
+            "number": 2
+          }
+        }
+      ],
+      "page": null,
+      "is_same_page": false,
+      "wake_at": null,
+      "open": null,
+      "signs_for": null,
+      "knows_who_signs": false,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  },
+  "end_sign": {
+    "ok": {
+      "actions": [
+        {
+          "end_sign": {
+            "id": 2
+          }
+        }
+      ],
+      "page": null,
+      "is_same_page": false,
+      "wake_at": null,
+      "open": null,
+      "signs_for": null,
+      "knows_who_signs": false,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  },
+  "ended": {
+    "refused": {
+      "ended": {}
+    }
+  },
+  "introduce": {
+    "ok": {
+      "actions": [
+        {
+          "introduce": {
+            "id": 2,
+            "key": "BJg8R/pffhaHcmkQxbr5xZtXgOFlK9k2nDOnczFBKrW3nyQJWRc5dFMJgCZ+38SBty8RLtw/QxGWj4Km+sX0BqQ=",
+            "statement": "eyJhcHByb3ZhbF9rZXlfZmluZ2VycHJpbnQiOiJjOGYxOTNlNjc4ZTc2MmY5YzRiMjhmYzllMTFhNmU0M2Q1Y2Q3OTJkMmUxZTM3NmU1NmI4MGE3NmYyMjc0NGFjIiwidGFwX3B1YmxpY19rZXlfYjY0dXJsIjoiQkpnOFJfcGZmaGFIY21rUXhicjV4WnRYZ09GbEs5azJuRE9uY3pGQktyVzNueVFKV1JjNWRGTUpnQ1otMzhTQnR5OFJMdHdfUXhHV2o0S20tc1gwQnFRIiwidiI6ImNrLXRhcC1rZXkvdjEifQ==",
+            "signature": "MEQCIH6IrAdwajahC4ktmvjeWbHc+VfKVL0b1XLOa+4LhWhLAiAzx49qxxIMsSBqqkxNXskkHj+2gBkjQyv5LBzNig5lqQ=="
+          }
+        }
+      ],
+      "page": null,
+      "is_same_page": true,
+      "wake_at": 5011000,
+      "open": {
+        "computer": "garden-computer",
+        "id": "el_1",
+        "round": 0
+      },
+      "signs_for": {
+        "computer": "garden-computer",
+        "vault": null,
+        "card_checks_too": false
+      },
+      "knows_who_signs": true,
+      "could_take_a_tap": true,
+      "unknown": []
+    }
+  },
+  "no_page": {
+    "ok": {
+      "actions": [
+        {
+          "end_check": {
+            "number": 2
+          }
+        }
+      ],
+      "page": null,
+      "is_same_page": false,
+      "wake_at": null,
+      "open": null,
+      "signs_for": null,
+      "knows_who_signs": false,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  },
+  "note": {
+    "ok": {
+      "actions": [
+        {
+          "note": {
+            "note": {
+              "wrong_signature": {
+                "why": "wrong"
+              }
+            }
+          }
+        }
+      ],
+      "page": {
+        "id": "el_1",
+        "version": 15,
+        "choices": 9,
+        "state": {
+          "open": {
+            "without": null
+          }
+        },
+        "place": {
+          "on": {
+            "computer": "Garden studio"
+          }
+        },
+        "who": {
+          "fonso": {
+            "fonso": {
+              "id": "agent_4444444444444444",
+              "name": null,
+              "needs_id": true
+            }
+          }
+        },
+        "request_calls_itself": null,
+        "what": {
+          "kind": {
+            "permission": {}
+          },
+          "title": null,
+          "prompt": null,
+          "target": null,
+          "command": null,
+          "tool": null,
+          "note": null,
+          "facts": [],
+          "explanation": null,
+          "changes": null,
+          "warnings": [],
+          "comparison": null,
+          "capabilities": [],
+          "preview": null,
+          "source": null,
+          "dry_run": null,
+          "field": null,
+          "has_sign_in": false,
+          "media": null
+        },
+        "end": {
+          "at": {
+            "steady": 91399969
+          }
+        },
+        "continue_until": null,
+        "silence": {
+          "not_said": {}
+        },
+        "sections": [],
+        "ticks_allow": null,
+        "text": null,
+        "programs": null,
+        "has_lookalikes": false,
+        "options": [
+          {
+            "id": "decline",
+            "label": "",
+            "detail": null,
+            "allows": false,
+            "is_dangerous": false,
+            "takes_two_taps": false,
+            "is_armed": false,
+            "needs_check": false,
+            "then_a_tap_is_enough": false,
+            "signs": null,
+            "pale": null,
+            "is_ready": true,
+            "waits_for_the_end": false
+          }
+        ],
+        "only_decline": null,
+        "signed": {
+          "facts": {
+            "permission": {
+              "permission": {
+                "issuer": "claustrum",
+                "decision": "use",
+                "rows": [
+                  {
+                    "holder": {
+                      "fonso": {
+                        "name": {
+                          "id": "agent_4444444444444444",
+                          "name": null,
+                          "named_by": "",
+                          "needs_id": true
+                        },
+                        "workers": null
+                      }
+                    },
+                    "subject": {
+                      "kind": "bot",
+                      "name": {
+                        "id": "github_app:4617236",
+                        "name": null,
+                        "named_by": "",
+                        "needs_id": true
+                      },
+                      "destination": null
+                    },
+                    "resource": {
+                      "kind": "repository",
+                      "key": "github:octo-owner/new-repo",
+                      "label": "octo-owner/new-repo"
+                    },
+                    "abilities": [
+                      {
+                        "effect": "change",
+                        "label": "Change",
+                        "id": "github.group.change",
+                        "digest": "1b0fb441d397b9b93df118bc08be44421dae314d894d05b3c94d1d62e237dd52",
+                        "is_set": true
+                      },
+                      {
+                        "effect": "read",
+                        "label": "Read",
+                        "id": "github.group.read",
+                        "digest": "0a42104adfbe89cfaadb5d769bd8a120fc81739f0e14d816943274137fcb3dcc",
+                        "is_set": true
+                      },
+                      {
+                        "effect": "send",
+                        "label": "Send",
+                        "id": "github.group.send",
+                        "digest": "aedca84995c6cc938d6b16b6bc73736219ed8662e0cdf860a9fb2ec3a08cdb21",
+                        "is_set": true
+                      }
+                    ],
+                    "signs_in": false,
+                    "methods": []
+                  }
+                ],
+                "computers": [
+                  {
+                    "machine_id": "0000000000000000000000000000000a",
+                    "short_id": "00000000",
+                    "name": null,
+                    "named_by": "",
+                    "needs_id": true
+                  }
+                ],
+                "replaces": [],
+                "records": [
+                  {
+                    "grant_id": "00000000000000000000000000000000",
+                    "fleet": "0000000000000000000000000000000f",
+                    "issued_at_ms": 1794355300123,
+                    "deliver_until_ms": 1794441700123,
+                    "ends_at_ms": null
+                  }
+                ],
+                "request": null
+              }
+            }
+          },
+          "only_no": [],
+          "says_itself": null,
+          "changes": [],
+          "things": [],
+          "lengths": [
+            {
+              "id": "approve",
+              "lasts": {
+                "until_revoked": {}
+              },
+              "workers": null,
+              "reach": {
+                "listed_computers": {}
+              },
+              "reaches_far": true,
+              "grant_id": null
+            }
+          ],
+          "length": "approve",
+          "yes": {
+            "choice": {
+              "id": "approve",
+              "lasts": {
+                "until_revoked": {}
+              },
+              "workers": null,
+              "reach": {
+                "listed_computers": {}
+              },
+              "reaches_far": true,
+              "grant_id": null
+            },
+            "things": [],
+            "is_armed": false
+          },
+          "no_yes": null,
+          "vault": null
+        },
+        "line": {
+          "signed": {
+            "line": {
+              "wrong_signature": {}
+            }
+          }
+        }
+      },
+      "is_same_page": false,
+      "wake_at": 91399969,
+      "open": {
+        "computer": "garden-computer",
+        "id": "el_1",
+        "round": 0
+      },
+      "signs_for": {
+        "computer": "garden-computer",
+        "vault": null,
+        "card_checks_too": false
+      },
+      "knows_who_signs": true,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  },
+  "open_text": {
+    "ok": {
+      "actions": [
+        {
+          "read": {
+            "number": 1,
+            "call": {
+              "computer": "garden-computer",
+              "service": "cingulate",
+              "operation": "consent.get",
+              "params": "{\"elicitationId\":\"el_1\",\"clientFeatures\":[\"option-group\",\"sandbox-escape-approval\",\"sandbox-escape-always\",\"served-time\",\"transient-preview\",\"transient-preview-once\",\"option-presence\",\"option-grant\",\"grant-card\",\"grant-card-groups\",\"grant-card-secrets\",\"grant-card-alternatives\",\"secret-rule-port\",\"grant-card-batch\",\"config-plan\",\"config-plan-files\",\"secret-use-approval\",\"secret-use-envelope\",\"secret-hour\",\"secret-sign-in\",\"flow-install-grants\",\"flow-install-entry-statements\",\"flow-install-fleet-statements\",\"vault-access-approval\",\"vault-recovery-passkey\"]}"
+            }
+          }
+        },
+        {
+          "open_text": {
+            "number": 4,
+            "call": {
+              "computer": "garden-computer",
+              "service": "cingulate",
+              "operation": "consent.preview_open",
+              "params": "{\"elicitationId\":\"el_1\",\"clientFeatures\":[\"option-group\",\"sandbox-escape-approval\",\"sandbox-escape-always\",\"served-time\",\"transient-preview\",\"transient-preview-once\",\"option-presence\",\"option-grant\",\"grant-card\",\"grant-card-groups\",\"grant-card-secrets\",\"grant-card-alternatives\",\"secret-rule-port\",\"grant-card-batch\",\"config-plan\",\"config-plan-files\",\"secret-use-approval\",\"secret-use-envelope\",\"secret-hour\",\"secret-sign-in\",\"flow-install-grants\",\"flow-install-entry-statements\",\"flow-install-fleet-statements\",\"vault-access-approval\",\"vault-recovery-passkey\"]}"
+            }
+          }
+        }
+      ],
+      "page": {
+        "id": "el_1",
+        "version": 1,
+        "choices": 2,
+        "state": {
+          "open": {
+            "without": null
+          }
+        },
+        "place": {
+          "on": {
+            "computer": "Garden studio"
+          }
+        },
+        "who": {
+          "fonso": {
+            "fonso": {
+              "id": "agent-alf",
+              "name": "ALF",
+              "needs_id": true
+            }
+          }
+        },
+        "request_calls_itself": null,
+        "what": {
+          "kind": {
+            "consent": {}
+          },
+          "title": "Create a Mail draft",
+          "prompt": "Create this draft in Mail once?",
+          "target": {
+            "kind": "app",
+            "label": "Mail",
+            "id": null
+          },
+          "command": null,
+          "tool": null,
+          "note": null,
+          "facts": [
+            {
+              "label": "Sync",
+              "value": "Mail may sync the draft to the mail account"
+            }
+          ],
+          "explanation": null,
+          "changes": null,
+          "warnings": [],
+          "comparison": null,
+          "capabilities": [],
+          "preview": null,
+          "source": null,
+          "dry_run": null,
+          "field": null,
+          "has_sign_in": false,
+          "media": null
+        },
+        "end": {
+          "at": {
+            "steady": 5059969
+          }
+        },
+        "continue_until": null,
+        "silence": {
+          "option": {
+            "option": "Don't allow"
+          }
+        },
+        "sections": [],
+        "ticks_allow": null,
+        "text": {
+          "label": "Draft",
+          "is": {
+            "opening": {}
+          }
+        },
+        "programs": null,
+        "has_lookalikes": false,
+        "options": [
+          {
+            "id": "create_once",
+            "label": "Create draft once",
+            "detail": null,
+            "allows": true,
+            "is_dangerous": false,
+            "takes_two_taps": false,
+            "is_armed": false,
+            "needs_check": false,
+            "then_a_tap_is_enough": false,
+            "signs": null,
+            "pale": null,
+            "is_ready": false,
+            "waits_for_the_end": false
+          },
+          {
+            "id": "deny",
+            "label": "Don't allow",
+            "detail": null,
+            "allows": false,
+            "is_dangerous": false,
+            "takes_two_taps": false,
+            "is_armed": false,
+            "needs_check": false,
+            "then_a_tap_is_enough": false,
+            "signs": null,
+            "pale": null,
+            "is_ready": true,
+            "waits_for_the_end": false
+          }
+        ],
+        "only_decline": null,
+        "signed": null,
+        "line": null
+      },
+      "is_same_page": false,
+      "wake_at": 5059969,
+      "open": {
+        "computer": "garden-computer",
+        "id": "el_1",
+        "round": 0
+      },
+      "signs_for": null,
+      "knows_who_signs": false,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  },
+  "panicked": {
+    "refused": {
+      "panicked": {}
+    }
+  },
+  "read": {
+    "ok": {
+      "actions": [
+        {
+          "read": {
+            "number": 1,
+            "call": {
+              "computer": "garden-computer",
+              "service": "cingulate",
+              "operation": "consent.get",
+              "params": "{\"elicitationId\":\"el_1\",\"clientFeatures\":[\"option-group\",\"sandbox-escape-approval\",\"sandbox-escape-always\",\"served-time\",\"transient-preview\",\"transient-preview-once\",\"option-presence\",\"option-grant\",\"grant-card\",\"grant-card-groups\",\"grant-card-secrets\",\"grant-card-alternatives\",\"secret-rule-port\",\"grant-card-batch\",\"config-plan\",\"config-plan-files\",\"secret-use-approval\",\"secret-use-envelope\",\"secret-hour\",\"secret-sign-in\",\"flow-install-grants\",\"flow-install-entry-statements\",\"flow-install-fleet-statements\",\"vault-access-approval\",\"vault-recovery-passkey\"]}"
+            }
+          }
+        }
+      ],
+      "page": {
+        "id": "el_1",
+        "version": 1,
+        "choices": 2,
+        "state": {
+          "open": {
+            "without": null
+          }
+        },
+        "place": {
+          "on": {
+            "computer": "Garden studio"
+          }
+        },
+        "who": {
+          "fonso": {
+            "fonso": {
+              "id": "agent-alf",
+              "name": "ALF",
+              "needs_id": true
+            }
+          }
+        },
+        "request_calls_itself": null,
+        "what": {
+          "kind": {
+            "consent": {}
+          },
+          "title": "Use garden.example",
+          "prompt": "Let ALF browse garden.example?",
+          "target": {
+            "kind": "website",
+            "label": "garden.example",
+            "id": null
+          },
+          "command": null,
+          "tool": null,
+          "note": null,
+          "facts": [],
+          "explanation": null,
+          "changes": null,
+          "warnings": [],
+          "comparison": null,
+          "capabilities": [],
+          "preview": null,
+          "source": null,
+          "dry_run": null,
+          "field": null,
+          "has_sign_in": false,
+          "media": null
+        },
+        "end": {
+          "at": {
+            "steady": 5599969
+          }
+        },
+        "continue_until": null,
+        "silence": {
+          "option": {
+            "option": "Don't allow"
+          }
+        },
+        "sections": [],
+        "ticks_allow": null,
+        "text": null,
+        "programs": null,
+        "has_lookalikes": false,
+        "options": [
+          {
+            "id": "allow",
+            "label": "Allow",
+            "detail": null,
+            "allows": true,
+            "is_dangerous": false,
+            "takes_two_taps": false,
+            "is_armed": false,
+            "needs_check": true,
+            "then_a_tap_is_enough": false,
+            "signs": null,
+            "pale": null,
+            "is_ready": true,
+            "waits_for_the_end": false
+          },
+          {
+            "id": "deny",
+            "label": "Don't allow",
+            "detail": null,
+            "allows": false,
+            "is_dangerous": false,
+            "takes_two_taps": false,
+            "is_armed": false,
+            "needs_check": false,
+            "then_a_tap_is_enough": false,
+            "signs": null,
+            "pale": null,
+            "is_ready": true,
+            "waits_for_the_end": false
+          }
+        ],
+        "only_decline": null,
+        "signed": null,
+        "line": null
+      },
+      "is_same_page": false,
+      "wake_at": 5060000,
+      "open": {
+        "computer": "garden-computer",
+        "id": "el_1",
+        "round": 0
+      },
+      "signs_for": null,
+      "knows_who_signs": false,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  },
+  "same_page": {
+    "ok": {
+      "actions": [],
+      "page": null,
+      "is_same_page": true,
+      "wake_at": 5599969,
+      "open": {
+        "computer": "garden-computer",
+        "id": "el_1",
+        "round": 0
+      },
+      "signs_for": null,
+      "knows_who_signs": false,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  },
+  "seal": {
+    "ok": {
+      "actions": [
+        {
+          "seal": {
+            "version": 3,
+            "public_key": "0/vt24sUrJtHzJMRhKkuA7CAd628uXGRAeAQWvTGSlw=",
+            "info": "eyJjYXJkIjoiZWxfMSIsImZpZWxkIjoicGFzc3dvcmQiLCJyb3VuZCI6MCwidiI6ImNrLXNlYWxlZC10ZXh0L3YxIn0=",
+            "max_bytes": 64
+          }
+        }
+      ],
+      "page": null,
+      "is_same_page": true,
+      "wake_at": 5059969,
+      "open": {
+        "computer": "garden-computer",
+        "id": "el_1",
+        "round": 0
+      },
+      "signs_for": null,
+      "knows_who_signs": false,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  },
+  "show_text": {
+    "ok": {
+      "actions": [
+        {
+          "show_text": {
+            "number": 4,
+            "paragraphs": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "To: \"Zoë Example\" <zoe@example.com>"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "Subject: Café on Friday"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": []
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "\tHi Zoë,"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "\tSee you at \"Le Café\" — 10:00 ☕"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "\t— Ana"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": []
+              }
+            ]
+          }
+        }
+      ],
+      "page": {
+        "id": "el_1",
+        "version": 5,
+        "choices": 2,
+        "state": {
+          "open": {
+            "without": null
+          }
+        },
+        "place": {
+          "on": {
+            "computer": "Garden studio"
+          }
+        },
+        "who": {
+          "fonso": {
+            "fonso": {
+              "id": "agent-alf",
+              "name": "ALF",
+              "needs_id": true
+            }
+          }
+        },
+        "request_calls_itself": null,
+        "what": {
+          "kind": {
+            "consent": {}
+          },
+          "title": "Create a Mail draft",
+          "prompt": "Create this draft in Mail once?",
+          "target": {
+            "kind": "app",
+            "label": "Mail",
+            "id": null
+          },
+          "command": null,
+          "tool": null,
+          "note": null,
+          "facts": [
+            {
+              "label": "Sync",
+              "value": "Mail may sync the draft to the mail account"
+            }
+          ],
+          "explanation": null,
+          "changes": null,
+          "warnings": [],
+          "comparison": null,
+          "capabilities": [],
+          "preview": null,
+          "source": null,
+          "dry_run": null,
+          "field": null,
+          "has_sign_in": false,
+          "media": null
+        },
+        "end": {
+          "at": {
+            "steady": 5059969
+          }
+        },
+        "continue_until": null,
+        "silence": {
+          "option": {
+            "option": "Don't allow"
+          }
+        },
+        "sections": [],
+        "ticks_allow": null,
+        "text": {
+          "label": "Draft",
+          "is": {
+            "here": {
+              "text": 4,
+              "was_read": false
+            }
+          }
+        },
+        "programs": null,
+        "has_lookalikes": false,
+        "options": [
+          {
+            "id": "create_once",
+            "label": "Create draft once",
+            "detail": null,
+            "allows": true,
+            "is_dangerous": false,
+            "takes_two_taps": false,
+            "is_armed": false,
+            "needs_check": false,
+            "then_a_tap_is_enough": false,
+            "signs": null,
+            "pale": null,
+            "is_ready": false,
+            "waits_for_the_end": false
+          },
+          {
+            "id": "deny",
+            "label": "Don't allow",
+            "detail": null,
+            "allows": false,
+            "is_dangerous": false,
+            "takes_two_taps": false,
+            "is_armed": false,
+            "needs_check": false,
+            "then_a_tap_is_enough": false,
+            "signs": null,
+            "pale": null,
+            "is_ready": true,
+            "waits_for_the_end": false
+          }
+        ],
+        "only_decline": null,
+        "signed": null,
+        "line": null
+      },
+      "is_same_page": false,
+      "wake_at": 5059969,
+      "open": {
+        "computer": "garden-computer",
+        "id": "el_1",
+        "round": 0
+      },
+      "signs_for": null,
+      "knows_who_signs": false,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  },
+  "sign": {
+    "ok": {
+      "actions": [
+        {
+          "sign": {
+            "id": 2,
+            "words": {
+              "facts": {
+                "permission": {
+                  "permission": {
+                    "issuer": "claustrum",
+                    "decision": "use",
+                    "rows": [
+                      {
+                        "holder": {
+                          "fonso": {
+                            "name": {
+                              "id": "agent_4444444444444444",
+                              "name": null,
+                              "named_by": "",
+                              "needs_id": true
+                            },
+                            "workers": null
+                          }
+                        },
+                        "subject": {
+                          "kind": "bot",
+                          "name": {
+                            "id": "github_app:4617236",
+                            "name": null,
+                            "named_by": "",
+                            "needs_id": true
+                          },
+                          "destination": null
+                        },
+                        "resource": {
+                          "kind": "repository",
+                          "key": "github:octo-owner/new-repo",
+                          "label": "octo-owner/new-repo"
+                        },
+                        "abilities": [
+                          {
+                            "effect": "change",
+                            "label": "Change",
+                            "id": "github.group.change",
+                            "digest": "1b0fb441d397b9b93df118bc08be44421dae314d894d05b3c94d1d62e237dd52",
+                            "is_set": true
+                          },
+                          {
+                            "effect": "read",
+                            "label": "Read",
+                            "id": "github.group.read",
+                            "digest": "0a42104adfbe89cfaadb5d769bd8a120fc81739f0e14d816943274137fcb3dcc",
+                            "is_set": true
+                          },
+                          {
+                            "effect": "send",
+                            "label": "Send",
+                            "id": "github.group.send",
+                            "digest": "aedca84995c6cc938d6b16b6bc73736219ed8662e0cdf860a9fb2ec3a08cdb21",
+                            "is_set": true
+                          }
+                        ],
+                        "signs_in": false,
+                        "methods": []
+                      }
+                    ],
+                    "computers": [
+                      {
+                        "machine_id": "0000000000000000000000000000000a",
+                        "short_id": "00000000",
+                        "name": null,
+                        "named_by": "",
+                        "needs_id": true
+                      }
+                    ],
+                    "replaces": [],
+                    "records": [
+                      {
+                        "grant_id": "00000000000000000000000000000000",
+                        "fleet": "0000000000000000000000000000000f",
+                        "issued_at_ms": 1794355300123,
+                        "deliver_until_ms": 1794441700123,
+                        "ends_at_ms": null
+                      }
+                    ],
+                    "request": null
+                  }
+                }
+              },
+              "who": {
+                "fonso": {
+                  "fonso": {
+                    "id": "agent_4444444444444444",
+                    "name": null,
+                    "needs_id": true
+                  }
+                }
+              },
+              "place": {
+                "on": {
+                  "computer": "Garden studio"
+                }
+              },
+              "vault": null,
+              "choice": {
+                "id": "approve",
+                "lasts": {
+                  "until_revoked": {}
+                },
+                "workers": null,
+                "reach": {
+                  "listed_computers": {}
+                },
+                "reaches_far": true,
+                "grant_id": null
+              }
+            },
+            "bytes": "eyJraW5kIjoiZmxlZXQtc2lnbmF0dXJlL3YxIiwicmVjb3JkX2RpZ2VzdCI6IjgxNTg5YTBlYTU0MmIyYzY4NDZjZWNiMDg5NDFkNGUxYjlmNDA2ZDliMjc1M2VmOGRiOWFhYzNmY2JiYzMzOTciLCJzaWduZXIiOnsiZmluZ2VycHJpbnQiOiJjOGYxOTNlNjc4ZTc2MmY5YzRiMjhmYzllMTFhNmU0M2Q1Y2Q3OTJkMmUxZTM3NmU1NmI4MGE3NmYyMjc0NGFjIiwia2V5IjoiZGV2aWNlIn19"
+          }
+        }
+      ],
+      "page": {
+        "id": "el_1",
+        "version": 7,
+        "choices": 2,
+        "state": {
+          "signing": {
+            "length": "approve"
+          }
+        },
+        "place": {
+          "on": {
+            "computer": "Garden studio"
+          }
+        },
+        "who": {
+          "fonso": {
+            "fonso": {
+              "id": "agent_4444444444444444",
+              "name": null,
+              "needs_id": true
+            }
+          }
+        },
+        "request_calls_itself": null,
+        "what": {
+          "kind": {
+            "permission": {}
+          },
+          "title": null,
+          "prompt": null,
+          "target": null,
+          "command": null,
+          "tool": null,
+          "note": null,
+          "facts": [],
+          "explanation": null,
+          "changes": null,
+          "warnings": [],
+          "comparison": null,
+          "capabilities": [],
+          "preview": null,
+          "source": null,
+          "dry_run": null,
+          "field": null,
+          "has_sign_in": false,
+          "media": null
+        },
+        "end": {
+          "at": {
+            "steady": 91399969
+          }
+        },
+        "continue_until": null,
+        "silence": {
+          "not_said": {}
+        },
+        "sections": [],
+        "ticks_allow": null,
+        "text": null,
+        "programs": null,
+        "has_lookalikes": false,
+        "options": [
+          {
+            "id": "decline",
+            "label": "",
+            "detail": null,
+            "allows": false,
+            "is_dangerous": false,
+            "takes_two_taps": false,
+            "is_armed": false,
+            "needs_check": false,
+            "then_a_tap_is_enough": false,
+            "signs": null,
+            "pale": null,
+            "is_ready": true,
+            "waits_for_the_end": false
+          }
+        ],
+        "only_decline": null,
+        "signed": {
+          "facts": {
+            "permission": {
+              "permission": {
+                "issuer": "claustrum",
+                "decision": "use",
+                "rows": [
+                  {
+                    "holder": {
+                      "fonso": {
+                        "name": {
+                          "id": "agent_4444444444444444",
+                          "name": null,
+                          "named_by": "",
+                          "needs_id": true
+                        },
+                        "workers": null
+                      }
+                    },
+                    "subject": {
+                      "kind": "bot",
+                      "name": {
+                        "id": "github_app:4617236",
+                        "name": null,
+                        "named_by": "",
+                        "needs_id": true
+                      },
+                      "destination": null
+                    },
+                    "resource": {
+                      "kind": "repository",
+                      "key": "github:octo-owner/new-repo",
+                      "label": "octo-owner/new-repo"
+                    },
+                    "abilities": [
+                      {
+                        "effect": "change",
+                        "label": "Change",
+                        "id": "github.group.change",
+                        "digest": "1b0fb441d397b9b93df118bc08be44421dae314d894d05b3c94d1d62e237dd52",
+                        "is_set": true
+                      },
+                      {
+                        "effect": "read",
+                        "label": "Read",
+                        "id": "github.group.read",
+                        "digest": "0a42104adfbe89cfaadb5d769bd8a120fc81739f0e14d816943274137fcb3dcc",
+                        "is_set": true
+                      },
+                      {
+                        "effect": "send",
+                        "label": "Send",
+                        "id": "github.group.send",
+                        "digest": "aedca84995c6cc938d6b16b6bc73736219ed8662e0cdf860a9fb2ec3a08cdb21",
+                        "is_set": true
+                      }
+                    ],
+                    "signs_in": false,
+                    "methods": []
+                  }
+                ],
+                "computers": [
+                  {
+                    "machine_id": "0000000000000000000000000000000a",
+                    "short_id": "00000000",
+                    "name": null,
+                    "named_by": "",
+                    "needs_id": true
+                  }
+                ],
+                "replaces": [],
+                "records": [
+                  {
+                    "grant_id": "00000000000000000000000000000000",
+                    "fleet": "0000000000000000000000000000000f",
+                    "issued_at_ms": 1794355300123,
+                    "deliver_until_ms": 1794441700123,
+                    "ends_at_ms": null
+                  }
+                ],
+                "request": null
+              }
+            }
+          },
+          "only_no": [],
+          "says_itself": null,
+          "changes": [],
+          "things": [],
+          "lengths": [
+            {
+              "id": "approve",
+              "lasts": {
+                "until_revoked": {}
+              },
+              "workers": null,
+              "reach": {
+                "listed_computers": {}
+              },
+              "reaches_far": true,
+              "grant_id": null
+            }
+          ],
+          "length": "approve",
+          "yes": {
+            "choice": {
+              "id": "approve",
+              "lasts": {
+                "until_revoked": {}
+              },
+              "workers": null,
+              "reach": {
+                "listed_computers": {}
+              },
+              "reaches_far": true,
+              "grant_id": null
+            },
+            "things": [],
+            "is_armed": false
+          },
+          "no_yes": null,
+          "vault": null
+        },
+        "line": null
+      },
+      "is_same_page": false,
+      "wake_at": 5181800,
+      "open": {
+        "computer": "garden-computer",
+        "id": "el_1",
+        "round": 0
+      },
+      "signs_for": {
+        "computer": "garden-computer",
+        "vault": null,
+        "card_checks_too": false
+      },
+      "knows_who_signs": true,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  },
+  "sign_by_tap": {
+    "ok": {
+      "actions": [
+        {
+          "sign_by_tap": {
+            "id": 3,
+            "key": "BJg8R/pffhaHcmkQxbr5xZtXgOFlK9k2nDOnczFBKrW3nyQJWRc5dFMJgCZ+38SBty8RLtw/QxGWj4Km+sX0BqQ=",
+            "bytes": "eyJraW5kIjoiZmxlZXQtc2lnbmF0dXJlL3YxIiwicmVjb3JkX2RpZ2VzdCI6ImUzZWNhNTA3ZDQ2YmJkNjg3NDI4ZjU1ZTBhNDI1NmY3MTgzZjA0ZmQ1OWEzMzMwYmVlMDVhMzA3MGMzYzE4ZWYiLCJzaWduZXIiOnsiZmluZ2VycHJpbnQiOiIwYTI2NjY3ZmEwNjdmMjI1NTNlM2ZjM2NmM2ZhYTZmODljNGY0YzA2MDhiOTdlYjI4YjBhYzBiYzc2YmM5NDc1Iiwia2V5IjoiZGV2aWNlIn19"
+          }
+        }
+      ],
+      "page": null,
+      "is_same_page": true,
+      "wake_at": 5011000,
+      "open": {
+        "computer": "garden-computer",
+        "id": "el_1",
+        "round": 0
+      },
+      "signs_for": {
+        "computer": "garden-computer",
+        "vault": null,
+        "card_checks_too": false
+      },
+      "knows_who_signs": true,
+      "could_take_a_tap": true,
+      "unknown": []
+    }
+  },
+  "to_the_vault": {
+    "ok": {
+      "actions": [
+        {
+          "to_the_vault": {
+            "number": 3,
+            "computer": "garden-computer",
+            "id": "el_1",
+            "round": 0,
+            "vault": "fed-computer:22222222222222222222222222222222",
+            "call": "secret_approve",
+            "params": "{\"envelope_b64url\":\"eyJkZWNpc2lvbiI6ImFsbG93IiwiZGV2aWNlX2ZpbmdlcnByaW50IjoiMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEiLCJkdXJhdGlvbiI6ImhvdXIiLCJncmFudF9leHBpcmVzX2F0X21zIjoxNzAwMDAzNjAyMDAwLCJpc3N1ZWRfYXRfbXMiOjE3MDAwMDAwMDIwMDAsIml0ZW1zIjpbeyJyZXF1ZXN0X2lkIjoiMDFIRjdZQVQwMDAwMDAwMDAwMDAwMDAwMDEiLCJzdGF0ZW1lbnRfc2hhMjU2IjoiZGUzMTc0ZmViMTRjZjJlMjllYzczMDgwZGY3ODVlZTYxNTc0OWQ2MzhjYzgxYmVkOWFhZTQ4MDc5ZDBjYjgxYiJ9XSwidiI6ImNrLXNlY3JldC11c2UtZW52ZWxvcGUvdjEifQ\",\"card_ref\":\"el_1\",\"signature_b64url\":\"MEQCIFuNbyRYDlLAM59-X5cRuCkZ3TBIahQf8juDIRqvf6A1AiAsw--2Cdxx-y9dUmbg9075Y-ApvCaq0snOap_GY64gPw\"}",
+            "requests": [
+              "01HF7YAT000000000000000001"
+            ],
+            "all_or_nothing": false,
+            "answer": "{\"elicitationId\":\"el_1\",\"choiceId\":\"allow\",\"envelope_b64url\":\"eyJkZWNpc2lvbiI6ImFsbG93IiwiZGV2aWNlX2ZpbmdlcnByaW50IjoiMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEiLCJkdXJhdGlvbiI6ImhvdXIiLCJncmFudF9leHBpcmVzX2F0X21zIjoxNzAwMDAzNjAyMDAwLCJpc3N1ZWRfYXRfbXMiOjE3MDAwMDAwMDIwMDAsIml0ZW1zIjpbeyJyZXF1ZXN0X2lkIjoiMDFIRjdZQVQwMDAwMDAwMDAwMDAwMDAwMDEiLCJzdGF0ZW1lbnRfc2hhMjU2IjoiZGUzMTc0ZmViMTRjZjJlMjllYzczMDgwZGY3ODVlZTYxNTc0OWQ2MzhjYzgxYmVkOWFhZTQ4MDc5ZDBjYjgxYiJ9XSwidiI6ImNrLXNlY3JldC11c2UtZW52ZWxvcGUvdjEifQ\",\"clientFeatures\":[\"option-group\",\"sandbox-escape-approval\",\"sandbox-escape-always\",\"served-time\",\"transient-preview\",\"transient-preview-once\",\"option-presence\",\"option-grant\",\"grant-card\",\"grant-card-groups\",\"grant-card-secrets\",\"grant-card-alternatives\",\"secret-rule-port\",\"grant-card-batch\",\"config-plan\",\"config-plan-files\",\"secret-use-approval\",\"secret-use-envelope\",\"secret-hour\",\"secret-sign-in\",\"flow-install-grants\",\"flow-install-entry-statements\",\"flow-install-fleet-statements\",\"vault-access-approval\",\"vault-recovery-passkey\"]}",
+            "tapped": 5002000,
+            "until": 1700000600000
+          }
+        }
+      ],
+      "page": {
+        "id": "el_1",
+        "version": 9,
+        "choices": 2,
+        "state": {
+          "at_the_vault": {
+            "stage": "asking"
+          }
+        },
+        "place": {
+          "on": {
+            "computer": "Garden studio"
+          }
+        },
+        "who": {
+          "fonso": {
+            "fonso": {
+              "id": "agent-A",
+              "name": null,
+              "needs_id": true
+            }
+          }
+        },
+        "request_calls_itself": null,
+        "what": {
+          "kind": {
+            "secret_use": {}
+          },
+          "title": null,
+          "prompt": null,
+          "target": null,
+          "command": null,
+          "tool": null,
+          "note": null,
+          "facts": [],
+          "explanation": null,
+          "changes": null,
+          "warnings": [],
+          "comparison": null,
+          "capabilities": [],
+          "preview": null,
+          "source": null,
+          "dry_run": null,
+          "field": null,
+          "has_sign_in": false,
+          "media": null
+        },
+        "end": {
+          "never": {}
+        },
+        "continue_until": null,
+        "silence": {
+          "not_said": {}
+        },
+        "sections": [],
+        "ticks_allow": null,
+        "text": null,
+        "programs": null,
+        "has_lookalikes": false,
+        "options": [],
+        "only_decline": null,
+        "signed": {
+          "facts": {
+            "secret_use": {
+              "secret_use": {
+                "requests": [
+                  {
+                    "id": "01HF7YAT000000000000000001",
+                    "says": {
+                      "wants": {
+                        "secret": {
+                          "name": "key",
+                          "secret_version": "00000000000000000000000000000149",
+                          "goes_to": {
+                            "key": {
+                              "rules": [
+                                {
+                                  "host": "x.test",
+                                  "port": null,
+                                  "path_prefix": "/repos/a",
+                                  "text": "x.test/repos/a"
+                                }
+                              ],
+                              "location": "header:X-Api-Key"
+                            }
+                          }
+                        }
+                      },
+                      "signs_in": false,
+                      "asks": {
+                        "fonso": {
+                          "id": "agent-A",
+                          "name": null,
+                          "named_by": "",
+                          "needs_id": true
+                        },
+                        "part": {
+                          "itself": {}
+                        },
+                        "chat_owner": "reserved:prefrontal-core",
+                        "chat": "H",
+                        "chat_epoch": 7
+                      },
+                      "workers": false,
+                      "vault": {
+                        "id": "fed-computer:22222222222222222222222222222222",
+                        "name": null
+                      },
+                      "asked_from": null,
+                      "lengths": [
+                        {
+                          "once": {}
+                        },
+                        {
+                          "hour_from_now": {}
+                        },
+                        {
+                          "day": {}
+                        },
+                        {
+                          "until_revoked": {}
+                        }
+                      ],
+                      "ends_at_ms": 1700000600000
+                    },
+                    "only_no": null
+                  }
+                ]
+              }
+            }
+          },
+          "only_no": [],
+          "says_itself": null,
+          "changes": [],
+          "things": [
+            {
+              "id": "01HF7YAT000000000000000001",
+              "is_on": true,
+              "stays_off": null,
+              "left_out": null
+            }
+          ],
+          "lengths": [
+            {
+              "id": "once",
+              "lasts": {
+                "once": {}
+              },
+              "workers": false,
+              "reach": {
+                "only_vault": {
+                  "vault": "fed-computer:22222222222222222222222222222222"
+                }
+              },
+              "reaches_far": false,
+              "grant_id": null
+            },
+            {
+              "id": "hour",
+              "lasts": {
+                "hour_from_now": {}
+              },
+              "workers": false,
+              "reach": {
+                "only_vault": {
+                  "vault": "fed-computer:22222222222222222222222222222222"
+                }
+              },
+              "reaches_far": false,
+              "grant_id": null
+            },
+            {
+              "id": "session",
+              "lasts": {
+                "day": {}
+              },
+              "workers": false,
+              "reach": {
+                "only_vault": {
+                  "vault": "fed-computer:22222222222222222222222222222222"
+                }
+              },
+              "reaches_far": false,
+              "grant_id": null
+            },
+            {
+              "id": "permanent",
+              "lasts": {
+                "until_revoked": {}
+              },
+              "workers": false,
+              "reach": {
+                "only_vault": {
+                  "vault": "fed-computer:22222222222222222222222222222222"
+                }
+              },
+              "reaches_far": true,
+              "grant_id": null
+            }
+          ],
+          "length": "hour",
+          "yes": null,
+          "no_yes": null,
+          "vault": {
+            "id": "fed-computer:22222222222222222222222222222222",
+            "name": "Garden vault"
+          }
+        },
+        "line": null
+      },
+      "is_same_page": false,
+      "wake_at": null,
+      "open": {
+        "computer": "garden-computer",
+        "id": "el_1",
+        "round": 0
+      },
+      "signs_for": {
+        "computer": "garden-computer",
+        "vault": {
+          "vault": "fed-computer:22222222222222222222222222222222"
+        },
+        "card_checks_too": false
+      },
+      "knows_who_signs": true,
+      "could_take_a_tap": false,
+      "unknown": []
+    }
+  }
+}

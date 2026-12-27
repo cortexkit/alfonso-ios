@@ -13,39 +13,39 @@ struct PairingBatchCopy {
         if snapshot.phase == .offered { return snapshot.eligibleKeys.count }
         return attemptedCount ?? snapshot.targets.count(where: \.attempted)
     }
-    private var quantity: String { "\(count) \(count == 1 ? "computer" : "computers")" }
 
     var title: String {
         switch snapshot.phase {
-        case .offered: "Pair with \(count) more \(count == 1 ? "computer" : "computers")?"
-        case .pairing: "Pairing with \(quantity)"
+        case .offered: String(localized: .Pairing.batchTitle(count: count))
+        case .pairing: String(localized: .Pairing.batchPairs(count: count))
         case .finished:
-            count > 0 && pairedCount == count ? "Paired with your \(quantity)" : "Paired with \(pairedCount) of \(quantity)"
-        case .ended, .declined, .noEligible: "This offer ended. Nothing was paired."
+            count > 0 && pairedCount == count ? String(localized: .Pairing.batchAll(count: count))
+                : String(localized: .Pairing.batchSome(paired: String(pairedCount), count: count))
+        case .ended, .declined, .noEligible: String(localized: .Pairing.batchEnded)
         }
     }
 
     var introduction: String? {
         switch snapshot.phase {
-        case .offered: "\(confirmer) confirmed these computers on its own screen."
-        case .finished where count > 0 && pairedCount == count: "Their Fonsos now show on this phone."
+        case .offered: String(localized: .Pairing.batchFrom(confirmer: confirmer))
+        case .finished where count > 0 && pairedCount == count: String(localized: .Pairing.batchAllText)
         default: nil
         }
     }
 
     var footnote: String? {
         switch snapshot.phase {
-        case .offered: "Each computer gives this phone its standard phone access. Its vault actions wait for confirmation on each computer."
-        case .pairing: "Keep Alfonso open until it finishes."
+        case .offered: String(localized: .Pairing.batchAccess)
+        case .pairing: String(localized: .Pairing.batchKeepOpen)
         default: nil
         }
     }
 
     var primaryAction: String? {
         switch snapshot.phase {
-        case .offered: "Pair with \(quantity)"
+        case .offered: String(localized: .Pairing.batchYes(count: count))
         case .pairing: nil
-        case .finished, .ended, .declined, .noEligible: "Done"
+        case .finished, .ended, .declined, .noEligible: String(localized: .Pairing.doneCommand)
         }
     }
 
@@ -58,8 +58,11 @@ struct PairingBatchCopy {
         guard snapshot.phase != .declined else { return [] }
         return snapshot.targets.compactMap { target in
             guard target.state == .keyDisagrees else { return nil }
-            let claimed = target.offeredName.map { "“\(VisibleCodes.display($0))”" } ?? "a computer"
-            return "\(confirmer) offered \(claimed) (key \(target.fingerprint)), but your account's list doesn't show that key, so it was left out."
+            guard let claimed = target.offeredName else {
+                return String(localized: .Pairing.batchLeftOutUnnamed(confirmer: confirmer, fingerprint: target.fingerprint))
+            }
+            return String(localized: .Pairing.batchLeftOut(confirmer: confirmer, claimed: VisibleCodes.display(claimed),
+                                                           fingerprint: target.fingerprint))
         }
     }
 
@@ -67,42 +70,42 @@ struct PairingBatchCopy {
         guard snapshot.phase != .ended, snapshot.phase != .declined else { return [] }
         return snapshot.targets.compactMap { target in
             guard target.state == .mismatch, let name = target.name.map(VisibleCodes.display) else { return nil }
-            return "The connection to \(name) may have been intercepted. It wasn't paired. Don't pair with it until you know why."
+            return String(localized: .Pairing.batchIntercepted(name: name))
         }
     }
 
     func status(_ target: PairingBatchSnapshot.Target) -> String? {
         switch target.state {
-        case .eligible: snapshot.phase == .pairing ? "Waiting" : nil
-        case .alreadyPaired: pinnedKeys.contains(target.key) ? "Already paired" : "Earlier pairing not finished"
-        case .waiting: "Waiting"
-        case .pairing: "Pairing…"
-        case .paired: "Paired"
-        case .refused, .expired, .mismatch, .resultUnknown, .unknown: "Not paired"
+        case .eligible: snapshot.phase == .pairing ? String(localized: .Pairing.batchWaiting) : nil
+        case .alreadyPaired: pinnedKeys.contains(target.key) ? String(localized: .Pairing.batchAlreadyPaired) : String(localized: .Pairing.batchEarlierUnfinished)
+        case .waiting: String(localized: .Pairing.batchWaiting)
+        case .pairing: String(localized: .Pairing.batchPairing)
+        case .paired: String(localized: .Pairing.batchPaired)
+        case .refused, .expired, .mismatch, .resultUnknown, .unknown: String(localized: .Pairing.accountNotPaired)
         case .keyDisagrees, .declined: nil
         }
     }
 
     static func detail(_ target: PairingBatchSnapshot.Target, confirmer: String) -> String? {
         switch target.state {
-        case .mismatch: return "Its connection didn't match what this phone saw."
-        case .unknown: return "Couldn't finish."
+        case .mismatch: return String(localized: .Pairing.batchMismatch)
+        case .unknown: return String(localized: .Pairing.batchUnfinished)
         default: break
         }
         guard let name = target.name.map(VisibleCodes.display) else {
-            return target.attempted ? "Couldn't finish." : nil
+            return target.attempted ? String(localized: .Pairing.batchUnfinished) : nil
         }
-        func expired() -> String { "\(name) ran out of time. Start again on \(confirmer)." }
+        func expired() -> String { String(localized: .Pairing.batchOutOfTime(computer: name, confirmer: confirmer)) }
         switch target.state {
         case .expired: return expired()
-        case .resultUnknown: return "\(name)'s answer didn't arrive."
+        case .resultUnknown: return String(localized: .Pairing.batchAnswerLost(computer: name))
         case let .refused(code):
             return switch code {
-            case "fed_not_allowed": "\(name) doesn't let \(confirmer) add phones for it. On \(name), turn on \"Add phones\" for \(confirmer) in Computers, then try again."
-            case "fed_class_not_allowed": "\(name) doesn't accept phones."
-            case "fed_target_unavailable": "\(confirmer) couldn't reach \(name)."
+            case "fed_not_allowed": String(localized: .Pairing.batchNotPermitted(computer: name, confirmer: confirmer, again: name, confirmerAgain: confirmer))
+            case "fed_class_not_allowed": String(localized: .Pairing.computerNoPhones(computer: name))
+            case "fed_target_unavailable": String(localized: .Pairing.batchNotReached(confirmer: confirmer, computer: name))
             case "fed_pairing_expired": expired()
-            default: "Pairing with \(name) failed. Nothing was saved."
+            default: String(localized: .Pairing.pairingFailed(computer: name))
             }
         default: return nil
         }

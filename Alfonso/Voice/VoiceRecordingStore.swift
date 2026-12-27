@@ -65,14 +65,18 @@ final class VoiceRecordingStore: @unchecked Sendable {
     }
 
     /// Deletes every recording older than `unsentLifetime`, and anything in
-    /// the folder whose name doesn't carry a start time.
+    /// the folder whose name doesn't carry a start time. One that still waits
+    /// for its text in this run stays: its age goes by the phone's clock, and
+    /// setting that forward must not delete the only copy of what was said.
     @discardableResult
     func deleteExpired() -> Int {
         guard let names = try? fileManager.contentsOfDirectory(atPath: directory.path) else { return 0 }
         let cutoff = now().addingTimeInterval(-Self.unsentLifetime)
+        let waiting = withoutText.withLock { $0 }
         var deleted = 0
         for name in names {
             let started = Self.startTime(ofFileNamed: name)
+            if waiting.contains((name as NSString).deletingPathExtension) { continue }
             if started == nil || started! < cutoff {
                 try? fileManager.removeItem(at: directory.appendingPathComponent(name))
                 deleted += 1

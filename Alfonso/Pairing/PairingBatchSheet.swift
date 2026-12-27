@@ -121,7 +121,7 @@ final class PairingBatchSheet: UIViewController {
             let offered = copy.snapshot.phase == .offered
             controls.addArrangedSubview(button(primary, filled: true,
                 action: offered ? .accept(copy.snapshot.eligibleKeys) : .done))
-            if offered { controls.addArrangedSubview(button("Not now", filled: false, action: .decline)) }
+            if offered { controls.addArrangedSubview(button(String(localized: .Pairing.notNow), filled: false, action: .decline)) }
             content.addArrangedSubview(controls)
         }
         stack.addArrangedSubview(inset(content, horizontal: 19, top: 14, bottom: 19))
@@ -174,7 +174,7 @@ final class PairingBatchSheet: UIViewController {
             if target.state == .resultUnknown {
                 let receipt = PairingBatchReceipt(key: target.key, name: target.name ?? target.fingerprint, fingerprint: target.fingerprint,
                                                   confirmer: copy.confirmer, batchID: copy.snapshot.id)
-                let action = button("Check again", filled: false, action: .check(receipt), compact: true)
+                let action = button(String(localized: .Pairing.deviceCheckAgain), filled: false, action: .check(receipt), compact: true)
                 action.isEnabled = !checking.contains(target.key)
                 let controls = column(spacing: 0)
                 controls.alignment = .leading

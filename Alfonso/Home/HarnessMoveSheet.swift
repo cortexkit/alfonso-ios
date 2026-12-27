@@ -131,7 +131,7 @@ import UIKit
             if row.current { control.accessibilityTraits.insert(.selected) }
             stack.addArrangedSubview(control)
         }
-        stack.addArrangedSubview(button("Cancel", id: "harness-move-cancel") { [weak self] in self?.close() })
+        stack.addArrangedSubview(button(String(localized: .Home.pkgCancel), id: "harness-move-cancel") { [weak self] in self?.close() })
         updateDetent()
     }
 
@@ -140,7 +140,7 @@ import UIKit
         scroll.isHidden = true
         let picker = HeadModelPickerView(frame: .zero)
         self.picker = picker
-        picker.placeholder = "Reading models…"
+        picker.placeholder = String(localized: .Home.setupModelsReading)
         var back = picker.backButton.configuration
         back?.attributedTitle = AttributedString(harness.title)
         back?.titleLineBreakMode = .byWordWrapping
@@ -158,13 +158,13 @@ import UIKit
         }
         picker.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(picker)
-        let close = button("Close", id: "harness-move-models-close") { [weak self] in self?.close() }
+        let close = button(String(localized: .Home.pkgClose), id: "harness-move-models-close") { [weak self] in self?.close() }
         var closeIcon = close.configuration
         closeIcon?.title = nil
         closeIcon?.image = UIImage(systemName: "xmark", withConfiguration: UIImage.SymbolConfiguration(pointSize: 16, weight: .semibold))
         closeIcon?.contentInsets = .zero
         close.configuration = closeIcon
-        close.accessibilityLabel = "Close"
+        close.accessibilityLabel = String(localized: .Home.pkgClose)
         close.translatesAutoresizingMaskIntoConstraints = false
         picker.addSubview(close)
         NSLayoutConstraint.activate([
@@ -200,7 +200,7 @@ import UIKit
                 }, uniquingKeysWith: { first, _ in first })
                 picker.configure(choices: choices, current: nil, names: names)
             } catch {
-                if !Task.isCancelled { picker?.placeholder = "The models could not be read yet." }
+                if !Task.isCancelled { picker?.placeholder = String(localized: .Home.setupModelsFailed) }
             }
         }
     }
@@ -216,7 +216,7 @@ import UIKit
         refusal.textColor = AgentPagePalette.UIColors.brick
         refusal.accessibilityIdentifier = "harness-move-refusal"
         refusal.isHidden = true
-        let cancel = button("Cancel", id: "harness-move-confirm-cancel") { [weak self] in self?.close() }
+        let cancel = button(String(localized: .Home.pkgCancel), id: "harness-move-confirm-cancel") { [weak self] in self?.close() }
         let move = button(words.move, id: "harness-move-confirm-move", primary: true) { [weak self] in
             guard let self, !self.starting else { return }
             self.starting = true

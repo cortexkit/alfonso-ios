@@ -396,8 +396,8 @@ extension AlfonChatViewController {
             // A message that only the running app holds keeps its saved words.
             if await written.value { compositions.finishSending(sentID) }
         }
-        if let agent = linkScope.reviewTarget {
-            agentInteractions.messageSent(toAgent: agent.agentID, name: agent.agentName)
+        if let agent = linkScope.reviewTarget, let name = agent.agentName {
+            agentInteractions.messageSent(toAgent: agent.agentID, name: name)
         }
         // The outbox has the text now, so the recording it came from goes.
         if optimistic.fromRecording { voiceSession.textSent() }
@@ -510,7 +510,7 @@ extension AlfonChatViewController {
         let card = SendProblemCard(
             problem: problem,
             note: problem.kind == .uncertain && outbox.allowsSendingAgain(recordID: record.id)
-                ? "If it already arrived, sending it again gives the Fonso two copies."
+                ? String(localized: .Projects.chatAgainTwoCopies)
                 : nil,
             actions: sendProblemActions(for: record, problem: problem))
         let delegate = SendProblemPopoverDelegate()
@@ -552,13 +552,13 @@ extension AlfonChatViewController {
             switch kind {
             case .tryNow:
                 return SendProblemCard.Action(
-                    id: "try", title: "Try now", role: nil, isProminent: true
+                    id: "try", title: String(localized: .Projects.tryNow), role: nil, isProminent: true
                 ) { [weak self] in
                     self?.closeSendProblem { self?.outbox.tryNow(recordID: record.id) }
                 }
             case .edit:
                 return SendProblemCard.Action(
-                    id: "edit", title: "Edit", role: nil, isProminent: !offered.contains(.tryNow)
+                    id: "edit", title: String(localized: .Projects.chatEdit), role: nil, isProminent: !offered.contains(.tryNow)
                 ) { [weak self] in
                     self?.closeSendProblem {
                         Task { problem.kind == .waiting ? await self?.editWaiting(record) : await self?.editUnsent(record, problem: problem) }
@@ -566,7 +566,7 @@ extension AlfonChatViewController {
                 }
             case .sendAgain:
                 return SendProblemCard.Action(
-                    id: "again", title: "Send again", role: nil, isProminent: false
+                    id: "again", title: String(localized: .Projects.offerSendAgain), role: nil, isProminent: false
                 ) { [weak self] in
                     self?.closeSendProblem {
                         guard let self else { return }
@@ -589,7 +589,7 @@ extension AlfonChatViewController {
                 }
             case .delete:
                 return SendProblemCard.Action(
-                    id: "delete", title: "Delete", role: .destructive, isProminent: false
+                    id: "delete", title: String(localized: .Projects.chatDelete), role: .destructive, isProminent: false
                 ) { [weak self] in
                     self?.closeSendProblem { Task { await self?.deleteUnsent(record) } }
                 }
@@ -617,7 +617,7 @@ extension AlfonChatViewController {
     /// composer.
     func takeBackWaiting(_ record: SentMessage, toEdit: Bool) async {
         if toEdit, await !outbox.wantBack(recordID: record.id) {
-            onShortNote?("Couldn't take the message back. Try again.")
+            onShortNote?(String(localized: .Projects.chatTakeBackFailed))
             return
         }
         takeBack.takeWaiting(record.clientMessageID ?? record.id) { [weak self] stay in

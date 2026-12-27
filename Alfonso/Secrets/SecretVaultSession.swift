@@ -50,14 +50,55 @@ enum SecretRevokeOutcome: Equatable, Sendable {
     case alreadyGone
 }
 
+/// What a deletion removes. Both kinds are asked of the vault that listed them.
+enum SecretDeleteTarget: Equatable, Sendable {
+    /// A secret of the vault's own.
+    case own(SecretListEntry)
+    /// A password that works only on another computer.
+    case elsewhere(SecretPasswordElsewhere)
+
+    /// Tells two targets of one list apart. The vault's own password and
+    /// another computer's can both be named `sudo`.
+    enum ID: Hashable, Sendable {
+        case own(String)
+        case elsewhere(memberID: String, name: String)
+    }
+
+    var id: ID {
+        switch self {
+        case let .own(entry): .own(entry.name)
+        case let .elsewhere(password): .elsewhere(memberID: password.memberID, name: password.name)
+        }
+    }
+
+    var name: String {
+        switch self {
+        case let .own(entry): entry.name
+        case let .elsewhere(password): password.name
+        }
+    }
+}
+
 /// A delete the computer drew up and the phone checked, waiting for the
 /// person's Face ID.
 struct SecretDeleteProposal: Equatable, Sendable {
-    let entry: SecretListEntry
+    enum Subject: Equatable, Sendable {
+        /// The statement says whether the delete reaches every computer the
+        /// name is synced to.
+        case own(SecretListEntry, SecretDeleteStatement)
+        /// The statement says exactly what was asked for.
+        case elsewhere(SecretPasswordElsewhere)
+    }
+
+    let subject: Subject
     let request: SecretUseRequest
-    /// The statement as read from `request.statement`, which says whether the
-    /// delete reaches every computer the name is synced to.
-    let statement: SecretDeleteStatement
+
+    var target: SecretDeleteTarget {
+        switch subject {
+        case let .own(entry, _): .own(entry)
+        case let .elsewhere(password): .elsewhere(password)
+        }
+    }
 }
 
 /// How a signed approval of secret use, by an agent or by a flow being
@@ -368,6 +409,13 @@ actor SecretVaultSession {
         }
     }
 
+    /// Whether this vault can delete a password saved on another computer.
+    /// False until the vault has said so: an older one doesn't know the request.
+    func deletesPasswordsElsewhere() async -> Bool {
+        guard await client.moduleProvides(SecretModule.deleteElsewhere, module: SecretModule.moduleID) else { return false }
+        return await client.isOperationAvailable(FedOperation.secretDelete.rawValue)
+    }
+
     // MARK: Revoke
 
     func inventory() async throws(SecretCallFailure) -> SecretInventory {
@@ -473,10 +521,10 @@ actor SecretVaultSession {
     // MARK: Delete
 
     /// Step one: asks the computer to draw up the delete statement for
-    /// `entry`, and checks that the statement names that very secret on this
-    /// computer before anything is signed. Safe to repeat: the vault answers a
+    /// `target`, and checks that this computer's vault drew it up for that very
+    /// target before anything is signed. Safe to repeat: the vault answers a
     /// repeat with the same request.
-    func proposeDelete(of entry: SecretListEntry) async throws(SecretCallFailure) -> SecretDeleteProposal {
+    func proposeDelete(of target: SecretDeleteTarget) async throws(SecretCallFailure) -> SecretDeleteProposal {
         if memberID == nil {
             let reply = try await registered { () async throws(SecretCallFailure) -> SecretReply.DepositKeys in
                 try await client.secretDepositKeys()
@@ -484,35 +532,50 @@ actor SecretVaultSession {
             memberID = reply.memberID
         }
         let reply = try await registered { () async throws(SecretCallFailure) -> SecretReply.DeleteRequest in
-            try await client.requestSecretDelete(name: entry.name)
+            try await client.requestSecretDelete(target)
         }
-        let statement: SecretDeleteStatement
-        do {
-            statement = try SecretDeleteStatement(bytes: reply.statement)
+        let requestID: String
+        let expiresAtMillis: Int64
+        let servingMemberID: String
+        let namesTarget: Bool
+        let subject: SecretDeleteProposal.Subject
+        do throws(SecretReplyFault) {
+            switch target {
+            case let .own(entry):
+                let statement = try SecretDeleteStatement(bytes: reply.statement)
+                requestID = statement.requestID
+                expiresAtMillis = statement.requestExpiresAtMillis
+                servingMemberID = statement.memberID
+                namesTarget = statement.secret == SecretStatementSecret(
+                    name: entry.name, kind: entry.kind, incarnation: entry.incarnation)
+                subject = .own(entry, statement)
+            case let .elsewhere(password):
+                let statement = try SecretElsewhereDeleteStatement(bytes: reply.statement)
+                requestID = statement.requestID
+                expiresAtMillis = statement.requestExpiresAtMillis
+                servingMemberID = statement.memberID
+                // Also the order of the items: both sides list them by id.
+                namesTarget = statement.password == password
+                subject = .elsewhere(password)
+            }
         } catch {
             // The vault answered, but its statement couldn't be read.
             throw .unreadable(error.sentence)
         }
-        guard statement.requestID == reply.requestID,
-              statement.requestExpiresAtMillis == reply.expiresAtMillis,
-              statement.memberID == memberID,
-              statement.secret.name == entry.name,
-              statement.secret.kind == entry.kind,
-              statement.secret.incarnation == entry.incarnation
+        guard requestID == reply.requestID, expiresAtMillis == reply.expiresAtMillis,
+              servingMemberID == memberID, namesTarget
         else { throw .local(.deleteStatementMismatch) }
         return SecretDeleteProposal(
-            entry: entry,
+            subject: subject,
             request: SecretUseRequest(
                 requestID: reply.requestID, statement: reply.statement,
-                expiresAtMillis: reply.expiresAtMillis),
-            statement: statement)
+                expiresAtMillis: reply.expiresAtMillis))
     }
 
     /// Step two: signs the delete with Face ID and sends it, once.
     ///
     /// A signed delete is never sent again by itself. When its answer is lost,
-    /// the list is read instead: a secret no longer listed (or listed with a
-    /// new incarnation) was deleted.
+    /// the list is read instead (`settleFromList`).
     func confirmDelete(_ proposal: SecretDeleteProposal) async -> SecretDeleteOutcome {
         let keys: SecretPhoneKeys
         do {
@@ -556,13 +619,26 @@ actor SecretVaultSession {
         }
     }
 
-    /// What a fresh list says about a delete whose answer was lost.
+    /// What a fresh list says about a delete whose answer was lost. A secret
+    /// of the vault's own was deleted when it's no longer listed, or listed
+    /// with a new incarnation. Another computer's password was deleted when
+    /// none of the synced items that the delete named is listed for it.
     private func settleFromList(_ proposal: SecretDeleteProposal) async -> SecretDeleteOutcome {
-        guard let entries = try? await client.listSecrets() else { return .unknown }
-        let stillThere = entries.contains {
-            $0.name == proposal.entry.name && $0.incarnation == proposal.entry.incarnation
+        switch proposal.target {
+        case let .own(entry):
+            guard let entries = try? await client.listSecrets() else { return .unknown }
+            let stillThere = entries.contains { $0.name == entry.name && $0.incarnation == entry.incarnation }
+            return stillThere ? .stillThere : .deleted
+        case let .elsewhere(password):
+            guard let inventory = try? await client.secretInventory() else { return .unknown }
+            let deleted = Set(password.items.map(\.itemID))
+            for program in inventory.programsElsewhere where program.memberID == password.memberID && program.name == password.name {
+                // One of its items may be a named one, but none can be read.
+                guard let items = program.items else { return .unknown }
+                if items.contains(where: { deleted.contains($0.itemID) }) { return .stillThere }
+            }
+            return .deleted
         }
-        return stillThere ? .stillThere : .deleted
     }
 
     // MARK: Approve

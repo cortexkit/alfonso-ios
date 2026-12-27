@@ -31,8 +31,7 @@ struct UserFacingCopyTests {
         #expect(!outdated("agent.configuration"))
         var offenders: [String] = []
         for file in try Self.sourceFiles(includingShareExtension: true) {
-            let source = try String(contentsOf: file, encoding: .utf8)
-            for literal in Self.stringLiterals(in: source) where outdated(literal.text) {
+            for literal in try Self.copyLiterals(in: file) where outdated(literal.text) {
                 offenders.append("\(file.lastPathComponent):\(literal.line) \(literal.text)")
             }
         }
@@ -53,8 +52,7 @@ struct UserFacingCopyTests {
     @Test func noAppStringCallsTheComputerAMac() throws {
         var offenders: [String] = []
         for file in try Self.sourceFiles() {
-            let source = try String(contentsOf: file, encoding: .utf8)
-            for literal in Self.stringLiterals(in: source) where Self.saysMac(literal.text) {
+            for literal in try Self.copyLiterals(in: file) where Self.saysMac(literal.text) {
                 // A device's declared platform is a fact, not a name for every computer.
                 if file == Self.repositoryRoot.appendingPathComponent("Alfonso/DeviceApproval/DeviceApprovalCards.swift"),
                    literal.text == "macOS" { continue }
@@ -77,8 +75,7 @@ struct UserFacingCopyTests {
     @Test func noAppStringCallsThePhoneAnIPhone() throws {
         var offenders: [String] = []
         for file in try Self.sourceFiles(includingShareExtension: true) {
-            let source = try String(contentsOf: file, encoding: .utf8)
-            for literal in Self.stringLiterals(in: source) where Self.saysIPhone(literal.text) {
+            for literal in try Self.copyLiterals(in: file) where Self.saysIPhone(literal.text) {
                 offenders.append("\(file.lastPathComponent):\(literal.line) \"\(literal.text)\"")
             }
         }
@@ -102,9 +99,7 @@ struct UserFacingCopyTests {
         ]
         var offenders: [String] = []
         for path in files {
-            let source = try String(
-                contentsOf: Self.repositoryRoot.appendingPathComponent(path), encoding: .utf8)
-            for literal in Self.stringLiterals(in: source)
+            for literal in try Self.copyLiterals(in: Self.repositoryRoot.appendingPathComponent(path))
             where literal.text.localizedCaseInsensitiveContains("session") {
                 offenders.append("\(path):\(literal.line) \"\(literal.text)\"")
             }
@@ -143,7 +138,7 @@ struct UserFacingCopyTests {
         for (path, anchor) in Self.screensWithoutCodeDetails {
             let file = Self.repositoryRoot.appendingPathComponent(path)
             #expect(FileManager.default.fileExists(atPath: file.path), "\(path) is missing, so it was not scanned")
-            let literals = Self.stringLiterals(in: try String(contentsOf: file, encoding: .utf8))
+            let literals = try Self.copyLiterals(in: file)
             #expect(literals.contains { $0.text == anchor }, "the scan did not read \(path): \"\(anchor)\" not found")
             for literal in literals where Self.namesDetailsControl(literal.text) {
                 offenders.append("\(path):\(literal.line) \"\(literal.text)\"")
@@ -170,8 +165,7 @@ struct UserFacingCopyTests {
         let root = Self.repositoryRoot.path + "/"
         for file in try Self.sourceFiles() {
             let path = String(file.path.dropFirst(root.count))
-            let source = try String(contentsOf: file, encoding: .utf8)
-            for literal in Self.stringLiterals(in: source) where Self.saysYourComputer(literal.text) {
+            for literal in try Self.copyLiterals(in: file) where Self.saysYourComputer(literal.text) {
                 if let index = Self.everyComputerCopy.firstIndex(where: { $0.path == path && $0.text == literal.text }) {
                     exemptionsFound.insert(index)
                     continue
@@ -209,13 +203,14 @@ struct UserFacingCopyTests {
          text: " They're on all your computers, and a Fonso needs your approval before it can use one."),
         (path: "Alfonso/Configuration/ConfigurationWords.swift", text: "On all your computers"),
         (path: "Alfonso/Configuration/ConfigurationWords.swift", text: "Turns off on all your computers"),
-        (path: "Alfonso/Permissions/Signing/PermissionSigningSheet.swift", text: "all your computers"),
-        (path: "Alfonso/Permissions/Signing/PermissionSigningWords.swift", text: "on all your computers"),
+        (path: "Alfonso/Permissions/Signing/PermissionSigningSheet.swift", text: "On all your computers"),
+        (path: "Alfonso/Permissions/Signing/PermissionSigningWords.swift", text: "This “no” goes away on all your computers."),
         (path: "Alfonso/Home/ComputerMoveWords.swift", text: "Reading your computers…"),
-        (path: "Alfonso/Home/ComputerMoveWords.swift", text: #"\(…) isn’t one of your computers any more."#),
+        (path: "Alfonso/Home/ComputerMoveWords.swift", text: "%(computer)@ isn’t one of your computers any more."),
+        (path: "Alfonso/Home/ComputerMoveWords.swift", text: "another computer isn’t one of your computers any more."),
         (path: "Alfonso/Home/ComputerMoveWords.swift",
          text: "Your computers aren’t connected to each other yet. Try again in a moment."),
-        (path: "Alfonso/Home/ComputerMoveWords.swift", text: #"Sharing between your computers is off, so \(…) can’t move."#),
+        (path: "Alfonso/Home/ComputerMoveWords.swift", text: "Sharing between your computers is off, so %(name)@ can’t move."),
         (path: "Alfonso/SignIns/SignInsWords.swift", text: "Share with all your computers"),
         (path: "Alfonso/SignIns/SignInsWords.swift",
          text: #"Sharing between your computers is off on \(…), so this stays there."#),
@@ -350,7 +345,7 @@ struct UserFacingCopyTests {
 
         func literals(in name: String) throws -> [String] {
             let file = try #require(files.first { $0.lastPathComponent == name }, "\(name) is not scanned")
-            return Self.stringLiterals(in: try String(contentsOf: file, encoding: .utf8)).map(\.text)
+            return try Self.copyLiterals(in: file).map(\.text)
         }
         #expect(try literals(in: "SendProblem.swift")
             .contains("Your phone is offline. The message sends when you're back online."))
@@ -388,6 +383,91 @@ struct UserFacingCopyTests {
         var scanner = LiteralScanner(source)
         scanner.scanCode(insideInterpolation: false)
         return scanner.literals
+    }
+
+    /// Read English from the catalog symbols that the file uses, not from all
+    /// the area’s keys. Words from another screen must not satisfy this file’s copy checks.
+    static func copyLiterals(in file: URL) throws -> [Literal] {
+        try stringLiterals(in: String(contentsOf: file, encoding: .utf8)) + catalogLiterals(in: file)
+    }
+
+    /// Only what the file takes from its area's catalog.
+    static func catalogLiterals(in file: URL) throws -> [Literal] {
+        let source = try String(contentsOf: file, encoding: .utf8)
+        return try catalogCopy(for: file).flatMap { entry -> [Literal] in
+            let references = entry.references.map { "\(NSRegularExpression.escapedPattern(for: $0))\\b" }
+            guard let use = source.range(of: references.joined(separator: "|"), options: .regularExpression) else { return [] }
+            let line = source[..<use.lowerBound].reduce(1) { $1.isNewline ? $0 + 1 : $0 }
+            return entry.values.map { Literal(line: line, text: $0) }
+        }
+    }
+
+    /// A test that checks a specific call site sometimes needs the literal there.
+    /// Resolve plain catalog properties there without changing the Swift around them.
+    static func sourceWithCatalogCopy(at file: URL) throws -> String {
+        var source = try String(contentsOf: file, encoding: .utf8)
+        for entry in try catalogCopy(for: file) where entry.values.count == 1 {
+            let text = entry.values[0]
+            let literal = try JSONEncoder().encode(text)
+            source = source.replacingOccurrences(of: "String(localized: \(entry.symbol))",
+                with: String(decoding: literal, as: UTF8.self))
+        }
+        return source
+    }
+
+    private struct CatalogCopy: Decodable {
+        struct Unit: Decodable { let value: String }
+        struct Form: Decodable { let stringUnit: Unit }
+        struct Variations: Decodable { let plural: [String: Form] }
+        struct Substitution: Decodable { let variations: Variations }
+        struct Language: Decodable {
+            let stringUnit: Unit?
+            let variations: Variations?
+            let substitutions: [String: Substitution]?
+
+            var texts: [String] {
+                if let stringUnit, let substitutions {
+                    return substitutions.flatMap { name, substitution in
+                        substitution.variations.plural.values.map {
+                            stringUnit.value.replacingOccurrences(of: "%#@\(name)@", with: $0.stringUnit.value)
+                        }
+                    }
+                }
+                if let stringUnit { return [stringUnit.value] }
+                return variations?.plural.values.map(\.stringUnit.value) ?? []
+            }
+        }
+        struct Entry: Decodable { let localizations: [String: Language] }
+        let strings: [String: Entry]
+    }
+
+    private static func catalogCopy(for file: URL) throws -> [(symbol: String, references: [String], values: [String])] {
+        func words(of folder: URL) -> URL { folder.appendingPathComponent("\(folder.lastPathComponent).xcstrings") }
+        // An area's subfolders share the catalog at the top of the area.
+        var directory = file.deletingLastPathComponent()
+        while !FileManager.default.fileExists(atPath: words(of: directory).path) {
+            directory = directory.deletingLastPathComponent()
+            guard directory.path.hasPrefix(repositoryRoot.path + "/") else { return [] }
+        }
+        let table = directory.lastPathComponent
+        let catalog = words(of: directory)
+        let decoded = try JSONDecoder().decode(CatalogCopy.self, from: Data(contentsOf: catalog))
+        let sistersURL = directory.appendingPathComponent("\(table)+Sisters.swift")
+        let sisters = FileManager.default.fileExists(atPath: sistersURL.path) ? try String(contentsOf: sistersURL, encoding: .utf8) : ""
+        func swiftName(_ key: String) -> String {
+            let pieces = key.split(separator: "_")
+            return pieces.prefix(1).joined() + pieces.dropFirst().map { $0.prefix(1).uppercased() + String($0.dropFirst()) }.joined()
+        }
+        return decoded.strings.compactMap { key, entry in
+            guard let values = entry.localizations["en"]?.texts else { return nil }
+            let name = swiftName(key)
+            let symbol = ".\(table).\(name)"
+            var references = [symbol]
+            if let suffix = key.range(of: "__"), sisters.contains("return \(name)") {
+                references.append(".\(table).\(swiftName(String(key[..<suffix.lowerBound])))")
+            }
+            return (symbol, references, values)
+        }
     }
 
     /// Swift sources under the app and notification extension, plus the share

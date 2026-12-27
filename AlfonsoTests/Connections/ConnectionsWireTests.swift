@@ -15,10 +15,10 @@ struct ConnectionsWireTests {
 
     @Test func fixtureInventoriesMatchTheProducerManifests() throws {
         let pins = [
-            ("connections-app-v1", "f688ce80bd59a47c470e835cb1c1f1c0f000d2818905f96af1948079dd4db37d", [:]),
-            ("person-action-rules-v1", "21917c3dcd3c23885d65c9fb6e8d06e33777e06967425167baa27304fce0b7ad",
-             ["README.md": "2c6cd64588918fb894082fac73346907fbca7f569f368f11a637b11a9a9fec60"]),
-            ("connections-local-mcp-v1", "36551469d6bdee0093315ecdc32cce8c92d32f1a8daa9cad7d14d99c470bbbbc", [:]),
+            ("connections-app-v1", "14e00bf30db511d14393235cbc3de328e62f75d8c124ea3f02a54dec782ee387", [:]),
+            ("person-action-rules-v1", "5dc381ed66bff37580ca8f722259bb428257edf771eed9deb64fa0a8151f2fc9",
+             ["README.md": "759747aa82673c3a6b330a24fde1170759551860c093e967c31557f1a888b705"]),
+            ("connections-local-mcp-v1", "f9b48b10aa84e66c8365cbf3d986edb9e6bb8d4ee8d7aedf9584023aaadf9eda", [:]),
         ]
         for (name, manifestDigest, extras) in pins {
             let folder = Self.fixtures.appendingPathComponent(name)
@@ -167,8 +167,9 @@ struct ConnectionsWireTests {
     @Test func auditUsesOnlyCodedVerdictReasonAndOutcome() throws {
         let page = try Self.decode(Wire.AuditPage.self, frame: Self.appOp("audit_list"), operation: .auditList)
         #expect(page.nextCursor == nil && !page.hasUnreadableRows)
-        #expect(page.entries.count == 1)
-        let entry = try #require(page.entries.first)
+        // The newest first: two cards that nobody answered, then the call that ran.
+        #expect(page.entries.count == 3)
+        let entry = try #require(page.entries.last)
         #expect(entry.id == 6 && entry.timestampMs == 1_767_484_800_000)
         #expect(entry.title == "Send mail" && entry.holder == .agent("agent-a"))
         #expect(entry.verdict == .allowed && entry.reasonCode == "credential_resolved" && entry.outcome == nil)
@@ -178,10 +179,9 @@ struct ConnectionsWireTests {
         #expect(!String(reflecting: entry).contains("The call passed the safety checks"))
     }
 
-    /// The next Service Connections lists a card that nobody answered. It says why, instead of only "Refused".
+    /// A card that nobody answered says why, instead of only "Refused".
     @Test func aCardThatNobodyAnsweredSaysWhy() throws {
-        let sample = try #require(try Self.fixture("person-action-rules-next-pretag/app-ops.json")["audit_list"] as? [String: Any])
-        let page = try Self.decode(Wire.AuditPage.self, frame: #require(sample["reply"] as? [String: Any]), operation: .auditList)
+        let page = try Self.decode(Wire.AuditPage.self, frame: Self.appOp("audit_list"), operation: .auditList)
         #expect(!page.hasUnreadableRows && page.entries.map(\.verdict) == [.refused, .refused, .allowed])
         #expect(page.entries.map(\.refusalReason) == ["The approval was withdrawn", "The approval expired", nil])
     }

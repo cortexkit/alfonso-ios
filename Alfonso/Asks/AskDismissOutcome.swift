@@ -37,11 +37,11 @@ enum AskDismissOutcome: Equatable {
     /// One line for the surface that asked, in the user's terms.
     var presentation: String {
         switch self {
-        case .dismissed: return "Ask dismissed."
-        case .alreadyAnswered: return "Already answered — the answer stands."
-        case .alreadyResolved: return "Already resolved."
-        case .notFound: return "This ask no longer exists."
-        case let .refused(code): return "Could not dismiss this ask (\(code))."
+        case .dismissed: return String(localized: .Asks.dismissConfirmed)
+        case .alreadyAnswered: return String(localized: .Asks.dismissAlreadyAnswered)
+        case .alreadyResolved: return String(localized: .Asks.dismissAlreadyResolved)
+        case .notFound: return String(localized: .Asks.dismissGone)
+        case let .refused(code): return String(localized: .Asks.dismissFailedCode(code: code))
         }
     }
 }

@@ -76,7 +76,7 @@ struct AskListDegradationTests {
             Self.askRow(
                 id: "ask_28135e18", askedAt: 1_700_000_000_000,
                 attachments: [[
-                    "artifactID": "art_ea283c744f50da0c",
+                    "artifactID": "art_0000000000000004",
                     "title": "restart scope",
                     "mime": "text/plain",
                     "byteCount": 2048,
@@ -88,7 +88,7 @@ struct AskListDegradationTests {
         #expect(page.unreadable.isEmpty, "a pointer attachment is a valid shape, not a broken row")
         let ask = try #require(page.asks.first)
         let attachment = try #require(ask.attachments?.first)
-        #expect(attachment.artifactID == "art_ea283c744f50da0c")
+        #expect(attachment.artifactID == "art_0000000000000004")
         #expect(attachment.index == nil, "minting an ordinal for a pointer would collide with inline indexes")
         #expect(attachment.title == "restart scope")
     }
@@ -190,8 +190,8 @@ struct AskAttachmentFetchIdentityTests {
         let client = RecordingAttachmentClient()
 
         _ = try? await client.askAttachmentContent(
-            requestID: "ask_28135e18", ref: .artifact("art_ea283c744f50da0c"))
-        #expect(client.lastParams?["artifactID"] as? String == "art_ea283c744f50da0c")
+            requestID: "ask_28135e18", ref: .artifact("art_0000000000000004"))
+        #expect(client.lastParams?["artifactID"] as? String == "art_0000000000000004")
         #expect(client.lastParams?["index"] == nil,
             "a pointer carries no ordinal; sending one would address the wrong arm")
 

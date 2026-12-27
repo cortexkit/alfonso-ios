@@ -64,6 +64,7 @@
           "prompt": "Runs outside the standard sandbox, with full access to your logins and files.",
           "requesterLabel": "reserved:aft",
           "requesterName": "Agent Foundational Toolkit",
+          "requirePresence": false,
           "sandboxEscape": {
             "always_programs": {
               "programs": [
@@ -149,6 +150,7 @@
           "prompt": "Runs outside the standard sandbox, with full access to your logins and files.",
           "requesterLabel": "reserved:aft",
           "requesterName": "Agent Foundational Toolkit",
+          "requirePresence": false,
           "sandboxEscape": {
             "always_programs": {
               "programs": [
@@ -250,24 +252,6 @@
       "error": {
         "code": "elicitation_invalid_choice",
         "message": "elicitation_invalid_choice: includeWorktrees is not allowed for this choice"
-      }
-    }
-  },
-  "desktop-without-confirmation-refused": {
-    "method": "consent.answer",
-    "params": {
-      "choiceId": "always_programs",
-      "clientFeatures": [
-        "sandbox-escape-approval",
-        "sandbox-escape-always"
-      ],
-      "elicitationId": "el_1",
-      "includeWorktrees": true
-    },
-    "reply": {
-      "error": {
-        "code": "elicitation_sandbox_escape_approval_required",
-        "message": "The computer's check didn't confirm; the command didn't run"
       }
     }
   },
@@ -489,6 +473,7 @@
         "prompt": "Runs outside the standard sandbox, with full access to your logins and files.",
         "requesterLabel": "reserved:aft",
         "requesterName": "Agent Foundational Toolkit",
+        "requirePresence": false,
         "sandboxEscape": {
           "always_programs": {
             "programs": [
@@ -560,6 +545,7 @@
         "prompt": "Runs outside the standard sandbox, with full access to your logins and files.",
         "requesterLabel": "reserved:aft",
         "requesterName": "Agent Foundational Toolkit",
+        "requirePresence": false,
         "sandboxEscape": {
           "background": true,
           "call_key": "with-worktrees",

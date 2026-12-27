@@ -92,7 +92,7 @@ struct ChatUploadTests {
 
     @Test func pinnedPhoneUploadsAreByteForByte() throws {
         let sums = try UploadSamples.data("SHA256SUMS")
-        #expect(AttachmentUploadPlan.digestHex(of: sums) == "c38afd0a9c7cc7ce1d1cffda3d129ba16a272cbcb51676c457d9509f0554ba7f")
+        #expect(AttachmentUploadPlan.digestHex(of: sums) == "6d7b0caa3724e5e15cc9d20be1b376c528b6b8b2c49168feffcaaca582e1bd1b")
         let lines = String(decoding: sums, as: UTF8.self).split(separator: "\n")
         #expect(lines.count == 84)
         for line in lines {
@@ -2445,7 +2445,7 @@ private enum UploadReferenceSamples {
 extension ChatUploadTests {
     @Test func pinnedUploadReferenceRecordingsAreByteForByte() throws {
         let manifest = try UploadReferenceSamples.data("SHA256SUMS")
-        #expect(AttachmentUploadPlan.digestHex(of: manifest) == "aa1f83c3afdee5114aff8d0e6df8edb294461208460ed83809aa2e6962d5c7f1")
+        #expect(AttachmentUploadPlan.digestHex(of: manifest) == "a68d55db40cc2bec670910cd7ed4cabbf899339783396dadd465302ec095ccfc")
         let lines = String(decoding: manifest, as: UTF8.self).split(separator: "\n")
         #expect(lines.count == 32)
         for line in lines {

@@ -5,33 +5,54 @@ import UIKit
 // them, and what the button that signs does.
 
 enum CatalogReviewTicksWords {
-    static let title = "What you allow"
+    static let title = String(localized: .Catalog.pkgAllowTitle)
 
     /// Below a ticked Fonso for whom the review has no permission for all computers. `computer` is the one that installs.
-    static func onlyOn(_ computer: String) -> String { "Only on \(computer)" }
+    static func onlyOn(_ computer: String) -> String { String(localized: .Catalog.signInOnlyOn(computer: computer)) }
 
     /// Above the button that signs, as long as the end of "What you allow" hasn't been in sight.
-    static let scrollToEnd = "Scroll to the end to see what you allow."
+    static let scrollToEnd = String(localized: .Catalog.pkgScrollToTheEnd)
 
     /// Above what an updated flow gets more access to.
-    static func canDoMore(_ flow: String) -> String { "\(flow) can do more after this update" }
+    static func canDoMore(_ flow: String) -> String { String(localized: .Catalog.pkgFlowCanMore(flow: flow)) }
 
     /// The tick below it.
-    static func allowAccess(_ flow: String) -> String { "Allow more access for \(flow)" }
+    static func allowAccess(_ flow: String) -> String { String(localized: .Catalog.pkgFlowAllowMore(flow: flow)) }
 
     /// Above the button, as long as a flow's new access has no tick.
-    static let accessFirst = "Allow the new access above first."
+    static let accessFirst = String(localized: .Catalog.pkgFlowAllowFirst)
 
     /// Nobody knows whether the installation arrived, and the computer can't be asked now.
     static func unknownWhileAway(_ computer: String) -> String {
-        "We haven’t heard back yet, and \(computer) isn’t connected. Check the status when it is."
+        String(localized: .Catalog.pkgReplyMissingAway(computer: computer))
     }
 
-    static func button(_ verb: String, check: DeviceOwnerCheck) -> String { "\(verb) with \(check.name)" }
+    static func button(_ verb: Verb, check: DeviceOwnerCheck) -> String {
+        let name = check == .passcode ? nil : check.name
+        return switch verb {
+        case .install: String(localized: .Catalog.pkgYesInstallWith(check: name))
+        case .update: String(localized: .Catalog.pkgYesUpdateWith(check: name))
+        case .approve(let computer): String(localized: .Catalog.pkgYesApproveWith(computer: computer, check: name))
+        }
+    }
+
+    /// What a press on the button of the page does.
+    enum Verb {
+        case install, update
+        case approve(computer: String)
+
+        var title: String {
+            switch self {
+            case .install: String(localized: .Catalog.pkgYesBaseInstall)
+            case .update: String(localized: .Catalog.pkgYesBaseUpdate)
+            case .approve(let computer): String(localized: .Catalog.pkgYesApprove(computer: computer))
+            }
+        }
+    }
 
     /// Below the button, when the computer checks once more who the person is.
     static func asksOnceMore(_ computer: String) -> String {
-        "\(computer) then asks once more, because not all of this comes from CortexKit."
+        String(localized: .Catalog.pkgAsksOnceMore(computer: computer))
     }
 }
 

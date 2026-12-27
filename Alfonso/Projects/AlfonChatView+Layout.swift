@@ -88,9 +88,9 @@ extension AlfonChatViewController {
         controller.onSightChanged = { [weak self] in self?.tellListWhatIsInSight() }
         controller.removalTitle = { [weak self] record in
             guard let self else { return nil }
-            if canTakeBack(record) { return isReadOnly ? nil : "Delete" }
+            if canTakeBack(record) { return isReadOnly ? nil : String(localized: .Projects.chatDelete) }
             // A message the computer has is a part of the chat.
-            return listedSends.contains(record.clientMessageID ?? record.id) ? nil : "Remove from this device"
+            return listedSends.contains(record.clientMessageID ?? record.id) ? nil : String(localized: .Projects.chatRemoveHere)
         }
         controller.waitingActions = { [weak self] in self?.waitingActions(for: $0) }
         controller.onQuoteMessage = { [weak self] in self?.linkScope.quoteSelection?($0) }

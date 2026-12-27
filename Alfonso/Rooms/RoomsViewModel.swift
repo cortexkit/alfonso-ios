@@ -752,7 +752,7 @@ final class RoomsViewModel {
               }) else { return nil }
         let names = clients.indices.map(shownName)
         return UnreachableNote(title: UnconfirmedAppWords.title(names),
-                               detail: UnconfirmedAppWords.comeLater("Your rooms", from: names),
+                               detail: String(localized: .Rooms.roomsComeLater(count: names.count)),
                                symbol: "exclamationmark.triangle")
     }
 
@@ -762,7 +762,7 @@ final class RoomsViewModel {
         guard unreachableComputers.count < clients.count else { return [] }
         return unconfirmedComputers.sorted().map {
             UnreachableNote(title: UnconfirmedAppWords.title(shownName($0)),
-                            detail: "Its rooms show as they were last seen.",
+                            detail: String(localized: .Rooms.roomsLastSeen),
                             symbol: "exclamationmark.triangle")
         }
     }
@@ -787,15 +787,17 @@ final class RoomsViewModel {
     /// "the computer".
     static func unreachableNote(names: [String]) -> UnreachableNote? {
         guard !names.isEmpty else { return nil }
-        let named = names.map { name in
+        let named = names.map { name -> String? in
             let shown = name.trimmingCharacters(in: .whitespacesAndNewlines)
-            return shown.isEmpty ? "the computer" : shown
+            return shown.isEmpty ? nil : shown
         }
+        let computers = named.count == 1 ? named[0]
+            : named.map { $0 ?? String(localized: .Rooms.theComputer) }.joined(separator: " or ")
         return UnreachableNote(
-            title: "Can't reach \(named.joined(separator: " or "))",
+            title: String(localized: .Rooms.cantReach(computer: computers)),
             detail: named.count == 1
-                ? "Its rooms show as they were last seen."
-                : "Their rooms show as they were last seen.")
+                ? String(localized: .Rooms.roomsLastSeen)
+                : String(localized: .Rooms.roomsLastSeenSeveral))
     }
 
     // MARK: Watches
@@ -1237,7 +1239,7 @@ final class RoomsViewModel {
     // MARK: Mutations
 
     var roomComputerChoices: [String] {
-        clients.indices.map { computerNames.indices.contains($0) ? computerNames[$0] : "Computer \($0 + 1)" }
+        clients.indices.map { computerNames.indices.contains($0) ? computerNames[$0] : String(localized: .Rooms.computerNumber(number: $0 + 1)) }
     }
 
     func pendingCreation(computer: Int) -> NewRoomDraft? {
@@ -1299,7 +1301,7 @@ final class RoomsViewModel {
     var unansweredInvites: [InviteCandidate] {
         pendingRoomActions.compactMap { action in
             guard action.kind == .invite, let agentID = action.agentID else { return nil }
-            let name = action.agent ?? creatures.entry(agentID: agentID)?.name ?? "this Fonso"
+            let name = action.agent ?? creatures.entry(agentID: agentID)?.name ?? String(localized: .Rooms.thisFonso)
             return InviteCandidate(agentID: agentID, name: name,
                 author: RoomAuthor(name: name, creature: nil, tint: RoomStyle.tint(for: name), isSelf: false))
         }
@@ -1333,7 +1335,7 @@ final class RoomsViewModel {
             } else if receipt.state == .rejected {
                 throw RoomWriteRejected(reason: receipt.reason)
             } else {
-                notice = kind == .leave ? "You left the room." : "The room has ended."
+                notice = kind == .leave ? String(localized: .Rooms.memberYouLeft) : String(localized: .Rooms.memberHasEnded)
             }
         } catch where kind == .leave && error.managementCode == "unknown_member" {
             leftRooms.insert(roomId)
@@ -1389,18 +1391,18 @@ final class RoomsViewModel {
         }
     }
 
-    private static let postSaveFailure = "Couldn't save this post on the phone. Try again."
+    private static let postSaveFailure = String(localized: .Rooms.roomPostNotSaved)
 
     /// The sentence for a failed signal. A refusal because this device
     /// isn't a member of the room is said plainly. Other refusals use the app's
     /// wording too: the computer's own error text can name internal identities and IDs.
-    private static func mutationFailureText(_ error: Error, notMemberText: String, computer: String) -> String? {
+    private static func mutationFailureText(_ error: Error, notMemberText: String, computer: String?) -> String? {
         if error.storeBusyRetryDelay != nil || error.isCancellation { return nil }
         if error.managementCode == RoomActionAvailability.notMemberCode { return notMemberText }
         return RoomLifecycleWording.failure(error, computer: computer)
     }
 
-    private static func readFailureText(_ error: Error, computer: String) -> String? {
+    private static func readFailureText(_ error: Error, computer: String?) -> String? {
         if error.storeBusyRetryDelay != nil || error.isCancellation { return nil }
         return RoomLifecycleWording.refusal(error.managementCode, computer: computer)
     }
@@ -1554,18 +1556,19 @@ final class RoomsViewModel {
     /// supplies the stored name; the colour matches the person's own posts.
     var verifiedWordsAuthor: RoomAuthor {
         let name = snapshot?.members?.first { $0.identity.harness == Self.operatorHarness }?.displayName
-        return RoomAuthor(name: name.flatMap { $0.isEmpty ? nil : $0 } ?? "You",
-            creature: nil, tint: .neutral, isSelf: true)
+        let known = name.flatMap { $0.isEmpty ? nil : $0 }
+        return RoomAuthor(name: known ?? String(localized: .Rooms.talkYou),
+            creature: nil, tint: .neutral, isSelf: true, isCalledYou: known == nil)
     }
 
     /// A beat's stored label and agent ID outlast the session that wrote it.
     /// Older beats use their stored address to look up a name instead.
     func author(_ author: EventAuthor?, label: String? = nil) -> RoomAuthor {
         guard let author, author.kind == "member" else {
-            return RoomAuthor(name: "Room", creature: nil, tint: .neutral, isSelf: false)
+            return RoomAuthor(name: String(localized: .Rooms.roomAuthor), creature: nil, tint: .neutral, isSelf: false)
         }
         if isSelf(author) {
-            return RoomAuthor(name: "You", creature: nil, tint: .neutral, isSelf: true)
+            return RoomAuthor(name: String(localized: .Rooms.talkYou), creature: nil, tint: .neutral, isSelf: true, isCalledYou: true)
         }
         let agent = author.agentId == nil
             ? creatures.entry(harness: author.harness, session: author.sessionId)
@@ -1574,7 +1577,7 @@ final class RoomsViewModel {
             ?? (author.agentId == nil
                 ? memberName(harness: author.harness, session: author.sessionId)
                 : memberName(agentId: author.agentId))
-            ?? author.harness ?? "Member"
+            ?? author.harness ?? String(localized: .Rooms.roomAuthorUnnamed)
         return RoomAuthor(
             name: name, creature: agent?.creature,
             tint: agent?.tint ?? RoomStyle.tint(for: author.sessionId ?? name), isSelf: false)
@@ -1583,7 +1586,7 @@ final class RoomsViewModel {
     /// The name of whoever an invitation or a floor grant names.
     func targetName(_ target: RoomTargetIdentity?, label: String?, fallback: String?) -> String? {
         // The reader is "you" even when the beat carries a label for them.
-        if target?.harness == Self.operatorHarness { return "you" }
+        if target?.harness == Self.operatorHarness { return String(localized: .Rooms.youActedOn) }
         if let label { return label }
         guard let target else { return fallback }
         if let agentId = target.agentId {
@@ -1731,7 +1734,7 @@ final class RoomsViewModel {
                 invitation: Self.invitationWording(member.rsvp),
                 removableName: name,
                 agentID: agentID,
-                removalStatus: removal.map { _ in "Removing \(author.name)…" })
+                removalStatus: removal.map { _ in String(localized: .Rooms.memberBeingRemoved(name: author.name)) })
         }
         return rows.sorted { lhs, rhs in
             if lhs.author.isSelf != rhs.author.isSelf { return rhs.author.isSelf }
@@ -1797,7 +1800,7 @@ final class RoomsViewModel {
     /// What the invite list says when it offers nobody: either every Fonso is a
     /// member, or the phone knows none.
     var nobodyToInvite: String {
-        creatures.entries.isEmpty ? "No Fonsos to invite." : "Everybody is in this room already."
+        creatures.entries.isEmpty ? String(localized: .Rooms.newRoomNoFonsos) : String(localized: .Rooms.membersAllIn)
     }
 
     /// What adding a member came to, in the words the person sees: an added
@@ -1841,7 +1844,7 @@ final class RoomsViewModel {
             }
             return .added(Self.addedText(candidate.name, isMeeting: isMeeting))
         } catch {
-            if error.managementCode == "already_exists" { return .added("\(candidate.name) is already a member.") }
+            if error.managementCode == "already_exists" { return .added(String(localized: .Rooms.memberIsIn(name: candidate.name))) }
             if error.managementCode != nil && error.storeBusyRetryDelay == nil {
                 return .failed(Self.inviteFailureText(error, name: candidate.name, computer: computerName))
             }
@@ -1852,19 +1855,19 @@ final class RoomsViewModel {
     /// The sentence for an invite the computer refused outright. Refusal codes
     /// this screen knows get their own sentence; any other code gets the room
     /// actions' general wording, never the computer's own text.
-    static func inviteFailureText(_ error: Error, name: String, computer: String = HiringWords.unnamedComputer) -> String {
+    static func inviteFailureText(_ error: Error, name: String, computer: String? = nil) -> String {
         switch error.managementCode {
-        case "name_unknown", "agent_unknown": return "\(name) isn't a registered Fonso on this room's computer."
-        case "forbidden": return "\(name) can't be added to this room."
-        case "unknown_member": return "\(name) couldn't be added."
-        case "remote_invite_unavailable": return "\(name) can't be invited right now."
-        case "remote_invite_requires_shared_room": return "You can only invite Fonsos from other computers to a shared room."
+        case "name_unknown", "agent_unknown": return String(localized: .Rooms.inviteNotRegistered(name: name))
+        case "forbidden": return String(localized: .Rooms.inviteRefused(name: name))
+        case "unknown_member": return String(localized: .Rooms.memberNotAdded(name: name))
+        case "remote_invite_unavailable": return String(localized: .Rooms.inviteNotNow(name: name))
+        case "remote_invite_requires_shared_room": return String(localized: .Rooms.memberNeedsShared)
         default: return RoomLifecycleWording.failure(error, computer: computer)
         }
     }
 
     private static func addedText(_ name: String, isMeeting: Bool) -> String {
-        isMeeting ? "\(name) was invited." : "\(name) was added."
+        isMeeting ? String(localized: .Rooms.memberWasInvited(name: name)) : String(localized: .Rooms.memberWasAdded(name: name))
     }
 
     /// What removing a member came to, in the words the person sees above
@@ -1892,13 +1895,13 @@ final class RoomsViewModel {
         return await send(.removal(roomId: scope.roomId, name: name, agentID: row.agentID), name: name, scope: scope)
     }
 
-    private func send(_ removal: RoomLifecycleActions.Action, name: String, scope: OpenRoom) async -> RemoveOutcome {
+    private func send(_ removal: RoomLifecycleActions.Action, name: String?, scope: OpenRoom) async -> RemoveOutcome {
         let roomId = scope.roomId
         do {
             let reply = try await lifecycle.perform(removal, computer: computerKeys[scope.computer], client: clients[scope.computer])
             guard case let .mutation(result) = reply else { throw RoomLifecycleUnresolved() }
             if result.receipt.state == .rejected {
-                return .failed("\(name) couldn't be removed.\n" + SharedRoomWording.reason(result.receipt.reason,
+                return .failed(String(localized: .Rooms.memberNotRemoved(name: name)) + "\n" + SharedRoomWording.reason(result.receipt.reason,
                     for: .other, computer: computerName(scope.computer)))
             }
             // Until the room has decided it, read the room on the computer that has the request.
@@ -1908,17 +1911,17 @@ final class RoomsViewModel {
         } catch {
             if error.managementCode == "unknown_member" {
                 if activeRoomId == roomId { postsChanged(in: roomId) }
-                return .removed("\(name) isn't in this room anymore.")
+                return .removed(String(localized: .Rooms.memberIsOut(name: name)))
             }
             return .failed(Self.removeFailureText(error, name: name))
         }
     }
 
     /// The sentence for a removal the computer refused, or that didn't reach it.
-    static func removeFailureText(_ error: Error, name: String) -> String {
+    static func removeFailureText(_ error: Error, name: String?) -> String {
         switch error.managementCode {
-        case "forbidden": return "\(name) can't be removed from this room."
-        default: return "\(name) couldn't be removed."
+        case "forbidden": return String(localized: .Rooms.memberRemoveRefused(name: name))
+        default: return String(localized: .Rooms.memberNotRemoved(name: name))
         }
     }
 
@@ -1927,8 +1930,8 @@ final class RoomsViewModel {
     nonisolated static func invitationWording(_ rsvp: String?) -> String? {
         switch rsvp {
         case nil, "accepted": return nil
-        case "declined": return "Declined"
-        default: return "Invited"
+        case "declined": return String(localized: .Rooms.memberDeclined)
+        default: return String(localized: .Rooms.memberInvited)
         }
     }
 
@@ -1936,15 +1939,22 @@ final class RoomsViewModel {
     /// joined".
     func systemLine(_ line: RoomSystemLine) -> String {
         let events = line.seqs.compactMap { seq in self.events.first { $0.seq == seq } }
-        let authors = events.compactMap { event -> String? in
+        let authors = events.compactMap { event -> RoomAuthor? in
             guard event.author?.kind == "member" else { return nil }
-            return author(event.author, label: event.authorLabel).name
+            return author(event.author, label: event.authorLabel)
+        }
+        // Only events that act on somebody are in this list, so it can be shorter than `events`.
+        let readerIsTarget = events.compactMap { event -> Bool? in
+            guard targetName(event.body?.target, label: event.targetLabel, fallback: event.body?.displayName) != nil else { return nil }
+            return event.body?.target?.harness == Self.operatorHarness
         }
         let targets = events.compactMap { targetName($0.body?.target, label: $0.targetLabel, fallback: $0.body?.displayName) }
         return RoomWording.systemLine(
-            kind: line.kind, authors: authors, targets: targets,
+            kind: line.kind, authors: authors.map(\.name), targets: targets,
             reasons: events.map { $0.body?.reason ?? "" },
-            rsvps: events.compactMap { $0.body?.rsvp })
+            rsvps: events.compactMap { $0.body?.rsvp },
+            byReader: !authors.isEmpty && authors.allSatisfy { $0.isCalledYou },
+            toReader: !readerIsTarget.isEmpty && readerIsTarget.allSatisfy { $0 })
     }
 }
 
@@ -1961,18 +1971,17 @@ extension RoomsViewModel {
         return lastLists[scope.computer]?.first(where: { $0.id == scope.roomId })?.hubFault
     }
 
-    private func computerName(_ index: Int) -> String {
-        guard computerNames.indices.contains(index), !computerNames[index].isEmpty else { return "the computer" }
+    /// Nil for a computer without a name.
+    private func computerName(_ index: Int) -> String? {
+        guard computerNames.indices.contains(index), !computerNames[index].isEmpty else { return nil }
         return computerNames[index]
     }
 
-    var activeLifecycleComputerName: String { lifecycleComputerName(openRoomScope?.computer) }
+    var activeLifecycleComputerName: String? { lifecycleComputerName(openRoomScope?.computer) }
 
-    func lifecycleComputerName(_ index: Int?) -> String {
-        guard let index, computerNames.indices.contains(index), !computerNames[index].isEmpty else {
-            return HiringWords.unnamedComputer
-        }
-        return computerNames[index]
+    /// Nil for a computer without a name, or when no computer is known.
+    func lifecycleComputerName(_ index: Int?) -> String? {
+        index.flatMap(computerName)
     }
 
     var listHubLines: [(computer: Int, text: String)] {
@@ -2093,8 +2102,11 @@ extension RoomsViewModel {
         var id: String { agentID ?? author.name }
         /// A channel seats a Fonso at once; a meeting asks it to come.
         var status: String {
-            let action = "\(isMeeting ? "Inviting" : "Adding") \(author.name)"
-            return waiting == nil ? "\(action)…" : "\(action) · \(SharedRoomWording.waitingForHub)"
+            let name = author.name
+            if isMeeting {
+                return String(localized: waiting == nil ? .Rooms.memberBeingAsked(name: name) : .Rooms.memberBeingAskedWaits(name: name))
+            }
+            return String(localized: waiting == nil ? .Rooms.memberOnTheWay(name: name) : .Rooms.memberOnTheWayWaits(name: name))
         }
     }
 
@@ -2183,7 +2195,7 @@ extension RoomsViewModel {
     private func checkRemovals(in scope: OpenRoom) async {
         for removal in removals(in: scope) where removal.removalReceipt != nil {
             guard isCurrent(scope) else { return }
-            let outcome = await send(removal, name: removal.agent ?? "The Fonso", scope: scope)
+            let outcome = await send(removal, name: removal.agent, scope: scope)
             guard isCurrent(scope) else { return }
             switch outcome {
             case let .removed(text): memberNews = text
@@ -2195,7 +2207,7 @@ extension RoomsViewModel {
         }
     }
 
-    private static func removedText(_ name: String?) -> String { "\(name ?? "The Fonso") was removed." }
+    private static func removedText(_ name: String?) -> String { String(localized: .Rooms.memberWasRemoved(name: name)) }
 
     /// The members page was closed, so what it said has been read.
     func forgetMemberNews() { memberNews = nil }
@@ -2206,7 +2218,7 @@ extension RoomsViewModel {
         // These were never sent again, so the computer has nothing to list.
         let unnamed = lifecycle.invitesNeedingNewChoice(computer: computer, roomId: origin.roomId).map { action in
             RoomPendingRefusal(write: PendingRoomWrite(eventId: action.sendId, kind: "invite", state: .rejected, sendId: action.sendId),
-                status: "\(action.agent ?? "The Fonso") couldn't be added.", reasonLine: RoomLifecycleWording.chooseFonsoAgain)
+                status: String(localized: .Rooms.memberNotAdded(name: action.agent)), reasonLine: RoomLifecycleWording.chooseFonsoAgain)
         }
         return unnamed + pendingRoomWrites.compactMap { write -> RoomPendingRefusal? in
             guard write.state == .rejected else { return nil }
@@ -2215,9 +2227,9 @@ extension RoomsViewModel {
             switch write.kind {
             case "invite":
                 if let name = write.invitee?.displayName, !name.isEmpty {
-                    status = "\(name) couldn't be added."
+                    status = String(localized: .Rooms.memberNotAdded(name: name))
                 } else {
-                    status = "The Fonso couldn't be added."
+                    status = String(localized: .Rooms.memberNotAddedTheFonso)
                 }
                 action = .invite
             case "leave":
@@ -2225,7 +2237,7 @@ extension RoomsViewModel {
                 // out of the room, from whichever of their devices sent it. The
                 // reason line says so on its own; a "Couldn't leave" headline
                 // above it would contradict it.
-                status = write.reason == "unknown_member" ? nil : "Couldn't leave the room."
+                status = write.reason == "unknown_member" ? nil : String(localized: .Rooms.memberLeaveFailed)
                 action = .leave(meeting: snapshot?.room.mode == "meeting")
             default: return nil
             }
@@ -2243,7 +2255,7 @@ extension RoomsViewModel {
             do {
                 guard try postOutbox.delete(id) else { return }
             } catch {
-                status = .failed("Couldn't be removed. " + RoomLifecycleWording.failure(error, computer: lifecycleComputerName(origin.computer)))
+                status = .failed(String(localized: .Rooms.refusalNotCleared) + " " + RoomLifecycleWording.failure(error, computer: lifecycleComputerName(origin.computer)))
                 return
             }
         } else {
@@ -2281,7 +2293,7 @@ extension RoomsViewModel {
             return true
         } catch {
             sharedActivity.endDismissal(eventId, origin: origin,
-                failure: "Couldn't be removed. " + RoomLifecycleWording.failure(error, computer: lifecycleComputerName(origin.computer)))
+                failure: String(localized: .Rooms.refusalNotCleared) + " " + RoomLifecycleWording.failure(error, computer: lifecycleComputerName(origin.computer)))
             return false
         }
     }

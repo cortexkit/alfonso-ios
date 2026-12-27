@@ -63,16 +63,16 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
         var boxes: [MenuBox]
         switch step {
         case .kinds(let choices):
-            boxes = [title("Kind", layout), layout.group(choices.map { kindRow($0, layout: layout, displayed: displayed) },
+            boxes = [title(String(localized: .Catalog.projectKind), layout), layout.group(choices.map { kindRow($0, layout: layout, displayed: displayed) },
                                                          ruleStart: layout.cardInset),
-                     layout.note("Pick one to review the change before you verify it’s you."), content.capsule("Cancel", perform: dismiss)]
+                     layout.note(String(localized: .Catalog.projectPick)), content.capsule(String(localized: .Catalog.pkgCancel), perform: dismiss)]
         case .packs(let choices):
-            boxes = [title("Memory packs", layout), layout.group(choices.map { packRow($0, content: content, displayed: displayed) },
+            boxes = [title(String(localized: .Catalog.projectPacks), layout), layout.group(choices.map { packRow($0, content: content, displayed: displayed) },
                                                                  ruleStart: layout.cardInset),
-                     layout.note("Pick one to review the change before you verify it’s you."), content.capsule("Cancel", perform: dismiss)]
+                     layout.note(String(localized: .Catalog.projectPick)), content.capsule(String(localized: .Catalog.pkgCancel), perform: dismiss)]
         case .checking(let subject):
             boxes = [title(Self.question(subject), layout)] + self.subject(subject, content: content)
-                + [busy("Checking with the computer…", layout), content.capsule("Cancel", perform: dismiss)]
+                + [busy(String(localized: .Catalog.projectChecking), layout), content.capsule(String(localized: .Catalog.pkgCancel), perform: dismiss)]
         case .review(let review):
             boxes = [title(Self.question(review.subject), layout)] + subject(review.subject, content: content)
                 + effect(review.effect, content: content)
@@ -80,16 +80,16 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
                                          enabled: model.canConfirm) { [weak model] in
                 model?.confirm(displayed: displayed)
             })
-            boxes.append(content.capsule("Cancel", perform: dismiss))
+            boxes.append(content.capsule(String(localized: .Catalog.pkgCancel), perform: dismiss))
         case .sending(let review, let checkingLostReply):
-            let status = checkingLostReply ? "Checking whether the computer saved the change…"
-                : "Waiting for \(computerName() ?? "the computer")…"
+            let status = checkingLostReply ? String(localized: .Catalog.projectLooking)
+                : String(localized: .Catalog.pairingWaiting(computer: computerName()))
             boxes = [title(Self.question(review.subject), layout)] + subject(review.subject, content: content)
-                + [busy(status, layout), content.capsule("Close", perform: dismiss)]
+                + [busy(status, layout), content.capsule(String(localized: .Catalog.pkgClose), perform: dismiss)]
         case .finished(let finish, let subject):
             boxes = [title(Self.question(subject), layout)] + self.subject(subject, content: content)
             boxes += finished(finish, content: content, displayed: displayed)
-            boxes.append(content.capsule("Close", perform: dismiss))
+            boxes.append(content.capsule(String(localized: .Catalog.pkgClose), perform: dismiss))
         }
         measure(boxes)
         return boxes
@@ -124,22 +124,22 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
                 lines.append(layout.note(Self.versionLine(scope: choice.scope, version: choice.version), width: width))
                 lines.append(content.code(name, width: width))
             } else {
-                lines.append(layout.note(choice.isCurrent ? "Follows the kind’s default" : "Follow the kind’s default",
+                lines.append(layout.note(choice.isCurrent ? String(localized: .Catalog.projectFollows) : String(localized: .Catalog.projectFollow),
                                          width: width))
             }
             if choice.isCertified { lines.append(seal(layout, width: width)) }
-            if choice.isCurrent { lines.append(layout.note("In use", width: width)) }
+            if choice.isCurrent { lines.append(layout.note(String(localized: .Catalog.projectInUse), width: width)) }
             return .column(lines, gap: 3, width: width)
         }
         let row = layout.row(trailing: check) { _ in body }
-        let label = [choice.title, choice.name, choice.version.map { "Version \($0)" }].compactMap { $0 }.joined(separator: ", ")
+        let label = [choice.title, choice.name, choice.version.map { String(localized: .Catalog.catVersionLabel(version: $0)) }].compactMap { $0 }.joined(separator: ", ")
         guard !choice.isCurrent else { return row.combined(label, traits: [.staticText, .selected]) }
         return row.action(label) { [weak model] in model?.choosePack(choice, displayed: displayed) }
     }
 
     private func seal(_ layout: HiringLayout, width: CGFloat) -> MenuBox {
         let seal = MenuBox.icon("checkmark.seal.fill", size: 14, color: PaperPalette.inkSoft)
-        let label = "Verified first-party version"
+        let label = String(localized: .Catalog.projectCertified)
         return .line([seal, layout.note(label, width: width - seal.size.width - 5)], gap: 5, centered: false).combined(label)
     }
 
@@ -159,8 +159,8 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
         case .followDefault(let chosen)?:
             return [content.leading("brain", width: layout.width) { width in
                 .column([content.code(chosen.package.name, width: width),
-                         layout.note("Version \(chosen.package.version)", width: width),
-                         layout.note(chosen.selectedBy == .domainDefault ? "The default for this kind" : "The built-in default",
+                         layout.note(String(localized: .Catalog.catVersionLabel(version: chosen.package.version)), width: width),
+                         layout.note(chosen.selectedBy == .domainDefault ? String(localized: .Catalog.projectDefaultKind) : String(localized: .Catalog.projectDefaultBuiltIn),
                                      width: width)], gap: 4, width: width)
             }]
         }
@@ -170,15 +170,15 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
         let layout = content.layout
         switch effect {
         case .kind(.keepsPack(let pack)):
-            var lines = [layout.words("The memory pack stays the same.", width: layout.width)]
+            var lines = [layout.words(String(localized: .Catalog.projectPackStays), width: layout.width)]
             if let name = pack.name { lines.append(content.code(name, width: layout.width)) }
-            if let version = pack.version { lines.append(layout.note("Version \(version)")) }
+            if let version = pack.version { lines.append(layout.note(String(localized: .Catalog.catVersionLabel(version: version)))) }
             if let status = pack.status?.label(on: computerName()) { lines.append(layout.note(status)) }
             return [.column(lines, gap: 4, width: layout.width)]
         case .kind(.uses(let package, let affected)):
             var boxes: [MenuBox] = [.column([
-                layout.words("New memories will use the default pack for this kind.", width: layout.width),
-                content.code(package.name, width: layout.width), layout.note("Version \(package.version)"),
+                layout.words(String(localized: .Catalog.projectNewDefault), width: layout.width),
+                content.code(package.name, width: layout.width), layout.note(String(localized: .Catalog.catVersionLabel(version: package.version))),
             ], gap: 4, width: layout.width)]
             if affected > 0 { boxes.append(content.warning(Self.leftBehind(affected))) }
             return boxes
@@ -188,12 +188,11 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
             return [content.warning(Self.uncheckedKind)]
         case .count(.affected(let affected)):
             guard affected > 0 else {
-                return [layout.words("None of this project’s memories are in categories that pack doesn’t have.", width: layout.width)]
+                return [layout.words(String(localized: .Catalog.projectNoneOutside), width: layout.width)]
             }
             return [content.warning(Self.leftBehind(affected))]
         case .count(.unavailable):
-            return [content.warning("The number of memories this leaves behind can’t be read right now. "
-                                    + "Memories in categories that pack doesn’t have stay stored, but nightly upkeep will skip them.")]
+            return [content.warning(String(localized: .Catalog.projectLeftUncounted))]
         }
     }
 
@@ -201,30 +200,29 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
         let layout = content.layout
         switch finish {
         case .declined:
-            return [layout.words("The former choice stays. \(VerificationWords.incomplete)", width: layout.width)]
+            return [layout.words("\(String(localized: .Catalog.projectFormerStays)) \(VerificationWords.incomplete)", width: layout.width)]
         case .stale:
-            return [content.warning("The project changed on the computer. The page shows its current state. "
-                                    + "Choose again if you still want this change.")]
+            return [content.warning(String(localized: .Catalog.projectChangedThere))]
         case .refused:
             // The refusal code is never shown; the sentence says what happened.
-            return [content.warning("The computer refused this change.")]
+            return [content.warning(String(localized: .Catalog.projectRefused))]
         case .notSent:
-            return [content.warning("The change wasn’t sent.")]
+            return [content.warning(String(localized: .Catalog.projectNotSent))]
         case .unknown(let canCheck):
-            var boxes = [content.warning("The computer’s reply was lost. It isn’t known yet whether the change was saved.")]
+            var boxes = [content.warning(String(localized: .Catalog.projectReplyLost))]
             if canCheck {
-                boxes.append(content.capsule("Check status", primary: true) { [weak model] in
+                boxes.append(content.capsule(String(localized: .Catalog.pkgCheckStatus), primary: true) { [weak model] in
                     model?.checkStatus(displayed: displayed)
                 })
             }
             return boxes
         case .unconfirmed:
-            return [content.warning("The computer’s reply didn’t confirm this change. The page shows what the computer reports now.")]
+            return [content.warning(String(localized: .Catalog.projectUnconfirmed))]
         case .notChecked:
-            return [content.warning("This change couldn’t be checked."),
-                    content.capsule("Check again", primary: true) { [weak model] in model?.checkAgain(displayed: displayed) }]
+            return [content.warning(String(localized: .Catalog.projectCantCheck)),
+                    content.capsule(String(localized: .Catalog.pkgCheckAgain), primary: true) { [weak model] in model?.checkAgain(displayed: displayed) }]
         case .noReplacement:
-            return [content.warning("The computer couldn’t name the pack this project would follow instead.")]
+            return [content.warning(String(localized: .Catalog.projectNoReplacement))]
         }
     }
 
@@ -247,35 +245,32 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
 }
 
 extension CatalogProjectSheet {
-    static let stopsSaving = "This project will stop saving new memories. Existing memories stay stored. "
-        + "Pick a memory pack or change the kind back to resume saving."
-    static let uncheckedKind = "We couldn’t check whether this project will keep saving memories."
+    static let stopsSaving = String(localized: .Catalog.projectStopsSaving)
+    static let uncheckedKind = String(localized: .Catalog.projectNotCheckedKind)
 
     static func leftBehind(_ count: Int) -> String {
-        let verb = count == 1 ? "is" : "are"
-        return "\(count) of this project’s memories \(verb) in categories that pack doesn’t have. "
-            + "These memories stay stored, but nightly upkeep will skip them."
+        String(localized: .Catalog.projectLeftBehind(total: String(count), count: count))
     }
 
     static func question(_ subject: Action.Subject?) -> String {
         switch subject {
-        case .kind(nil, _)?: "Clear the project kind?"
-        case .kind(_, let title)?: "Change the kind to \(title)?"
-        case .pack?: "Use this memory pack?"
-        case .followDefault?, nil: "Use the default memory pack?"
+        case .kind(nil, _)?: String(localized: .Catalog.projectAskClear)
+        case .kind(_, let title)?: String(localized: .Catalog.projectQuestionKind(kind: title))
+        case .pack?: String(localized: .Catalog.projectAskPack)
+        case .followDefault?, nil: String(localized: .Catalog.projectAskDefault)
         }
     }
 
     static func confirmTitle(_ subject: Action.Subject) -> String {
         switch subject {
-        case .kind(nil, _): VerificationWords.after("Clear kind")
-        case .kind: VerificationWords.after("Change kind")
-        case .pack(_, let title, _, _): VerificationWords.after("Use \(title)")
-        case .followDefault: VerificationWords.after("Use the default")
+        case .kind(nil, _): VerificationWords.after(String(localized: .Catalog.projectClearKind))
+        case .kind: VerificationWords.after(String(localized: .Catalog.projectChangeKind))
+        case .pack(_, let title, _, _): VerificationWords.after(String(localized: .Catalog.makeupUse(choice: title)))
+        case .followDefault: VerificationWords.after(String(localized: .Catalog.projectUseDefault))
         }
     }
 
     static func versionLine(scope: String?, version: String?) -> String {
-        [scope, version.map { "Version \($0)" }].compactMap { $0 }.joined(separator: " · ")
+        [scope, version.map { String(localized: .Catalog.catVersionLabel(version: $0)) }].compactMap { $0 }.joined(separator: " · ")
     }
 }

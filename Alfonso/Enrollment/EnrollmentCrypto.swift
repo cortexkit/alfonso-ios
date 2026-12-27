@@ -139,7 +139,7 @@ enum EnrollmentCrypto {
     }
 }
 
-enum EnrollmentError: LocalizedError, Equatable {
+enum EnrollmentError: Error, Equatable {
     case invalidServerChallenge(String)
     case notPersonalAccount(httpStatus: Int? = nil)
     case server(String, httpStatus: Int? = nil)
@@ -175,55 +175,13 @@ enum EnrollmentError: LocalizedError, Equatable {
         return nil
     }
 
-    var errorDescription: String? {
+    /// What went wrong in a programmer's words or in the service's. Nil when the
+    /// person gets a sentence of the app's own, which `EnrollmentWording.swift` has.
+    var technicalMessage: String? {
         switch self {
-        case let .refused(_, message, _):
-            return message
-        case .approvalUnavailable:
-            return "Your account is changing how it approves new devices. Try again in a minute."
-        case let .notYet(code, until):
-            return Self.notYetSentence(code, until: until)
-        case let .invalidServerChallenge(message):
-            return "enrollment challenge invalid: \(message)"
-        case .notPersonalAccount:
-            return Self.notPersonalAccountSentence
-        case let .loginVerificationFailed(status):
-            return Self.loginVerificationSentence(status) ?? "Sign-in failed (\(status))."
-        case let .accountMismatch(recorded, signingIn):
-            return "This device is recorded under account \(recorded), and this sign-in "
-                + "is for \(signingIn). Moving it would hide the computer from this device."
-        case .accountUnverifiable: return "The account could not be verified."
-        case .accountSettingsUnreadable: return "The stored account settings could not be read."
-        case .accountPinMalformed: return "The recorded account is invalid."
-        case .accountChanged: return "The recorded account changed during sign-in."
-        case let .server(message, _):
-            return message
-        }
-    }
-
-    static let notPersonalAccountSentence = "This isn't a personal account. Sign in with your own CortexKit account."
-
-    static func notYetSentence(_ code: String, until: Date?, clock: DeviceApprovalClock = .init(now: .now)) -> String {
-        // The minute in which the pause ends would still be refused.
-        let moment = until.map { clock.moment($0.addingTimeInterval(59)) }
-        switch code {
-        case "enrollment_cooldown":
-            // It lasts a day after a request of this phone was withdrawn or declined.
-            return "The last request from this phone was cancelled. You can ask again " + (moment ?? "in a day") + "."
-        case "pending_limit":
-            // Waiting doesn't help here, so the time isn't told.
-            return "Too many devices are already waiting for your approval. Answer one of them on another device, then try again."
-        default:
-            return "Too many tries just now. Try again " + (moment ?? "in a few minutes") + "."
-        }
-    }
-
-    static func loginVerificationSentence(_ status: String) -> String? {
-        switch status {
-        case "invalid": return "That code didn't match. Check the digits and try again."
-        case "expired": return "That code expired. Request a new one."
-        case "too_many_attempts": return "Too many attempts. Request a new code."
-        default: return nil
+        case let .invalidServerChallenge(message): "enrollment challenge invalid: \(message)"
+        case let .refused(_, message, _), let .server(message, _): message
+        default: nil
         }
     }
 }

@@ -14,7 +14,7 @@ struct FlowNextSamplesTests {
             .filter { $0.hasPrefix(prefix) && $0 != "overview-watch.json" }.sorted()
     }
 
-    private static func served(_ name: String, method: FedOperation) throws -> (data: Data, object: [String: Any]) {
+    private static func served(_ name: String, method: FedOperation, in folder: URL = folder) throws -> (data: Data, object: [String: Any]) {
         let object = try JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent(name)))
         let body = try JSONSerialization.data(withJSONObject: ["result": object])
         return (try FedManagementClient.decodeReply(body: body, method: method.rawValue), try #require(object as? [String: Any]))
@@ -37,5 +37,17 @@ struct FlowNextSamplesTests {
         for name in try Self.names("templates") {
             _ = try JSONDecoder().decode(FlowTemplates.self, from: Self.served(name, method: .flowTemplates).data)
         }
+    }
+
+    /// A reminder is named by the first words of its note, a watch by what it watches, and both keep their kind and settings.
+    @Test func copiesOfOneTemplateHaveNamesOfTheirOwn() throws {
+        let folder = Self.folder.deletingLastPathComponent().appendingPathComponent("flows-phone-v1-instance-titles-pretag")
+        let overview = try JSONDecoder().decode(FlowOverview.self, from: Self.served("overview-instance-titles.json", method: .flowOverview, in: folder).data)
+        #expect(overview.unreadable == 0)
+        func name(_ flow: FlowSummary) -> String { FlowPresentation.name(flow, template: nil, dates: FlowDateText(now: Date(timeIntervalSince1970: 1_777_593_600), zoneID: "Europe/Madrid")) }
+        #expect(overview.flows.map(name).sorted() == [
+            "Email the team", "Order replacement filters", "Watch a pull request, issue or release", "example/lanterns issue #42"])
+        let details = try FlowDetails(reply: Self.served("details-reminder.json", method: .flowDetails, in: folder).data)
+        #expect(name(details.flow) == "Order replacement filters")
     }
 }

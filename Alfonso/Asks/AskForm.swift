@@ -141,7 +141,7 @@ enum AskForm {
     /// What a recorded answer says, in the question's own terms: option labels
     /// for a choice, the number with its unit, the text as written. `own` leads
     /// in an answer in someone's own words.
-    static func answerText(_ value: JSONValue, for question: AskFormQuestion, own label: String = "Your answer") -> String {
+    static func answerText(_ value: JSONValue, for question: AskFormQuestion, own label: String = String(localized: .Asks.ownWordsAnswer)) -> String {
         switch (Kind(question.kind), value) {
         case let (.single, .string(id)):
             return Self.label(of: id, in: question)
@@ -156,11 +156,11 @@ enum AskForm {
             // The person's own words read as a sentence of their own after the
             // picked options, rather than as one more item in the list.
             let own = items.lazy.compactMap(ownText).first.map { "\(label): “\($0)”" }
-            if labels.isEmpty { return own ?? "None" }
+            if labels.isEmpty { return own ?? String(localized: .Asks.answerNone) }
             let picked = labels.joined(separator: ", ")
             return own.map { "\(picked). \($0)" } ?? picked
         case let (.text, .string(text)), let (.longText, .string(text)):
-            return text.isEmpty ? "Left empty" : text
+            return text.isEmpty ? String(localized: .Asks.answerEmpty) : text
         case let (.number, .number(number)):
             let text = numberText(number, for: question)
             guard let unit = question.unit, !unit.isEmpty else { return text }
@@ -237,45 +237,45 @@ enum AskForm {
             }
         }
 
-        func text(for question: AskFormQuestion?, computer: String = "The computer") -> String {
+        func text(for question: AskFormQuestion?, computer: String? = nil) -> String {
             switch self {
             case .ownAnswerEmpty:
-                return "Write your answer, or pick an option."
+                return String(localized: .Asks.problemOwnEmpty)
             case .ownAnswerTooLong:
-                return "Keep it to 200 characters."
+                return String(localized: .Asks.problemOwnLength)
             case .ownAnswerRepeated:
-                return "Only one answer of your own."
+                return String(localized: .Asks.problemOwnRepeated)
             case .ownAnswerUnsupported:
-                return "\(computer) can't take an answer of your own yet. Pick an option."
+                return String(localized: .Asks.problemOwnNotTaken(computer: computer))
             case .chooseOne:
-                return "Choose one."
+                return String(localized: .Asks.problemChooseOne)
             case let .tooLong(limit):
-                return "Shorten this to \(limit) characters or fewer."
+                return String(localized: .Asks.problemTooLong(limit: limit))
             case .notANumber:
-                return "Enter a number."
+                return String(localized: .Asks.problemNotANumber)
             case let .outOfRange(min, max):
-                guard let question else { return "Enter a number in the allowed range." }
+                guard let question else { return String(localized: .Asks.problemOutOfRange) }
                 switch (min, max) {
                 case let (low?, high?):
-                    return "Enter a number from \(AskForm.numberText(low, for: question)) to \(AskForm.numberText(high, for: question))."
+                    return String(localized: .Asks.problemBetween(low: AskForm.numberText(low, for: question), high: AskForm.numberText(high, for: question)))
                 case let (low?, nil):
-                    return "Enter \(AskForm.numberText(low, for: question)) or more."
+                    return String(localized: .Asks.problemAtLeast(low: AskForm.numberText(low, for: question)))
                 case let (nil, high?):
-                    return "Enter \(AskForm.numberText(high, for: question)) or less."
+                    return String(localized: .Asks.problemAtMost(high: AskForm.numberText(high, for: question)))
                 case (nil, nil):
-                    return "Enter a number in the allowed range."
+                    return String(localized: .Asks.problemOutOfRange)
                 }
             case let .offStep(step, from):
-                guard let question else { return "Enter one of the allowed steps." }
-                return "Use steps of \(AskForm.numberText(step, for: question)), starting at \(AskForm.numberText(from, for: question))."
+                guard let question else { return String(localized: .Asks.problemAllowedSteps) }
+                return String(localized: .Asks.problemOffStep(step: AskForm.numberText(step, for: question), first: AskForm.numberText(from, for: question)))
             case .notWhole:
-                return "Enter a whole number."
+                return String(localized: .Asks.problemNotWhole)
             case .questionChanged:
-                return "This question changed. Check it again before sending."
+                return String(localized: .Asks.problemQuestionChanged)
             case .notAnOption:
-                return "That choice is no longer offered. Choose again."
+                return String(localized: .Asks.problemNotAnOption)
             case let .refused(code):
-                return "The computer refused this answer (\(code))."
+                return String(localized: .Asks.problemRefusal(code: code))
             }
         }
     }

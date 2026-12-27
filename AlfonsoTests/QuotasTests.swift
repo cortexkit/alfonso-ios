@@ -254,6 +254,52 @@ struct QuotaAccountsTests {
         #expect(accounts.filter { $0.entry.account != nil && $0.entry.provider == "claude" }.map(\.computerIDs) == [["0", "1"]])
     }
 
+    private func recorded(_ name: String) throws -> [QuotaEntry] {
+        let body = try Data(contentsOf: SignedSample.fixtures.appendingPathComponent("quota-wire-v6-pretag2/usage-get-\(name).json"))
+        return try JSONDecoder().decode(QuotaReading.self, from: QuotaPersonSamples.served(body)).entries
+    }
+
+    @Test func eachStoredKeyHasItsOwnRowAndNothingIsAddedUp() throws {
+        let provider = try #require(join([recorded("two-keys")]).first), group = provider.group
+        #expect(group.entries.map(QuotasPresentation.rowName) == ["DeepSeek", "DeepSeek · server"])
+        #expect(QuotasPresentation.countLine(group) == "2 keys")
+        let mixed = QuotasPresentation.ProviderGroup(provider: "deepseek", entries: group.entries + [entry("deepseek", account: "a"), entry("deepseek", account: "b")])
+        #expect(QuotasPresentation.countLine(mixed) == "2 accounts · 2 keys")
+        #expect(QuotasPresentation.pooled(group).isEmpty)
+        // The tile shows the fuller one alone.
+        #expect(QuotasPresentation.headline(group)?.accounts == 1 && QuotasPresentation.headline(group)?.used == 0.7)
+
+        let failing = try #require(join([recorded("one-failing")]).first).group
+        #expect(failing.entries.map(\.errorClass) == [nil, "credential_rejected"])
+        #expect(failing.entries.allSatisfy { $0.advice == nil })
+    }
+
+    @Test func twoComputersHaveOneKeyOnlyWhereBothSaySo() throws {
+        let one = try recorded("two-keys"), other = try recorded("other-computer")
+        let accounts = join([one, other]).flatMap(\.accounts)
+        #expect(accounts.map(\.computerIDs) == [["0", "1"], ["0"]])
+        // The name stays that of the first computer, whichever has read it last.
+        #expect(accounts.map { QuotasPresentation.rowName($0.entry) } == ["DeepSeek", "DeepSeek · server"])
+        #expect(join([other, one]).flatMap(\.accounts).map { QuotasPresentation.rowName($0.entry) } == ["DeepSeek · desktop-copy", "DeepSeek · server"])
+
+        let sameLabel = one.map { entry in
+            QuotaEntry(provider: entry.provider, credentialRef: entry.credentialRef, label: entry.label)
+        }
+        #expect(join([sameLabel, sameLabel]).flatMap(\.accounts).map(\.computerIDs) == [["0"], ["0"], ["1"], ["1"]])
+        // A value of another form says nothing, even if both computers have it.
+        let odd = try ["same", String(repeating: "A", count: 32)].map { value in
+            try JSONDecoder().decode(QuotaEntry.self, from: Data(#"{"provider":"deepseek","credentialRef":"apikey:deepseek","sameKey":"\#(value)"}"#.utf8))
+        }
+        #expect(odd.allSatisfy { $0.sameKey == nil })
+        // Stored twice on one computer.
+        #expect(join([[one[0], one[0]]]).flatMap(\.accounts).count == 2)
+    }
+
+    @Test func aSignInWithoutANameStaysAnEntryOfItsOwn() throws {
+        let group = try #require(join([recorded("unnamed-sign-in")]).first).group
+        #expect(group.entries.map(QuotasPresentation.rowName) == ["Claude"])
+    }
+
     @Test func newerWholeReadingWinsDespiteDifferentNamesOrOrganisations() throws {
         let first = entry("codex", at: time)
         let newest = QuotaEntry(provider: "codex", account: "workspace", personId: "seat", email: "new@example.com",

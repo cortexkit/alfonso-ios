@@ -3,7 +3,7 @@
 # asset catalog, from one named commit, so the import can be repeated and the
 # bundled logos always say exactly where they came from.
 #
-# Usage: scripts/import-provider-logos.sh [models.dev checkout] [commit]
+# Usage: scripts/import-provider-logos.sh <models.dev checkout> [commit]
 #
 # Only `providers/<id>/logo.svg` files that exist at that commit are copied.
 # The website is never fetched: its logo address returns a placeholder for an
@@ -25,7 +25,11 @@ set -euo pipefail
 DEFAULT_COMMIT=9afe121d524c044965ab0442daac933d99edf010
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SOURCE=${1:-"$ROOT/../models.dev"}
+if [ -z "${1:-}" ]; then
+    echo "usage: scripts/import-provider-logos.sh <models.dev checkout> [commit]" >&2
+    exit 2
+fi
+SOURCE=$1
 COMMIT=${2:-$DEFAULT_COMMIT}
 CATALOG="$ROOT/Alfonso/Resources/Assets.xcassets/ProviderLogos"
 

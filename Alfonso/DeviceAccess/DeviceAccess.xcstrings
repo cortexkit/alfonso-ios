@@ -1,0 +1,364 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "app_unconfirmed_state": {
+      "comment": "State of a computer in a list. The computer hasn’t confirmed yet that this phone runs the genuine app. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasn't confirmed this app"
+          }
+        }
+      }
+    },
+    "bell_computer_silent": {
+      "comment": "State above the list of what this phone may do, without a full stop. computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn't answering"
+          }
+        }
+      }
+    },
+    "bell_computer_silent__the_computer": {
+      "comment": "State above the list of what this phone may do, without a full stop. The computer’s name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer isn't answering"
+          }
+        }
+      }
+    },
+    "computer_unconfirmed": {
+      "comment": "Title of a note, without a full stop. The computer hasn’t confirmed yet that this phone runs the genuine app. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ hasn't confirmed this app yet"
+          }
+        }
+      }
+    },
+    "computer_unconfirmed__the_computer": {
+      "comment": "Title of a note, without a full stop. The computer hasn’t confirmed yet that this phone runs the genuine app. The computer’s name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer hasn't confirmed this app yet"
+          }
+        }
+      }
+    },
+    "computer_unconfirmed_sentence": {
+      "comment": "The same as the title of the note, as a sentence that stands after or below others. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ hasn't confirmed this app yet."
+          }
+        }
+      }
+    },
+    "computer_unconfirmed_sentence__the_computer": {
+      "comment": "The same as the title of the note, as a sentence that stands after or below others. The computer’s name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer hasn't confirmed this app yet."
+          }
+        }
+      }
+    },
+    "computers_unconfirmed": {
+      "comment": "Title of a note, without a full stop. The computers haven’t confirmed yet that this phone runs the genuine app. count: how many; one computer is always named instead.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld computer hasn't confirmed this app yet"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld computers haven't confirmed this app yet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fonsos_come_later": {
+      "comment": "On an empty home page, under a sentence that says that the computer or the computers haven’t confirmed this app yet; has: has confirmed it. Fonso is the app’s word for an assistant. Count: the computers, not printed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Fonsos show here as soon as %#@count@."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "it has"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "they have"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perm_not_since": {
+      "comment": "State above the list of what this phone may do: the computer didn’t answer the last time. time: such as 2:30 PM.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not checked since %(time)@"
+          }
+        }
+      }
+    },
+    "reach_all": {
+      "comment": "State of a module or a group: this phone may do everything in it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All on"
+          }
+        }
+      }
+    },
+    "reach_change_on_desktop": {
+      "comment": "Small print below the list of what this phone may do on a computer. Computers is a page in the desktop app; use its translated name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To change what this phone may use, open Computers on the desktop app."
+          }
+        }
+      }
+    },
+    "reach_lacks": {
+      "comment": "State of a single action, without a full stop: it needs another one that is off. name: that action or module, such as Notes, or its code, which is drawn like code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not available: needs %(name)@"
+          }
+        }
+      }
+    },
+    "reach_lacks_more": {
+      "comment": "State of a single action, without a full stop: it needs several others that are off. name: the first one, such as Notes, or its code, which is drawn like code; count: how many more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Not available: needs %(name)@ and %(count)lld more"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Not available: needs %(name)@ and %(count)lld more"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reach_module_stopped": {
+      "comment": "State of a single action, without a full stop. name: a module, which is a part of the program on the computer, such as Notes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not available: %(name)@ isn't running"
+          }
+        }
+      }
+    },
+    "reach_modules": {
+      "comment": "Beside the row “What this phone may use”. A module is a part of the program on the computer, such as Notes. count: how many this phone may use.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld module"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld modules"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reach_not_available": {
+      "comment": "State of a single action that this phone can’t do now, without a reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not available"
+          }
+        }
+      }
+    },
+    "reach_off": {
+      "comment": "State of a module, a group or a single action: this phone may not do it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "reach_on": {
+      "comment": "State of a single action: this phone may do it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        }
+      }
+    },
+    "reach_release": {
+      "comment": "State of a single action, without a full stop. The person has a test version of the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only in the release version of the app"
+          }
+        }
+      }
+    },
+    "reach_some": {
+      "comment": "State of a module or a group: this phone may do a part of what is in it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some on"
+          }
+        }
+      }
+    },
+    "reach_title": {
+      "comment": "Row on the page of a computer. Opens the list of what this phone may do there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What this phone may use"
+          }
+        }
+      }
+    },
+    "reach_title_on": {
+      "comment": "Title of the page that lists what this phone may do on a computer. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What this phone may use on %(computer)@"
+          }
+        }
+      }
+    },
+    "reach_title_on__the_computer": {
+      "comment": "Title of the page that lists what this phone may do on a computer. The computer’s name isn’t known; the capital letter in the English is not on purpose.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What this phone may use on The computer"
+          }
+        }
+      }
+    },
+    "reach_view": {
+      "comment": "State of a module: this phone may look but not change anything.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View only"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

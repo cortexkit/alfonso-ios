@@ -40,8 +40,8 @@ final class ComputersController: MenuScrollPage {
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let cards = cards
-        let heading = MenuBox.section("PAIRED · \(cards.count)", width: width)
-        let label = "Add a computer"
+        let heading = MenuBox.section(String(localized: .Computers.pairedHeading(count: cards.count)), width: width)
+        let label = String(localized: .Computers.addComputer)
         let icon = MenuBox.icon("plus", size: 16, weight: .semibold, color: PaperPalette.ink)
         let text = MenuBox.text(label, PaperText.font(16, weight: .semibold, design: .rounded), PaperPalette.ink,
                                 width: width - 32 - icon.size.width - 6)

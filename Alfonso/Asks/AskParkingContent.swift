@@ -11,7 +11,7 @@ extension AskDetailView {
         var summary = [status]
         if let note = mark.note, !note.isEmpty { summary.append(UI.text(note, Font.meta, Pal.inkSoft)) }
         let unpark: AskPageButton? = model.canChangeParking(requestID: ask.requestID)
-            ? AskPageButton("Unpark", content: UI.text("Unpark", Font.action, Pal.ink), enabled: canSend) { [weak self] in
+            ? AskPageButton(String(localized: .Asks.parkBack), content: UI.text(String(localized: .Asks.parkBack), Font.action, Pal.ink), enabled: canSend) { [weak self] in
                 self?.send(.unpark) { [weak self] in await self?.model.changeParking(.unpark, for: ask) }
             } : nil
         let line = AskPageLine(body: UI.column(summary, gap: 5), trailing: unpark, gap: 12)
@@ -41,9 +41,9 @@ extension AskDetailView {
     }
 
     private func parkRow(_ ask: AskRequest) -> AskPageButton {
-        let title = "Park for later"
+        let title = String(localized: .Asks.park)
         let asker = AskAsker.clarificationRecipient(ask, in: referenceDirectory)
-        let explanation = "Stops the reminders to \(asker). You can still answer it."
+        let explanation = String(localized: asker.parkingExplanation)
         let row = AskPageButton(title, content: actionRow(symbol: "bookmark", title: title, detail: explanation, color: Pal.ink),
                                 enabled: canSend) { [weak self] in self?.parkDraft = "" }
         row.accessibilityHint = explanation
@@ -51,7 +51,7 @@ extension AskDetailView {
     }
 
     private func parkForm(_ ask: AskRequest, draft: String) -> UIView {
-        let input = editor(key: "park-note", placeholder: "A note for later, if you want one", text: draft, identifier: "ask-park-note")
+        let input = editor(key: "park-note", placeholder: String(localized: .Asks.parkNote), text: draft, identifier: "ask-park-note")
         input.editor.isEditable = canSend
         input.onChange = { [weak self, weak input] text in
             let trimmed = AskParkingChange.limitedNote(text)
@@ -59,9 +59,9 @@ extension AskDetailView {
             self?.parkDraft = trimmed
         }
         let asker = AskAsker.clarificationRecipient(ask, in: referenceDirectory)
-        let explanation = UI.text("Parking it stops the reminders to \(asker). The question stays open, and you can still answer it.",
+        let explanation = UI.text(String(localized: asker.parkingFormExplanation),
                                   Font.meta, Pal.inkFaint)
-        let park = UI.capsule("Park for later", enabled: canSend, sending: isSending(.park), showsSendingLabel: true) { [weak self, weak input] in
+        let park = UI.capsule(String(localized: .Asks.park), enabled: canSend, sending: isSending(.park), showsSendingLabel: true) { [weak self, weak input] in
             guard let self else { return }
             let change = AskParkingChange.park(draft: input?.text ?? "")
             input?.editor.resignFirstResponder()
@@ -70,11 +70,31 @@ extension AskDetailView {
                 if await model.changeParking(change, for: ask) { parkDraft = nil }
             }
         }
-        let cancel = AskPageButton("Cancel", content: UI.text("Cancel", Font.action, Pal.inkSoft), enabled: canSend) { [weak self, weak input] in
+        let cancel = AskPageButton(String(localized: .Asks.cancel), content: UI.text(String(localized: .Asks.cancel), Font.action, Pal.inkSoft), enabled: canSend) { [weak self, weak input] in
             input?.editor.resignFirstResponder()
             self?.parkDraft = nil
         }
         let controls = AskPageLine(leading: cancel, body: UIView(), trailing: park, gap: 0)
         return AskPageColumn([.init(view: input), .init(view: explanation, before: 10, fillsWidth: false), .init(view: controls, before: 20)])
+    }
+}
+
+private extension AskClarificationRecipient {
+    var parkingExplanation: LocalizedStringResource {
+        switch self {
+        case let .fonso(name): .Asks.parkExplained(name: name)
+        case let .workerOf(name): .Asks.parkExplainedWorkerOf(lead: name)
+        case .unnamedWorker: .Asks.parkExplainedTheWorker
+        case .unnamedFonso: .Asks.parkExplainedTheFonso
+        }
+    }
+
+    var parkingFormExplanation: LocalizedStringResource {
+        switch self {
+        case let .fonso(name): .Asks.parkFormExplained(name: name)
+        case let .workerOf(name): .Asks.parkFormExplainedWorkerOf(lead: name)
+        case .unnamedWorker: .Asks.parkFormExplainedTheWorker
+        case .unnamedFonso: .Asks.parkFormExplainedTheFonso
+        }
     }
 }

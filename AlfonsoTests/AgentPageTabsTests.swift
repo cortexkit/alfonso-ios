@@ -116,7 +116,8 @@ struct AgentPageTabsTests {
     /// agent, and opens rows through the confirming path.
     @Test func thePageDrawsTheTabsAndOpensRowsThroughTheComputer() throws {
         let page = try Self.source("Alfonso/Home/AgentBoardPageController.swift")
-        let rows = try Self.source("Alfonso/Home/AgentBoardRows.swift")
+        let rows = try UserFacingCopyTests.sourceWithCatalogCopy(
+            at: UserFacingCopyTests.repositoryRoot.appendingPathComponent("Alfonso/Home/AgentBoardRows.swift"))
         #expect(page.contains("defaults.string(forKey: AgentPageTab.storageKey)"))
         #expect(page.contains("defaults.set(tab.rawValue, forKey: AgentPageTab.storageKey)"))
         #expect(rows.contains("let tabs = AgentPageTab.shown(artifactsPhase: input.artifactPhase)"))

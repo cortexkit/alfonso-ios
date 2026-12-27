@@ -130,11 +130,22 @@ enum FleetFilterAxis: CaseIterable, Hashable {
 
     var title: String {
         switch self {
-        case .workspace: "Workspace"
-        case .harness: "Harness"
-        case .label: "Label"
-        case .device: "Device"
-        case .project: "Project"
+        case .workspace: String(localized: .Home.filterWorkspace)
+        case .harness: String(localized: .Home.filterHarness)
+        case .label: String(localized: .Home.filterLabel)
+        case .device: String(localized: .Home.filterDevice)
+        case .project: String(localized: .Home.filterProject)
+        }
+    }
+
+    /// What VoiceOver reads for the button that takes back this axis's choices.
+    var clearLabel: String {
+        switch self {
+        case .workspace: String(localized: .Home.filterClearWorkspace)
+        case .harness: String(localized: .Home.filterClearHarness)
+        case .label: String(localized: .Home.filterClearLabel)
+        case .device: String(localized: .Home.filterClearDevice)
+        case .project: String(localized: .Home.filterClearProject)
         }
     }
 
@@ -247,16 +258,16 @@ enum FilterDrawerPresentation {
     /// it where the chip shows a count.
     static func spokenLabel(_ chip: Chip) -> String {
         guard let count = chip.count else { return chip.name }
-        return "\(chip.name), \(count) \(count == 1 ? "Fonso" : "Fonsos")"
+        return String(localized: .Home.filterChipSpoken(name: chip.name, count: count))
     }
 
     /// The line above the faces of the agents the filter keeps: how many it
     /// keeps out of all of them, or the total when nothing is filtered.
     static func summary(filter: FleetFilter, rows: [FleetFilterRow]) -> String {
         let total = rows.count
-        guard !filter.isEmpty else { return total == 1 ? "1 Fonso" : "All \(total) Fonsos" }
+        guard !filter.isEmpty else { return String(localized: .Home.filterAll(total: total)) }
         let shown = filter.apply(to: rows).count
-        if shown == 0 { return "No Fonso matches" }
-        return "\(shown) of \(total) Fonsos"
+        if shown == 0 { return String(localized: .Home.filterNone) }
+        return String(localized: .Home.filterSome(shown: shown, total: total))
     }
 }

@@ -472,8 +472,8 @@ struct ReviewReaderTests {
         #expect(ReviewNoteComposer.textPlaceholder(.comment) == "Your note")
         #expect(ReviewNoteComposer.textPlaceholder(.question) == "Your question")
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        let source = try String(
-            contentsOf: root.appendingPathComponent("Alfonso/Reviews/ReviewNotesViews.swift"), encoding: .utf8)
+        let source = try UserFacingCopyTests.sourceWithCatalogCopy(
+            at: root.appendingPathComponent("Alfonso/Reviews/ReviewNotesViews.swift"))
         #expect(source.contains("replacement = ReviewPlainField(\"New wording\""))
         let wording = try #require(source.range(of: "content.append(.existing(replacementCard)"))
         let reason = try #require(source.range(of: "content.append(.existing(editorCard)"))

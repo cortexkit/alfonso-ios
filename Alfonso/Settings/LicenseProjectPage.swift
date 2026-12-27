@@ -58,7 +58,7 @@ private enum LicenseProjectLayout {
         let inset: CGFloat = 4
         let inner = max(1, width - 2 * inset)
         let font = SettingsRows.valueFont(category)
-        let version = notice.version.isEmpty ? "" : "Version \(notice.version)"
+        let version = notice.version.isEmpty ? "" : String(localized: .Settings.catVersionLabel(version: notice.version))
         let terms = [version, notice.licenseLine].filter { !$0.isEmpty }.joined(separator: " · ")
         let summary = MenuBox.text(terms, font, PaperPalette.inkSoft, width: inner)
         let addresses = notice.sources.map { url in

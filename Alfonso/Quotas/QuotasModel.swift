@@ -97,8 +97,8 @@ final class QuotasModel {
 
         /// Computers can report the same account, so a missing one may leave nothing out.
         var line: String {
-            wasRead ? "\(name) didn't answer. This shows its last reading."
-                : "\(name) didn't answer. Accounts that only it knows aren't shown."
+            wasRead ? String(localized: .Quotas.quotasSilentRead(computer: name))
+                : String(localized: .Quotas.quotasSilentUnread(computer: name))
         }
     }
 

@@ -26,7 +26,7 @@ extension AskDetailView {
     func formSection(_ ask: AskRequest) -> UIView {
         guard let round = AskForm.currentRound(of: ask) else {
             formRows = nil
-            return UI.block("Your answers", [UI.text("This version of Alfonso can’t read the questions on this form.", Font.body, Pal.inkSoft)])
+            return UI.block(String(localized: .Asks.askYourAnswers), [UI.text(String(localized: .Asks.askFormUnreadable), Font.body, Pal.inkSoft)])
         }
         let mounted = formRows.flatMap { $0.round == round.round ? $0 : nil } ?? AskFormRows(round: round.round)
         formRows = mounted
@@ -35,7 +35,7 @@ extension AskDetailView {
         var rows: [AskPageColumn.Row] = []
         let earlier = AskForm.earlierRounds(of: ask)
         if !earlier.isEmpty {
-            let label = earlier.count == 1 ? "Your earlier answers" : "Your earlier answers, \(earlier.count) rounds"
+            let label = earlier.count == 1 ? String(localized: .Asks.askEarlier) : String(localized: .Asks.askEarlierRounds(count: earlier.count))
             let chevron = AskPageDisclosureChevron("chevron.down", angle: .pi, color: Pal.inkSoft)
             let line = AskPageLine(body: UI.text(label, Font.action), trailing: chevron)
             let disclosure = AskPageDisclosure(label, header: line, isOpen: earlierRoundsOpen, gap: 10,
@@ -51,7 +51,7 @@ extension AskDetailView {
                 relayout: { [weak self] in self?.layoutDisclosure($0) })
             rows.append(.init(view: AskPageCard(disclosure, radius: 18)))
         }
-        rows.append(.init(view: UI.section("Your answers"), before: rows.isEmpty ? 0 : 14, inset: 2, fillsWidth: false))
+        rows.append(.init(view: UI.section(String(localized: .Asks.askYourAnswers)), before: rows.isEmpty ? 0 : 14, inset: 2, fillsWidth: false))
         let sendSlot = AskPageControlSlot()
         var displayed: (Bool, Bool)?
         let updateSend = { [weak self, weak sendSlot] in
@@ -60,7 +60,7 @@ extension AskDetailView {
             let armed = sending || model.isFormArmed(requestID: ask.requestID)
             let sendable = model.formDrafts[ask.requestID]?.wireAnswers(for: round) != nil
             if let displayed, displayed == (armed, sendable) { return }
-            let label = armed ? documentNotes.confirmation("Tap again to send") : documentNotes.sendTitle("Send answers")
+            let label = armed ? documentNotes.confirmation(String(localized: .Asks.askArmed)) : documentNotes.sendTitle(multiple: true)
             let send = UI.capsule(label, armed: armed, enabled: canSend && sendable,
                                   sending: sending, showsSendingLabel: true) { [weak self] in
                 guard let self else { return }
@@ -74,7 +74,7 @@ extension AskDetailView {
             if sendable {
                 sendSlot.show(send)
             } else {
-                let note = UI.text("Fix the answers marked above to send.", Font.meta, Pal.inkSoft)
+                let note = UI.text(String(localized: .Asks.formFixToSend), Font.meta, Pal.inkSoft)
                 sendSlot.show(AskTrailingColumn([send, note], gap: 6))
             }
             displayed = (armed, sendable)
@@ -111,7 +111,7 @@ extension AskDetailView {
             guard problem != displayedProblem else { return }
             displayedProblem = problem
             let tail = problem.map { problem in
-                let computer = model.computerName(for: ask.requestID, in: computerNames) ?? "The computer"
+                let computer = model.computerName(for: ask.requestID, in: computerNames)
                 return AskPageColumn.Row(view: UI.caption(problem.text(for: question, computer: computer),
                     symbol: "exclamationmark.circle", color: Pal.brick), before: 12)
             }
@@ -128,7 +128,7 @@ extension AskDetailView {
         }
         switch (AskForm.Kind(question.kind), value) {
         case (.unknown, _):
-            var pieces: [UIView] = [UI.text("This question needs a newer version of the app. When you send the form, the recommended answer is used.", Font.body, Pal.inkSoft)]
+            var pieces: [UIView] = [UI.text(String(localized: .Asks.askFormNewer), Font.body, Pal.inkSoft)]
             if let recommended = question.recommended {
                 pieces.append(AskPageInlineProse(text: AskForm.jsonText(recommended), style: AskPageProse.body,
                      mentions: .init(), verbatim: true, linkScope: linkScope))
@@ -184,7 +184,7 @@ extension AskDetailView {
             case let .array(items)?: items.contains(.string(option.id))
             default: false
             }
-            let last = showRecommendation ? UI.text("Recommended", Font.meta, Pal.amber) : nil
+            let last = showRecommendation ? UI.text(String(localized: .Asks.askRecommended), Font.meta, Pal.amber) : nil
             var rows: [UIView] = [AskPageLine(body: UI.text(option.label, Font.option), trailing: last,
                                              topAligned: true, alignsTextBaseline: true)]
             if let detail = option.detail, !detail.isEmpty { rows.append(inline(detail, color: Pal.inkSoft)) }
@@ -193,7 +193,7 @@ extension AskDetailView {
             let optionContent: UIView = multiple ? content : AskPageBottomPixel(content)
             let card = AskPageCard(optionContent, radius: 14, fill: selected ? Pal.amberWash : Pal.card,
                                    stroke: selected ? Pal.amberLine : Pal.hairline, inset: 12)
-            let label = [option.label, showRecommendation ? "Recommended" : nil, option.detail].compactMap { $0 }.joined(separator: ", ")
+            let label = [option.label, showRecommendation ? String(localized: .Asks.askRecommended) : nil, option.detail].compactMap { $0 }.joined(separator: ", ")
             return AskPageButton(label, content: card, enabled: enabled, traits: selected ? .selected : [], disabledOpacity: 0.35) {
                 if multiple || !selected || own != nil { Haptics.play(.selection) }
                 if multiple {
@@ -203,7 +203,7 @@ extension AskDetailView {
             }
         }
         let selected = own != nil
-        let ownLabel = "Write my own"
+        let ownLabel = String(localized: .Asks.askWriteOwn)
         let icon = UI.symbol(symbol(selected), font: .preferredFont(forTextStyle: .body), color: selected ? Pal.amber : Pal.inkFaint)
         let line = AskPageLine(leading: icon, body: UI.text(ownLabel, Font.option), gap: 10)
         let card = AskPageCard(line, radius: 14, fill: selected ? Pal.amberWash : Pal.card,
@@ -229,7 +229,7 @@ extension AskDetailView {
     private func formText(_ text: String, key: String, mounted: AskFormRows.Question, limit: Int,
                           lines: ClosedRange<Int>, recommended: @escaping (String) -> Bool = { _ in false },
                           enabled: Bool = true, change: @escaping (String) -> Void) -> UIView {
-        let box = editor(key: key, placeholder: "Type an answer", text: text, lines: lines,
+        let box = editor(key: key, placeholder: String(localized: .Asks.askTypeAnswer), text: text, lines: lines,
                          identifier: "ask-form-answer")
         let voice = voiceInput(for: box, key: key, ask: current, enabled: enabled)
         let textRows = mounted.text.flatMap { $0.box === box ? $0 : nil } ?? {
@@ -257,7 +257,7 @@ extension AskDetailView {
             displayed = (isRecommended, count)
             let tail: [AskPageColumn.Row]
             if isRecommended || count != nil {
-                let first = isRecommended ? UI.text("Recommended", Font.meta, Pal.amber) : UIView()
+                let first = isRecommended ? UI.text(String(localized: .Asks.askRecommended), Font.meta, Pal.amber) : UIView()
                 let last = count.map { UI.text("\($0) / \(limit)", Font.meta, $0 > limit ? Pal.brick : Pal.inkSoft) }
                 tail = [.init(view: AskPageLine(body: first, trailing: last), before: 4)]
             } else { tail = [] }
@@ -281,7 +281,7 @@ extension AskDetailView {
         let input = numberEditors[key] ?? UITextField()
         if numberEditors[key] == nil {
             numberEditors[key] = input
-            input.placeholder = "Number"
+            input.placeholder = String(localized: .Asks.askNumber)
             input.font = .monospacedDigitSystemFont(ofSize: 16, weight: .semibold)
             input.textAlignment = .center
             input.textColor = Pal.ink
@@ -298,7 +298,7 @@ extension AskDetailView {
         let canStep = question.step != nil || question.integer == true
         func step(_ direction: Int) -> UIView {
             let symbol = UI.symbol(direction < 0 ? "minus" : "plus", font: .systemFont(ofSize: 15, weight: .semibold), color: Pal.ink)
-            return AskPageButton(direction < 0 ? "Decrease" : "Increase",
+            return AskPageButton(direction < 0 ? String(localized: .Asks.askNumberDown) : String(localized: .Asks.askNumberUp),
                 content: AskPageCard(symbol, radius: 18, fill: Pal.bubble, stroke: .clear, inset: 0, castsShadow: false), size: CGSize(width: 36, height: 36)) { [weak input] in
                     if let next = AskForm.stepped(AskForm.number(from: input?.text ?? ""), by: direction, for: question) {
                         stepTo(AskForm.numberText(next, for: question))
@@ -317,7 +317,7 @@ extension AskDetailView {
             var tail: [AskPageColumn.Row] = []
             if range != nil || isRecommended {
                 let label = range.map { UI.text($0, Font.meta, Pal.inkSoft) } ?? UIView()
-                let recommended = isRecommended ? UI.text("Recommended", Font.meta, Pal.amber) : nil
+                let recommended = isRecommended ? UI.text(String(localized: .Asks.askRecommended), Font.meta, Pal.amber) : nil
                 tail.append(.init(view: AskPageLine(body: label, trailing: recommended, topAligned: true), before: 6.33))
             }
             content.replaceTrailingRows(after: 1, with: tail)
@@ -338,13 +338,13 @@ extension AskDetailView {
         func render(_ number: Double) -> String { AskForm.numberText(number, for: question) }
         var parts: [String] = []
         switch (question.min, question.max) {
-        case let (low?, high?): parts.append("From \(render(low)) to \(render(high))")
-        case let (low?, nil): parts.append("\(render(low)) or more")
-        case let (nil, high?): parts.append("Up to \(render(high))")
+        case let (low?, high?): parts.append(String(localized: .Asks.formConstraintBetween(low: render(low), high: render(high))))
+        case let (low?, nil): parts.append(String(localized: .Asks.formConstraintAtLeast(low: render(low))))
+        case let (nil, high?): parts.append(String(localized: .Asks.formConstraintAtMost(high: render(high))))
         case (nil, nil): break
         }
-        if let step = question.step { parts.append("in steps of \(render(step))") }
-        else if question.integer == true { parts.append("whole numbers") }
+        if let step = question.step { parts.append(String(localized: .Asks.formConstraintStep(step: render(step)))) }
+        else if question.integer == true { parts.append(String(localized: .Asks.formConstraintWholeNumbers)) }
         return parts.isEmpty ? nil : parts.joined(separator: ", ")
     }
 }
@@ -354,7 +354,7 @@ extension AskDetailView {
 /// answer that isn't one of the options.
 @MainActor func AskFormAnswerList(rounds: [AskFormRound], project: ProjectInformation? = nil,
                                  mentions: MentionDisplaySnapshot = .fleet(), linkScope: ChatLinkScope? = nil,
-                                 ownAnswer: String = "Your answer") -> UIView {
+                                 ownAnswer: String = String(localized: .Asks.ownWordsAnswer)) -> UIView {
     let answers = rounds.flatMap { round in
         round.questions.map { question -> UIView in
             let title = AskPageInlineProse(text: TextReferenceLinks.markdown(question.title, project: project),
@@ -363,10 +363,10 @@ extension AskDetailView {
             if let answer = round.answers?[question.id] {
                 let text = AskPageInlineProse(text: AskForm.answerText(answer.value, for: question, own: ownAnswer),
                                               style: AskPageProse.body, mentions: .init(), verbatim: true, avoidsOrphans: true, linkScope: linkScope)
-                let recommendation = answer.source == "recommended" ? UI.text("Recommended", Font.meta, Pal.amber) : nil
+                let recommendation = answer.source == "recommended" ? UI.text(String(localized: .Asks.askRecommended), Font.meta, Pal.amber) : nil
                 line = AskPageLine(body: text, trailing: recommendation ?? UIView(), topAligned: true)
             } else {
-                line = UI.text("Not answered", Font.body, Pal.inkFaint)
+                line = UI.text(String(localized: .Asks.answerMissing), Font.body, Pal.inkFaint)
             }
             return UI.column([title, line], gap: 3)
         }

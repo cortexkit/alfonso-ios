@@ -19,7 +19,7 @@ final class BudgetNames {
         let name: String
         let label: String?
 
-        var detail: String { label.map { "API key · \($0)" } ?? "API key" }
+        var detail: String { label.map { String(localized: .Budgets.budgetApiKeyNamed(label: $0)) } ?? String(localized: .Budgets.budgetApiKey) }
         var cardTitle: String { label.map { "\(name) · \($0)" } ?? name }
     }
 

@@ -1,9 +1,11 @@
+import Foundation
+
 extension DiagnosticsComputerFacts.LiveConnection {
     var title: String {
         switch self {
-        case .path(.lanDirect, _): "Local network"
-        case .path(.wanDirect, _): "Direct internet"
-        case .path(.relay, _): "Relay"
+        case .path(.lanDirect, _): String(localized: .Diagnostics.viaLocalNetwork)
+        case .path(.wanDirect, _): String(localized: .Diagnostics.viaDirectInternet)
+        case .path(.relay, _): String(localized: .Diagnostics.viaRelay)
         case let .status(status): status.title
         }
     }
@@ -12,27 +14,27 @@ extension DiagnosticsComputerFacts.LiveConnection {
 extension DiagnosticsConnectionAttempt {
     var title: String {
         switch kind {
-        case .connection: "Last check"
-        case .directConnection: isCurrentDirectConnection ? "Direct connection check" : "Past direct check"
+        case .connection: String(localized: .Diagnostics.lastCheck)
+        case .directConnection: isCurrentDirectConnection ? String(localized: .Diagnostics.directCheck) : String(localized: .Diagnostics.directCheckPast)
         }
     }
 
-    var result: String { outcome.status?.title ?? "Answered" }
+    var result: String { outcome.status?.title ?? String(localized: .Diagnostics.computerAnswered) }
 }
 
 extension DiagnosticsDialTiming.Phase.Kind {
     var title: String {
         switch self {
-        case .learnedAddressRace: "Known local routes"
-        case .localDiscovery: "Local discovery"
-        case .discoveredAddressRace: "Discovered local routes"
-        case .publicAddressProbe: "Direct internet"
-        case .dialAndHandshake: "Connect securely"
-        case .deviceKeys: "Device identity"
-        case .rendezvous: "Connection service"
-        case .candidateMirror: "Find direct routes"
-        case .relayGrant: "Relay access"
-        case .other: "Other connection step"
+        case .learnedAddressRace: String(localized: .Diagnostics.stepKnownRoutes)
+        case .localDiscovery: String(localized: .Diagnostics.stepDiscovery)
+        case .discoveredAddressRace: String(localized: .Diagnostics.stepDiscoveredRoutes)
+        case .publicAddressProbe: String(localized: .Diagnostics.stepDirectInternet)
+        case .dialAndHandshake: String(localized: .Diagnostics.stepConnectSecurely)
+        case .deviceKeys: String(localized: .Diagnostics.stepDeviceIdentity)
+        case .rendezvous: String(localized: .Diagnostics.stepService)
+        case .candidateMirror: String(localized: .Diagnostics.stepFindRoutes)
+        case .relayGrant: String(localized: .Diagnostics.stepRelayAccess)
+        case .other: String(localized: .Diagnostics.stepOther)
         }
     }
 }
@@ -41,9 +43,9 @@ extension DiagnosticsApprovalReadiness {
     var title: String {
         switch self {
         case let .status(status): status.title
-        case .setupNeeded: "Not set up yet"
-        case .ready: "Ready"
-        case .successorRequired: "Another device needs to approve"
+        case .setupNeeded: String(localized: .Diagnostics.approvalsNotSetUp)
+        case .ready: String(localized: .Diagnostics.approvalsReady)
+        case .successorRequired: String(localized: .Diagnostics.approvalsNeedDevice)
         }
     }
 }
@@ -51,10 +53,10 @@ extension DiagnosticsApprovalReadiness {
 extension AccountClient.DeviceMembership {
     var diagnosticsTitle: String {
         switch self {
-        case .confirmed: "This phone is on your account"
-        case .signInRequired: "Sign in again"
-        case .expired: "Sign-in renewal needed"
-        case .inactive: "This account is inactive"
+        case .confirmed: String(localized: .Diagnostics.onAccount)
+        case .signInRequired: String(localized: .Diagnostics.signInNeeded)
+        case .expired: String(localized: .Diagnostics.signInRenewalNeeded)
+        case .inactive: String(localized: .Diagnostics.accountInactive)
         case .unconfirmed: DiagnosticsStatus.couldntCheck.title
         }
     }

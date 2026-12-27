@@ -116,6 +116,18 @@ struct SealedTextTests {
         #expect(try !ElicitationRecord(wire: ordinary).inputsUnreadable)
     }
 
+    /// Nobody reads what is signed on a card that says it's an ordinary one, so its own words may ask for something else.
+    @Test(arguments: ["grant", "configPlan", "secretUse", "vaultAccess"])
+    func anOrdinaryCardWithASignedPartCanOnlyBeDeclined(_ part: String) throws {
+        var card = try SealedTextSamples.card()
+        card.removeValue(forKey: "inputs")
+        #expect(try !ElicitationRecord(wire: card).inputsUnreadable)
+        card[part] = NSNull()
+        #expect(try !ElicitationRecord(wire: card).inputsUnreadable)
+        card[part] = [String: Any]()
+        #expect(try ElicitationRecord(wire: card).inputsUnreadable)
+    }
+
     @Test func malformedInputsLeaveOnlyTheDeclinePath() async throws {
         let original = try SealedTextSamples.input()
         var badInputs: [Any] = [NSNull(), "sealed_text", [:], [original, original], [NSNull()]]

@@ -136,44 +136,44 @@ enum SavedResetOutcome: Equatable, Sendable {
         let login = provider == "claude" ? "Claude" : "Codex"
         return switch self {
         case .reset:
-            "Reset. This account's usage starts over now."
+            String(localized: .Quotas.quotaResetDone)
         case let .replayedReset(redeemedAt):
-            "An earlier reset from \(Self.day(redeemedAt, locale, timeZone)) finished. No saved reset was used now. Hold again to use one."
+            String(localized: .Quotas.quotaResetEarlier(time: Self.day(redeemedAt, locale, timeZone)))
         case .noCredit:
-            "This account had no saved reset left, so nothing was used."
+            String(localized: .Quotas.quotaResetNoneLeft)
         case .nothingToReset:
-            "Nothing to reset: no limit was reached, so no saved reset was used."
+            String(localized: .Quotas.quotaResetNothing)
         case .unknownOutcome:
-            "\(computerName ?? "The computer") answered with a result this version of Alfonso doesn't know. Check this account's saved resets."
+            String(localized: .Quotas.quotaResetNotUnderstood(computer: computerName))
         case let .recentlyReset(_, until?):
-            "Saved resets for this account are cooling down until \(Self.clock(until, locale, timeZone, paddedHour: true))."
+            String(localized: .Quotas.quotaResetCooldown(time: Self.clock(until, locale, timeZone, paddedHour: true)))
         case let .recentlyReset(at?, nil):
-            "This account was reset at \(Self.clock(at, locale, timeZone)). Try again after "
-                + "\(Self.clock(at.addingTimeInterval(30 * 60), locale, timeZone))."
+            String(localized: .Quotas.quotaResetRecentlyAt(time: Self.clock(at, locale, timeZone),
+                again: Self.clock(at.addingTimeInterval(30 * 60), locale, timeZone)))
         case .recentlyReset(nil, nil), .refused(code: "recently_reset"):
-            "This account was reset less than 30 minutes ago. Try again later."
+            String(localized: .Quotas.quotaResetRecently)
         case let .providerRefused(_, result, reason) where provider == "claude":
             result == "ineligible"
-                ? (reason == "tier" ? "Anthropic didn't allow this reset for this account's plan." : "Anthropic didn't allow this reset.")
-                : "Anthropic refused the reset."
+                ? (reason == "tier" ? String(localized: .Quotas.quotaResetNotForPlan) : String(localized: .Quotas.quotaResetAnthropicNo))
+                : String(localized: .Quotas.quotaResetAnthropicRefused)
         case let .providerRefused(said?, _, _):
-            "OpenAI refused the reset: “\(said)”"
+            String(localized: .Quotas.quotaResetOpenaiSaid(reason: said))
         case .providerRefused(nil, _, _), .refused(code: "provider_refused"):
-            "\(company) refused the reset."
+            String(localized: .Quotas.quotaResetRefused(company: company))
         case .refused(code: "provider_unavailable"):
-            "\(company) isn't answering right now. Hold again to retry: a repeat can't use a second reset."
+            String(localized: .Quotas.quotaResetSilent(company: company))
         case .refused(code: "forbidden"):
-            "Only a paired phone can use saved resets."
+            String(localized: .Quotas.quotaResetForbidden)
         case .refused(code: "unknown_account"):
-            "\(computerName ?? "The computer") no longer has a \(login) login for this account."
+            String(localized: .Quotas.quotaResetGone(computer: computerName, login: login))
         case .refused(code: "unsupported_provider"):
-            provider == "claude" ? "This account's saved resets can't be used here." : "Only a Codex account's saved resets can be used."
+            provider == "claude" ? String(localized: .Quotas.quotaResetNotHere) : String(localized: .Quotas.quotaResetCodexOnly)
         case .refused:
-            "\(computerName ?? "The computer") refused the reset."
+            String(localized: .Quotas.quotaResetRefused(company: computerName))
         case .notSent:
-            "Couldn't reach \(computerName ?? "the computer"). No saved reset was used."
+            String(localized: .Quotas.quotaResetNotReached(computer: computerName))
         case .unconfirmed:
-            "The reply was lost, so the reset may have gone through. Hold again to find out: a repeat can't use a second reset."
+            String(localized: .Quotas.quotaResetUnsure)
         }
     }
 
@@ -335,13 +335,13 @@ struct SavedResetRequests {
 enum SavedResetControl {
     static let holdSeconds = HoldToConfirm.duration
 
-    static func rows(remaining: Int, provider: String = "codex", kindName: String? = nil,
+    static func rows(remaining: Int, provider: String = "codex", kind: String? = nil,
                      computerName: String? = nil, enabled: Bool, checking: Bool = false, working: Bool = false,
                      blocked: Bool = false, showsFootnote: Bool = true, outcome: SavedResetOutcome?,
                      width: CGFloat, action: @escaping () -> Void) -> [MenuBox] {
         var rows: [MenuBox] = []
         if enabled && (outcome?.allowsAnotherPress ?? true) {
-            rows.append(button(width: width, provider: provider, kindName: kindName,
+            rows.append(button(width: width, provider: provider, kind: kind,
                                checking: checking, working: working, blocked: blocked, action: action))
             if showsFootnote {
                 rows.append(.text(footnote(remaining: remaining), MenuFurnitureLayout.meta, PaperPalette.inkSoft, width: width))
@@ -359,13 +359,13 @@ enum SavedResetControl {
         return rows
     }
 
-    static func button(width: CGFloat, provider: String = "codex", kindName: String? = nil,
+    static func button(width: CGFloat, provider: String = "codex", kind: String? = nil,
                        checking: Bool = false, working: Bool = false, blocked: Bool = false,
                        action: @escaping () -> Void) -> MenuBox {
         let busy = checking || working
-        let title = checking ? "Checking the last reset…" : working ? "Resetting…" : "Hold to reset now"
-        let label = provider == "claude" ? "Use \(kindName ?? "saved reset") for this Claude account" : "Reset this Codex account's usage limit now"
-        let hint = "Hold for a second and a half. Uses one saved reset, and can't be undone."
+        let title = checking ? String(localized: .Quotas.quotaChecking) : working ? String(localized: .Quotas.quotaWorking) : String(localized: .Quotas.quotaHold)
+        let label = provider == "claude" ? claudeLabel(kind) : String(localized: .Quotas.quotaUseCodex)
+        let hint = String(localized: .Quotas.quotaHoldHint)
         return MenuBox(size: CGSize(width: width, height: PaperHoldButton.height(width: width, category: .large))) {
             if busy || blocked {
                 return SavedResetDisabledButton(title: title, label: label, hint: hint, busy: busy, blocked: blocked)
@@ -374,13 +374,24 @@ enum SavedResetControl {
         }
     }
 
+    /// What the button does to a Claude account, by the kind of the saved reset.
+    private static func claudeLabel(_ kind: String?) -> String {
+        switch kind {
+        case "session": String(localized: .Quotas.quotaUseSession)
+        case "weekly": String(localized: .Quotas.quotaUseWeekly)
+        case "full": String(localized: .Quotas.quotaUseFull)
+        case "model_weekly": String(localized: .Quotas.quotaUseModel)
+        case nil: String(localized: .Quotas.quotaUseAny)
+        default: String(localized: .Quotas.quotaUseOther)
+        }
+    }
+
     static func playFeedback(_ outcome: SavedResetOutcome) {
         Haptics.play(outcome == .reset ? .success : .warning)
     }
 
     static func footnote(remaining: Int) -> String {
-        let spend = remaining == 1 ? "your last saved reset" : "1 of your \(remaining) saved resets"
-        return "Resets this Codex account's usage limit now, using \(spend). This can't be undone."
+        String(localized: .Quotas.quotaUsesCodex(count: remaining))
     }
 }
 
@@ -437,7 +448,7 @@ private final class SavedResetDisabledButton: UIView {
 /// Only the active kind shows progress; another kind cannot be spent while its request is unsettled.
 @MainActor
 enum ClaudeSavedResetRows {
-    static let footnote = "Each hold uses one saved reset of that kind. This can't be undone."
+    static let footnote = String(localized: .Quotas.quotaUsesKind)
 
     struct ControlState: Equatable {
         let checking: Bool

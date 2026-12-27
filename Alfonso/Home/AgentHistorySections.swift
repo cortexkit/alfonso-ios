@@ -30,10 +30,10 @@ enum AgentHistoryTab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .work: "Work"
-        case .asks: "Asks"
-        case .timeline: "Timeline"
-        case .shells: "Shells"
+        case .work: String(localized: .Home.detailsWork)
+        case .asks: String(localized: .Home.detailsAsks)
+        case .timeline: String(localized: .Home.detailsTimeline)
+        case .shells: String(localized: .Home.detailsShells)
         }
     }
 }
@@ -76,10 +76,10 @@ enum AgentHistoryPresentation {
     /// shows its own name, with spaces for underscores.
     static func kindName(_ kind: String) -> String {
         switch kind {
-        case "mason": "Mason"
-        case "sidekick": "Sidekick"
-        case "consult": "Athena"
-        case "spec_campaign": "Spec campaign"
+        case "mason": String(localized: .Home.workMason)
+        case "sidekick": String(localized: .Home.workSidekick)
+        case "consult": String(localized: .Home.workConsult)
+        case "spec_campaign": String(localized: .Home.workCampaign)
         default: sentenceCase(kind)
         }
     }
@@ -88,12 +88,24 @@ enum AgentHistoryPresentation {
     /// the chip shows.
     static func filterName(_ kind: String) -> String {
         switch kind {
-        case AgentHistoryPreferences.allKinds: "All"
-        case "mason": "Masons"
-        case "sidekick": "Sidekicks"
-        case "consult": "Athena"
-        case "spec_campaign": "Campaigns"
+        case AgentHistoryPreferences.allKinds: String(localized: .Home.workAll)
+        case "mason": String(localized: .Home.workMasons)
+        case "sidekick": String(localized: .Home.workSidekicks)
+        case "consult": String(localized: .Home.workConsult)
+        case "spec_campaign": String(localized: .Home.workCampaigns)
         default: sentenceCase(kind)
+        }
+    }
+
+    /// What the list says while the work of one filter chip is read.
+    static func readingLine(_ kind: String) -> String {
+        switch kind {
+        case AgentHistoryPreferences.allKinds: String(localized: .Home.detailsReadingAll)
+        case "mason": String(localized: .Home.detailsReadingMasons)
+        case "sidekick": String(localized: .Home.detailsReadingSidekicks)
+        case "consult": String(localized: .Home.detailsReadingAthena)
+        case "spec_campaign": String(localized: .Home.detailsReadingCampaigns)
+        default: String(localized: .Home.detailsReadingKind(kind: filterName(kind).lowercased()))
         }
     }
 
@@ -143,10 +155,10 @@ enum AgentHistoryPresentation {
 
     static func opening(of entry: AgentWorkEntry, running: Bool) -> Opening {
         if WorkGraphRoute.opens(entry) {
-            return Opening(title: running && entry.status != "paused" ? "Show how it's running" : "Show how it ran",
+            return Opening(title: running && entry.status != "paused" ? String(localized: .Home.workShowRunning) : String(localized: .Home.workShowRan),
                            symbol: "point.3.connected.trianglepath.dotted")
         }
-        return Opening(title: running ? "Open live transcript" : "Open transcript", symbol: "text.bubble.fill")
+        return Opening(title: running ? String(localized: .Home.workOpenLiveTranscript) : String(localized: .Home.workOpenTranscript), symbol: "text.bubble.fill")
     }
 
     /// Whether the execution is open, keeping its row in the Running section
@@ -214,12 +226,13 @@ enum AgentHistoryPresentation {
 
     /// "<1m", "43m", "2h 5m", "3d 4h".
     static func duration(milliseconds: Int64) -> String {
-        let minutes = max(0, milliseconds) / 60_000
-        if minutes < 1 { return "<1m" }
-        if minutes < 60 { return "\(minutes)m" }
+        let minutes = Int(max(0, milliseconds) / 60_000)
+        if minutes < 1 { return String(localized: .Home.tookNone) }
+        if minutes < 60 { return String(localized: .Home.ageMinutes(count: minutes)) }
         let hours = minutes / 60
-        if hours < 24 { return minutes % 60 == 0 ? "\(hours)h" : "\(hours)h \(minutes % 60)m" }
-        return hours % 24 == 0 ? "\(hours / 24)d" : "\(hours / 24)d \(hours % 24)h"
+        if hours < 24 { return minutes % 60 == 0 ? String(localized: .Home.ageHours(count: hours)) : String(localized: .Home.tookHoursMinutes(hours: hours, minutes: minutes % 60)) }
+        return hours % 24 == 0 ? String(localized: .Home.ageDays(count: String(hours / 24)))
+            : String(localized: .Home.tookDaysHours(days: String(hours / 24), hours: hours % 24))
     }
 
     /// A whole score without decimals, any other with one.
@@ -229,11 +242,11 @@ enum AgentHistoryPresentation {
 
     /// "running" reads "Running"; a status prefrontal adds later reads the same way.
     static func status(_ status: String) -> String {
-        status == "paused" ? "Paused" : sentenceCase(status)
+        status == "paused" ? String(localized: .Home.detailsPaused) : sentenceCase(status)
     }
 
     static func pausedLine(_ entry: AgentWorkEntry, now: Date) -> String {
-        entry.pausedAtMs.map { "Paused · \(BoardTime.relative($0, now: now))" } ?? "Paused"
+        entry.pausedAtMs.map { String(localized: .Home.detailsPausedSince(age: BoardTime.relative($0, now: now))) } ?? String(localized: .Home.detailsPaused)
     }
 
     /// Why the work is paused. A pause at a spending limit gets the same words
@@ -249,7 +262,7 @@ enum AgentHistoryPresentation {
     /// The state a work card names: open work whose run is paused reads
     /// Paused, not Running.
     static func status(of entry: AgentWorkEntry) -> String {
-        isRunning(entry) && activity(of: entry) == .paused ? "Paused" : status(entry.status)
+        isRunning(entry) && activity(of: entry) == .paused ? String(localized: .Home.detailsPaused) : status(entry.status)
     }
 
     static func pausedCount(counts: [String: Int]?, loaded: [AgentWorkEntry], kind: String) -> Int {
@@ -298,13 +311,12 @@ enum AgentHistoryPresentation {
             return text(of: entry).map { .status(text: $0) }
         case let .item(item):
             let text = item.itemText.trimmingCharacters(in: .whitespacesAndNewlines)
-            return .item(text: text.isEmpty ? "An item" : text,
+            return .item(text: text.isEmpty ? String(localized: .Home.eventItem) : text,
                          change: "\(itemChange(item)) · \(item.laneTitle)",
                          bead: itemBead(item), removed: item.change == "removed")
         case let .lane(lane):
-            let count = lane.itemCount.map { " · \($0) item\($0 == 1 ? "" : "s")" } ?? ""
-            return .lane(title: lane.laneTitle,
-                         change: lane.change == "added" ? "Put on the board" : "Taken off the board\(count)")
+            return .lane(title: lane.laneTitle, change: lane.change == "added" ? String(localized: .Home.eventLanePutOn)
+                : lane.itemCount.map { String(localized: .Home.eventLaneRetiredItems(count: $0)) } ?? String(localized: .Home.eventLaneRetired))
         case .unknown:
             return nil
         }
@@ -316,17 +328,17 @@ enum AgentHistoryPresentation {
     /// to; a blocked item whose wait changed reads as its new wait.
     static func itemChange(_ item: AgentTimelineEntry.Item) -> String {
         switch item.change {
-        case "added": return "Added"
-        case "removed": return "Removed"
+        case "added": return String(localized: .Home.eventAdded)
+        case "removed": return String(localized: .Home.eventRemoved)
         default:
-            if item.from == "done", let to = item.to, to != "done" { return "Reopened" }
+            if item.from == "done", let to = item.to, to != "done" { return String(localized: .Home.eventReopened) }
             switch item.to {
-            case "done": return "Done"
-            case "active": return "Started"
-            case "blocked": return item.wait.map { "Waiting on \(waitLabel($0))" } ?? "Waiting"
-            case "pending": return "Moved back to later"
+            case "done": return String(localized: .Home.eventDone)
+            case "active": return String(localized: .Home.eventStarted)
+            case "blocked": return item.wait.map { AgentPagePresentation.waitingLine(waitLabel($0)) } ?? String(localized: .Home.eventWaiting)
+            case "pending": return String(localized: .Home.eventPutBack)
             case let other?: return sentenceCase(other)
-            case nil: return "Changed"
+            case nil: return String(localized: .Home.eventChanged)
             }
         }
     }
@@ -341,10 +353,10 @@ enum AgentHistoryPresentation {
             if !named.isEmpty { return named }
         }
         switch wait.on {
-        case BoardLanePresentation.waitOnUser: return "you"
+        case BoardLanePresentation.waitOnUser: return AgentPagePresentation.waitingOnReader
         case "ci": return "CI"
-        case "external": return "something outside"
-        default: return BoardLanePresentation.isAgentID(wait.on) ? "another Fonso" : wait.on
+        case "external": return AgentPagePresentation.waitingOutside
+        default: return BoardLanePresentation.isAgentID(wait.on) ? AgentPagePresentation.waitingOnNameless : wait.on
         }
     }
 
@@ -393,7 +405,7 @@ enum AgentHistoryPresentation {
     /// The heading over a work card's token counts. The runner adds up every
     /// model step the session has taken, for every message it was given, so
     /// the counts cover the whole session, not its latest turn.
-    static let tokensHeading = "Tokens · whole session"
+    static let tokensHeading = String(localized: .Home.tokensHeading)
 
     /// A work card's token counts, one row each. A count no step reported
     /// reads "Not reported", never zero.
@@ -402,17 +414,17 @@ enum AgentHistoryPresentation {
     /// to the cache, so the three don't overlap. Reasoning is part of output,
     /// not added to it, so it reads as a share of output.
     static func tokenRows(_ usage: WorkSessionDetails.Usage) -> [(String, String)] {
-        func amount(_ value: Int?) -> String { value.map { $0.formatted(.number) } ?? "Not reported" }
+        func amount(_ value: Int?) -> String { value.map { $0.formatted(.number) } ?? String(localized: .Home.tokensNotReported) }
         var rows: [(String, String)] = [
-            ("New input", amount(usage.inputTokens)),
-            ("Read from cache", amount(usage.cachedInputTokens)),
-            ("Written to cache", amount(usage.cacheWriteTokens)),
-            ("Output", amount(usage.outputTokens)),
-            ("Of which reasoning", amount(usage.reasoningTokens)),
-            ("Steps", amount(usage.steps)),
+            (String(localized: .Home.tokensNewInput), amount(usage.inputTokens)),
+            (String(localized: .Home.contextReadFromCache), amount(usage.cachedInputTokens)),
+            (String(localized: .Home.tokensWrittenToCache), amount(usage.cacheWriteTokens)),
+            (String(localized: .Home.stepOutput), amount(usage.outputTokens)),
+            (String(localized: .Home.tokensReasoning), amount(usage.reasoningTokens)),
+            (String(localized: .Home.contextSteps), amount(usage.steps)),
         ]
         if let unreported = usage.unreportedSteps, unreported > 0 {
-            rows.append(("Steps without counts", unreported.formatted(.number)))
+            rows.append((String(localized: .Home.tokensUncountedSteps), unreported.formatted(.number)))
         }
         return rows
     }
@@ -507,9 +519,9 @@ enum AgentHistoryPresentation {
     /// The heading of a day: "Today", "Yesterday", else the date, "21 Oct".
     static func dayHeading(_ epochMs: Int64, now: Date, calendar: Calendar = .current) -> String {
         let date = Date(timeIntervalSince1970: Double(epochMs) / 1_000)
-        if calendar.isDate(date, inSameDayAs: now) { return "Today" }
+        if calendar.isDate(date, inSameDayAs: now) { return String(localized: .Home.dayToday) }
         if let yesterday = calendar.date(byAdding: .day, value: -1, to: now),
-           calendar.isDate(date, inSameDayAs: yesterday) { return "Yesterday" }
+           calendar.isDate(date, inSameDayAs: yesterday) { return String(localized: .Home.dayYesterday) }
         var style = Date.FormatStyle(date: .omitted, time: .omitted, locale: calendar.locale ?? .current,
                                      calendar: calendar, timeZone: calendar.timeZone)
         style = style.day().month(.abbreviated)
@@ -543,7 +555,7 @@ enum AgentHistoryPresentation {
             groups[heading, default: []].append(entry)
         }
         var result = order.map { (heading: $0, entries: groups[$0] ?? []) }
-        if !undated.isEmpty { result.append((heading: "Earlier", entries: undated)) }
+        if !undated.isEmpty { result.append((heading: String(localized: .Home.dayUnknown), entries: undated)) }
         return result
     }
 

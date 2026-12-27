@@ -214,7 +214,7 @@ final class WorkGraphViewController: UIViewController {
                 next = .chart
             } else if model.phase == .unavailable {
                 next = .notice(symbol: "point.3.connected.trianglepath.dotted",
-                    text: "\(computerName ?? "The computer") doesn't show how runs went yet.")
+                    text: String(localized: .WorkGraph.runNotOffered(computer: computerName)))
             } else if let text = WorkGraphPresentation.readNotice(hasGraph: false, lastPollFailed: model.lastPollFailed,
                     refusal: model.refusal, computerName: computerName) {
                 next = .notice(symbol: "exclamationmark.triangle", text: text)
@@ -240,17 +240,17 @@ final class WorkGraphViewController: UIViewController {
             view.accessibilityElements = [summary, truncation, freshness, scroll]
         case .missing:
             view.accessibilityElements = [notice]
-            notice.text = "This run can't be shown from this phone."
+            notice.text = String(localized: .WorkGraph.runNotHere)
         case .loading:
             view.accessibilityElements = [noticeMark, notice]
             noticeMark.accessibilityLabel = nil
             noticeMark.accessibilityTraits = .updatesFrequently
-            notice.text = "Reading how it ran"
+            notice.text = String(localized: .WorkGraph.runReading)
         case let .notice(name, text):
             symbol.isHidden = false
             symbol.image = UIImage(systemName: name, withConfiguration: UIImage.SymbolConfiguration(pointSize: 26))
             view.accessibilityElements = [noticeMark, notice]
-            noticeMark.accessibilityLabel = name == "exclamationmark.triangle" ? "Warning" : name
+            noticeMark.accessibilityLabel = name == "exclamationmark.triangle" ? String(localized: .WorkGraph.contextWarning) : name
             noticeMark.accessibilityTraits = .image
             notice.font = PaperText.font(16, weight: .semibold, design: .rounded)
             notice.textColor = AgentPagePalette.UIColors.ink
@@ -297,7 +297,7 @@ final class WorkGraphViewController: UIViewController {
                 noticeMark.accessibilityValue = nil
                 // The drawing rectangle includes transparent padding around
                 // the 26-point symbol; focus the visible mark rather than that padding.
-                let inkHeight: CGFloat = noticeMark.accessibilityLabel == "Warning" ? 24 : 22
+                let inkHeight: CGFloat = noticeMark.accessibilityLabel == String(localized: .WorkGraph.contextWarning) ? 24 : 22
                 noticeMark.accessibilityFrameInContainerSpace = CGRect(x: iconFrame.midX - 13.5,
                     y: iconFrame.midY - inkHeight / 2 - 0.5, width: 27, height: inkHeight)
             }
@@ -316,14 +316,14 @@ final class WorkGraphViewController: UIViewController {
     private func makeWhatsRunningButton() -> UIButton {
         var configuration = UIButton.Configuration.glass()
         configuration.cornerStyle = .capsule
-        configuration.title = "What's running"
+        configuration.title = String(localized: .WorkGraph.runFindRunning)
         configuration.titleAlignment = .center
         configuration.titleLineBreakMode = .byWordWrapping
         configuration.imagePadding = 6
         configuration.contentInsets = .init(top: 10, leading: 16, bottom: 10, trailing: 16)
         configuration.baseForegroundColor = AgentPagePalette.UIColors.ink
         let button = UIButton(configuration: configuration)
-        button.accessibilityLabel = "What's running"
+        button.accessibilityLabel = String(localized: .WorkGraph.runFindRunning)
         button.accessibilityIdentifier = "work-graph-whats-running"
         button.titleLabel?.numberOfLines = 0
         button.titleLabel?.lineBreakMode = .byWordWrapping
@@ -336,7 +336,7 @@ final class WorkGraphViewController: UIViewController {
     private func applyWhatsRunningStyle(to button: UIButton, category: UIContentSizeCategory) {
         let font = PaperText.font(.subheadline, category: category, weight: .semibold, design: .rounded)
         var configuration = button.configuration ?? .glass()
-        configuration.title = "What's running"
+        configuration.title = String(localized: .WorkGraph.runFindRunning)
         configuration.titleAlignment = .center
         configuration.titleLineBreakMode = .byWordWrapping
         configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
@@ -348,7 +348,7 @@ final class WorkGraphViewController: UIViewController {
         button.configuration = configuration
         button.titleLabel?.numberOfLines = 0
         button.titleLabel?.lineBreakMode = .byWordWrapping
-        button.accessibilityLabel = "What's running"
+        button.accessibilityLabel = String(localized: .WorkGraph.runFindRunning)
     }
 
     private func updateWhatsRunningButton() {

@@ -670,7 +670,7 @@ extension ConnectionsModel {
     func readInventory(on source: PermissionsComputer) async -> ConnectionRead<[PermissionGrant]> {
         guard !Task.isCancelled, await source.client.isOperationAvailable(FedOperation.permissionsListAll.rawValue),
               !Task.isCancelled else { return .unavailable }
-        guard case let .inventory(_, modules)? = try? await removals.readInventory(on: source),
+        guard case let .inventory(_, modules, _)? = try? await removals.readInventory(on: source),
               let grants = PermissionRuleRemovalCoordinator.completePlexusGrants(in: modules) else { return .failed }
         return .loaded(grants)
     }

@@ -1,92 +1,5 @@
 import Foundation
 
-extension CatalogReview.FlowUpdateAccess.Growth {
-    private struct Claim: Decodable {
-        let agent: String
-        let source_kind: String
-    }
-
-    /// A recognized kind may still carry an item this phone cannot explain.
-    func line(agentName: (String) -> String = { $0 }) -> String? {
-        func recipient(_ id: String) -> String {
-            switch id {
-            case "$self": "the Fonso running this flow"
-            case "$audience": "the Fonsos in its audience"
-            default: agentName(id)
-            }
-        }
-
-        guard CatalogJSON.isNotBlank(item) else { return nil }
-        if let text {
-            switch kind {
-            // The service's name, a colon and what it says of the operation.
-            case "op_added": return "Can use a new operation\(text.contains(": ") ? " of " : ": ")\(text)"
-            case "op_mutate": return "Can now change data with \(text)"
-            case "op_model_spend": return "Can spend money on model calls with \(text)"
-            case "delegate_added": return "Can use this on behalf of another Fonso: \(text)"
-            default: return nil
-            }
-        }
-        switch (kind, item) {
-        case ("op_added", _):
-            let parts = item.split(separator: ".", maxSplits: 1, omittingEmptySubsequences: false).map(String.init)
-            guard parts.count == 2, !parts[1].isEmpty, let module = ModuleNames.knownName(for: parts[0]) else {
-                return "Can use a new operation: \(item)"
-            }
-            return "Can use a new operation of \(module): \(parts[1].replacing("_", with: " "))"
-        case ("op_mutate", _): return "Can now change data with \(item)"
-        case ("op_model_spend", "model_cost_usd"): return "Can spend money on model calls."
-        case ("op_model_spend", _): return "Can spend money on model calls with \(item)"
-        case ("delegate_added", _): return "Can use \(item) on behalf of another Fonso."
-        case ("target_added", "board"): return "Can act on additional boards."
-        case ("target_added", "board_read"): return "Can read additional boards."
-        case ("target_added", "status"): return "Can check the status of additional Fonsos."
-        case ("max_targets_higher", _) where item.utf8.allSatisfy({ (48...57).contains($0) }):
-            return "Can now act on up to \(item) Fonsos per run."
-        case ("audience_wider", "agent"): return "Can reach a different Fonso."
-        case ("audience_wider", "workspace"): return "Can reach Fonsos in a new workspace."
-        case ("audience_wider", "global"): return "Can reach Fonsos across all workspaces."
-        case ("sink_added", "digest"): return "Can send summaries to an additional recipient."
-        case ("sink_added", "room"): return "Can post in an additional room."
-        case ("sink_added", "wait"): return "Can end waits on a board."
-        case ("digest_louder", "wake"): return "Can wake a Fonso to deliver a summary."
-        case ("digest_louder", "piggyback"): return "Can include a summary with another message without waking the Fonso."
-        case ("digest_louder", "silent"): return "Can store a summary silently."
-        case ("notice_sink_added", _): return "Can send notices to the owner."
-        case ("notice_louder", _): return "Can mark notices as needing attention."
-        case ("break_through", _): return "Can wake \(recipient(item)) during Do not disturb."
-        case ("room_mentions_added", _): return "Can mention additional Fonsos in \(item)."
-        case ("facts_added", _): return "Can read facts about Fonsos."
-        case ("facts_target_added", _): return "Can read facts about \(recipient(item))."
-        case ("facts_text", _): return "Can read the private text of facts."
-        case ("claims_added", _):
-            guard let claim = try? JSONDecoder().decode(Claim.self, from: Data(item.utf8)),
-                  CatalogJSON.isNotBlank(claim.agent), CatalogJSON.isNotBlank(claim.source_kind) else { return nil }
-            return "Requests a claim for \(claim.source_kind) for \(recipient(claim.agent)). Agent Coordination does not act on this claim."
-        case ("root_added", _): return "Can access an additional folder: \(item)"
-        case ("root_wider", _): return "Has more access to this folder: \(item)"
-        case ("root_write", _): return "Can now write to this folder: \(item)"
-        case ("web_host_added", _): return "Can contact another site: \(item)"
-        case ("web_method_added", _):
-            let parts = item.split(separator: " ", omittingEmptySubsequences: false)
-            guard parts.count == 2, !parts[0].isEmpty, !parts[1].isEmpty,
-                  parts[0].allSatisfy({ !$0.isWhitespace }), parts[1].allSatisfy({ !$0.isWhitespace }) else { return nil }
-            return "Can now use \(parts[1]) on \(parts[0])"
-        case ("secret_added", _): return "Can use an additional key."
-        case ("secret_changed", _): return "Can use a key for more types of requests."
-        case ("private_provider_added", _): return "Can send private content to another model provider: \(item)"
-        case ("spend_cap_higher", "removed"): return "A model spending limit was removed."
-        case ("spend_cap_higher", "per_run"): return "Can spend more on model calls per run."
-        case ("spend_cap_higher", "usd"): return "Can spend more on model calls."
-        case ("spend_cap_higher", "window"): return "Can spend the allowed amount again sooner."
-        case ("event_trigger_added", _): return "Can start when \(item) reports an event."
-        case ("template_changed", "params"): return "The template settings changed."
-        case ("template_changed", "template"): return "The flow template changed."
-        default: return nil
-        }
-    }
-}
-
 extension CatalogReview {
     struct ChangeRow: Equatable, Sendable {
         enum Kind: String, Sendable { case added, removed, changed }
@@ -630,7 +543,7 @@ extension CatalogReview {
             reviewsSignIn || update?.actions.isEmpty == false || update?.connectionChanges.isEmpty == false
         }
 
-        enum Mark: String { case new = "New", removed = "Removed", kept = "Kept" }
+        enum Mark { case new, removed, kept }
 
         var permissionRows: [(mark: Mark?, permission: Permission)] {
             let current = connector?.permissions ?? []

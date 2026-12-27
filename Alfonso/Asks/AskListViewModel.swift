@@ -287,11 +287,9 @@ final class AskListViewModel {
             switch self {
             case let .failed(message): return message
             case .unsettled:
-                return "This answer is still settling. The connection ended before the computer"
-                    + " confirmed it, so it may already be recorded — reconnecting resolves it."
+                return String(localized: .Asks.askUnsure)
             case .clarificationUnsettled:
-                return "This clarification request is still settling. The connection ended before the computer"
-                    + " confirmed it, so it may already be recorded — reconnecting resolves it."
+                return String(localized: .Asks.settlingBack)
             case .idle, .live: return nil
             }
         }
@@ -1243,7 +1241,7 @@ final class AskListViewModel {
             }
             asks.removeAll { $0.requestID == requestID }
             askStatuses[requestID] = nil
-            actionNotice = ScopedAskNotice(requestID: requestID, text: "Ask no longer exists")
+            actionNotice = ScopedAskNotice(requestID: requestID, text: String(localized: .Asks.noticeAskGone))
             return nil
         } catch {
             // A device that is not granted this read gets the identical refusal
@@ -1817,7 +1815,7 @@ final class AskListViewModel {
         guard !isWithAnotherFonso(requestID) else { return }
         let trimmed = answer.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            setStatus(.failed("Choose an answer first."), for: requestID)
+            setStatus(.failed(String(localized: .Asks.cantNothing)), for: requestID)
             return
         }
         armedAnswer = ArmedAnswer(requestID: requestID, revision: expectedRevision, answer: trimmed)
@@ -1880,14 +1878,14 @@ final class AskListViewModel {
         parkingAllowed[requestID] = available ? computer : nil
     }
 
-    static let dismissRefusalText = "The computer does not accept ask dismissals from this device."
-    private static let dismissalStillPendingText = "The computer still lists this ask, so it was not dismissed."
-    private static let dismissalUnconfirmedText = "The dismissal couldn't be confirmed."
+    static let dismissRefusalText = String(localized: .Asks.cantDismissPermission)
+    private static let dismissalStillPendingText = String(localized: .Asks.dismissStillPending)
+    private static let dismissalUnconfirmedText = String(localized: .Asks.dismissUnconfirmed)
 
     /// The line under a disabled Dismiss when the question's computer can't
     /// dismiss at a checked revision yet.
-    static func dismissNeedsUpdateText(computer: String) -> String {
-        "\(computer) needs an update before it can dismiss this question safely. The question stays open."
+    static func dismissNeedsUpdateText(computer: String?) -> String {
+        String(localized: .Asks.cantDismissNotOffered(computer: computer))
     }
 
     /// Questions whose computer refused the checked dismissal as an unknown
@@ -1916,7 +1914,7 @@ final class AskListViewModel {
     /// catalog. Asking is a separate write grant from answering an ask.
     private(set) var clarificationAvailability: RoomActionAvailability = .unknown
 
-    static let clarificationRefusalText = "The computer does not accept clarification questions from this device."
+    static let clarificationRefusalText = String(localized: .Asks.cantAskBackNotOffered)
 
     /// Re-reads whether dismissal is offered to this device, by the computer
     /// that listed the ask (the first computer when no ask is named). A local
@@ -2005,7 +2003,7 @@ final class AskListViewModel {
             // The daemon scopes a dismissal by the asking session, so without it
             // the call cannot be made safely: a guessed value either fails as
             // not-found or, worse, addresses a different agent's record.
-            setStatus(.failed("This ask doesn't say which Fonso asked it, so it can't be dismissed."), for: requestID)
+            setStatus(.failed(String(localized: .Asks.cantDismissNoAsker)), for: requestID)
             return false
         }
         guard !isSubmitting, !isSettledHere(requestID), !isAwaitingOutcome(requestID) else { return false }
@@ -2109,7 +2107,7 @@ final class AskListViewModel {
         guard !isWithAnotherFonso(requestID) else { return nil }
         let trimmed = requestText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            setStatus(.failed("Type a question first."), for: requestID)
+            setStatus(.failed(String(localized: .Asks.cantNothingBack)), for: requestID)
             return nil
         }
         guard !isSubmitting, !isPreparingPhotos, !isAwaitingOutcome(requestID) else { return nil }
@@ -2163,7 +2161,7 @@ final class AskListViewModel {
         guard !isWithAnotherFonso(requestID) else { return nil }
         let trimmed = answer.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            setStatus(.failed("Choose an answer first."), for: requestID)
+            setStatus(.failed(String(localized: .Asks.cantNothing)), for: requestID)
             return nil
         }
         guard !isSubmitting, !isPreparingPhotos, !isSettledHere(requestID), !isAwaitingOutcome(requestID) else { return nil }
@@ -2338,7 +2336,7 @@ final class AskListViewModel {
             // The record is gone (consumed or expired), so this ask is settled
             // one way or another and must leave the pending list.
             settle(requestID, gone: true)
-            actionNotice = ScopedAskNotice(requestID: requestID, text: "This ask is no longer open.")
+            actionNotice = ScopedAskNotice(requestID: requestID, text: String(localized: .Asks.cantNotOpen))
             await refresh()
             await onAnswerRecorded?()
             return nil
@@ -2378,9 +2376,9 @@ final class AskListViewModel {
     /// them only if no answer changed in between.
     private(set) var armedForm: AskFormDraft?
 
-    static let formNeedsChangesText = "Some answers need a change before the form can be sent."
-    static let formChangedText = "This form changed while you answered. Check your answers, then send again."
-    static let askRevisedText = "This question was updated. Please look at it again."
+    static let formNeedsChangesText = String(localized: .Asks.cantProblems)
+    static let formChangedText = String(localized: .Asks.noticeFormChanged)
+    static let askRevisedText = String(localized: .Asks.noticeAskChanged)
 
     /// Brings the draft for this ask up to date with its record. A form shown
     /// for the first time starts from the recommended answers; when the agent
@@ -2597,9 +2595,9 @@ final class AskListViewModel {
     private static func formOutcomeText(_ outcome: AskPersistAnswerOutcome) -> String {
         switch outcome {
         case let .answered(_, alreadyAnswered):
-            return alreadyAnswered ? "These answers were already recorded." : "Answers sent."
+            return alreadyAnswered ? String(localized: .Asks.noticeAnswersAlreadyRecorded) : String(localized: .Asks.noticeAnswersSent)
         case .answeredElsewhereOrAutoProceeded:
-            return "Already settled. Showing what was recorded."
+            return String(localized: .Asks.noticeAlreadySettled)
         case .canceled, .notFound:
             return outcome.presentation
         }
@@ -2637,7 +2635,7 @@ final class AskListViewModel {
         guard let record else {
             settle(requestID, gone: true)
             formDrafts[requestID] = nil
-            actionNotice = ScopedAskNotice(requestID: requestID, text: "This ask is no longer open.")
+            actionNotice = ScopedAskNotice(requestID: requestID, text: String(localized: .Asks.cantNotOpen))
             await refresh()
             await onAnswerRecorded?()
             return nil
@@ -3238,7 +3236,7 @@ final class AskListViewModel {
             awaitedOutcomes[requestID] = nil
             settle(requestID, gone: true)
             if case .form = change.action { formDrafts[requestID] = nil }
-            actionNotice = ScopedAskNotice(requestID: requestID, text: "This ask is no longer open.")
+            actionNotice = ScopedAskNotice(requestID: requestID, text: String(localized: .Asks.cantNotOpen))
             setStatus(.live, for: requestID)
             await refresh()
             await onAnswerRecorded?()
@@ -3333,19 +3331,19 @@ final class AskListViewModel {
         let match = Self.match(record, with: change)
         switch change.action {
         case .answer:
-            if match == .ours { return "Answer sent." }
-            let ended = "Already answered — showing the recorded answer."
+            if match == .ours { return String(localized: .Asks.noticeAnswerSent) }
+            let ended = String(localized: .Asks.noticeAlreadyAnswered)
             return match == .withoutPhotos ? "\(ended) \(AskPhotos.leftBehindText(change.photos.count))" : ended
         case .form:
-            if match == .ours { return "Answers sent." }
-            let ended = "Already answered. Showing the recorded answers."
+            if match == .ours { return String(localized: .Asks.noticeAnswersSent) }
+            let ended = String(localized: .Asks.noticeAlreadyAnsweredForm)
             return match == .withoutPhotos ? "\(ended) \(AskPhotos.leftBehindText(change.photos.count, answers: true))" : ended
         case .dismissal:
             if record.canceledAt != nil { return AskDismissOutcome.dismissed.presentation }
             if record.answeredAt != nil { return AskDismissOutcome.alreadyAnswered.presentation }
             return AskDismissOutcome.alreadyResolved.presentation
         case .clarification, .parking:
-            return "This ask is no longer open."
+            return String(localized: .Asks.cantNotOpen)
         }
     }
 }

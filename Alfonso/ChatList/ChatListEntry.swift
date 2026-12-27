@@ -48,8 +48,6 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
     /// What the computer recorded about a call. Its row takes some of its
     /// words from it.
     let callRecord: ToolCallRecord?
-    /// What the Fonso wrote into the thread of an ask, if that is what the call did.
-    let askWords: TranscriptSpokenMessage?
     /// A notice that came with the result of a call above it.
     var rode: SessionNotice?
     /// The name of that call.
@@ -88,8 +86,6 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
         }
         self.message = message
         callRecord = kind == .call ? ToolCallRecord(content) : nil
-        // The computer marks the calls that are words for the person.
-        askWords = kind == .call && state == .settled && content["ask"] as? Bool == true ? .init(onAsk: content) : nil
         rodeCall = content["rode"] as? String
         rode = rodeCall != nil ? SessionNotice(content.merging(content["notice"] as? [String: Any] ?? [:]) { own, _ in own }) : nil
         if let notice = rode, let record = notice.noticeRecord,

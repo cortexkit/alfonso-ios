@@ -161,7 +161,7 @@ enum NoticeMuteScope: String, CaseIterable, Sendable { case prefix, sender }
 enum NoticeMuteDuration: String, CaseIterable, Sendable {
     case day = "1d", week = "7d", forever
     var title: String {
-        switch self { case .day: "For a day"; case .week: "For a week"; case .forever: "Until I turn it off" }
+        switch self { case .day: String(localized: .Notices.muteDay); case .week: String(localized: .Notices.muteWeek); case .forever: String(localized: .Notices.muteForever) }
     }
 }
 

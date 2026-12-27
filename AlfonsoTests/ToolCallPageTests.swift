@@ -322,9 +322,9 @@ struct ToolCallPageTests {
         let client = ToolDisplayFake()
         let chat = makeChat(client)
         let call = sampleCall(key: "ask", name: "ask", ordinal: 2)
-        try install(#"<AppPage id="ask_1c9bc216" />"#, for: call, in: chat)
+        try install(#"<AppPage id="ask_00000001" />"#, for: call, in: chat)
         let links = ChatLinks()
-        let id = "ask_1c9bc216"
+        let id = "ask_00000001"
         var asks: [String] = []
         links.openAsk = { asks.append($0) }
         links.setWaitingAsks([id])
@@ -354,16 +354,16 @@ struct ToolCallPageTests {
     @Test func tappingAWorkItemTemplateRowOpensTheWorkItem() async throws {
         let chat = makeChat(ToolDisplayFake())
         let call = sampleCall(key: "work", name: "work", ordinal: 2)
-        try install(#"<AppPage id="wi_43c49510" />"#, for: call, in: chat)
+        try install(#"<AppPage id="wi_1234abcd" />"#, for: call, in: chat)
         var work: [String] = []
         chat.linkScope.openWakeWorkItem = { work.append($0) }
 
         try await tapCallRow(call, in: chat)
-        #expect(work == ["wi_43c49510"])
+        #expect(work == ["wi_1234abcd"])
         #expect(chat.presentedViewController == nil)
     }
 
-    @Test(arguments: ["wi_43c49510", "wi:ct_wg_campaign:0:s1v"])
+    @Test(arguments: ["wi_1234abcd", "wi:ct_wg_campaign:0:s1v"])
     func aWorkLinkInTheOpenSheetLeavesTheChatFreeToPresentItsCard(_ id: String) async throws {
         let chat = makeChat(ToolDisplayFake())
         let window = try Window(root: chat)
@@ -425,7 +425,7 @@ struct ToolCallPageTests {
         let chat = makeChat(ToolDisplayFake(chat: computer))
         // An open page hears of new calls from the chat's own screen.
         chat.loadViewIfNeeded()
-        try install(#"<AppPage id="wi_43c49510" />"#, for: after, in: chat)
+        try install(#"<AppPage id="wi_1234abcd" />"#, for: after, in: chat)
         var work: [String] = []
         chat.linkScope.openWakeWorkItem = { work.append($0) }
         await chat.list.catchUp(at: .full)
@@ -460,13 +460,13 @@ struct ToolCallPageTests {
         #expect(sheet.call.callKey == "peer")
         #expect(position(on: sheet) == "3 of 4")
         let next = try #require(control("call-page-next", on: sheet))
-        let prepared = try #require(AppPageTarget(id: "wi_43c49510"))
+        let prepared = try #require(AppPageTarget(id: "wi_1234abcd"))
         #expect(chat.toolAppPageAction(for: prepared) != nil)
         var evaluated = false
         chat.toolPagePrepare = { template, input, width, textSize, page in
             let result = await ToolRowPreparer.shared.preparePage(template: template, input: input, width: width,
                                                                   textSize: textSize, page: page)
-            if case .appPage("wi_43c49510") = result { evaluated = true }
+            if case .appPage("wi_1234abcd") = result { evaluated = true }
             return result
         }
         next.sendActions(for: .touchUpInside)

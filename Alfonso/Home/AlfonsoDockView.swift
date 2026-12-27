@@ -538,10 +538,9 @@ private final class DockItemView: UIView {
             ? AgentPagePalette.UIColors.brick : AgentPagePalette.UIColors.amber
         badge.isHidden = !item.needsAttention
         accessibilityValue = item.quietMark?.name
-        accessibilityLabel = item.spokenName
-            + (item.needsAttention
-                ? ", \(item.waitingCount) waiting on you" + (item.isBlocking ? ", blocking" : "")
-                : "")
+        accessibilityLabel = !item.needsAttention ? item.spokenName
+            : item.isBlocking ? String(localized: .Home.dockWaitingBlocking(name: item.spokenName, count: item.waitingCount))
+            : String(localized: .Home.dockWaiting(name: item.spokenName, count: item.waitingCount))
     }
 
     required init?(coder: NSCoder) { fatalError("not used") }

@@ -506,7 +506,7 @@ final class AskPageButton: UIControl {
         // as faded on its own capsule, not as paper over the page.
         content.layer.allowsGroupOpacity = false
         text.textAlignment = .center
-        let spoken = sending ? (showsSendingLabel ? "Sending" : "Sending answer") : label
+        let spoken = sending ? (showsSendingLabel ? String(localized: .Asks.actionSendingAccessibility) : String(localized: .Asks.answerSendingAccessibility)) : label
         return AskPageButton(spoken, content: content, size: CGSize(width: size.width + 32, height: size.height + 18),
                               enabled: enabled, disabledOpacity: sending ? 1 : 0.35, action: action)
     }
@@ -536,7 +536,7 @@ private final class AskSendingCapsuleContent: UIView {
 
     init(color: UIColor, showsLabel: Bool) {
         spinner = AskSendIndicator(color: color, diameter: 16)
-        label = showsLabel ? AskPageUI.text("Sending…", AskPageFonts.action, color) : nil
+        label = showsLabel ? AskPageUI.text(String(localized: .Asks.actionSending), AskPageFonts.action, color) : nil
         super.init(frame: .zero)
         addSubview(spinner)
         if let label { addSubview(label) }
@@ -809,7 +809,7 @@ final class AskPageHeader: UIView {
     init(underSheetHandle: Bool, close: @escaping () -> Void) {
         self.underSheetHandle = underSheetHandle
         let symbol = AskPageUI.symbol("xmark", font: .systemFont(ofSize: 15, weight: .semibold), color: AskPageUI.Palette.ink)
-        closeButton = AskPageButton("Close", content: AskPageCard(symbol, radius: 19, inset: 0, castsShadow: false),
+        closeButton = AskPageButton(String(localized: .Asks.askPageClose), content: AskPageCard(symbol, radius: 19, inset: 0, castsShadow: false),
                                     size: CGSize(width: 38, height: 38), action: close)
         super.init(frame: .zero)
         backing.layer.mask = fade

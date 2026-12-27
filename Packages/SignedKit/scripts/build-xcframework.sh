@@ -59,13 +59,13 @@ pack() {
     prepare
     local args=() target lib exports wanted
     # Exactly the calls that the header declares.
-    wanted=$(grep -oE 'signed_kit_[a-z_]+\(' bridge/include/SignedCore/SignedCore.h | tr -d '(' | sort -u | sed 's/^/_/')
+    wanted=$(grep -oE '(signed_kit|rules)_[a-z_]+\(' bridge/include/SignedCore/SignedCore.h | tr -d '(' | sort -u | sed 's/^/_/')
     for target in "${targets[@]}"; do
         mkdir "$tmp/$target"
         lib="$tmp/$target/libSignedCore.a"
         strip_archive "$target" "$lib"
         test "$(xcrun lipo -archs "$lib")" = arm64
-        exports=$(xcrun nm -gjU "$lib" 2>/dev/null | grep '^_signed_kit_' | sort -u)
+        exports=$(xcrun nm -gjU "$lib" 2>/dev/null | grep -E '^_(signed_kit|rules)_' | sort -u)
         if [[ "$exports" != "$wanted" ]]; then
             echo "error: the archive for $target doesn't have exactly the calls of the header" >&2
             exit 1

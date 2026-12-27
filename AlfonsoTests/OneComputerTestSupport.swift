@@ -59,6 +59,7 @@ actor OneComputerVault: ManagementClient {
     private var rows = Data("[]".utf8)
     private var programs = Data("[]".utf8)
     private var listed: Bool? = true
+    private var provided: Set<String> = []
     private var isSilent = false
     private var isFleet = true
     private var losesAnswers = false
@@ -78,6 +79,8 @@ actor OneComputerVault: ManagementClient {
     /// The passwords for programs that other computers have (`programs_elsewhere`).
     func setPrograms(_ programs: [[String: Any]]) throws { self.programs = try JSONSerialization.data(withJSONObject: programs) }
     func lists(_ value: Bool?) { listed = value }
+    /// What the vault module says that it can do beyond its operations.
+    func provide(_ capabilities: Set<String>) { provided = capabilities }
     func setSilent(_ value: Bool) { isSilent = value }
     func setFleet(_ value: Bool) { isFleet = value }
     func loseAnswers(_ value: Bool) { losesAnswers = value }
@@ -100,6 +103,9 @@ actor OneComputerVault: ManagementClient {
 
     func isOperationAvailable(_ method: String) async -> Bool { method != FedOperation.planPrices.rawValue }
     func listsOperation(_ method: String) async -> Bool? { isSilent ? nil : listed }
+    func moduleProvides(_ capability: String, module: String) async -> Bool {
+        module == SecretModule.moduleID && provided.contains(capability)
+    }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         let body = try FedManagementClient.wireParams(params, harness: "h", sessionID: "s", callerDirectory: "/", method: method).jsonData()

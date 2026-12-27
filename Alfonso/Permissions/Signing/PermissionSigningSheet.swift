@@ -108,12 +108,12 @@ final class PermissionSigningSheet: MenuScrollPage {
         case .reading:
             let reading = MenuBox.spinner(PaperPalette.inkSoft, category: category)
             boxes.append(.line([reading, layout.soft(PermissionSigningWords.reading, width: width - reading.size.width - 8)], gap: 8).inset(top: 16))
-            boxes.append(cancel(layout, "Cancel"))
+            boxes.append(cancel(layout, String(localized: .Permissions.cancel)))
         case .ready, .verifying, .sending:
             guard let content else { break }
             boxes += blocked(layout)
             boxes.append(yes(content, layout))
-            boxes.append(cancel(layout, "Cancel"))
+            boxes.append(cancel(layout, String(localized: .Permissions.cancel)))
         case let .stopped(line, again):
             boxes.append(layout.problem(line))
             if let again {
@@ -121,7 +121,7 @@ final class PermissionSigningSheet: MenuScrollPage {
                     self?.run { again == .prepare ? await $0.prepare() : await $0.sendAgain() }
                 }.inset(top: 20))
             }
-            boxes.append(cancel(layout, again == nil ? "Close" : "Cancel", top: again == nil ? 20 : 10))
+            boxes.append(cancel(layout, again == nil ? String(localized: .Permissions.verifyClose) : String(localized: .Permissions.cancel), top: again == nil ? 20 : 10))
         case .done: break
         }
         return boxes
@@ -133,7 +133,7 @@ final class PermissionSigningSheet: MenuScrollPage {
     private func parts(_ content: RecordSigning.Content, _ layout: Layout) -> [MenuBox] {
         var boxes: [MenuBox] = []
         if signing.purpose == .confirm {
-            boxes.append(layout.soft(PermissionSigningWords.confirmReason(content.count, computer: signing.computer.name, check: ownerCheck.name))
+            boxes.append(layout.soft(PermissionSigningWords.confirmReason(content.count, computer: signing.computer.name, check: ownerCheck))
                 .inset(top: 10))
         }
         // A permission for a plugin has no end, which the reader makes sure of, so there's nothing to say about it.
@@ -164,7 +164,7 @@ final class PermissionSigningSheet: MenuScrollPage {
         switch signing.stage {
         case .verifying: title = VerificationWords.waiting
         case .sending: title = PermissionSigningWords.sending(signing.purpose)
-        default: title = PermissionSigningWords.button(signing.purpose, check: ownerCheck.name)
+        default: title = PermissionSigningWords.button(signing.purpose, check: ownerCheck)
         }
         let reason = signing.title
         return layout.button(title, primary: true, symbol: signing.isBusy ? nil : ownerCheck.symbol, enabled: signing.canSign) { [weak self] in
@@ -225,7 +225,7 @@ private extension PermissionSigningSheet {
         func cards(_ content: RecordSigning.Content, showsEnd: Bool) -> [MenuBox] {
             var groups: [(sentences: [RecordSigning.Content.Sentence], ends: [String])] = []
             for part in content.parts {
-                let ends = [ChoicePermissionLines.on(part.computers.map(computers) ?? ["all your computers"]),
+                let ends = [part.computers.map { ChoicePermissionLines.on(computers($0)) } ?? String(localized: .Permissions.permOnAllComputers),
                             showsEnd ? part.lasts.map(ChoicePermissionLines.lasts) : nil,
                             // A confirmation always takes the place of the one that it confirms.
                             part.replaces > 1 ? ChoicePermissionLines.replaces(part.replaces) : nil].compactMap(\.self)

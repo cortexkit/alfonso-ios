@@ -59,9 +59,9 @@ struct SheetRestyleTests {
         #expect(choices.contains("view.accessibilityLabel = \"Show\""))
         #expect(choices.contains("config.cornerStyle = .capsule"))
         #expect(choices.contains("[.button, .selected]"))
-        let notes = try read(notesPath)
+        let notes = try UserFacingCopyTests.sourceWithCatalogCopy(at: root.appendingPathComponent(notesPath))
         #expect(notes.contains("section(\"Not sent\")"))
-        #expect(notes.contains("\"Sent to \\($0.mark(model.target.agentName, as: model.target.agentID))\""))
+        #expect(notes.contains(".Reviews.notesSentTo(name: model.target.agentName.map { names.mark($0, as: model.target.agentID) })"))
         #expect(notes.contains("label.accessibilityTraits.insert(.header)"))
     }
 

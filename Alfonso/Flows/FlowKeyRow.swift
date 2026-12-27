@@ -8,18 +8,18 @@ extension FlowBrowserLayout {
         let stacked = category.isAccessibilityCategory
         let button = open.map { open in
             let buttonLimit = stacked ? inside : max(1, inside * 0.45)
-            let buttonLabel = MenuBox.text("Add key…", badgeFont, PaperPalette.ink, width: max(1, buttonLimit - 24), alignment: .center)
+            let buttonLabel = MenuBox.text(String(localized: .Flows.flowKeyAdd), badgeFont, PaperPalette.ink, width: max(1, buttonLimit - 24), alignment: .center)
             let padding = max(8, (44 - buttonLabel.size.height) / 2)
             return buttonLabel.inset(x: 12, top: padding, bottom: padding, centered: true)
                 .card(.init(radius: 22, fill: PaperPalette.card,
                             border: .init(width: 1, color: PaperPalette.inkFaint.withAlphaComponent(0.6)), shadow: nil))
-                .action("Add key for \(title) on \(computer)", perform: open)
+                .action(String(localized: .Flows.flowKeyAddSpoken(key: title, computer: computer)), perform: open)
         }
         let available = if !stacked, let button { max(1, inside - button.size.width - 12) } else { inside }
         let words = MenuBox.column([
             .text(title, titleFont, PaperPalette.ink, width: available),
-            .text("on \(computer)", metaFont, PaperPalette.inkSoft, width: available),
-        ], gap: 3, width: available).combined("\(title), on \(computer)")
+            .text(String(localized: .Flows.flowKeyOn(computer: computer)), metaFont, PaperPalette.inkSoft, width: available),
+        ], gap: 3, width: available).combined(String(localized: .Flows.flowKeySpoken(key: title, computer: computer)))
         let content = if let button {
             stacked ? MenuBox.column([words, button], gap: 8, width: inside) : .line([words, button], gap: 12)
         } else { words }

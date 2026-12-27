@@ -1,0 +1,22 @@
+{
+  "code": "consent_unavailable",
+  "detail": {
+    "causes": [
+      {
+        "code": "approvals_unavailable",
+        "group": "disk"
+      },
+      {
+        "code": "database_in_use",
+        "group": "wait",
+        "module": "cortexkit-store",
+        "values": {
+          "module": {
+            "id": "cingulate"
+          }
+        }
+      }
+    ]
+  },
+  "message": "consent store is not open"
+}

@@ -2,9 +2,16 @@
 
 These samples record every `manage.*` operation from the real phone-route
 handler. The phone app reads the requests, replies, refusals and the confirmation
-the phone is asked. Connected Devices, for its phone-only list, reads the manifest
-entries and titles. The desktop app reads the Desktop route's answer.
-The tag for this set is `manage-phone-v1.1`. Only this file differs from `manage-phone-v1`.
+the phone is asked. Connected Devices reads the manifest entries and titles. The desktop
+app on another paired computer sends the same requests; what differs for it is in
+[`manage-desktop-v1`](../manage-desktop-v1/README.md).
+
+The tag for this set is `manage-phone-v1.2`. It differs from `manage-phone-v1.1` in these
+places: `manage.set_charge_basis` never asks the phone; `sync_not_ready` says which setting
+is off, and only a change that travels by sync gets it; the titles and descriptions in
+`manifest` no longer say "phone", because a paired desktop app can now be meant; `routes` has
+the answers for a `fed-app:` route, which is now served, and for a `fed-computer:` route; and
+`not_found.caller` is a `fed-computer:` caller.
 
 The vault answers each `manage.*` request with a `Response` frame. `cases.json`
 holds:
@@ -12,9 +19,9 @@ holds:
 - `manifest`: each operation's manifest entry (`name`, `description`, `kind`)
   and the `title` shown when a person chooses a device's operations.
 - `routes`: the whole frame the daemon's route dispatcher sends for
-  `manage.logout` on three routes. Desktop's own route and a `fed-app:` route
-  get the uniform `not_found`. A production phone route on a daemon with no
-  Callosum client gets `pairing_unavailable`.
+  `manage.logout` on four routes. Desktop's own route and a `fed-computer:` route
+  get the uniform `not_found`. A production phone route and a paired desktop app's
+  `fed-app:` route get `pairing_unavailable` on a daemon with no Callosum client.
 - `connectors_list`: the `connectors.list` request (`{}`) the phone sends on its
   production route and the whole frame the daemon's route dispatcher sends
   back, from one fixture vault built like the ones the `ops` cases use. Its
@@ -115,12 +122,14 @@ never its fixed words; each cut name ends in "…".
 Refusal names are the refusal code, with a suffix where one code has several
 causes:
 
-- `not_found.caller`: a `fed-app:` approver, which is paired like a phone but
-  is not one.
+- `not_found.caller`: the vault of a paired computer (`fed-computer:`), which is
+  neither a phone nor a desktop app.
 - `pairing_unavailable`: the pairing roster can't be read before the deadline.
 - `phone_not_registered`: the phone is absent from the pairing roster.
 - `phone_not_attested`: the route's build mark is not `production`.
-- `sync_not_ready`: this computer's `secrets_sync` is off.
+- `sync_not_ready`: this computer's `secrets_sync` is off, and the change would travel
+  by sync. `reason` and `message` say which setting is off. Only deleting a synced key,
+  its plan and its charge label, and the choice between two versions get this.
 - `invalid_params`: a required field is missing. `invalid_params.items`: a
   synced key without `items`, or `items` on an operation that never takes them.
 - `not_found.target`: no row, copy, permission or same-name choice with that id
@@ -143,17 +152,14 @@ causes:
 No safety level refuses these operations outright. The six prompting
 operations (`logout`, `remove`, `reactivate`, `clear_condition`,
 `revoke_grant`, `sync_resolve`) ask the phone at every level; their samples are
-recorded at Open. `manage.set_plan` never asks. `manage.set_charge_basis` asks
-only at Careful and Locked when the change sets `subscription_included`, adds
-or raises an allowance, or changes its unit: `success` is recorded at Open with
-no confirmation, and `success.confirmed` and the confirmation refusals at
+recorded at Open. `manage.set_plan` and `manage.set_charge_basis` never ask, at any
+level. For the second one `success` is recorded at Open and `success.careful` at
 Careful. Its other successes are recorded at Careful, in turn on one vault:
-`success.metered` sets `metered_api` with no allowance and doesn't ask,
-`success.allowance` sets `metered_api` with the allowance
-`{"amount":"10","unit":"usd"}` added and asks, and `success.cleared` sends
-`"charge_basis": null`, which drops the person's choice and its allowance so
-the catalog's value applies again (as `admin.set_charge_basis` does), and
-doesn't ask. A `success.synced` case acts on a key that sync shares; the
+`success.metered` sets `metered_api` with no allowance, `success.allowance` sets
+`metered_api` with the allowance `{"amount":"10","unit":"usd"}` added, and
+`success.cleared` sends `"charge_basis": null`, which drops the person's choice and
+its allowance so the catalog's value applies again (as `admin.set_charge_basis` does).
+A `success.synced` case acts on a key that sync shares; the
 `manage.remove` one asks the phone with a summary saying the key is deleted
 from all your computers. The fixture key has no reported
 problem, so `manage.clear_condition` replies `"cleared": false`.
@@ -165,7 +171,7 @@ and the id of a row that has a name.
 Regenerate both files from the handlers, not by hand:
 
 ```sh
-CK_EMIT_SECRET_VECTORS=1 cargo test --locked -p credentials-module \
-  --features credentials-core/test-support --bin ck-claustrum \
+CK_EMIT_SECRET_VECTORS=1 cargo test --locked -p claustrum-daemon \
+  --features credentials-core/test-support --lib \
   manage_phone_samples_are_producer_generated_and_pinned
 ```

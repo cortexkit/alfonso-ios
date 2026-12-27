@@ -77,8 +77,8 @@ final class CatalogKeyPage: UIViewController, UIDocumentPickerDelegate {
     /// Tests replace this to see what VoiceOver is asked to read.
     var announce: (String) -> Void = { UIAccessibility.post(notification: .announcement, argument: $0) }
 
-    static func tryAgainSentence(computerName: String) -> String {
-        "\(computerName) may already have the key. Try again sends the same key and won’t add a second one."
+    static func tryAgainSentence(computerName: String?) -> String {
+        String(localized: .Catalog.keyMayBeSavedAgain(computer: computerName))
     }
 
     /// `showsProviderID` is for a provider whose name matches another
@@ -462,7 +462,7 @@ final class CatalogKeyPage: UIViewController, UIDocumentPickerDelegate {
         let content = CatalogReviewContent(layout: layout, names: .init())
         let display = self.display
         let actions = self.actions
-        let title = display.canCancel ? "Add a key" : "Save key"
+        let title = display.canCancel ? String(localized: .Catalog.keyAdd) : String(localized: .Catalog.keySave)
         let header = MenuBox.text(title, PaperSheetStyle.titleFont(layout.category), PaperPalette.ink, width: width, header: true)
         var heading = [header, layout.words(providerName, width: width, style: .headline)]
         if let providerID { heading.append(layout.note(CatalogReviewContent.providerIDLine(providerID), width: width)) }
@@ -478,10 +478,10 @@ final class CatalogKeyPage: UIViewController, UIDocumentPickerDelegate {
                 chooseFile()
             })
             if flowSave != nil {
-                rows.append(layout.note("Your phone encrypts the key for \(computerName)’s vault."))
+                rows.append(layout.note(String(localized: .Catalog.keyEncrypted(computer: computerName))))
             } else {
-                rows += [layout.note("Your phone encrypts the key for \(computerName)’s vault. Saving it doesn’t install the package."),
-                         layout.note("Flows you’ve already approved for this key can use it. Cancelling installation won’t remove it.")]
+                rows += [layout.note(String(localized: .Catalog.keyEncryptedNoInstall(computer: computerName))),
+                         layout.note(String(localized: .Catalog.keyFlowsCanUse))]
             }
         } else {
             rows += resultRows(display, content: content)
@@ -498,19 +498,19 @@ final class CatalogKeyPage: UIViewController, UIDocumentPickerDelegate {
             updateSaveButton()
             footer.append(layout.box(saveButton, width: width, height: max(44, saveButton.measuredSize(width: width, category: layout.category).height)))
         } else if case .outcome(.checkable, let checking, let canCheck, _) = display {
-            footer.append(content.capsule(checking ? "Checking status…" : "Check status", primary: true, enabled: canCheck) { [weak self] in
+            footer.append(content.capsule(checking ? String(localized: .Catalog.pkgCheckingStatus) : String(localized: .Catalog.pkgCheckStatus), primary: true, enabled: canCheck) { [weak self] in
                 guard let self, self.actions == actions, open, !covered, navigationController?.topViewController === self,
                        canCheck else { return }
                 if let outcome { outcome.checkStatus() } else { flowSave?.checkStatus() }
             })
         } else if case .outcome(_, _, _, true) = display {
-            footer.append(content.capsule("Try again", primary: true) { [weak self] in
+            footer.append(content.capsule(String(localized: .Catalog.tryAgain), primary: true) { [weak self] in
                 guard let self, self.actions == actions, open, !covered, navigationController?.topViewController === self else { return }
                 flowSave?.tryAgain()
             })
         }
-        let back = flowSave == nil ? "Back to review" : "Back to flow"
-        footer.append(content.capsule(display.canCancel ? "Cancel" : back) { [weak self] in
+        let back = flowSave == nil ? String(localized: .Catalog.keyBackToReview) : String(localized: .Catalog.keyBackToFlow)
+        footer.append(content.capsule(display.canCancel ? String(localized: .Catalog.pkgCancel) : back) { [weak self] in
             guard let self, self.actions == actions else { return }
             goBack()
         })
@@ -544,10 +544,10 @@ final class CatalogKeyPage: UIViewController, UIDocumentPickerDelegate {
         }
         var rows: [MenuBox] = []
         if let computerName {
-            rows.append(row("desktopcomputer", "Save on", computerName))
+            rows.append(row("desktopcomputer", String(localized: .Catalog.keySaveOn), computerName))
             rows.append(MenuFurnitureLayout.rule(width))
         }
-        rows.append(row("square.stack", "Requested by", origins.joined(separator: ", ")))
+        rows.append(row("square.stack", String(localized: .Catalog.keyRequestedBy), origins.joined(separator: ", ")))
         return CatalogKeyFields.card(.column(rows, gap: 12, width: width)
             .inset(x: layout.cardInset, top: 12, bottom: 12, width: layout.width))
     }
@@ -561,55 +561,52 @@ final class CatalogKeyPage: UIViewController, UIDocumentPickerDelegate {
                     .column([layout.words(head, width: width, style: .headline), layout.note(text, width: width)], gap: 5, width: width)
                 }.inset(x: layout.cardInset, top: 14, bottom: 20, width: layout.width))
         }
-        let computer = computerName ?? "the computer"
         switch display {
         case .editing: return []
-        case .sealing: return [layout.note("Preparing the key…")]
+        case .sealing: return [layout.note(String(localized: .Catalog.keyPreparing))]
         case .checkingDevice: return [layout.note(VerificationWords.waiting)]
-        case .rechecking: return [layout.note(flowSave == nil ? "Checking the review…" : "Checking the flow…")]
-        case .sending: return [layout.note("Saving the key…")]
+        case .rechecking: return [layout.note(flowSave == nil ? String(localized: .Catalog.keyCheckingReview) : String(localized: .Catalog.keyCheckingFlow))]
+        case .sending: return [layout.note(String(localized: .Catalog.keySaving))]
         case .unavailable:
             let unbound = flowSave?.route.bindingIsLive == false
-            return [layout.note(outcome == nil && !unbound ? "The form closed. The key wasn’t sent." : "This key save is no longer available here.")]
+            return [layout.note(outcome == nil && !unbound ? String(localized: .Catalog.keyFormClosed) : String(localized: .Catalog.keySaveGone))]
         case .failed(let failure):
             switch failure {
             case .reviewChanged:
-                return [message("The review changed", "The key wasn’t sent. Check the updated review before adding a key.")]
+                return [message(String(localized: .Catalog.keyReviewChanged), String(localized: .Catalog.keyReviewChangedNote))]
             case .requestAlreadyStarted:
-                return [message("Couldn’t save the key", "Another save started first. Go back to the review to check it.")]
+                return [message(String(localized: .Catalog.keyNotSaved), String(localized: .Catalog.keyOtherSave))]
             case .setupRequired, .changedForm:
-                return [message("Couldn’t save the key", "Finish setting up this key on \(computer).")]
+                return [message(String(localized: .Catalog.keyNotSaved), String(localized: .Catalog.keyFinishSetup(computer: computerName)))]
             case .connectionUnavailable:
-                return [message("Couldn’t save the key", "Couldn’t reach \(computer). Nothing was saved.")]
+                return [message(String(localized: .Catalog.keyNotSaved), String(localized: .Catalog.keyNotReached(computer: computerName)))]
             case .invalidInput:
-                return [message("Couldn’t save the key", "Check the key details before trying again.")]
+                return [message(String(localized: .Catalog.keyNotSaved), String(localized: .Catalog.keyCheckDetails))]
             case .authentication:
-                return [message("Couldn’t save the key", "Verifying it’s you didn’t complete.")]
+                return [message(String(localized: .Catalog.keyNotSaved), String(localized: .Catalog.verifyIncomplete))]
             case .reviewUnavailable:
-                return [message("Couldn’t check the review", "The key wasn’t sent. Go back to the review before adding a key.")]
+                return [message(String(localized: .Catalog.keyReviewUnchecked), String(localized: .Catalog.keyReviewUncheckedNote))]
             }
         case .outcome(let outcome, _, _, let canTryAgain):
             switch outcome {
             case .saved(let id):
-                let subject = computerName ?? "The computer"
-                let saved = "\(subject) saved the key."
-                let text = flowSave == nil ? "\(saved) Return to the review to decide whether to install the package." : saved
-                return [message("Key saved", text, success: true),
-                        layout.note("Saved as"), CatalogKeyFields.card(layout.words(id, width: layout.inside)
+                let saved = String(localized: .Catalog.keySavedBy(computer: computerName))
+                let text = flowSave == nil ? "\(saved) \(String(localized: .Catalog.keySavedReturn))" : saved
+                return [message(String(localized: .Catalog.keySaved), text, success: true),
+                        layout.note(String(localized: .Catalog.keySavedAs)), CatalogKeyFields.card(layout.words(id, width: layout.inside)
                             .inset(x: layout.cardInset, top: 12, bottom: 12, width: layout.width))]
             case .checkable:
-                let subject = computerName ?? "The computer"
-                return [message("Couldn’t confirm the save", "\(subject) may have saved the key. Check the original request before adding another key.")]
+                return [message(String(localized: .Catalog.keySaveUnconfirmed), String(localized: .Catalog.keyMayBeSaved(computer: computerName)))]
             case .unconfirmed where canTryAgain:
-                return [message("Couldn’t confirm the save", Self.tryAgainSentence(computerName: computerName ?? "The computer"))]
+                return [message(String(localized: .Catalog.keySaveUnconfirmed), Self.tryAgainSentence(computerName: computerName))]
             case .unconfirmed:
-                return [message("Couldn’t confirm the save", self.outcome?.unconfirmedMessage ?? "Check on the computer before adding another key.")]
+                return [message(String(localized: .Catalog.keySaveUnconfirmed), self.outcome?.unconfirmedMessage ?? String(localized: .Catalog.keyCheckThere))]
             case .notSent:
-                return [message("The key wasn’t sent", flowSave == nil
-                    ? "Go back to the review before adding a key." : "Go back to the flow before adding a key.")]
+                return [message(String(localized: .Catalog.keyNotSent), flowSave == nil
+                    ? String(localized: .Catalog.keyNotSentReview) : String(localized: .Catalog.keyNotSentFlow))]
             case .refused(let refusal):
-                let title = refusal == .exists ? "A key is already saved" : "Couldn’t save the key"
-                return [message(title, refusal.sentence(computerName: computer))]
+                let title = refusal == .exists ? String(localized: .Catalog.keyAlreadySaved) : String(localized: .Catalog.keyNotSaved)
+                return [message(title, refusal.sentence(computerName: computerName))]
             }
         }
     }

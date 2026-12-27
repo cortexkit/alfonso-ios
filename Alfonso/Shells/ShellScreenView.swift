@@ -51,7 +51,7 @@ final class ShellScreenView: MenuScrollPage, UIScrollViewDelegate {
     private let tint: CreatureTint
     private let who: String
     private let place: String
-    private let fonsoName: String
+    private let fonsoName: String?
     private let computerName: String?
     private let observesScene: Bool
     private var sceneState: UIScene.ActivationState?
@@ -88,7 +88,7 @@ final class ShellScreenView: MenuScrollPage, UIScrollViewDelegate {
         self.tint = tint
         self.who = who
         self.place = place
-        self.fonsoName = fonsoName.flatMap { $0.isEmpty ? nil : $0 } ?? "This Fonso"
+        self.fonsoName = fonsoName.flatMap { $0.isEmpty ? nil : $0 }
         self.computerName = computerName.flatMap { $0.isEmpty ? nil : $0 }
         self.sceneState = sceneState
         observesScene = sceneState == nil
@@ -281,11 +281,11 @@ final class ShellScreenView: MenuScrollPage, UIScrollViewDelegate {
             configuration.imagePadding = 6
             configuration.contentInsets = .init(top: 8, leading: 14, bottom: 8, trailing: 14)
             configuration.baseForegroundColor = tint.accentColor
-            var title = AttributedString("Newest")
+            var title = AttributedString(String(localized: .Shells.shellsNewest))
             title.font = PaperText.font(14, weight: .semibold, design: .rounded)
             configuration.attributedTitle = title
             let button = UIButton(configuration: configuration)
-            button.accessibilityLabel = "Newest"
+            button.accessibilityLabel = String(localized: .Shells.shellsNewest)
             button.addAction(UIAction { [weak self] _ in self?.resumeFollowing() }, for: .touchUpInside)
             newest = button
             view.addSubview(button)
@@ -311,24 +311,23 @@ final class ShellScreenView: MenuScrollPage, UIScrollViewDelegate {
 
 private extension ShellScreenView {
     var stopExplanation: String {
-        "This ends the command on \(computerName ?? "the computer"). \(fonsoName) sees that you stopped it."
+        String(localized: .Shells.shellStopEnds(computer: computerName)) + " " + String(localized: .Shells.shellStopSeen(name: fonsoName))
     }
 
     private func stopControls(for row: ShellRow) -> StopControls {
         let status = stop.status(for: row.taskId)
-        if status == .missing { return StopControls(notices: ["This shell isn't listed any more."]) }
-        if status == .alreadyFinished { return StopControls(notices: ["It had already ended."]) }
+        if status == .missing { return StopControls(notices: [String(localized: .Shells.shellNotListed)]) }
+        if status == .alreadyFinished { return StopControls(notices: [String(localized: .Shells.shellHadEnded)]) }
         guard row.canStop, stop.offered != false else { return StopControls() }
-        if status == .stopping || status == .pending { return StopControls(notices: ["Stopping…"]) }
+        if status == .stopping || status == .pending { return StopControls(notices: [String(localized: .Shells.shellStopping)]) }
         if stop.isReadOnly {
-            return StopControls(notices: ["This phone can look at shells on \(computerName ?? "the computer"), but not stop them."])
+            return StopControls(notices: [String(localized: .Shells.shellReadOnly(computer: computerName))])
         }
-        let computer = computerName ?? "The computer"
         var notices: [String] = []
-        if status == .unconfirmed { notices.append("\(computer) couldn't confirm that it stopped.") }
-        if status == .noAnswer { notices.append("\(computer) didn't answer.") }
+        if status == .unconfirmed { notices.append(String(localized: .Shells.shellStopUnconfirmed(computer: computerName))) }
+        if status == .noAnswer { notices.append(String(localized: .Shells.shellStopUnanswered(computer: computerName))) }
         if !usesOriginalComputer || stop.disconnected || (list.lastReadFailed && !list.watchOpen && !output.isConnected) {
-            notices.append("\(computer) isn't answering, so this can't be stopped from here.")
+            notices.append(String(localized: .Shells.shellStopUnreachable(computer: computerName)))
             return StopControls(notices: notices)
         }
         return StopControls(notices: notices, showsHold: stop.offered == true)
@@ -343,11 +342,11 @@ private extension ShellScreenView {
             if controls.showsHold {
                 let size = CGSize(width: width, height: PaperHoldButton.height(width: width, category: category))
                 boxes.append(MenuBox(size: size) { [weak self] in
-                    let button = PaperHoldButton("Hold to stop", symbol: "stop.fill",
-                                                 hint: "Hold for a second and a half to stop the command.",
+                    let button = PaperHoldButton(String(localized: .Shells.shellHoldToStop), symbol: "stop.fill",
+                                                 hint: String(localized: .Shells.shellHoldHint),
                                                  duration: HoldToConfirm.stopDuration) { [weak self] in self?.stopShell() }
                     button.accessibilityConfirmation = { [weak self] in self?.confirmStop() ?? false }
-                    button.accessibilityCustomActions = [UIAccessibilityCustomAction(name: "Stop") { [weak self] _ in
+                    button.accessibilityCustomActions = [UIAccessibilityCustomAction(name: String(localized: .Shells.shellStop)) { [weak self] _ in
                         self?.confirmStop() ?? false
                     }]
                     return button
@@ -375,8 +374,8 @@ private extension ShellScreenView {
 
     func confirmStop() -> Bool {
         guard stopControls(for: currentRow).showsHold, presentedViewController == nil else { return false }
-        let sheet = PaperConfirmationController(.init(title: "Stop the command?", message: stopExplanation,
-                                                       confirmTitle: "Stop")) { [weak self] in self?.stopShell() }
+        let sheet = PaperConfirmationController(.init(title: String(localized: .Shells.shellStopQuestion), message: stopExplanation,
+                                                       confirmTitle: String(localized: .Shells.shellStop))) { [weak self] in self?.stopShell() }
         sheet.present(from: self)
         return true
     }
@@ -422,7 +421,7 @@ private extension ShellScreenView {
             configuration.image = UIImage(systemName: "xmark", withConfiguration: UIImage.SymbolConfiguration(
                 pointSize: 16, weight: .semibold, scale: .medium))
             let button = UIButton(configuration: configuration)
-            button.accessibilityLabel = "Close"
+            button.accessibilityLabel = String(localized: .Shells.pkgClose)
             button.addAction(UIAction { [weak self] _ in self?.dismiss(animated: true) }, for: .touchUpInside)
             return button
         }
@@ -441,13 +440,13 @@ private extension ShellScreenView {
         var lines: [MenuBox] = []
         switch shown.olderOutput {
         case .none: break
-        case .notSent: lines.append(quiet("Earlier output isn't shown.").inset(bottom: 8))
-        case .dropped: lines.append(quiet("Older output was dropped to keep the phone's copy small.").inset(bottom: 8))
+        case .notSent: lines.append(quiet(String(localized: .Shells.shellEarlierOutput)).inset(bottom: 8))
+        case .dropped: lines.append(quiet(String(localized: .Shells.shellOutputDropped)).inset(bottom: 8))
         }
         if shown.lines.isEmpty {
-            if input.liveUnavailable { lines.append(quiet("Live output isn't available yet.")) }
-            else if shown.hasStarted || input.row.hasEnded { lines.append(quiet("Nothing printed.")) }
-            else { lines.append(quiet("Waiting for output…")) }
+            if input.liveUnavailable { lines.append(quiet(String(localized: .Shells.shellOutputNotLive))) }
+            else if shown.hasStarted || input.row.hasEnded { lines.append(quiet(String(localized: .Shells.shellsNothingPrinted))) }
+            else { lines.append(quiet(String(localized: .Shells.shellsNoOutputYet))) }
         }
         let mono = PaperText.font(12.5, design: .monospaced)
         let cellWidth = ("0" as NSString).size(withAttributes: [.font: mono]).width
@@ -463,7 +462,7 @@ private extension ShellScreenView {
         for line in shown.lines {
             if line.withheld {
                 flushRun()
-                let label = "Output withheld"
+                let label = String(localized: .Shells.textWithheld)
                 lines.append(MenuBox.line([.icon("eye.slash", size: 12, weight: .medium), quiet(label)], gap: 6.33)
                     .combined(label).inset(x: 1.33, top: 3, bottom: 3))
             } else {

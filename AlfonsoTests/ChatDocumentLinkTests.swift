@@ -156,7 +156,7 @@ struct ChatDocumentLinkTests: AsyncPredicateTestWaits {
         await settle()
         #expect(ids.map { links.opens(.artifact(id: $0), scope: scope) } == [true, true, false, false])
 
-        for id in ids { links.open(.artifact(id: id), scope: scope) }
+        for id in ids { links.open(.artifact(id: id), words: "here", scope: scope) }
         #expect(opened == ["reader:art_00000000000000f1.txt", "web:https://example.com/report"])
     }
 
@@ -170,8 +170,8 @@ struct ChatDocumentLinkTests: AsyncPredicateTestWaits {
         scope.openDocument = { document, _ in opened.append(document) }
         scope.check([file("/w/a.swift", line: 12)])
         await settle()
-        links.open(file("/w/a.swift", line: 12), scope: scope)
-        links.open(file("/w/a.swift"), scope: nil)
+        links.open(file("/w/a.swift", line: 12), words: "here", scope: scope)
+        links.open(file("/w/a.swift"), words: "here", scope: nil)
         #expect(opened == [.file(path: "/w/a.swift", line: 12, size: 3)],
                 "a file link opened outside its conversation, or at the wrong line")
     }

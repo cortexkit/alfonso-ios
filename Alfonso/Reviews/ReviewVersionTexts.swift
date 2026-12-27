@@ -39,33 +39,33 @@ enum ReviewVersionTextError: Error, Equatable, Sendable {
     func sentence(computerName: String?) -> String {
         switch self {
         case let .noCopy(copy): Self.sentence(for: copy)
-        case .mismatch: "The copy kept of this version doesn't match it, so it isn't shown."
-        case .notText: "This version isn't text, so it can't be shown."
-        case .unreachable: "\(computerName ?? "The computer") isn't answering."
+        case .mismatch: String(localized: .Reviews.versionMismatch)
+        case .notText: String(localized: .Reviews.versionNotText)
+        case .unreachable: String(localized: .Reviews.versionNoAnswer(computer: computerName))
         case let .refused(code):
             switch code {
-            case "artifact_unknown": "\(computerName ?? "The computer") doesn't have the copy of this version anymore."
+            case "artifact_unknown": String(localized: .Reviews.versionGone(computer: computerName))
             case "artifact_foreign_project", "artifact_unauthorized", "unauthorized", "forbidden":
-                "\(computerName ?? "The computer") doesn't share this version with the phone."
-            default: "\(computerName ?? "The computer") refused to send this version."
+                String(localized: .Reviews.versionNotShared(computer: computerName))
+            default: String(localized: .Reviews.versionRefused(computer: computerName))
             }
-        case .interrupted: "This version didn't finish loading. Try again."
+        case .interrupted: String(localized: .Reviews.versionInterrupted)
         }
     }
 
     static func sentence(for copy: ReviewSnapshotCopy) -> String {
         switch copy {
-        case .stored: "This version can be shown."
-        case .tooLarge: "This version was too large for a copy to be kept, so it can't be shown."
+        case .stored: String(localized: .Reviews.versionCopyThere)
+        case .tooLarge: String(localized: .Reviews.versionCopyTooLarge)
         case .unavailable(.fileUnreadable):
-            "The file couldn't be read when this version was reviewed, so no copy was kept."
+            String(localized: .Reviews.versionFileUnreadable)
         case .unavailable(.remoteComputer):
-            "The file is on a different computer from the one keeping this review, so no copy of this version was kept."
+            String(localized: .Reviews.versionFileElsewhere)
         case .unavailable(.versionMismatch):
-            "The file had already changed when this version was reviewed, so no copy of it was kept."
-        case .unavailable(.notCaptured): "This version was reviewed before copies were kept, so it can't be shown."
-        case .unavailable(.other): "No copy of this version is available."
-        case .none: "There's no copy of this version to show."
+            String(localized: .Reviews.versionFileChanged)
+        case .unavailable(.notCaptured): String(localized: .Reviews.versionTooOld)
+        case .unavailable(.other): String(localized: .Reviews.versionNoCopy)
+        case .none: String(localized: .Reviews.versionNone)
         }
     }
 }

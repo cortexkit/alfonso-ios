@@ -10,7 +10,7 @@ final class AskClarificationReceipt: UIView {
     private let time: UILabel
     private let ticks = UIImageView()
     private let button = UIButton(type: .custom)
-    private let alfonsoName: String
+    private let recipient: AskClarificationRecipient
     private let locale: Locale
     private let calendar: Calendar
     private let now: () -> Date
@@ -20,9 +20,15 @@ final class AskClarificationReceipt: UIView {
     private let gap: CGFloat = 5
     private var deliveredMs: Int64?
 
-    init(atMs: Int64, deliveredMs: Int64?, alfonsoName: String, locale: Locale,
+    convenience init(atMs: Int64, deliveredMs: Int64?, alfonsoName: String, locale: Locale,
+                     calendar: Calendar = .autoupdatingCurrent, now: @escaping () -> Date, presenter: UIViewController? = nil) {
+        self.init(atMs: atMs, deliveredMs: deliveredMs, recipient: .fonso(alfonsoName), locale: locale,
+                  calendar: calendar, now: now, presenter: presenter)
+    }
+
+    init(atMs: Int64, deliveredMs: Int64?, recipient: AskClarificationRecipient, locale: Locale,
          calendar: Calendar = .autoupdatingCurrent, now: @escaping () -> Date, presenter: UIViewController? = nil) {
-        self.alfonsoName = alfonsoName
+        self.recipient = recipient
         self.locale = locale
         self.calendar = calendar
         self.now = now
@@ -96,17 +102,36 @@ final class AskClarificationReceipt: UIView {
     }
 
     private func words() -> String {
-        Self.words(deliveredMs: deliveredMs, alfonsoName: alfonsoName, now: now(), locale: locale, calendar: calendar)
+        Self.words(deliveredMs: deliveredMs, alfonsoName: recipient, now: now(), locale: locale, calendar: calendar)
     }
 
     static func words(deliveredMs: Int64?, alfonsoName: String, now: Date, locale: Locale, calendar: Calendar) -> String {
-        guard let deliveredMs else { return "Sent" }
+        words(deliveredMs: deliveredMs, alfonsoName: .fonso(alfonsoName), now: now, locale: locale, calendar: calendar)
+    }
+
+    static func words(deliveredMs: Int64?, alfonsoName: AskClarificationRecipient, now: Date, locale: Locale, calendar: Calendar) -> String {
+        guard let deliveredMs else { return String(localized: .Asks.talkSent) }
         let date = Date(timeIntervalSince1970: TimeInterval(deliveredMs) / 1_000)
         let time = clock(deliveredMs, locale: locale, calendar: calendar)
-        if calendar.isDate(date, inSameDayAs: now) { return "Reached \(alfonsoName) at \(time)" }
+        if calendar.isDate(date, inSameDayAs: now) {
+            let resource: LocalizedStringResource = switch alfonsoName {
+            case let .fonso(name): .Asks.talkReached(name: name, time: time)
+            case let .workerOf(name): .Asks.talkReachedWorkerOf(lead: name, time: time)
+            case .unnamedWorker: .Asks.talkReachedTheWorker(time: time)
+            case .unnamedFonso: .Asks.talkReachedTheFonso(time: time)
+            }
+            return String(localized: resource)
+        }
         let day = formatter(locale: locale, calendar: calendar)
         day.setLocalizedDateFormatFromTemplate("MMMd")
-        return "Reached \(alfonsoName) on \(day.string(from: date)) at \(time)"
+        let stamp = day.string(from: date)
+        let resource: LocalizedStringResource = switch alfonsoName {
+        case let .fonso(name): .Asks.talkReachedDay(name: name, day: stamp, time: time)
+        case let .workerOf(name): .Asks.talkReachedDayWorkerOf(lead: name, day: stamp, time: time)
+        case .unnamedWorker: .Asks.talkReachedDayTheWorker(day: stamp, time: time)
+        case .unnamedFonso: .Asks.talkReachedDayTheFonso(day: stamp, time: time)
+        }
+        return String(localized: resource)
     }
 
     private static func clock(_ ms: Int64, locale: Locale, calendar: Calendar) -> String {

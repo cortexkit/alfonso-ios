@@ -71,7 +71,7 @@ final class CatalogPackagePage: MenuScrollPage {
         let pending = canShowReview ? model.pendingReviewLink(for: packageID) : nil
         guard let row = content.packages.first(where: { $0.id == packageID }) else {
             setBar(pending?.title ?? packageID.name)
-            return reviewEntry(reviewContent, pending: pending) ?? [layout.note("Package details are unavailable.")]
+            return reviewEntry(reviewContent, pending: pending) ?? [layout.note(String(localized: .Catalog.catPackageUnavailable))]
         }
         setBar(row.displayTitle)
         let id = row.id
@@ -87,7 +87,7 @@ final class CatalogPackagePage: MenuScrollPage {
             boxes += status
         } else if canShowReview, let offer = model.reviewOffer(for: id) {
             let link = CatalogReviewStore.Link(package: id, title: row.displayTitle)
-            let title = offer.target.change.isUpdate ? "Review update…" : "Review installation…"
+            let title = offer.target.change.isUpdate ? String(localized: .Catalog.catReviewUpdate) : String(localized: .Catalog.catReviewInstall)
             boxes.append(reviewContent.capsule(title, primary: true) { [weak self] in
                 self?.showReview(link, offer: offer)
             })
@@ -102,27 +102,27 @@ final class CatalogPackagePage: MenuScrollPage {
             boxes.append(layout.group(published.facts.map { CatalogPageLayout.fact($0, layout: layout) }, ruleStart: 16))
             var tools = published.toolFacts.map { CatalogPageLayout.fact($0, layout: layout) }
             if let note = published.toolNote { tools.append(layout.words(note, width: layout.inside)) }
-            if !tools.isEmpty { boxes.append(layout.section("What it can do", tools)) }
+            if !tools.isEmpty { boxes.append(layout.section(String(localized: .Catalog.approvalCapabilities), tools)) }
         }
 
         if !row.computerEvidenceComplete || !row.uses.isComplete {
-            boxes.append(layout.note("Computer results are partial."))
+            boxes.append(layout.note(String(localized: .Catalog.catComputerPartial)))
         }
         for installation in row.installations {
             let versions = installation.versions.map {
                 versionRow(CatalogVersionContent(version: $0, installation: installation, names: names),
                            heading: row.displayTitle, computerKey: installation.computerKey, review: reviewContent)
             }
-            boxes.append(layout.section("On \(names.computerName(installation.computerKey))", versions))
+            boxes.append(layout.section(String(localized: .Catalog.connOnComputer(computer: names.computerName(installation.computerKey))), versions))
         }
 
         if id.kind == "ability", !row.versions.isEmpty {
-            boxes.append(layout.note("Remove this ability in Alfonso on a computer."))
+            boxes.append(layout.note(String(localized: .Catalog.catRemoveAbility)))
         }
         let agents = row.uses.people(names: names).filter { $0.kind == .agent }
         if id.kind == "persona", !agents.isEmpty {
             let people = ListFormatter.localizedString(byJoining: agents.map(\.label))
-            boxes.append(layout.note("To remove this persona, first move \(people) to another persona in Alfonso on a computer."))
+            boxes.append(layout.note(String(localized: .Catalog.catRemovePersona(people: people))))
         }
         return boxes
     }
@@ -136,8 +136,8 @@ final class CatalogPackagePage: MenuScrollPage {
         guard let link else { return nil }
         guard let pending = model.pendingReview(for: packageID) else { return [] }
         let (title, enabled) = switch pending {
-        case .applying: (model.pendingChange(for: packageID)?.savingTitle ?? "Saving the selection…", true)
-        case .ambiguous(_, _, let canCheck, let checking, _): ("Check status", canCheck || checking)
+        case .applying: (model.pendingChange(for: packageID)?.savingTitle ?? String(localized: .Catalog.pkgSavingSelection), true)
+        case .ambiguous(_, _, let canCheck, let checking, _): (String(localized: .Catalog.pkgCheckStatus), canCheck || checking)
         }
         return [content.capsule(title, primary: true, enabled: enabled) { [weak self] in
             self?.showReview(link)
@@ -170,12 +170,13 @@ final class CatalogPackagePage: MenuScrollPage {
         }
         let icon = MenuBox.icon(symbol, size: 15, color: color)
         let status = MenuBox.line([icon, layout.words(content.readiness.label, width: layout.inside - icon.size.width - 5)], gap: 5)
-        let title = "Version \(content.version.version)"
+        let version = content.version.version
+        let title = String(localized: .Catalog.catVersionLabel(version: version))
         func named(_ width: CGFloat) -> MenuBox {
             guard content.version.isCertified else { return layout.words(title, width: width, weight: .semibold) }
             let seal = MenuBox.icon("checkmark.seal.fill", size: 13, color: PaperPalette.inkSoft)
             return .line([layout.words(title, width: width - seal.size.width - 5, weight: .semibold), seal], gap: 5)
-                .combined("\(title), verified first-party version")
+                .combined(String(localized: .Catalog.catVersionVerified(version: version)))
         }
         let beside = layout.inside - status.size.width - 12
         guard !layout.category.isAccessibilityCategory, named(10_000).size.width <= beside else {
@@ -193,9 +194,7 @@ final class CatalogPackagePage: MenuScrollPage {
             boxes.append(layout.words(version.displayTitle, width: layout.inside))
         }
         if let scope = version.publisherScope, scope != packageID.scope { boxes.append(layout.note(scope, width: layout.inside)) }
-        if case .waiting(let services) = content.readiness, !services.isEmpty {
-            boxes.append(layout.note("Waiting for \(services.joined(separator: ", "))", width: layout.inside))
-        }
+        if let waiting = content.readiness.waitingLine { boxes.append(layout.note(waiting, width: layout.inside)) }
         for line in [content.readiness.removalLabel, content.automaticHistory, content.selectionMatters ? content.selectionLine : nil,
                      content.evidenceLine].compactMap({ $0 }) {
             boxes.append(layout.note(line, width: layout.inside))
@@ -215,7 +214,7 @@ final class CatalogPackagePage: MenuScrollPage {
            let offer = model.approvalOffer(for: id, on: computerKey) {
             let link = CatalogReviewStore.Link(package: id.package, title: version.displayTitle)
             let computer = review.names.computerName(computerKey)
-            boxes.append(review.action("Review on \(computer)…") { [weak self] in
+            boxes.append(review.action(String(localized: .Catalog.catReviewOn(computer: computer))) { [weak self] in
                 self?.showReview(link, offer: offer)
             })
         }
@@ -242,18 +241,18 @@ final class CatalogDirectoryPage: MenuScrollPage {
     override func viewDidLoad() {
         super.viewDidLoad()
         scroll.rowGap = 20
-        setBar(model.directoryEntry(index)?.name ?? "Open directory entry")
+        setBar(model.directoryEntry(index)?.name ?? String(localized: .Catalog.catDirectoryEntry))
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         guard let entry = model.directoryEntry(index) else {
-            setBar("Open directory entry")
+            setBar(String(localized: .Catalog.catDirectoryEntry))
             return []
         }
-        setBar(entry.name ?? "Open directory entry")
+        setBar(entry.name ?? String(localized: .Catalog.catDirectoryEntry))
         let layout = HiringLayout(width: width, category: category, scale: max(1, traitCollection.displayScale))
         let icon = MenuBox.icon("puzzlepiece.extension", size: 19, color: PaperPalette.ink)
-        let label = layout.words("Open directory entry", width: width - icon.size.width - 8, style: .headline)
+        let label = layout.words(String(localized: .Catalog.catDirectoryEntry), width: width - icon.size.width - 8, style: .headline)
         var heading = [MenuBox.line([icon, label], gap: 8)]
         if let name = entry.name { heading.append(layout.words(name, width: width, style: .body)) }
         return [.column(heading, gap: 6), CatalogPageLayout.warning(CatalogDirectoryEntry.reviewWarning, layout: layout),

@@ -2,10 +2,11 @@ import Foundation
 import SubcChatAskSupport
 
 /// The agent notes on a document go to: the agent whose chat or board linked
-/// the file, by its registry id, and the name the reader shows for it.
+/// the file, by its registry id, and the name the reader shows for it, which
+/// is nil when it isn't known.
 struct ReviewTarget: Equatable, Sendable {
     let agentID: String
-    let agentName: String
+    let agentName: String?
 }
 
 extension ReviewTarget {
@@ -17,7 +18,7 @@ extension ReviewTarget {
     @MainActor
     static func asker(of ask: AskRequest, in directory: AgentCreatureDirectory) -> ReviewTarget? {
         if let head = ask.headAgentId, !head.isEmpty {
-            return ReviewTarget(agentID: head, agentName: directory.entry(agentID: head)?.name ?? "the Fonso")
+            return ReviewTarget(agentID: head, agentName: directory.entry(agentID: head)?.name)
         }
         guard let agent = directory.entry(session: ask.askerSessionID) else { return nil }
         return ReviewTarget(agentID: agent.agentID, agentName: agent.name)

@@ -1,0 +1,1878 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "answer_not_sent": {
+      "comment": "Above an answer of the reader that is still only on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You · Not sent"
+          }
+        }
+      }
+    },
+    "journey_step_waits_away": {
+      "comment": "On the bar at the bottom of a file with notes. The notes are on their way, and the computer cannot be reached. A: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for %(a)@"
+          }
+        }
+      }
+    },
+    "journey_step_waits_away__the_computer": {
+      "comment": "On the bar at the bottom of a file with notes. The notes are on their way, and the computer cannot be reached. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the computer"
+          }
+        }
+      }
+    },
+    "list_three": {
+      "comment": "Three counts as a list, such as “1 note, 2 replies and 1 mark”; stands inside “… not sent”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(first)@, %(second)@ and %(third)@"
+          }
+        }
+      }
+    },
+    "list_two": {
+      "comment": "Two counts as a list, such as “1 note and 2 replies”; stands inside “… not sent”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(first)@ and %(second)@"
+          }
+        }
+      }
+    },
+    "mark_count": {
+      "comment": "One part of a list such as “1 note and 1 mark not sent”; a mark is a change of a note to done or back to open.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 mark"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld marks"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mark_done": {
+      "comment": "State of a note: what it asks for has been done. Not a button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "mark_not_sent": {
+      "comment": "State of a note that the reader has changed; the computer does not know of it yet. Mark: “Open”, “Done” or “Won’t fix”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(mark)@ · not sent"
+          }
+        }
+      }
+    },
+    "mark_open": {
+      "comment": "State of a note: it is not done yet. Not the command to open something.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "mark_waits": {
+      "comment": "Under a note, after its new state and a middle dot: the computer does not know of the change yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not sent"
+          }
+        }
+      }
+    },
+    "mark_wont_fix": {
+      "comment": "State of a note: it was read, and nothing will be changed because of it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Won't fix"
+          }
+        }
+      }
+    },
+    "marks_wait": {
+      "comment": "On the bar at the bottom of a file with notes. Count: notes the reader has marked as done or open again, which the computer does not know yet; a mark is such a change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 mark not sent"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld marks not sent"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "note_answer": {
+      "comment": "Hint inside the empty field below a note in which the reader answers it; a noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer"
+          }
+        }
+      }
+    },
+    "note_ask": {
+      "comment": "Kind of a note on a file, as a choice and as its label: the reader wants to know something.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask"
+          }
+        }
+      }
+    },
+    "note_attachment_changed": {
+      "comment": "Error on the bar at the bottom of a file or below a note. The attachment is the file the notes are about; both times it is meant.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The attachment changed since it was opened. Close it and open it again."
+          }
+        }
+      }
+    },
+    "note_change": {
+      "comment": "Kind of a note on a file, as a choice and as its label: the reader offers other words for a passage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggest change"
+          }
+        }
+      }
+    },
+    "note_closed": {
+      "comment": "State of a note, in what VoiceOver reads for it, after a comma: “Note 2, Comment, done”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "done"
+          }
+        }
+      }
+    },
+    "note_comment": {
+      "comment": "Kind of a note on a file, as a choice and as its label: the reader has something to say; a noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment"
+          }
+        }
+      }
+    },
+    "note_count": {
+      "comment": "On the bar at the bottom of a file with notes. All notes, or one part of a list such as “1 note and 2 replies not sent”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 note"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "note_deleted_there": {
+      "comment": "In place of a note that was deleted. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This note isn't on %(computer)@ anymore."
+          }
+        }
+      }
+    },
+    "note_deleted_there__the_computer": {
+      "comment": "In place of a note that was deleted. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This note isn't on the computer anymore."
+          }
+        }
+      }
+    },
+    "note_deletes": {
+      "comment": "Below a note that suggests a change: the passage it is about should go.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggests deleting it."
+          }
+        }
+      }
+    },
+    "note_discard": {
+      "comment": "Button that throws away the note that is being written.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard"
+          }
+        }
+      }
+    },
+    "note_elsewhere": {
+      "comment": "Last part of what VoiceOver reads for a note, after a comma: the text it is about is not in the version of the file on the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not in this version"
+          }
+        }
+      }
+    },
+    "note_file_unread": {
+      "comment": "Error on the bar at the bottom of a file or below a note. The file that the notes are about. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ couldn't read the file."
+          }
+        }
+      }
+    },
+    "note_file_unread__the_computer": {
+      "comment": "Error on the bar at the bottom of a file or below a note. The file that the notes are about. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't read the file."
+          }
+        }
+      }
+    },
+    "note_finding": {
+      "comment": "Kind of a note on a file, as its label: a Fonso found something wrong there. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finding"
+          }
+        }
+      }
+    },
+    "note_goes_along": {
+      "comment": "Below the talk under a note. A mark is a change of the note to done or back to open. “Send to …” is a button, so use the same words as there. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answers and marks go with the next “Send to %(name)@”."
+          }
+        }
+      }
+    },
+    "note_goes_along__the_fonso": {
+      "comment": "Below the talk under a note. A mark is a change of the note to done or back to open. “Send to …” is a button, so use the same words as there. This form is for a Fonso whose name is not known. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answers and marks go with the next “Send to the Fonso”."
+          }
+        }
+      }
+    },
+    "note_goes_with_answer": {
+      "comment": "Below the talk under a note. A mark is a change of the note to done or back to open. “Send to …” is a button, so use the same words as there. Your answer: the one to the question the file belongs to. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answers and marks go with your answer or “Send to %(name)@”."
+          }
+        }
+      }
+    },
+    "note_goes_with_answer__the_fonso": {
+      "comment": "Below the talk under a note. A mark is a change of the note to done or back to open. “Send to …” is a button, so use the same words as there. Your answer: the one to the question the file belongs to. This form is for a Fonso whose name is not known. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answers and marks go with your answer or “Send to the Fonso”."
+          }
+        }
+      }
+    },
+    "note_gone": {
+      "comment": "Error on the bar at the bottom of a file or below a note.  Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't have this note anymore."
+          }
+        }
+      }
+    },
+    "note_gone__the_computer": {
+      "comment": "Error on the bar at the bottom of a file or below a note.  This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't have this note anymore."
+          }
+        }
+      }
+    },
+    "note_hint": {
+      "comment": "Hint inside the empty field of a note.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your note"
+          }
+        }
+      }
+    },
+    "note_hint_change": {
+      "comment": "Hint inside the empty field for the reason of a suggested change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why this change"
+          }
+        }
+      }
+    },
+    "note_hint_question": {
+      "comment": "Hint inside the empty field of a note of the kind “Ask”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your question"
+          }
+        }
+      }
+    },
+    "note_kind": {
+      "comment": "VoiceOver label of the row of choices “Comment”, “Ask” and “Suggest change” while a note is written.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kind"
+          }
+        }
+      }
+    },
+    "note_mark_done": {
+      "comment": "Button on the page of a note: says that what it asks for has been done.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark done"
+          }
+        }
+      }
+    },
+    "note_mark_unknown": {
+      "comment": "Error below a note: the change to done or back to open, called a mark, was refused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This mark can't be sent."
+          }
+        }
+      }
+    },
+    "note_new": {
+      "comment": "Last part of what VoiceOver reads for a note the reader has written on this phone, after a comma: “Note 2, Comment, new, not sent yet”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "new, not sent yet"
+          }
+        }
+      }
+    },
+    "note_new_wording": {
+      "comment": "Hint inside the empty field for the text that should stand in place of the passage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New wording"
+          }
+        }
+      }
+    },
+    "note_not_party": {
+      "comment": "Error on the bar at the bottom of a file or below a note. The review, which is all the notes on the file, belongs to another Fonso. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso isn't part of the review."
+          }
+        }
+      }
+    },
+    "note_not_placed": {
+      "comment": "Beside a note: the app did not find the text it is about.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not placed"
+          }
+        }
+      }
+    },
+    "note_not_sent": {
+      "comment": "Heading above the notes that are still only on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sent"
+          }
+        }
+      }
+    },
+    "note_passage_too_long": {
+      "comment": "Error on the bar at the bottom of a file or below a note. The part of the file that the note is about.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The quoted passage is too long to send."
+          }
+        }
+      }
+    },
+    "note_removed": {
+      "comment": "Error below an answer of the reader to a note.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This note was removed, so the reply can't be sent."
+          }
+        }
+      }
+    },
+    "note_reopen": {
+      "comment": "Button on the page of a note that is done: makes it open again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopen"
+          }
+        }
+      }
+    },
+    "note_replace_heading": {
+      "comment": "Small heading above the field for new text; it: the passage that the note is about.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace it with"
+          }
+        }
+      }
+    },
+    "note_says": {
+      "comment": "Start of what VoiceOver reads for a note on a file; its kind and state follow after commas. Number: its place among the notes, such as 2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note %(number)lld"
+          }
+        }
+      }
+    },
+    "note_show_where": {
+      "comment": "Button on a note about text that has changed: opens the version of the file it was written on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show where this was"
+          }
+        }
+      }
+    },
+    "note_suggestion_too_long": {
+      "comment": "Error on the bar at the bottom of a file or below a note. The new words the reader offers for a passage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The suggested text is too long to send."
+          }
+        }
+      }
+    },
+    "note_suggests_wording": {
+      "comment": "Below a note that suggests a change; words: the new text for the passage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace with: %(words)@"
+          }
+        }
+      }
+    },
+    "note_text_too_long": {
+      "comment": "Error on the bar at the bottom of a file or below a note. What the reader wrote in one note.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The note is too long to send."
+          }
+        }
+      }
+    },
+    "note_title": {
+      "comment": "Title of the page on which the reader writes a note about a passage or reads one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        }
+      }
+    },
+    "note_undo": {
+      "comment": "Button beside “Done · not sent”: takes the change of the note back.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
+    "note_waits": {
+      "comment": "On the bar at the bottom of a file with notes. Count: notes the reader has written that are still only on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 note not sent"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notes not sent"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "note_which_question": {
+      "comment": "Error on the bar at the bottom of a file or below a note. The file belongs to more than one question of a Fonso. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ couldn't tell which question these notes are about, so it saved nothing."
+          }
+        }
+      }
+    },
+    "note_which_question__the_computer": {
+      "comment": "Error on the bar at the bottom of a file or below a note. The file belongs to more than one question of a Fonso. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't tell which question these notes are about, so it saved nothing."
+          }
+        }
+      }
+    },
+    "note_whole": {
+      "comment": "Beside a note: it is about the file as a whole and not about one passage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whole file"
+          }
+        }
+      }
+    },
+    "note_why": {
+      "comment": "Small heading above the field for the reason of a suggested change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why (optional)"
+          }
+        }
+      }
+    },
+    "note_wording_hint": {
+      "comment": "Below the field for new text; it: that field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave it empty to suggest deleting the passage."
+          }
+        }
+      }
+    },
+    "notes_answers": {
+      "comment": "Under a note, after its state and a middle dot: how many answers it has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 answer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld answers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_dropped": {
+      "comment": "Error on the bar at the bottom of a file or below a note. Also a reason after “Couldn’t check for earlier notes on this file.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection dropped. Try again."
+          }
+        }
+      }
+    },
+    "notes_edit_refused": {
+      "comment": "On the bar at the bottom of a file with notes. Button after the computer refused a note: opens that note so that the reader can change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "notes_elsewhere": {
+      "comment": "Heading above the notes about text that is not in the version of the file on the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in this version"
+          }
+        }
+      }
+    },
+    "notes_fix_marked": {
+      "comment": "Error on the bar at the bottom of a file or below a note. One note, answer or change was refused and is marked in the list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sent. Fix or remove the marked item, then send again."
+          }
+        }
+      }
+    },
+    "notes_not_checked": {
+      "comment": "Above a file, with the button “Try again” beside it; the reason follows as another sentence.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check for earlier notes on this file."
+          }
+        }
+      }
+    },
+    "notes_not_prepared": {
+      "comment": "Error on the bar at the bottom of a file or below a note. The phone could not store them for sending.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The notes couldn't be prepared to send."
+          }
+        }
+      }
+    },
+    "notes_not_saved_yet": {
+      "comment": "Error below a note when the phone could not store it; the sheet is the page the note is written on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This note isn't saved yet. Keep the sheet open and try again."
+          }
+        }
+      }
+    },
+    "notes_not_sent": {
+      "comment": "On the bar at the bottom of a file with notes. What: a list of counts, such as “1 note and 2 replies”, all of them still only on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(what)@ not sent"
+          }
+        }
+      }
+    },
+    "notes_on_changed_text": {
+      "comment": "On the bar at the bottom of a file with notes. Middle dots separate it from its neighbours. Count: open notes about text that has changed since, so that their place is lost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld on changed text"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld on changed text"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_only_paired": {
+      "comment": "Error on the bar at the bottom of a file or below a note. Paired means connected with the computer for good.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only a paired phone can send notes."
+          }
+        }
+      }
+    },
+    "notes_only_text": {
+      "comment": "In place of the notes on a file that belongs to a question, such as a picture; take means that notes can be written on them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only text documents take notes, so this attachment doesn't."
+          }
+        }
+      }
+    },
+    "notes_open": {
+      "comment": "On the bar at the bottom of a file with notes. Middle dots separate it from its neighbours. Count: notes that are not done yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld open"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld open"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_open_count": {
+      "comment": "On the bar at the bottom of a file with notes. Count: notes that are not done yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 open note"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld open notes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_refused": {
+      "comment": "Error on the bar at the bottom of a file or below a note. The reason is not known. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ refused the notes."
+          }
+        }
+      }
+    },
+    "notes_refused__the_computer": {
+      "comment": "Error on the bar at the bottom of a file or below a note. The reason is not known. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused the notes."
+          }
+        }
+      }
+    },
+    "notes_send_to": {
+      "comment": "Button on the bar at the bottom of a file: sends the notes to the Fonso. Other sentences name this button, so use the same words there. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send to %(name)@"
+          }
+        }
+      }
+    },
+    "notes_send_to__the_fonso": {
+      "comment": "Button on the bar at the bottom of a file: sends the notes. Other sentences name this button, so use the same words there. This form is for a Fonso whose name is not known. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send to the Fonso"
+          }
+        }
+      }
+    },
+    "notes_sending_again": {
+      "comment": "On the bar at the bottom of a file with notes. The app sends the notes once more, since it got no answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending again"
+          }
+        }
+      }
+    },
+    "notes_sent_to": {
+      "comment": "Heading above the notes that a Fonso has got. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent to %(name)@"
+          }
+        }
+      }
+    },
+    "notes_sent_to__the_fonso": {
+      "comment": "Heading above the notes that a Fonso has got. This form is for a Fonso whose name is not known. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent to the Fonso"
+          }
+        }
+      }
+    },
+    "notes_title": {
+      "comment": "Title of the page that lists all notes on a file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes"
+          }
+        }
+      }
+    },
+    "notes_too_long": {
+      "comment": "Error on the bar at the bottom of a file or below a note. All of them together.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The notes are too long to send."
+          }
+        }
+      }
+    },
+    "notes_unreadable": {
+      "comment": "Above a file: the reader cannot write notes on it at the moment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes saved on this phone couldn't be read, so notes are off for now."
+          }
+        }
+      }
+    },
+    "project_show": {
+      "comment": "VoiceOver label of the choice between “As it was” and “Changes since” above an older version of a file: what the page shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show"
+          }
+        }
+      }
+    },
+    "replies_not_sent": {
+      "comment": "Under a note, after “2 replies” and a middle dot; count: how many of those replies are still only on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld not sent"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld not sent"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "replies_wait": {
+      "comment": "On the bar at the bottom of a file with notes. Count: answers to notes that are still only on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 reply not sent"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld replies not sent"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reply_add": {
+      "comment": "VoiceOver label of the plus button beside the field for an answer to a note.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add reply"
+          }
+        }
+      }
+    },
+    "reply_count": {
+      "comment": "How many answers a note has. Under a note, with middle dots around it, or one part of a list such as “1 note and 2 replies not sent”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 reply"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld replies"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reply_delete": {
+      "comment": "Button below an answer that is not sent yet: throws it away.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "reply_edit": {
+      "comment": "Button below an answer that is not sent yet: puts it back into the field so that the reader can change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "review_attachment_gone": {
+      "comment": "Message after tapping a notification about a review; a review is all the notes on a file. Its notes are about a file that belongs to a question of a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The attachment that review is on isn't there anymore."
+          }
+        }
+      }
+    },
+    "review_file_gone": {
+      "comment": "Message after tapping a notification about a review; a review is all the notes on a file. That review is on a file means that its notes are about that file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file that review is on isn't there anymore."
+          }
+        }
+      }
+    },
+    "review_gone": {
+      "comment": "Message after tapping a notification about a review; a review is all the notes on a file. It was deleted. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That review isn't on %(computer)@ anymore."
+          }
+        }
+      }
+    },
+    "review_gone__the_computer": {
+      "comment": "Message after tapping a notification about a review; a review is all the notes on a file. It was deleted. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That review isn't on the computer anymore."
+          }
+        }
+      }
+    },
+    "review_no_answer": {
+      "comment": "Message after tapping a notification about a review; a review is all the notes on a file. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open that review. %(computer)@ didn't answer."
+          }
+        }
+      }
+    },
+    "review_no_answer__the_computer": {
+      "comment": "Message after tapping a notification about a review; a review is all the notes on a file. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open that review. The computer didn't answer."
+          }
+        }
+      }
+    },
+    "review_not_on_phone": {
+      "comment": "Message after tapping a notification about a review; a review is all the notes on a file. It is about something the app cannot show, such as changes in a project.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That review can't be opened on the phone yet."
+          }
+        }
+      }
+    },
+    "review_not_opened": {
+      "comment": "Message after tapping a notification about a review; a review is all the notes on a file. The reason follows as another sentence.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open that review."
+          }
+        }
+      }
+    },
+    "review_not_there": {
+      "comment": "Error on the bar at the bottom of a file or below a note. A review is all the notes on the file. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't have this review anymore."
+          }
+        }
+      }
+    },
+    "review_not_there__the_computer": {
+      "comment": "Error on the bar at the bottom of a file or below a note. A review is all the notes on the file. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't have this review anymore."
+          }
+        }
+      }
+    },
+    "review_page_close": {
+      "comment": "Button that closes the page of a note or of an earlier version of a file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "review_too_many": {
+      "comment": "After “Couldn’t check for earlier notes on this file.”, as its reason; a review is a set of notes on the file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This attachment has too many reviews to look through."
+          }
+        }
+      }
+    },
+    "sheet_done": {
+      "comment": "Button that closes the list of notes or finishes writing a note or an answer; a command, not the state of a note.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "step_read_line": {
+      "comment": "Beside a note: the line of the file it is about. Line: its number, such as 1234.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Line %(line)@"
+          }
+        }
+      }
+    },
+    "step_read_lines": {
+      "comment": "Beside a note: the lines of the file it is about. First and last: their numbers, such as 12 and 15.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lines %(first)@–%(last)@"
+          }
+        }
+      }
+    },
+    "talk_you": {
+      "comment": "Above words of the reader in the talk under a note: they wrote them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
+          }
+        }
+      }
+    },
+    "the_fonso": {
+      "comment": "Above words in the talk under a note: a Fonso whose name is not known wrote them. It stands alone. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the Fonso"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button beside the message that earlier notes on a file could not be fetched.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "version_as_it_was": {
+      "comment": "Choice above an older version of a file: shows its whole text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As it was"
+          }
+        }
+      }
+    },
+    "version_changes": {
+      "comment": "Choice above an older version of a file: shows only what has changed since then.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes since"
+          }
+        }
+      }
+    },
+    "version_copy_there": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent. Only used when a copy is there, so the reader hardly ever sees it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version can be shown."
+          }
+        }
+      }
+    },
+    "version_copy_too_large": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version was too large for a copy to be kept, so it can't be shown."
+          }
+        }
+      }
+    },
+    "version_earlier": {
+      "comment": "Title of the page with an older version of a file when it is not known which one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier version"
+          }
+        }
+      }
+    },
+    "version_file_changed": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent. Reviewed means that notes on it were sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file had already changed when this version was reviewed, so no copy of it was kept."
+          }
+        }
+      }
+    },
+    "version_file_elsewhere": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent. The review is all the notes on the file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is on a different computer from the one keeping this review, so no copy of this version was kept."
+          }
+        }
+      }
+    },
+    "version_file_unreadable": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent. Reviewed means that notes on it were sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file couldn't be read when this version was reviewed, so no copy was kept."
+          }
+        }
+      }
+    },
+    "version_folded": {
+      "comment": "Between changed lines of a file: how many lines are left out because they are the same.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 unchanged line"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld unchanged lines"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "version_gone": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent.  Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't have the copy of this version anymore."
+          }
+        }
+      }
+    },
+    "version_gone__the_computer": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent.  This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't have the copy of this version anymore."
+          }
+        }
+      }
+    },
+    "version_interrupted": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version didn't finish loading. Try again."
+          }
+        }
+      }
+    },
+    "version_mismatch": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy kept of this version doesn't match it, so it isn't shown."
+          }
+        }
+      }
+    },
+    "version_no_answer": {
+      "comment": "Error while notes or an older version of a file are fetched or sent: the computer cannot be reached. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn't answering."
+          }
+        }
+      }
+    },
+    "version_no_answer__the_computer": {
+      "comment": "Error while notes or an older version of a file are fetched or sent: the computer cannot be reached. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer isn't answering."
+          }
+        }
+      }
+    },
+    "version_no_copy": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent. The reason is not known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No copy of this version is available."
+          }
+        }
+      }
+    },
+    "version_none": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent. The computer says nothing about one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's no copy of this version to show."
+          }
+        }
+      }
+    },
+    "version_not_listed": {
+      "comment": "In place of an older version of a file; the review is all the notes on the file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version isn't in the review anymore."
+          }
+        }
+      }
+    },
+    "version_not_shared": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent. It is not allowed to. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't share this version with the phone."
+          }
+        }
+      }
+    },
+    "version_not_shared__the_computer": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent. It is not allowed to. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't share this version with the phone."
+          }
+        }
+      }
+    },
+    "version_not_text": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version isn't text, so it can't be shown."
+          }
+        }
+      }
+    },
+    "version_notes_caption": {
+      "comment": "Small heading below an older version of a file. English writes these headings in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOTES WRITTEN ON THIS VERSION"
+          }
+        }
+      }
+    },
+    "version_notes_unplaced": {
+      "comment": "Below the notes on an older version of a file: the app did not find the text they are about. Count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "One note couldn't be placed on this version, so it's listed without a place."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notes couldn't be placed on this version, so they're listed without a place."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "version_now": {
+      "comment": "On a small button above a file; there is one for each version of it. The version on the page, which is the newest.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
+          }
+        }
+      }
+    },
+    "version_opens_file": {
+      "comment": "VoiceOver hint of the small button for a version of a file: what a tap does.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the file as it was"
+          }
+        }
+      }
+    },
+    "version_opens_notes": {
+      "comment": "VoiceOver hint of the small button for a version of a file: what a tap does; it: the version.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No copy of it was kept. Shows the notes written on it."
+          }
+        }
+      }
+    },
+    "version_refused": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent. The reason is not known. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ refused to send this version."
+          }
+        }
+      }
+    },
+    "version_refused__the_computer": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent. The reason is not known. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused to send this version."
+          }
+        }
+      }
+    },
+    "version_round": {
+      "comment": "On a small button above a file; there is one for each version of it. For a version whose time is not known; a round is one time that notes were sent. Number: which one, such as 2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Round %(number)lld"
+          }
+        }
+      }
+    },
+    "version_same": {
+      "comment": "In place of the changes between an older version of a file and the newest.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing changed since this version."
+          }
+        }
+      }
+    },
+    "version_too_long": {
+      "comment": "In place of the text of an older version of a file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file is too long to show line by line on the phone."
+          }
+        }
+      }
+    },
+    "version_too_old": {
+      "comment": "In place of an older version of a file; the computer keeps a copy of each version when notes on it are sent. Older versions of the app kept no copies.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version was reviewed before copies were kept, so it can't be shown."
+          }
+        }
+      }
+    },
+    "version_yours": {
+      "comment": "On a small button above a file; there is one for each version of it. Also the title of the page with that version. Time: when the reader sent notes on it, as “17:16” or “24 Oct at 17:16”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your notes · %(time)@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

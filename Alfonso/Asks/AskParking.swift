@@ -5,10 +5,10 @@ struct AskParkMark: Equatable, Hashable, Sendable {
     let atMs: Int64
     let note: String?
 
-    static let title = "Parked for later"
+    static let title = String(localized: .Asks.parkState)
 
     var listNote: String? {
-        note.flatMap { $0.isEmpty ? nil : "Your note: \($0)" }
+        note.flatMap { $0.isEmpty ? nil : String(localized: .Asks.parkSavedNote(note: $0)) }
     }
 
     func title(now: Date) -> String {

@@ -29,17 +29,17 @@ struct DiagnosticsRepairAccess {
         case .accountPreparing:
             let presentation = JoiningApprovalPresentation.preparing(retryAt: login.preparingRetryAt,
                 clock: DeviceApprovalClock(now: login.now()))
-            return .init(title: presentation.title, detail: presentation.lead, confirm: "Show progress", symbol: presentation.symbol)
+            return .init(title: presentation.title, detail: presentation.lead, confirm: String(localized: .Diagnostics.showProgress), symbol: presentation.symbol)
         case .waitingForApproval:
             guard let joining = login.joining else { return nil }
             if joining.phase == .waiting {
-                return .init(title: "Waiting for approval",
-                    detail: "Another device needs to approve this phone. Open the request to check its status.",
-                    confirm: "Open approval request", symbol: "checkmark.shield")
+                return .init(title: String(localized: .Diagnostics.waitingTitle),
+                    detail: String(localized: .Diagnostics.waitingDetail),
+                    confirm: String(localized: .Diagnostics.openRequest), symbol: "checkmark.shield")
             }
             let presentation = JoiningApprovalPresentation.make(phase: joining.phase, notice: nil, view: joining.view,
                 code: joining.comparisonCode, nextPollAt: joining.nextPollAt, clock: DeviceApprovalClock(now: login.now()))
-            return .init(title: presentation.title, detail: presentation.lead, confirm: "Show details", symbol: presentation.symbol)
+            return .init(title: presentation.title, detail: presentation.lead, confirm: String(localized: .Diagnostics.showDetails), symbol: presentation.symbol)
         default:
             return nil
         }
@@ -52,15 +52,15 @@ struct DiagnosticsRepairPrompt: Equatable {
     let confirm: String
     let symbol: String
 
-    static let signIn = Self(title: "Sign in again",
-        detail: "Reconfirm this phone with the same account and replace its notification key. Another device may need to approve.",
-        confirm: "Continue to sign in", symbol: "person.crop.circle")
-    static let allowDifferentAccount = Self(title: "Allow a different account",
-        detail: "Only for a phone added to the wrong account. This allows a different account at the next sign-in. It doesn’t delete the account.",
-        confirm: "Allow a different account", symbol: "lock.open")
-    static let retryNotifications = Self(title: "Retry notification setup",
-        detail: "Try to finish setting up notifications on this phone. This won’t ask for notification permission.",
-        confirm: "Retry notification setup", symbol: "bell")
+    static let signIn = Self(title: String(localized: .Diagnostics.repairSignInTitle),
+        detail: String(localized: .Diagnostics.repairSignInText),
+        confirm: String(localized: .Diagnostics.repairSignInYes), symbol: "person.crop.circle")
+    static let allowDifferentAccount = Self(title: String(localized: .Diagnostics.repairOtherAccountTitle),
+        detail: String(localized: .Diagnostics.repairOtherAccountText),
+        confirm: String(localized: .Diagnostics.repairOtherAccountYes), symbol: "lock.open")
+    static let retryNotifications = Self(title: String(localized: .Diagnostics.repairNotificationsTitle),
+        detail: String(localized: .Diagnostics.repairNotificationsText),
+        confirm: String(localized: .Diagnostics.repairNotificationsYes), symbol: "bell")
 }
 
 final class DiagnosticsRepairOptionsPage: DiagnosticsMenuPage {
@@ -70,7 +70,7 @@ final class DiagnosticsRepairOptionsPage: DiagnosticsMenuPage {
     init(access: DiagnosticsRepairAccess, onNavigate: @escaping (DiagnosticsRoute) -> Void, onBack: @escaping () -> Void) {
         self.access = access
         self.onNavigate = onNavigate
-        super.init(title: "Repair options", onBack: onBack)
+        super.init(title: String(localized: .Diagnostics.repairOptions), onBack: onBack)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -83,8 +83,8 @@ final class DiagnosticsRepairOptionsPage: DiagnosticsMenuPage {
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let menu = DiagnosticsMenu(width: width, category: category)
-        var boxes = [menu.card([menu.status("Before you make changes",
-            detail: "If a computer is offline, signing in again won’t bring it back online. Check the connection first.",
+        var boxes = [menu.card([menu.status(String(localized: .Diagnostics.repairBeforeTitle),
+            detail: String(localized: .Diagnostics.repairBeforeText),
             symbol: "info.circle")])]
         func add(_ action: DiagnosticsRepairAction, _ prompt: DiagnosticsRepairPrompt) {
             boxes.append(contentsOf: [menu.gap, menu.card([menu.link(prompt.title, symbol: prompt.symbol) { [onNavigate] in
@@ -118,7 +118,7 @@ final class DiagnosticsRepairExplanationPage: DiagnosticsMenuPage {
         let title: String = switch action {
         case .signIn: DiagnosticsRepairPrompt.signIn.title
         case .allowDifferentAccount: DiagnosticsRepairPrompt.allowDifferentAccount.title
-        case .approval: "Repair options"
+        case .approval: String(localized: .Diagnostics.repairOptions)
         case .retryNotifications: DiagnosticsRepairPrompt.retryNotifications.title
         }
         super.init(title: title, onBack: onBack)
@@ -172,15 +172,15 @@ final class DiagnosticsRepairExplanationPage: DiagnosticsMenuPage {
                 boxes += [menu.gap, menu.card([menu.action(prompt.confirm) { [weak self] in self?.confirm() }])]
             }
         }
-        if action == .signIn, access.login == nil { boxes.append(menu.note("Sign-in is unavailable.")) }
+        if action == .signIn, access.login == nil { boxes.append(menu.note(String(localized: .Diagnostics.signInUnavailable))) }
         if let allowedDifferentAccount {
             boxes.append(menu.note(allowedDifferentAccount
-                ? "You can use a different account the next time you sign in."
-                : "Couldn’t change the account setting on this phone."))
+                ? String(localized: .Diagnostics.otherAccountAllowed)
+                : String(localized: .Diagnostics.otherAccountFailed)))
         }
         if retrying { boxes.append(.spinner(category: category)) }
         if let retrySucceeded {
-            boxes.append(menu.note(retrySucceeded ? "Notification setup finished." : "Couldn’t finish notification setup."))
+            boxes.append(menu.note(retrySucceeded ? String(localized: .Diagnostics.notificationsFinished) : String(localized: .Diagnostics.notificationsUnfinished)))
         }
         return boxes
     }

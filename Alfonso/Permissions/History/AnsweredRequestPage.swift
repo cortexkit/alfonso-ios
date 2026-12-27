@@ -3,8 +3,8 @@ import UIKit
 /// One answer of the history: the request as it was, and what was decided. It
 /// shows the entry it was handed and asks the computer nothing.
 final class AnsweredRequestPage: MenuScrollPage {
-    static let title = "Answered request"
-    static let shortened = "Long texts are shortened in the history."
+    static let title = String(localized: .Permissions.answersRequestTitle)
+    static let shortened = String(localized: .Permissions.answersRequestShortened)
 
     private let route: AnsweredRequestRoute
     private let creature: (String) -> UIImage?
@@ -51,28 +51,29 @@ final class AnsweredRequestPage: MenuScrollPage {
         }
         var result = [layout.title(entry.title, logo: logo)]
         let computer = names.computer(route.answer.computerID)
-        let asked = AnswerHistoryWords.asker(entry, names: names).map { "\($0). Asked on \(computer)" } ?? "On \(computer)"
+        let asked = AnswerHistoryWords.asker(entry, names: names).map { String(localized: .Permissions.answersAskedOn(asker: $0, computer: computer)) }
+            ?? String(localized: .Permissions.approvalOn(computer: computer))
         result.append(layout.asked(asked, creature: entry.shownFonsoID.flatMap(creature)).inset(top: 6))
         if let prompt = entry.prompt { result.append(layout.prompt(prompt).inset(top: 14)) }
         var requestFacts = entry.facts
         if !entry.picked.isEmpty {
-            requestFacts.append(.init(label: "Picked", value: entry.picked.joined(separator: "\n")))
+            requestFacts.append(.init(label: String(localized: .Permissions.answersPicked), value: entry.picked.joined(separator: "\n")))
         }
         if !requestFacts.isEmpty { result.append(layout.facts(requestFacts).inset(top: 14)) }
         if !entry.details.isEmpty {
             // Only a list of which a part was refused needs a word for the other part.
-            if !entry.refused.isEmpty { result.append(layout.heading("Allowed").inset(top: 22)) }
+            if !entry.refused.isEmpty { result.append(layout.heading(String(localized: .Permissions.answersAllowed)).inset(top: 22)) }
             result.append(layout.facts(entry.details).inset(top: entry.refused.isEmpty ? 14 : 10))
         }
         if !entry.refused.isEmpty {
-            result.append(layout.heading("Not allowed").inset(top: 22))
+            result.append(layout.heading(String(localized: .Permissions.answersNotAllowed)).inset(top: 22))
             result.append(layout.facts(entry.refused).inset(top: 10))
         }
         if entry.shortened { result.append(layout.note(Self.shortened).inset(top: 10)) }
         result.append(layout.heading(answerHeading).inset(top: 22))
         result.append(layout.facts(answerFacts).inset(top: 10))
         if entry.choice?.standing == true, let (id, name) = holder {
-            result.append(MenuBox.capsule("\(name)’s permissions", font: PaperText.font(.subheadline, category: category, weight: .semibold),
+            result.append(MenuBox.capsule(String(localized: .Permissions.answersPermissionsOf(fonso: name)), font: PaperText.font(.subheadline, category: category, weight: .semibold),
                                           width: width, fullWidth: true) { [navigator] in
                 navigator?.open(.permissions(.holder(.agent(id))))
             }.inset(top: 18))
@@ -81,31 +82,31 @@ final class AnsweredRequestPage: MenuScrollPage {
     }
 
     /// Whose permissions the answer changed, when that's one Fonso.
-    private var holder: (id: String, name: String)? {
+    private var holder: (id: String, name: String?)? {
         let entry = route.answer.entry, names = route.names
         // A quick session has no Fonso's permissions, and a Fonso on another
         // computer's permissions are not the ones listed on this phone.
         guard entry.subject?.quickSession != true, entry.subject?.federated != true else { return nil }
-        if let id = entry.subject?.fonsoID, let name = AnswerHistoryWords.fonso(entry, names: names) { return (id, name) }
-        guard entry.about.count == 1, let id = entry.about.first else { return nil }
-        return names.agents[id].map { (id, $0) }
+        if let id = entry.subject?.fonsoID, let fonso = AnswerHistoryWords.fonso(entry, names: names) { return (id, fonso.name) }
+        guard entry.about.count == 1, let id = entry.about.first, let name = names.agents[id] else { return nil }
+        return (id, name)
     }
 
     private var answerHeading: String {
-        AnswerHistoryWords.answeringFonso(route.answer.entry, names: route.names).map { "\($0)’s answer" } ?? "Your answer"
+        AnswerHistoryWords.answeringFonso(route.answer.entry, names: route.names)?.heading ?? String(localized: .Permissions.askYourAnswer)
     }
 
     private var answerFacts: [AnswerHistoryEntry.Fact] {
         let entry = route.answer.entry
         var facts: [AnswerHistoryEntry.Fact] = []
-        if let answer = AnswerHistoryWords.answer(entry) { facts.append(.init(label: "Answer", value: answer)) }
-        facts.append(.init(label: "When", value: AnswerHistoryWords.fullTime(entry.answeredAt)))
+        if let answer = AnswerHistoryWords.answer(entry) { facts.append(.init(label: String(localized: .Permissions.askAnswer), value: answer)) }
+        facts.append(.init(label: String(localized: .Permissions.answersWhen), value: AnswerHistoryWords.fullTime(entry.answeredAt)))
         if let device = AnswerHistoryWords.device(route.answer, names: route.names) {
-            facts.append(.init(label: "From", value: device))
+            facts.append(.init(label: String(localized: .Permissions.answersFrom), value: device))
         }
         // Nobody is asked to verify themselves for a Fonso's answer.
         if entry.answeredBy.kind != .fonso, let verified = entry.answeredBy.verified {
-            facts.append(.init(label: VerificationWords.title, value: verified ? "Confirmed" : "Not asked for"))
+            facts.append(.init(label: VerificationWords.title, value: verified ? String(localized: .Permissions.answersVerified) : String(localized: .Permissions.answersNotVerified)))
         }
         return facts
     }

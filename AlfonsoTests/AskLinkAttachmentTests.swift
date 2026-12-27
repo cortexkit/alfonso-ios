@@ -16,7 +16,7 @@ struct AskLinkAttachmentTests {
     /// decoder.
     private func attachment(kind: String?, url: String?) throws -> AskAttachment {
         var fields: [String: Any] = [
-            "artifactID": "art_e1440909adf30cd5", "title": "284",
+            "artifactID": "art_0000000000000003", "title": "284",
             "mime": "text/uri-list", "sealed": true,
         ]
         if let kind { fields["kind"] = kind }

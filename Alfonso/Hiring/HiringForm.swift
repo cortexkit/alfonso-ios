@@ -54,7 +54,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
          focusesPurpose: Bool = true, refreshFleet: @escaping @MainActor () -> Void) {
         self.place = place
         self.computerName = computerName
-        let destinationLine = "On \(computerName)"
+        let destinationLine = String(localized: .Hiring.connOnComputer(computer: computerName))
         self.destinationLine = destinationLine
         self.connection = connection
         self.proposal = proposal
@@ -65,7 +65,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         harness = proposal?.decision.harness ?? HarnessMoveWords.Harness.modelRunner.rawValue
         model = proposal?.decision.model.map { .init(provider: $0.provider, model: $0.model) }
         draftAvatar = Self.wildAvatar(seed: avatarSeed)
-        super.init(title: place.isWorkspace ? "Hire a workspace head" : "Hire a Fonso", subtitle: "\(place.subtitle)\n\(destinationLine)")
+        super.init(title: place.isWorkspace ? String(localized: .Hiring.hireWorkspaceHeadTitle) : String(localized: .Hiring.hireAFonsoTitle), subtitle: "\(place.subtitle)\n\(destinationLine)")
         purposeEditor.text = proposal?.decision.purpose ?? ""
         nameEditor.text = proposal?.decision.name ?? Self.suggestedName(for: place, knownNames: knownNames)
         openedWith = (purposeEditor.text, nameEditor.text)
@@ -73,7 +73,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        for (field, label) in [(purposeEditor, "In charge of"), (nameEditor, "Name")] {
+        for (field, label) in [(purposeEditor, String(localized: .Hiring.hireInCharge)), (nameEditor, String(localized: .Hiring.hireName))] {
             field.accessibilityLabel = label
             field.delegate = self
             field.textColor = PaperPalette.ink
@@ -340,7 +340,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
     }
 
     private func pickPersona() {
-        openChoice(title: "Persona", choices: personas.map { choice in
+        openChoice(title: String(localized: .Hiring.hirePersona), choices: personas.map { choice in
             .init(title: choice.title, summary: choice.description, note: choice.sourceLine,
                   selected: persona == .string(choice.id), selectable: choice.selectable) { [weak self] in
                 self?.persona = .string(choice.id)
@@ -352,11 +352,11 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
 
     private func pickSupervisor() {
         guard case .workspace(_, let heads) = place.kind else { return }
-        let you = HiringChoiceSheet.Choice(title: "You", isYou: true, selected: reportsTo == nil) { [weak self] in
+        let you = HiringChoiceSheet.Choice(title: String(localized: .Hiring.hireReportsToYou), isYou: true, selected: reportsTo == nil) { [weak self] in
             self?.reportsTo = nil
             self?.redraw()
         }
-        openChoice(title: "Reports to", choices: [you] + heads.map { head in
+        openChoice(title: String(localized: .Hiring.hireReportsToLabel), choices: [you] + heads.map { head in
             .init(title: head.name, image: head.image, isPerson: true, selected: reportsTo == head.id) { [weak self] in
                 self?.reportsTo = head.id
                 self?.redraw()
@@ -366,7 +366,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
 
     private func pickRunner() {
         let runners: [HarnessMoveWords.Harness] = [.modelRunner, .openCode, .claudeCode]
-        openChoice(title: "Runner", choices: runners.map { runner in
+        openChoice(title: String(localized: .Hiring.hireRunner), choices: runners.map { runner in
             .init(title: runner.title, selected: harness == runner.rawValue) { [weak self] in
                 guard let self, harness != runner.rawValue else { return }
                 harness = runner.rawValue
@@ -378,7 +378,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
 
     private func pickModel() {
         let answers = modelAnswers
-        openChoice(title: "Model", choices: models.map { offer in
+        openChoice(title: String(localized: .Hiring.hireModel), choices: models.map { offer in
             let choice = HiringWire.Model(provider: offer.provider, model: offer.model)
             let caption = HeadModelPresentation.caption(for: offer, among: models, answers: answers)
             return .init(title: modelTitle(choice), note: caption, selected: choice == model) { [weak self] in
@@ -400,20 +400,20 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         let personaRow = layout.row(personaTitle, detail: personaNote, trailing: canPickPersona ? layout.chevron() : nil)
         let previewRows: [MenuBox] = configurationPreview.map { snapshot in
             let summary = ConfigurationWords.counts(snapshot)
-            return [layout.row("Made of", detail: summary, trailing: layout.chevron())
-                .action("Made of", value: summary) { [weak self] in self?.showConfigurationPreview() }]
+            return [layout.row(String(localized: .Hiring.hireMadeOf), detail: summary, trailing: layout.chevron())
+                .action(String(localized: .Hiring.hireMadeOf), value: summary) { [weak self] in self?.showConfigurationPreview() }]
         } ?? []
         var sections = [
-            layout.section("In charge of", [layout.row(trailing: voiceBox) { editor(purposeEditor, slot: purposeSlot, width: $0) }]),
-            layout.section("Name", [editor(nameEditor, slot: nameSlot, width: layout.inside, strong: true)]),
-            layout.section("Persona", [canPickPersona ? personaRow.action(personaTitle, value: personaNote) { [weak self] in
+            layout.section(String(localized: .Hiring.hireInCharge), [layout.row(trailing: voiceBox) { editor(purposeEditor, slot: purposeSlot, width: $0) }]),
+            layout.section(String(localized: .Hiring.hireName), [editor(nameEditor, slot: nameSlot, width: layout.inside, strong: true)]),
+            layout.section(String(localized: .Hiring.hirePersona), [canPickPersona ? personaRow.action(personaTitle, value: personaNote) { [weak self] in
                 self?.pickPersona()
             } : personaRow] + previewRows),
         ]
         if place.isWorkspace {
-            let title = supervisor?.name ?? (reportsTo == nil ? "You" : "—")
+            let title = supervisor?.name ?? (reportsTo == nil ? String(localized: .Hiring.hireReportsToYou) : "—")
             let row = layout.row(title, leading: supervisor.map { layout.creature($0.image, side: 28) }, trailing: layout.chevron())
-            sections.append(layout.section("Reports to", [row.action("Reports to", value: title) { [weak self] in self?.pickSupervisor() }]))
+            sections.append(layout.section(String(localized: .Hiring.hireReportsToLabel), [row.action(String(localized: .Hiring.hireReportsToLabel), value: title) { [weak self] in self?.pickSupervisor() }]))
         }
         func picker(_ title: String, _ value: String, caption: String? = nil, opens: Bool = true, button: String? = nil,
                     action: @escaping () -> Void) -> MenuBox {
@@ -425,25 +425,25 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
             let spoken = caption.map { value + HeadModelPresentation.separator + $0 } ?? value
             return opens || button != nil ? row.action(button.map { "\(title), \($0)" } ?? title, value: spoken, perform: action) : row
         }
-        let another = layout.words("Another", width: layout.inside / 2, weight: .semibold, color: PaperPalette.info)
-            .action("Another") { [weak self] in self?.anotherAvatar() }
+        let another = layout.words(String(localized: .Hiring.hireAvatarAnother), width: layout.inside / 2, weight: .semibold, color: PaperPalette.info)
+            .action(String(localized: .Hiring.hireAvatarAnother)) { [weak self] in self?.anotherAvatar() }
         let folders = proposal?.decision.startFolder.map { [$0] } ?? place.folders
         let folderGroup = MenuBox.column([layout.note(destinationLine, width: layout.inside)]
             + (folders.isEmpty ? ["—"] : folders).map { layout.words($0, width: layout.inside) }, gap: 6)
-        let runnerNote = HarnessMoveWords.Harness(rawValue: harness).map { "Only models \($0.title) can run are listed." }
+        let runnerNote = HarnessMoveWords.Harness(rawValue: harness).map { String(localized: .Hiring.hireModelsListed(runner: $0.title)) }
         sections += [
-            layout.section("Runs on", [picker("Runner", harnessTitle) { [weak self] in self?.pickRunner() },
-                picker("Model", modelTitle(model), caption: selectedModelCaption ?? noModels, opens: !models.isEmpty,
+            layout.section(String(localized: .Hiring.hireRunsOn), [picker(String(localized: .Hiring.hireRunner), harnessTitle) { [weak self] in self?.pickRunner() },
+                picker(String(localized: .Hiring.hireModel), modelTitle(model), caption: selectedModelCaption ?? noModels, opens: !models.isEmpty,
                        button: missingProgram?.button) { [weak self] in
                     guard let self else { return }
                     if missingProgram == nil { pickModel() } else { installProgram() }
                 }], footnote: runnerNote),
-            layout.section("Avatar", [layout.row("Wild", leading: layout.creature(avatarImage, side: 42), trailing: another)]),
-            layout.section("Works in", [folderGroup], footnote: place.folderNote),
+            layout.section(String(localized: .Hiring.hireAvatar), [layout.row(String(localized: .Hiring.hireAvatarWild), leading: layout.creature(avatarImage, side: 42), trailing: another)]),
+            layout.section(String(localized: .Hiring.hireFoldersLabel), [folderGroup], footnote: place.folderNote),
         ]
         return (.column(sections, gap: 22, width: layout.width), layout.actions(
-            .init(title: "Cancel") { [weak self] in self?.unsaved.close() },
-            .init(title: trimmedName.isEmpty ? "Hire" : "Hire \(trimmedName)", kind: .primary, enabled: canHire) { [weak self] in self?.hire() }))
+            .init(title: String(localized: .Hiring.cancel)) { [weak self] in self?.unsaved.close() },
+            .init(title: trimmedName.isEmpty ? String(localized: .Hiring.hireButtonAlone) : String(localized: .Hiring.hireButton(name: trimmedName)), kind: .primary, enabled: canHire) { [weak self] in self?.hire() }))
     }
 
     private func hire() {

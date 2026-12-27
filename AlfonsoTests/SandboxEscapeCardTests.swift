@@ -12,7 +12,21 @@ enum SandboxEscapeSamples {
     static func cases(_ file: String = "cases") throws -> [String: [String: Any]] {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appendingPathComponent("Fixtures/sandbox-escape-v1/\(file).json")
-        return try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [String: Any]])
+        return try #require(checked(JSONSerialization.jsonObject(with: Data(contentsOf: url))) as? [String: [String: Any]])
+    }
+
+    /// The recorded computer takes a tap for "Run once". These tests are about the person's check, so they read the same cards as a computer
+    /// that asks for it sends them.
+    private static func checked(_ value: Any) -> Any {
+        if let list = value as? [Any] { return list.map(checked) }
+        guard var object = (value as? [String: Any])?.mapValues(checked) else { return value }
+        if object["requirePresence"] != nil { object["requirePresence"] = true }
+        return object
+    }
+
+    /// What the phone sends for a recorded answer once the person's check went through, which the recorded computer never asked for.
+    static func checkedAnswer(_ recorded: [String: Any]) throws -> [String: Any] {
+        try ConsentFixture.answerParams(recorded).merging([ElicitationWireKeys.paramUserPresence: "verified"]) { $1 }
     }
 
     static func reply(_ name: String, in file: String = "cases") throws -> Data {
@@ -601,7 +615,8 @@ struct SandboxEscapeCardTests {
             return true
         }
         let bodies = await client.bodies("consent.answer")
-        #expect(bodies == [try JSONSerialization.data(withJSONObject: ConsentFixture.answerParams(expected), options: .sortedKeys)])
+        let sent = try choice == .runOnce ? F.checkedAnswer(expected) : ConsentFixture.answerParams(expected)
+        #expect(bodies == [try JSONSerialization.data(withJSONObject: sent, options: .sortedKeys)])
         #expect(authChecks == (choice == .runOnce ? 1 : 0))
         #expect(store.localState(id: record.id) == .answeredHere)
     }
@@ -638,7 +653,7 @@ struct SandboxEscapeCardTests {
             return true
         }
         #expect(await client.bodies("consent.answer") == [try JSONSerialization.data(
-            withJSONObject: ConsentFixture.answerParams(pinned), options: .sortedKeys)])
+            withJSONObject: F.checkedAnswer(pinned), options: .sortedKeys)])
         #expect(authChecks == 1)
         let settled = try #require(store.record(id: record.id))
         #expect(settled.answeredOption?.label == "Always allow these programs for this project")

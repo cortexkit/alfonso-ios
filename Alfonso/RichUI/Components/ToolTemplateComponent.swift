@@ -140,7 +140,7 @@ struct ToolComponentContext {
         default: return nil
         }
         guard links.opens(target, scope: linkScope) else { return nil }
-        return { [weak source] in links.open(target, scope: linkScope, source: source) }
+        return { [weak source] in links.open(target, words: "", scope: linkScope, source: source) }
     }
 
     static func shellTaskID(_ id: String) -> String? {

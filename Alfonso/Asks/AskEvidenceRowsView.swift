@@ -304,7 +304,7 @@ private extension AskEvidenceRowsView {
             case let .link(title, address):
                 let height = fileButtonHeight(title: title, detail: address)
                 let frame = CGRect(x: 0, y: 0, width: width, height: height)
-                return RowPlan(height: height, leaves: [.init(label: "Open \(title) in the browser", hint: address,
+                return RowPlan(height: height, leaves: [.init(label: String(localized: .Asks.attachmentOpenBrowser(title: title)), hint: address,
                                                                traits: [.button, .link], frame: frame)])
             case let .missingLink(title, explanation):
                 let caption = fit(title, font: fonts.body, width: max(1, width - 28))

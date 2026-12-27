@@ -65,7 +65,7 @@ final class AttentionListController: UIViewController, UIScrollViewDelegate {
         glass.isInteractive = true
         titleGlass = UIVisualEffectView(effect: glass)
         super.init(nibName: nil, bundle: nil)
-        navigationItem.title = "Needs you"
+        navigationItem.title = String(localized: .Home.bellTitle)
     }
 
     @available(*, unavailable)
@@ -84,7 +84,7 @@ final class AttentionListController: UIViewController, UIScrollViewDelegate {
         scroll.addSubview(canvas)
         scroll.delegate = self
         view.addSubview(topFade)
-        titleLabel.text = "Needs you"
+        titleLabel.text = String(localized: .Home.bellTitle)
         titleLabel.textColor = Ink.ink
         titleLabel.accessibilityTraits = [.header, .staticText]
         titleLabel.textAlignment = .center
@@ -94,7 +94,7 @@ final class AttentionListController: UIViewController, UIScrollViewDelegate {
         titleGlass.contentView.addSubview(orderButton)
         titleGlass.contentView.addSubview(closeButton)
         titleGlass.cornerConfiguration = .capsule()
-        for (button, glyph, label) in [(orderButton, "arrow.up.arrow.down", "Order"), (closeButton, "xmark", "Close")] {
+        for (button, glyph, label) in [(orderButton, "arrow.up.arrow.down", String(localized: .Home.bellOrder)), (closeButton, "xmark", String(localized: .Home.pkgClose))] {
             // Scale only the glyph, not the 44-by-40 touch target.
             let icon = UIImageView(frame: CGRect(x: 0, y: 0, width: 44, height: 40))
             icon.image = BellDrawing.image(glyph, pointSize: 16, weight: .semibold, symbolScale: .medium)
@@ -199,7 +199,7 @@ final class AttentionListController: UIViewController, UIScrollViewDelegate {
         titleLabel.font = font
         let trailing = width - 16 - 88 - 8
         let available = max(1, trailing - 16)
-        let natural = BellDrawing.size("Needs you", font, .greatestFiniteMagnitude).width
+        let natural = BellDrawing.size(String(localized: .Home.bellTitle), font, .greatestFiniteMagnitude).width
         let titleWidth = min(available, natural)
         let titleHeight = natural <= available ? BellDrawing.line(font)
             : titleLabel.sizeThatFits(CGSize(width: available, height: .greatestFiniteMagnitude)).height
@@ -267,7 +267,7 @@ final class AttentionListController: UIViewController, UIScrollViewDelegate {
                 chips.setContentOffset(CGPoint(x: target, y: 0), animated: previousTab != nil && view.window != nil)
             }
             orderButton.accessibilityValue = snapshot.order.title
-            orderButton.menu = UIMenu(title: "Order", children: AgentPagePresentation.NeedsYouOrder.allCases.map { order in
+            orderButton.menu = UIMenu(title: String(localized: .Home.bellOrder), children: AgentPagePresentation.NeedsYouOrder.allCases.map { order in
                 UIAction(title: order.title, state: order == snapshot.order ? .on : .off) { [weak self] _ in self?.model.order = order }
             })
         }
@@ -456,34 +456,34 @@ private extension AttentionListController {
                     } else {
                         let unread = store.visibleUnreadKeys
                         for row in store.notices { notice(row, unread: unread.contains(row.id)) }
-                        if store.showsEmptyNotices { append(.message("No notices.", padding: 14)) }
+                        if store.showsEmptyNotices { append(.message(String(localized: .Home.noticesNone), padding: 14)) }
                         if store.hasMore { append(.moreNotices(disabled: !store.loading.isEmpty)) }
                         if !store.mutes.isEmpty { append(.mutedNav(store.mutes.count)) }
                     }
-                } else { append(.message("No notices.", padding: 14)) }
+                } else { append(.message(String(localized: .Home.noticesNone), padding: 14)) }
             } else {
                 func section(_ title: String, count: Int, style: Row.Heading) {
                     append(.heading(title, count: count, style: style))
                     nextGap = 26
                 }
                 if tab == .all, showsAccount {
-                    section("ACCOUNT", count: accountCount, style: .account)
+                    section(String(localized: .Home.bellHeadingAccount), count: accountCount, style: .account)
                     append(.account, gap: 10)
                 }
                 let problems = model.visibleProblems
                 if tab == .all, !problems.isEmpty {
-                    section("COMPUTERS", count: problems.count, style: .computers)
+                    section(String(localized: .Home.bellHeadingComputers), count: problems.count, style: .computers)
                     for problem in problems { append(.problem(problem), gap: 10) }
                 }
                 let approvalCount = model.approvals.count + deletionCount
                 if tab != .asks, approvalCount > 0 {
-                    section("APPROVALS", count: approvalCount, style: .approvals)
+                    section(String(localized: .Home.bellSectionApprovals), count: approvalCount, style: .approvals)
                     if let deletion { append(.deletion(deletion), gap: 10) }
                     for item in model.shownApprovals { append(.note(item, approval: true, project: nil), gap: 10) }
                 }
                 if tab != .approvals {
                     let hasAsks = model.hasAsks
-                    if hasAsks { section("ASKS", count: model.askCount, style: .asks) }
+                    if hasAsks { section(String(localized: .Home.bellSectionAsks), count: model.askCount, style: .asks) }
                     enum AskHeading: Equatable { case agent(String), otherRequests }
                     var lastHeading: AskHeading?
                     var afterAskHeading = hasAsks
@@ -506,17 +506,17 @@ private extension AttentionListController {
                     }
                 }
                 if tab == .all, let store, model.unreadNoticeCount > 0 || !store.unread.isEmpty {
-                    section("UNREAD NOTICES", count: model.unreadNoticeCount, style: .notices)
+                    section(String(localized: .Home.bellSectionUnread), count: model.unreadNoticeCount, style: .notices)
                     let unread = store.visibleUnreadKeys
                     for row in store.unread.prefix(3) { notice(row, unread: unread.contains(row.id), gap: 10) }
                     append(.allNotices(fromUnreadSection: true), gap: 10)
                 }
-                if tab == .approvals, approvalCount == 0 { append(.message("No approvals waiting.", padding: 14)) }
-                if tab == .asks, !model.hasAsks { append(.message("No asks waiting.", padding: 14)) }
+                if tab == .approvals, approvalCount == 0 { append(.message(String(localized: .Home.bellNoApprovals), padding: 14)) }
+                if tab == .asks, !model.hasAsks { append(.message(String(localized: .Home.bellNoAsks), padding: 14)) }
                 if tab == .all {
                     if model.hasAnything || showsAccount || deletionCount > 0 {
                         if model.allCount == 0, !model.hasAsks, !showsAccount, deletionCount == 0 { append(.allNotices(fromUnreadSection: false)) }
-                    } else { append(.message("Nothing needs you.", padding: 14)) }
+                    } else { append(.message(String(localized: .Home.bellNothing), padding: 14)) }
                 }
             }
             self.rows = rows
@@ -722,7 +722,7 @@ private extension AttentionListController {
                     action: { [weak self] in self?.openAgent(group.agentID) })
                 control.setTitle(nil, for: .normal)
                 control.accessibilityTraits = [.button, .header]
-                control.accessibilityHint = "Shows \(group.name)'s board"
+                control.accessibilityHint = String(localized: .Home.bellBoardHint(name: group.name))
                 if let face {
                     let image = UIImageView(image: face)
                     image.frame = CGRect(x: 0, y: 0, width: 30, height: 30)
@@ -737,7 +737,7 @@ private extension AttentionListController {
                 return view
             })
         case .otherRequests:
-            return text("Other requests", font: heading, color: Ink.ink, traits: [.header, .staticText])
+            return text(String(localized: .Home.bellHeadingOthers), font: heading, color: Ink.ink, traits: [.header, .staticText])
         case let .note(item, approval, project):
             // The bell ticks once a minute, so don't show a countdown in seconds.
             let age = approval ? ElicitationCardPresentation.expiryLine(expiresAtMs: item.approvalExpiry,
@@ -772,7 +772,7 @@ private extension AttentionListController {
         case let .problem(problem):
             let since = AgentPagePresentation.clockText(Int64(problem.since.timeIntervalSince1970 * 1_000), now: now,
                                                         calendar: .current, locale: .current)
-            let detail = [problem.detail, "Since \(since)."].compactMap { $0 }.joined(separator: " ")
+            let detail = [problem.detail, String(localized: .Home.bellSince(time: since))].compactMap { $0 }.joined(separator: " ")
             let labelWidth = max(1, width - 62)
             let title = BellDrawing.size(problem.title, heading, labelWidth)
             let description = BellDrawing.size(detail, BellDrawing.meta, labelWidth)
@@ -786,7 +786,7 @@ private extension AttentionListController {
                     font: .systemFont(ofSize: 15, weight: .semibold), color: Ink.brick, frame: icon.bounds))
                 icon.isAccessibilityElement = true
                 icon.accessibilityTraits = .image
-                icon.accessibilityLabel = isOffline ? "Wi-Fi Error" : "Warning"
+                icon.accessibilityLabel = isOffline ? String(localized: .Home.bellSignOffline) : String(localized: .Home.contextWarning)
                 card.content.addSubview(icon)
                 card.content.addSubview(BellDrawing.label(problem.title, font: heading,
                     frame: CGRect(origin: CGPoint(x: 46, y: 16), size: title)))
@@ -794,9 +794,9 @@ private extension AttentionListController {
                     frame: CGRect(origin: CGPoint(x: 46, y: 20 + title.height), size: description)))
                 var x: CGFloat = 16
                 let actions: [(String, () -> Void)] = problem.kind == .unconfirmed || problem.kind == .unpaired
-                    ? [("Open Computers", { [weak self] in self?.model.onOpenComputer?(problem.computerKey) })]
-                    : [("Try again", { [weak self] in self?.model.onRetry?() }),
-                       ("Hide until it's back", { [weak self] in self?.model.hideUntilBack(problem.computerKey) })]
+                    ? [(String(localized: .Home.openComputers), { [weak self] in self?.model.onOpenComputer?(problem.computerKey) })]
+                    : [(String(localized: .Home.tryAgain), { [weak self] in self?.model.onRetry?() }),
+                       (String(localized: .Home.bellHideComputer), { [weak self] in self?.model.hideUntilBack(problem.computerKey) })]
                 for (label, action) in actions {
                     let inset: CGFloat = category.isAccessibilityCategory ? 36 : 24
                     let w = BellDrawing.size(label, BellDrawing.meta, width).width + inset
@@ -852,14 +852,14 @@ private extension AttentionListController {
             })
         case .returnToNotices:
             let font = PaperText.font(.subheadline, category: category, weight: .medium)
-            let length = BellDrawing.size("Notices", font, width)
+            let length = BellDrawing.size(String(localized: .Home.noticesTitle), font, width)
             let x = font.pointSize / 15
             let glyph = BellDrawing.image("chevron.left", font: font)
             let icon = glyph?.size.width ?? 9
             let spacing: CGFloat = category.isAccessibilityCategory ? 6 : 6.5
             return (length.height + 12, nil, { [weak self] in
                 let row = UIView()
-                let control = BellDrawing.labelledSymbolButton("Notices", font: font,
+                let control = BellDrawing.labelledSymbolButton(String(localized: .Home.noticesTitle), font: font,
                     frame: CGRect(x: x, y: 6, width: length.width + icon + spacing, height: length.height), symbol: "chevron.left",
                     iconFrame: CGRect(x: 0, y: 0, width: icon, height: length.height),
                     titleFrame: CGRect(x: icon + spacing, y: 0, width: length.width, height: length.height), multiline: false) {
@@ -869,29 +869,29 @@ private extension AttentionListController {
                 return row
             })
         case let .moreNotices(disabled):
-            return button("More notices", font: body, enabled: !disabled) { [weak self] in
+            return button(String(localized: .Home.noticesMore), font: body, enabled: !disabled) { [weak self] in
                 Task { await self?.model.notices?.loadMore() }
             }
         case let .mutedNav(count):
-            return button("Muted (\(count))", font: subheadline, padding: 12, wholeRow: true) { [weak self] in
+            return button(String(localized: .Home.noticesMuted(count: String(count))), font: subheadline, padding: 12, wholeRow: true) { [weak self] in
                 self?.model.showsMutedNotices = true
             }
-        case let .mutedHeading(count): return text("Muted (\(count))", font: headline, color: Ink.ink)
+        case let .mutedHeading(count): return text(String(localized: .Home.noticesMuted(count: String(count))), font: headline, color: Ink.ink)
         case let .muted(row, message, disabled):
             let size = BellDrawing.size(message, body, max(1, width - 32))
-            let b = PaperButton.size(for: "Unmute", width: width - 32, category: category)
+            let b = PaperButton.size(for: String(localized: .Home.noticesUnmute), width: width - 32, category: category)
             return (32 + size.height + 12 + b.height, nil, { [weak self] in
                 let card = PaperSurface(style: .warm())
                 card.content.addSubview(BellDrawing.label(message, font: body,
                     frame: CGRect(origin: CGPoint(x: 16, y: 16), size: size)))
-                let button = PaperButton("Unmute") { [weak self] in Task { await self?.model.notices?.unmute(row) } }
+                let button = PaperButton(String(localized: .Home.noticesUnmute)) { [weak self] in Task { await self?.model.notices?.unmute(row) } }
                 button.frame = CGRect(origin: CGPoint(x: 16, y: 28 + size.height), size: b)
                 button.isEnabled = !disabled
                 card.content.addSubview(button)
                 return card
             })
         case let .allNotices(fromUnread):
-            return button("All notices", font: fromUnread ? subheadline : body, padding: fromUnread ? 7.5 : 0,
+            return button(String(localized: .Home.noticesAll), font: fromUnread ? subheadline : body, padding: fromUnread ? 7.5 : 0,
                           centered: !fromUnread) { [weak self] in
                 self?.model.tab = .notices
                 if fromUnread { self?.model.notices?.opened = nil }

@@ -138,7 +138,7 @@ final class FlowGroupPage: FlowChildPage {
                 browser.open(copy, from: self)
             }
         }
-        return [header] + (rows.isEmpty ? [layout.note("No flows are installed.")] : rows)
+        return [header] + (rows.isEmpty ? [layout.note(String(localized: .Flows.flowsNone))] : rows)
     }
 }
 
@@ -172,12 +172,12 @@ final class FlowTemplatePage: FlowChildPage {
         if let purpose = template.purpose { rows.append(.text(purpose, layout.bodyFont, PaperPalette.inkSoft, width: width)) }
         var facts: [(String, [AgentNameLine])] = []
         if !template.params.isEmpty {
-            facts.append(("What it asks for", template.params.map { AgentNameLine($0.title ?? $0.name) }))
+            facts.append((String(localized: .Flows.flowTemplateAsks), template.params.map { AgentNameLine($0.title ?? $0.name) }))
         }
-        facts.append(("Who may make one", [AgentNameLine(FlowPresentation.makers(template.madeBy, personaName: browser.personaName))]))
-        facts.append(("Version", [AgentNameLine("\(template.version)")]))
+        facts.append((String(localized: .Flows.flowTemplateMakers), [AgentNameLine(FlowPresentation.makers(template.madeBy, personaName: browser.personaName))]))
+        facts.append((String(localized: .Flows.flowVersionLabel), [AgentNameLine("\(template.version)")]))
         rows.append(layout.facts(facts))
-        rows.append(.section("MADE FROM IT · \(item.copies)", width: width, category: category, scales: true, header: true).inset(top: 5))
+        rows.append(.section(String(localized: .Flows.flowTemplateCopies(count: String(item.copies))), width: width, category: category, scales: true, header: true).inset(top: 5))
         for copy in group.copies.prefix(3) {
             rows.append(layout.copy(copy, lookup: lookup, personaName: browser.personaName, style: .preview, now: now,
                 showComputer: browser.showComputers, groupPurpose: group.purpose, avatar: browser.avatar) { [weak self] in
@@ -185,7 +185,7 @@ final class FlowTemplatePage: FlowChildPage {
                     browser.open(copy, from: self)
                 })
         }
-        rows.append(.capsule("Show its flows", font: layout.badgeFont, width: width, fullWidth: true) { [weak self] in
+        rows.append(.capsule(String(localized: .Flows.flowTemplateShow), font: layout.badgeFont, width: width, fullWidth: true) { [weak self] in
             guard let self else { return }
             openFlowPage(FlowGroupPage(group: group, browser: browser, clock: clock, catalogItem: item))
         })
@@ -211,7 +211,7 @@ final class RemovedFlowsPage: FlowChildPage, UIScrollViewDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setBar("Removed")
+        setBar(String(localized: .Flows.flowsRemovedTitle))
         scroll.rowGap = 10
         scroll.delegate = self
     }
@@ -261,13 +261,13 @@ final class RemovedFlowsPage: FlowChildPage, UIScrollViewDelegate {
                 append(layout.note(FlowPresentation.unreadable(section.unreadable, computerName: section.name)))
             }
             if section.failed {
-                append(layout.note("The flows could not be read."))
-                append(.capsule("Try again", font: layout.badgeFont, width: width) { [weak self] in self?.load(section.id) })
+                append(layout.note(String(localized: .Flows.flowsUnread)))
+                append(.capsule(String(localized: .Flows.tryAgain), font: layout.badgeFont, width: width) { [weak self] in self?.load(section.id) })
             } else if !section.started {
                 append(.spinner(category: category))
             }
         }
-        if rows.isEmpty { append(layout.note("No flows.")) }
+        if rows.isEmpty { append(layout.note(String(localized: .Flows.flowsNoneHere))) }
         return rows
     }
 

@@ -98,9 +98,10 @@ struct AskAttachmentReferenceTests {
         if [.htmlSource, .htmlReview].contains(state) { reader.page(at: 0).openDocument(); reader.page(at: 0).page?.showSource() }
         try await Task.sleep(for: .milliseconds(state.video || state.html || state.review ? 900 : 330))
         if state.review {
-            let fetched = reader.model.attachmentFetchState(requestID: reader.requestID, ref: files[0].ref)
-            try #require(reader.page(at: 0).review(for: fetched, target: reader.reviewTarget,
-                cache: reader.model.attachmentCache) != nil)
+            try #require(await WatchTestSupport.eventually {
+                let fetched = reader.model.attachmentFetchState(requestID: reader.requestID, ref: files[0].ref)
+                return reader.page(at: 0).review(for: fetched, target: reader.reviewTarget, cache: reader.model.attachmentCache) != nil
+            })
         }
         if state == .midSwipe || state == .zoomed {
             let pager = try #require(find(AttachmentPagerController.self, in: host))

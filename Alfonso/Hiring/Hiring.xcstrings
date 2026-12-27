@@ -1,0 +1,990 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "cancel": {
+      "comment": "Button that closes the form or the list of places without hiring anybody.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "conn_on_computer": {
+      "comment": "The computer on which the new Fonso will work. Stands on a line of its own under the title and above the folders. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %(computer)@"
+          }
+        }
+      }
+    },
+    "hire_a_fonso_title": {
+      "comment": "Title of the form for a new Fonso, and of the list of places where one can be hired; a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hire a Fonso"
+          }
+        }
+      }
+    },
+    "hire_also_on": {
+      "comment": "Line under a place where a Fonso can be hired: the same project or workspace is on this computer, too. name: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also on %(name)@"
+          }
+        }
+      }
+    },
+    "hire_also_on_unreachable": {
+      "comment": "Line under a place where a Fonso can be hired: the same project or workspace is on this computer, too, which can’t be reached right now. name: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also on %(name)@ (away)"
+          }
+        }
+      }
+    },
+    "hire_avatar": {
+      "comment": "Label above the drawn picture of the new Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avatar"
+          }
+        }
+      }
+    },
+    "hire_avatar_another": {
+      "comment": "Button beside the drawn picture of the new Fonso that draws a different one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another"
+          }
+        }
+      }
+    },
+    "hire_avatar_wild": {
+      "comment": "The kind of the drawn picture: a creature made at random. The word stands beside it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wild"
+          }
+        }
+      }
+    },
+    "hire_back": {
+      "comment": "Button that closes a list of choices or the page about a refused hire, and returns to the form.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "hire_button": {
+      "comment": "Button that hires the new Fonso; a command. name: the new Fonso’s name, such as Lark.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hire %(name)@"
+          }
+        }
+      }
+    },
+    "hire_button_alone": {
+      "comment": "Button that hires the new Fonso while the field for its name is empty; a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hire"
+          }
+        }
+      }
+    },
+    "hire_closing_fine": {
+      "comment": "Line under the steps while a hire is under way. “This” is the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closing this doesn't stop the hire."
+          }
+        }
+      }
+    },
+    "hire_exists": {
+      "comment": "Line under a hire that failed at an unknown step: the new Fonso was created. name: the new Fonso’s name, such as Lark.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ exists."
+          }
+        }
+      }
+    },
+    "hire_exists_chat": {
+      "comment": "Line under a hire that failed at its last step. name: the new Fonso’s name, such as Lark.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ exists, and its chat has started."
+          }
+        }
+      }
+    },
+    "hire_exists_no_chat": {
+      "comment": "Line under a hire that failed halfway: the new Fonso was created. name: the new Fonso’s name, such as Lark.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ exists, with no chat yet."
+          }
+        }
+      }
+    },
+    "hire_folders_label": {
+      "comment": "Label above the computer and the folders in which the new Fonso will work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Works in"
+          }
+        }
+      }
+    },
+    "hire_form_unavailable": {
+      "comment": "Message after a press that should have opened the form for a new Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The hire form couldn't open. Try again."
+          }
+        }
+      }
+    },
+    "hire_from_publisher": {
+      "comment": "Note under a persona that somebody else published. publisher: the publisher’s name in the catalog, such as @example.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %(publisher)@."
+          }
+        }
+      }
+    },
+    "hire_has_choices": {
+      "comment": "Why a hire didn’t happen: the persona has to be installed by hand. “Catalog” is a page of the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This persona asks you to choose options when it's installed. Install it from the Catalog first, then hire it."
+          }
+        }
+      }
+    },
+    "hire_in_charge": {
+      "comment": "Label above the field where the person writes the new Fonso’s job, and its VoiceOver label; not an instruction.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In charge of"
+          }
+        }
+      }
+    },
+    "hire_lost_answer": {
+      "comment": "After a hire whose answer from the computer was lost. “It” is trying again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The phone lost the answer. Try again; it won't hire twice."
+          }
+        }
+      }
+    },
+    "hire_made_of": {
+      "comment": "Label of the row that opens what the persona consists of; a summary such as “3 plugins” stands under it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made of"
+          }
+        }
+      }
+    },
+    "hire_model": {
+      "comment": "Label above the AI model that the new Fonso uses, and title of the list to choose from.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        }
+      }
+    },
+    "hire_models_listed": {
+      "comment": "Note under the runner and the model. runner: the name of the program that runs the chats, such as OpenCode.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only models %(runner)@ can run are listed."
+          }
+        }
+      }
+    },
+    "hire_name": {
+      "comment": "Label above the field for the new Fonso’s name, and its VoiceOver label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "hire_not_offered": {
+      "comment": "Why a hire didn’t happen: the computer doesn’t let this phone hire. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app isn't allowed to hire on %(computer)@."
+          }
+        }
+      }
+    },
+    "hire_on_workspace": {
+      "comment": "Line under the title of the form that hires a workspace head: where the new Fonso will work. name: the workspace’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the %(name)@ workspace"
+          }
+        }
+      }
+    },
+    "hire_persona": {
+      "comment": "Label above the chosen persona, the set of behaviour and settings for the new Fonso, and title of the list to choose from.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persona"
+          }
+        }
+      }
+    },
+    "hire_persona_builtin": {
+      "comment": "Note under a persona that comes with CortexKit and wasn’t installed separately.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Built in."
+          }
+        }
+      }
+    },
+    "hire_place_project": {
+      "comment": "A place where a new Fonso can be hired: into a project, under the Fonso that heads it. project: the project’s name; name: the name of that Fonso, such as MC.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Into %(project)@ · reports to %(name)@"
+          }
+        }
+      }
+    },
+    "hire_place_project_folders": {
+      "comment": "Note under the folders in the form. “It” is the new Fonso; workers are helpers that a Fonso starts. name: the Fonso that heads the project, such as MC.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project’s folders. It changes code through workers, as %(name)@ does."
+          }
+        }
+      }
+    },
+    "hire_place_workspace": {
+      "comment": "A place where a new Fonso can be hired: as the head of a workspace, which is a group of projects. name: the workspace’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A workspace head for the %(name)@ workspace"
+          }
+        }
+      }
+    },
+    "hire_reports_to_label": {
+      "comment": "Label above the Fonso or person that the new workspace head answers to, title of the list to choose from, and VoiceOver label of the row.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports to"
+          }
+        }
+      }
+    },
+    "hire_reports_to_you": {
+      "comment": "Whom the new workspace head reports to: the person using the app. Stands alone as a choice and under the label “Reports to”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
+          }
+        }
+      }
+    },
+    "hire_runner": {
+      "comment": "Label above the program that runs the new Fonso’s chats, such as OpenCode, and title of the list to choose from.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runner"
+          }
+        }
+      }
+    },
+    "hire_runs_on": {
+      "comment": "Label above the program and the AI model that the new Fonso uses; not a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runs on"
+          }
+        }
+      }
+    },
+    "hire_step_make": {
+      "comment": "First of the four steps of a hire: the new Fonso is created. name: the new Fonso’s name, such as Lark.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make %(name)@"
+          }
+        }
+      }
+    },
+    "hire_step_persona": {
+      "comment": "Second of the four steps of a hire. “It” is the new Fonso; the persona is its set of behaviour and settings, the purpose is its job.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give it its persona and purpose"
+          }
+        }
+      }
+    },
+    "hire_step_start": {
+      "comment": "Third of the four steps of a hire. harness: the program that runs the chat, such as OpenCode.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start its first chat on %(harness)@"
+          }
+        }
+      }
+    },
+    "hire_step_tell": {
+      "comment": "Last of the four steps of a hire. “It” is the new Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell it who hired it and who it reports to"
+          }
+        }
+      }
+    },
+    "hire_under_way": {
+      "comment": "Title of the page that shows how a hire goes. name: the new Fonso’s name, such as Lark.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiring %(name)@"
+          }
+        }
+      }
+    },
+    "hire_unnamed_computer": {
+      "comment": "Stands wherever a computer’s name would stand while it isn’t known, also inside a sentence, as in “On Unnamed computer”. Write it like a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unnamed computer"
+          }
+        }
+      }
+    },
+    "hire_why_abandoned": {
+      "comment": "After a hire that was stopped on the computer. “It” is the hire.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This hire was stopped, so it won't carry on."
+          }
+        }
+      }
+    },
+    "hire_why_again": {
+      "comment": "Why a hire didn’t happen: the second “this” is the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This hire can't be sent as it is. Close this and start the hire again."
+          }
+        }
+      }
+    },
+    "hire_why_cant_run": {
+      "comment": "Why a hire didn’t happen: program: the program that runs the chats, such as OpenCode; model: the name of the AI model, such as Claude Opus.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ can't run %(model)@ for this account right now."
+          }
+        }
+      }
+    },
+    "hire_why_chat": {
+      "comment": "What went wrong in a hire: the new Fonso exists, but without a chat.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its first chat didn't start."
+          }
+        }
+      }
+    },
+    "hire_why_clash": {
+      "comment": "Why a hire didn’t happen: the computer knows a different hire under the same number. “This” is the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This hire clashes with an earlier one. Close this and start the hire again."
+          }
+        }
+      }
+    },
+    "hire_why_folder_elsewhere": {
+      "comment": "Why a hire didn’t happen: computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project folder isn’t on %(computer)@. Choose a computer that has the folder."
+          }
+        }
+      }
+    },
+    "hire_why_folder_missing": {
+      "comment": "Why a hire didn’t happen: computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project's folder can't be found on %(computer)@."
+          }
+        }
+      }
+    },
+    "hire_why_folder_not_approved": {
+      "comment": "Why a hire didn’t happen: the person hasn’t approved the folder. “Projects” is a page of the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project's folder isn't approved yet. Approve it in Projects first."
+          }
+        }
+      }
+    },
+    "hire_why_folders_changed": {
+      "comment": "Why a hire didn’t happen: “it” is the new Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project's folders changed while it was hired. Try again."
+          }
+        }
+      }
+    },
+    "hire_why_harness": {
+      "comment": "Why a hire didn’t happen: the chosen program doesn’t suit. “Another” is another program. program: the program that runs the chats, such as OpenCode.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ can't run a hired Fonso. Pick another."
+          }
+        }
+      }
+    },
+    "hire_why_hierarchy": {
+      "comment": "Why a hire didn’t happen: a workspace head is a Fonso in charge of a group of projects. “Yet” means that a later version may allow it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A workspace head can't report to another workspace head yet."
+          }
+        }
+      }
+    },
+    "hire_why_loop": {
+      "comment": "Why a hire didn’t happen: “it” is the new Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It can't report to that Fonso: that would make a loop in who reports to whom."
+          }
+        }
+      }
+    },
+    "hire_why_model": {
+      "comment": "Why a hire didn’t happen: program: the program that runs the chats, such as OpenCode; model: the name of the AI model, such as Claude Opus.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ doesn't offer %(model)@ right now."
+          }
+        }
+      }
+    },
+    "hire_why_name_pending": {
+      "comment": "Why a hire didn’t happen: name: the new Fonso’s name, such as Lark.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@'s name isn't confirmed yet. Try again in a moment."
+          }
+        }
+      }
+    },
+    "hire_why_name_refused": {
+      "comment": "Why a hire didn’t happen: the computer refuses the name. name: the new Fonso’s name, such as Lark.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ couldn't be made under that name."
+          }
+        }
+      }
+    },
+    "hire_why_name_taken": {
+      "comment": "Why a hire didn’t happen: a workspace is a group of projects.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another Fonso in this workspace already has that name."
+          }
+        }
+      }
+    },
+    "hire_why_no_head": {
+      "comment": "Why a hire didn’t happen: “it” is the new Fonso; the head is the Fonso in charge of the project.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project has no head for it to report to. Hire the head first."
+          }
+        }
+      }
+    },
+    "hire_why_not_open": {
+      "comment": "Why a hire didn’t happen: another Fonso had proposed it, and the proposal was answered or withdrawn meanwhile. “It” is the proposal.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The proposal is no longer open, so this hire can't answer it."
+          }
+        }
+      }
+    },
+    "hire_why_note": {
+      "comment": "What went wrong in a hire: the new Fonso wasn’t told who hired it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its first note didn't arrive."
+          }
+        }
+      }
+    },
+    "hire_why_notice": {
+      "comment": "What went wrong in a hire: the Fonso that the new one reports to got no message about it. name: that Fonso’s name, such as MC.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ wasn't told."
+          }
+        }
+      }
+    },
+    "hire_why_notice__its_head": {
+      "comment": "What went wrong in a hire: the Fonso that the new one reports to, its head, got no message about it. Use this form when the head’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its head wasn't told."
+          }
+        }
+      }
+    },
+    "hire_why_other": {
+      "comment": "After a hire failed for a reason that the app doesn’t know.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The hire couldn't be made."
+          }
+        }
+      }
+    },
+    "hire_why_other_install": {
+      "comment": "Why a hire didn’t happen: computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another installation on %(computer)@ hasn't finished yet. Try again once it has."
+          }
+        }
+      }
+    },
+    "hire_why_own_folder": {
+      "comment": "What went wrong in a hire; “its” means the new Fonso’s. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its own working folder couldn't be made on %(computer)@, so its first chat didn't start. Try again."
+          }
+        }
+      }
+    },
+    "hire_why_persona": {
+      "comment": "Why a hire didn’t happen: “its” means the new Fonso’s; the persona is its set of behaviour and settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its persona couldn't be set."
+          }
+        }
+      }
+    },
+    "hire_why_persona_inactive": {
+      "comment": "Why a hire didn’t happen: the new Fonso’s persona, its set of behaviour and settings, is still being installed. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its persona isn't active on %(computer)@ yet. Try again in a moment."
+          }
+        }
+      }
+    },
+    "hire_why_persona_unfit": {
+      "comment": "Why a hire didn’t happen: the chosen persona, a set of behaviour and settings, is meant for something else.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That persona can’t be used for a Fonso. Pick another persona."
+          }
+        }
+      }
+    },
+    "hire_why_purpose": {
+      "comment": "Why a hire didn’t happen: the field for the job is empty. “It” is the new Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say what it is in charge of."
+          }
+        }
+      }
+    },
+    "hire_why_reports": {
+      "comment": "What went wrong in a hire: that computer’s software is too old for it. “It” is the new Fonso. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who it reports to can't be set on %(computer)@ yet."
+          }
+        }
+      }
+    },
+    "hire_why_store": {
+      "comment": "Why a hire didn’t happen: the computer couldn’t write it down.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The hire couldn't be saved. Try again in a moment."
+          }
+        }
+      }
+    },
+    "hire_why_supervisor": {
+      "comment": "Why a hire didn’t happen: “it” is the new Fonso. A workspace head is a Fonso in charge of a group of projects.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It can't report to that Fonso: a workspace head reports only to a head in its own workspace."
+          }
+        }
+      }
+    },
+    "hire_why_taken": {
+      "comment": "Why a hire didn’t happen: the project or workspace has a head already.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That place already has a Fonso in it."
+          }
+        }
+      }
+    },
+    "hire_why_unreadable": {
+      "comment": "Why a hire didn’t happen: the computer didn’t understand the request. The second “this” is the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This hire couldn't be read. Close this and start the hire again."
+          }
+        }
+      }
+    },
+    "hire_why_workspace_elsewhere": {
+      "comment": "Why a hire didn’t happen: “there” is on that other computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The workspace's folder is on another computer. Hire its workspace head there."
+          }
+        }
+      }
+    },
+    "hire_why_workspace_not_approved": {
+      "comment": "Why a hire didn’t happen: the person hasn’t approved the folder. “Projects” is a page of the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The workspace's folder isn't approved yet. Approve it in Projects first."
+          }
+        }
+      }
+    },
+    "hire_why_workspace_unset": {
+      "comment": "Why a workspace head can’t be hired: no folder is chosen for the workspace. “Its” means the workspace’s. Stands in the list of places and under a failed hire.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set this workspace's folder on its computer first."
+          }
+        }
+      }
+    },
+    "hire_workspace_folders_note": {
+      "comment": "Note under the folder in the form that hires a workspace head. “It” is the new Fonso; project heads are the Fonsos in charge of a project; workers are helpers that a Fonso starts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The workspace's folder. It can start and read this workspace's project heads and message anyone here. It starts no workers."
+          }
+        }
+      }
+    },
+    "hire_workspace_head_title": {
+      "comment": "Title of the form for a new Fonso that heads a workspace, a group of projects.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hire a workspace head"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button that repeats a hire that failed or whose answer was lost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "verify_close": {
+      "comment": "Button that closes the page about a hire; a hire under way goes on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

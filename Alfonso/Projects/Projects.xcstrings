@@ -1,0 +1,918 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "chat_again_two_copies": {
+      "comment": "On the card of a message of which nobody knows whether it arrived, above the button “Send again”. It: the message. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If it already arrived, sending it again gives the Fonso two copies."
+          }
+        }
+      }
+    },
+    "chat_attach_never": {
+      "comment": "Below the message field of a chat, after the person tapped the button for a photo or a file. A Fonso is one of the person’s AI partners. name: the Fonso’s, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@'s chat doesn't take photos or files."
+          }
+        }
+      }
+    },
+    "chat_attach_not_allowed": {
+      "comment": "Below the message field of a chat, after the person tapped the button for a photo or a file. The phone doesn’t have this right on the computer. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't let this phone send photos or files."
+          }
+        }
+      }
+    },
+    "chat_attach_not_allowed__the_computer": {
+      "comment": "Below the message field of a chat, after the person tapped the button for a photo or a file. The phone doesn’t have this right on the computer. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't let this phone send photos or files."
+          }
+        }
+      }
+    },
+    "chat_attach_unsure": {
+      "comment": "Below the message field of a chat, after the person tapped the button for a photo or a file. A Fonso is one of the person’s AI partners. name: the Fonso’s, such as Cedar. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ can't tell yet whether %(name)@'s chat takes photos or files."
+          }
+        }
+      }
+    },
+    "chat_attach_unsure__the_computer": {
+      "comment": "Below the message field of a chat, after the person tapped the button for a photo or a file. A Fonso is one of the person’s AI partners. name: the Fonso’s, such as Cedar. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer can't tell yet whether %(name)@'s chat takes photos or files."
+          }
+        }
+      }
+    },
+    "chat_attachment_lost": {
+      "comment": "Error above the message field of a chat. The app was closed before the message was sent, and the photo or file that belonged to it is gone. To attach: to add it to the message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A photo or file couldn't be kept. Attach it again."
+          }
+        }
+      }
+    },
+    "chat_cannot_send": {
+      "comment": "Grey text in the message field of a chat, in place of “Message Cedar”: this phone doesn’t have the right to write here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't send from this phone"
+          }
+        }
+      }
+    },
+    "chat_checking": {
+      "comment": "Small line at the top of a chat beside a spinner: the messages below are old ones, and the app is asking for new ones.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking latest messages"
+          }
+        }
+      }
+    },
+    "chat_copy": {
+      "comment": "In the menu of a message that the person sent in a chat, which opens on a long press. A command. Copies the text of the message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
+    "chat_delete": {
+      "comment": "A command for a message that hasn’t reached the Fonso: throws it away, so that it’s never sent. In the message’s menu and as a button of the card that says why it wasn’t sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "chat_edit": {
+      "comment": "A command for a message that hasn’t reached the Fonso: takes its text back into the message field, to be changed. In the message’s menu and as a button of the card that says why it wasn’t sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "chat_empty_text": {
+      "comment": "Below the heading “No messages yet” in an empty chat. A Fonso is one of the person’s AI partners. name: the Fonso’s, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages between you and %(name)@ appear here."
+          }
+        }
+      }
+    },
+    "chat_entry_unread": {
+      "comment": "Small line in place of a message in a chat, because this version of the app doesn’t understand it. Always one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One entry couldn't be read."
+          }
+        }
+      }
+    },
+    "chat_file_unread": {
+      "comment": "Error above the message field of a chat. file: the name of the file that the person has just picked, such as Plan.pdf.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(file)@ could not be read."
+          }
+        }
+      }
+    },
+    "chat_file_unread__attachment": {
+      "comment": "Error above the message field of a chat. The photo or file that the person has just dropped into the chat. Use this form when it has no name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attachment could not be read."
+          }
+        }
+      }
+    },
+    "chat_hold_to_stop": {
+      "comment": "Short hint above the message field after a brief tap on the stop button: it must be held to stop the Fonso’s reply.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold to stop"
+          }
+        }
+      }
+    },
+    "chat_image": {
+      "comment": "VoiceOver label of a picture in a chat. The message has only this one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image attachment"
+          }
+        }
+      }
+    },
+    "chat_image_loading": {
+      "comment": "VoiceOver label of a picture in a chat. The message has only this one, and it isn’t on the phone yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image attachment, loading"
+          }
+        }
+      }
+    },
+    "chat_image_of": {
+      "comment": "VoiceOver label of a picture in a chat. number: which one it is in its message, from 1; count: how many the message has, 2 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image attachment %(number)lld of %(count)lld"
+          }
+        }
+      }
+    },
+    "chat_image_of_loading": {
+      "comment": "VoiceOver label of a picture in a chat. It isn’t on the phone yet. number: which one it is in its message, from 1; count: how many the message has, 2 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image attachment %(number)lld of %(count)lld, loading"
+          }
+        }
+      }
+    },
+    "chat_jump": {
+      "comment": "VoiceOver label of the round button with an arrow down over a chat. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jump to newest message"
+          }
+        }
+      }
+    },
+    "chat_kept_copy": {
+      "comment": "Small line above the messages of a chat: the computer can’t be reached, and these are the ones that the phone or tablet has kept.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing the last messages saved on this device."
+          }
+        }
+      }
+    },
+    "chat_loading_older": {
+      "comment": "VoiceOver label of the spinner at the top of a chat.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading older messages"
+          }
+        }
+      }
+    },
+    "chat_media_hint": {
+      "comment": "VoiceOver hint on a picture or a video in a chat: what a double tap does.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens full screen"
+          }
+        }
+      }
+    },
+    "chat_message_can_go": {
+      "comment": "On the card of a message that the computer couldn’t take. Below “Claude Code is ready”: the message can be sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your message can go now."
+          }
+        }
+      }
+    },
+    "chat_message_stays": {
+      "comment": "On the card of a message that the computer couldn’t take. Always after a sentence that says what is wrong. The message isn’t lost; it waits in the chat.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your message stays here."
+          }
+        }
+      }
+    },
+    "chat_models_reading": {
+      "comment": "In the panel where the person chooses the AI model for a Fonso, in place of the list of models. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the models this Fonso can use…"
+          }
+        }
+      }
+    },
+    "chat_models_unread": {
+      "comment": "In the panel where the person chooses the AI model for a Fonso, in place of the list of models. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the models this Fonso can use. Open the list again to retry."
+          }
+        }
+      }
+    },
+    "chat_not_from_phone": {
+      "comment": "In place of the messages of a chat, below the heading “Conversation unavailable”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This chat can't be read from the phone."
+          }
+        }
+      }
+    },
+    "chat_parts_unread": {
+      "comment": "Small line below a message in a chat: pieces of it are missing, because this version of the app doesn’t understand them. count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "One part couldn't be read."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld parts couldn't be read."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "chat_photo_too_large": {
+      "comment": "Error above the message field of a chat. That: the picture that the person has just picked. The app made it smaller, but not small enough.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That image is too large to send, even after resizing."
+          }
+        }
+      }
+    },
+    "chat_photo_unfinished": {
+      "comment": "Error above the message field of a chat. The app makes a photo smaller before it’s sent, and that didn’t end. That: a photo in the message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That photo could not finish preparing. Remove it and choose it again."
+          }
+        }
+      }
+    },
+    "chat_photo_unread": {
+      "comment": "Error above the message field of a chat. That: the photo that the person has just picked or pasted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That photo could not be read."
+          }
+        }
+      }
+    },
+    "chat_provider_hint": {
+      "comment": "VoiceOver hint on a line that says why a reply failed: what a double tap does. The provider is the company behind the AI model, such as OpenAI.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the provider's message"
+          }
+        }
+      }
+    },
+    "chat_remove_here": {
+      "comment": "In the menu of a message that the person sent in a chat, which opens on a long press. A command. The message was perhaps sent; it goes away only on this phone or tablet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from this device"
+          }
+        }
+      }
+    },
+    "chat_row_dropped": {
+      "comment": "Small mark on a row of a chat whose text the AI model no longer sees, to save room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dropped"
+          }
+        }
+      }
+    },
+    "chat_row_dropped_size": {
+      "comment": "Small mark on a row of a chat whose text the AI model no longer sees, to save room, and how much was saved. size: such as 12 KB.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dropped · %(size)@"
+          }
+        }
+      }
+    },
+    "chat_row_dropped_tokens": {
+      "comment": "Small mark on a row of a chat whose text the AI model no longer sees, to save room, and how much was saved. tok is short for tokens, the pieces in which AI models count text. count: such as 1.2k.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dropped · %(count)@ tok"
+          }
+        }
+      }
+    },
+    "chat_search_command": {
+      "comment": "Name of a keyboard shortcut in the list that an iPad shows while the command key is held. A command. Opens the search through the messages of this chat.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search chat"
+          }
+        }
+      }
+    },
+    "chat_send_not_permitted": {
+      "comment": "Above the message field of a chat in which the person can’t write from here. This device: the phone or tablet. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ is not set up to receive messages from this device."
+          }
+        }
+      }
+    },
+    "chat_send_not_permitted__the_computer": {
+      "comment": "Above the message field of a chat in which the person can’t write from here. This device: the phone or tablet. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer is not set up to receive messages from this device."
+          }
+        }
+      }
+    },
+    "chat_sent_at": {
+      "comment": "Below a message in a chat, after a tap: when it was sent. time: such as “14:05” today, “Mon 14:05” in the last week, or “12 Dec 14:05”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent %(time)@"
+          }
+        }
+      }
+    },
+    "chat_sent_file": {
+      "comment": "In a chat, in place of a message without words: the person sent a file of which nothing more is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent a file"
+          }
+        }
+      }
+    },
+    "chat_simple_empty": {
+      "comment": "Heading. In place of the messages of a chat in the Simple view, which hides most of what the Fonso did. Simple is the name of the view.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to show in the Simple view yet"
+          }
+        }
+      }
+    },
+    "chat_simple_empty_text": {
+      "comment": "Below a heading. In place of the messages of a chat in the Simple view, which hides most of what the Fonso did. Full is the name of the other view, which shows everything. name: the Fonso’s, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch to Full to see everything %(name)@ did."
+          }
+        }
+      }
+    },
+    "chat_start_failed": {
+      "comment": "Title of a card in an empty chat with a new Fonso; the reason stands below it. Its: the Fonso’s. A Fonso is one of the person’s AI partners. The computer tried and couldn’t.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its chat didn't start"
+          }
+        }
+      }
+    },
+    "chat_start_permission": {
+      "comment": "Title of a card in an empty chat with a new Fonso; the reason stands below it. Its: the Fonso’s. A Fonso is one of the person’s AI partners. The chat starts once the person has allowed something that it needs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It waits for a permission"
+          }
+        }
+      }
+    },
+    "chat_starting": {
+      "comment": "Title of a card in an empty chat with a new Fonso; the reason stands below it. Its: the Fonso’s. A Fonso is one of the person’s AI partners. It will be ready in a moment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its chat is starting"
+          }
+        }
+      }
+    },
+    "chat_stop": {
+      "comment": "Button that says yes to “Stop the reply?”. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "chat_stop_question": {
+      "comment": "Title of the question that VoiceOver users answer instead of holding the stop button. The reply: what the Fonso is writing or doing now. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop the reply?"
+          }
+        }
+      }
+    },
+    "chat_take_back_failed": {
+      "comment": "Short notice in a chat. The person wanted to change a message that waits to be sent, and the computer still has it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't take the message back. Try again."
+          }
+        }
+      }
+    },
+    "chat_thinking": {
+      "comment": "VoiceOver reads it before what an AI model thought before it answered. A noun: its thoughts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thinking"
+          }
+        }
+      }
+    },
+    "chat_unavailable": {
+      "comment": "Heading in place of a chat’s messages, which couldn’t be read. The reason stands below it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversation unavailable"
+          }
+        }
+      }
+    },
+    "chat_wait_hint": {
+      "comment": "VoiceOver hint on a line that says that the Fonso’s reply is waiting: what a double tap does. The message: what the AI provider said about it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the message about the wait"
+          }
+        }
+      }
+    },
+    "doc_video": {
+      "comment": "Kind of a file in a chat, between middle dots after its name and before its size, such as “Beach · Photo · 2 MB”. A noun. VoiceOver also reads it first for a video in a chat, before its length and its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        }
+      }
+    },
+    "file_audio": {
+      "comment": "Kind of a file in a chat, between middle dots after its name and before its size, such as “Beach · Photo · 2 MB”. A noun. A recording or music.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        }
+      }
+    },
+    "file_photo": {
+      "comment": "Kind of a file in a chat, between middle dots after its name and before its size, such as “Beach · Photo · 2 MB”. A noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo"
+          }
+        }
+      }
+    },
+    "file_unnamed": {
+      "comment": "On the small label of a file in a chat of which neither the name nor the kind nor the size is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        }
+      }
+    },
+    "offer_send_again": {
+      "comment": "Button on the card of a message that wasn’t sent. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send again"
+          }
+        }
+      }
+    },
+    "program_is_broken": {
+      "comment": "On the card of a message that the computer couldn’t take. The program is there but doesn’t start. program: the one that runs the chat, such as Claude Code. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy of %(program)@ on %(computer)@ doesn't work."
+          }
+        }
+      }
+    },
+    "program_is_broken__the_computer": {
+      "comment": "On the card of a message that the computer couldn’t take. The program is there but doesn’t start. program: the one that runs the chat, such as Claude Code. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy of %(program)@ on the computer doesn't work."
+          }
+        }
+      }
+    },
+    "program_is_missing": {
+      "comment": "On the card of a message that the computer couldn’t take. It: the program. program: the one that runs the chat, such as Claude Code. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This chat needs %(program)@, and %(computer)@ doesn't have it."
+          }
+        }
+      }
+    },
+    "program_is_missing__the_computer": {
+      "comment": "On the card of a message that the computer couldn’t take. It: the program. program: the one that runs the chat, such as Claude Code. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This chat needs %(program)@, and the computer doesn't have it."
+          }
+        }
+      }
+    },
+    "program_is_ready": {
+      "comment": "Title. On the card of a message that the computer couldn’t take. The program was missing and is there now. program: the one that runs the chat, such as Claude Code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ is ready"
+          }
+        }
+      }
+    },
+    "program_needs_setup": {
+      "comment": "On the card of a message that the computer couldn’t take. Yours: the copy of the program that the person had installed before CortexKit. program: the one that runs the chat, such as Claude Code. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This chat needs %(program)@, and yours on %(computer)@ isn't set up for CortexKit yet."
+          }
+        }
+      }
+    },
+    "program_needs_setup__the_computer": {
+      "comment": "On the card of a message that the computer couldn’t take. Yours: the copy of the program that the person had installed before CortexKit. program: the one that runs the chat, such as Claude Code. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This chat needs %(program)@, and yours on the computer isn't set up for CortexKit yet."
+          }
+        }
+      }
+    },
+    "program_not_set_up": {
+      "comment": "Title. On the card of a message that the computer couldn’t take. The program is on the computer, but it isn’t connected to CortexKit. program: the one that runs the chat, such as Claude Code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ isn't set up"
+          }
+        }
+      }
+    },
+    "program_show_progress": {
+      "comment": "Button. On the card of a message that the computer couldn’t take. Opens the page that shows how far the installation of the missing program is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show progress"
+          }
+        }
+      }
+    },
+    "share_send": {
+      "comment": "Name of a keyboard shortcut in the list that an iPad shows while the command key is held. A command. Sends the message that stands in the message field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        }
+      }
+    },
+    "thread_empty": {
+      "comment": "Heading in place of the messages of a chat in which nobody has written.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No messages yet"
+          }
+        }
+      }
+    },
+    "try_now": {
+      "comment": "Button on the card of a message that wasn’t sent. The app tries again by itself later; this sends the message at once.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try now"
+          }
+        }
+      }
+    },
+    "writing_message": {
+      "comment": "Grey text in the empty message field of a chat with a Fonso. In English “message” is a verb here: write to. A Fonso is one of the person’s AI partners. name: the Fonso’s, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message %(name)@"
+          }
+        }
+      }
+    },
+    "writing_message__nobody": {
+      "comment": "Grey text in the empty message field of a chat with a Fonso. A noun: here goes your message. Use this form when the Fonso’s name is missing or too long for the field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
+          }
+        }
+      }
+    },
+    "written_quote": {
+      "comment": "In the menu of a message that the person sent in a chat, which opens on a long press. A command. Puts the text as a quotation into the message field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quote"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

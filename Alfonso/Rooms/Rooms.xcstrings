@@ -1,0 +1,3652 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "action_busy": {
+      "comment": "Error after a room action that the computer had no time for; repeating it does not do it twice.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer is busy. This isn't done yet. Try again to continue the same action."
+          }
+        }
+      }
+    },
+    "action_unconfirmed": {
+      "comment": "Error after a room action that got no answer, so it may or may not have happened; repeating it does not do it twice.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The result hasn't been confirmed. Try again to check the same action."
+          }
+        }
+      }
+    },
+    "actions_wait": {
+      "comment": "Beside a turning wheel under the buttons “Leave room” and “Adjourn room” while the computer works.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the computer…"
+          }
+        }
+      }
+    },
+    "adjourn_unconfirmed": {
+      "comment": "After a request that got no answer; to adjourn a room is to end it for everybody. “Adjourn room” is the button below, so use the same words as there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjourning this room isn't confirmed yet. Tap Adjourn room again to check."
+          }
+        }
+      }
+    },
+    "age_days_ago": {
+      "comment": "When a room last had activity; the last part of the line under its name, after a middle dot. N: days, 2 to 6, as one day reads “yesterday”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(n)lld day ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(n)lld days ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "age_h_ago": {
+      "comment": "When a room last had activity; the last part of the line under its name, after a middle dot. Hours: 1 to 23.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)lld h ago"
+          }
+        }
+      }
+    },
+    "age_just_now": {
+      "comment": "When a room last had activity; the last part of the line under its name, after a middle dot.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "just now"
+          }
+        }
+      }
+    },
+    "age_last_week": {
+      "comment": "When a room last had activity: 7 to 13 days ago; the last part of the line under its name, after a middle dot.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "last week"
+          }
+        }
+      }
+    },
+    "age_min_ago": {
+      "comment": "When a room last had activity; the last part of the line under its name, after a middle dot. Minutes: 1 to 59.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lld min ago"
+          }
+        }
+      }
+    },
+    "age_weeks_ago": {
+      "comment": "When a room last had activity; the last part of the line under its name, after a middle dot. Count: weeks, 2 to 4, as one week reads “last week”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld week ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld weeks ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "age_yesterday": {
+      "comment": "When a room last had activity; the last part of the line under its name, after a middle dot, so English writes it small.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yesterday"
+          }
+        }
+      }
+    },
+    "cant_reach": {
+      "comment": "Heading of a note in the list of rooms. Computer: one name such as Studio, or several such as “Studio or Laptop”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't reach %(computer)@"
+          }
+        }
+      }
+    },
+    "cant_reach__the_computer": {
+      "comment": "Heading of a note in the list of rooms. This form is for one computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't reach the computer"
+          }
+        }
+      }
+    },
+    "cat_not_selected": {
+      "comment": "VoiceOver value of a Fonso in the grid: the reader has not picked it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not selected"
+          }
+        }
+      }
+    },
+    "cat_selected": {
+      "comment": "VoiceOver value of a Fonso in the grid: the reader has picked it to be invited.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected"
+          }
+        }
+      }
+    },
+    "computer_number": {
+      "comment": "In place of the name of a computer that has none, where the reader picks which one keeps a new room; number: its place, such as 2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer %(number)lld"
+          }
+        }
+      }
+    },
+    "create_unconfirmed": {
+      "comment": "After creating a room got no answer. “Try again” is the button below and “New room” the title of the page, so use the same words as there. Title: the name the reader gave the room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creating “%(title)@” isn't confirmed yet. Tap Try again in New room to check."
+          }
+        }
+      }
+    },
+    "create_unconfirmed__this_room": {
+      "comment": "After creating a room got no answer, when its name is not known. “Try again” is the button below and “New room” the title of the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creating “this room” isn't confirmed yet. Tap Try again in New room to check."
+          }
+        }
+      }
+    },
+    "day_today": {
+      "comment": "Heading above the messages of this day in a room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
+    "day_yesterday": {
+      "comment": "Heading above the messages of the day before in a room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday"
+          }
+        }
+      }
+    },
+    "desk_search_fonsos": {
+      "comment": "VoiceOver label of the search field above the grid of Fonsos; a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Fonsos"
+          }
+        }
+      }
+    },
+    "fonso_not_known": {
+      "comment": "Error after inviting or removing a Fonso; computer: the name of the computer that was asked, such as Studio. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't know that Fonso."
+          }
+        }
+      }
+    },
+    "fonso_not_known__unnamed_computer": {
+      "comment": "Error after inviting or removing a Fonso. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unnamed computer doesn't know that Fonso."
+          }
+        }
+      }
+    },
+    "fonso_search_clear": {
+      "comment": "VoiceOver label of the X button that empties the search field above the grid of Fonsos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear search"
+          }
+        }
+      }
+    },
+    "fonso_search_icon": {
+      "comment": "VoiceOver label of the magnifying glass beside the search field; the glass is only an image.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "invite_choose_again": {
+      "comment": "Under “Ada couldn’t be added.”: the app saved an old invitation with a name only and does not send it, since the name may belong to somebody else.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another Fonso may have this name by now. Choose the Fonso again."
+          }
+        }
+      }
+    },
+    "invite_not_now": {
+      "comment": "Error after an invitation of a Fonso that lives on another computer. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ can't be invited right now."
+          }
+        }
+      }
+    },
+    "invite_not_registered": {
+      "comment": "Error after an invitation: the computer that keeps the room does not know the Fonso. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ isn't a registered Fonso on this room's computer."
+          }
+        }
+      }
+    },
+    "invite_page_title": {
+      "comment": "Title of the page on which the reader adds Fonsos to a room; a command. Another sentence names this page, so use the same words there. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite Fonsos"
+          }
+        }
+      }
+    },
+    "invite_refused": {
+      "comment": "Error after an invitation that the computer refused. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ can't be added to this room."
+          }
+        }
+      }
+    },
+    "invite_title": {
+      "comment": "Title of the question before a Fonso joins a room. Name: the Fonso, such as Ada; room: its name, such as Release.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add %(name)@ to %(room)@?"
+          }
+        }
+      }
+    },
+    "invite_title__this_room": {
+      "comment": "Title of the question before a Fonso joins a room that has no name. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add %(name)@ to this room?"
+          }
+        }
+      }
+    },
+    "invite_unconfirmed": {
+      "comment": "After an invitation that got no answer. “Try again” is the button beside it and “Invite Fonsos” the title of the page, so use the same words as there. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inviting %(name)@ isn't confirmed yet. Tap Try again in Invite Fonsos to check."
+          }
+        }
+      }
+    },
+    "invite_unconfirmed__this_fonso": {
+      "comment": "After an invitation that got no answer, when the name of the Fonso is not known. “Try again” is the button beside it and “Invite Fonsos” the title of the page. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inviting this Fonso isn't confirmed yet. Tap Try again in Invite Fonsos to check."
+          }
+        }
+      }
+    },
+    "invite_yes": {
+      "comment": "Button that confirms the question; a command. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add %(name)@"
+          }
+        }
+      }
+    },
+    "join_before_members": {
+      "comment": "Error after trying to invite or remove members of a room that the reader is not in; join means become a member.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join this room before changing its members."
+          }
+        }
+      }
+    },
+    "leave_unconfirmed": {
+      "comment": "After a request that got no answer. “Leave room” is the button below, so use the same words as there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaving this room isn't confirmed yet. Tap Leave room again to check."
+          }
+        }
+      }
+    },
+    "list_three": {
+      "comment": "Three names as a list; stands in for the name in lines such as “Ada, Cedar and Birch joined”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(first)@, %(second)@ and %(third)@"
+          }
+        }
+      }
+    },
+    "list_two": {
+      "comment": "Two names as a list, such as “Ada and Cedar”; stands in for the name in lines such as “Ada and Cedar joined”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(first)@ and %(second)@"
+          }
+        }
+      }
+    },
+    "member_add": {
+      "comment": "VoiceOver label of the button that opens the page to invite Fonsos; a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite"
+          }
+        }
+      }
+    },
+    "member_adjourn": {
+      "comment": "Button and title of the question about it: ends the room for everybody; a command. Another sentence names this button, so use the same words there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjourn room"
+          }
+        }
+      }
+    },
+    "member_adjourn_text": {
+      "comment": "Under the question whether to adjourn a room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ends the room for everyone. It can't be undone."
+          }
+        }
+      }
+    },
+    "member_adjourn_title": {
+      "comment": "Title of the question before a room ends for everybody; title: the name of the room, such as Release.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjourn %(title)@?"
+          }
+        }
+      }
+    },
+    "member_adjourn_title__this_room": {
+      "comment": "Title of the question before a room ends for everybody, when the room has no name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjourn this room?"
+          }
+        }
+      }
+    },
+    "member_being_asked": {
+      "comment": "In the list of members of a meeting while a Fonso is asked to come. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inviting %(name)@…"
+          }
+        }
+      }
+    },
+    "member_being_asked_waits": {
+      "comment": "In the list of members of a meeting while a Fonso is asked to come and the request cannot go out yet. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inviting %(name)@ · Waiting for the hub"
+          }
+        }
+      }
+    },
+    "member_being_removed": {
+      "comment": "In place of the name in the list of members while a removal is on its way. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removing %(name)@…"
+          }
+        }
+      }
+    },
+    "member_chair": {
+      "comment": "Under the name of the member who leads the room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chair"
+          }
+        }
+      }
+    },
+    "member_count": {
+      "comment": "Title of the page with the members of a room, and part of the line under its name; count: how many there are.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 member"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld members"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "member_declined": {
+      "comment": "Under the name of a member who said no to the invitation.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declined"
+          }
+        }
+      }
+    },
+    "member_ended_before": {
+      "comment": "Error after a room action that came too late.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This room has already ended."
+          }
+        }
+      }
+    },
+    "member_failed": {
+      "comment": "General error after the reader tried to make a room, leave it, end it, or change its members.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't complete this room action."
+          }
+        }
+      }
+    },
+    "member_has_ended": {
+      "comment": "Confirmation on the page with the members after the reader ended a room for everybody.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The room has ended."
+          }
+        }
+      }
+    },
+    "member_invited": {
+      "comment": "Under the name of a member who has not answered the invitation yet; a state, not what somebody did.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invited"
+          }
+        }
+      }
+    },
+    "member_is_in": {
+      "comment": "Line above the list of members after an invitation. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is already a member."
+          }
+        }
+      }
+    },
+    "member_is_out": {
+      "comment": "Line above the list of members after the reader removed somebody who was already gone. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ isn't in this room anymore."
+          }
+        }
+      }
+    },
+    "member_is_out__the_fonso": {
+      "comment": "Line above the list of members after the reader removed somebody who was already gone. This form is for a Fonso whose name is not known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso isn't in this room anymore."
+          }
+        }
+      }
+    },
+    "member_leave": {
+      "comment": "Button and title of the question about it: the reader stops being a member of the room; a command. Another sentence names this button, so use the same words there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave room"
+          }
+        }
+      }
+    },
+    "member_leave_failed": {
+      "comment": "Heading of a message in a room after the reader tried to leave it; the reason follows below.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't leave the room."
+          }
+        }
+      }
+    },
+    "member_leave_text": {
+      "comment": "Under the question whether to leave a room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You stop taking part in this room. Its conversation stays available to read."
+          }
+        }
+      }
+    },
+    "member_leave_title": {
+      "comment": "Title of the question before the reader leaves a room; title: the name of the room, such as Release.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave %(title)@?"
+          }
+        }
+      }
+    },
+    "member_leave_title__this_room": {
+      "comment": "Title of the question before the reader leaves a room that has no name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave this room?"
+          }
+        }
+      }
+    },
+    "member_needs_shared": {
+      "comment": "Error after an invitation; a shared room is one that several computers keep.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can only invite Fonsos from other computers to a shared room."
+          }
+        }
+      }
+    },
+    "member_no_repair": {
+      "comment": "Line in a room after the reader tapped “Repair” and the computer found nothing wrong.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This room doesn't need a repair."
+          }
+        }
+      }
+    },
+    "member_not_added": {
+      "comment": "Error after an invitation; the reason can follow below. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ couldn't be added."
+          }
+        }
+      }
+    },
+    "member_not_added__the_fonso": {
+      "comment": "Error after an invitation, when the name of the Fonso is not known; the reason follows below.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso couldn't be added."
+          }
+        }
+      }
+    },
+    "member_not_removed": {
+      "comment": "Error above the list of members; the reason can follow on the next line. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ couldn't be removed."
+          }
+        }
+      }
+    },
+    "member_not_removed__the_fonso": {
+      "comment": "Error above the list of members; the reason can follow on the next line. This form is for a Fonso whose name is not known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso couldn't be removed."
+          }
+        }
+      }
+    },
+    "member_on_the_way": {
+      "comment": "In the list of members of a channel while a Fonso joins. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adding %(name)@…"
+          }
+        }
+      }
+    },
+    "member_on_the_way_waits": {
+      "comment": "In the list of members of a channel while a Fonso joins and the request cannot go out yet. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adding %(name)@ · Waiting for the hub"
+          }
+        }
+      }
+    },
+    "member_remove": {
+      "comment": "Button on the card of a member of the room, and what VoiceOver offers there: takes the Fonso out of the room. Another sentence names this button, so use the same word there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "member_remove_refused": {
+      "comment": "Error above the list of members: the computer does not allow it. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ can't be removed from this room."
+          }
+        }
+      }
+    },
+    "member_remove_refused__the_fonso": {
+      "comment": "Error above the list of members: the computer does not allow it. This form is for a Fonso whose name is not known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso can't be removed from this room."
+          }
+        }
+      }
+    },
+    "member_remove_text": {
+      "comment": "Under the question whether to remove a member. Name: the Fonso, such as Ada. Its next wake is the next time the Fonso is woken to work; it is then told that it is no longer a member.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ stops hearing this room. Its next wake tells it it was removed."
+          }
+        }
+      }
+    },
+    "member_remove_text__it": {
+      "comment": "Under the question whether to remove a member whose name is not known; it is the Fonso. Its next wake is the next time the Fonso is woken to work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It stops hearing this room. Its next wake tells it it was removed."
+          }
+        }
+      }
+    },
+    "member_remove_title": {
+      "comment": "Title of the question before a member is taken out of a room. Name: the Fonso, such as Ada; room: its name, such as Release.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %(name)@ from %(room)@?"
+          }
+        }
+      }
+    },
+    "member_remove_title__this_room": {
+      "comment": "Title of the question before a member is taken out of a room that has no name. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %(name)@ from this room?"
+          }
+        }
+      }
+    },
+    "member_remove_yes": {
+      "comment": "Button that confirms the question; a command. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %(name)@"
+          }
+        }
+      }
+    },
+    "member_repair": {
+      "comment": "Button beside the message that a room stopped syncing, and the button that confirms the question about it; a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repair"
+          }
+        }
+      }
+    },
+    "member_repair_runs": {
+      "comment": "Line in a room after the reader tapped “Repair” a second time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A repair is already running."
+          }
+        }
+      }
+    },
+    "member_repair_text": {
+      "comment": "Under the question whether to repair a room that stopped syncing between computers. Both places take the same name of the computer, such as Studio; it is that computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ chooses how. It can keep the room on %(computer_there)@ only, for good, or copy the room again."
+          }
+        }
+      }
+    },
+    "member_repair_text__the_computer": {
+      "comment": "Under the question whether to repair a room that stopped syncing between computers. This form is for a computer without a name; both times it is the same one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer chooses how. It can keep the room on the computer only, for good, or copy the room again."
+          }
+        }
+      }
+    },
+    "member_repair_title": {
+      "comment": "Title of the question before a room that stopped syncing is repaired.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repair this room?"
+          }
+        }
+      }
+    },
+    "member_repaired": {
+      "comment": "Result after repairing a room that stopped syncing: other computers no longer have it. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repaired. This room now lives only on %(computer)@."
+          }
+        }
+      }
+    },
+    "member_repaired__the_computer": {
+      "comment": "Result after repairing a room that stopped syncing: other computers no longer have it. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repaired. This room now lives only on the computer."
+          }
+        }
+      }
+    },
+    "member_repairing": {
+      "comment": "Line in a room that stopped syncing, after the reader tapped “Repair”. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repairing. %(computer)@ is copying the room again."
+          }
+        }
+      }
+    },
+    "member_repairing__the_computer": {
+      "comment": "Line in a room that stopped syncing, after the reader tapped “Repair”. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repairing. The computer is copying the room again."
+          }
+        }
+      }
+    },
+    "member_was_added": {
+      "comment": "Line above the list of members: a Fonso is now in the channel. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ was added."
+          }
+        }
+      }
+    },
+    "member_was_invited": {
+      "comment": "Line above the list of members: a Fonso was asked to come to a meeting. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ was invited."
+          }
+        }
+      }
+    },
+    "member_was_removed": {
+      "comment": "Line above the list of members after the reader took a Fonso out of the room. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ was removed."
+          }
+        }
+      }
+    },
+    "member_was_removed__the_fonso": {
+      "comment": "Line above the list of members after the reader took a Fonso out of the room. This form is for a Fonso whose name is not known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso was removed."
+          }
+        }
+      }
+    },
+    "member_you_left": {
+      "comment": "Confirmation on the page with the members after the reader left.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You left the room."
+          }
+        }
+      }
+    },
+    "members_all_in": {
+      "comment": "In place of the grid of Fonsos to invite when all of them are members.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everybody is in this room already."
+          }
+        }
+      }
+    },
+    "members_caption_actions": {
+      "comment": "Small heading above the buttons “Leave room” and “Adjourn room”. English writes these headings in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ROOM ACTIONS"
+          }
+        }
+      }
+    },
+    "members_none": {
+      "comment": "Heading on the page with the members of a room before the app has read them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No members yet"
+          }
+        }
+      }
+    },
+    "members_none_explained": {
+      "comment": "Under the heading “No members yet”; read means that the app has fetched the room from the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This room's members show here once it has been read."
+          }
+        }
+      }
+    },
+    "mentions_count": {
+      "comment": "VoiceOver reads this for the badge of a room in the list; count: messages that name the reader and that they have not read. Also read when it is 1.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld mentions"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld mentions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "new_room": {
+      "comment": "Title of the page where the reader creates a shared conversation, called a room, for several Fonsos. Another sentence names this page, so use the same words there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New room"
+          }
+        }
+      }
+    },
+    "new_room_caption_computer": {
+      "comment": "Small heading above the names of the paired computers; the picked one keeps the new room. English writes these headings in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "COMPUTER"
+          }
+        }
+      }
+    },
+    "new_room_caption_invite": {
+      "comment": "Small heading above the grid in which the reader picks who to invite to a new room; a command. Fonso is the app's name for an AI agent. English writes these headings in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "INVITE FONSOS"
+          }
+        }
+      }
+    },
+    "new_room_caption_joining": {
+      "comment": "Small heading above the choice between “Invite only” and “Open”. English writes these headings in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WHO CAN JOIN"
+          }
+        }
+      }
+    },
+    "new_room_caption_title": {
+      "comment": "Small heading above the field for the name of a new room. English writes these headings in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TITLE"
+          }
+        }
+      }
+    },
+    "new_room_create": {
+      "comment": "Button at the bottom of the page for a new room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create room"
+          }
+        }
+      }
+    },
+    "new_room_invited": {
+      "comment": "Choice under “WHO CAN JOIN”: only those who were invited may enter the room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite only"
+          }
+        }
+      }
+    },
+    "new_room_invited_says": {
+      "comment": "Line under the choice “Invite only” for a new room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only invited members can join."
+          }
+        }
+      }
+    },
+    "new_room_no_fonsos": {
+      "comment": "In place of the grid of Fonsos when the app knows none. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonsos to invite."
+          }
+        }
+      }
+    },
+    "new_room_no_match": {
+      "comment": "In place of the grid of Fonsos when the search finds none. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching Fonsos."
+          }
+        }
+      }
+    },
+    "new_room_not_ready": {
+      "comment": "Error after creating a room; a shared room is one that several computers keep. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared rooms aren't ready on %(computer)@ yet. Try again in a moment."
+          }
+        }
+      }
+    },
+    "new_room_not_ready__unnamed_computer": {
+      "comment": "Error after creating a room; a shared room is one that several computers keep. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared rooms aren't ready on Unnamed computer yet. Try again in a moment."
+          }
+        }
+      }
+    },
+    "new_room_open": {
+      "comment": "Choice under “WHO CAN JOIN”: the room is open to all. A state of the room, not the command to open something.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "new_room_open_explained": {
+      "comment": "Line under the choice “Open” for a new room. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any of your Fonsos can join."
+          }
+        }
+      }
+    },
+    "new_room_search": {
+      "comment": "Hint inside the empty search field above the grid of Fonsos. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso name"
+          }
+        }
+      }
+    },
+    "new_room_selected_count": {
+      "comment": "Beside the heading “INVITE FONSOS”; count: how many Fonsos the reader has picked, such as 3. Can be 0.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld selected"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld selected"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "new_room_title_empty": {
+      "comment": "Error under the empty title field of a new room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give the room a title."
+          }
+        }
+      }
+    },
+    "new_room_title_field": {
+      "comment": "VoiceOver label of the text field for the name of a new room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room title"
+          }
+        }
+      }
+    },
+    "new_room_title_hint": {
+      "comment": "Hint inside the empty field for the title of a new room; it asks for the topic.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What brings everyone together?"
+          }
+        }
+      }
+    },
+    "new_room_title_long": {
+      "comment": "Error under the title field of a new room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the title to 120 characters or fewer."
+          }
+        }
+      }
+    },
+    "only_own_fonsos": {
+      "comment": "Error after trying to invite somebody who is not one of the reader's Fonsos. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only your own Fonsos can be invited."
+          }
+        }
+      }
+    },
+    "post_copy": {
+      "comment": "Button on the card about a message that was not sent: copies its text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
+    "post_delete": {
+      "comment": "Button on the card about a message that was not sent: throws it away.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "post_dropped": {
+      "comment": "Title of the card about a message in a room that is not confirmed yet: the connection broke while it was sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection dropped"
+          }
+        }
+      }
+    },
+    "post_dropped_room": {
+      "comment": "Under the title “Connection dropped”; post means the reader's message in a room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection dropped while this post was sending. Your phone keeps trying, and the post won't appear twice."
+          }
+        }
+      }
+    },
+    "post_edit": {
+      "comment": "Button on the card about a message that was refused: puts its text back into the text field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "post_fold": {
+      "comment": "Button under a long message in a room: shows only its beginning again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show less"
+          }
+        }
+      }
+    },
+    "post_hub": {
+      "comment": "Small line under a message, a new room or a request that cannot go out yet. A shared room is one that several computers keep, and the hub is the service that passes its messages between them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the hub"
+          }
+        }
+      }
+    },
+    "post_menu_agree": {
+      "comment": "In the menu of a message in a room, and what VoiceOver offers there: answers it with a sign that says yes; a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agree"
+          }
+        }
+      }
+    },
+    "post_menu_copy": {
+      "comment": "In the menu of a message in a room, and what VoiceOver offers there: copies its text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
+    "post_sending": {
+      "comment": "Small line under a message in a room while it is sent, and on the page with the members while the reader's request to leave is sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending…"
+          }
+        }
+      }
+    },
+    "post_unfold": {
+      "comment": "Button under a long message in a room of which only the beginning shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show more"
+          }
+        }
+      }
+    },
+    "reaction_abstained": {
+      "comment": "Somebody answered a message in a room with a signal instead of words: takes no side. A line of the room, or what VoiceOver reads for the small sign under the message. A note of theirs can follow after a colon. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ abstained"
+          }
+        }
+      }
+    },
+    "reaction_acknowledged": {
+      "comment": "Somebody answered a message in a room with a signal instead of words: has read it and says so. A line of the room, or what VoiceOver reads for the small sign under the message. A note of theirs can follow after a colon. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ acknowledged"
+          }
+        }
+      }
+    },
+    "reaction_agreed": {
+      "comment": "Somebody answered a message in a room with a signal instead of words: says yes to it. A line of the room, or what VoiceOver reads for the small sign under the message. A note of theirs can follow after a colon. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ agreed"
+          }
+        }
+      }
+    },
+    "reaction_disagreed": {
+      "comment": "Somebody answered a message in a room with a signal instead of words: says no to it. A line of the room, or what VoiceOver reads for the small sign under the message. A note of theirs can follow after a colon. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ disagreed"
+          }
+        }
+      }
+    },
+    "reaction_you_abstained": {
+      "comment": "The reader answered a message in a room with a signal instead of words: takes no side. A line of the room, or what VoiceOver reads for the small sign under the message. A note can follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You abstained"
+          }
+        }
+      }
+    },
+    "reaction_you_acknowledged": {
+      "comment": "The reader answered a message in a room with a signal instead of words: has read it and says so. A line of the room, or what VoiceOver reads for the small sign under the message. A note can follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You acknowledged"
+          }
+        }
+      }
+    },
+    "reaction_you_agreed": {
+      "comment": "The reader answered a message in a room with a signal instead of words: says yes to it. A line of the room, or what VoiceOver reads for the small sign under the message. A note can follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You agreed"
+          }
+        }
+      }
+    },
+    "reaction_you_disagreed": {
+      "comment": "The reader answered a message in a room with a signal instead of words: says no to it. A line of the room, or what VoiceOver reads for the small sign under the message. A note can follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You disagreed"
+          }
+        }
+      }
+    },
+    "refusal_not_cleared": {
+      "comment": "Error after the reader tried to put away a message that was refused; the reason follows as another sentence.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't be removed."
+          }
+        }
+      }
+    },
+    "remove_unconfirmed": {
+      "comment": "After a request that got no answer. “Remove” is the button beside the member, so use the same word as there. Name: the Fonso, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removing %(name)@ isn't confirmed yet. Tap Remove again to check."
+          }
+        }
+      }
+    },
+    "remove_unconfirmed__this_fonso": {
+      "comment": "After a request that got no answer, when the name of the Fonso is not known. “Remove” is the button beside the member. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removing this Fonso isn't confirmed yet. Tap Remove again to check."
+          }
+        }
+      }
+    },
+    "reply_to_post": {
+      "comment": "VoiceOver label of the quoted message above an answer in a room: says whose message is answered; reply is a noun. Name: its writer, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply to %(name)@"
+          }
+        }
+      }
+    },
+    "reply_to_readers_post": {
+      "comment": "VoiceOver label of the quoted message above an answer in a room: the reader's own message is answered; reply is a noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply to You"
+          }
+        }
+      }
+    },
+    "retry_not_matched": {
+      "comment": "Error after the reader tried again and the computer had another request under the same number; retry is a noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't match this retry to the original action."
+          }
+        }
+      }
+    },
+    "room_accepted": {
+      "comment": "Line between the messages of a room: somebody said yes to the invitation to come. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ accepted"
+          }
+        }
+      }
+    },
+    "room_accepted__someone": {
+      "comment": "Line between the messages of a room: somebody said yes to the invitation to come. It is not known who.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone accepted"
+          }
+        }
+      }
+    },
+    "room_action_unavailable": {
+      "comment": "Error after the computer refused to change a room, for example to invite somebody.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This action isn't available in this room."
+          }
+        }
+      }
+    },
+    "room_adjourned_by": {
+      "comment": "Line at the end of a room: somebody ended it for everybody. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ adjourned the room"
+          }
+        }
+      }
+    },
+    "room_agree_not_member": {
+      "comment": "Error after the reader tapped Agree on a message in a room and the computer refused it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You aren't a member of this room, so your agreement wasn't recorded."
+          }
+        }
+      }
+    },
+    "room_and_others": {
+      "comment": "A shortened list of names, for lines such as “Ada, Cedar and 6 others joined”; list: the first two names with a comma between them; count: how many more there are.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(list)@ and %(count)lld other"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(list)@ and %(count)lld others"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "room_answers_earlier": {
+      "comment": "Above a message in a room that answers another one, which is not on the phone; reply is a noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply to an earlier post"
+          }
+        }
+      }
+    },
+    "room_answers_gone": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: it is the reader's answer to another message, called a post.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The post it replies to is gone."
+          }
+        }
+      }
+    },
+    "room_author": {
+      "comment": "In place of the name of a writer for a line that comes from the room itself and not from a member.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room"
+          }
+        }
+      }
+    },
+    "room_author_unnamed": {
+      "comment": "In place of the name of a member of a room when nothing about it is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Member"
+          }
+        }
+      }
+    },
+    "room_began": {
+      "comment": "Line between the messages of a meeting: it has begun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The meeting started"
+          }
+        }
+      }
+    },
+    "room_cancelled": {
+      "comment": "Line at the end of a meeting that never began; the reason is not known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The meeting was cancelled"
+          }
+        }
+      }
+    },
+    "room_cancelled_quorum": {
+      "comment": "Line at the end of a meeting that never began.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The meeting was cancelled: not enough members came"
+          }
+        }
+      }
+    },
+    "room_cant_agree": {
+      "comment": "Error after the reader tapped Agree on a message in a room that takes no answers from them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can't agree in this room."
+          }
+        }
+      }
+    },
+    "room_cant_post": {
+      "comment": "Shown in place of the text field: this room takes no messages from the reader, for example because it has ended.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can't post in this room."
+          }
+        }
+      }
+    },
+    "room_channel": {
+      "comment": "Kind of a room, at the start of the line under its name: a lasting conversation, unlike a meeting. Middle dots separate it from the rest of the line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channel"
+          }
+        }
+      }
+    },
+    "room_creating": {
+      "comment": "Under the name of a new room in the list, and on the button “Create room”, while the room is created.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creating…"
+          }
+        }
+      }
+    },
+    "room_creating_ok": {
+      "comment": "Button that closes the message that a room is still being created.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "room_creating_slow": {
+      "comment": "Above the page of a new room that is not ready after a while.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The room is still being created. Try again in a moment."
+          }
+        }
+      }
+    },
+    "room_creating_title": {
+      "comment": "Title of a message after tapping a room in the list that is still being created, and a line above its empty page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creating the room…"
+          }
+        }
+      }
+    },
+    "room_declined": {
+      "comment": "Line between the messages of a room: somebody said no to the invitation to come. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ declined"
+          }
+        }
+      }
+    },
+    "room_declined__someone": {
+      "comment": "Line between the messages of a room: somebody said no to the invitation to come. It is not known who.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone declined"
+          }
+        }
+      }
+    },
+    "room_earlier": {
+      "comment": "Button above the messages of a room: fetches older ones.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show earlier posts"
+          }
+        }
+      }
+    },
+    "room_empty": {
+      "comment": "Heading in place of the messages of a room that has none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No activity yet"
+          }
+        }
+      }
+    },
+    "room_empty_text": {
+      "comment": "Under the heading “No activity yet”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nobody has posted in this room yet."
+          }
+        }
+      }
+    },
+    "room_exists": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: they tried again to create a room and the first try had other settings; it means the room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It already exists with different settings."
+          }
+        }
+      }
+    },
+    "room_floor_moved": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: in a meeting, to have the floor means to have the right to speak, and another member got it before.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The floor moved to someone else first."
+          }
+        }
+      }
+    },
+    "room_gave_floor": {
+      "comment": "Line between the messages of a room: somebody let another member speak next in a meeting, and it is not known who. To have the floor means to have the right to speak. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ gave the floor"
+          }
+        }
+      }
+    },
+    "room_gave_floor__someone": {
+      "comment": "Line between the messages of a room: somebody let another member speak next in a meeting, and it is not known who. To have the floor means to have the right to speak. It is not known who.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone gave the floor"
+          }
+        }
+      }
+    },
+    "room_gave_floor_to": {
+      "comment": "Line between the messages of a meeting: who let whom speak next; to have the floor means to have the right to speak. Both are one name or a list of names, such as “Ada and Cedar”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ gave the floor to %(whom)@"
+          }
+        }
+      }
+    },
+    "room_gave_floor_to__someone": {
+      "comment": "Line between the messages of a meeting: whom may speak next, and it is not known who let them. Whom: one name or a list of names, such as “Ada and Cedar”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone gave the floor to %(whom)@"
+          }
+        }
+      }
+    },
+    "room_gave_floor_to_reader": {
+      "comment": "Line between the messages of a meeting: the reader may speak next. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ gave the floor to you"
+          }
+        }
+      }
+    },
+    "room_gave_floor_to_reader__someone": {
+      "comment": "Line between the messages of a meeting: the reader may speak next, and it is not known who let them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone gave the floor to you"
+          }
+        }
+      }
+    },
+    "room_gave_up_floor": {
+      "comment": "Line between the messages of a room: somebody who had the right to speak in a meeting gave it back. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ gave up the floor"
+          }
+        }
+      }
+    },
+    "room_gave_up_floor__someone": {
+      "comment": "Line between the messages of a room: somebody who had the right to speak in a meeting gave it back. It is not known who.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone gave up the floor"
+          }
+        }
+      }
+    },
+    "room_gone": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: it was not found. Also shown in place of its messages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The room no longer exists."
+          }
+        }
+      }
+    },
+    "room_hide_ended": {
+      "comment": "VoiceOver label of the heading “ENDED” while the rooms below it show; tapping it folds them away.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide ended rooms"
+          }
+        }
+      }
+    },
+    "room_hub_away": {
+      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. It: the computer. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ can't reach the hub. Shared rooms wait until it can."
+          }
+        }
+      }
+    },
+    "room_hub_away__the_computer": {
+      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. It: the computer. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer can't reach the hub. Shared rooms wait until it can."
+          }
+        }
+      }
+    },
+    "room_hub_moving": {
+      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. It: the move.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The hub is moving to another computer. Shared rooms wait until it's done."
+          }
+        }
+      }
+    },
+    "room_hub_none": {
+      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. One: a hub. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ has no hub set up yet. Shared rooms wait for one."
+          }
+        }
+      }
+    },
+    "room_hub_none__the_computer": {
+      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. One: a hub. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer has no hub set up yet. Shared rooms wait for one."
+          }
+        }
+      }
+    },
+    "room_hub_waits": {
+      "comment": "Line above the list of rooms or in a room, when it is not known what is wrong with the hub. A shared room is one that several computers keep, and the hub is the service that passes its messages between them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared rooms are waiting for the hub."
+          }
+        }
+      }
+    },
+    "room_invited": {
+      "comment": "Line between the messages of a room. Who and whom: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ invited %(whom)@"
+          }
+        }
+      }
+    },
+    "room_invited__someone": {
+      "comment": "Line between the messages of a room; it is not known who invited. Whom: one name or a list of names, such as “Ada and Cedar”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone invited %(whom)@"
+          }
+        }
+      }
+    },
+    "room_invited_members": {
+      "comment": "Line between the messages of a room: somebody asked others to come, and the names of those are not known. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ invited members"
+          }
+        }
+      }
+    },
+    "room_invited_members__someone": {
+      "comment": "Line between the messages of a room: somebody asked others to come, and the names of those are not known. It is not known who.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone invited members"
+          }
+        }
+      }
+    },
+    "room_invited_reader": {
+      "comment": "Line between the messages of a room. You is the reader. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ invited you"
+          }
+        }
+      }
+    },
+    "room_invited_reader__someone": {
+      "comment": "Line between the messages of a room; it is not known who invited the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone invited you"
+          }
+        }
+      }
+    },
+    "room_joined": {
+      "comment": "Line between the messages of a room: somebody came into the room. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ joined"
+          }
+        }
+      }
+    },
+    "room_joined__someone": {
+      "comment": "Line between the messages of a room: somebody came into the room. It is not known who.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone joined"
+          }
+        }
+      }
+    },
+    "room_left": {
+      "comment": "Line between the messages of a room: somebody went out of the room for good. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ left"
+          }
+        }
+      }
+    },
+    "room_left__someone": {
+      "comment": "Line between the messages of a room: somebody went out of the room for good. It is not known who.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone left"
+          }
+        }
+      }
+    },
+    "room_meeting": {
+      "comment": "Kind of a room, at the start of the line under its name: a talk that begins and ends, unlike a channel. Middle dots separate it from the rest of the line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meeting"
+          }
+        }
+      }
+    },
+    "room_members": {
+      "comment": "VoiceOver label of the button at the top of a room that opens the page with its members.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Members"
+          }
+        }
+      }
+    },
+    "room_name_unknown": {
+      "comment": "In place of the name of a room until it is known: title of its page and large heading above its messages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room"
+          }
+        }
+      }
+    },
+    "room_needs_members": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: the meeting needs them, so they cannot leave it; that means their leaving.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That would leave the meeting unable to continue."
+          }
+        }
+      }
+    },
+    "room_no_right": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: here means in this room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You don't have permission to do that here."
+          }
+        }
+      }
+    },
+    "room_none": {
+      "comment": "Heading in place of the list of rooms when there are none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No rooms yet"
+          }
+        }
+      }
+    },
+    "room_none_text": {
+      "comment": "Under the heading “No rooms yet”; it: the channel or the meeting. Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When a Fonso opens a channel or calls a meeting, it shows up here."
+          }
+        }
+      }
+    },
+    "room_not_accepted": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: the reason is not known. Computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't accept it."
+          }
+        }
+      }
+    },
+    "room_not_accepted__the_computer": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: the reason is not known, and the computer has no name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer didn't accept it."
+          }
+        }
+      }
+    },
+    "room_not_created": {
+      "comment": "Under the name of a new room in the list that was refused; the reason follows below.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't be created"
+          }
+        }
+      }
+    },
+    "room_not_now": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: the room is in a state that does not allow it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The room can't take that right now."
+          }
+        }
+      }
+    },
+    "room_not_syncing": {
+      "comment": "Under a room in the list: it no longer gets messages from the other computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not syncing with your other computers"
+          }
+        }
+      }
+    },
+    "room_page_close": {
+      "comment": "VoiceOver label of the X button that closes the page for a new room or the page with the members; a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "room_post_dropped": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: the message was thrown away while the room was repaired; it means that message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropped when the room was repaired. Send it again if you still want it."
+          }
+        }
+      }
+    },
+    "room_post_not_member": {
+      "comment": "Error above the text field of a room after the computer refused a message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You aren't a member of this room, so your message wasn't sent."
+          }
+        }
+      }
+    },
+    "room_post_not_saved": {
+      "comment": "Error above the text field of a room; the message was not sent either. Post means the reader's message in a room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save this post on the phone. Try again."
+          }
+        }
+      }
+    },
+    "room_posts_refused": {
+      "comment": "Shown in place of the text field of a room: the computer lets this phone read rooms, but not write in them. A post is a message in a room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer does not accept room posts from this device."
+          }
+        }
+      }
+    },
+    "room_refusal_dismiss": {
+      "comment": "Button on a message about a request that was refused: puts the message away.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss"
+          }
+        }
+      }
+    },
+    "room_removed": {
+      "comment": "Line between the messages of a room: the reader took members out of it. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You removed %(who)@"
+          }
+        }
+      }
+    },
+    "room_removed__someone": {
+      "comment": "Line between the messages of a room: the reader took a member out of it, and the name is not known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You removed Someone"
+          }
+        }
+      }
+    },
+    "room_replied": {
+      "comment": "Line between the messages of a room: somebody answered the invitation to come; whether with yes or no is not known. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ replied to the invitation"
+          }
+        }
+      }
+    },
+    "room_replied__someone": {
+      "comment": "Line between the messages of a room: somebody answered the invitation to come; whether with yes or no is not known. It is not known who.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone replied to the invitation"
+          }
+        }
+      }
+    },
+    "room_seat_failed": {
+      "comment": "Line between the messages of a room: an invited Fonso could not come in, for a technical reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A member couldn't join"
+          }
+        }
+      }
+    },
+    "room_show_ended": {
+      "comment": "VoiceOver label of the heading “ENDED” while the rooms below it are folded away; tapping it shows them. Also read when count is 1.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Show %(count)lld ended rooms"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Show %(count)lld ended rooms"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "room_signals_refused": {
+      "comment": "Error after the reader tapped Agree on a message in a room: the computer lets this phone read rooms, but not answer with a signal such as Agree.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer does not accept room signals from this device."
+          }
+        }
+      }
+    },
+    "room_starting": {
+      "comment": "Line between the messages of a meeting: members are being called, and it has not begun yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The meeting is starting"
+          }
+        }
+      }
+    },
+    "room_stopped_syncing": {
+      "comment": "Above the text field of a room, with the button “Repair” beside it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This room stopped syncing with your other computers."
+          }
+        }
+      }
+    },
+    "room_to_newest": {
+      "comment": "VoiceOver label of the round arrow button above the text field: goes to the newest message in the room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jump to newest post"
+          }
+        }
+      }
+    },
+    "room_too_fast": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: too many messages in a short time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You posted too fast. Wait a moment, then send it again."
+          }
+        }
+      }
+    },
+    "room_transcript_failed": {
+      "comment": "Heading in place of the messages of a room that could not be fetched; the transcript is all of its messages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcript unavailable"
+          }
+        }
+      }
+    },
+    "room_transcript_failed_explained": {
+      "comment": "Under the heading “Transcript unavailable”; it: the page of the room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This room could not be read just now. It will fill in when the connection recovers."
+          }
+        }
+      }
+    },
+    "room_try_shortly": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: too much is going on at the moment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again shortly."
+          }
+        }
+      }
+    },
+    "room_untitled": {
+      "comment": "In place of the name of a room that has none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untitled room"
+          }
+        }
+      }
+    },
+    "room_urgent": {
+      "comment": "Beside a switch above the text field, and its VoiceOver label: whether the message wakes the Fonsos it names at once.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urgent"
+          }
+        }
+      }
+    },
+    "room_was_adjourned": {
+      "comment": "Line at the end of a room: it was ended for everybody, and it is not known by whom.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The room was adjourned"
+          }
+        }
+      }
+    },
+    "room_wrong_kind": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: a channel and a meeting allow different things.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That doesn't match this kind of room."
+          }
+        }
+      }
+    },
+    "room_you_accepted": {
+      "comment": "Line between the messages of a room: somebody said yes to the invitation to come. You is the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You accepted"
+          }
+        }
+      }
+    },
+    "room_you_adjourned": {
+      "comment": "Line at the end of a room: the reader ended it for everybody.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You adjourned the room"
+          }
+        }
+      }
+    },
+    "room_you_declined": {
+      "comment": "Line between the messages of a room: somebody said no to the invitation to come. You is the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You declined"
+          }
+        }
+      }
+    },
+    "room_you_gave_floor": {
+      "comment": "Line between the messages of a room: somebody let another member speak next in a meeting, and it is not known who. To have the floor means to have the right to speak. You is the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You gave the floor"
+          }
+        }
+      }
+    },
+    "room_you_gave_floor_to": {
+      "comment": "Line between the messages of a meeting: the reader let whom speak next. Whom: one name or a list of names, such as “Ada and Cedar”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You gave the floor to %(whom)@"
+          }
+        }
+      }
+    },
+    "room_you_gave_up_floor": {
+      "comment": "Line between the messages of a room: somebody who had the right to speak in a meeting gave it back. You is the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You gave up the floor"
+          }
+        }
+      }
+    },
+    "room_you_invited": {
+      "comment": "Line between the messages of a room. You is the reader. Whom: one name or a list of names, such as “Ada and Cedar”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You invited %(whom)@"
+          }
+        }
+      }
+    },
+    "room_you_invited_members": {
+      "comment": "Line between the messages of a room: somebody asked others to come, and the names of those are not known. You is the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You invited members"
+          }
+        }
+      }
+    },
+    "room_you_joined": {
+      "comment": "Line between the messages of a room: somebody came into the room. You is the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You joined"
+          }
+        }
+      }
+    },
+    "room_you_left": {
+      "comment": "Line between the messages of a room: somebody went out of the room for good. You is the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You left"
+          }
+        }
+      }
+    },
+    "room_you_replied": {
+      "comment": "Line between the messages of a room: somebody answered the invitation to come; whether with yes or no is not known. You is the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You replied to the invitation"
+          }
+        }
+      }
+    },
+    "rooms_caption_channels": {
+      "comment": "Small heading in the list of rooms, followed by a middle dot and how many there are; a channel is a lasting conversation. English writes these headings in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CHANNELS"
+          }
+        }
+      }
+    },
+    "rooms_caption_ended": {
+      "comment": "Small heading in the list of rooms above those that are over, followed by a middle dot and how many there are. English writes these headings in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENDED"
+          }
+        }
+      }
+    },
+    "rooms_caption_meetings": {
+      "comment": "Small heading in the list of rooms, followed by a middle dot and how many there are; a meeting begins and ends. English writes these headings in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MEETINGS"
+          }
+        }
+      }
+    },
+    "rooms_come_later": {
+      "comment": "In place of the list of rooms, under a heading that says that the computer or the computers have not confirmed this app yet; has: has confirmed it. Count: the computers, not printed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your rooms show here as soon as %#@count@."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "it has"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "they have"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rooms_failed": {
+      "comment": "Heading in place of the list of rooms when it could not be fetched.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rooms unavailable"
+          }
+        }
+      }
+    },
+    "rooms_failed_explained": {
+      "comment": "Under the heading “Rooms unavailable”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your rooms could not be read just now. They will fill in when the connection recovers."
+          }
+        }
+      }
+    },
+    "rooms_last_seen": {
+      "comment": "In the list of rooms, under “Can’t reach Studio” or “Studio hasn’t confirmed this app yet”; its: of the one computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its rooms show as they were last seen."
+          }
+        }
+      }
+    },
+    "rooms_last_seen_several": {
+      "comment": "In the list of rooms, under “Can’t reach Studio or Laptop”; their: of the computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Their rooms show as they were last seen."
+          }
+        }
+      }
+    },
+    "rooms_none_live": {
+      "comment": "In the list of rooms when all of them have ended; live means not ended.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No live rooms."
+          }
+        }
+      }
+    },
+    "share_delete": {
+      "comment": "Button on the card about a share: throws the text away.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "share_edit": {
+      "comment": "Button on the card about a share: puts its text into the text field so that the reader can change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "share_unknown": {
+      "comment": "Title of a card in a room about text that the reader sent there with the share sheet of the iPhone; share is a noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A share may already be posted"
+          }
+        }
+      }
+    },
+    "share_unknown_explained": {
+      "comment": "Under the title “A share may already be posted”; it: the shared text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The share sheet couldn't confirm it reached the room. Check the room before posting it again."
+          }
+        }
+      }
+    },
+    "shares_more": {
+      "comment": "Beside the title of the card about a share: how many more shares wait for the same decision.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+%(count)lld more"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+%(count)lld more"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "stop_not_in_room": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: they are not a member any more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're no longer in this room."
+          }
+        }
+      }
+    },
+    "stop_room_closed": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: it has ended.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The room has closed."
+          }
+        }
+      }
+    },
+    "stop_title": {
+      "comment": "Title of the card about a message in a room that was refused, and the small line under the message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't be sent"
+          }
+        }
+      }
+    },
+    "talk_you": {
+      "comment": "In place of the reader's name: the writer above words of theirs in a room and their row in the list of members. Also stands in lists of names, as in “Ada and You joined”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
+          }
+        }
+      }
+    },
+    "the_computer": {
+      "comment": "Stands in for a computer without a name in a list of several, as in “Can’t reach Studio or the computer”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the computer"
+          }
+        }
+      }
+    },
+    "this_fonso": {
+      "comment": "Stands in for a Fonso whose name is not known, inside a sentence such as “Inviting this Fonso isn’t confirmed yet.” Fonso is the app's name for an AI agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this Fonso"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button that repeats the creation of a room or an invitation after the app got no answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "try_now": {
+      "comment": "Button on the card about a message that waits to be sent: sends it at once instead of waiting.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try now"
+          }
+        }
+      }
+    },
+    "unread_count": {
+      "comment": "VoiceOver reads this for the badge of a room in the list; count: messages that the reader has not read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld unread"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld unread"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "urgent_bell": {
+      "comment": "VoiceOver label of the bell beside the switch “Urgent” while it is off; the bell is only an image.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        }
+      }
+    },
+    "verified_answered": {
+      "comment": "Above words that a Fonso quotes in a room and that the app has checked: an answer to a question of the Fonso. In what VoiceOver reads, the words follow after a colon. Person: the name of whoever uses the app, such as Robin.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ answered"
+          }
+        }
+      }
+    },
+    "verified_answered__you": {
+      "comment": "Above words of the reader that a Fonso quotes in a room and that the app has checked: an answer to a question of the Fonso. In what VoiceOver reads, the words follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You answered"
+          }
+        }
+      }
+    },
+    "verified_answered_app": {
+      "comment": "Above words that a Fonso quotes in a room and that the app has checked: an answer to a question of the Fonso, given in the app; on which device is not known. In what VoiceOver reads, the words follow after a colon. Person: the name of whoever uses the app, such as Robin.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ answered in the app"
+          }
+        }
+      }
+    },
+    "verified_answered_app__you": {
+      "comment": "Above words of the reader that a Fonso quotes in a room and that the app has checked: an answer to a question of the Fonso, given in the app; on which device is not known. In what VoiceOver reads, the words follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You answered in the app"
+          }
+        }
+      }
+    },
+    "verified_answered_desktop": {
+      "comment": "Above words that a Fonso quotes in a room and that the app has checked: an answer to a question of the Fonso, given in the app on a computer. In what VoiceOver reads, the words follow after a colon. Person: the name of whoever uses the app, such as Robin.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ answered on the desktop app"
+          }
+        }
+      }
+    },
+    "verified_answered_desktop__you": {
+      "comment": "Above words of the reader that a Fonso quotes in a room and that the app has checked: an answer to a question of the Fonso, given in the app on a computer. In what VoiceOver reads, the words follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You answered on the desktop app"
+          }
+        }
+      }
+    },
+    "verified_answered_phone": {
+      "comment": "Above words that a Fonso quotes in a room and that the app has checked: an answer to a question of the Fonso, given on a phone. In what VoiceOver reads, the words follow after a colon. Person: the name of whoever uses the app, such as Robin.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ answered on the phone"
+          }
+        }
+      }
+    },
+    "verified_answered_phone__you": {
+      "comment": "Above words of the reader that a Fonso quotes in a room and that the app has checked: an answer to a question of the Fonso, given on a phone. In what VoiceOver reads, the words follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You answered on the phone"
+          }
+        }
+      }
+    },
+    "verified_clarified": {
+      "comment": "Above words that a Fonso quotes in a room and that the app has checked: a question back, or more detail, to a question of the Fonso. In what VoiceOver reads, the words follow after a colon. Person: the name of whoever uses the app, such as Robin.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ clarified"
+          }
+        }
+      }
+    },
+    "verified_clarified__you": {
+      "comment": "Above words of the reader that a Fonso quotes in a room and that the app has checked: a question back, or more detail, to a question of the Fonso. In what VoiceOver reads, the words follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You clarified"
+          }
+        }
+      }
+    },
+    "verified_clarified_app": {
+      "comment": "Above words that a Fonso quotes in a room and that the app has checked: a question back, or more detail, to a question of the Fonso, given in the app; on which device is not known. In what VoiceOver reads, the words follow after a colon. Person: the name of whoever uses the app, such as Robin.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ clarified in the app"
+          }
+        }
+      }
+    },
+    "verified_clarified_app__you": {
+      "comment": "Above words of the reader that a Fonso quotes in a room and that the app has checked: a question back, or more detail, to a question of the Fonso, given in the app; on which device is not known. In what VoiceOver reads, the words follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You clarified in the app"
+          }
+        }
+      }
+    },
+    "verified_clarified_desktop": {
+      "comment": "Above words that a Fonso quotes in a room and that the app has checked: a question back, or more detail, to a question of the Fonso, given in the app on a computer. In what VoiceOver reads, the words follow after a colon. Person: the name of whoever uses the app, such as Robin.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ clarified on the desktop app"
+          }
+        }
+      }
+    },
+    "verified_clarified_desktop__you": {
+      "comment": "Above words of the reader that a Fonso quotes in a room and that the app has checked: a question back, or more detail, to a question of the Fonso, given in the app on a computer. In what VoiceOver reads, the words follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You clarified on the desktop app"
+          }
+        }
+      }
+    },
+    "verified_clarified_phone": {
+      "comment": "Above words that a Fonso quotes in a room and that the app has checked: a question back, or more detail, to a question of the Fonso, given on a phone. In what VoiceOver reads, the words follow after a colon. Person: the name of whoever uses the app, such as Robin.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ clarified on the phone"
+          }
+        }
+      }
+    },
+    "verified_clarified_phone__you": {
+      "comment": "Above words of the reader that a Fonso quotes in a room and that the app has checked: a question back, or more detail, to a question of the Fonso, given on a phone. In what VoiceOver reads, the words follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You clarified on the phone"
+          }
+        }
+      }
+    },
+    "verified_question": {
+      "comment": "VoiceOver reads this after an answer that a Fonso quotes in a room; question: the text of the question that was answered.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question: %(question)@"
+          }
+        }
+      }
+    },
+    "verified_wrote": {
+      "comment": "Above words that a Fonso quotes in a room and that the app has checked: a message. In what VoiceOver reads, the words follow after a colon. Person: the name of whoever uses the app, such as Robin.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ wrote"
+          }
+        }
+      }
+    },
+    "verified_wrote__you": {
+      "comment": "Above words of the reader that a Fonso quotes in a room and that the app has checked: a message. In what VoiceOver reads, the words follow after a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You wrote"
+          }
+        }
+      }
+    },
+    "writing_message": {
+      "comment": "Hint inside the empty text field of a room; message is a command. Name: the room, such as Release.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message %(name)@"
+          }
+        }
+      }
+    },
+    "writing_message_room": {
+      "comment": "Hint inside the empty text field of a room whose name is unknown or too long; message is a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message the room"
+          }
+        }
+      }
+    },
+    "writing_room_too_long": {
+      "comment": "Why the computer or the hub refused what the reader did in a room: the message has too many letters.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The message is too long."
+          }
+        }
+      }
+    },
+    "writing_urgent_everybody": {
+      "comment": "Under “Urgent” while the switch is off and the message names everybody in the room: they read it the next time they are woken to work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reaches everyone at their next wake."
+          }
+        }
+      }
+    },
+    "writing_urgent_members": {
+      "comment": "Under “Urgent” while the switch is off; them: the Fonsos that the message names. Quiet hours are a time of day in which they are not woken.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wakes them outside quiet hours."
+          }
+        }
+      }
+    },
+    "writing_urgent_now": {
+      "comment": "Under “Urgent” while the switch is on; them: the Fonsos that the message names. Quiet hours are a time of day in which they are not woken.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wakes them now, even in quiet hours."
+          }
+        }
+      }
+    },
+    "you_acted_on": {
+      "comment": "The reader in a list of names inside a sentence, as in “Ada invited Cedar and you”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

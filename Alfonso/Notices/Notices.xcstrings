@@ -1,0 +1,450 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "age_days_ago": {
+      "comment": "How old a notice is: beside its sender, and inside “Created … · Updated …”. N: days, from 1 on. English says “1 days ago”, too, which is a mistake to put right.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(n)lld days ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(n)lld days ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "age_hr_ago": {
+      "comment": "How old a notice is: beside its sender, and inside “Created … · Updated …”. N: hours, 1 to 23.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(n)lld hr ago"
+          }
+        }
+      }
+    },
+    "age_min_ago": {
+      "comment": "How old a notice is: beside its sender, and inside “Created … · Updated …”. Minutes: 1 to 59.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lld min ago"
+          }
+        }
+      }
+    },
+    "age_moment": {
+      "comment": "How old a notice is: beside its sender, and inside “Created … · Updated …”. Less than a minute.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just now"
+          }
+        }
+      }
+    },
+    "attention_tab_all": {
+      "comment": "On one of the four small buttons at the top of the page behind the bell: shows approvals, questions and notices together.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "attention_tab_approvals": {
+      "comment": "On one of the four small buttons at the top of the page behind the bell: shows only what waits for a yes or no of the reader.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approvals"
+          }
+        }
+      }
+    },
+    "attention_tab_asks": {
+      "comment": "On one of the four small buttons at the top of the page behind the bell: shows only questions to the reader; a noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks"
+          }
+        }
+      }
+    },
+    "cancel": {
+      "comment": "Button that closes the page “Mute notices like this” and changes nothing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "mute_day": {
+      "comment": "How long notices stay muted: on a choice, and as a short sentence of its own in the question before it, where Swift adds the full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For a day"
+          }
+        }
+      }
+    },
+    "mute_forever": {
+      "comment": "How long notices stay muted: on a choice, and as a short sentence of its own in the question before it, where Swift adds the full stop. I is the reader; it: the muting.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Until I turn it off"
+          }
+        }
+      }
+    },
+    "mute_week": {
+      "comment": "How long notices stay muted: on a choice, and as a short sentence of its own in the question before it, where Swift adds the full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For a week"
+          }
+        }
+      }
+    },
+    "notice_attachment": {
+      "comment": "On the button for a file that came with a notice, when the file has no name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attachment"
+          }
+        }
+      }
+    },
+    "notice_change_unconfirmed": {
+      "comment": "Message after the reader dismissed or muted a notice and it is not known whether that worked; refreshed means fetched anew.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer hasn’t confirmed the change. The notices have been refreshed."
+          }
+        }
+      }
+    },
+    "notice_file_not_opened": {
+      "comment": "Error below a notice. It: the file. Title: the name of a file that came with a notice, such as Plan.pdf.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ couldn't be opened. It may have moved, or the computer isn't answering."
+          }
+        }
+      }
+    },
+    "notice_file_not_opened__attachment": {
+      "comment": "Error below a notice about a file that came with it. It: the file. This form is for a file without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attachment couldn't be opened. It may have moved, or the computer isn't answering."
+          }
+        }
+      }
+    },
+    "notice_file_refused": {
+      "comment": "Error below a notice; the reason follows as another sentence. Title: the name of a file that came with a notice, such as Plan.pdf.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ couldn't be opened."
+          }
+        }
+      }
+    },
+    "notice_file_refused__attachment": {
+      "comment": "Error below a notice about a file that came with it; the reason follows as another sentence. This form is for a file without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attachment couldn't be opened."
+          }
+        }
+      }
+    },
+    "notice_open": {
+      "comment": "What VoiceOver offers on a notice in the list: shows all of it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open notice"
+          }
+        }
+      }
+    },
+    "notices_about": {
+      "comment": "Which notices are muted: beside a choice, in a list, and as a short sentence of its own in a question. Label: what they are about, in the sender's words, such as Builds; sender: a name such as Ada or Automations.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notices about %(label)@ from %(sender)@"
+          }
+        }
+      }
+    },
+    "notices_all_from": {
+      "comment": "Which notices are muted: beside a choice, in a list, and as a short sentence of its own in a question. Sender: a name such as Ada or Automations. Also below the button “Mute notices like this”, for what kind it means.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All notices from %(sender)@"
+          }
+        }
+      }
+    },
+    "notices_created_updated": {
+      "comment": "Below an open notice. Both places take an age such as “Just now” or “5 min ago”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created %(created)@ · Updated %(updated)@"
+          }
+        }
+      }
+    },
+    "notices_dismiss": {
+      "comment": "Button below a notice: takes it off the list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss"
+          }
+        }
+      }
+    },
+    "notices_gone": {
+      "comment": "Message after the reader opened or changed a notice that was deleted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This notice is no longer available."
+          }
+        }
+      }
+    },
+    "notices_is_unread": {
+      "comment": "VoiceOver label of the small dot beside a notice that the reader has not opened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unread"
+          }
+        }
+      }
+    },
+    "notices_is_urgent": {
+      "comment": "VoiceOver label of the exclamation mark beside the sender of a notice.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urgent"
+          }
+        }
+      }
+    },
+    "notices_like_about": {
+      "comment": "Below the button “Mute notices like this”: which notices it means. Label: what they are about, in the sender's words, such as Builds; sender: a name such as Ada or Automations.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %(sender)@ about %(label)@"
+          }
+        }
+      }
+    },
+    "notices_mute": {
+      "comment": "Button that stops notices of the picked sort for the picked time; a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mute"
+          }
+        }
+      }
+    },
+    "notices_mute_like": {
+      "comment": "Button below a notice, and title of the page it opens; to mute means that no more of them reach the reader for a while.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mute notices like this"
+          }
+        }
+      }
+    },
+    "notices_mute_question": {
+      "comment": "Title of the question before notices are muted. Below it stand two short sentences: which notices, and for how long.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mute notices?"
+          }
+        }
+      }
+    },
+    "notices_not_muted": {
+      "comment": "Message after the reader tried to mute notices and the computer refused; the choice is which notices, or for how long.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These notices can’t be muted with that choice."
+          }
+        }
+      }
+    },
+    "notices_not_read": {
+      "comment": "Line above the notices. Name: a computer, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read notices from %(name)@. Trying again."
+          }
+        }
+      }
+    },
+    "notices_not_read__the_computer": {
+      "comment": "Line above the notices. This form is for a computer without a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read notices from the computer. Trying again."
+          }
+        }
+      }
+    },
+    "notices_resolved": {
+      "comment": "Below a notice: what it was about is settled.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✓ Resolved"
+          }
+        }
+      }
+    },
+    "notices_resolved_with": {
+      "comment": "Below a notice: what it was about is settled. Resolution: how, in the sender's words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✓ Resolved · %(resolution)@"
+          }
+        }
+      }
+    },
+    "notices_some_from": {
+      "comment": "Which notices are muted: beside a choice, in a list, and as a short sentence of its own in a question. Only one kind of them, whose name is not known. Sender: a name such as Ada or Automations.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some notices from %(sender)@"
+          }
+        }
+      }
+    },
+    "notices_title": {
+      "comment": "On one of the four small buttons at the top of the page behind the bell: shows only short messages to the reader, which need no answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notices"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

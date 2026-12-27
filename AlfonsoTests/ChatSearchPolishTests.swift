@@ -132,7 +132,7 @@ struct ChatSearchPolishTests {
             let suffix = style == .dark ? "dark" : "light"
             let reader = ChatSearchAnchorReader(client: Self.chat(), harness: "opencode2", session: "search-polish", messageID: "m6")
             try await draw(ChatSearchAnchorScreen(reader: reader, agentName: "OC2TEST", openNewest: {}),
-                           name: "read-view-\(suffix)", style: style)
+                           name: "read-view-\(suffix)", style: style) { reader.rows.count == 3 }
             #expect(reader.rows.map(\.message.text) == ["Can you find the trigger?", Self.reply, "What came later"])
             try await draw(ChatHistorySearchScreen(search: search, agentName: "OC2TEST", openNewest: {}, initialQuery: "trigger"),
                            name: "snippet-\(suffix)", style: style)
@@ -144,7 +144,8 @@ struct ChatSearchPolishTests {
         }
     }
 
-    private func draw(_ controller: UIViewController, name: String, style: UIUserInterfaceStyle) async throws {
+    private func draw(_ controller: UIViewController, name: String, style: UIUserInterfaceStyle,
+                      once isReady: @MainActor () -> Bool = { true }) async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         window.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
@@ -152,6 +153,7 @@ struct ChatSearchPolishTests {
         window.rootViewController = controller
         window.makeKeyAndVisible()
         defer { window.isHidden = true; window.rootViewController = nil }
+        _ = await WatchTestSupport.eventually(isReady)
         try await Task.sleep(for: .seconds(1))
         window.layoutIfNeeded()
         let format = UIGraphicsImageRendererFormat()

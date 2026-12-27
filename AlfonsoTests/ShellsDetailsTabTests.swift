@@ -84,7 +84,8 @@ struct ShellsDetailsTabTests {
     @Test func onlyTheVisibleDetailsTabMountsTheLiveList() throws {
         let page = try Self.source("Alfonso/Home/AgentBoardPageController.swift")
         let details = try Self.source("Alfonso/Home/AgentDetailsPageController.swift")
-        let rows = try Self.source("Alfonso/Home/AgentDetailsRows.swift")
+        let rows = try UserFacingCopyTests.sourceWithCatalogCopy(
+            at: UserFacingCopyTests.repositoryRoot.appendingPathComponent("Alfonso/Home/AgentDetailsRows.swift"))
         #expect(!page.contains("source.shells"))
         #expect(details.contains("if reads, shells.offer == .unknown"))
         #expect(details.contains("await shells.checkOffered()"))

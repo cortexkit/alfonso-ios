@@ -1,16 +1,12 @@
 #!/usr/bin/env bash
 # Hand out one simulator per caller, exclusively.
 #
-# Concurrent agents installing onto one simulator corrupt each other's runs:
-# `simctl install` replaces the app bundle and terminates the running instance,
-# so one agent's install kills another's test mid-flight with no crash log. That
-# failure reads exactly like a flake in the victim's own feature, which is the
-# expensive part — it sends someone debugging code that was never wrong.
+# Concurrent installs on one simulator corrupt each other's runs: `simctl
+# install` replaces the app bundle and terminates the running instance.
 #
 # Claiming is a mkdir, which is atomic on every filesystem we care about, so two
 # callers racing for the same slot cannot both win. A claim older than the
-# staleness window is reclaimed, because agents die without releasing and a pool
-# that only ever fills up is worse than no pool.
+# staleness window is reclaimed, so an interrupted run cannot fill the pool.
 #
 # Usage:
 #   scripts/claim-simulator.sh claim <owner-label> [owner-pid]   prints a booted UDID
@@ -47,13 +43,12 @@ esac
 # names, not in $TMPDIR. A sandboxed worker's shell gets a fresh $TMPDIR on every
 # call and loses it when the call ends, so a claim kept there lasts one call and
 # no other caller sees it: two callers could then be handed the same simulator.
-# The getconf folder is one per user, so an agent and every worker it launches
-# see the same claims. ALFONSO_SIM_CLAIM_ROOT overrides it.
+# The getconf folder is shared per user. ALFONSO_SIM_CLAIM_ROOT overrides it.
 CLAIM_BASE="${ALFONSO_SIM_CLAIM_ROOT:-$(getconf DARWIN_USER_TEMP_DIR 2>/dev/null || true)}"
 CLAIM_BASE="${CLAIM_BASE%/}"
 CLAIM_ROOT="${CLAIM_BASE:-${TMPDIR:-/tmp}}/$CLAIM_NAMESPACE/${ALFONSO_SIM_RUNTIME:-26.5}"
 STALE_SECONDS=5400   # 90 minutes: longer than any full suite run, short enough
-                     # that a dead agent's slot returns the same working session.
+                     # that an interrupted run's slot returns promptly.
 
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 
@@ -70,7 +65,7 @@ pool_name() { echo "Alfonso $(want_version) $POOL_LABEL $1"; }
 
 runtime_id() {
   # The test runtime is a deliberate choice, not whatever shipped most recently.
-  # Taking the newest would move every agent onto a beta the day it installs,
+  # Taking the newest could move every run onto a beta when it installs,
   # injecting an unannounced variable into every run and making a failure
   # ambiguous between our code and an unreleased OS. Override explicitly to test
   # against a newer one; falls back to newest only when the preferred version is
@@ -193,10 +188,8 @@ boot_prepared() {
 # `kill -0`, which sends no signal and only asks whether the process exists.
 # Any other failure, such as a sandbox refusing to ask about a process outside
 # it, means the caller can't tell, and the claim is kept. `ps` can't be used
-# for this: it is setuid, so it can't run inside a macOS sandbox at all, and
-# agents' sandboxed runs then took live claims for dead ones and shut down a
-# simulator another run was testing on. `kill -0` works from those sandboxes,
-# so a sandboxed run frees a dead run's claim too.
+# for this: it is setuid, so it can't run inside a macOS sandbox. `kill -0`
+# lets a sandboxed run free a dead run's claim without mistaking a live one.
 owner_gone() {
   local answer
   answer="$(kill -0 "$1" 2>&1)" && return 1

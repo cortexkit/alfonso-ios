@@ -5,7 +5,7 @@ import UIKit
 struct PermissionsLayout {
     /// The words the desktop uses too, for a row whose revoke is saved but not
     /// yet applied by its module.
-    static let revokePendingLabel = "Revoke pending"
+    static let revokePendingLabel = String(localized: .Permissions.permPending)
 
     let width: CGFloat
     let category: UIContentSizeCategory
@@ -23,6 +23,25 @@ struct PermissionsLayout {
     func notices(_ messages: [String]) -> MenuBox {
         .column(messages.map { note($0, width: inside) }, gap: 8)
             .inset(x: 16, top: 16, bottom: 16, width: width).card(.paper)
+    }
+
+    /// A computer's permissions are from an older day. `dismiss` ends that on every device; it changes no permission.
+    func wentBack(_ note: PermissionsFleetViewModel.WentBack, dismiss: @escaping () -> Void) -> MenuBox {
+        let font = PaperText.font(.body, category: category)
+        let icon = MenuBox.icon("exclamationmark.triangle", size: font.pointSize + 1, color: PaperPalette.amber)
+        let textWidth = stacked ? inside : max(1, inside - icon.size.width - 12)
+        var pieces = [MenuBox.text(note.line, font, PaperPalette.ink, width: textWidth)]
+        if note.end == .failed { pieces.append(self.note(PermissionsWentBack.notDismissed, width: textWidth, color: PaperPalette.warning)) }
+        if let end = note.end {
+            pieces.append(.capsule(PermissionsWentBack.dismissTitle, font: PaperText.font(.subheadline, category: category, weight: .semibold),
+                                   width: textWidth, enabled: end != .underWay, perform: dismiss))
+        }
+        let words = MenuBox.column(pieces, gap: 12)
+        let row: MenuBox = stacked ? .column([icon, words], gap: 8, width: inside)
+            // The triangle stands beside the first line.
+            : .positioned([(icon, CGPoint(x: 0, y: max(0, (font.lineHeight - icon.size.height) / 2))),
+                           (words, CGPoint(x: icon.size.width + 12, y: 0))], width: inside, height: words.size.height)
+        return row.inset(x: 16, top: 16, bottom: 16, width: width).card(.paper)
     }
 
     func link(_ title: String, detail: String? = nil, count: String? = nil, creature: UIImage? = nil,
@@ -109,7 +128,7 @@ struct PermissionsLayout {
         let labelsWidth = max(1, inside - (sideBySide ? (button?.size.width ?? 0) + 10 : 0))
         var title = words(row.subject, width: labelsWidth, search: search, weight: search == nil ? .semibold : .regular)
         if row.broad, search == nil {
-            let badge = MenuBox.text("Broad access", PaperText.font(.caption1, category: category, weight: .semibold),
+            let badge = MenuBox.text(String(localized: .Permissions.permBroad), PaperText.font(.caption1, category: category, weight: .semibold),
                                      PaperPalette.warning, width: max(1, labelsWidth - 12)).inset(x: 6, top: 1, bottom: 1)
             let outlined = badge.card(.init(radius: badge.size.height / 2, fill: .clear,
                                             border: .init(width: 1, color: PaperPalette.warning), shadow: nil))
@@ -131,7 +150,7 @@ struct PermissionsLayout {
         }
         if let sent = row.sent { facts.append(note(sent, width: labelsWidth)) }
         if let stale = row.stale { facts.append(note(stale, width: labelsWidth, color: PaperPalette.warning)) }
-        if row.revoking { facts.append(note("Revoking…", width: labelsWidth)) }
+        if row.revoking { facts.append(note(String(localized: .Permissions.permRevoking), width: labelsWidth)) }
         let grant = row.located.grant
         let providerPending = row.revokePending && (!grant.isPlexusRule || !(grant.grantsAccess || grant.effect == "deny"))
         let pending = row.rulePendingLine ?? (providerPending ? Self.revokePendingLabel : nil)

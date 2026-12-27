@@ -326,7 +326,7 @@ final class QRPairingModel: Identifiable {
         return await dial(code, digest: digest, computer: computer, generation: current)
     }
 
-    private static let usedCode = "This code was already used. Make a new one on the computer."
+    private static let usedCode = String(localized: .Pairing.scanCodeUsed)
 
     private func dial(
         _ code: FedPairingQR, digest: String, computer: Computer, generation current: Int
@@ -421,7 +421,7 @@ final class QRPairingModel: Identifiable {
     @discardableResult
     func confirmNotAccepted(token: UUID) -> Task<Void, Never> {
         guard case let .confirming(computer, _) = step, computer.token == token else { return Task {} }
-        step = .failed("Pairing stopped. \(computer.computerName) wasn't saved on this phone.")
+        step = .failed(String(localized: .Pairing.pairingStopped(computer: computer.computerName)))
         return stop()
     }
 
@@ -507,15 +507,15 @@ final class QRPairingModel: Identifiable {
         case .declined where computer.proving:
             step = .proofDeclined(computer)
         case .declined:
-            step = .failed("\(name) didn't accept this phone. Look there for the reason.")
+            step = .failed(String(localized: .Pairing.pairingDeclined(computer: name)))
         case .expired:
-            step = .failed("\(name) didn't confirm in time. Show a new code on it and scan again.")
+            step = .failed(String(localized: .Pairing.pairingNotConfirmed(computer: name)))
         case .noAnswer:
             step = .failed(Self.noAnswer(name))
         case .accountDeletionPending:
             step = .refused(AccountDeletionPresentation.joinRefused)
         case .failed:
-            step = .failed("Pairing with \(name) didn't finish. Show a new code on it and scan again.")
+            step = .failed(String(localized: .Pairing.pairingUnfinished(computer: name)))
         }
     }
 
@@ -531,7 +531,7 @@ final class QRPairingModel: Identifiable {
         let visible = String(name.unicodeScalars.filter {
             !isHidden($0) && $0.properties.generalCategory != .control
         }).trimmingCharacters(in: .whitespacesAndNewlines)
-        return visible.isEmpty ? "Unnamed computer" : visible
+        return visible.isEmpty ? String(localized: .Pairing.hireUnnamedComputer) : visible
     }
 
     nonisolated private static func isHidden(_ scalar: Unicode.Scalar) -> Bool {
@@ -547,24 +547,24 @@ final class QRPairingModel: Identifiable {
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    nonisolated static let notOnAccount = "This code isn't from a computer on your account."
-    nonisolated static let accountUnreadable = "Couldn't check your account, so this code wasn't used. Scan it again."
-    nonisolated static let notAPairingCode = "This isn't a computer's pairing code."
-    nonisolated static let newerCode = "This pairing code is newer than this app. Update Alfonso and scan again."
-    nonisolated static let expiredCode = "This code has expired. Show a new one on the computer you're adding and scan again."
-    nonisolated static let wrongTime = "Check this phone's time. It's ahead, so every code looks expired."
-    nonisolated static let unreadableCode = "This pairing code couldn't be read. Show a new one on the computer you're adding and scan again."
+    nonisolated static let notOnAccount = String(localized: .Pairing.scanNotOnAccount)
+    nonisolated static let accountUnreadable = String(localized: .Pairing.scanAccountUnread)
+    nonisolated static let notAPairingCode = String(localized: .Pairing.scanNotACode)
+    nonisolated static let newerCode = String(localized: .Pairing.scanCodeNewer)
+    nonisolated static let expiredCode = String(localized: .Pairing.scanCodeExpired)
+    nonisolated static let wrongTime = String(localized: .Pairing.scanWrongTime)
+    nonisolated static let unreadableCode = String(localized: .Pairing.scanCodeUnreadable)
 
     /// The computer accepted, but the Keychain wouldn't store the App Attest
     /// key reference, so this phone couldn't prove itself to it later.
     nonisolated static func keyNotKept(_ name: String) -> String {
-        "\(name) accepted, but this phone couldn't store its App Attest key. Show a new code on \(name) and scan again."
+        String(localized: .Pairing.proofKeyNotKept(computer: name, again: name))
     }
 
     // What the prove-the-app steps say. The command is in backticks, which
     // the screen shows as code.
     nonisolated static func proveTitle(_ name: String) -> String {
-        "\(name) is already paired with this phone"
+        String(localized: .Pairing.proveTitle(computer: name))
     }
 
     nonisolated static func phoneFingerprint(
@@ -575,36 +575,36 @@ final class QRPairingModel: Identifiable {
     }
 
     nonisolated static func attestCommand(_ fingerprint: String?) -> String {
-        "ck callosum pair --qr --attest \(fingerprint ?? "<this phone's fingerprint>")"
+        "ck callosum pair --qr --attest \(fingerprint ?? String(localized: .Pairing.thisPhonesFingerprint))"
     }
 
     nonisolated static func proveExplanation(_ name: String) -> String {
-        "If you go on, \(name) checks again that this is the official Alfonso app."
+        String(localized: .Pairing.proveText(computer: name))
     }
 
-    nonisolated static let cannotProveTitle = "This device can't prove that it runs the official Alfonso app"
+    nonisolated static let cannotProveTitle = String(localized: .Pairing.cannotProveTitle)
 
     nonisolated static func cannotProveExplanation(_ name: String) -> String {
-        "\(name) is already paired with it, and stays paired. Only the check that this is the official app can't be done here."
+        String(localized: .Pairing.cannotProveText(computer: name))
     }
 
     nonisolated static func provedTitle(_ name: String) -> String {
-        "\(name) has checked this phone"
+        String(localized: .Pairing.provedTitle(computer: name))
     }
 
     nonisolated static let provedExplanation =
-        "It knows now that this is the official Alfonso app. The two stay paired."
+        String(localized: .Pairing.provedText)
 
     nonisolated static func notRecordedTitle(_ name: String) -> String {
-        "\(name) didn't confirm this phone"
+        String(localized: .Pairing.notProvedTitle(computer: name))
     }
 
     nonisolated static func notRecordedHint(_ name: String, fingerprint: String?) -> String {
-        "Look there for the reason. The two stay paired. To try again, run `\(attestCommand(fingerprint))` on \(name), then scan the code it shows."
+        String(localized: .Pairing.notProvedText(command: attestCommand(fingerprint), computer: name))
     }
 
     nonisolated static func noAnswer(_ name: String) -> String {
-        "Couldn't reach \(name). Check that it's online, show a new code on it, and scan again."
+        String(localized: .Pairing.scanNotReached(computer: name))
     }
 
     /// What the person is told about a code the library refused. The library
@@ -640,6 +640,6 @@ extension FedPairingQR {
     /// removed control and direction-changing characters from it.
     var computerName: String {
         let name = displayName.trimmingCharacters(in: .whitespacesAndNewlines)
-        return name.isEmpty ? "Unnamed computer" : name
+        return name.isEmpty ? String(localized: .Pairing.hireUnnamedComputer) : name
     }
 }

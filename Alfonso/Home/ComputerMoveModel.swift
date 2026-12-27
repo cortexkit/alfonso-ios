@@ -118,7 +118,7 @@ import SubcFed
         guard let followed else {
             guard let leaving = fleet.leaving, offered else { return nil }
             // Under way, but not read yet.
-            return .moving(title: ComputerMoveWords.moving(to: ComputerMoveCard.shown(leaving.computer) ?? ComputerMoveWords.another),
+            return .moving(title: ComputerMoveWords.moving(to: ComputerMoveCard.shown(leaving.computer)),
                            alert: nil, steps: [], action: nil, note: nil)
         }
         return ComputerMoveCard(.init(
@@ -448,8 +448,7 @@ import SubcFed
 
     private func refused(_ error: any Error, from home: ComputerMoveFleet.Computer, target: String?) {
         starts[agentID] = nil
-        startNotice = ComputerMoveWords.startRefusal(.init(error), name: shownName, from: Self.shownName(home),
-                                                     to: target ?? ComputerMoveWords.another)
+        startNotice = ComputerMoveWords.startRefusal(.init(error), name: shownName, from: Self.shownName(home), to: target)
     }
 
     private enum StartOutcome { case underWay, nothing, unknown }

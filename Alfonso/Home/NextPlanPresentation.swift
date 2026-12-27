@@ -3,81 +3,81 @@ import Foundation
 /// The words of the New plan row and sheet, in one place so tests and both
 /// entry points use the same sentences.
 enum NextPlanWords {
-    static func title(_ name: String) -> String { "\(name)’s next plan" }
-    static let rowTitle = "New plan"
+    static func title(_ name: String?) -> String { String(localized: .Home.planTitle(name: name)) }
+    static let rowTitle = String(localized: .Home.planRowTitle)
 
     /// Once the next message will use the plan there is no decision left.
     static func rowValue(_ plan: AgentFleetPlan?) -> String? {
         guard let plan, plan.pending > 0 else { return nil }
         let mode = plan.applyMode.flatMap(NextPlanChanges.ApplyMode.init(rawValue:))
         guard !NextPlanChanges.ApplyMode.startsWithNextMessage(mode, applies: plan.applies) else { return nil }
-        return plan.internalOnly == true ? "Internal changes" : "Waiting"
+        return plan.internalOnly == true ? String(localized: .Home.setupPlanRowInternal) : String(localized: .Home.planRowWaiting)
     }
 
-    static func cacheRebuild(_ name: String) -> String { "\(name) will use the new plan at the next cache rebuild." }
-    static func alsoAtReduction(_ time: String) -> String { "After \(time), it can also start at a context reduction." }
-    static func alsoWithNextMessage(_ time: String) -> String { "After \(time), it can also start with the next message." }
-    static func atReduction(_ name: String) -> String { "\(name) will use the new plan at the next context reduction." }
-    static let cantWait = "This runner can’t wait for a context reduction."
-    static let lostReductionSupport = "This runner can’t wait for a context reduction right now. The plan is still waiting."
-    static func fallbackConfirmed(_ name: String) -> String {
-        "\(cantWait) \(name) will use the new plan with the next message."
+    static func cacheRebuild(_ name: String?) -> String { String(localized: .Home.setupPlanRebuild(name: name)) }
+    static func alsoAtReduction(_ time: String) -> String { String(localized: .Home.setupPlanAlsoReduction(time: time)) }
+    static func alsoWithNextMessage(_ time: String) -> String { String(localized: .Home.setupPlanAlsoMessage(time: time)) }
+    static func atReduction(_ name: String?) -> String { String(localized: .Home.setupPlanReduction(name: name)) }
+    static let cantWait = String(localized: .Home.setupPlanCantWait)
+    static let lostReductionSupport = String(localized: .Home.setupPlanCantWaitNow)
+    static func fallbackConfirmed(_ name: String?) -> String {
+        cantWait + " " + String(localized: .Home.planWithNextMessage(name: name))
     }
-    static func withNextMessage(_ name: String) -> String { "Applies with \(name)’s next message." }
-    static func afterThisTurn(_ name: String) -> String {
-        "\(name) will finish this turn and use the new plan with the next message."
+    static func withNextMessage(_ name: String?) -> String { String(localized: .Home.setupPlanNextMessage(name: name)) }
+    static func afterThisTurn(_ name: String?) -> String {
+        String(localized: .Home.setupPlanAfterTurn(name: name))
     }
-    static let unreadable = "Couldn’t load the new plan."
-    static func latest(_ name: String) -> String { "\(name) is using the latest plan." }
+    static let unreadable = String(localized: .Home.setupPlanUnreadable)
+    static func latest(_ name: String?) -> String { String(localized: .Home.setupPlanLatest(name: name)) }
     /// No plan waits after a flush whose reply was lost, with no proof that
     /// the flush's plan was the one applied.
-    static let nothingWaiting = "No plan change is waiting."
-    static let partialDiff = "Only part of this change is shown."
-    static let checking = "Checking when the plan will apply\u{2026}"
+    static let nothingWaiting = String(localized: .Home.planNothingWaiting)
+    static let partialDiff = String(localized: .Home.setupPartialDiff)
+    static let checking = String(localized: .Home.setupPlanChecking)
 
-    static let whatChanges = "What changes"
-    static func whatSeesNow(_ name: String) -> String { "What \(name) sees now" }
-    static let timing = "Timing"
-    static let model = "Model"
-    static let tools = "Tools"
-    static let instructions = "Instructions"
-    static let notices = "How notices are written"
-    static let internalOnly = "Internal plan details changed."
-    static let earlierMissing = "The computer didn’t send the earlier version."
-    static let before = "Before"
-    static let after = "After"
-    static let headInstructions = "Instructions for this Fonso"
+    static let whatChanges = String(localized: .Home.setupPlanWhatChanges)
+    static func whatSeesNow(_ name: String?) -> String { String(localized: .Home.setupPlanSeesNow(name: name)) }
+    static let timing = String(localized: .Home.planTiming)
+    static let model = String(localized: .Home.planModel)
+    static let tools = String(localized: .Home.makeupTabTools)
+    static let instructions = String(localized: .Home.setupInstructions)
+    static let notices = String(localized: .Home.setupPlanNotices)
+    static let internalOnly = String(localized: .Home.setupPlanInternal)
+    static let earlierMissing = String(localized: .Home.setupEarlierMissing)
+    static let before = String(localized: .Home.setupBeforeLabel)
+    static let after = String(localized: .Home.setupAfterLabel)
+    static let headInstructions = String(localized: .Home.setupHeadInstructions)
 
-    static func stillUsing(_ name: String, tools: Bool, instructions: Bool) -> String? {
+    static func stillUsing(_ name: String?, tools: Bool, instructions: Bool) -> String? {
         switch (tools, instructions) {
-        case (true, true): "\(name) is still using the previous tools and instructions."
-        case (true, false): "\(name) is still using the previous tools."
-        case (false, true): "\(name) is still using the previous instructions."
+        case (true, true): String(localized: .Home.setupStillUsingBoth(name: name))
+        case (true, false): String(localized: .Home.setupStillUsingTools(name: name))
+        case (false, true): String(localized: .Home.setupStillUsingInstructions(name: name))
         case (false, false): nil
         }
     }
 
-    static func cacheCost(_ name: String) -> String {
-        "Applying now can rebuild the prompt cache and cost more. Waiting lets \(name) reuse the cache."
+    static func cacheCost(_ name: String?) -> String {
+        String(localized: .Home.planCacheCost(name: name))
     }
-    static func thinking(_ name: String) -> String {
-        "\(name) may lose earlier thinking. Your messages and replies stay in the chat."
+    static func thinking(_ name: String?) -> String {
+        String(localized: .Home.setupPlanThinking(name: name))
     }
-    static let busyApplyNow = "Apply now takes effect after this turn, with the next message."
+    static let busyApplyNow = String(localized: .Home.setupPlanBusyNow)
     /// The busy note when the only action is Apply with next message, which
     /// must not mention Apply now.
-    static let busyNextMessage = "This turn will finish first."
+    static let busyNextMessage = String(localized: .Home.setupPlanBusyMessage)
 
-    static let applyAtReduction = "Apply on next context reduction"
-    static let applyNow = "Apply now"
-    static let applyWithNextMessage = "Apply with next message"
-    static let tryAgain = "Try again"
+    static let applyAtReduction = String(localized: .Home.planApplyReduction)
+    static let applyNow = String(localized: .Home.planApplyNow)
+    static let applyWithNextMessage = String(localized: .Home.planApplyMessage)
+    static let tryAgain = String(localized: .Home.tryAgain)
 
     static func change(_ change: NextPlanChanges.Change) -> String {
         switch change {
-        case .added: "Added"
-        case .changed: "Changed"
-        case .removed: "Removed"
+        case .added: String(localized: .Home.eventAdded)
+        case .changed: String(localized: .Home.eventChanged)
+        case .removed: String(localized: .Home.eventRemoved)
         }
     }
 
@@ -90,13 +90,13 @@ enum NextPlanWords {
 
     static func refusal(code: String) -> String {
         switch code {
-        case "operator_required": "You don’t have permission to change when this plan starts."
-        case "runner_head_not_runner_head": "This Fonso no longer has a plan to change."
-        default: "The computer didn’t accept the change."
+        case "operator_required": String(localized: .Home.setupPlanRefuseOperator)
+        case "runner_head_not_runner_head": String(localized: .Home.setupPlanRefuseNotRunner)
+        default: String(localized: .Home.setupPlanRefuseOther)
         }
     }
 
-    static let notSent = "The request didn’t reach the computer. Nothing changed."
+    static let notSent = String(localized: .Home.setupNotSent)
 }
 
 /// What the New plan sheet shows, worked out from the model's state without
@@ -172,7 +172,8 @@ struct NextPlanSheetContent: Equatable {
 @MainActor
 enum NextPlanPresentation {
     struct Input {
-        var name: String
+        /// Nil when the Fonso's name isn't known.
+        var name: String?
         var read: NextPlanModel.Read
         var write: NextPlanModel.Write
         /// A read is in flight while an earlier one shows.
@@ -276,7 +277,7 @@ enum NextPlanPresentation {
 
     /// The choices left for this plan. A new timing is offered only when the
     /// computer named a recognized mode and said whether the runner can wait.
-    private static func offer(_ changes: NextPlanChanges, into content: inout NextPlanSheetContent, name: String) {
+    private static func offer(_ changes: NextPlanChanges, into content: inout NextPlanSheetContent, name: String?) {
         let now = NextPlanSheetContent.Action(title: NextPlanWords.applyNow, when: .now, primary: false)
         switch changes.applyMode {
         case .freePoints:

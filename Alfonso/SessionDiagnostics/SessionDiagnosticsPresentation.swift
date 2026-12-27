@@ -93,10 +93,30 @@ enum SessionDiagnosticsPresentation {
         steps.max { $0.occurredAtMs < $1.occurredAtMs }
     }
 
+    struct ContextSize: Equatable {
+        let tokens: Int64
+        let estimated: Bool
+    }
+
     /// The size of the last request that reported one. A failed request can
     /// report none, which says nothing about how full the context is.
+    static func contextSize(_ steps: [CacheStepRow], fallback: UsageStepsContextReply.LatestPrompt? = nil) -> ContextSize? {
+        let held = newest(steps.filter { $0.prompt > 0 })
+        if let fallback, fallback.prompt > 0,
+           held.map({ fallback.occurredAtMs > $0.occurredAtMs }) ?? true {
+            let estimated = fallback.estimated?.contains(where: CacheStepRow.requestEstimateCounters.contains) ?? false
+            return ContextSize(tokens: fallback.prompt, estimated: estimated)
+        }
+        return held.map { ContextSize(tokens: $0.prompt, estimated: false) }
+    }
+
     static func contextTokens(_ steps: [CacheStepRow]) -> Int64? {
-        newest(steps.filter { $0.prompt > 0 })?.prompt
+        contextSize(steps)?.tokens
+    }
+
+    static func cacheWindow(count: Int, hasEarlierSteps: Bool) -> String? {
+        guard hasEarlierSteps else { return nil }
+        return "in the last \(count.formatted()) \(count == 1 ? "step" : "steps")"
     }
 
     /// The steps as the page lists them: newest first, steps of the same

@@ -82,7 +82,7 @@ enum ServedFleetPermissionSamples {
     static func reading(_ name: String, frame: [String: Any]) throws -> (PermissionsListReply, [PermissionGrant]) {
         let data = Data(try served(frame["reply"], method: .permissionsListAll).utf8)
         let reply = try PermissionsReplyParser.listReply(from: data)
-        guard case let .inventory(_, modules) = reply else {
+        guard case let .inventory(_, modules, _) = reply else {
             Issue.record("\(name): read as unchanged")
             throw CancellationError()
         }
@@ -615,7 +615,7 @@ struct SecretFleetPermissionsReplayTests {
         func read(_ row: [String: Any]) throws -> (grants: [PermissionGrant], unreadable: Int) {
             let frame = try Self.list([row])
             let data = Data(try S.served(frame["reply"], method: .permissionsListAll).utf8)
-            guard case let .inventory(_, modules) = try PermissionsReplyParser.listReply(from: data),
+            guard case let .inventory(_, modules, _) = try PermissionsReplyParser.listReply(from: data),
                   modules.count == 1, case let .listed(grants, unreadable) = modules[0].state else {
                 Issue.record("the list didn't read")
                 throw CancellationError()

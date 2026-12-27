@@ -14,7 +14,7 @@ final class HiringProgressSheet: HiringSheet {
         self.words = words
         self.close = close
         self.back = back
-        super.init(title: "Hiring \(words.name)")
+        super.init(title: String(localized: .Hiring.hireUnderWay(name: words.name)))
         progress.onChange = { [weak self] in self?.redraw() }
     }
 
@@ -35,8 +35,8 @@ final class HiringProgressSheet: HiringSheet {
 
     override func boxes(_ layout: HiringLayout) -> (content: MenuBox, footer: MenuBox) {
         let state = progress.state
-        let titles = ["Make \(words.name)", "Give it its persona and purpose",
-                      "Start its first chat on \(words.harness)", "Tell it who hired it and who it reports to"]
+        let titles = [String(localized: .Hiring.hireStepMake(name: words.name)), String(localized: .Hiring.hireStepPersona),
+                      String(localized: .Hiring.hireStepStart(harness: words.harness)), String(localized: .Hiring.hireStepTell)]
         let rows = zip(titles, Self.marks(state, words: words)).map { title, mark in
             let icon: MenuBox = switch mark {
             case .waiting: .icon("circle", size: 16, color: PaperPalette.inkFaint)
@@ -58,7 +58,7 @@ final class HiringProgressSheet: HiringSheet {
         let retry: Bool
         switch state {
         case .pending:
-            states = [layout.note("Closing this doesn't stop the hire.")]
+            states = [layout.note(String(localized: .Hiring.hireClosingFine))]
             retry = false
         case .started:
             states = []
@@ -69,7 +69,7 @@ final class HiringProgressSheet: HiringSheet {
             retry = true
         case .refused(let code, let detail, _):
             return (layout.note(HiringWords.refusal(code, detail: detail, in: words), color: PaperPalette.brick),
-                    layout.button("Back") { [weak self] in
+                    layout.button(String(localized: .Hiring.hireBack)) { [weak self] in
                         self?.back()
                         self?.dismiss(animated: true)
                     })
@@ -84,9 +84,9 @@ final class HiringProgressSheet: HiringSheet {
             retry = true
         }
         let content = MenuBox.column((rows.isEmpty ? [] : [layout.group(rows)]) + states, gap: 6, width: layout.width)
-        let footer = retry ? layout.actions(.init(title: "Close", perform: close),
-            .init(title: "Try again", kind: .primary) { [weak progress] in progress?.attempt() })
-            : layout.button("Close", perform: close)
+        let footer = retry ? layout.actions(.init(title: String(localized: .Hiring.verifyClose), perform: close),
+            .init(title: String(localized: .Hiring.tryAgain), kind: .primary) { [weak progress] in progress?.attempt() })
+            : layout.button(String(localized: .Hiring.verifyClose), perform: close)
         return (content, footer)
     }
 }

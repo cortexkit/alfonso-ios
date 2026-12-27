@@ -817,6 +817,10 @@ struct SendProblemTests {
         #expect(problem("model_unknown", names).explanation
             == "Claude Opus 5.6 isn't available on Studio any more. Choose another model, then send again.")
         #expect(problem("model_unknown").explanation == "This Fonso's model isn't available any more. Choose another model, then send again.")
+        let changed = problem("account_selection_final", ["cause": .string("spending_placement_changed")])
+        #expect(changed.kind == .triesEnded, "only the person sends it again")
+        #expect(changed.explanation == "The spending check was for a different key or cost. Send it again to check the current cost.")
+        #expect(problem("account_selection_final").kind == .refused)
         #expect(problem("a_later_code", names).kind == .refused)
     }
 

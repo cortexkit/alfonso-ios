@@ -31,6 +31,7 @@ private enum RoundSamples {
         let reply = try #require(object(name)["reply"] as? [String: Any])
         var card = try #require(reply["result"] as? [String: Any])
         card["kind"] = kind
+        card["configPlan"] = nil
         return try ElicitationRecord(wire: card)
     }
 

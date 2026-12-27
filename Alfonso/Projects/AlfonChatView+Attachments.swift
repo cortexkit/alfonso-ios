@@ -88,14 +88,14 @@ extension AlfonChatViewController {
         guard conversationIsKnown else { return nil }
         switch conversationTakesAttachments {
         case nil:
-            return "\(computerName ?? "The computer") can't tell yet whether \(agentLabel)'s chat takes photos or files."
+            return String(localized: .Projects.chatAttachUnsure(computer: computerName, name: agentLabel))
         case false?:
-            return "\(agentLabel)'s chat doesn't take photos or files."
+            return String(localized: .Projects.chatAttachNever(name: agentLabel))
         case true?:
             break
         }
         guard phoneMaySendAttachments else {
-            return "\(computerName ?? "The computer") doesn't let this phone send photos or files."
+            return String(localized: .Projects.chatAttachNotAllowed(computer: computerName))
         }
         return nil
     }
@@ -510,7 +510,7 @@ extension AlfonChatViewController {
 
         guard let refusal else {
             guard let data else {
-                sendError = "That photo could not be read."
+                sendError = String(localized: .Projects.chatPhotoUnread)
                 updateComposer()
                 refreshScreen()
                 return
@@ -629,7 +629,7 @@ extension AlfonChatViewController {
             guard !Task.isCancelled else { return }
             photoPreparationTasks[stage.id] = nil
             failPhotoPreparation(id: stage.id, message: (error as? ChatAttachmentFile.Refusal)?.localizedDescription
-                                 ?? "\(stage.filename) could not be read.")
+                                 ?? String(localized: .Projects.chatFileUnread(file: stage.filename)))
         }
     }
 
@@ -766,7 +766,7 @@ extension AlfonChatViewController {
 
     private func finishPickedPhotoDataLoadFailure(id: UUID) {
         photoPreparationTasks[id] = nil
-        failPhotoPreparation(id: id, message: "That photo could not be read.")
+        failPhotoPreparation(id: id, message: String(localized: .Projects.chatPhotoUnread))
     }
 
     private func failPhotoPreparation(id: UUID, message: String) {
@@ -847,7 +847,7 @@ extension AlfonChatViewController {
         defer { if !Task.isCancelled { photoPreparationTasks[id] = nil } }
         guard preparationStages(holding: id) != nil else { return }
         guard let prepared else {
-            failPhotoPreparation(id: id, message: "That image is too large to send, even after resizing.")
+            failPhotoPreparation(id: id, message: String(localized: .Projects.chatPhotoTooLarge))
             return
         }
 
@@ -867,7 +867,7 @@ extension AlfonChatViewController {
         catch {
             guard !Task.isCancelled else { return }
             failPhotoPreparation(id: id, message: (error as? ChatAttachmentFile.Refusal)?.localizedDescription
-                                 ?? "That photo could not be read.")
+                                 ?? String(localized: .Projects.chatPhotoUnread))
             return
         }
         guard !Task.isCancelled else { return }
@@ -903,7 +903,7 @@ extension AlfonChatViewController {
     /// notice would go away with the first one.
     func showLostAttachmentNotice() {
         guard compositions.hasLostAttachments(for: session, on: client.computerID) else { return }
-        sendError = "A photo or file couldn't be kept. Attach it again."
+        sendError = String(localized: .Projects.chatAttachmentLost)
         guard sessionRoute != nil else { return }
         compositions.forgetLostAttachments(for: session, on: client.computerID)
     }
@@ -944,7 +944,7 @@ extension AlfonChatViewController {
               selected.allSatisfy({ $0.preparedAttachment != nil })
         else {
             if sendError == nil {
-                sendError = "That photo could not finish preparing. Remove it and choose it again."
+                sendError = String(localized: .Projects.chatPhotoUnfinished)
             }
             updateComposer()
             updateComposerBanner()
@@ -1004,7 +1004,7 @@ extension AlfonChatViewController {
                 synchronizePreparedAttachmentCache()
             } catch {
                 sendError = (error as? ChatAttachmentFile.Refusal)?.localizedDescription
-                    ?? "\(url.lastPathComponent) could not be read."
+                    ?? String(localized: .Projects.chatFileUnread(file: url.lastPathComponent))
             }
         }
         updateComposer()
@@ -1064,7 +1064,7 @@ extension AlfonChatViewController: UIDropInteractionDelegate {
                     urls.append(dropped.url)
                     temporaryDirectories.append(dropped.directory)
                 } else {
-                    sendError = "\(provider.suggestedName ?? "Attachment") could not be read."
+                    sendError = String(localized: .Projects.chatFileUnread(file: provider.suggestedName))
                 }
             }
             await stageFiles(urls)

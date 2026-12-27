@@ -365,7 +365,7 @@ struct ShareSessionAppTests: AsyncPredicateTestWaits {
         let pending = try #require(extensionSender.record([item], caller: ShareCallTests.caller).first)
         #expect(pending.request?.module == ChatRouting.readerModule)
         let refusalURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/phone-reader-send-moved-v1/01-send-moving.json")
+            .appendingPathComponent("Fixtures/phone-reader-send-moved-v2/01-send-moving.json")
         let reply = try FedShareCodec.outcome(FedFrame(type: "share_result",
             fields: ["share_id": .string(item.id), "k": .string("error")], body: Data(contentsOf: refusalURL)))
         let claim = try ShareHandOffTests.attempt(item.id, ledger: ledger, answer: reply)

@@ -2,40 +2,41 @@ import SubcFed
 import UIKit
 
 extension CatalogUseNames {
-    func reviewRecoveryComputerName(_ key: String?) -> String {
-        guard let key, CatalogJSON.requiredString(computers[key]) != nil else { return HiringWords.unnamedComputer }
+    /// Nil for a computer without a name.
+    func reviewRecoveryComputerName(_ key: String?) -> String? {
+        guard let key, CatalogJSON.requiredString(computers[key]) != nil else { return nil }
         return computerName(key)
     }
 }
 
 enum CatalogReviewIncompleteWarning {
-    static let title = "Some packages couldn’t be checked."
+    static let title = String(localized: .Catalog.pkgIncompleteTitle)
 
-    static func lines(_ checks: [CatalogReview.IncompleteCheck], subject: CatalogReview.Subject?, computer: String) -> [String] {
+    static func lines(_ checks: [CatalogReview.IncompleteCheck], subject: CatalogReview.Subject?, computer: String?) -> [String] {
         let limit = 5
         var lines = checks.prefix(limit).map { line($0, subject: subject, computer: computer) }
-        if checks.count > limit { lines.append("and \(checks.count - limit) more") }
+        if checks.count > limit { lines.append(String(localized: .Catalog.pkgAndMore(count: String(checks.count - limit)))) }
         return lines
     }
 
-    private static func line(_ check: CatalogReview.IncompleteCheck, subject: CatalogReview.Subject?, computer: String) -> String {
+    private static func line(_ check: CatalogReview.IncompleteCheck, subject: CatalogReview.Subject?, computer: String?) -> String {
         let title = subject?.package == check.package ? subject?.title : nil
         let name = check.package.name
         let package = "\(title ?? CatalogPackageLabel.reviewed(name)) \(CatalogPackageLabel.reviewed(version: check.package.version, of: name))"
         let module = check.moduleID.map { ModuleNames.name(for: $0) }
         return switch (check.code, module) {
         case ("capability_missing", .some(let name)):
-            "\(name) on \(computer) is too old to check \(package). Update \(name), then review again."
+            String(localized: .Catalog.pkgUncheckedTooOld(module: name, computer: computer, package: package, again: name))
         case ("consumer_unavailable", .some(let name)):
-            "\(name) didn’t answer about \(package). Review again in a moment."
+            String(localized: .Catalog.pkgUncheckedNoAnswer(module: name, package: package))
         case ("module_off", .some(let name)):
-            "\(name) is turned off on \(computer), so \(package) couldn’t be checked."
+            String(localized: .Catalog.pkgUncheckedOff(module: name, computer: computer, package: package))
         case ("capability_missing", nil), ("consumer_unavailable", nil), ("module_off", nil):
-            "\(package) couldn’t be checked on \(computer)."
-        case ("no_consumer", _): "No module on \(computer) can run \(package)."
-        case ("dependent_skipped", _): "\(package) wasn’t checked because a package it needs couldn’t be."
-        case ("role_not_provided", _): "No module on \(computer) provides what \(package) needs."
-        default: "\(package) couldn’t be checked."
+            String(localized: .Catalog.pkgUncheckedOn(package: package, computer: computer))
+        case ("no_consumer", _): String(localized: .Catalog.pkgUncheckedNoModule(computer: computer, package: package))
+        case ("dependent_skipped", _): String(localized: .Catalog.pkgUncheckedDependency(package: package))
+        case ("role_not_provided", _): String(localized: .Catalog.pkgUncheckedNoRole(computer: computer, package: package))
+        default: String(localized: .Catalog.pkgUnchecked(package: package))
         }
     }
 }
@@ -48,44 +49,44 @@ extension CatalogReviewDecisionModel.Failure {
         }
     }
 
-    func explanation(on computer: String) -> String {
+    func explanation(on computer: String?) -> String {
         switch self {
         case .invalid(let shape):
             switch shape {
             case .incomplete: CatalogReviewIncompleteWarning.title
-            case .proposalBound: "This review belongs to a proposal."
-            case .expired: "The review expired. Check the packages again."
-            case .wrongBinding: "The review doesn’t match the selected package versions."
-            default: "Couldn’t check. The computer returned review information this app can’t use."
+            case .proposalBound: String(localized: .Catalog.pkgForProposal)
+            case .expired: String(localized: .Catalog.pkgRefusalOver)
+            case .wrongBinding: String(localized: .Catalog.pkgReviewMismatch)
+            default: String(localized: .Catalog.pkgReviewUnreadable)
             }
         case .incomplete: CatalogReviewIncompleteWarning.title
         case .refused(let refusal): refusal.explanation(on: computer)
         case .read(let failure):
             switch failure {
-            case .expired: "The review expired. Check the packages again."
-            case .invalidContent: "This file doesn’t match the review. Check the packages again."
+            case .expired: String(localized: .Catalog.pkgRefusalOver)
+            case .invalidContent: String(localized: .Catalog.pkgFileMismatch)
             case .refused(let refusal): refusal.explanation(on: computer)
-            case .unavailable: "Couldn’t check the review."
+            case .unavailable: String(localized: .Catalog.pkgReviewFailed)
             }
-        case .unavailable: "Couldn’t check on \(computer)."
-        case .notSent: "The decision wasn’t sent. Check the packages again."
-        case .baselineChanged: "The installed versions changed. Check the packages again."
+        case .unavailable: String(localized: .Catalog.pkgFailureNoAnswer(computer: computer))
+        case .notSent: String(localized: .Catalog.pkgDecisionNotSent)
+        case .baselineChanged: String(localized: .Catalog.pkgBaselineChanged)
         }
     }
 }
 
 extension CatalogReviewRefusal {
-    func explanation(on computer: String) -> String {
+    func explanation(on computer: String?) -> String {
         switch kind {
         case .incomplete: CatalogReviewIncompleteWarning.title
-        case .proposalBound: "This review belongs to a proposal."
-        case .reviewRequired: "This request needs a checked review."
-        case .requiresNewerApp: "Update Alfonso on this phone to see this review."
-        case .approvalNotNeeded: "This version no longer needs approval on \(computer)."
-        case .expired: "The review expired. Check the packages again."
-        case .sourceMismatch: "This file doesn’t match the review. Check the packages again."
-        case .replaced, .replaceMismatch, .changed, .containersMismatch: "The review changed. Check the packages again."
-        default: "Couldn’t check."
+        case .proposalBound: String(localized: .Catalog.pkgForProposal)
+        case .reviewRequired: String(localized: .Catalog.pkgNeedsReview)
+        case .requiresNewerApp: String(localized: .Catalog.pkgNeedsNewerApp)
+        case .approvalNotNeeded: String(localized: .Catalog.pkgRefusalNotNeeded(computer: computer))
+        case .expired: String(localized: .Catalog.pkgRefusalOver)
+        case .sourceMismatch: String(localized: .Catalog.pkgFileMismatch)
+        case .replaced, .replaceMismatch, .changed, .containersMismatch: String(localized: .Catalog.pkgRefusalChanged)
+        default: String(localized: .Catalog.pkgCheckFailed)
         }
     }
 
@@ -103,9 +104,9 @@ extension CatalogReviewContent {
     func recovery(_ recovery: CatalogReviewDecisionModel.Recovery, checkAgain: @escaping () -> Void,
                   close: @escaping () -> Void) -> [MenuBox] {
         switch recovery {
-        case .tryAgain: [capsule("Try again", primary: true, perform: checkAgain), capsule("Cancel", perform: close)]
-        case .checkAgain: [capsule("Check again", primary: true, perform: checkAgain), capsule("Cancel", perform: close)]
-        case .closeOnly: [capsule("Close", perform: close)]
+        case .tryAgain: [capsule(String(localized: .Catalog.tryAgain), primary: true, perform: checkAgain), capsule(String(localized: .Catalog.pkgCancel), perform: close)]
+        case .checkAgain: [capsule(String(localized: .Catalog.pkgCheckAgain), primary: true, perform: checkAgain), capsule(String(localized: .Catalog.pkgCancel), perform: close)]
+        case .closeOnly: [capsule(String(localized: .Catalog.pkgClose), perform: close)]
         }
     }
 }

@@ -653,15 +653,15 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
 
     init(current: HomeSection = .alfonsos, account: String? = nil) {
         entries = [
-            Entry(title: "Fonsos", systemImage: "person.2", destination: .alfonsos),
-            Entry(title: "Rooms", systemImage: "number", destination: .rooms),
-            Entry(title: "Flows", systemImage: "flowchart", destination: .flows),
-            Entry(title: "Catalog", systemImage: "shippingbox", destination: .catalog),
-            Entry(title: "Computers", systemImage: "desktopcomputer", destination: .computers),
+            Entry(title: String(localized: .Home.menuFonsos), systemImage: "person.2", destination: .alfonsos),
+            Entry(title: String(localized: .Home.menuRooms), systemImage: "number", destination: .rooms),
+            Entry(title: String(localized: .Home.menuFlows), systemImage: "flowchart", destination: .flows),
+            Entry(title: String(localized: .Home.menuCatalog), systemImage: "shippingbox", destination: .catalog),
+            Entry(title: String(localized: .Home.menuComputers), systemImage: "desktopcomputer", destination: .computers),
             Entry(title: SignInsWords.title, systemImage: "key", destination: .signIns),
-            Entry(title: "Quotas", systemImage: "gauge.with.dots.needle.50percent", destination: .quotas),
-            Entry(title: "Budgets", systemImage: "wallet.bifold", destination: .budgets),
-            Entry(title: "Permissions", systemImage: "checkmark.shield", destination: .permissions),
+            Entry(title: String(localized: .Home.menuQuotas), systemImage: "gauge.with.dots.needle.50percent", destination: .quotas),
+            Entry(title: String(localized: .Home.menuBudgets), systemImage: "wallet.bifold", destination: .budgets),
+            Entry(title: String(localized: .Home.menuPermissions), systemImage: "checkmark.shield", destination: .permissions),
         ]
         self.current = current
         self.account = account.flatMap { $0.isEmpty ? nil : $0 }
@@ -723,7 +723,7 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
 
         let close = UIButton(configuration: .glassCircle(
             symbol: "xmark", pointSize: 16, weight: .semibold, foreground: Self.ink))
-        close.accessibilityLabel = "Close menu"
+        close.accessibilityLabel = String(localized: .Home.menuClose)
         close.accessibilityIdentifier = "menu.close"
         close.addAction(UIAction { [weak self] _ in self?.requestClose?() }, for: .touchUpInside)
 
@@ -760,7 +760,7 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
     private func applyAccount() {
         accountBadge.text = account.map { String($0.prefix(1)).uppercased() }
         accountLabel.text = account
-        accountLabel.accessibilityLabel = account.map { "Signed in as \($0)" }
+        accountLabel.accessibilityLabel = account.map { String(localized: .Home.menuSignedIn(account: $0)) }
         accountBadge.isHidden = account == nil
         accountLabel.isHidden = account == nil
     }
@@ -784,7 +784,7 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
 
         settingsButton.configuration = .glassCircle(
             symbol: "gearshape", pointSize: 18, weight: .regular, foreground: Self.ink)
-        settingsButton.accessibilityLabel = "Settings"
+        settingsButton.accessibilityLabel = String(localized: .Home.menuSettings)
         settingsButton.accessibilityIdentifier = "menu.settings"
         settingsButton.addAction(UIAction { [weak self] _ in self?.onSelect?(.settings) }, for: .touchUpInside)
 
@@ -830,7 +830,7 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
         let entry = indexPath.row < entries.count ? entries[indexPath.row] : nil
         let current = entry.map(isCurrent) ?? false
         var config = cell.defaultContentConfiguration()
-        config.text = entry?.title ?? "Hire a Fonso…"
+        config.text = entry?.title ?? String(localized: .Home.menuHire)
         config.textProperties.font = UIFontMetrics(forTextStyle: .body)
             .scaledFont(for: Self.rounded(18, current ? .semibold : .regular))
         config.textProperties.color = Self.ink

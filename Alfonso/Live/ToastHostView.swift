@@ -181,7 +181,7 @@ private final class ToastCard: UIControl {
         isAccessibilityElement = true
         accessibilityIdentifier = "live-update-toast"
         accessibilityTraits = .button
-        accessibilityCustomActions = [UIAccessibilityCustomAction(name: "Dismiss") { [weak self] _ in
+        accessibilityCustomActions = [UIAccessibilityCustomAction(name: String(localized: .Live.noticesDismiss)) { [weak self] _ in
             guard let self else { return false }
             self.dismiss?()
             return true

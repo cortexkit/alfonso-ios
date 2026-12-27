@@ -2006,10 +2006,10 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
         var words: [UIMenuElement] = []
         if !record.text.isEmpty {
             words = [
-                UIAction(title: "Copy", image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in
+                UIAction(title: String(localized: .Projects.chatCopy), image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in
                     self?.copyDestination.copy(record.text)
                 },
-                UIAction(title: "Quote", image: UIImage(systemName: "text.quote")) { [weak self] _ in
+                UIAction(title: String(localized: .Projects.writtenQuote), image: UIImage(systemName: "text.quote")) { [weak self] _ in
                     self?.onQuoteMessage?(record.text)
                 },
             ]
@@ -2020,9 +2020,9 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
         }
         if let waiting = waitingActions(record) {
             if let edit = waiting.edit {
-                changes.append(UIAction(title: "Edit", image: UIImage(systemName: "pencil")) { _ in edit() })
+                changes.append(UIAction(title: String(localized: .Projects.chatEdit), image: UIImage(systemName: "pencil")) { _ in edit() })
             }
-            changes.append(delete("Delete", waiting.delete))
+            changes.append(delete(String(localized: .Projects.chatDelete), waiting.delete))
         } else if let title = removalTitle(record) {
             changes.append(delete(title) { [weak self] in self?.onRemoveMessage?(record) })
         }

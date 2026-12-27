@@ -19,7 +19,7 @@ final class AskDraftCard: UIView {
         self.relayout = relayout
         let actions = AskPageControlSlot()
         self.actions = actions
-        let heading = AskPageUI.text("Your draft", .preferredFont(forTextStyle: .headline, compatibleWith: traits))
+        let heading = AskPageUI.text(String(localized: .Asks.draftHeading), .preferredFont(forTextStyle: .headline, compatibleWith: traits))
         heading.accessibilityTraits.insert(.header)
         let body = AskPageUI.text(text, .preferredFont(forTextStyle: .body, compatibleWith: traits))
         let bodyColumn = AskPageUI.column([heading, body, actions], gap: 12)
@@ -34,11 +34,11 @@ final class AskDraftCard: UIView {
     required init?(coder: NSCoder) { fatalError("Not used") }
 
     private func showActions(confirming: Bool) {
-        let first = button(confirming ? "Cancel" : "Copy") { [weak self] in
+        let first = button(confirming ? String(localized: .Asks.draftCancel) : String(localized: .Asks.draftCopy)) { [weak self] in
             guard let self else { return }
             if confirming { showActions(confirming: false) } else { copy() }
         }
-        let second = button(confirming ? "Discard draft" : "Discard", destructive: true) { [weak self] in
+        let second = button(confirming ? String(localized: .Asks.draftConfirmDiscard) : String(localized: .Asks.draftDiscard), destructive: true) { [weak self] in
             guard let self else { return }
             if confirming { discard() } else { showActions(confirming: true) }
         }

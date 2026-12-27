@@ -19,73 +19,74 @@ struct NewRoomDraft: Codable, Equatable {
     }
 }
 
+/// `computer` is nil in all of these for a computer without a name.
 enum RoomLifecycleWording {
-    private static let roomActionFailure = "The computer couldn't complete this room action."
+    private static let roomActionFailure = String(localized: .Rooms.memberFailed)
 
-    static func refusal(_ code: String?, computer: String = HiringWords.unnamedComputer) -> String {
+    static func refusal(_ code: String?, computer: String? = nil) -> String {
         switch code {
-        case "title_empty": "Give the room a title."
-        case "title_too_long": "Keep the title to 120 characters or fewer."
-        case "agent_unknown", "name_unknown": "\(computer) doesn't know that Fonso."
-        case "invalid_invitee", "operator_cannot_invite_external": "Only your own Fonsos can be invited."
-        case "terminal": "This room has already ended."
-        case "not_a_member": "Join this room before changing its members."
-        case "forbidden": "This action isn't available in this room."
-        case "send_id_conflict": "The computer couldn't match this retry to the original action."
+        case "title_empty": String(localized: .Rooms.newRoomTitleEmpty)
+        case "title_too_long": String(localized: .Rooms.newRoomTitleLong)
+        case "agent_unknown", "name_unknown": String(localized: .Rooms.fonsoNotKnown(computer: computer))
+        case "invalid_invitee", "operator_cannot_invite_external": String(localized: .Rooms.onlyOwnFonsos)
+        case "terminal": String(localized: .Rooms.memberEndedBefore)
+        case "not_a_member": String(localized: .Rooms.joinBeforeMembers)
+        case "forbidden": String(localized: .Rooms.roomActionUnavailable)
+        case "send_id_conflict": String(localized: .Rooms.retryNotMatched)
         case "signal_target_not_post": roomActionFailure
         default: roomActionFailure
         }
     }
-    static func failure(_ error: Error, computer: String = HiringWords.unnamedComputer) -> String {
+    static func failure(_ error: Error, computer: String? = nil) -> String {
         if let unresolved = error as? RoomLifecycleUnresolved { return pending(unresolved.action, computer: computer) }
         if error.storeBusyRetryDelay != nil {
-            return "The computer is busy. This isn't done yet. Try again to continue the same action."
+            return String(localized: .Rooms.actionBusy)
         }
         if let code = error.managementCode { return refusal(code, computer: computer) }
-        return "The result hasn't been confirmed. Try again to check the same action."
+        return String(localized: .Rooms.actionUnconfirmed)
     }
 
-    static func hubNotReady(_ computer: String) -> String {
-        "Shared rooms aren't ready on \(computer) yet. Try again in a moment."
+    static func hubNotReady(_ computer: String?) -> String {
+        String(localized: .Rooms.newRoomNotReady(computer: computer))
     }
 
     /// A create refused because the computer's hub link isn't ready yet gets
     /// its own line; every other outcome reads as `failure` says.
-    static func createFailure(_ error: Error, computer: String = HiringWords.unnamedComputer) -> String {
+    static func createFailure(_ error: Error, computer: String? = nil) -> String {
         error.hubNotReadyRetryDelay != nil ? hubNotReady(computer) : failure(error, computer: computer)
     }
 
-    static func pending(_ action: RoomLifecycleActions.Action?, computer: String = HiringWords.unnamedComputer) -> String {
-        guard let action else { return "The result hasn't been confirmed. Try again to check the same action." }
+    static func pending(_ action: RoomLifecycleActions.Action?, computer: String? = nil) -> String {
+        guard let action else { return String(localized: .Rooms.actionUnconfirmed) }
         switch action.kind {
         case .create:
             if action.isHubNotReady { return hubNotReady(computer) }
-            return pendingCreation(title: action.draft?.trimmedTitle ?? "this room")
+            return pendingCreation(title: action.draft?.trimmedTitle)
         case .invite:
-            return "Inviting \(action.agent ?? "this Fonso") isn't confirmed yet. Tap Try again in Invite Fonsos to check."
+            return String(localized: .Rooms.inviteUnconfirmed(name: action.agent))
         case .leave:
-            return "Leaving this room isn't confirmed yet. Tap Leave room again to check."
+            return String(localized: .Rooms.leaveUnconfirmed)
         case .adjourn:
-            return "Adjourning this room isn't confirmed yet. Tap Adjourn room again to check."
+            return String(localized: .Rooms.adjournUnconfirmed)
         case .remove:
-            return "Removing \(action.agent ?? "this Fonso") isn't confirmed yet. Tap Remove again to check."
+            return String(localized: .Rooms.removeUnconfirmed(name: action.agent))
         }
     }
 
     /// Under "Cedar couldn't be added.", for a saved invite that names its
     /// Fonso only by name and so isn't sent again.
-    static let chooseFonsoAgain = "Another Fonso may have this name by now. Choose the Fonso again."
+    static let chooseFonsoAgain = String(localized: .Rooms.inviteChooseAgain)
 
-    static func pendingCreation(title: String) -> String {
-        "Creating “\(title)” isn't confirmed yet. Tap Try again in New room to check."
+    static func pendingCreation(title: String?) -> String {
+        String(localized: .Rooms.createUnconfirmed(title: title))
     }
 
     static func retryTitle(for kind: RoomLifecycleActions.Action.Kind) -> String {
         switch kind {
-        case .leave: "Leave room"
-        case .adjourn: "Adjourn room"
-        case .create, .invite: "Try again"
-        case .remove: "Remove"
+        case .leave: String(localized: .Rooms.memberLeave)
+        case .adjourn: String(localized: .Rooms.memberAdjourn)
+        case .create, .invite: String(localized: .Rooms.tryAgain)
+        case .remove: String(localized: .Rooms.memberRemove)
         }
     }
 }

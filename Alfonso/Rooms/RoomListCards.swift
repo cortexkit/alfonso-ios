@@ -14,16 +14,16 @@ final class RoomCardView: UIControl {
             let amount: Int
             let mentions: Bool
             var text: String { (mentions ? "@" : "") + (amount > 99 ? "99+" : String(amount)) }
-            var accessibilityLabel: String { "\(amount) \(mentions ? "mentions" : "unread")" }
+            var accessibilityLabel: String { String(localized: mentions ? .Rooms.mentionsCount(count: amount) : .Rooms.unreadCount(count: amount)) }
         }
 
         init(_ row: RoomsListRow, isEnded: Bool = false, now: Date) {
             roomID = row.room.roomId
-            title = row.room.title ?? "Untitled room"
+            title = row.room.title ?? String(localized: .Rooms.roomUntitled)
             meeting = row.room.mode == "meeting"
             ended = isEnded
             syncNote = row.hubFault == nil ? nil : SharedRoomWording.notSyncing
-            var parts = [meeting ? "Meeting" : "Channel"]
+            var parts = [meeting ? String(localized: .Rooms.roomMeeting) : String(localized: .Rooms.roomChannel)]
             let state = row.room.state.lowercased()
             if state != "active" { parts.append(state == "canceled" ? "cancelled" : state) }
             if let activity = RoomWording.lastActivity(row.lastActivityDate, now: now) { parts.append(activity) }
@@ -298,7 +298,7 @@ final class RoomRefusalDetails: UIView {
 
     init(lines: [String], mayDismiss: Bool, dismiss: @escaping () -> Void) {
         labels = lines.map { RoomsUI.label($0, font: RoomStyle.meta, color: RoomsUI.Ink.inkSoft) }
-        button = PaperButton("Dismiss", style: Self.buttonStyle, action: dismiss)
+        button = PaperButton(String(localized: .Rooms.roomRefusalDismiss), style: Self.buttonStyle, action: dismiss)
         super.init(frame: .zero)
         button.isEnabled = mayDismiss
         labels.forEach(addSubview)
@@ -309,7 +309,7 @@ final class RoomRefusalDetails: UIView {
 
     static func height(lines: [String], width: CGFloat, category: UIContentSizeCategory) -> CGFloat {
         lines.reduce(CGFloat.zero) { $0 + RoomsUI.textSize($1, font: RoomStyle.meta, width: width).height + 12 }
-            + PaperButton.height(for: "Dismiss", width: width, category: category, style: buttonStyle)
+            + PaperButton.height(for: String(localized: .Rooms.roomRefusalDismiss), width: width, category: category, style: buttonStyle)
     }
 
     override func layoutSubviews() {

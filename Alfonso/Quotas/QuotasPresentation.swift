@@ -60,15 +60,15 @@ enum QuotasPresentation {
     /// Why an account has no reading. A class that this build doesn't know says only that there is none.
     static func noReading(_ errorClass: String) -> String {
         let reason: String? = switch errorClass {
-        case "credential_unusable": "The sign-in or key can't be used."
-        case "credential_rejected": "The provider refused the sign-in or key."
-        case "local_source_unavailable": "The program on the computer that it comes from can't be read."
-        case "upstream_failed": "The provider or the Credential Vault can't be reached right now."
-        case "decode_failed": "The provider answered in a way that Usage Limits doesn't understand."
-        case "internal_error": "Usage Limits has a fault."
+        case "credential_unusable": String(localized: .Quotas.quotaNoReadingUnusable)
+        case "credential_rejected": String(localized: .Quotas.quotaNoReadingRefused)
+        case "local_source_unavailable": String(localized: .Quotas.quotaNoReadingProgram)
+        case "upstream_failed": String(localized: .Quotas.quotaNoReadingUnreachable)
+        case "decode_failed": String(localized: .Quotas.quotaNoReadingUnclear)
+        case "internal_error": String(localized: .Quotas.quotaNoReadingFault)
         default: nil
         }
-        return ["No reading.", reason].compactMap(\.self).joined(separator: " ")
+        return [String(localized: .Quotas.quotaReadingNone), reason].compactMap(\.self).joined(separator: " ")
     }
 
     private static let hiddenErrorClasses: Set<String> = ["credential_absent", "no_quota_reported"]
@@ -78,9 +78,28 @@ enum QuotasPresentation {
     }
 
     /// "claude-console" reads "Claude Console", "kimi-for-coding" reads
-    /// "Kimi For Coding", as `ck quota` names them.
+    /// "Kimi For Coding", as `ck quota` names them. Where the maker writes the same letters in its own way, as in
+    /// "DeepSeek", that counts.
     static func providerName(_ provider: String) -> String {
-        provider.split(separator: "-").map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
+        func letters(_ name: String) -> String { name.lowercased().filter { $0.isLetter || $0.isNumber } }
+        if let own = ProviderNames.byID[provider], letters(own) == letters(provider) { return own }
+        return provider.split(separator: "-").map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
+    }
+
+    /// The name on an entry's row: its account's, or for a stored key the provider's with the person's own word for the key.
+    static func rowName(_ entry: QuotaEntry) -> String {
+        if let account = accountName(entry) { return account }
+        let label = entry.isWithoutAccount ? entry.label.flatMap { PushPayloadReader.displayText($0, limit: 80) } : nil
+        return [providerName(entry.provider), label].compactMap(\.self).joined(separator: " · ")
+    }
+
+    /// How many rows a provider has, such as "2 accounts · 1 key". Two keys can belong to one account, so a key never counts as an account, and
+    /// neither does a sign-in that nobody could name.
+    static func countLine(_ group: ProviderGroup) -> String {
+        let nameless = group.entries.filter(\.isWithoutAccount), keys = nameless.count { $0.credentialRef?.hasPrefix("apikey:") == true }
+        let accounts = group.entries.count - nameless.count, signIns = nameless.count - keys
+        return [accounts > 0 ? String(localized: .Quotas.quotaAccounts(count: accounts)) : nil, signIns > 0 ? String(localized: .Quotas.quotaSignIns(count: signIns)) : nil,
+                keys > 0 ? String(localized: .Quotas.quotaKeys(count: keys)) : nil].compactMap(\.self).joined(separator: " · ")
     }
 
     /// The account's name: its email, else its organisation, else its vault
@@ -102,7 +121,7 @@ enum QuotasPresentation {
         let counts = names.compactMap { $0 }.reduce(into: [String: Int]()) { $0[$1, default: 0] += 1 }
         return zip(group.entries, names).map { entry, name in
             guard let name, counts[name, default: 0] > 1 else { return nil }
-            return entry.personId.map { "Person ID: \($0)" } ?? "Person not known yet"
+            return entry.personId.map { String(localized: .Quotas.quotaPerson(id: $0)) } ?? String(localized: .Quotas.quotaPersonUnknown)
         }
     }
 
@@ -112,14 +131,14 @@ enum QuotasPresentation {
             let person: String?
         }
         let labels = zip(group.entries, personLines(in: group)).map { entry, person in
-            Label(name: (accountName(entry) ?? providerName(entry.provider)).folding(options: .caseInsensitive, locale: nil),
+            Label(name: rowName(entry).folding(options: .caseInsensitive, locale: nil),
                   person: person)
         }
         var sources: [Label: Set<String>] = [:]
         for (label, id) in zip(labels, computerIDs) { sources[label, default: []].insert(id) }
         return zip(labels, computerIDs).map { label, id in
             guard (sources[label]?.count ?? 0) > 1, let name = names[id] else { return nil }
-            return "On \(name)"
+            return String(localized: .Quotas.connOnComputer(computer: name))
         }
     }
 
@@ -127,20 +146,20 @@ enum QuotasPresentation {
     static func windowName(_ window: QuotaWindow) -> String {
         if let title = window.title?.trimmingCharacters(in: .whitespacesAndNewlines), !title.isEmpty { return title }
         switch window.windowKind {
-        case "five_hour": return "5 hours"
-        case "daily": return "Day"
-        case "weekly": return "Week"
-        case "monthly": return "Month"
+        case "five_hour": return String(localized: .Quotas.quotaFiveHours)
+        case "daily": return String(localized: .Quotas.quotaDay)
+        case "weekly": return String(localized: .Quotas.quotaWeek)
+        case "monthly": return String(localized: .Quotas.quotaMonth)
         default: break
         }
-        guard let minutes = window.windowMinutes, minutes > 0 else { return "Limit" }
+        guard let minutes = window.windowMinutes, minutes > 0 else { return String(localized: .Quotas.quotaLimit) }
         switch minutes {
-        case 1_440: return "Day"
-        case 10_080: return "Week"
+        case 1_440: return String(localized: .Quotas.quotaDay)
+        case 10_080: return String(localized: .Quotas.quotaWeek)
         default:
-            if minutes % 1_440 == 0 { return "\(minutes / 1_440) days" }
-            if minutes % 60 == 0 { return "\(minutes / 60) hours" }
-            return "\(minutes) minutes"
+            if minutes % 1_440 == 0 { return String(localized: .Quotas.quotaDays(days: minutes / 1_440)) }
+            if minutes % 60 == 0 { return String(localized: .Quotas.quotaHours(hours: minutes / 60)) }
+            return String(localized: .Quotas.quotaMinutes(minutes: minutes))
         }
     }
 
@@ -193,12 +212,12 @@ enum QuotasPresentation {
     /// `capacityKey`, each account counting its fraction used capped at one
     /// (the larger, when it has two limits in one group), and only the
     /// accounts that report the limit counted. A stale account counts with
-    /// its last good reading, as there.
+    /// its last good reading, as there. Keys without an account are left out, because two of them can share one limit.
     static func pooled(_ group: ProviderGroup) -> [Pooled] {
         var order: [String] = []
         var names: [String: String] = [:]
         var fractions: [String: [Double]] = [:]
-        for entry in group.entries {
+        for entry in group.entries where !entry.isWithoutAccount {
             var mine: [String: Double] = [:]
             var mineOrder: [String] = []
             for window in entry.windows {
@@ -242,7 +261,7 @@ enum QuotasPresentation {
     /// plan includes it, else "Pay as you go". A charge the phone doesn't know
     /// yet reads as pay as you go, the cautious side.
     static func charge(_ pool: QuotaUnmeteredPool) -> String {
-        pool.isIncluded ? "Quota unknown" : "Pay as you go"
+        pool.isIncluded ? String(localized: .Quotas.quotaUnknown) : String(localized: .Quotas.quotaPayAsYouGo)
     }
 
     /// An unmetered pool's name: the provider's title, or nil when it sent
@@ -263,7 +282,7 @@ enum QuotasPresentation {
         guard entries.allSatisfy({ $0.windows.isEmpty && $0.pools.isEmpty }) else { return nil }
         let pools = entries.flatMap(\.unmeteredPools)
         guard !pools.isEmpty else { return nil }
-        return pools.contains(where: \.isIncluded) ? "Quota unknown" : "Pay as you go"
+        return pools.contains(where: \.isIncluded) ? String(localized: .Quotas.quotaUnknown) : String(localized: .Quotas.quotaPayAsYouGo)
     }
 
     /// "in 4d 15h", "in 3h 53m", "in 7m", "in under a minute". Nil when the
@@ -272,21 +291,21 @@ enum QuotasPresentation {
         let seconds = date.timeIntervalSince(now)
         guard seconds > 0 else { return nil }
         let minutes = Int(seconds / 60)
-        if minutes < 1 { return "in under a minute" }
-        if minutes < 60 { return "in \(minutes)m" }
+        if minutes < 1 { return String(localized: .Quotas.aheadUnderMinute) }
+        if minutes < 60 { return String(localized: .Quotas.aheadMinutes(minutes: minutes)) }
         let hours = minutes / 60
-        if hours < 24 { return minutes % 60 == 0 ? "in \(hours)h" : "in \(hours)h \(minutes % 60)m" }
-        return hours % 24 == 0 ? "in \(hours / 24)d" : "in \(hours / 24)d \(hours % 24)h"
+        if hours < 24 { return minutes % 60 == 0 ? String(localized: .Quotas.aheadHours(hours: hours)) : String(localized: .Quotas.aheadHoursMinutes(hours: hours, minutes: minutes % 60)) }
+        return hours % 24 == 0 ? String(localized: .Quotas.aheadDays(days: hours / 24)) : String(localized: .Quotas.aheadDaysHours(days: hours / 24, hours: hours % 24))
     }
 
     /// "5 min ago", "2 h ago", for how old a reading is.
     static func age(of date: Date, now: Date) -> String {
         let minutes = max(0, Int(now.timeIntervalSince(date) / 60))
-        if minutes < 1 { return "just now" }
-        if minutes < 60 { return "\(minutes) min ago" }
+        if minutes < 1 { return String(localized: .Quotas.ageJustNow) }
+        if minutes < 60 { return String(localized: .Quotas.ageMinAgo(minutes: minutes)) }
         let hours = minutes / 60
-        if hours < 24 { return "\(hours) h ago" }
-        return "\(hours / 24) d ago"
+        if hours < 24 { return String(localized: .Quotas.ageHAgo(hours: hours)) }
+        return String(localized: .Quotas.ageDAgo(days: hours / 24))
     }
 
     /// "$192.19", "55,598.24 credits", "1,200 tokens": two decimals at most,
@@ -313,13 +332,13 @@ enum QuotasPresentation {
     static func staleReason(_ reason: String?) -> String? {
         switch reason {
         case nil: nil
-        case "upstream_failed": "the provider isn't answering"
-        case "auth_failed", "credential_rejected": "the sign-in was refused"
-        case "rate_limited": "the provider is limiting reads"
-        case "credential_unusable": "the sign-in or key can't be used"
-        case "local_source_unavailable": "the program it comes from can't be read"
-        case "decode_failed": "the provider's answer can't be read"
-        case "internal_error": "Usage Limits has a fault"
+        case "upstream_failed": String(localized: .Quotas.quotaWhySilent)
+        case "auth_failed", "credential_rejected": String(localized: .Quotas.quotaWhyRefused)
+        case "rate_limited": String(localized: .Quotas.quotaWhyLimits)
+        case "credential_unusable": String(localized: .Quotas.quotaWhyUnusable)
+        case "local_source_unavailable": String(localized: .Quotas.quotaWhyProgram)
+        case "decode_failed": String(localized: .Quotas.quotaWhyUnclear)
+        case "internal_error": String(localized: .Quotas.quotaWhyFault)
         default: nil
         }
     }

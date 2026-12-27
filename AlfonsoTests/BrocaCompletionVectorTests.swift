@@ -39,10 +39,10 @@ struct BrocaCompletionVectorTests {
 
     @Test func theSamplesMatchTheirPinnedDigests() throws {
         let sums = try Self.data("SHA256SUMS")
-        #expect(Self.sha256(sums) == "a3292164abe293217b142b33bce4b2205ff5e454f87b77fb30cacda5a631cb54",
+        #expect(Self.sha256(sums) == "be946447174314949a366ff91657dca8d019bcf2cf4e27e18a913c5bf5a1e225",
                 "phone-reader-broca-completion-v1's SHA256SUMS changed")
         #expect(Self.sha256(try Self.data("README.md"))
-                == "3a8a70da509e4206ec120c46980dd76ab430034f877078f2803cc192d0cc2d88")
+                == "5cc1ae494d3c7e6f4c2576808e7fbde75032966659666d7f5bc233f57271bae7")
         let lines = String(decoding: sums, as: UTF8.self).split(separator: "\n")
         #expect(lines.count == 10, "SHA256SUMS no longer lists the ten files")
         for line in lines {

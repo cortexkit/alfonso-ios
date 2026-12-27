@@ -89,7 +89,7 @@ final class PairComputerController: PairingPaperPage {
         list = PairingComputerList(environment: environment, fixtureComputers: fixtureComputers) { computer in
             await Self.save(computer, environment: environment, flow: model)
         }
-        super.init(title: "Pair a computer")
+        super.init(title: String(localized: .Pairing.pairTitle))
     }
 
     required init?(coder: NSCoder) { nil }
@@ -164,7 +164,7 @@ final class PairComputerController: PairingPaperPage {
 
     override func readingGroup(for element: UIView) -> Int {
         guard let label = firstPairingLabel(in: element) else { return 0 }
-        if label.hasPrefix("On the computer you're adding, run ") || ["Or confirm on another computer", "On your account"].contains(label) { return 1 }
+        if label.hasPrefix("On the computer you're adding, run ") || [String(localized: .Pairing.accountConfirm), String(localized: .Pairing.onYourAccount)].contains(label) { return 1 }
         return 0
     }
 
@@ -175,15 +175,15 @@ final class PairComputerController: PairingPaperPage {
             // The account takes no new pairing until the deletion is cancelled.
             return [deletion.approvalCard(width: width) { [environment] in
                 Task { await environment.accountDeletion?.cancel() }
-            }, menu.meta("You can pair a computer once the deletion is cancelled.").inset(x: PairingPaperMenu.inset, width: width)]
+            }, menu.meta(String(localized: .Pairing.pairAfterDeletion)).inset(x: PairingPaperMenu.inset, width: width)]
         }
-        let scan = "Scan or paste its pairing code"
+        let scan = String(localized: .Pairing.pairScanRow)
         let qr = MenuBox.icon("qrcode.viewfinder", size: 20, color: PaperPalette.ink)
         let arrow = menu.chevron()
         let label = menu.body(scan, width: menu.inner - qr.size.width - arrow.size.width - 2 * PairingPaperMenu.iconGap)
         var boxes: [MenuBox] = []
         if let unfinished = state.unfinished {
-            boxes.append(menu.card([menu.row(menu.body(unfinished)), menu.row(menu.button("Check again", .quiet, width: menu.inner) { [weak self] in
+            boxes.append(menu.card([menu.row(menu.body(unfinished)), menu.row(menu.button(String(localized: .Pairing.deviceCheckAgain), .quiet, width: menu.inner) { [weak self] in
                 self?.open(.unfinished)
             })]))
         }
@@ -195,7 +195,8 @@ final class PairComputerController: PairingPaperPage {
             var rows = state.computers.map { computer -> MenuBox in
                 let space = state.canConfirm ? menu.inner - arrow.size.width - PairingPaperMenu.iconGap : menu.inner
                 let dot = MenuBox.dot(7, color: computer.online ? PaperPalette.moss : PaperPalette.inkFaint)
-                let status = (computer.online ? "Online" : "Not online now") + (state.canConfirm ? "" : " · Not paired")
+                let status = (computer.online ? String(localized: .Pairing.accountOnline) : String(localized: .Pairing.accountOffline))
+                    + (state.canConfirm ? "" : " · " + String(localized: .Pairing.accountNotPaired))
                 let name = computer.listName
                 let copy = MenuBox.column([menu.body(name, width: space),
                     .line([dot, menu.meta(status, width: space - dot.size.width - PairingPaperMenu.detailGap)], gap: PairingPaperMenu.detailGap)],
@@ -206,9 +207,9 @@ final class PairComputerController: PairingPaperPage {
                 }
             }
             if state.failed {
-                rows.append(menu.status("Couldn't check your account for computers.", symbol: "exclamationmark.triangle", color: PaperPalette.brick))
+                rows.append(menu.status(String(localized: .Pairing.pairAccountUnread), symbol: "exclamationmark.triangle", color: PaperPalette.brick))
             }
-            let title = state.canConfirm || state.computers.isEmpty ? "Or confirm on another computer" : "On your account"
+            let title = state.canConfirm || state.computers.isEmpty ? String(localized: .Pairing.accountConfirm) : String(localized: .Pairing.onYourAccount)
             boxes += [menu.section(title, afterFootnote: true), menu.card(rows, retainRows: true)]
         }
         return boxes

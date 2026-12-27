@@ -23,7 +23,7 @@ final class RoomAgentPicker {
     }
 
     func render(width: CGFloat, category: UIContentSizeCategory, headerHeight: CGFloat, candidates: [RoomsViewModel.InviteCandidate],
-                emptyText: String = "No Fonsos to invite.", search: String, selected: Set<String>, enabled: Bool, footer: [(String, Bool)]) {
+                emptyText: String = String(localized: .Rooms.newRoomNoFonsos), search: String, selected: Set<String>, enabled: Bool, footer: [(String, Bool)]) {
         guard width > 40 else { return }
         let bodyWidth = width - 40
         var rows: [RoomsCollection<Row>.Item] = []
@@ -39,7 +39,7 @@ final class RoomAgentPicker {
         y += searchHeight + 14
         let filtered = Self.filtered(candidates, search: search)
         if filtered.isEmpty {
-            let text = candidates.isEmpty ? emptyText : "No matching Fonsos."
+            let text = candidates.isEmpty ? emptyText : String(localized: .Rooms.newRoomNoMatch)
             let size = RoomsUI.textSize(text, font: font, width: bodyWidth)
             add("empty", .message(text), RoomsUI.place(size, x: 20, y: y)); y += size.height + 14
         }
@@ -98,7 +98,7 @@ private final class RoomAgentSearchView: UIView {
     private let field = UITextField()
     private let symbol = RoomsUI.symbol("magnifyingglass", size: 15, color: RoomsUI.Ink.inkFaint, weight: .regular)
     private lazy var searchIcon = UIAccessibilityElement(accessibilityContainer: symbol)
-    private lazy var clear = RoomsUI.iconButton("Clear search", symbol: "xmark.circle.fill") { [weak self] in
+    private lazy var clear = RoomsUI.iconButton(String(localized: .Rooms.fonsoSearchClear), symbol: "xmark.circle.fill") { [weak self] in
         self?.field.text = ""
         self?.notify()
     }
@@ -109,15 +109,15 @@ private final class RoomAgentSearchView: UIView {
         self.changed = changed
         super.init(frame: .zero)
         field.text = search
-        field.placeholder = "Fonso name"
-        field.accessibilityLabel = "Search Fonsos"
-        field.accessibilityValue = search.isEmpty ? "Fonso name" : search
+        field.placeholder = String(localized: .Rooms.newRoomSearch)
+        field.accessibilityLabel = String(localized: .Rooms.deskSearchFonsos)
+        field.accessibilityValue = search.isEmpty ? String(localized: .Rooms.newRoomSearch) : search
         field.textColor = RoomsUI.Ink.ink
         field.autocapitalizationType = .none
         field.autocorrectionType = .no
         field.addTarget(self, action: #selector(notify), for: .editingChanged)
         [symbol, field, clear].forEach(surface.content.addSubview)
-        searchIcon.accessibilityLabel = "Search"
+        searchIcon.accessibilityLabel = String(localized: .Rooms.fonsoSearchIcon)
         searchIcon.accessibilityTraits = .image
         symbol.accessibilityElements = [searchIcon]
         symbol.isAccessibilityElement = false
@@ -130,7 +130,7 @@ private final class RoomAgentSearchView: UIView {
     @objc private func notify() {
         let text = field.text ?? ""
         clear.isHidden = text.isEmpty
-        field.accessibilityValue = text.isEmpty ? "Fonso name" : text
+        field.accessibilityValue = text.isEmpty ? String(localized: .Rooms.newRoomSearch) : text
         setNeedsLayout()
         changed(text)
     }
@@ -185,7 +185,7 @@ private final class RoomPickerTile: UIControl {
         addSubview(surface)
         isAccessibilityElement = true
         accessibilityLabel = author.name
-        accessibilityValue = selected ? "Selected" : "Not selected"
+        accessibilityValue = selected ? String(localized: .Rooms.catSelected) : String(localized: .Rooms.catNotSelected)
         accessibilityTraits = .button
         if selected { accessibilityTraits.insert(.selected) }
         if !enabled { accessibilityTraits.insert(.notEnabled) }

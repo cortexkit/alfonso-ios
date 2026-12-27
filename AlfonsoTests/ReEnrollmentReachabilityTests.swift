@@ -18,7 +18,7 @@ import UIKit
             .deletingLastPathComponent()
             .deletingLastPathComponent()
             .appendingPathComponent(relativePath)
-        return try String(contentsOf: url, encoding: .utf8)
+        return try UserFacingCopyTests.sourceWithCatalogCopy(at: url)
     }
 
     /// The scan reaches the real files.

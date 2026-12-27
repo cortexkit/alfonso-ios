@@ -41,6 +41,10 @@ class PrepushTests(unittest.TestCase):
         self.write("scripts/check-path-deps.py", "print('path checks')\n")
         self.write("scripts/check-sample-pins.py", "print('sample checks')\n")
         self.write("scripts/check-fail-closed.py", "print('fail-closed checks')\n")
+        self.write("scripts/check-nested-macros.py", "print('nested checks')\n")
+        self.write("scripts/words.py", "import os, sys\n"
+                   "print('words fixture:', *sys.argv[1:])\n"
+                   "raise SystemExit(int(os.getenv('WORDS_EXIT', '0')))\n")
         self.write("scripts/licenses.sh", "#!/bin/bash\necho license list\nexit ${LICENSES_EXIT:-0}\n", True)
         self.write("scripts/test-asc-release.py", "import os\n"
                    "print('App Store Connect stages fixture')\n"
@@ -237,9 +241,17 @@ class PrepushTests(unittest.TestCase):
     def test_fast_names_commit_and_skips_simulator(self):
         result = self.run_gate("--fast")
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("words fixture: check", result.stdout.splitlines())
         self.assertIn("App Store Connect stages fixture", result.stdout)
         self.assertIn(self.git("rev-parse", "HEAD"), result.stdout.splitlines()[-1])
         self.assertIn("tree=clean phase=fast: 0 tests in 0 suites", result.stdout)
+        self.assertFalse((self.root / ".cortexkit/internal-docs/claims").exists())
+
+    def test_bad_words_stop_fast_gate_before_simulator(self):
+        result = self.run_gate("--fast", WORDS_EXIT="8")
+        self.assertEqual(result.returncode, 8, result.stdout + result.stderr)
+        self.assertIn("words fixture: check", result.stdout.splitlines())
+        self.assertIn("PREPUSH failed", result.stdout.splitlines()[-1])
         self.assertFalse((self.root / ".cortexkit/internal-docs/claims").exists())
 
     def test_testflight_test_failure_stops_gate_before_simulator(self):
@@ -580,6 +592,23 @@ class FailClosedTests(unittest.TestCase):
 
     def test_every_tracked_script_is_fail_closed(self):
         self.assertEqual(self.check.main(), 0)
+
+
+class NestedMacroTests(unittest.TestCase):
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("nested_macros", ROOT / "scripts/check-nested-macros.py")
+        assert spec is not None and spec.loader is not None
+        self.check = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.check)
+
+    def test_a_check_inside_the_same_check_is_found_by_its_line(self):
+        self.assertEqual(self.check.nested("let a = 1\nlet b = try #require(f(\n    try #require(c)))\n"), [2])
+        self.assertEqual(self.check.nested('#expect(a, "\\(#expect(b))")'), [1])
+
+    def test_texts_comments_and_neighbours_are_not_taken_for_one(self):
+        for source in ('#expect(try #require(a) == b)', '#expect(a == "#expect(")', '#expect(a == #"C:\\"#)\n#expect(b == #"\""#)',
+                       '#expect(a, "\\(b("x")) (")\n#expect(c)', '#expect(a.contains(/f\\(x/))\n#expect(b)', '#expect(a) // (\n#expect(b)'):
+            self.assertEqual(self.check.nested(source), [], source)
 
 
 if __name__ == "__main__":

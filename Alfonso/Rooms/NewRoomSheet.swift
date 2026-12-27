@@ -3,7 +3,7 @@ import UIKit
 
 final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismissal {
     private typealias Ink = AgentPagePalette.UIColors
-    private static let placeholder = "What brings everyone together?"
+    private static let placeholder = String(localized: .Rooms.newRoomTitleHint)
     private let model: RoomsViewModel
     private let candidates: ((Int) -> [RoomsViewModel.InviteCandidate])?
     private let openRoom: (RoomRoute) -> Void
@@ -23,20 +23,20 @@ final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismi
     }
 
     private let header = UIView()
-    private let heading = RoomsUI.label("New room", font: UIFont.systemFont(ofSize: 22))
-    private lazy var close = RoomsUI.iconButton("Close", symbol: "xmark") { [weak self] in self?.unsaved.close() }
+    private let heading = RoomsUI.label(String(localized: .Rooms.newRoom), font: UIFont.systemFont(ofSize: 22))
+    private lazy var close = RoomsUI.iconButton(String(localized: .Rooms.roomPageClose), symbol: "xmark") { [weak self] in self?.unsaved.close() }
     private let form = UIView()
-    private let titleCaption = PaperSectionHeader("TITLE")
+    private let titleCaption = PaperSectionHeader(String(localized: .Rooms.newRoomCaptionTitle))
     private let titleInput = UITextView()
     private let titleHint = UILabel()
     private let titleCard = PaperSurface(style: .warm(radius: 18))
     private let titleCount = UILabel()
     private let titleFailure = UILabel()
-    private let joinCaption = PaperSectionHeader("WHO CAN JOIN")
+    private let joinCaption = PaperSectionHeader(String(localized: .Rooms.newRoomCaptionJoining))
     private let joinHint = UILabel()
-    private let inviteCaption = PaperSectionHeader("INVITE FONSOS")
+    private let inviteCaption = PaperSectionHeader(String(localized: .Rooms.newRoomCaptionInvite))
     private let inviteCount = UILabel()
-    private let computerCaption = PaperSectionHeader("COMPUTER")
+    private let computerCaption = PaperSectionHeader(String(localized: .Rooms.newRoomCaptionComputer))
     private let computerStrip = UIScrollView()
     private var computerButtons: [PaperButton] = []
     private var computerKey: [String] = []
@@ -85,7 +85,7 @@ final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismi
         [titleInput, titleHint].forEach(titleCard.content.addSubview)
         titleInput.delegate = self
         titleInput.text = draft.title
-        titleInput.accessibilityLabel = "Room title"
+        titleInput.accessibilityLabel = String(localized: .Rooms.newRoomTitleField)
         titleInput.accessibilityValue = draft.title.isEmpty ? Self.placeholder : draft.title
         titleInput.backgroundColor = .clear
         titleInput.textColor = Ink.ink
@@ -132,7 +132,7 @@ final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismi
         let safe = view.safeAreaLayoutGuide.layoutFrame
         guard safe.width > 40 else { return }
         let width = safe.width - 40
-        let headingSize = RoomsUI.textSize("New room", font: RoomFormFont.title(category), width: width - 44)
+        let headingSize = RoomsUI.textSize(String(localized: .Rooms.newRoom), font: RoomFormFont.title(category), width: width - 44)
         heading.font = RoomFormFont.title(category)
         let headingHeight = max(44, headingSize.height)
         header.frame = CGRect(x: safe.minX, y: safe.minY + 16, width: safe.width, height: headingHeight)
@@ -188,7 +188,7 @@ final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismi
         if policyKey != draft.joinPolicy {
             policyKey = draft.joinPolicy
             policyButtons.forEach { $0.removeFromSuperview() }
-            policyButtons = [("Invite only", "invite_only"), ("Open", "open")].map { title, policy in
+            policyButtons = [(String(localized: .Rooms.newRoomInvited), "invite_only"), (String(localized: .Rooms.newRoomOpen), "open")].map { title, policy in
                 let button = PaperButton(title, style: .init(kind: draft.joinPolicy == policy ? .primary : .quiet, compact: true)) { [weak self] in
                     guard let self else { return }
                     draft.joinPolicy = policy
@@ -201,7 +201,7 @@ final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismi
             }
         }
         for button in policyButtons { button.isEnabled = !running }
-        let label = running ? SharedRoomWording.creating : pending ? "Try again" : "Create room"
+        let label = running ? SharedRoomWording.creating : pending ? String(localized: .Rooms.tryAgain) : String(localized: .Rooms.newRoomCreate)
         if label != actionKey {
             actionKey = label
             action?.removeFromSuperview()
@@ -235,7 +235,7 @@ final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismi
         computerCaption.isHidden = choices.count < 2
         computerStrip.isHidden = choices.count < 2
         if choices.count >= 2 {
-            caption(computerCaption, "COMPUTER")
+            caption(computerCaption, String(localized: .Rooms.newRoomCaptionComputer))
             y += 20
             var x: CGFloat = 0
             var height: CGFloat = 0
@@ -250,7 +250,7 @@ final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismi
             computerStrip.showsHorizontalScrollIndicator = false
             y += height + 20
         }
-        caption(titleCaption, "TITLE")
+        caption(titleCaption, String(localized: .Rooms.newRoomCaptionTitle))
         y += 10
         let inputFont = RoomFormFont.cardTitle(category)
         let line = RoomsUI.textSize(draft.title.isEmpty ? " " : draft.title, font: inputFont, width: width - 32, lines: 3)
@@ -272,7 +272,7 @@ final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismi
         titleFailure.frame = RoomsUI.place(refusalSize, x: 0, y: y)
         titleCount.frame = RoomsUI.place(count, x: width - count.width, y: y)
         y += max(count.height, refusalSize.height) + 20
-        caption(joinCaption, "WHO CAN JOIN")
+        caption(joinCaption, String(localized: .Rooms.newRoomCaptionJoining))
         y += 10
         var x: CGFloat = 0
         var height: CGFloat = 0
@@ -283,11 +283,11 @@ final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismi
             height = max(height, size.height)
         }
         y += height + 10.67
-        let hint = size(joinHint, draft.joinPolicy == "open" ? "Any of your Fonsos can join." : "Only invited members can join.", footnote, width)
+        let hint = size(joinHint, draft.joinPolicy == "open" ? String(localized: .Rooms.newRoomOpenExplained) : String(localized: .Rooms.newRoomInvitedSays), footnote, width)
         joinHint.frame = RoomsUI.place(hint, x: 0, y: y)
         y += hint.height + 20
-        let inviteHeading = PaperSectionHeader.size(for: "INVITE FONSOS", width: width, category: category)
-        let s = size(inviteCount, "\(draft.invitees.count) selected", footnote, width)
+        let inviteHeading = PaperSectionHeader.size(for: String(localized: .Rooms.newRoomCaptionInvite), width: width, category: category)
+        let s = size(inviteCount, String(localized: .Rooms.newRoomSelectedCount(count: draft.invitees.count)), footnote, width)
         let inviteHeight = max(inviteHeading.height, s.height)
         inviteCaption.frame = RoomsUI.place(inviteHeading, x: 0, y: y + (inviteHeight - inviteHeading.height) / 2)
         inviteCount.frame = RoomsUI.place(s, x: width - s.width, y: y + (inviteHeight - s.height) / 2)

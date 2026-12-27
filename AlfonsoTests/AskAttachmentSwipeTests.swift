@@ -203,6 +203,7 @@ struct AskAttachmentSwipeTests {
         await settle()
         let pager = try #require(findController(AttachmentPagerController.self, in: host))
         let page = try #require(pager.pages[1])
+        #expect(await WatchTestSupport.eventually { page.imageScrollView != nil })
         let image = try #require(descendants(ZoomingImageScrollView.self, in: page).first)
         #expect(image.window === window)
         #expect(image.isDescendant(of: pager.scrollView))
@@ -237,6 +238,7 @@ struct AskAttachmentSwipeTests {
             try snapshot(window, name: "attachment-mid-swipe-\(theme)")
             pager.scrollView.contentOffset.x = pager.scrollView.bounds.width
             let page = try #require(pager.pages[1])
+            #expect(await WatchTestSupport.eventually { page.imageScrollView != nil })
             let image = try #require(descendants(ZoomingImageScrollView.self, in: page).first)
             image.setZoomScale(2.5, animated: false)
             try snapshot(window, name: "attachment-zoomed-\(theme)")
@@ -253,7 +255,9 @@ struct AskAttachmentSwipeTests {
         await settle()
         let pager = try #require(findController(AttachmentPagerController.self, in: host))
         let page = try #require(pager.pages[1])
+        #expect(await WatchTestSupport.eventually { page.imageScrollView != nil })
         let image = try #require(descendants(ZoomingImageScrollView.self, in: page).first)
+        #expect(await WatchTestSupport.eventually { image.bounds.width > 0 })
         let outer = pager.scrollView
         #expect(page.imageScrollView === image)
         #expect(page.document == nil)

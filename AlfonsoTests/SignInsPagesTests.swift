@@ -431,7 +431,7 @@ private actor SignInActionVault: ManagementClient {
     @Test(arguments: [
         ("approval_declined", "You declined. Nothing was changed."),
         ("approval_unavailable", "The confirmation timed out. Nothing was changed. Try again."),
-        ("sync_not_ready", "Work MacBook isn’t sharing keys with your other computers yet."),
+        ("sync_not_ready", "Sharing saved keys is turned off on Work MacBook. Turn it on there, then try again."),
         ("pairing_unavailable", "Work MacBook couldn’t check this phone in time. Try again."),
         ("phone_not_registered", "Work MacBook doesn’t list this phone. Pair it again from its page."),
         ("phone_not_attested", "Only Alfonso from TestFlight or the App Store can make this change."),
@@ -441,7 +441,7 @@ private actor SignInActionVault: ManagementClient {
         ("store_error", "The vault couldn’t do this. Try again."),
     ])
     func everyRecordedRefusalHasItsOneSentence(_ name: String, _ line: String) throws {
-        let recorded = try ManageSamples.recorded(.manageClearCondition, "refusals", name)
+        let recorded = try ManageSamples.recorded(.manageRemove, "refusals", name)
         let body = try ManageSamples.body(recorded.reply, method: recorded.operation)
         let refusal = try #require(SignInRefusal(reply: body))
         let shown = SignInsWords.refusal(refusal, name: "OpenAI", computer: "Work MacBook", home: nil, reviewedSet: false)

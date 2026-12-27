@@ -41,7 +41,7 @@ struct TheirConversationTests: AsyncPredicateTestWaits {
         case .stoppedWithTemplate:
             try installPage(id: "peer:\(Self.b)", for: row, in: chat)
         case .nonPeerTemplate:
-            try installPage(id: "wi_43c49510", for: row, in: chat)
+            try installPage(id: "wi_1234abcd", for: row, in: chat)
             chat.linkScope.openWakeWorkItem = { _ in Issue.record("A sent row opened an unrelated work item") }
         default: break
         }

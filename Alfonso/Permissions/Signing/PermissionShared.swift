@@ -42,7 +42,7 @@ struct PermissionShared: Codable, Equatable, Sendable {
         let computers = entries.compactMap { entry -> Computer? in
             guard let machineID = entry["machineId"] as? String, !machineID.isEmpty, seen.insert(machineID).inserted else { return nil }
             let isThis = (entry["thisComputer"] as? NSNumber).map { CFGetTypeID($0) == CFBooleanGetTypeID() && $0.boolValue } ?? false
-            return Computer(machineID: machineID, name: ServiceNotice.read(entry["name"], maximumLength: 200) ?? "Computer",
+            return Computer(machineID: machineID, name: ServiceNotice.read(entry["name"], maximumLength: 200) ?? String(localized: .Permissions.permUnnamedComputer),
                             state: (entry["state"] as? String).flatMap(PermissionKeptRemoval.GrantState.init) ?? .unknown, isThis: isThis)
         }
         var record: Record?

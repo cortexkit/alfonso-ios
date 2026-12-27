@@ -10,8 +10,13 @@ struct PermissionsLastReadTests {
     private static let now = Date(timeIntervalSince1970: 1_120)
     private static let readAt = Date(timeIntervalSince1970: 1_060)
     private static let off = "Service Connections can't be reached right now."
+    /// "at 18:05", or "on 21 Dec at 18:05" for another day.
+    private static func moment(now: Date) -> String {
+        let time = PermissionsPresentation.clock(readAt)
+        return PermissionsPresentation.otherDay(readAt, now: now).map { "on \($0) at \(time)" } ?? "at \(time)"
+    }
     private static var note: String {
-        "\(off) These are its permissions as read \(PermissionsPresentation.moment(readAt, now: now))."
+        "\(off) These are its permissions as read \(moment(now: now))."
             + " What you revoke now takes effect when it's back."
     }
 
@@ -56,7 +61,7 @@ struct PermissionsLastReadTests {
 
     @Test func otherAnswersKeepTodaysPage() async throws {
         for (step, file, line, note) in [
-            ("stopped", "empty", nil, "\(Self.off) It had no permissions when it was read \(PermissionsPresentation.moment(Self.readAt, now: Self.now))."),
+            ("stopped", "empty", nil, "\(Self.off) It had no permissions when it was read \(Self.moment(now: Self.now))."),
             ("stopped", "never-read", "Couldn't check Service Connections: not reachable", nil),
             ("stopped", "non-durable", "Couldn't check Service Connections: not reachable", nil),
             ("stopped_without_feature", "stopped-phone", "Couldn't check Service Connections: not reachable", nil),
@@ -102,7 +107,7 @@ struct PermissionsLastReadTests {
     /// and never saves a rule's address.
     @Test func theSavedListKeepsItsAgeButNoRules() async throws {
         let data = try JSONSerialization.data(withJSONObject: #require(step("stopped", in: "stopped-phone")["reply"]))
-        guard case let .inventory(_, modules) = try PermissionsReplyParser.listReply(from: data) else {
+        guard case let .inventory(_, modules, _) = try PermissionsReplyParser.listReply(from: data) else {
             Issue.record("Expected a list"); return
         }
         let plain = PermissionGrant(id: "calendar", module: "calendar", agentID: "agent-river", holderKind: "agent",
@@ -121,9 +126,12 @@ struct PermissionsLastReadTests {
 
     @Test func anotherDayIsNamed() throws {
         let later = Self.readAt.addingTimeInterval(3 * 86_400)
-        #expect(PermissionsPresentation.moment(Self.readAt, now: Self.now).hasPrefix("at "))
-        #expect(PermissionsPresentation.moment(Self.readAt, now: later).hasPrefix("on 1 Jan at ")
-            || PermissionsPresentation.moment(Self.readAt, now: later).hasPrefix("on Jan 1 at "))
+        for (hadNone, words) in [(false, "These are its permissions as read"), (true, "It had no permissions when it was read")] {
+            #expect(PermissionsPresentation.lastRead(Self.readAt, hadNone: hadNone, now: Self.now).hasPrefix("\(words) at "))
+            let old = PermissionsPresentation.lastRead(Self.readAt, hadNone: hadNone, now: later)
+            #expect(old.hasPrefix("\(words) on 1 Jan at ") || old.hasPrefix("\(words) on Jan 1 at "))
+            #expect(old == "\(words) \(Self.moment(now: later)).")
+        }
         #expect(PermissionsPresentation.notChecked(Self.readAt, now: later) != PermissionsPresentation.notChecked(Self.readAt, now: Self.now))
     }
 

@@ -59,7 +59,7 @@ import UIKit
             stack.trailingAnchor.constraint(equalTo: scroll.contentLayoutGuide.trailingAnchor, constant: -18),
             stack.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor, constant: -36),
         ])
-        let title = label("\(kind.title) for…", style: .title3, weight: .semibold, color: PaperPalette.ink)
+        let title = label(kind == .sleep ? String(localized: .Home.quietSheetSleep) : String(localized: .Home.quietSheetDisturb), style: .title3, weight: .semibold, color: PaperPalette.ink)
         title.accessibilityTraits.insert(.header)
         let subtitle = label(name, style: .subheadline, color: PaperPalette.inkSoft)
         InlineCreature.show(name: name, creature: creature, in: subtitle,

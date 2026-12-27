@@ -36,7 +36,7 @@ final class RoomLifecycleControls {
         let left = model.activeRoomId.map { model.leftRooms.contains($0) } == true
         return State(canLeave: canLeave, canAdjourn: model.offersAdjourn,
                      leaving: model.isFinishingRoom(.leave), adjourning: model.isFinishingRoom(.adjourn),
-                      result: failure ?? notice ?? (left ? "You left the room." : nil))
+                      result: failure ?? notice ?? (left ? String(localized: .Rooms.memberYouLeft) : nil))
     }
 
     func complete(_ kind: Kind) {
@@ -56,11 +56,11 @@ final class RoomLifecycleControls {
         }
     }
 
-    static func confirmation(kind: Kind, title: String, confirm: @escaping () -> Void = {}) -> PaperConfirmationController {
-        PaperConfirmationController(.init(title: kind == .adjourn ? "Adjourn \(title)?" : "Leave \(title)?",
-            message: kind == .adjourn ? "This ends the room for everyone. It can't be undone."
-                : "You stop taking part in this room. Its conversation stays available to read.",
-            confirmTitle: kind == .adjourn ? "Adjourn room" : "Leave room", multilineTextSpacing: 2.2),
+    static func confirmation(kind: Kind, title: String?, confirm: @escaping () -> Void = {}) -> PaperConfirmationController {
+        PaperConfirmationController(.init(title: String(localized: kind == .adjourn ? .Rooms.memberAdjournTitle(title: title) : .Rooms.memberLeaveTitle(title: title)),
+            message: kind == .adjourn ? String(localized: .Rooms.memberAdjournText)
+                : String(localized: .Rooms.memberLeaveText),
+            confirmTitle: kind == .adjourn ? String(localized: .Rooms.memberAdjourn) : String(localized: .Rooms.memberLeave), multilineTextSpacing: 2.2),
             regularForm: confirmationForm, onConfirm: confirm)
     }
 }

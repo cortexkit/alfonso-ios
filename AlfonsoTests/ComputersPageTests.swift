@@ -48,7 +48,7 @@ struct ComputersPageTests {
 
     @Test func permissionsHaveOneTitleAcrossComputers() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        let source = try String(contentsOf: root.appendingPathComponent("Alfonso/Permissions/PermissionsScreen.swift"), encoding: .utf8)
+        let source = try UserFacingCopyTests.sourceWithCatalogCopy(at: root.appendingPathComponent("Alfonso/Permissions/PermissionsScreen.swift"))
         #expect(source.contains("setBar(\"Permissions\")"))
         #expect(!source.contains("permissionsTitle"))
     }
@@ -104,7 +104,7 @@ struct ComputersPageTests {
         #expect(!wired(menu: menu, computer: "", routes: "", root: "case let .permissions(computerKey):"))
         let directory = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         func source(_ path: String) throws -> String {
-            try String(contentsOf: directory.appendingPathComponent(path), encoding: .utf8)
+            try UserFacingCopyTests.sourceWithCatalogCopy(at: directory.appendingPathComponent(path))
         }
         #expect(try wired(menu: source("Alfonso/Home/HomeDrawers.swift"),
                           computer: source("Alfonso/Computers/ComputerScreen.swift"),

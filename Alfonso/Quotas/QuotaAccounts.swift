@@ -1,8 +1,8 @@
 import Foundation
 
 /// Treats reports from paired computers as one account only when the vault IDs match byte for byte.
-/// Key-only rows have no account ID, and a Codex workspace without a person can stand for several
-/// people, so those rows stay local. Hidden rows never compete with real readings. The first sighting
+/// A stored key without an account is the same on two computers only when both say so (`sameKey`), and a Codex
+/// workspace without a person can stand for several people, so those rows stay local otherwise. Hidden rows never compete with real readings. The first sighting
 /// fixes the order; the freshest whole reading wins unless a nearly as recent healthy one is available.
 enum QuotaAccounts {
     struct ComputerReading {
@@ -45,9 +45,10 @@ enum QuotaAccounts {
             for entry in reading.entries where QuotasPresentation.shows(entry) {
                 let identity = entry.identity
                 let id: ID
-                if !entry.canShareAcrossComputers {
-                    let occurrence = occurrences[identity, default: 0]
-                    occurrences[identity] = occurrence + 1
+                let occurrence = occurrences[identity, default: 0]
+                occurrences[identity] = occurrence + 1
+                // One key can be stored twice on a computer, and each has a row of its own.
+                if !entry.canShareAcrossComputers || (entry.account == nil && occurrence > 0) {
                     id = .local(identity, computerID: reading.id, occurrence: occurrence)
                 } else {
                     id = .shared(identity)
@@ -61,13 +62,16 @@ enum QuotaAccounts {
         var providers: [Data: [Account]] = [:]
         for id in accountOrder {
             guard let reports = candidates[id], let winner = preferred(in: reports) else { continue }
+            var entry = winner.entry
+            // The computers can call one key differently. A row that changes its name with each reading would look like another key.
+            entry.label = reports.first?.entry.label
             var seen: Set<String> = []
             let computerIDs = reports.map(\.computerID).filter { seen.insert($0).inserted }
             let provider = winner.entry.provider
             let bytes = Data(provider.utf8)
             if providers[bytes] == nil { providerOrder.append((bytes, provider)) }
             providers[bytes, default: []].append(.init(id: id, computerIDs: computerIDs,
-                readingComputerID: winner.computerID, entry: winner.entry))
+                readingComputerID: winner.computerID, entry: entry))
         }
         return providerOrder.map { Provider(name: $0.name, accounts: providers[$0.bytes] ?? []) }
     }

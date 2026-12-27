@@ -156,7 +156,8 @@ extension ChatSideLaunchFixture {
         }
 
         func isOperationAvailable(_ method: String) async -> Bool {
-            method != FedOperation.usageStepsSubscribe.rawValue &&
+            guard method != FedOperation.usageStepsContext.rawValue else { return false }
+            return method != FedOperation.usageStepsSubscribe.rawValue &&
                 !(method == FedOperation.usageStepsRead.rawValue && state == .unavailable)
         }
 

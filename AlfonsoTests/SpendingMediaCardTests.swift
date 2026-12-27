@@ -490,6 +490,12 @@ struct SpendingMediaCardTests {
             options[0]["detail"] = 7
             card["options"] = options
         }),
+        ("a lasting permission behind the yes", { card in
+            var options = card["options"] as? [[String: Any]] ?? []
+            options[0]["grant"] = ["resource": "spend"]
+            card["options"] = options
+        }),
+        ("a text to read first", { $0["transientPreview"] = ["label": "Prompt", "bytes": 12, "complete": true] }),
         ("typed input", { $0["inputs"] = [["kind": "text", "label": "Code"]] }),
         ("input already supplied", { $0["input_supplied"] = true }),
     ]

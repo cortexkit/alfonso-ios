@@ -8,7 +8,7 @@ import SubcFed
 ///
 /// Each read names the session filter explicitly (`harness` plus `session`,
 /// always together), because the alternative — an unfiltered read — returns
-/// every agent's steps and the phone would have to drop most of them. The three
+/// every agent's steps and the phone would have to drop most of them. These
 /// operations go out exactly as built and their replies come back exactly as
 /// served (see `FedManagementClient.identityFreeOperations` and
 /// `verbatimReplyOperations`). They live here as an extension rather than on the
@@ -40,6 +40,11 @@ extension ManagementClient {
         return try JSONDecoder().decode(UsageCacheStepsReply.self, from: data)
     }
 
+    func usageStepsContext(_ request: UsageStepsContextRequest) async throws -> UsageStepsContextReply {
+        let data = try await call(method: FedOperation.usageStepsContext.rawValue, params: request.params)
+        return try JSONDecoder().decode(UsageStepsContextReply.self, from: data)
+    }
+
     /// Whether this computer offers the feed read. The subscription isn't
     /// needed: without it the session is read every few seconds instead. A
     /// definitive no answers false; an answer that cannot be determined
@@ -59,6 +64,16 @@ enum UsageStepsNoticeDecoding {
 }
 
 extension Error {
+    /// The catalog or the provider can refuse the joined read even when the
+    /// separate history and live reads are available to this phone.
+    var usageStepsContextNotAvailable: Bool {
+        if case .catalogTargetUnavailable? = unwrappingUndispatched.managementFedFailure { return true }
+        switch usageStepsRefusalCode {
+        case "not_permitted", "not_exposed", "fed_not_exposed", "fed_target_unavailable": return true
+        default: return false
+        }
+    }
+
     /// The provider's refusal code, from a read that failed or a subscription
     /// that could not be opened.
     var usageStepsRefusal: UsageStepsRefusal? {

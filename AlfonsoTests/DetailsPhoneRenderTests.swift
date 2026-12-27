@@ -4,11 +4,13 @@ import UIKit
 
 @MainActor @Suite(.serialized)
 struct DetailsPhoneRenderTests {
-    @Test(.enabled(if: TestRenders.isEnabled))
+    /// The approved pictures stand in a folder that isn't public, so a checkout from GitHub doesn't have them.
+    private nonisolated static let approved = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        .appendingPathComponent(".cortexkit/internal-docs/designs/2026-12-05-hiring-phone")
+
+    @Test(.enabled(if: TestRenders.isEnabled && FileManager.default.fileExists(atPath: approved.path)))
     func renderApprovedDetailsAndAlfonsoPage() async throws {
         let output = try #require(try TestRenders.folder("details"))
-        let approved = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent(".cortexkit/internal-docs/designs/2026-12-05-hiring-phone")
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let previous = try #require(scene.keyWindow)
         let bounds = scene.effectiveGeometry.coordinateSpace.bounds
@@ -55,7 +57,7 @@ struct DetailsPhoneRenderTests {
                 }
                 try await Task.sleep(for: .milliseconds(260))
                 try withExtendedLifetime(provider) {
-                    try write(window, beside: approved, named: plate.rawValue + variant.suffix,
+                    try write(window, beside: Self.approved, named: plate.rawValue + variant.suffix,
                               folder: output.appendingPathComponent(plate.rawValue, isDirectory: true))
                 }
                 (root as? DetailsScreen)?.setSceneState(.background)

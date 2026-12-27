@@ -1,0 +1,1242 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "done_command": {
+      "comment": "Button that closes the page once the program is installed; a command, not a state.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "folders_checking": {
+      "comment": "Words under the progress bar once everything has arrived and the computer checks the download.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking…"
+          }
+        }
+      }
+    },
+    "not_now": {
+      "comment": "Button beside “Install” or “Set up” that closes the page without installing anything.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        }
+      }
+    },
+    "pairing_waiting": {
+      "comment": "Words under the progress bar while the computer hasn’t answered yet. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for %(computer)@…"
+          }
+        }
+      }
+    },
+    "pkg_yes_base_install": {
+      "comment": "Button that starts installing the program on the computer; a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install"
+          }
+        }
+      }
+    },
+    "program_adds": {
+      "comment": "Says what happens after a press on “Set up”: the computer downloads the part that CortexKit needs beside a program the person already has. “Your Pi stays as it is.” follows. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ downloads what CortexKit adds and keeps it for itself."
+          }
+        }
+      }
+    },
+    "program_adds_size": {
+      "comment": "Says what happens after a press on “Set up”: the computer downloads the part that CortexKit needs beside a program the person already has. “Your Pi stays as it is.” follows. computer: the computer’s name, such as Studio; size: the size of the download in megabytes, such as 231.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ downloads what CortexKit adds, %(size)@ MB, and keeps it for itself."
+          }
+        }
+      }
+    },
+    "program_ask_install": {
+      "comment": "Title of the page that asks before a program is installed. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install %(program)@ on %(computer)@?"
+          }
+        }
+      }
+    },
+    "program_ask_install_working": {
+      "comment": "Title of the page that asks before a computer gets a working copy of a program whose present copy is broken. program: Claude Code or Pi; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install a %(program)@ that works on %(computer)@?"
+          }
+        }
+      }
+    },
+    "program_ask_install_working_vowel": {
+      "comment": "Title of the page that asks before a computer gets a working copy of a program whose present copy is broken. The same question for the names that take “an” in English. program: Antigravity or OpenCode 2; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install an %(program)@ that works on %(computer)@?"
+          }
+        }
+      }
+    },
+    "program_ask_set_up": {
+      "comment": "Title of the page that asks before CortexKit prepares a program the person already has. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up your %(program)@ on %(computer)@ for CortexKit?"
+          }
+        }
+      }
+    },
+    "program_asks_already": {
+      "comment": "After a press on “Install”: the computer still shows an earlier question to the person. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ is waiting for your answer to an earlier question. Answer that first, then try again."
+          }
+        }
+      }
+    },
+    "program_cant_reach_title": {
+      "comment": "Title of the page when the computer doesn’t answer how the program stands. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can’t reach %(computer)@"
+          }
+        }
+      }
+    },
+    "program_connection_expired": {
+      "comment": "Why a download failed: the encrypted connection’s certificate is out of date, often because the computer’s clock is wrong. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The certificate on the connection has expired. Check the date and time of %(computer)@."
+          }
+        }
+      }
+    },
+    "program_connection_untrusted": {
+      "comment": "Why a download failed: somebody may be reading the encrypted connection. “It” is the connection. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection of %(computer)@ isn’t trusted. A company network or an antivirus program may be inspecting it."
+          }
+        }
+      }
+    },
+    "program_connection_wrong_host": {
+      "comment": "Why a download failed: a network, such as a hotel’s, showed a page of its own where one signs in. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something else answered in place of the download. Check the network of %(computer)@, for example for a sign-in page."
+          }
+        }
+      }
+    },
+    "program_copy_fails_title": {
+      "comment": "Title of a page: a program is installed on the computer, but broken, and nothing can be installed from here. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy of %(program)@ on %(computer)@ doesn’t work"
+          }
+        }
+      }
+    },
+    "program_cortexkit_copy_fails": {
+      "comment": "The copy of a program that CortexKit installed for itself can’t be used any more. program: the program’s name, with its version if that is known, such as Claude Code 2.1.9.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit’s %(program)@ doesn’t work with CortexKit."
+          }
+        }
+      }
+    },
+    "program_cortexkit_copy_fails_why": {
+      "comment": "The copy of a program that CortexKit installed for itself can’t be used any more. program: the program’s name, with its version if that is known, such as Claude Code 2.1.9; reason: what the computer says about it, in English and without a full stop, such as Stalls before the first reply.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit’s %(program)@ doesn’t work with CortexKit: %(reason)@."
+          }
+        }
+      }
+    },
+    "program_download": {
+      "comment": "Says what happens after a press on “Install”: the computer downloads a copy that CortexKit uses alone. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ downloads a version that CortexKit has tested and keeps it for itself."
+          }
+        }
+      }
+    },
+    "program_download_size": {
+      "comment": "Says what happens after a press on “Install”: the computer downloads a copy that CortexKit uses alone. computer: the computer’s name, such as Studio; size: the size of the download in megabytes, such as 231.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ downloads a version that CortexKit has tested, %(size)@ MB, and keeps it for itself."
+          }
+        }
+      }
+    },
+    "program_failed_disk_full": {
+      "comment": "Why an installation failed. “Room” is free space on the disk. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@’s disk is full. Make some room, then try again."
+          }
+        }
+      }
+    },
+    "program_failed_doesnt_start": {
+      "comment": "Why an installation failed. “It” is the program named in the title. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was downloaded, but it doesn’t start on %(computer)@."
+          }
+        }
+      }
+    },
+    "program_failed_download": {
+      "comment": "Why an installation failed. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The download didn’t finish. Check %(computer)@’s internet connection, then try again."
+          }
+        }
+      }
+    },
+    "program_failed_own_copy": {
+      "comment": "Why preparing a program failed that the person already has. The computer’s own words follow in small type. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy of %(program)@ on %(computer)@ can’t be used."
+          }
+        }
+      }
+    },
+    "program_failed_too_slow": {
+      "comment": "Why an installation failed: the program started but was too slow. “There” is on that computer. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ didn’t answer in time on %(computer)@. Close other programs there, then try again."
+          }
+        }
+      }
+    },
+    "program_failed_wrong_file": {
+      "comment": "Why an installation failed: the downloaded file differs from the one that was expected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What arrived isn’t the version CortexKit tested, so it wasn’t installed. Try again."
+          }
+        }
+      }
+    },
+    "program_goes_on_closed": {
+      "comment": "Line on the page of a running installation. “It” is the installation, “this” is the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It goes on when you close this."
+          }
+        }
+      }
+    },
+    "program_in_use": {
+      "comment": "Why a program can’t be installed just now: a chat runs in it. program: the name of a program that runs chats, such as Claude Code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ is in use right now. Try again in a moment."
+          }
+        }
+      }
+    },
+    "program_install_opens": {
+      "comment": "Button under a sign-in, a model list or a chat whose program is missing. The dots say that it opens a page that asks first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install…"
+          }
+        }
+      }
+    },
+    "program_install_there": {
+      "comment": "This phone may not install a program, so it is done in the same app on the computer. “It” is the program named in the title. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install it in Alfonso on %(computer)@."
+          }
+        }
+      }
+    },
+    "program_installing": {
+      "comment": "A program is being installed. Title of the page and line under a sign-in or a model list. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installing %(program)@ on %(computer)@…"
+          }
+        }
+      }
+    },
+    "program_installing__no_computer": {
+      "comment": "A program is being installed. Title of the page and line under a sign-in or a model list. program: the name of a program that runs chats, such as Claude Code. Use this form when the page shows only one computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installing %(program)@…"
+          }
+        }
+      }
+    },
+    "program_installing_amount": {
+      "comment": "A program is being installed. Line under a sign-in or a model list while the download runs. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio; amount: how much of the download has arrived, such as 84 of 231 MB.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installing %(program)@ on %(computer)@, %(amount)@"
+          }
+        }
+      }
+    },
+    "program_installing_amount__no_computer": {
+      "comment": "A program is being installed. Line under a sign-in or a model list while the download runs. program: the name of a program that runs chats, such as Claude Code; amount: how much of the download has arrived, such as 84 of 231 MB. Use this form when the page shows only one computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installing %(program)@, %(amount)@"
+          }
+        }
+      }
+    },
+    "program_installing_checks": {
+      "comment": "A program is being installed. Line under a sign-in or a model list once everything has been downloaded. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installing %(program)@ on %(computer)@, almost done"
+          }
+        }
+      }
+    },
+    "program_installing_checks__no_computer": {
+      "comment": "A program is being installed. Line under a sign-in or a model list once everything has been downloaded. program: the name of a program that runs chats, such as Claude Code. Use this form when the page shows only one computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installing %(program)@, almost done"
+          }
+        }
+      }
+    },
+    "program_line_copy_fails": {
+      "comment": "Line under a sign-in or a model list: a program that it needs is installed on the computer, but broken. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy of %(program)@ on %(computer)@ doesn’t work."
+          }
+        }
+      }
+    },
+    "program_line_missing": {
+      "comment": "Line under a sign-in or a model list: it works only through this program, and that isn’t installed. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs %(program)@, which isn’t on %(computer)@."
+          }
+        }
+      }
+    },
+    "program_line_not_installed": {
+      "comment": "Line under a sign-in or a model list after an installation went wrong; another sentence may follow. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ couldn’t be installed on %(computer)@."
+          }
+        }
+      }
+    },
+    "program_line_not_installed__no_computer": {
+      "comment": "Line under a sign-in or a model list after an installation went wrong; another sentence may follow. program: the name of a program that runs chats, such as Claude Code. Use this form when the page shows only one computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ couldn’t be installed."
+          }
+        }
+      }
+    },
+    "program_line_not_set_up": {
+      "comment": "Line under a sign-in or a model list after preparing a program that the person already has went wrong; another sentence may follow. program: Pi; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ couldn’t be set up on %(computer)@."
+          }
+        }
+      }
+    },
+    "program_line_not_set_up__no_computer": {
+      "comment": "Line under a sign-in or a model list after preparing a program that the person already has went wrong; another sentence may follow. program: Pi. Use this form when the page shows only one computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ couldn’t be set up."
+          }
+        }
+      }
+    },
+    "program_line_settings_copy": {
+      "comment": "Line under a sign-in or a model list: the computer’s settings name a copy of a program by its path, and that copy is broken. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The %(program)@ named in the settings of %(computer)@ doesn’t work."
+          }
+        }
+      }
+    },
+    "program_line_switched_off": {
+      "comment": "Line under a sign-in or a model list: the person switched this program off in the computer’s settings. A sentence follows that says where to switch it on. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ is switched off on %(computer)@."
+          }
+        }
+      }
+    },
+    "program_list_missing": {
+      "comment": "Why a program can’t be installed: the computer hasn’t received the list of versions that CortexKit has tested. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit doesn’t have its list of tested versions yet. Check %(computer)@’s internet connection, then try again."
+          }
+        }
+      }
+    },
+    "program_may_run": {
+      "comment": "After a press on “Install” whose answer was lost. “It” is the installation. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn’t answer, so %(program)@ may be installing already. Trying again doesn’t start it twice."
+          }
+        }
+      }
+    },
+    "program_missing_title": {
+      "comment": "Title of a page: the program isn’t installed on the computer, and nothing can be installed from here. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ isn’t on %(computer)@"
+          }
+        }
+      }
+    },
+    "program_needs_newer": {
+      "comment": "The computer’s CortexKit is too old to install this program. Alfonso is this app, which also runs on the computer, and “Updates” is a page there. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This needs a newer CortexKit. Open Updates in Alfonso on %(computer)@."
+          }
+        }
+      }
+    },
+    "program_no_list": {
+      "comment": "Why a program can’t be installed: the computer hasn’t received the list of versions that CortexKit has tested. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ has no list of tested versions yet."
+          }
+        }
+      }
+    },
+    "program_no_platform": {
+      "comment": "The program’s maker offers no version for the computer’s system. program: the name of a program that runs chats, such as Claude Code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no %(program)@ for this kind of computer."
+          }
+        }
+      }
+    },
+    "program_not_installed_title": {
+      "comment": "Title of the page after an installation went wrong. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ couldn’t be installed on %(computer)@"
+          }
+        }
+      }
+    },
+    "program_not_reached": {
+      "comment": "After a press on “Install” that never left the phone. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not installed. Couldn’t reach %(computer)@."
+          }
+        }
+      }
+    },
+    "program_not_set_up_title": {
+      "comment": "Title of the page after preparing a program that the person already has went wrong. program: Pi; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ couldn’t be set up on %(computer)@"
+          }
+        }
+      }
+    },
+    "program_not_there_yet": {
+      "comment": "Follows the sentence that says why a program is needed, such as “Some chats run only in Pi.” “It” is that program: it isn’t installed on the computer. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It isn’t on %(computer)@ yet."
+          }
+        }
+      }
+    },
+    "program_not_yet": {
+      "comment": "“It” is the program named in the title; “this version” is the computer’s version of CortexKit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit can’t install it in this version yet."
+          }
+        }
+      }
+    },
+    "program_nothing_installed": {
+      "comment": "Comes before the sentence that the person’s identity couldn’t be verified, so the program wasn’t installed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not installed."
+          }
+        }
+      }
+    },
+    "program_nothing_started": {
+      "comment": "After a press on “Install”: the answer was lost, and the computer has since said that nothing runs. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn’t answer, and nothing was installed."
+          }
+        }
+      }
+    },
+    "program_now_chats": {
+      "comment": "Line under the title that says that OpenCode 2 or Pi is ready. “It” is that program.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chats can run in it now."
+          }
+        }
+      }
+    },
+    "program_now_claude": {
+      "comment": "Line under the title that says that Claude Code is ready.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Claude models can be used now."
+          }
+        }
+      }
+    },
+    "program_now_google": {
+      "comment": "Line under the title that says that Antigravity is ready.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Google models can be used now."
+          }
+        }
+      }
+    },
+    "program_only_claude": {
+      "comment": "Why Claude Code is needed. “It isn’t on Studio yet.” follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Claude subscription works only through Claude Code, Anthropic’s own program."
+          }
+        }
+      }
+    },
+    "program_only_google": {
+      "comment": "Why Antigravity is needed. “It isn’t on Studio yet.” follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Google sign-in works only through Antigravity, Google’s own program."
+          }
+        }
+      }
+    },
+    "program_only_opencode": {
+      "comment": "Why OpenCode 2 is needed. “It isn’t on Studio yet.” follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some chats run only in OpenCode 2."
+          }
+        }
+      }
+    },
+    "program_only_pi": {
+      "comment": "Why the program Pi is needed. “It isn’t on Studio yet.” follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some chats run only in Pi."
+          }
+        }
+      }
+    },
+    "program_open_settings": {
+      "comment": "Follows the sentence that the program named in the settings doesn’t work. Alfonso is this app, which also runs on the computer. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the settings in Alfonso on %(computer)@."
+          }
+        }
+      }
+    },
+    "program_own_pi": {
+      "comment": "Pi is a program. CortexKit has no copy of its own, so the person has to install it on that computer. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit uses the Pi that you install on %(computer)@."
+          }
+        }
+      }
+    },
+    "program_progress": {
+      "comment": "How much of a download has arrived. Stands under the progress bar, and after a comma in “Installing Claude Code, 84 of 231 MB”. received and total: whole megabytes, such as 84 and 231.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(received)@ of %(total)@ MB"
+          }
+        }
+      }
+    },
+    "program_proxy_refused": {
+      "comment": "Why a download failed. A proxy is a server that a network puts between its computers and the internet. “It” is the computer, “this” is the program, and the last “it” is the download. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The proxy of %(computer)@ doesn’t let it download this. Whoever runs that network can allow it."
+          }
+        }
+      }
+    },
+    "program_proxy_sign_in": {
+      "comment": "Why a download failed. A proxy is a server that a network puts between its computers and the internet. “It” is the sign-in: a user name and a password. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The proxy of %(computer)@ wants a sign-in. Add it to the proxy settings of that computer."
+          }
+        }
+      }
+    },
+    "program_proxy_unreachable": {
+      "comment": "Why a download failed. A proxy is a server that a network puts between its computers and the internet. “Its” means the computer’s. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The proxy of %(computer)@ doesn’t answer. Check its network or its proxy settings, then try again."
+          }
+        }
+      }
+    },
+    "program_ready": {
+      "comment": "Title of the page once a program is installed and works. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ is ready on %(computer)@"
+          }
+        }
+      }
+    },
+    "program_record_damaged": {
+      "comment": "CortexKit’s file that lists the installed programs is damaged. Alfonso is this app, which also runs on the computer and has a page about CortexKit. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit can’t read its record of installed programs. Check CortexKit in Alfonso on %(computer)@."
+          }
+        }
+      }
+    },
+    "program_set_up": {
+      "comment": "Button that prepares a program the person already has for use with CortexKit; a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up"
+          }
+        }
+      }
+    },
+    "program_set_up_opens": {
+      "comment": "Button under a sign-in, a model list or a chat that prepares a program the person already has. The dots say that it opens a page that asks first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up…"
+          }
+        }
+      }
+    },
+    "program_setting_up": {
+      "comment": "A program that the person already has is being prepared for CortexKit. Title of the page and line under a sign-in or a model list. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setting up %(program)@ on %(computer)@…"
+          }
+        }
+      }
+    },
+    "program_setting_up__no_computer": {
+      "comment": "A program that the person already has is being prepared for CortexKit. Title of the page and line under a sign-in or a model list. program: the name of a program that runs chats, such as Claude Code. Use this form when the page shows only one computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setting up %(program)@…"
+          }
+        }
+      }
+    },
+    "program_setting_up_amount": {
+      "comment": "A program that the person already has is being prepared for CortexKit. Line under a sign-in or a model list while the download runs. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio; amount: how much of the download has arrived, such as 84 of 231 MB.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setting up %(program)@ on %(computer)@, %(amount)@"
+          }
+        }
+      }
+    },
+    "program_setting_up_amount__no_computer": {
+      "comment": "A program that the person already has is being prepared for CortexKit. Line under a sign-in or a model list while the download runs. program: the name of a program that runs chats, such as Claude Code; amount: how much of the download has arrived, such as 84 of 231 MB. Use this form when the page shows only one computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setting up %(program)@, %(amount)@"
+          }
+        }
+      }
+    },
+    "program_setting_up_checks": {
+      "comment": "A program that the person already has is being prepared for CortexKit. Line under a sign-in or a model list once everything has been downloaded. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setting up %(program)@ on %(computer)@, almost done"
+          }
+        }
+      }
+    },
+    "program_setting_up_checks__no_computer": {
+      "comment": "A program that the person already has is being prepared for CortexKit. Line under a sign-in or a model list once everything has been downloaded. program: the name of a program that runs chats, such as Claude Code. Use this form when the page shows only one computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setting up %(program)@, almost done"
+          }
+        }
+      }
+    },
+    "program_settings_copy_fails": {
+      "comment": "The computer’s settings name a copy of a program by its path, and that copy can’t be used. program: the name of a program that runs chats, such as Claude Code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The %(program)@ named in the settings doesn’t work with CortexKit."
+          }
+        }
+      }
+    },
+    "program_settings_copy_fails_why": {
+      "comment": "The computer’s settings name a copy of a program by its path, and that copy can’t be used. program: the name of a program that runs chats, such as Claude Code; reason: what the computer says about it, in English and without a full stop, such as Stalls before the first reply.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The %(program)@ named in the settings doesn’t work with CortexKit: %(reason)@."
+          }
+        }
+      }
+    },
+    "program_starting": {
+      "comment": "Words under the progress bar before anything has been downloaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting…"
+          }
+        }
+      }
+    },
+    "program_terms_anthropic": {
+      "comment": "The words that open Anthropic’s terms of use: the link inside “Anthropic’s terms apply.” and a VoiceOver action of its own. The sentence should hold exactly these words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic’s terms"
+          }
+        }
+      }
+    },
+    "program_terms_anthropic_apply": {
+      "comment": "Last sentence before a person installs Claude Code: Anthropic’s terms of use are valid for it. The words “Anthropic’s terms” become a link, so write them exactly as in the entry of their own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic’s terms apply."
+          }
+        }
+      }
+    },
+    "program_terms_google": {
+      "comment": "The words that open Google’s terms of use: the link inside “Google’s terms apply.” and a VoiceOver action of its own. The sentence should hold exactly these words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google’s terms"
+          }
+        }
+      }
+    },
+    "program_terms_google_apply": {
+      "comment": "Last sentence before a person installs Antigravity: Google’s terms of use are valid for it. The words “Google’s terms” become a link, so write them exactly as in the entry of their own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google’s terms apply."
+          }
+        }
+      }
+    },
+    "program_try_again_opens": {
+      "comment": "Button under a sign-in or a model list after an installation failed. The dots say that it opens a page that asks first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again…"
+          }
+        }
+      }
+    },
+    "program_unused": {
+      "comment": "The person has installed this program already, but CortexKit needs something beside it. program: the program’s name, with its version if that is known, such as Claude Code 2.1.9; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ is on %(computer)@, and CortexKit doesn’t use it yet."
+          }
+        }
+      }
+    },
+    "program_update_pi": {
+      "comment": "The person’s own copy of the program Pi is too old, and has to be updated on that computer. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update Pi on %(computer)@ first."
+          }
+        }
+      }
+    },
+    "program_waits_title": {
+      "comment": "Title of the page before the computer has said how the program stands. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ on %(computer)@"
+          }
+        }
+      }
+    },
+    "program_went_wrong": {
+      "comment": "After an installation failed for a reason that the app doesn’t know. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong on %(computer)@. Try again."
+          }
+        }
+      }
+    },
+    "program_your_copy_fails": {
+      "comment": "The copy of a program that the person installed can’t be used with CortexKit. program: the program’s name, with its version if that is known, such as Claude Code 2.1.9.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %(program)@ doesn’t work with CortexKit."
+          }
+        }
+      }
+    },
+    "program_your_copy_fails_why": {
+      "comment": "The copy of a program that the person installed can’t be used with CortexKit. program: the program’s name, with its version if that is known, such as Claude Code 2.1.9; reason: what the computer says about it, in English and without a full stop, such as Stalls before the first reply.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %(program)@ doesn’t work with CortexKit: %(reason)@."
+          }
+        }
+      }
+    },
+    "program_yours_stays": {
+      "comment": "Follows what the computer downloads. “Yours” is the copy of the program that the person installed: it isn’t changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yours stays as it is."
+          }
+        }
+      }
+    },
+    "program_yours_stays_named": {
+      "comment": "Follows what the computer downloads: the copy of the program that the person installed isn’t changed. program: the name of a program that runs chats, such as Claude Code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %(program)@ stays as it is."
+          }
+        }
+      }
+    },
+    "programs_needs_setup": {
+      "comment": "Line under a sign-in or a model list: it works only through this program, and the copy that the person has isn’t prepared yet. name: the name of a program that runs chats, such as Pi; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs %(name)@, and yours on %(computer)@ isn’t set up for CortexKit yet."
+          }
+        }
+      }
+    },
+    "programs_switch_on": {
+      "comment": "What to do about a program that is switched off; “it” is the program. Alfonso is this app, which also runs on the computer, and “Third-Party Harnesses” is a heading in its settings. computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch it on in Alfonso on %(computer)@, in the settings under Third-Party Harnesses."
+          }
+        }
+      }
+    },
+    "programs_switched_off": {
+      "comment": "Title of a page: the person switched this program off in the computer’s settings. program: the name of a program that runs chats, such as Claude Code; computer: the computer’s name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ is switched off on %(computer)@"
+          }
+        }
+      }
+    },
+    "size_mb": {
+      "comment": "How much of a download has arrived while its whole size isn’t known. Stands under the progress bar, and after a comma in “Installing Claude Code, 84 MB”. count: whole megabytes, such as 84.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ MB"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button that repeats an installation that failed, or asks a computer again that didn’t answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "verify_close": {
+      "comment": "Button that closes the page about a program’s installation. An installation under way goes on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

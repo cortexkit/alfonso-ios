@@ -158,9 +158,7 @@ fi
 # folder is shared by every build of this checkout, so the suite keeps its own.
 #
 # That folder lives inside the checkout (DerivedData/ is ignored by git), so it
-# goes when the checkout goes. A folder under ~/Library/Developer/Xcode outlived
-# every removed worker checkout, about 3.5 GB each, and on 28 Nov 2026 those
-# leftovers held 222 GB of the shared disk.
+# goes when the checkout goes instead of leaving large build folders behind.
 if [ -z "${DERIVED_DATA:-}" ]; then
   DERIVED_DATA="$PWD/DerivedData/suite"
 fi
@@ -256,8 +254,7 @@ run_tests() {
 
 # The tests spread over several simulators: one build, then one xcodebuild for
 # each part. Nearly every test runs on the main thread, so one simulator uses
-# little more than one core. On 26 Dec 2026 the 12,150 tests took 59 minutes on
-# one simulator, and the build before them 19.
+# little more than one core.
 run_tests_in_parts() {
   local wanted="$1" log="$2" arg previous="" part udid owner count run failed=0
   shift 2

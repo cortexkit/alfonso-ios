@@ -103,7 +103,7 @@ final class SecretsScreen: MenuScrollPage {
         super.viewDidAppear(animated)
         if let confirmingDelete {
             self.confirmingDelete = nil
-            confirmDelete(confirmingDelete, in: model, on: model.session)
+            confirmDelete(.own(confirmingDelete), in: model, on: model.session)
         } else if let confirmingRevoke {
             self.confirmingRevoke = nil
             confirmRevoke(confirmingRevoke, in: model, on: model.session)
@@ -188,23 +188,42 @@ final class SecretsScreen: MenuScrollPage {
 
     /// The confirmation sheet's title for the statement the home issued: a
     /// synced name (`v2`) is deleted on every computer, and the title says so.
-    static func deleteTitle(_ proposal: SecretDeleteProposal) -> String {
-        guard proposal.statement.syncedItems != nil else { return "Delete \(proposal.entry.name)?" }
-        return "Delete \(proposal.entry.name) on all your computers?"
+    /// For a password of another computer it names that computer, by its member
+    /// id through `place`.
+    static func deleteTitle(_ proposal: SecretDeleteProposal, place: (String) -> SecretsOnOneComputer.ProgramPlace) -> String {
+        switch proposal.subject {
+        case let .own(entry, statement):
+            guard statement.syncedItems != nil else { return "Delete \(entry.name)?" }
+            return "Delete \(entry.name) on all your computers?"
+        case let .elsewhere(password):
+            let computer = switch place(password.memberID) {
+            case let .paired(name): name
+            case let .unpaired(digits): "an unpaired computer (\(digits))"
+            }
+            return "Delete the saved password “\(password.name)” for \(computer)?"
+        }
     }
 
     /// The confirmation sheet's message for the statement the home issued.
     /// For a synced name it says that every computer removes it, and, when
     /// several computers saved the same value, how many did; the versions
-    /// themselves are never listed.
+    /// themselves are never listed. `computer` is the one whose vault issued
+    /// the statement.
     static func deleteMessage(
-        _ proposal: SecretDeleteProposal, computer: String
+        _ proposal: SecretDeleteProposal, computer: String, place: (String) -> SecretsOnOneComputer.ProgramPlace
     ) -> String {
-        guard let items = proposal.statement.syncedItems else {
-            return deleteQuestion(computer: computer)
+        switch proposal.subject {
+        case let .own(_, statement):
+            guard let items = statement.syncedItems else { return deleteQuestion(computer: computer) }
+            let copies = items.count >= 2 ? "It's saved with the same value on \(items.count) computers. " : ""
+            return copies + "Every computer removes it for good, with every grant on it. " + VerificationWords.phoneAsks
+        case let .elsewhere(password):
+            let removal = switch place(password.memberID) {
+            case let .paired(name): "When \(name) syncs again, it removes this version but keeps any newer one. "
+            case .unpaired: "If that computer ever syncs again, it removes this version but keeps any newer one. "
+            }
+            return removal + "This doesn't change the computer's login password. " + VerificationWords.phoneAsks
         }
-        let copies = items.count >= 2 ? "It's saved with the same value on \(items.count) computers. " : ""
-        return copies + "Every computer removes it for good, with every grant on it. " + VerificationWords.phoneAsks
     }
 
     /// `session` is the vault whose list showed the grant: a grant on this
@@ -227,14 +246,20 @@ final class SecretsScreen: MenuScrollPage {
     /// Asks the home for the delete statement first, so the sheet can say
     /// what the delete reaches; the card's button reads "Checking…" meanwhile.
     /// When the request is refused, the page's notice says why and no sheet
-    /// shows. `session` is the vault whose list showed the entry: the
+    /// shows. `session` is the vault whose list showed the target: the
     /// statement is asked for only there, and the review keeps that session.
-    private func confirmDelete(_ entry: SecretListEntry, in model: SecretsViewModel, on session: SecretVaultSession?) {
-        guard model.canChange, model.session === session, presentedViewController == nil,
-              !self.model.oneComputer.isOldCopy(entry, on: model.home.home?.computerKey) else { return }
+    private func confirmDelete(_ target: SecretDeleteTarget, in model: SecretsViewModel, on session: SecretVaultSession?) {
+        guard model.canChange, model.session === session, presentedViewController == nil else { return }
+        switch target {
+        case let .own(entry):
+            guard !self.model.oneComputer.isOldCopy(entry, on: model.home.home?.computerKey) else { return }
+        case .elsewhere:
+            // Only a secret that can move between computers leaves an old copy.
+            break
+        }
         self.model.oneComputer.clearNotice()
         Task { [weak self] in
-            guard let review = await model.reviewDelete(entry, on: session) else { return }
+            guard let review = await model.reviewDelete(target, on: session) else { return }
             self?.presentDelete(review, in: model)
         }
     }
@@ -260,8 +285,10 @@ final class SecretsScreen: MenuScrollPage {
     /// only while the vault that issued it is still current.
     private func presentDelete(_ review: SecretsViewModel.DeleteReview, in model: SecretsViewModel) {
         guard view.window != nil, presentedViewController == nil else { return }
-        let prompt = PaperConfirmationContent.Prompt(title: Self.deleteTitle(review.proposal),
-            message: Self.deleteMessage(review.proposal, computer: model.computerLabel),
+        let oneComputer = self.model.oneComputer
+        let prompt = PaperConfirmationContent.Prompt(
+            title: Self.deleteTitle(review.proposal, place: { oneComputer.programPlace($0) }),
+            message: Self.deleteMessage(review.proposal, computer: model.computerLabel, place: { oneComputer.programPlace($0) }),
             confirmTitle: VerificationWords.delete, confirmSymbol: model.ownerCheck.symbol, multilineTextSpacing: 2)
         PaperConfirmationController(prompt, regularForm: Self.confirmationForm) {
             Task { await model.confirmDelete(review) }
@@ -283,8 +310,8 @@ final class SecretsScreen: MenuScrollPage {
         let query: String
         let revoking: Set<String>
         let revokedElsewhere: Set<String>
-        let deleting: String?
-        let checkingDelete: String?
+        let deleting: SecretDeleteTarget.ID?
+        let checkingDelete: SecretDeleteTarget.ID?
         let loadingFlowID: String?
         let flowNotices: [String: String]
         let oneComputer: SecretsOnOneComputer.Drawing
@@ -383,8 +410,8 @@ final class SecretsScreen: MenuScrollPage {
             let computer = model.computerLabel
             let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
             let elsewhere = (fleet?.onlyElsewhere ?? []).filter { trimmed.isEmpty || $0.localizedCaseInsensitiveContains(trimmed) }
-            let allPrograms = oneComputer.programsWithoutCard
-            let programs = allPrograms.filter { trimmed.isEmpty || $0.name.localizedCaseInsensitiveContains(trimmed) }
+            let allPrograms = oneComputer.programCards
+            let programs = allPrograms.filter { trimmed.isEmpty || $0.program.name.localizedCaseInsensitiveContains(trimmed) }
             if let fleet, !fleet.catchUpComplete { rows.append(note(SecretFleetPresentation.catchUpLine(computer))) }
             let hasSearch = !entries.isEmpty || !kept.isEmpty || !model.sshKeys.isEmpty || !(fleet?.onlyElsewhere.isEmpty ?? true)
                 || !allPrograms.isEmpty
@@ -440,7 +467,7 @@ final class SecretsScreen: MenuScrollPage {
                 rows.append(layout.text(SecretFleetPresentation.onlyElsewhereHeading, .row, Palette.ink, width: width - 4, header: true)
                     .inset(x: 2, top: 6, width: width))
                 rows += elsewhere.map(cards.elsewhere)
-                rows += programs.map { cards.program($0, computer: oneComputer.computerName(of: $0)) }
+                rows += programs.map(cards.program)
             }
         }
         return rows

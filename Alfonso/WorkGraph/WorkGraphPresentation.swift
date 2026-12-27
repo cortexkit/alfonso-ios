@@ -99,7 +99,7 @@ enum WorkGraphPresentation {
             state: drawnState,
             stateWord: state.text,
             detail: drawnState == .paused ? nil
-                : node.replaced != nil ? "Replaced" : node.detail.flatMap { $0.isEmpty ? nil : $0 },
+                : node.replaced != nil ? String(localized: .WorkGraph.runStepReplaced) : node.detail.flatMap { $0.isEmpty ? nil : $0 },
             replacementExplanation: node.replaced.map(replacementExplanation),
             isTappable: session(toOpen: node) != nil,
             pausedReason: drawnState == .paused ? node.pausedReason : nil,
@@ -126,20 +126,20 @@ enum WorkGraphPresentation {
     static func replacementExplanation(_ replacement: WorkGraphReplacement) -> String {
         switch replacement.code {
         case "cancel_grace_interrupted_run_superseded":
-            return "Model Runner restarted during this attempt, so it was replaced."
+            return String(localized: .WorkGraph.runWhyRestarted)
         case "cancel_grace_terminal_without_result_superseded":
             if replacement.cause == "cancelled_at_deadline_while_generating" {
-                return "This attempt hit its time limit and was stopped, so it was replaced."
+                return String(localized: .WorkGraph.runWhyLimit)
             }
-            return "This attempt ended without a usable result, so it was replaced."
+            return String(localized: .WorkGraph.runWhyNoResult)
         case "cancel_grace_active_run_superseded":
-            return "This attempt was still running when its time ran out, so it was replaced."
+            return String(localized: .WorkGraph.runWhyTime)
         case "cancel_grace_missing_run_superseded":
-            return "Model Runner had no record of this attempt's run, so it was replaced."
+            return String(localized: .WorkGraph.runWhyNoRecord)
         case "cancel_grace_unqueryable_run_superseded":
-            return "Agent Coordination couldn't reach Model Runner to check on this attempt, so it was replaced."
+            return String(localized: .WorkGraph.runWhyNotReached)
         default:
-            return "Replaced by a new attempt."
+            return String(localized: .WorkGraph.runWhyUnknown)
         }
     }
 
@@ -162,15 +162,15 @@ enum WorkGraphPresentation {
 
     static func stateWord(_ state: WorkGraphState) -> String {
         switch state {
-        case .pending: "Not started"
-        case .running: "Running"
-        case .paused: "Paused"
-        case .delivered: "Waiting for review"
-        case .done: "Done"
-        case .failed: "Failed"
-        case .cancelled: "Cancelled"
-        case .skipped: "Skipped"
-        case .unknown: "Unknown"
+        case .pending: String(localized: .WorkGraph.runStateNotStarted)
+        case .running: String(localized: .WorkGraph.detailsRunning)
+        case .paused: String(localized: .WorkGraph.detailsPaused)
+        case .delivered: String(localized: .WorkGraph.runStateDelivered)
+        case .done: String(localized: .WorkGraph.runStateDone)
+        case .failed: String(localized: .WorkGraph.howFailed)
+        case .cancelled: String(localized: .WorkGraph.runStateCancelled)
+        case .skipped: String(localized: .WorkGraph.runStateSkipped)
+        case .unknown: String(localized: .WorkGraph.runStateUnknown)
         }
     }
 
@@ -178,9 +178,9 @@ enum WorkGraphPresentation {
     /// and time. Child states never replace the run's own state.
     static func summary(_ graph: WorkGraph, now: Date) -> String {
         let done = graph.nodes.filter { $0.state == .done }.count
-        var parts = ["\(done) of \(graph.nodes.count) done"]
+        var parts = [String(localized: .WorkGraph.runDone(done: String(done), steps: String(graph.nodes.count)))]
         let paused = graph.nodes.filter { $0.state == .paused }.count
-        if paused > 0 { parts.append("\(paused) paused") }
+        if paused > 0 { parts.append(String(localized: .WorkGraph.runPausedSteps(paused: String(paused)))) }
         if let state = rootState(graph, now: now) { parts.append(state) }
         return parts.joined(separator: " · ")
     }
@@ -197,14 +197,14 @@ enum WorkGraphPresentation {
         let time = start.flatMap { start in end.flatMap { WorkerRunState.elapsed(from: start, to: $0) } }
             .map(AgentHistoryPresentation.duration(milliseconds:))
         switch graph.state {
-        case .running: return time.map { "running \($0)" } ?? "running"
-        case .paused: return "paused"
-        case .delivered: return "waiting for review"
-        case .pending: return "waiting to start"
-        case .done: return time.map { "finished in \($0)" } ?? "finished"
-        case .failed: return time.map { "failed after \($0)" } ?? "failed"
-        case .cancelled: return time.map { "cancelled after \($0)" } ?? "cancelled"
-        case .skipped: return "skipped"
+        case .running: return time.map { String(localized: .WorkGraph.runRunning(time: $0)) } ?? String(localized: .WorkGraph.shellsRunning)
+        case .paused: return String(localized: .WorkGraph.runIsPaused)
+        case .delivered: return String(localized: .WorkGraph.runIsDelivered)
+        case .pending: return String(localized: .WorkGraph.runIsPending)
+        case .done: return time.map { String(localized: .WorkGraph.runFinished(time: $0)) } ?? String(localized: .WorkGraph.runIsFinished)
+        case .failed: return time.map { String(localized: .WorkGraph.runFailed(time: $0)) } ?? String(localized: .WorkGraph.runIsFailed)
+        case .cancelled: return time.map { String(localized: .WorkGraph.runCancelled(time: $0)) } ?? String(localized: .WorkGraph.runIsCancelled)
+        case .skipped: return String(localized: .WorkGraph.runIsSkipped)
         case .unknown: return nil
         }
     }
@@ -213,9 +213,9 @@ enum WorkGraphPresentation {
     static func truncationNotice(_ graph: WorkGraph) -> String? {
         guard graph.truncated else { return nil }
         guard let total = graph.total, total > graph.nodes.count else {
-            return "Showing the first \(graph.nodes.count) steps"
+            return String(localized: .WorkGraph.runShowingFirst(here: String(graph.nodes.count)))
         }
-        return "Showing \(graph.nodes.count) of \(total) steps"
+        return String(localized: .WorkGraph.runShowing(here: String(graph.nodes.count), total: String(total)))
     }
 
     /// What the page says above the chart when the latest read didn't land,
@@ -225,8 +225,8 @@ enum WorkGraphPresentation {
         if let refusal { return refusal.sentence(computerName: computerName) }
         guard lastPollFailed else { return nil }
         return hasGraph
-            ? "Couldn't refresh. This shows how the run looked when last read."
-            : "Couldn't read how this ran. Trying again."
+            ? String(localized: .WorkGraph.runOld)
+            : String(localized: .WorkGraph.runNotRead)
     }
 
     /// Only a registered chat the phone can read offers a tap.

@@ -17,22 +17,22 @@ private enum StopSamples {
     static func digest(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
-    static let session = "ses_e82d035a7ffeFAtBg5sNRs6C7C"
+    static let session = "ses_00000000000000000000000002"
     static let run = "run_9fdc4eab27776d24a0532f07"
     static let request = "78241690-be71-4428-90d0-6f54f8de6719"
 }
 
 private enum HeldStopSamples {
     static let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-        .appendingPathComponent("Fixtures/phone-reader-stop-held-v1")
+        .appendingPathComponent("Fixtures/phone-reader-stop-held-v2")
     static func data(_ name: String) throws -> Data { try Data(contentsOf: folder.appendingPathComponent(name)) }
     static func body(_ name: String, method: String = FedOperation.sessionDetails.rawValue) throws -> Data {
         try FedManagementClient.decodeReply(body: data(name), method: method)
     }
-    static let session = "ses_126dd595aa34447d9216fba52636420d"
-    static let run = "run-sid-MkGtR25mxPC4FNIhc2qW63"
-    static let nextRun = "run-sid-FSEDpVm9AFU6biTZgctpS4"
-    static let request = "occi-stop-striatum-held-1112"
+    static let session = "ses_example_held"
+    static let run = "run_example_1"
+    static let nextRun = "run_example_2"
+    static let request = "example-stop-1"
 }
 
 @MainActor
@@ -426,8 +426,8 @@ struct SessionStopTests {
 
     @Test func producerFilesArePinned() throws {
         let sums = try StopSamples.data("SHA256SUMS")
-        #expect(StopSamples.digest(sums) == "d221042284f86d0d8af4d061f3a815503d38b81c08d14c96191d33800867993b")
-        #expect(StopSamples.digest(try StopSamples.data("README.md")) == "86c12ee646c8a73cfd4c02cd6e611012eb48d503a76f834ab437a1e6341a0c90")
+        #expect(StopSamples.digest(sums) == "3fcb8753435912b75bbe5b7efa61fa5acf1e5a8e365be92f1325f0cd2d5a9c29")
+        #expect(StopSamples.digest(try StopSamples.data("README.md")) == "713907f902e0267b97aeb11c6035c2198fdde091a172ee69517f97b846403532")
         let lines = String(decoding: sums, as: UTF8.self).split(separator: "\n")
         #expect(lines.count == 28)
         for line in lines {
@@ -439,8 +439,8 @@ struct SessionStopTests {
 
     @Test func heldProducerFilesArePinned() throws {
         let sums = try HeldStopSamples.data("SHA256SUMS")
-        #expect(StopSamples.digest(sums) == "cc09954073706aa913664f9b0f863504238dcb3838cd4ae20c690c0b89455aa4")
-        #expect(StopSamples.digest(try HeldStopSamples.data("README.md")) == "c5ba1d5f7103b75173c899e8ac96fbd6639d17cdfe0fabcc4642dd261df4ef43")
+        #expect(StopSamples.digest(sums) == "d70b9b14bab1a38662eac829cc3525fea8e5d3f0245dac2e58f5a6a9b3515145")
+        #expect(StopSamples.digest(try HeldStopSamples.data("README.md")) == "3126f7bc513fb810fdabb9a61abbd5a9a6dd2d1e3609ee1c43bba21f8b48520b")
         let lines = String(decoding: sums, as: UTF8.self).split(separator: "\n")
         #expect(lines.count == 6)
         for line in lines {

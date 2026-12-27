@@ -58,8 +58,8 @@ final class NoticeMuteSheet: UIViewController {
         scroll.subviews.forEach { $0.removeFromSuperview() }
         var y: CGFloat = 28
         let titleFont = PaperSheetStyle.titleFont(category)
-        let titleSize = BellDrawing.size("Mute notices like this", titleFont, inner)
-        scroll.addSubview(BellDrawing.label("Mute notices like this", font: titleFont,
+        let titleSize = BellDrawing.size(String(localized: .Notices.noticesMuteLike), titleFont, inner)
+        scroll.addSubview(BellDrawing.label(String(localized: .Notices.noticesMuteLike), font: titleFont,
             frame: CGRect(origin: CGPoint(x: 20, y: y), size: titleSize)))
         y += titleSize.height + 20
         let body = PaperText.font(.body, category: category)
@@ -111,8 +111,8 @@ final class NoticeMuteSheet: UIViewController {
             lineHeight = max(lineHeight, size.height)
         }
         y += lineHeight + 20
-        let mute = PaperButton("Mute", style: .init(kind: .primary)) { [weak self] in self?.confirm() }
-        let cancel = PaperButton("Cancel") { [weak self] in self?.dismiss(animated: true) }
+        let mute = PaperButton(String(localized: .Notices.noticesMute), style: .init(kind: .primary)) { [weak self] in self?.confirm() }
+        let cancel = PaperButton(String(localized: .Notices.cancel)) { [weak self] in self?.dismiss(animated: true) }
         for button in [mute, cancel] {
             let height = button.measuredSize(width: inner, category: category).height
             button.frame = CGRect(x: 20, y: y, width: inner, height: height)
@@ -129,8 +129,8 @@ final class NoticeMuteSheet: UIViewController {
     }
 
     private func confirm() {
-        let prompt = PaperConfirmationContent.Prompt(title: "Mute notices?", message: "\(title(scope)). \(duration.title).",
-                                                     confirmTitle: "Mute", kind: .primary)
+        let prompt = PaperConfirmationContent.Prompt(title: String(localized: .Notices.noticesMuteQuestion), message: "\(title(scope)). \(duration.title).",
+                                                     confirmTitle: String(localized: .Notices.noticesMute), kind: .primary)
         let scope = scope
         let duration = duration
         present(PaperConfirmationController(prompt) { [weak self] in

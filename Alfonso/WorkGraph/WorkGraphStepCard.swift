@@ -67,7 +67,7 @@ final class WorkGraphStepCard: UIControl {
         accessibilityTraits = canOpen ? .button : .staticText
         accessibilityLabel = step.accessibilityLabel
         accessibilityValue = step.pausedReason ?? ""
-        accessibilityHint = canOpen ? "Opens its transcript" : nil
+        accessibilityHint = canOpen ? String(localized: .WorkGraph.runStepHint) : nil
         setNeedsLayout()
         return true
     }

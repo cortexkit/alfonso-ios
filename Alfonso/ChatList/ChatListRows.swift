@@ -117,9 +117,6 @@ enum ChatListRows {
         if !call.isError, let question = TranscriptAskQuestion(call) {
             return [Piece(item: .message(id: entry.id, kind: .ask, source: message), entry: .ask(message, call, question))]
         }
-        if let words = entry.askWords {
-            return [Piece(item: .message(id: entry.id, kind: .said, source: message), entry: .message(message, words))]
-        }
         let item = ChatFold.Call(id: entry.id, source: call, messageID: message.messageID)
         return [Piece(item: call.name == "peer_send" ? .sent(item) : .call(item))]
     }

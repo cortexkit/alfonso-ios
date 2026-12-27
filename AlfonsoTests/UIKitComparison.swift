@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+import Testing
 import UIKit
 @testable import Alfonso
 
@@ -500,6 +501,14 @@ enum UIKitComparison {
         guard !view.isHidden else { return [] }
         let texts = [(view as? UILabel)?.text, (view as? UITextView)?.text, view.accessibilityLabel]
         return texts.compactMap { $0 } + view.subviews.flatMap { visibleTexts(in: $0) }
+    }
+
+    /// Opens what a card folds away under "Details".
+    static func openDetails(in window: UIWindow) throws {
+        func button(_ view: UIView) -> UIView? { view is UIControl && view.accessibilityLabel == "Details" ? view : view.subviews.lazy.compactMap(button).first }
+        let details = try #require(button(window))
+        try #require(details.accessibilityActivate())
+        window.layoutIfNeeded()
     }
 
     static func accessibility(in window: UIWindow) -> [Element] {

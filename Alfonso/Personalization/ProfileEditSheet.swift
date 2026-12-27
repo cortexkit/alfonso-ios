@@ -47,7 +47,7 @@ final class ProfileEditSheet: UIViewController, UITextFieldDelegate, GuardedPage
         view.addSubview(scroll)
         [closeButton, headingLabel, headerLine, errorLabel, saveButton].forEach(scroll.addSubview)
 
-        closeButton.accessibilityLabel = "Close"
+        closeButton.accessibilityLabel = String(localized: .Personalization.verifyClose)
         closeButton.setImage(UIImage(systemName: "xmark", withConfiguration: UIImage.SymbolConfiguration(pointSize: 16, weight: .medium)), for: .normal)
         closeButton.tintColor = PaperPalette.ink
         closeButton.backgroundColor = PaperPalette.card
@@ -129,7 +129,7 @@ final class ProfileEditSheet: UIViewController, UITextFieldDelegate, GuardedPage
 
     private func updateSelection() {
         for option in options { option.isSelected = option.value == selected; option.isEnabled = !saving }
-        saveButton.setTitle(saving ? ProfileCopy.saving : "Save", for: .normal)
+        saveButton.setTitle(saving ? ProfileCopy.saving : String(localized: .Personalization.signInSave), for: .normal)
         saveButton.isEnabled = !saving && (edit.field.textLimit != nil || selected != nil)
         input.isEnabled = !saving
         zonePicker?.isUserInteractionEnabled = !saving

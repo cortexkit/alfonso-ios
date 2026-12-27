@@ -27,7 +27,7 @@ final class LookAndFeelPage: SettingsMenuSurfacePage {
         self.readHaptics = readHaptics
         self.writeHaptics = writeHaptics
         self.icon = icon
-        super.init(title: "Look & Feel", onBack: onBack)
+        super.init(title: String(localized: .Settings.setLook), onBack: onBack)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -38,21 +38,21 @@ final class LookAndFeelPage: SettingsMenuSurfacePage {
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
-        let heading = MenuBox.section("APPEARANCE", width: width, category: category, scales: true, header: true)
+        let heading = MenuBox.section(String(localized: .Settings.appearanceHeading), width: width, category: category, scales: true, header: true)
         let choices = AppAppearance.allCases.map { appearanceRow($0, width: width, category: category) }
-        let avatarSwitch = ToggleRow.box("3D avatars", detail: "Animate avatars on Board and Details pages.",
+        let avatarSwitch = ToggleRow.box(String(localized: .Settings.avatarsMoving), detail: String(localized: .Settings.avatarsMovingText),
                                         width: width, category: category, enabled: avatars.isOn) { [avatars] in
             avatars.isOn = $0
         }
-        let haptics = ToggleRow.box("Haptics", detail: "Taps when you send, confirm or hold.",
+        let haptics = ToggleRow.box(String(localized: .Settings.lookHaptics), detail: String(localized: .Settings.lookHapticsText),
                                     width: width, category: category, enabled: readHaptics(), change: writeHaptics)
         let rows = [heading, .empty(10), SettingsRows.group(choices, width: width, ruleInset: SettingsRows.inset),
                     .empty(SettingsRows.cardGap), avatarSwitch, .empty(SettingsRows.cardGap), haptics]
         guard icon.isAvailable() else { return rows }
         let icons = AppIconGrid.box(current: icon.current(), width: width, category: category) { [weak self] in self?.choose($0) }
-        let failure = iconFailed ? [.empty(10), SettingsRows.text("The icon couldn’t be changed. Try again.",
+        let failure = iconFailed ? [.empty(10), SettingsRows.text(String(localized: .Settings.lookIconFailed),
             font: SettingsRows.detailFont(category), color: PaperPalette.brick, width: width)] : []
-        return rows + [.empty(SettingsRows.cardGap), .section("APP ICON", width: width, category: category, scales: true, header: true),
+        return rows + [.empty(SettingsRows.cardGap), .section(String(localized: .Settings.appIconHeading), width: width, category: category, scales: true, header: true),
                        .empty(10), icons] + failure
     }
 

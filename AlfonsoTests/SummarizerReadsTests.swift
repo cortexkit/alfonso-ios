@@ -92,6 +92,10 @@ actor SummarizerHost: ManagementClient {
     func answerPreview(_ data: Data) { preview = data }
     func holdSummarizerReplies(_ hold: Bool) { self.hold = hold }
 
+    func isOperationAvailable(_ method: String) async -> Bool {
+        method != FedOperation.usageStepsContext.rawValue
+    }
+
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         if method == FedOperation.sessionDataRead.rawValue, params["section"] as? String == "summarizer" {
             let request = params["session"] as? [String: String]

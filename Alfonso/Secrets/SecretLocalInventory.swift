@@ -66,17 +66,20 @@ struct SecretSSHKeySummary: Equatable, Sendable, Identifiable {
     var id: String { credentialID }
 }
 
-/// A password for a program of another computer, such as `sudo`. It works only there. This computer's vault lists it and can neither
-/// use nor delete it.
+/// A password for a program of another computer, such as `sudo`. It works only there. This computer's vault lists it and can't use
+/// it. A vault that provides `SecretModule.deleteElsewhere` can delete it (`SecretPasswordElsewhere`).
 struct SecretProgramElsewhere: Equatable, Sendable {
     /// `fed-computer:` and 32 lowercase hex characters. It can name a computer that isn't paired any more.
     let memberID: String
     let name: String
     /// Nil for a program that this build doesn't know.
     let scope: SecretLocalProgramScope?
+    /// The synced versions of the password, in the ascending order of their ids. Nil when the vault sent none, or when one of them
+    /// can't be read: a deletion names all of them or isn't offered.
+    var items: [SecretDeleteStatement.Item]? = nil
 
-    /// `programs_elsewhere` of a `secret.list` reply. Nothing can be done with these entries here, so one that can't be read is
-    /// left out instead of refusing the whole list.
+    /// `programs_elsewhere` of a `secret.list` reply. An entry that can't be read is left out instead of refusing the whole list, so
+    /// that this computer's own secrets still show.
     static func list(_ value: Any?) -> [Self] {
         (value as? [[String: Any]] ?? []).flatMap { computer -> [Self] in
             guard let memberID = computer["computer"] as? String, SecretRules.isMemberID(memberID),
@@ -84,9 +87,35 @@ struct SecretProgramElsewhere: Equatable, Sendable {
             return secrets.compactMap { secret in
                 guard let name = secret["name"] as? String else { return nil }
                 let fields = secret.filter { ["program", "use", "targets"].contains($0.key) }
-                return Self(memberID: memberID, name: name, scope: try? SecretLocalProgramScope(object: fields))
+                return Self(memberID: memberID, name: name, scope: try? SecretLocalProgramScope(object: fields),
+                            items: items((secret["sync"] as? [String: Any])?["items"]))
             }
         }
+    }
+
+    private static func items(_ value: Any?) -> [SecretDeleteStatement.Item]? {
+        guard let items = try? SecretDeleteStatement.Item.list(value), items.count <= SecretModule.maximumDeleteItems else { return nil }
+        return items.sorted { $0.itemID < $1.itemID }
+    }
+}
+
+/// A password of another computer with the versions that a deletion names. Those versions are deleted and any newer one stays.
+struct SecretPasswordElsewhere: Equatable, Sendable {
+    let memberID: String
+    let name: String
+    /// Never empty, in the ascending order of their ids.
+    let items: [SecretDeleteStatement.Item]
+
+    init(memberID: String, name: String, items: [SecretDeleteStatement.Item]) {
+        self.memberID = memberID
+        self.name = name
+        self.items = items
+    }
+
+    /// Nil for a password whose versions couldn't be read.
+    init?(_ program: SecretProgramElsewhere) {
+        guard let items = program.items else { return nil }
+        self.init(memberID: program.memberID, name: program.name, items: items)
     }
 }
 

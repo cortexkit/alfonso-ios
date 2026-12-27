@@ -211,9 +211,9 @@ struct ToolPageTests {
     }
 
     @Test func appPageIDsNameTheirFourApplicationDestinations() throws {
-        #expect(AppPageTarget(id: "ask_1c9bc216") == .ask(requestID: "ask_1c9bc216"))
+        #expect(AppPageTarget(id: "ask_00000001") == .ask(requestID: "ask_00000001"))
         #expect(AppPageTarget(id: "peer:agent_other") == .peer(agentID: "agent_other"))
-        #expect(AppPageTarget(id: "wi_43c49510") == .workItem(id: "wi_43c49510"))
+        #expect(AppPageTarget(id: "wi_1234abcd") == .workItem(id: "wi_1234abcd"))
         #expect(AppPageTarget(id: "art_12ab34cd") == .artifact(id: "art_12ab34cd"))
         #expect(AppPageTarget(id: "") == nil)
         #expect(AppPageTarget(id: "peer:") == nil)
@@ -225,11 +225,11 @@ struct ToolPageTests {
         let links = ChatLinks()
         var openedAsks: [String] = []
         links.openAsk = { openedAsks.append($0) }
-        links.setWaitingAsks(["ask_1c9bc216"])
+        links.setWaitingAsks(["ask_00000001"])
         chat.toolPageLinks = links
-        let askAction = try #require(chat.toolAppPageAction(for: .ask(requestID: "ask_1c9bc216")))
+        let askAction = try #require(chat.toolAppPageAction(for: .ask(requestID: "ask_00000001")))
         askAction()
-        #expect(openedAsks == ["ask_1c9bc216"])
+        #expect(openedAsks == ["ask_00000001"])
 
         let directory = AgentCreatureDirectory()
         directory.update([.init(
@@ -246,9 +246,9 @@ struct ToolPageTests {
 
         var work: [String] = []
         chat.linkScope.openWakeWorkItem = { work.append($0) }
-        let workAction = try #require(chat.toolAppPageAction(for: .workItem(id: "wi_43c49510")))
+        let workAction = try #require(chat.toolAppPageAction(for: .workItem(id: "wi_1234abcd")))
         workAction()
-        #expect(work == ["wi_43c49510"])
+        #expect(work == ["wi_1234abcd"])
 
         let artifactID = "art_12ab34cd"
         let summary = ArtifactSummary(
@@ -291,9 +291,9 @@ struct ToolPageTests {
 
     @Test func unopenableApplicationTargetsOpenTheTappedCallsSheet() async throws {
         let sources = [
-            #"<AppPage id="ask_1c9bc216" />"#,
+            #"<AppPage id="ask_00000001" />"#,
             #"<AppPage id="art_12ab34cd" />"#,
-            #"<AppPage id="wi_43c49510" />"#,
+            #"<AppPage id="wi_1234abcd" />"#,
             #"<AppPage id="peer:agent_missing" />"#,
         ]
         for source in sources {

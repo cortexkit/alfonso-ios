@@ -524,9 +524,13 @@ import UIKit
         let model = page.model
         let hide = try await Self.host(page, category: .accessibilityExtraExtraExtraLarge)
         defer { hide() }
-        try await Self.settle { if case .checked = model.state { true } else { false } }
-        page.view.setNeedsLayout()
-        page.view.layoutIfNeeded()
+        // The answer is there before the page has drawn it.
+        try await Self.settle {
+            guard case .checked = model.state else { return false }
+            page.view.setNeedsLayout()
+            page.view.layoutIfNeeded()
+            return Self.texts(page.view).contains("Transcription")
+        }
         let texts = Self.texts(page.view)
         #expect(texts.contains("See which media rules apply to this Fonso on home-mac. This check runs no job and saves nothing."))
         let order = ["Images", "Video", "Speech", "Transcription", "Music"].compactMap { texts.firstIndex(of: $0) }

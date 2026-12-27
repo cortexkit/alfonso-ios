@@ -5,13 +5,13 @@ typealias CatalogPackageID = CatalogInstalledVersion.PackageID
 extension CatalogFilter {
     var title: String {
         switch self {
-        case .all: "All"
-        case .plugins: "Plugins"
-        case .skills: "Skills"
-        case .flows: "Flows"
-        case .personas: "Personas"
-        case .memoryPacks: "Memory packs"
-        case .abilities: "Abilities"
+        case .all: String(localized: .Catalog.catFilterAll)
+        case .plugins: String(localized: .Catalog.catFilterPlugins)
+        case .skills: String(localized: .Catalog.catFilterSkills)
+        case .flows: String(localized: .Catalog.catFilterFlows)
+        case .personas: String(localized: .Catalog.catFilterPersonas)
+        case .memoryPacks: String(localized: .Catalog.catFilterMemoryPacks)
+        case .abilities: String(localized: .Catalog.catFilterAbilities)
         }
     }
 }
@@ -24,13 +24,13 @@ extension CatalogPackageID {
 
     var kindLabel: String {
         switch kind {
-        case "plugin": "Plugin"
-        case "skill": "Skill"
-        case "flow": "Flow"
-        case "persona": "Persona"
-        case "memory-profile": "Memory pack"
-        case "ability": "Ability"
-        default: "Package"
+        case "plugin": String(localized: .Catalog.catKindPlugin)
+        case "skill": String(localized: .Catalog.catKindSkill)
+        case "flow": String(localized: .Catalog.catKindFlow)
+        case "persona": String(localized: .Catalog.catKindPersona)
+        case "memory-profile": String(localized: .Catalog.catKindMemoryPack)
+        case "ability": String(localized: .Catalog.catKindAbility)
+        default: String(localized: .Catalog.catKindPackage)
         }
     }
 
@@ -80,8 +80,8 @@ struct CatalogPackageRow: Identifiable {
         if let counts = uses.countLine { return counts }
         let personal = uses.people(names: names).filter { $0.kind == .computer }
         if !personal.isEmpty { return personal.map(\.label).joined(separator: " · ") }
-        if !computerEvidenceComplete || !uses.isComplete { return "Use unknown" }
-        return versions.isEmpty ? nil : "Installed · Not in use"
+        if !computerEvidenceComplete || !uses.isComplete { return String(localized: .Catalog.catUseUnknown) }
+        return versions.isEmpty ? nil : String(localized: .Catalog.catNotInUse)
     }
 }
 
@@ -91,11 +91,11 @@ struct CatalogListContent {
 
         var line: String? {
             switch self {
-            case .loading: "Reading the catalog…"
+            case .loading: String(localized: .Catalog.catPublicReading)
             case .complete: nil
-            case .partial: "Catalog results are partial."
-            case .stale: "The catalog couldn't be refreshed. Showing earlier results."
-            case .failed: "The catalog can't be reached right now."
+            case .partial: String(localized: .Catalog.catPublicPartial)
+            case .stale: String(localized: .Catalog.catPublicStale)
+            case .failed: String(localized: .Catalog.catPublicUnreachable)
             }
         }
 

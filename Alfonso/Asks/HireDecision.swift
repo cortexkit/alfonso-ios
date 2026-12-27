@@ -75,7 +75,7 @@ struct HireDecision: Decodable, Equatable, Sendable {
         var hasUnknownFields = false
 
         private static let kinds: Set<String> = ["capability", "flow", "skill"]
-        private static let names = ["code.read/v1": "Code reading"]
+        private static let names = ["code.read/v1": String(localized: .Asks.capabilityCodeReading)]
 
         /// The change in words, or nil when a part of it can't be shown. One
         /// without a name shows its id: the person can still see what it is,
@@ -84,14 +84,15 @@ struct HireDecision: Decodable, Equatable, Sendable {
             guard !hasUnknownFields, Self.kinds.contains(kind), let id, let name = Self.readable(id) else { return nil }
             let way: String? = switch delivery {
             case nil: nil
-            case "direct"?: "Direct"
-            case "pinned"?: "Pinned"
-            case "search"?: "Search"
+            case "direct"?: String(localized: .Asks.makeupWayDirect)
+            case "pinned"?: String(localized: .Asks.makeupWayPinned)
+            case "search"?: String(localized: .Asks.hireChangeDeliverySearch)
             default: ""
             }
             guard way != "", checked != nil || way != nil else { return nil }
             let shown = title.flatMap(Self.readable) ?? Self.names[id] ?? name
-            return "\(shown): \(checked == false ? "off" : way ?? "on")"
+            let setting = checked == false ? String(localized: .Asks.hireChangeOff) : way ?? String(localized: .Asks.hireChangeOn)
+            return "\(shown): \(setting)"
         }
 
         /// Nil for a text with characters that nobody sees.
@@ -248,8 +249,8 @@ struct HireRetireRefusal: Equatable, Sendable {
     }
 
     func sentence(name: String) -> String {
-        let names = reports.isEmpty ? "" : ": " + reports.joined(separator: ", ")
-        return "\(name) still has heads reporting to it\(names). Move or retire them first."
+        if reports.isEmpty { return String(localized: .Asks.retireReports(name: name)) }
+        return String(localized: .Asks.retireReportsNamed(name: name, reports: reports.joined(separator: ", ")))
     }
 }
 
@@ -289,14 +290,14 @@ enum HireDecisionOutcome: Equatable {
 
     func sentence(name: String, hireFailure: (String?) -> String) -> String? {
         switch self {
-        case .hired: "\(name) is hired."
-        case .declined: "Declined."
-        case .retired: "\(name) is retired."
-        case .retireTargetMerged: "\(name) had been merged into another Fonso, so there was nothing to retire."
-        case .notRetired: "\(name) wasn't retired."
-        case let .hireStopped(code, _): "The hire stopped: \(hireFailure(code))"
+        case .hired: String(localized: .Asks.hireDone(name: name))
+        case .declined: String(localized: .Asks.hireDeclined)
+        case .retired: String(localized: .Asks.retireDone(name: name))
+        case .retireTargetMerged: String(localized: .Asks.retireMerged(name: name))
+        case .notRetired: String(localized: .Asks.retireNot(name: name))
+        case let .hireStopped(code, _): String(localized: .Asks.hireStopped(why: hireFailure(code)))
         case let .retireRefused(refusal): refusal.sentence(name: name)
-        case .closed: "This ask is no longer open."
+        case .closed: String(localized: .Asks.cantNotOpen)
         case .waiting: nil
         }
     }

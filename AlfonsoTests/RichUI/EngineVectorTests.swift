@@ -6,7 +6,7 @@ import Testing
 enum EngineFixtures {
     static let root = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent()
-        .appendingPathComponent("Fixtures/occipital-ffi-vectors-v36")
+        .appendingPathComponent("Fixtures/occipital-ffi-vectors")
     static let repository = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     static let names = (try? FileManager.default.contentsOfDirectory(atPath: root.path))?
@@ -137,7 +137,7 @@ extension EngineTests {
 struct EngineVectorTests {
     @Test func committedBytesAreIntact() throws {
         let manifest = try Data(contentsOf: EngineFixtures.root.appendingPathComponent("SHA256SUMS"))
-        #expect(hex(SHA256.hash(data: manifest)) == "696ed06c448171da865755da8c5afce1bf08b604f8d7a3c6967f39d3288d4b59")
+        #expect(hex(SHA256.hash(data: manifest)) == "cd1d518be1721a2bbe90481b15d67067820ac55ee6bc3a707882fed474f15398")
         var listed = Set<String>()
         for line in String(decoding: manifest, as: UTF8.self).split(separator: "\n") {
             let parts = line.split(separator: " ", maxSplits: 1, omittingEmptySubsequences: true)
@@ -164,13 +164,17 @@ struct EngineVectorTests {
                 actual = try OccipitalChatRules.levels()
             case "occ_chat_call_words":
                 actual = try OccipitalChatRules.words(vector.string("request_json"))
-            case "occ_chat_items":
-                // The app doesn't ask for these anymore, and the library's next release has no such entry.
-                return
             case "occ_chat_moving_line":
                 actual = try OccipitalChatRules.movingLine(vector.string("words_json"))
             default: throw EngineFixtures.Failure.invalidVector(vector.entry)
             }
+            #expect(Data(actual.utf8) == Data(expected.utf8), "\(name)")
+            return
+        }
+        if vector.entry == "occ_call_view" {
+            #expect(vector.status == 0)
+            guard case .text(let expected?) = vector.response else { throw EngineFixtures.Failure.invalidVector(name) }
+            let actual = try #require(await CallViewReader.shared.shown(vector.string("call_json")))
             #expect(Data(actual.utf8) == Data(expected.utf8), "\(name)")
             return
         }

@@ -15,36 +15,36 @@ enum FlowRefusal {
     static func switchSentence(for code: String, computerName: String? = nil) -> String {
         switch code {
         case "persona_off":
-            "It's switched off for all Fonsos with this persona. Switch it on there first."
+            String(localized: .Flows.flowSwitchPersonaOff)
         case "agent_retired":
-            "Its Fonso has retired, so it can't run again."
+            String(localized: .Flows.flowSwitchRetired)
         case "flow_removed":
-            "It was uninstalled, so it can't be turned back on."
+            String(localized: .Flows.flowSwitchRemoved)
         case "not_found":
-            "\(computerName ?? "The computer") no longer has it."
+            String(localized: .Flows.flowSwitchGone(computer: computerName))
         case "not_permitted", "operator_carrier_required":
             sentence(for: code, computerName: computerName)
         default:
-            "\(computerName ?? "The computer") refused the request."
+            String(localized: .Flows.flowRefusedOther(computer: computerName))
         }
     }
 
     static func sentence(for code: String, computerName: String? = nil) -> String {
         switch code {
         case "managed_by_core":
-            "Agent Coordination manages this flow as part of a Fonso's persona or a package, so it can't be uninstalled here. Change that configuration on \(computerName ?? "the computer") instead."
+            String(localized: .Flows.flowUninstallManaged(computer: computerName))
         case "not_found":
-            "\(computerName ?? "The computer") no longer has this flow."
+            String(localized: .Flows.flowUninstallGone(computer: computerName))
         case "not_permitted":
-            "\(computerName ?? "The computer") lets only its owner manage flows, and didn't accept this request as theirs."
+            String(localized: .Flows.flowRefusedOwner(computer: computerName))
         case "operator_carrier_required":
-            "\(computerName ?? "The computer") couldn't confirm this request came from your paired phone, so it refused it."
+            String(localized: .Flows.flowRefusedUnconfirmed(computer: computerName))
         case "invalid_params":
-            "\(computerName ?? "The computer") didn't accept the request. This version of Alfonso may not match the computer's version."
+            String(localized: .Flows.flowRefusedParams(computer: computerName))
         case "flow_removed":
-            "This flow was uninstalled, so it can't be turned back on."
+            String(localized: .Flows.flowUninstallRemoved)
         default:
-            "\(computerName ?? "The computer") refused the request."
+            String(localized: .Flows.flowRefusedOther(computer: computerName))
         }
     }
 
@@ -90,8 +90,8 @@ extension FlowActionLedger.Notice {
     func message(computerName: String?) -> String {
         switch self {
         case let .refused(code): FlowRefusal.switchSentence(for: code, computerName: computerName)
-        case .notSent: "Couldn't reach \(computerName ?? "the computer"). Nothing was changed."
-        case .unsure: "Couldn't tell whether that worked. Try again."
+        case .notSent: String(localized: .Flows.flowSwitchNotSent(computer: computerName))
+        case .unsure: String(localized: .Flows.flowSwitchUnsure)
         }
     }
 }
@@ -158,17 +158,17 @@ enum FlowUninstallOutcome: Equatable, Sendable {
     func message(computerName: String?) -> String {
         switch self {
         case .uninstalled:
-            "Uninstalled. The flow won't run again, and \(computerName ?? "the computer") keeps its history."
+            String(localized: .Flows.flowUninstalled(computer: computerName))
         case .alreadyUninstalled:
-            "This flow was already uninstalled."
+            String(localized: .Flows.flowUninstalledBefore)
         case let .refused(code):
             FlowRefusal.sentence(for: code, computerName: computerName)
         case .notSent:
-            "Couldn't reach \(computerName ?? "the computer"). Nothing was uninstalled."
+            String(localized: .Flows.flowUninstallNotSent(computer: computerName))
         case .unknown:
-            "The reply was lost, so the flow may already be uninstalled. Tap Uninstall again to find out: repeating it is safe."
+            String(localized: .Flows.flowUninstallUnsure)
         case .busy:
-            "Another flow is still being uninstalled. Try again once it finishes."
+            String(localized: .Flows.flowUninstallBusy)
         }
     }
 }

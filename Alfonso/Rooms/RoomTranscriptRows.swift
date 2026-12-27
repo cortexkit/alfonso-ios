@@ -56,7 +56,8 @@ struct RoomRowInput: Equatable, @unchecked Sendable {
 
     struct Reaction: Equatable {
         let names: String
-        let verb: String
+        /// The whole sentence VoiceOver reads, such as "ALF agreed".
+        let spoken: String
         let symbol: String
     }
 
@@ -105,7 +106,7 @@ struct RoomRowSource {
                 guard let event = bySeq[seq] else { continue }
                 let kind = event.body?.kind ?? "ACK"
                 let author = model.author(event.author, label: event.authorLabel)
-                var line = "\(author.name) \(RoomWording.reactionVerb(kind))"
+                var line = RoomWording.reaction(kind, by: author.name, byReader: author.isCalledYou)
                 if let note = event.body?.note, !note.isEmpty { line += ": \(note)" }
                 rows.append(.init(id: .signal(seq), content: .quiet(text: line, symbol: RoomWording.reactionSymbol(kind))))
             case .system(let line):
@@ -163,10 +164,10 @@ struct RoomRowSource {
         let room = model.snapshot?.room
         let members = model.memberAuthors
         let meeting = room?.mode == "meeting"
-        var parts = [meeting ? "Meeting" : "Channel"]
+        var parts = [meeting ? String(localized: .Rooms.roomMeeting) : String(localized: .Rooms.roomChannel)]
         if let state = room?.state.lowercased(), state != "active" { parts.append(state) }
-        if !members.isEmpty { parts.append(members.count == 1 ? "1 member" : "\(members.count) members") }
-        return .init(id: .cover, content: .cover(title: room?.title ?? "Room", subtitle: parts.joined(separator: " · "),
+        if !members.isEmpty { parts.append(String(localized: .Rooms.memberCount(count: members.count))) }
+        return .init(id: .cover, content: .cover(title: room?.title ?? String(localized: .Rooms.roomNameUnknown), subtitle: parts.joined(separator: " · "),
             meeting: meeting, tint: RoomStyle.tint(for: roomID), members: Array(members.prefix(8))))
     }
 
@@ -180,20 +181,24 @@ struct RoomRowSource {
 
     private func reactionRows(_ events: [RoomEvent]) -> (chips: [RoomRowInput.Reaction], notes: [RoomRowInput.Note]) {
         var kinds: [String] = []
-        var names: [String: [String]] = [:]
+        var authors: [String: [RoomAuthor]] = [:]
         var notes: [RoomRowInput.Note] = []
         for event in events {
             let kind = event.body?.kind ?? "ACK"
             let author = model.author(event.author, label: event.authorLabel)
-            if names[kind] == nil { kinds.append(kind) }
-            names[kind, default: []].append(author.name)
+            if authors[kind] == nil { kinds.append(kind) }
+            authors[kind, default: []].append(author)
             if let note = event.body?.note, !note.isEmpty {
                 notes.append(.init(author: author, text: note))
             }
         }
-        let chips = kinds.map { kind in
-            RoomRowInput.Reaction(names: RoomWording.names(names[kind] ?? []),
-                verb: RoomWording.reactionVerb(kind), symbol: RoomWording.reactionSymbol(kind))
+        let chips = kinds.map { kind -> RoomRowInput.Reaction in
+            // Every kind listed has at least one author.
+            let reacting = authors[kind] ?? []
+            let names = RoomWording.names(reacting.map(\.name)) ?? ""
+            return RoomRowInput.Reaction(names: names,
+                spoken: RoomWording.reaction(kind, by: names, byReader: reacting.allSatisfy { $0.isCalledYou }),
+                symbol: RoomWording.reactionSymbol(kind))
         }
         return (chips, notes)
     }

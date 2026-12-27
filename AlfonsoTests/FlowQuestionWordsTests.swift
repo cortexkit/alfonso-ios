@@ -1,0 +1,77 @@
+import Foundation
+import Testing
+import UIKit
+@testable import Alfonso
+
+/// The words of Automations' questions. They stand on the page as they came, and the page adds nothing that isn't so.
+@MainActor @Suite(.serialized)
+struct FlowQuestionWordsTests {
+    private static func asks(_ path: String) throws -> [String: Any] {
+        let file = SignedSample.fixtures.appendingPathComponent(path)
+        return try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+    }
+
+    /// The page in a window, and all of its texts.
+    private static func drawn(_ record: ElicitationRecord, height: CGFloat, picture: String) async throws -> (window: UIWindow, texts: [String]) {
+        let now = Date(timeIntervalSince1970: 11)
+        let store = ElicitationStore(clients: [FlowCardStructureReplayClient(Data())], now: { now })
+        store.apply(page: ElicitationListPage(records: [record], unreadable: []))
+        #expect(store.canAnswer(record))
+        let screen = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"], clock: { now }, sceneState: .foregroundInactive)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: height))
+        try await AppearanceProbe().show(screen, in: window)
+        try UIKitComparison.openDetails(in: window)
+        if let folder = try TestRenders.folder("flow-questions") {
+            try UIKitComparison.capture(window).png.write(to: folder.appendingPathComponent("\(picture).png"))
+        }
+        return (window, UIKitComparison.visibleTexts(in: window))
+    }
+
+    private static func enabled(in view: UIView) -> [String] {
+        func controls(_ view: UIView) -> [UIControl] { ((view as? UIControl).map { [$0] } ?? []) + view.subviews.flatMap(controls) }
+        return controls(view).filter(\.isEnabled).compactMap(\.accessibilityLabel)
+    }
+
+    /// For whom an automation works, whom it writes to and why the person is asked.
+    @Test(arguments: ["works-for-agent", "works-for-workspace", "works-for-everyone", "operator-recipient", "moved"])
+    func aNewAutomationSaysForWhomItWorks(_ name: String) async throws {
+        let asks = try #require(try Self.asks("basal-flow-install-cards-v1.14-pretag/\(name).json")["params"] as? [String: Any])
+        let record = try ElicitationRecord(wire: FiledRequest.card(asks, module: "basal", name: "Automations"))
+        #expect(!record.inputsUnreadable && !record.optionsIncomplete)
+        let (window, texts) = try await Self.drawn(record, height: 3_000, picture: name)
+        defer { window.isHidden = true }
+        let facts = try #require(asks["facts"] as? [[String: String]]).filter { !["Code hash", "Flow", "Version"].contains($0["label"]) }
+        #expect(facts.count >= 2)
+        for text in facts.flatMap({ [$0["label"], $0["value"]] }) {
+            let text = try #require(text)
+            #expect(texts.contains { $0.contains(text) }, "\(text)")
+        }
+        let enabled = Self.enabled(in: window)
+        #expect(enabled.contains("Approve") && enabled.contains("Decline"))
+    }
+
+    /// Whether a Fonso may start an automation again that the person has removed. It's a decision like the one about an automation that
+    /// ran too often, but it has none of that one's limits, and its settings can hold a long note.
+    @Test(arguments: ["file", "file-changed-condition", "git-long-note", "github"])
+    func everySettingCanBeReadAndBothAnswersWork(_ name: String) async throws {
+        let asks = try Self.asks("flow-decision-phone-v1.6-pretag/decision-resume-\(name)-request.json")
+        let record = try ElicitationRecord(wire: FiledRequest.card(asks, module: "basal", name: "Automations"))
+        #expect(!record.inputsUnreadable && !record.optionsIncomplete)
+        #expect(record.options.map(\.id) == ["reenable", "keep"] && record.options.map(\.label) == ["Resume", "Keep it off"])
+        #expect(record.requiresPresence(for: record.options[0]) && !record.requiresPresence(for: record.options[1]))
+
+        let (window, texts) = try await Self.drawn(record, height: name == "git-long-note" ? 6_000 : 1_400, picture: "resume-\(name)")
+        defer { window.isHidden = true }
+
+        // The note of 4,096 bytes stands there whole, like every other setting.
+        let facts = try #require(asks["facts"] as? [[String: String]])
+        for text in facts.flatMap({ [$0["label"], $0["value"]] }) + [asks["title"] as? String, asks["prompt"] as? String] {
+            let text = try #require(text)
+            #expect(texts.contains { $0.contains(text) }, "\(text.prefix(60))")
+        }
+        #expect(!texts.contains { $0.localizedCaseInsensitiveContains("limit") || $0.localizedCaseInsensitiveContains("too often") })
+
+        let enabled = Self.enabled(in: window)
+        #expect(enabled.contains { $0.hasPrefix("Resume") } && enabled.contains("Keep it off"))
+    }
+}

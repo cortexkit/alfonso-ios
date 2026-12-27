@@ -1,0 +1,162 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "age_days": {
+      "comment": "A span of days, as short as it can be: 3d. Stands inside the lines “due in …” and “overdue …” on a Fonso's board. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@d"
+          }
+        }
+      }
+    },
+    "age_hours": {
+      "comment": "A span of hours, as short as it can be: 6h. Stands inside the lines “due in …” and “overdue …” on a Fonso's board. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lldh"
+          }
+        }
+      }
+    },
+    "age_minutes": {
+      "comment": "A span of minutes, as short as it can be: 5m. Stands inside the lines “due in …” and “overdue …” on a Fonso's board. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lldm"
+          }
+        }
+      }
+    },
+    "age_now": {
+      "comment": "The age of something that happened less than two minutes ago. Used across the app, alone or inside a line such as “updated 5m ago” or “last seen 5m ago”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "now"
+          }
+        }
+      }
+    },
+    "age_short_days_ago": {
+      "comment": "A short age in days, such as 3d ago. Used across the app, alone or inside a line such as “updated 5m ago” or “last seen 5m ago”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(days)@d ago"
+          }
+        }
+      }
+    },
+    "age_short_hours_ago": {
+      "comment": "A short age in hours, such as 2h ago. Used across the app, alone or inside a line such as “updated 5m ago” or “last seen 5m ago”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)lldh ago"
+          }
+        }
+      }
+    },
+    "age_short_minutes_ago": {
+      "comment": "A short age in minutes, such as 5m ago. Used across the app, alone or inside a line such as “updated 5m ago” or “last seen 5m ago”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lldm ago"
+          }
+        }
+      }
+    },
+    "board_unreadable_lanes": {
+      "comment": "Line on the board of a Fonso, the app's name for an AI agent: this version of the app is too old for some of its threads, which are its open pieces of work. Count: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld thread could not be read by this build."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld threads could not be read by this build."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "item_due_in": {
+      "comment": "Small line under a piece of work on a Fonso's board: how long until it should be done; time: a short span such as 5m, 6h or 3d.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "due in %(time)@"
+          }
+        }
+      }
+    },
+    "item_due_now": {
+      "comment": "Small line under a piece of work on a Fonso's board: the time by which it should be done is this moment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "due now"
+          }
+        }
+      }
+    },
+    "item_overdue": {
+      "comment": "Small line under a piece of work on a Fonso's board: how long ago it should have been done; time: a short span such as 5m, 6h or 3d.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "overdue %(time)@"
+          }
+        }
+      }
+    },
+    "item_updated": {
+      "comment": "Small line under a piece of work on a Fonso's board; it can follow a due time after a middle dot. Time: a short age such as “now” or “5m ago”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "updated %(time)@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

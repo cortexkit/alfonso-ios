@@ -15,7 +15,7 @@ extension CatalogReviewContent {
         result += plugin.warnings.map { warning($0) }
         let rows = plugin.permissionRows
         if !rows.isEmpty {
-            let heading = update == nil ? "Requested sign-in access" : "Changes to sign-in access"
+            let heading = update == nil ? String(localized: .Catalog.pkgScopesAsked) : String(localized: .Catalog.pkgScopesChanged)
             let counts = Dictionary(grouping: rows, by: { $0.permission.title }).mapValues(\.count)
             result.append(section(heading, rows.map { mark, permission in
                 let title = counts[permission.title] == 1 || permission.label == nil
@@ -26,7 +26,7 @@ extension CatalogReviewContent {
         }
 
         if let actions = update?.actions, !actions.isEmpty {
-            result.append(section("Changes to plugin actions", actions.map(actionRow)))
+            result.append(section(String(localized: .Catalog.pkgActionsChanged), actions.map(actionRow)))
         }
 
         var service = [servicePublisher(package)]
@@ -34,9 +34,9 @@ extension CatalogReviewContent {
             var lines = [layout.words(connector.url, width: layout.inside)]
             switch connector.tools {
             case .fromServer:
-                if plugin.connector != nil { lines.append(layout.note("The server supplies the tool list.", width: layout.inside)) }
+                if plugin.connector != nil { lines.append(layout.note(String(localized: .Catalog.pkgToolsFromServer), width: layout.inside)) }
             case .reviewed(let reads, let writes):
-                lines += [fact("Reads", "\(reads)"), fact("Writes", "\(writes)")]
+                lines += [fact(String(localized: .Catalog.pkgReadsFact), "\(reads)"), fact(String(localized: .Catalog.pkgWritesFact), "\(writes)")]
             }
             service.append(.column(lines, gap: 5, width: layout.inside))
         }
@@ -46,34 +46,35 @@ extension CatalogReviewContent {
             let status = signIns.map { report in
                 need.resource.map { report.status(at: $0) } ?? provider?.status ?? .unknown
             }
-            let title = need.resource == nil ? provider?.name ?? providerTitle(need.provider, service: serviceName) : "Server sign-in"
+            let title = need.resource == nil ? provider?.name ?? providerTitle(need.provider, service: serviceName) : String(localized: .Catalog.pkgServerSignIn)
             // A sign-in says nothing about which permissions the user has granted.
             let caption = switch status {
-            case .connected where plugin.connector?.permissions.isEmpty == true: "Signed in."
-            case .connected: "Signed in. You may still need to allow the requested access."
-            case .notSignedIn: "Not signed in here. Finish on the computer."
-            case .needsKey: "Needs a key"
-            case .unknown: "Couldn’t check the sign-in."
-            case nil: "Checking sign-in…"
+            case .connected where plugin.connector?.permissions.isEmpty == true: String(localized: .Catalog.pkgSignedIn)
+            case .connected: String(localized: .Catalog.pkgSignedInMayAsk)
+            case .notSignedIn: String(localized: .Catalog.pkgNotSignedIn)
+            case .needsKey: String(localized: .Catalog.pkgNeedsKey)
+            case .unknown: String(localized: .Catalog.pkgSignInUnchecked)
+            case nil: String(localized: .Catalog.pkgSignInChecking)
             }
             service.append(.column([layout.words(title, width: layout.inside, weight: .semibold),
                                     layout.note(caption, width: layout.inside)], gap: 5, width: layout.inside))
         }
         if let previous = update?.removedSignIn {
             let title = previous.resource ?? providerTitle(previous.provider, service: serviceName)
-            let label = plugin.connector == nil ? "Sign-in" : "Removed sign-in"
-            service.append(layout.note("\(label): \(title)", width: layout.inside))
+            let line = plugin.connector == nil ? String(localized: .Catalog.pkgSignInLine(name: title))
+                : String(localized: .Catalog.pkgSignInRemoved(name: title))
+            service.append(layout.note(line, width: layout.inside))
         }
         service += (update?.rows ?? []).map(changeRow)
         service += (update?.connectionChanges ?? []).map { connectionRow($0, signIns: signIns, service: serviceName) }
-        result.append(section(plugin.connector == nil ? "Removed connection" : "Service connection", service))
+        result.append(section(plugin.connector == nil ? String(localized: .Catalog.pkgConnectionRemovedTitle) : String(localized: .Catalog.pkgServiceLabel), service))
         if let update {
             let text = if update.keepsAccess {
-                "Fonsos who can use this plugin now will still be able to use it after the update."
+                String(localized: .Catalog.pkgKeepsAccess)
             } else if plugin.connector == nil {
-                "Fonsos lose access to this service through the plugin."
+                String(localized: .Catalog.pkgLosesPlugin)
             } else {
-                "Fonsos will need permission to use this plugin again after the update."
+                String(localized: .Catalog.pkgNeedsPermissionAgain)
             }
             result.append(layout.group([layout.words(text, width: layout.inside)]))
         }
@@ -102,9 +103,9 @@ extension CatalogReviewContent {
             return row.combined(([label] + spoken).joined(separator: ", "))
         }
         let kind = switch change {
-        case .added: "Added"
-        case .removed: "Removed"
-        case .changed: "Changed"
+        case .added: String(localized: .Catalog.pkgChangeAdded)
+        case .removed: String(localized: .Catalog.pkgChangeRemoved)
+        case .changed: String(localized: .Catalog.pkgChangeChanged)
         }
         var heading = [layout.words(title, width: text, style: .body, weight: .semibold)]
         if let name { heading.append(layout.note(name, width: text)) }
@@ -128,14 +129,14 @@ extension CatalogReviewContent {
     nonisolated static func actionLines(_ action: CatalogReview.PluginFact.ActionChange) -> [(label: String, lines: [String])] {
         func describe(_ value: CatalogReview.PluginFact.ActionChange.Value) -> [String] {
             var summary = riskWord(value.risk)
-            if !value.sendsEmail { summary += value.asksFirst ? " · Asks first" : " · Does not ask first" }
-            if value.unavailable || value.returnsCredentials { summary += " · Blocked" }
+            if !value.sendsEmail { summary += " · " + (value.asksFirst ? String(localized: .Catalog.pkgAsksFirst) : String(localized: .Catalog.pkgAsksNot)) }
+            if value.unavailable || value.returnsCredentials { summary += " · \(String(localized: .Catalog.pkgBlocked))" }
             var lines = [summary]
             if let targets = targetLine(value.targets) { lines.append(targets) }
-            if value.sendsEmail { lines.append("Sends email. Requires Send once or a matching email rule.") }
-            if value.unavailable { lines.append("Not available in this version.") }
-            if value.returnsCredentials { lines.append("Blocked because it can return credentials.") }
-            if value.limitedInputs { lines.append("The plugin sets or limits some inputs.") }
+            if value.sendsEmail { lines.append(String(localized: .Catalog.pkgSendsEmail)) }
+            if value.unavailable { lines.append(String(localized: .Catalog.pkgActionUnavailable)) }
+            if value.returnsCredentials { lines.append(String(localized: .Catalog.pkgReturnsKeys)) }
+            if value.limitedInputs { lines.append(String(localized: .Catalog.pkgLimitedInputs)) }
             return lines
         }
         var sides: [(String, [String])] = []
@@ -146,7 +147,7 @@ extension CatalogReviewContent {
             // if it replaced another title or the two states would look alike.
             let renamed = action.change == .changed && action.before?.title != action.after?.title
             let showTitles = renamed && (action.before?.title != nil || action.before.map(describe) == action.after.map(describe))
-            for (label, value) in [("Before", action.before), ("After", action.after)] {
+            for (label, value) in [(String(localized: .Catalog.pkgBefore), action.before), (String(localized: .Catalog.pkgAfter), action.after)] {
                 guard let value else { continue }
                 var lines = describe(value)
                 if showTitles { lines.append(value.title ?? action.name) }
@@ -156,12 +157,12 @@ extension CatalogReviewContent {
         if !action.alsoChanged.isEmpty {
             let reasons = action.alsoChanged.map { reason in
                 switch reason {
-                case .inputs: "Input requirements changed."
-                case .destinations: "The fields used to identify destinations changed."
-                case .wording: "Approval wording changed."
-                case .preview: "Approval preview changed."
-                case .riskSource: "The source of the risk rating changed."
-                case .other: "Other details changed."
+                case .inputs: String(localized: .Catalog.pkgAlsoInputs)
+                case .destinations: String(localized: .Catalog.pkgAlsoDestinations)
+                case .wording: String(localized: .Catalog.pkgAlsoWording)
+                case .preview: String(localized: .Catalog.pkgAlsoPreview)
+                case .riskSource: String(localized: .Catalog.pkgAlsoRiskSource)
+                case .other: String(localized: .Catalog.pkgAlsoOther)
                 }
             }
             sides.append(("", reasons))
@@ -169,13 +170,13 @@ extension CatalogReviewContent {
         return sides
     }
 
-    nonisolated static let signInMethodChanged = "Sign-in method changed."
+    nonisolated static let signInMethodChanged = String(localized: .Catalog.pkgSigninMethodChanged)
 
     private func connectionRow(_ change: CatalogReview.PluginFact.Update.ConnectionChange, signIns: CatalogSignIns?,
                                service: String?) -> MenuBox {
         switch change {
         case .connectorAdded(let connector):
-            return changeEntry(.added, title: connector.name, name: nil, sides: [("After", [connector.url])])
+            return changeEntry(.added, title: connector.name, name: nil, sides: [(String(localized: .Catalog.pkgAfter), [connector.url])])
         case .signIn(let kind, let before, let after):
             // A general MCP sign-in belongs to its exact server address.
             func words(_ need: CatalogReview.Connection.Need) -> String {
@@ -184,17 +185,17 @@ extension CatalogReviewContent {
             // Equal sides mean the service stayed the same but how we
             // sign in changed. The service is already named above.
             if before == after { return layout.words(Self.signInMethodChanged, width: layout.inside) }
-            let pairs: [(String, CatalogReview.Connection.Need?)] = [("Before", before), ("After", after)]
+            let pairs: [(String, CatalogReview.Connection.Need?)] = [(String(localized: .Catalog.pkgBefore), before), (String(localized: .Catalog.pkgAfter), after)]
             let sides: [(label: String, lines: [String])] = pairs.compactMap { label, need in need.map { (label, [words($0)]) } }
-            return changeEntry(kind, title: "Sign-in", name: nil, sides: sides)
+            return changeEntry(kind, title: String(localized: .Catalog.catSignIn), name: nil, sides: sides)
         }
     }
 
     nonisolated static func riskWord(_ risk: CatalogReview.PluginFact.ActionChange.Value.Risk) -> String {
         switch risk {
-        case .read: "Read"
-        case .write: "Change"
-        case .destructive: "Destructive"
+        case .read: String(localized: .Catalog.pkgRiskRead)
+        case .write: String(localized: .Catalog.pkgRiskWrite)
+        case .destructive: String(localized: .Catalog.pkgRiskDestructive)
         }
     }
 
@@ -204,14 +205,14 @@ extension CatalogReviewContent {
         var words: [String] = []
         for target in targets {
             let word = switch target {
-            case .email: "Email address"
-            case .webHost: "Website"
-            case .other: "Other target"
+            case .email: String(localized: .Catalog.pkgTargetEmail)
+            case .webHost: String(localized: .Catalog.pkgTargetWeb)
+            case .other: String(localized: .Catalog.pkgTargetOther)
             }
             if !words.contains(word) { words.append(word) }
         }
         guard !words.isEmpty else { return nil }
-        return "\(words.count == 1 ? "Target" : "Targets"): \(words.joined(separator: ", "))"
+        return "\(String(localized: .Catalog.pkgTargetsLabel(count: words.count))): \(words.joined(separator: ", "))"
     }
 
     /// A plugin's own sign-in provider is usually its service's name in
@@ -230,35 +231,34 @@ extension CatalogReviewContent {
     private func permissionRow(_ mark: CatalogReview.PluginFact.Mark?, title: String) -> MenuBox {
         guard let mark else { return layout.words(title, width: layout.inside) }
         let stacked = layout.category.isAccessibilityCategory
-        let label = layout.words(mark.rawValue, width: stacked ? layout.inside : 72, style: .footnote,
+        let label = layout.words(mark.title, width: stacked ? layout.inside : 72, style: .footnote,
                                  weight: mark == .new ? .semibold : .medium,
                                  color: mark == .new ? PaperPalette.ink : PaperPalette.inkSoft)
         let text = layout.words(title, width: stacked ? layout.inside : max(1, layout.inside - 80))
         let row: MenuBox = stacked ? .column([label, text], gap: 4, width: layout.inside)
             : .positioned([(label, .zero), (text, CGPoint(x: 80, y: 0))], width: layout.inside,
                           height: max(label.size.height, text.size.height))
-        return row.combined("\(mark.rawValue): \(title)")
+        return row.combined("\(mark.title): \(title)")
     }
 
     private func permissionNote(_ plugin: CatalogReview.PluginFact) -> String {
-        guard let update = plugin.update else { return "These are the permissions the plugin requests. Installing it doesn’t grant them." }
+        guard let update = plugin.update else { return String(localized: .Catalog.pkgScopesNote) }
         let provider = plugin.needs.first?.provider ?? update.removedSignIn?.provider
-        let service = switch provider {
-        case "google-workspace": "Google "
-        case "slack": "Slack "
-        default: ""
+        let service: String? = switch provider {
+        case "google-workspace": "Google"
+        case "slack": "Slack"
+        default: nil
         }
         if plugin.connector == nil {
-            return "This version removes the connection. Your \(service)sign-in and its permissions stay in place."
+            return String(localized: .Catalog.pkgConnectionGoes(service: service))
         }
         if !update.removed.isEmpty {
-            if !update.added.isEmpty { return "This update doesn’t grant or revoke permissions in your \(service)account." }
-            return "The plugin requests less access. This update doesn’t revoke permissions in your \(service)account."
+            if !update.added.isEmpty { return String(localized: .Catalog.pkgScopesUntouched(service: service)) }
+            return String(localized: .Catalog.pkgScopesFewer(service: service))
         }
         switch update.added.count {
-        case 0: return "The plugin requests the same permissions as before."
-        case 1: return "Updating the plugin doesn’t grant it the new permission."
-        default: return "Updating the plugin doesn’t grant it the new permissions."
+        case 0: return String(localized: .Catalog.pkgScopesSame)
+        default: return String(localized: .Catalog.pkgScopesNew(count: update.added.count))
         }
     }
 }

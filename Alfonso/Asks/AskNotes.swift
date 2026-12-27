@@ -31,40 +31,42 @@ struct AskDocumentNotes: Equatable {
     var leftOut = false
     var phase = Phase.waiting
 
-    static let sendingText = "Sending your notes first"
-    static let unreachableText = "Your notes couldn't be sent yet, so your answer isn't sent either. Try again."
-    static let answerMissingText = "Your notes are sent. Your answer isn't yet."
-    static let withoutText = "Your answer goes without these notes."
-    static let leaveOutTitle = "Answer without the notes"
+    static let sendingText = String(localized: .Asks.notesSending)
+    static let unreachableText = String(localized: .Asks.notesSendFailed)
+    static let answerMissingText = String(localized: .Asks.notesAnswerUnsent)
+    static let withoutText = String(localized: .Asks.notesLeftOut)
+    static let leaveOutTitle = String(localized: .Asks.notesLeaveOut)
 
     static func earlierVersionText(_ count: Int) -> String {
-        "\(counted(count)) \(count == 1 ? "is" : "are") on an earlier version of a document."
+        String(localized: .Asks.notesOnEarlierDocument(count: count))
     }
-
-    private static func counted(_ count: Int) -> String { count == 1 ? "1 note" : "\(count) notes" }
 
     /// The words beside a document's size, or nil when nothing waits in it.
     func rowText(for ref: AskAttachmentRef?) -> String? {
         guard case let .artifact(id)? = ref else { return nil }
-        let onEarlier = "\(earlier[id] == 1 ? "is" : "are") on an earlier version"
-        let parts = [(unsent[id], "not sent"), (empty[id], "can't be sent"), (earlier[id], onEarlier)].compactMap { count, words -> String? in
-            guard let count, count > 0 else { return nil }
-            return Self.counted(count) + " " + words
-        }
+        var parts: [String] = []
+        if let count = unsent[id], count > 0 { parts.append(String(localized: .Asks.notesNotSent(count: count))) }
+        if let count = empty[id], count > 0 { parts.append(String(localized: .Asks.notesCannotSend(count: count))) }
+        if let count = earlier[id], count > 0 { parts.append(String(localized: .Asks.notesOnEarlierVersion(count: count))) }
         return parts.isEmpty ? nil : parts.joined(separator: " • ")
     }
 
-    var goingText: String { "\(Self.counted(going)) \(going == 1 ? "goes" : "go") with your answer" }
+    var goingText: String { String(localized: .Asks.notesGoWithAnswer(count: going)) }
 
     /// The words of a button that sends the answer.
-    func sendTitle(_ title: String) -> String { going > 0 ? "\(title) with \(Self.counted(going))" : title }
+    func sendTitle(multiple: Bool) -> String {
+        if multiple { return String(localized: going > 0 ? .Asks.notesSendAnswers(count: going) : .Asks.askSendForm) }
+        return String(localized: going > 0 ? .Asks.notesSendAnswer(count: going) : .Asks.askSend)
+    }
 
     /// The words that ask for the second tap. `leavingText` is for an option
     /// that is chosen while the person's own words stand in the answer field:
     /// they aren't sent with it, and stay on the page.
     func confirmation(_ words: String, leavingText: Bool = false) -> String {
-        if going > 0 { return "Tap again to send it with \(Self.counted(going))" + (leavingText ? ", without your text" : "") }
-        return leavingText ? "Tap again to answer without your text" : words
+        if going > 0 {
+            return String(localized: leavingText ? .Asks.notesConfirmWithoutText(count: going) : .Asks.askArmedWithNotes(count: going))
+        }
+        return leavingText ? String(localized: .Asks.askArmedWithoutText) : words
     }
 }
 

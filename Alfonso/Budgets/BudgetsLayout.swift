@@ -53,8 +53,8 @@ struct BudgetsLayout {
         let stacked = category.isAccessibilityCategory
         let columnGap: CGFloat = 24
         let columnWidth = stacked ? inside : (inside - columnGap) / 2
-        let day = period("Today", row.today, share: share, width: columnWidth)
-        let month = period("This month", row.month, share: share, width: columnWidth)
+        let day = period(String(localized: .Budgets.budgetToday), row.today, share: share, width: columnWidth)
+        let month = period(String(localized: .Budgets.budgetThisMonth), row.month, share: share, width: columnWidth)
         let periods = stacked ? MenuBox.column([day, month], gap: 12, width: inside)
             : .line([day, month], gap: columnGap, centered: false)
         let figures = MenuBox.column([title, periods], gap: 12, width: inside)
@@ -96,8 +96,8 @@ struct BudgetsLayout {
                 amount == nil ? PaperPalette.inkSoft : PaperPalette.ink, width: width)
             return .column([caption, value], gap: 3, width: width).combined("\(title), \(amount ?? "—")")
         }
-        let limitText = reading.limit.map { Period.money(Decimal($0)) } ?? "no limit"
-        let suffix = reading.limit == nil ? limitText : "of \(limitText)"
+        let limitText = reading.limit.map { Period.money(Decimal($0)) } ?? String(localized: .Budgets.budgetNoLimit)
+        let suffix = reading.limit == nil ? limitText : String(localized: .Budgets.budgetOf(limit: limitText))
         let value: MenuBox
         if let amount {
             let spent = MenuBox.text(amount, valueFont, reading.reached ? PaperPalette.brick : PaperPalette.ink, width: width)
@@ -142,7 +142,7 @@ struct BudgetsLayout {
 
     private func limitMark(asksFirst: Bool, width: CGFloat) -> MenuBox {
         let ink = asksFirst ? PaperPalette.warning : PaperPalette.brick
-        let title = MenuBox.text(asksFirst ? "Asks you first" : "At its limit", font(11, .semibold, .caption2), ink,
+        let title = MenuBox.text(asksFirst ? String(localized: .Budgets.budgetMarkAsks) : String(localized: .Budgets.budgetMarkRefuses), font(11, .semibold, .caption2), ink,
             width: width - 14)
         let badge = title.inset(x: 7, top: 3, bottom: 3)
         return badge.card(MenuFurnitureLayout.edge(1, radius: badge.size.height / 2,
@@ -182,7 +182,7 @@ struct BudgetsLayout {
         let height = max(name.size.height, chevron.size.height)
         return MenuBox.positioned([(name, .zero), (chevron, CGPoint(x: inside - chevron.size.width, y: (height - chevron.size.height) / 2))],
             width: inside, height: height).inset(x: inset, top: 16, bottom: 16, width: width)
-            .action(title, value: unfolded ? "Expanded" : "Collapsed", perform: toggle)
+            .action(title, value: unfolded ? String(localized: .Budgets.budgetFoldOpen) : String(localized: .Budgets.budgetFoldClosed), perform: toggle)
     }
 
     func inactive(_ name: String) -> MenuBox {
@@ -198,19 +198,19 @@ struct BudgetsLayout {
     }
 
     func atLimit(asksFirst: Bool) -> MenuBox {
-        let title = asksFirst ? "At a limit: Ask me first" : "At a limit: Refuse"
+        let title = asksFirst ? String(localized: .Budgets.budgetPolicyAsks) : String(localized: .Budgets.budgetPolicyRefuses)
         let description = asksFirst
-            ? "You get an approval card that says what the job would spend. You allow it once, or you don't."
-            : "Paid work over a limit is refused. A running job pauses, and goes on when you raise the limit or the day or month ends."
-        let extra = asksFirst ? "A call or a dictation can't wait for a card. At a limit it ends, and says so." : nil
+            ? String(localized: .Budgets.budgetAsksHow)
+            : String(localized: .Budgets.budgetRefusesText)
+        let extra = asksFirst ? String(localized: .Budgets.budgetAsksExtra) : nil
         return policy(title, description, extra)
     }
 
     func whenUnreachable(computer: String, stopPaidWork: Bool, sharedMedia: Bool) -> MenuBox {
-        let title = "When \(computer) can't reach the others: " + (stopPaidWork ? "Stop paid work" : "Keep going")
-        let description = stopPaidWork ? "If \(computer) hasn't synced for 60 seconds, work covered by a regular spending limit stops until \(computer) syncs."
-            : "Check limits using the last totals reported for this period."
-        return policy(title, description, stopPaidWork && sharedMedia ? "Media allowances alone use the last known totals." : nil)
+        let title = stopPaidWork ? String(localized: .Budgets.budgetStops(computer: computer)) : String(localized: .Budgets.budgetGoesOn(computer: computer))
+        let description = stopPaidWork ? String(localized: .Budgets.budgetStopsText(computer: computer, again: computer))
+            : String(localized: .Budgets.budgetGoesOnText)
+        return policy(title, description, stopPaidWork && sharedMedia ? String(localized: .Budgets.budgetStopsMedia) : nil)
     }
 
     private func policy(_ title: String, _ description: String, _ extra: String?) -> MenuBox {
@@ -224,24 +224,24 @@ struct BudgetsLayout {
     /// The keys that no limit counts, each with the way to say how it is paid.
     func uncounted(_ keys: [BudgetsPresentation.UncountedKey], open: @escaping (String) -> Void) -> MenuBox {
         func say(_ key: BudgetsPresentation.UncountedKey, width: CGFloat) -> MenuBox {
-            let words = "Say how it is paid…"
+            let words = String(localized: .Budgets.budgetSayHow)
             return MenuBox.capsule(words, font: font(13, .semibold, .footnote), width: width, compact: true) { open(key.credentialID) }
                 .combined(keys.count == 1 ? words : "\(words), \(key.name)")
         }
         if let key = keys.first, keys.count == 1 {
-            let line = "No limit counts \(key.name): \(key.calls) this month, and nobody said how it is paid."
+            let line = String(localized: .Budgets.budgetUncounted(name: key.knownName, calls: key.count))
             return card([MenuBox.column([
                 .text(line, font(15, .regular, .body), PaperPalette.ink, width: inside), say(key, width: inside),
             ], gap: 10, width: inside).inset(x: inset, top: 16, bottom: 16, width: width)])
         }
-        let title = MenuBox.text("No limit counts these keys, because nobody said how they are paid:", font(15, .regular, .body),
+        let title = MenuBox.text(String(localized: .Budgets.budgetUncountedMany), font(15, .regular, .body),
                                  PaperPalette.ink, width: inside)
         return card([title.inset(x: inset, top: 16, bottom: 14, width: width)] + keys.map { key in
             let artwork = icon(key.artwork)
             let words = inside - (artwork.map { $0.size.width + 10 } ?? 0)
             let column = MenuBox.column([
                 .text(key.name, font(16, .semibold, .body), PaperPalette.ink, width: words),
-                .text("\(key.calls) this month", font(13, .regular, .footnote), PaperPalette.inkSoft, width: words),
+                .text(key.calls, font(13, .regular, .footnote), PaperPalette.inkSoft, width: words),
                 say(key, width: words).inset(top: 6),
             ], gap: 2, width: words)
             return MenuBox.line([artwork, column].compactMap { $0 }, gap: 10, centered: false)
@@ -258,7 +258,7 @@ struct BudgetsLayout {
             .text(event.detail, font(13, .regular, .footnote), pending ? PaperPalette.warning : PaperPalette.inkSoft, width: textWidth),
         ]
         if let openCard {
-            lines.append(.capsule("Open the card", font: font(13, .semibold, .footnote), width: textWidth,
+            lines.append(.capsule(String(localized: .Budgets.openCard), font: font(13, .semibold, .footnote), width: textWidth,
                 compact: true, perform: openCard))
         }
         return MenuBox.line([symbol, .column(lines, gap: 5, width: textWidth)], gap: 9, centered: false)

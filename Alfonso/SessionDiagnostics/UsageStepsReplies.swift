@@ -105,7 +105,7 @@ struct UsageCacheStepsReply: Decodable, Equatable, Sendable {
     /// `after`, while a history step spells astrocyte's durable integer step
     /// cursor the same way. Row reading happens inside this type so the two
     /// keys can never be confused.
-    private struct HistoryStep: Decodable, Sendable {
+    fileprivate struct HistoryStep: Decodable, Sendable {
         let row: CacheStepRow
 
         init(from decoder: any Decoder) throws {
@@ -119,6 +119,54 @@ struct UsageCacheStepsReply: Decodable, Equatable, Sendable {
         private enum HistoryCursorKey: String, CodingKey {
             case cursor
         }
+    }
+}
+
+/// A page of joined context steps, oldest first. `next` belongs to the history
+/// page; only the newest page's `through` is used to start the live read.
+struct UsageStepsContextReply: Decodable, Equatable, Sendable {
+    let harness: String
+    let session: String
+    let steps: [CacheStepRow]
+    let earlierSteps: Bool
+    let next: String?
+    let through: String
+    let latestPrompt: LatestPrompt?
+
+    /// A size reported by a step outside the opening page. It does not become
+    /// a held step or contribute to the cache figures.
+    struct LatestPrompt: Decodable, Equatable, Sendable {
+        let stepRef: String
+        let occurredAtMs: Int64
+        let prompt: Int64
+        let estimated: [String]?
+
+        private enum CodingKeys: String, CodingKey {
+            case stepRef = "step_ref", occurredAtMs = "occurred_at_ms", prompt, estimated
+        }
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case harness, session, steps, next, through
+        case earlierSteps = "earlier_steps", latestPrompt = "latest_prompt"
+    }
+
+    init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let harness = try c.decode(String.self, forKey: .harness)
+        let session = try c.decode(String.self, forKey: .session)
+        self.harness = harness
+        self.session = session
+        steps = try c.decode([UsageCacheStepsReply.HistoryStep].self, forKey: .steps).map { step in
+            var row = step.row
+            row.harness = harness
+            row.session = session
+            return row
+        }
+        earlierSteps = try c.decode(Bool.self, forKey: .earlierSteps)
+        next = try c.decodeIfPresent(String.self, forKey: .next)
+        through = try c.decode(String.self, forKey: .through)
+        latestPrompt = try c.decodeIfPresent(LatestPrompt.self, forKey: .latestPrompt)
     }
 }
 

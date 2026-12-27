@@ -31,10 +31,10 @@ final class FlowDateText {
         let time = text(date, template: "jmm")
         if calendar.isDate(date, inSameDayAs: now) { return time }
         if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now),
-           calendar.isDate(date, inSameDayAs: tomorrow) { return "\(time) tomorrow" }
+           calendar.isDate(date, inSameDayAs: tomorrow) { return String(localized: .Flows.flowAtTomorrow(time: time)) }
         if let yesterday = calendar.date(byAdding: .day, value: -1, to: now),
-           calendar.isDate(date, inSameDayAs: yesterday) { return "\(time) yesterday" }
-        return "\(time) on \(day(milliseconds))"
+           calendar.isDate(date, inSameDayAs: yesterday) { return String(localized: .Flows.flowAtYesterday(time: time)) }
+        return String(localized: .Flows.flowAtDay(time: time, day: day(milliseconds)))
     }
 
     func day(_ milliseconds: Int64) -> String {
@@ -51,11 +51,11 @@ final class FlowDateText {
         guard let date = fractional ?? iso.date(from: spelling) else { return nil }
         // Away from home the phone's clock shows another hour, so the time names its zone.
         let time = text(date, template: "jmm") + zoneName(calendar.timeZone, as: calendar.timeZone.identifier)
-        if calendar.isDate(date, inSameDayAs: now) { return "Today at \(time)" }
+        if calendar.isDate(date, inSameDayAs: now) { return String(localized: .Flows.flowDueToday(time: time)) }
         if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now), calendar.isDate(date, inSameDayAs: tomorrow) {
-            return "Tomorrow at \(time)"
+            return String(localized: .Flows.flowDueTomorrow(time: time))
         }
-        return "\(day(Int64(date.timeIntervalSince1970 * 1_000))) at \(time)"
+        return String(localized: .Flows.flowDueDay(day: day(Int64(date.timeIntervalSince1970 * 1_000)), time: time))
     }
 
     /// A cron schedule in the desktop's words (`cron_words`): "Every 10 minutes",
@@ -72,28 +72,35 @@ final class FlowDateText {
         func step(_ field: Substring, below end: Int) -> Int? {
             field.hasPrefix("*/") ? number(field.dropFirst(2), below: end).flatMap { $0 > 0 ? $0 : nil } : nil
         }
-        func every(_ count: Int, _ unit: String) -> String { count == 1 ? "Every \(unit)" : "Every \(count) \(unit)s" }
         if fields[4] == "*" {
             if fields[1] == "*" {
-                if fields[0] == "*" { return every(1, "minute") }
-                if let count = step(fields[0], below: 60) { return every(count, "minute") }
-                return number(fields[0], below: 60).map { _ in every(1, "hour") }
+                if fields[0] == "*" { return FlowInterval.minute.every(1) }
+                if let count = step(fields[0], below: 60) { return FlowInterval.minute.every(count) }
+                return number(fields[0], below: 60).map { _ in FlowInterval.hour.every(1) }
             }
-            if let count = step(fields[1], below: 24) { return number(fields[0], below: 60).map { _ in every(count, "hour") } }
+            if let count = step(fields[1], below: 24) { return number(fields[0], below: 60).map { _ in FlowInterval.hour.every(count) } }
         }
         guard let minute = number(fields[0], below: 60), let hour = number(fields[1], below: 24) else { return nil }
-        let days: String
-        switch fields[4] {
-        case "*": days = "Daily"
-        case "1-5": days = "Weekdays"
-        default:
-            // Sunday is both 0 and 7.
-            guard let day = number(fields[4], below: 8) else { return nil }
-            days = "Every " + ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][day % 7]
-        }
         let id = zone ?? "UTC"
         guard let scheduleZone = TimeZone(identifier: id) else { return nil }
-        return "\(days) at \(String(format: "%02d:%02d", hour, minute))\(zoneName(scheduleZone, as: id))"
+        let time = "\(String(format: "%02d:%02d", hour, minute))\(zoneName(scheduleZone, as: id))"
+        switch fields[4] {
+        case "*": return String(localized: .Flows.flowDaily(time: time))
+        case "1-5": return String(localized: .Flows.flowWeekdays(time: time))
+        default: break
+        }
+        // Sunday is both 0 and 7.
+        return number(fields[4], below: 8).map { day in
+            switch day {
+            case 1: String(localized: .Flows.flowWeeklyMonday(time: time))
+            case 2: String(localized: .Flows.flowWeeklyTuesday(time: time))
+            case 3: String(localized: .Flows.flowWeeklyWednesday(time: time))
+            case 4: String(localized: .Flows.flowWeeklyThursday(time: time))
+            case 5: String(localized: .Flows.flowWeeklyFriday(time: time))
+            case 6: String(localized: .Flows.flowWeeklySaturday(time: time))
+            default: String(localized: .Flows.flowWeeklySunday(time: time))
+            }
+        }
     }
 
     /// " (Europe/Madrid)" behind a time that the phone's own clock doesn't show.
@@ -113,6 +120,22 @@ final class FlowDateText {
         formatter.setLocalizedDateFormatFromTemplate(template)
         formatters[template] = formatter
         return formatter.string(from: date)
+    }
+}
+
+/// The unit in which a flow's schedule counts.
+enum FlowInterval {
+    case second, minute, hour, day
+
+    /// "Every hour", or "Every 6 hours". One names no number, so it has a sentence of its own.
+    func every(_ count: Int) -> String {
+        let isOne = count == 1, number = String(count)
+        return switch self {
+        case .second: isOne ? String(localized: .Flows.flowEverySecond) : String(localized: .Flows.flowEverySeconds(count: number))
+        case .minute: isOne ? String(localized: .Flows.flowEveryMinute) : String(localized: .Flows.flowEveryMinutes(count: number))
+        case .hour: isOne ? String(localized: .Flows.flowEveryHour) : String(localized: .Flows.flowEveryHours(count: number))
+        case .day: isOne ? String(localized: .Flows.flowEveryDay) : String(localized: .Flows.flowEveryDays(count: number))
+        }
     }
 }
 
@@ -156,7 +179,7 @@ extension FlowPresentation {
         return audience.kind == FlowAudience.agent ? audience.id : nil
     }
 
-    static func personaLabel(_ title: String) -> String { "\(title) persona" }
+    static func personaLabel(_ title: String) -> String { String(localized: .Flows.flowPersona(title: title)) }
 
     static func personaTitle(_ persona: FlowPersona, fallback: (String) -> String) -> String {
         displayText(persona.title) ?? fallback(persona.id)
@@ -166,31 +189,30 @@ extension FlowPresentation {
                          agentName: (String) -> String?, installs: [FlowInstall] = [],
                          dates: FlowDateText) -> String? {
         if let persona = flow.persona {
-            return "Comes with the \(personaLabel(personaTitle(persona, fallback: personaName)))"
+            return String(localized: .Flows.flowFromPersona(title: personaTitle(persona, fallback: personaName)))
         }
         if let id = flow.template {
             let title = displayText(template?.title) ?? id
-            let origin = "Made from \(title)"
-            if flow.madeBy?.kind == "operator" { return "\(origin) by you" }
+            if flow.madeBy?.kind == "operator" { return String(localized: .Flows.flowFromTemplateYou(title: title)) }
             // A template's owner is whose copy it is, not necessarily who made it.
             guard flow.madeBy?.kind == "agent", let id = flow.madeBy?.agentID,
-                  let name = agentName(id) else { return origin }
-            return "\(origin) by \(name)"
+                  let name = agentName(id) else { return String(localized: .Flows.flowFromTemplate(title: title)) }
+            return String(localized: .Flows.flowFromTemplateBy(title: title, name: name))
         }
         guard let owner = flow.owner else { return nil }
-        let installed = "Installed by \(agentName(owner) ?? owner)"
+        let installer = agentName(owner) ?? owner
         guard let date = installs.first(where: {
             $0.version == flow.version && $0.state == "approved" && $0.approval?.kind == "card"
-        })?.decidedAtMs else { return installed }
-        return "\(installed), approved by you on \(dates.day(date))"
+        })?.decidedAtMs else { return String(localized: .Flows.flowInstalledBy(name: installer)) }
+        return String(localized: .Flows.flowInstalledApproved(name: installer, day: dates.day(date)))
     }
 
     static func makers(_ makers: FlowTemplate.Makers, personaName: (String) -> String) -> String {
-        if makers.agents == true { return "Every Fonso may make one" }
+        if makers.agents == true { return String(localized: .Flows.templateEveryFonso) }
         let names = (makers.personas ?? []).map { id in displayText(makers.personaTitles?[id]) ?? personaName(id) }
-        guard let last = names.last else { return "No Fonso may make one" }
-        let joined = names.count == 1 ? last : names.dropLast().joined(separator: ", ") + " or " + last
-        return "Every Fonso with the \(personaLabel(joined)) may make one"
+        guard let last = names.last else { return String(localized: .Flows.templateNoFonso) }
+        let joined = names.count == 1 ? last : String(localized: .Flows.flowOr(first: names.dropLast().joined(separator: ", "), second: last))
+        return String(localized: .Flows.templatePersona(persona: joined))
     }
 
     static func isFailed(_ flow: FlowSummary) -> Bool {
@@ -219,40 +241,40 @@ extension FlowPresentation {
             }
             guard schedule.cron == nil, schedule.tz == nil, let interval = schedule.interval,
                   let unit = interval.last, let count = Int(interval.dropLast()), count > 0 else { return fallback }
-            let word: String
+            let each: FlowInterval
             switch unit {
-            case "s": word = "second"
-            case "m": word = "minute"
-            case "h": word = "hour"
-            case "d": word = "day"
+            case "s": each = .second
+            case "m": each = .minute
+            case "h": each = .hour
+            case "d": each = .day
             default: return fallback
             }
-            return count == 1 ? "Every \(word)" : "Every \(count) \(word)s"
+            return each.every(count)
         }
         guard let events = trigger.events, events.count == 1, let event = events.first else { return fallback }
         switch (event.module, event.name) {
-        case ("plexus", "pull_request_review"): return "A pull request gets feedback"
-        case ("magic-context", "docs_proposal"): return "New proposal from Magic Context"
-        case ("magic-context", "memory_keeper_list"): return "When Magic Context’s memory review has items"
+        case ("plexus", "pull_request_review"): return String(localized: .Flows.flowOnFeedback)
+        case ("magic-context", "docs_proposal"): return String(localized: .Flows.flowOnProposal)
+        case ("magic-context", "memory_keeper_list"): return String(localized: .Flows.flowOnReview)
         default: return fallback
         }
     }
 
     static func stopText(_ flow: FlowSummary) -> String? {
-        flow.ends == "first_match" ? "After the first match" : nil
+        flow.ends == "first_match" ? String(localized: .Flows.flowStopsMatch) : nil
     }
 
     static func cardStatus(_ flow: FlowSummary, audience: String, agentName: (String) -> String?) -> String {
-        if flow.state == FlowState.removed { return "Removed" }
+        if flow.state == FlowState.removed { return String(localized: .Flows.flowRemoved) }
         if flow.persona?.off == true {
             let name = flow.owner.map { agentName($0) ?? $0 } ?? audience
-            return "Turned off for \(name)"
+            return String(localized: .Flows.flowTurnedOffFor(name: name))
         }
         // Somebody may have paused it because it fails, so that comes first.
         if flow.state == FlowState.disabled { return pausedStatus(flow, agentName: agentName) }
-        if flow.lastRun?.outcome == "failed" { return "Last run failed" }
+        if flow.lastRun?.outcome == "failed" { return String(localized: .Flows.flowLastFailed) }
         switch flow.state {
-        case FlowState.enabled: return isWaiting(flow) ? "Waiting" : "Running"
+        case FlowState.enabled: return isWaiting(flow) ? String(localized: .Flows.flowWaiting) : String(localized: .Flows.flowRunning)
         default: return stateLabel(flow)
         }
     }
@@ -260,22 +282,33 @@ extension FlowPresentation {
     /// Who paused a flow: names the owner when the owner paused it; otherwise says "Paused".
     static func pausedStatus(_ flow: FlowSummary, agentName: (String) -> String?) -> String {
         if flow.disabled?.by == "owner", let owner = flow.owner {
-            return "Paused by \(agentName(owner) ?? owner)"
+            return String(localized: .Flows.flowPausedBy(name: agentName(owner) ?? owner))
         }
-        return "Paused"
+        return String(localized: .Flows.flowPaused)
     }
 
     static func cardRun(_ run: FlowLastRun, now: Date) -> String {
         let seconds = max(0, now.timeIntervalSince1970 - Double(run.atMs) / 1_000)
         let age: String
-        if seconds < 60 { age = "just now" }
-        else if seconds < 3_600 { age = "\(Int(seconds / 60)) min ago" }
-        else if seconds < 86_400 { age = "\(Int(seconds / 3_600)) h ago" }
+        if seconds < 60 { age = String(localized: .Flows.ageJustNow) }
+        else if seconds < 3_600 { age = String(localized: .Flows.ageMinAgo(minutes: Int(seconds / 60))) }
+        else if seconds < 86_400 { age = String(localized: .Flows.ageHAgo(hours: Int(seconds / 3_600))) }
         else {
-            let days = Int(seconds / 86_400)
-            age = days == 1 ? "1 day ago" : "\(days) days ago"
+            age = String(localized: .Flows.ageDaysAgo(n: Int(seconds / 86_400)))
         }
-        return "last run \(runOutcomeLabel(run.outcome).lowercased()) \(age)"
+        return String(localized: .Flows.flowRan(outcome: outcomeInLine(run.outcome), age: age))
+    }
+
+    /// An outcome in the middle of a line. One that this build doesn't know is the computer's own word.
+    private static func outcomeInLine(_ outcome: String) -> String {
+        switch outcome {
+        case "succeeded": String(localized: .Flows.flowRanSucceeded)
+        case "failed": String(localized: .Flows.flowRanFailed)
+        case "cancelled": String(localized: .Flows.flowRanCancelled)
+        case "needs_reconcile": String(localized: .Flows.flowRanReconcile)
+        case "pending": String(localized: .Flows.flowRanPending)
+        default: humanized(outcome).lowercased()
+        }
     }
 
     static func parameterWords(_ flow: FlowSummary) -> [String] {

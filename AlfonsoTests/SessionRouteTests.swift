@@ -233,7 +233,7 @@ struct SessionRouteTests {
             for case let file as URL in files where file.pathExtension == "swift" && file.lastPathComponent != "HarnessInstallWire.swift" {
                 let source = try String(contentsOf: file, encoding: .utf8)
                 for line in source.split(separator: "\n") where line.contains("thalamus-harness") {
-                    #expect(file.lastPathComponent == "ChatRouting.swift" && line.trimmingCharacters(in: .whitespaces) == #"static let thalamus = "thalamus-harness""#, "\(file.path): \(line)")
+                    #expect(file.lastPathComponent == "ChatRouting.swift" && line.trimmingCharacters(in: .whitespaces).hasSuffix(#"static let thalamus = "thalamus-harness""#), "\(file.path): \(line)")
                     runnerConstants += 1
                 }
             }

@@ -10,7 +10,7 @@ enum FlowPresentation {
 
     static func statusWithVersion(_ status: String, for flow: FlowSummary) -> String {
         guard let version = currentVersion(flow) else { return status }
-        return "\(status) · Version \(version)"
+        return "\(status) · \(String(localized: .Flows.flowVersion(version: String(version))))"
     }
 
     struct UpdateNotice: Equatable, Sendable {
@@ -22,34 +22,42 @@ enum FlowPresentation {
     static func updateNotice(_ flow: FlowSummary) -> UpdateNotice? {
         guard flow.state != FlowState.pendingApproval, flow.state != FlowState.removed else { return nil }
         if let reason = flow.installDeclineReason {
-            return UpdateNotice(text: declineLine(reason, prefix: "Update not installed."), tone: .failure)
+            return UpdateNotice(text: updateDeclined(reason), tone: .failure)
         }
         guard let update = flow.updatePending, update.version > 0 else { return nil }
-        let version = "Version \(update.version)"
+        let version = String(update.version)
         if update.waitingOn == "keys" {
-            return UpdateNotice(text: "\(version) is waiting for key access.", tone: .warning)
+            return UpdateNotice(text: String(localized: .Flows.flowUpdateWaitsKey(version: version)), tone: .warning)
         }
         if let cardID = update.cardID {
             // The BASAL card ID confirms filing but cannot open an approval on the phone.
             guard trimmed(cardID) != nil else { return nil }
-            return UpdateNotice(text: "\(version) is waiting for approval.", tone: .warning)
+            return UpdateNotice(text: String(localized: .Flows.flowUpdateWaitsApproval(version: version)), tone: .warning)
         }
         guard let code = trimmed(update.code) else { return nil }
-        let message = code == "secret_vault_choice_required" ? "needs a key from the vault" : "couldn’t request approval"
-        return UpdateNotice(text: "\(version) \(message).", tone: .failure)
+        return UpdateNotice(text: code == "secret_vault_choice_required" ? String(localized: .Flows.flowUpdateNeedsKey(version: version))
+            : String(localized: .Flows.flowUpdateNotAsked(version: version)), tone: .failure)
     }
 
-    private static func declineLine(_ reason: String, prefix: String) -> String {
+    private static func updateDeclined(_ reason: String) -> String {
         switch reason {
-        case "keys_ended": "\(prefix) Access to a required key ended or was refused."
-        case "keys_deadline_elapsed": "\(prefix) The time to get key access ran out."
-        default: prefix
+        case "keys_ended": String(localized: .Flows.flowUpdateNotInstalledKey)
+        case "keys_deadline_elapsed": String(localized: .Flows.flowUpdateNotInstalledLate)
+        default: String(localized: .Flows.flowUpdateNotInstalled)
+        }
+    }
+
+    private static func installDeclined(_ reason: String) -> String {
+        switch reason {
+        case "keys_ended": String(localized: .Flows.flowNotInstalledKey)
+        case "keys_deadline_elapsed": String(localized: .Flows.flowNotInstalledLate)
+        default: String(localized: .Flows.flowNotInstalledPlain)
         }
     }
 
     static func holdLine(_ hold: FlowInstallHold, computerName: String?) -> String {
-        guard hold.reason == "catalog_status_stale" else { return "Not running for now" }
-        return "Waiting for \(trimmed(computerName) ?? "the computer") to confirm this version"
+        guard hold.reason == "catalog_status_stale" else { return String(localized: .Flows.flowHoldOther) }
+        return String(localized: .Flows.flowHold(computer: trimmed(computerName)))
     }
 
     /// Whether a flow that came here with its Fonso from another computer doesn't run and has no approval card that could change it.
@@ -60,31 +68,44 @@ enum FlowPresentation {
 
     static func movedDetail(_ flow: FlowSummary, computerName: String?, agentName: (String) -> String?) -> String? {
         guard flow.disabled?.by == "move", flow.state != FlowState.removed else { return nil }
-        let owner = flow.owner.map { agentName($0) ?? $0 } ?? "its Fonso"
-        let came = "This came along when \(owner) moved to \(trimmed(computerName) ?? "this computer")"
-        guard stayedStoppedAfterMove(flow) else { return "\(came)." }
-        return trimmed(flow.disabled?.reason) ?? "\(came), and it doesn't run there. To have it run, ask \(owner) to install a new version."
+        let owner = flow.owner.map { agentName($0) ?? $0 }, computer = trimmed(computerName)
+        guard stayedStoppedAfterMove(flow) else {
+            return switch (owner, computer) {
+            case let (owner?, computer?): String(localized: .Flows.flowMoved(name: owner, computer: computer))
+            case let (owner?, nil): String(localized: .Flows.flowMovedThisComputer(name: owner))
+            case let (nil, computer?): String(localized: .Flows.flowMovedItsFonso(computer: computer))
+            case (nil, nil): String(localized: .Flows.flowMovedItsFonsoThisComputer)
+            }
+        }
+        if let reason = trimmed(flow.disabled?.reason) { return reason }
+        let came = switch (owner, computer) {
+        case let (owner?, computer?): String(localized: .Flows.flowMovedStopped(name: owner, computer: computer))
+        case let (owner?, nil): String(localized: .Flows.flowMovedStoppedThisComputer(name: owner))
+        case let (nil, computer?): String(localized: .Flows.flowMovedStoppedItsFonso(computer: computer))
+        case (nil, nil): String(localized: .Flows.flowMovedStoppedItsFonsoThisComputer)
+        }
+        return "\(came) \(String(localized: .Flows.flowMovedAsk(name: owner)))"
     }
 
     static func holdDetail(_ hold: FlowInstallHold, computerName: String?) -> String {
-        let since = hold.sinceMs.map {
-            " Held since \(Date(timeIntervalSince1970: Double($0) / 1_000).formatted(date: .abbreviated, time: .shortened))."
-        } ?? ""
-        return "\(holdLine(hold, computerName: computerName)). Nothing runs until then.\(since)"
+        let why = hold.reason == "catalog_status_stale" ? String(localized: .Flows.flowHoldDetail(computer: trimmed(computerName)))
+            : String(localized: .Flows.flowHoldOtherDetail)
+        let since = hold.sinceMs.map { Date(timeIntervalSince1970: Double($0) / 1_000).formatted(date: .abbreviated, time: .shortened) }
+        return [why, since.map { String(localized: .Flows.flowHoldSince(time: $0)) }].compactMap(\.self).joined(separator: " ")
     }
 
     /// What a list of several computers' flows lacks from this one, or nil if it's complete.
     static func gap(_ served: FlowsModel.Served, computerName: String, now: Date) -> String? {
-        if served.unavailable { return "\(computerName) doesn't share its flows with this phone." }
+        if served.unavailable { return String(localized: .Flows.flowNoteClosed(computer: computerName)) }
         guard served.lastReadFailed else { return nil }
-        guard let read = served.overview?.asOfMs else { return "\(computerName) didn't answer. Its flows aren't in this list." }
+        guard let read = served.overview?.asOfMs else { return String(localized: .Flows.flowNoteNoAnswer(computer: computerName)) }
         let date = Date(timeIntervalSince1970: Double(read) / 1_000)
         let time = [PermissionsPresentation.otherDay(date, now: now), PermissionsPresentation.clock(date)].compactMap(\.self).joined(separator: ", ")
-        return "\(computerName) didn't answer. Its flows are from \(time)."
+        return String(localized: .Flows.flowNoteOld(computer: computerName, time: time))
     }
 
     /// What stands below a list that lacks rows this build can't read.
-    static func unreadable(_ count: Int, computerName: String) -> String { "\(count) on \(computerName) can't be read." }
+    static func unreadable(_ count: Int, computerName: String) -> String { String(localized: .Flows.flowRowsUnread(count: count, computer: computerName)) }
 
     /// How a flow's state is drawn.
     enum Tone: Equatable, Sendable {
@@ -104,11 +125,11 @@ enum FlowPresentation {
 
     static func stateLabel(_ state: String) -> String {
         switch state {
-        case FlowState.removed: "Removed"
-        case FlowState.pendingApproval: "Waiting for approval"
-        case FlowState.disabled: "Disabled"
-        case FlowState.needsReconcile: "Needs reconciling"
-        case FlowState.enabled: "Enabled"
+        case FlowState.removed: String(localized: .Flows.flowRemoved)
+        case FlowState.pendingApproval: String(localized: .Flows.flowWaitsApproval)
+        case FlowState.disabled: String(localized: .Flows.flowStateDisabled)
+        case FlowState.needsReconcile: String(localized: .Flows.flowReconcile)
+        case FlowState.enabled: String(localized: .Flows.flowStateEnabled)
         default: humanized(state)
         }
     }
@@ -116,9 +137,9 @@ enum FlowPresentation {
     static func stateLabel(_ flow: FlowSummary) -> String {
         if flow.state == FlowState.pendingApproval {
             // A declined first install keeps the pending state on its overview row.
-            if let reason = flow.installDeclineReason { return declineLine(reason, prefix: "Not installed.") }
-            if flow.waitingOn == "keys" { return "Waiting for key access" }
-            if stayedStoppedAfterMove(flow) { return "Not running" }
+            if let reason = flow.installDeclineReason { return installDeclined(reason) }
+            if flow.waitingOn == "keys" { return String(localized: .Flows.flowWaitsKey) }
+            if stayedStoppedAfterMove(flow) { return String(localized: .Flows.flowStateNotRunning) }
         }
         return stateLabel(flow.state)
     }
@@ -143,27 +164,59 @@ enum FlowPresentation {
     /// app shows for it; an agent it doesn't know reads as its id. A flow
     /// without an audience serves its owner, when it has one.
     static func audienceLabel(of flow: FlowSummary, agentName: (String) -> String?) -> String {
+        audience(of: flow, agentName: agentName).title
+    }
+
+    /// An audience, by its name or by what stands for a missing one.
+    enum Audience: Equatable {
+        case named(String)
+        case everyFonso, aWorkspace, aFonso, nobody
+
+        /// On its own, such as behind the label "Reaches".
+        var title: String {
+            switch self {
+            case let .named(name): name
+            case .everyFonso: String(localized: .Flows.flowEveryFonso)
+            case .aWorkspace: String(localized: .Flows.flowAWorkspace)
+            case .aFonso: String(localized: .Flows.aFonsoFirst)
+            case .nobody: String(localized: .Flows.flowNobody)
+            }
+        }
+
+        /// In the line below a flow's name.
+        var reaches: String {
+            switch self {
+            case let .named(name): String(localized: .Flows.flowReachesWho(name: name))
+            case .everyFonso: String(localized: .Flows.flowReachesWhoEveryFonso)
+            case .aWorkspace: String(localized: .Flows.flowReachesWhoAWorkspace)
+            case .aFonso: String(localized: .Flows.flowReachesWhoAFonso)
+            case .nobody: String(localized: .Flows.flowReachesWhoNobody)
+            }
+        }
+    }
+
+    static func audience(of flow: FlowSummary, agentName: (String) -> String?) -> Audience {
         guard let audience = flow.audience else {
-            guard let owner = flow.owner else { return "No set audience" }
-            return agentName(owner) ?? owner
+            guard let owner = flow.owner else { return .nobody }
+            return .named(agentName(owner) ?? owner)
         }
         switch audience.kind {
         case FlowAudience.global:
-            return "Every Fonso"
+            return .everyFonso
         case FlowAudience.workspace:
             // basal sends a null name when it couldn't read the workspace's.
-            let name = audience.name?.trimmingCharacters(in: .whitespacesAndNewlines)
-            return name.flatMap { $0.isEmpty ? nil : $0 } ?? "A workspace"
+            let name = audience.name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            return name.isEmpty ? .aWorkspace : .named(name)
         case FlowAudience.agent:
-            guard let id = audience.id else { return "A Fonso" }
-            return agentName(id) ?? id
+            guard let id = audience.id else { return .aFonso }
+            return .named(agentName(id) ?? id)
         default:
-            return humanized(audience.kind)
+            return .named(humanized(audience.kind))
         }
     }
 
     /// What an agent's own details page says for its audience instead of the agent's name.
-    static let thisAgent = "This Fonso"
+    static let thisAgent = String(localized: .Flows.flowThisFonso)
 
     /// An agent's own details page need not repeat the agent's name.
     static func agentAudience(of flow: FlowSummary, agentID: String, agentName: (String) -> String?) -> String {
@@ -178,18 +231,18 @@ enum FlowPresentation {
     /// The flow's latest finished run in one line: "Failed · 5m ago",
     /// "Succeeded · 2h ago", or "No runs yet".
     static func lastRunLine(_ lastRun: FlowLastRun?, now: Date = Date()) -> String {
-        guard let lastRun else { return "No runs yet" }
+        guard let lastRun else { return String(localized: .Flows.flowRunNone) }
         return "\(runOutcomeLabel(lastRun.outcome)) · \(age(of: lastRun.atMs, now: now))"
     }
 
     /// basal's stored run states, in words.
     static func runOutcomeLabel(_ outcome: String) -> String {
         switch outcome {
-        case "succeeded": "Succeeded"
-        case "failed": "Failed"
-        case "cancelled": "Cancelled"
-        case "needs_reconcile": "Needs reconciling"
-        case "pending": "Waiting to run"
+        case "succeeded": String(localized: .Flows.flowRunSucceeded)
+        case "failed": String(localized: .Flows.flowRunFailed)
+        case "cancelled": String(localized: .Flows.flowRunCancelled)
+        case "needs_reconcile": String(localized: .Flows.flowRunReconcile)
+        case "pending": String(localized: .Flows.flowRunPending)
         default: humanized(outcome)
         }
     }
@@ -198,10 +251,10 @@ enum FlowPresentation {
     /// "3d ago". A time ahead of the phone's clock reads as just now.
     static func age(of epochMs: Int64, now: Date) -> String {
         let seconds = max(0, now.timeIntervalSince1970 - Double(epochMs) / 1_000)
-        if seconds < 60 { return "just now" }
-        if seconds < 3_600 { return "\(Int(seconds / 60))m ago" }
-        if seconds < 86_400 { return "\(Int(seconds / 3_600))h ago" }
-        return "\(Int(seconds / 86_400))d ago"
+        if seconds < 60 { return String(localized: .Flows.ageJustNow) }
+        if seconds < 3_600 { return String(localized: .Flows.flowAgoMinutes(minutes: Int(seconds / 60))) }
+        if seconds < 86_400 { return String(localized: .Flows.flowAgoHours(hours: Int(seconds / 3_600))) }
+        return String(localized: .Flows.flowAgoDays(days: String(Int(seconds / 86_400))))
     }
 
     /// A run's failure as one line of at most 200 UTF-8 bytes. basal already
@@ -286,22 +339,31 @@ enum FlowPresentation {
         }
     }
 
-    /// Who asked for an install, in words, from basal's `requested_by`: an
-    /// agent by its name, the person as "you", and nothing for any other
-    /// value, since the raw ids (`operator`, `local`, an agent this phone
-    /// doesn't know) mean nothing to a reader.
-    static func requester(_ raw: String?, agentName: (String) -> String?) -> String? {
+    enum Requester: Equatable {
+        case named(String)
+        /// The person.
+        case you
+        case unnamedFonso
+    }
+
+    /// Who asked for an install, from basal's `requested_by`: an agent by its
+    /// name, the person, and nobody for any other value, since the raw ids
+    /// (`operator`, `local`, an agent this phone doesn't know) mean nothing to
+    /// a reader.
+    static func requester(_ raw: String?, agentName: (String) -> String?) -> Requester? {
         guard let raw = trimmed(raw) else { return nil }
-        if let name = agentName(raw) { return name }
-        if raw == "operator" { return "you" }
-        if raw.hasPrefix("agent_") { return "a Fonso" }
+        if let name = agentName(raw) { return .named(name) }
+        if raw == "operator" { return .you }
+        if raw.hasPrefix("agent_") { return .unnamedFonso }
         return nil
     }
 
     static func installStateLabel(_ install: FlowInstall) -> String {
         // Key access can stop an install without the person declining the flow.
-        switch install.reason {
-        case "keys_ended", "keys_deadline_elapsed": "Not installed"
+        if ["keys_ended", "keys_deadline_elapsed"].contains(install.reason) { return String(localized: .Flows.flowNotInstalledState) }
+        return switch install.state {
+        case "approved": String(localized: .Flows.flowInstallApproved)
+        case "declined": String(localized: .Flows.flowInstallDeclined)
         default: humanized(install.state)
         }
     }
@@ -310,13 +372,19 @@ enum FlowPresentation {
     /// "Asked by ANTAUTH · on an approval card". When the computer didn't
     /// record how the install was approved (`unknown`), the line says nothing
     /// more than the install's state already does.
-    static func installLine(_ install: FlowInstall, requestedBy: String?) -> String? {
+    static func installLine(_ install: FlowInstall, requestedBy: Requester?) -> String? {
         var parts: [String] = []
-        if let requestedBy = trimmed(requestedBy) { parts.append("Asked by \(requestedBy)") }
+        switch requestedBy {
+        case let .named(name)?:
+            if let name = trimmed(name) { parts.append(String(localized: .Flows.flowAskedBy(name: name))) }
+        case .you?: parts.append(String(localized: .Flows.flowAskedByYou))
+        case .unnamedFonso?: parts.append(String(localized: .Flows.flowAskedByAFonso))
+        case nil: break
+        }
         if let approval = install.approval {
             switch approval.kind {
-            case "card": parts.append("on an approval card")
-            case "policy": parts.append(trimmed(approval.rule).map { "by the rule \($0)" } ?? "by a rule")
+            case "card": parts.append(String(localized: .Flows.flowOnCard))
+            case "policy": parts.append(trimmed(approval.rule).map { String(localized: .Flows.flowByRuleNamed(rule: $0)) } ?? String(localized: .Flows.flowByARule))
             case "unknown": break
             default: parts.append(FlowPresentation.humanized(approval.kind).lowercased())
             }
@@ -332,7 +400,7 @@ enum FlowPresentation {
     /// A wire value in words: `engine_mismatch` reads "Engine mismatch".
     static func humanized(_ value: String) -> String {
         let words = value.replacingOccurrences(of: "_", with: " ")
-        guard let first = words.first else { return "Unknown" }
+        guard let first = words.first else { return String(localized: .Flows.flowWordUnknown) }
         return first.uppercased() + words.dropFirst()
     }
 }

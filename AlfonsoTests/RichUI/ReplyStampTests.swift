@@ -148,7 +148,7 @@ struct ReplyStampTests {
             #expect(!between.contains("#endif"), "the toggle sits after its gate closed")
         }
         for path in ["Alfonso/Fed/ConnectionSettingsView.swift", "Alfonso/Settings/ExperimentsPage.swift"] {
-            let page = try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8)
+            let page = try UserFacingCopyTests.sourceWithCatalogCopy(at: root.appendingPathComponent(path))
             #expect(!page.contains("Treat unstamped replies as rich"))
         }
         let flag = try String(

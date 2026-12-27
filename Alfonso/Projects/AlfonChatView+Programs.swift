@@ -13,10 +13,14 @@ struct MissingProgram: Equatable {
 
     let program: HarnessProgram
     let isBroken: Bool
-    let computer: String
+    /// The computer's name, where it's known.
+    let computer: String?
     var stand = Stand.asRefused
     /// The program is there, the person's own, and only what CortexKit adds to it is missing.
     var setsUp = false
+
+    /// The computer in the sentences about installing, which ask for a name.
+    var place: String { computer ?? "the computer" }
 
     /// What the message's card says about it.
     func problem(_ refused: SendProblem) -> SendProblem {
@@ -28,13 +32,13 @@ struct MissingProgram: Equatable {
         return switch stand {
         case .asRefused: refused
         case .offered where setsUp:
-            says("\(name) isn't set up", "This chat needs \(name), and yours on \(computer) isn't set up for CortexKit yet. "
-                + "Your message stays here.")
+            says(String(localized: .Projects.programNotSetUp(program: name)), String(localized: .Projects.programNeedsSetup(program: name, computer: computer)) + " "
+                + String(localized: .Projects.chatMessageStays))
         case .offered:
-            says(refused.title, (isBroken ? "The copy of \(name) on \(computer) doesn't work."
-                : "This chat needs \(name), and \(computer) doesn't have it.") + " Your message stays here.")
-        case .installing: says(ProgramWords.installs(program, on: computer, setsUp: setsUp), "Your message stays here.")
-        case .ready: says("\(name) is ready", "Your message can go now.")
+            says(refused.title, (isBroken ? String(localized: .Projects.programIsBroken(program: name, computer: computer))
+                : String(localized: .Projects.programIsMissing(program: name, computer: computer))) + " " + String(localized: .Projects.chatMessageStays))
+        case .installing: says(ProgramWords.installs(program, on: place, setsUp: setsUp), String(localized: .Projects.chatMessageStays))
+        case .ready: says(String(localized: .Projects.programIsReady(program: name)), String(localized: .Projects.chatMessageCanGo))
         }
     }
 
@@ -47,7 +51,7 @@ struct MissingProgram: Equatable {
             refused.map { $0.id == "again" ? .init(id: $0.id, title: $0.title, role: nil, isProminent: true, perform: $0.perform) : $0 }
         case .offered, .installing:
             // Sent again now, the message would be refused again.
-            [.init(id: "install", title: stand == .installing ? "Show progress" : setsUp ? ProgramWords.setUpMore : ProgramWords.installMore, role: nil,
+            [.init(id: "install", title: stand == .installing ? String(localized: .Projects.programShowProgress) : setsUp ? ProgramWords.setUpMore : ProgramWords.installMore, role: nil,
                    isProminent: true, perform: opensSheet)] + refused.filter { $0.id != "again" }
         }
     }
@@ -104,7 +108,7 @@ extension AlfonChatViewController {
     /// and offers to install it.
     func followMissingProgram(of record: SentMessage, _ refused: SendProblem, on card: SendProblemCard, mark: UIView) {
         guard let program = refused.missingProgram else { return }
-        let missing = MissingProgram(program: program, isBroken: refused.isHarnessBroken == true, computer: computerName ?? "the computer")
+        let missing = MissingProgram(program: program, isBroken: refused.isHarnessBroken == true, computer: computerName)
         let follower = MissingProgramWatch(missing, programs: .shared(by: client))
         missingProgramWatch = follower
         follower.start(in: view.window?.windowScene) { [weak self, weak card, weak mark] missing in
@@ -117,7 +121,7 @@ extension AlfonChatViewController {
     private func programActions(for record: SentMessage, _ refused: SendProblem, _ missing: MissingProgram,
                                 mark: UIView?) -> [SendProblemCard.Action] {
         missing.actions(sendProblemActions(for: record, problem: refused)) { [weak self, weak mark] in
-            self?.openInstalling(missing.program, on: missing.computer) {
+            self?.openInstalling(missing.program, on: missing.place) {
                 // Whoever waited for it finds "Send again" where they were.
                 if let mark, mark.window != nil { self?.presentSendProblem(for: record, from: mark) }
             }

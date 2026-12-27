@@ -948,8 +948,8 @@ private final class ActivityProbe: QRPairingActivity {
 
 struct QRPairingSourceTests {
     private func source(_ path: String) throws -> String {
-        try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .deletingLastPathComponent().appendingPathComponent(path), encoding: .utf8)
+        try UserFacingCopyTests.sourceWithCatalogCopy(at: URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .deletingLastPathComponent().appendingPathComponent(path))
     }
 
     @Test func stepCannotCarryAPairingSecret() throws {

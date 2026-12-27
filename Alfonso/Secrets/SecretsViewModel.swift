@@ -58,6 +58,12 @@ final class SecretsViewModel {
     private var listedPrograms: [SecretProgramElsewhere] = []
     /// The passwords for programs of other computers, as this vault lists them.
     var programsElsewhere: [SecretProgramElsewhere] { session === listOwner ? listedPrograms : [] }
+    private var listDeletesElsewhere = false
+    /// The password as a deletion names it. Nil unless the vault that listed
+    /// it can delete it and its versions could be read.
+    func deletable(_ program: SecretProgramElsewhere) -> SecretPasswordElsewhere? {
+        session === listOwner && listDeletesElsewhere ? SecretPasswordElsewhere(program) : nil
+    }
     private var listTakesRulePorts = false
     /// Whether the listed vault would save a key for a port or an IP address.
     var takesRulePorts: Bool { session === listOwner && listTakesRulePorts }
@@ -71,11 +77,11 @@ final class SecretsViewModel {
     /// computers may still use.
     private(set) var revokedElsewhere: Set<String> = []
     /// The secret whose delete is under way.
-    private(set) var deleting: String?
+    private(set) var deleting: SecretDeleteTarget.ID?
     /// The secret whose delete statement is being asked for. The confirmation
     /// sheet shows only once the statement is read, because what it says
     /// depends on whether the name is synced to every computer.
-    private(set) var checkingDelete: String?
+    private(set) var checkingDelete: SecretDeleteTarget.ID?
 
     /// The paired computers, and which one keeps the secrets.
     let home: SecretsHomeModel
@@ -209,12 +215,14 @@ final class SecretsViewModel {
         }
         do {
             let inventory = try await session.inventory()
+            let deletesElsewhere = inventory.programsElsewhere.isEmpty ? false : await session.deletesPasswordsElsewhere()
             guard home.session === session, home.home == found else { return }
             phase = .loaded(inventory.secrets.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending })
             listedKeys = inventory.sshKeys
             unreadableKeys = inventory.unreadableSSHKeyCount
             listedFleet = inventory.fleet
             listedPrograms = inventory.programsElsewhere
+            listDeletesElsewhere = deletesElsewhere
             listTakesRulePorts = inventory.takesRulePorts
             revokedElsewhere.formIntersection(copies.filter { $0.state != .removed }.map(\.grantID))
             isShowingStale = false
@@ -237,6 +245,7 @@ final class SecretsViewModel {
         unreadableKeys = 0
         listedFleet = nil
         listedPrograms = []
+        listDeletesElsewhere = false
         listTakesRulePorts = false
         revokedElsewhere = []
         isShowingStale = false
@@ -292,8 +301,13 @@ final class SecretsViewModel {
 
     private var copies: [SecretFleetGrant] { fleet?.otherComputers.flatMap(\.secrets).flatMap(\.grants) ?? [] }
 
-    private func stillLists(_ entry: SecretListEntry) -> Bool {
-        entries.contains { $0.name == entry.name && $0.kind == entry.kind && $0.incarnation == entry.incarnation }
+    private func stillLists(_ target: SecretDeleteTarget) -> Bool {
+        switch target {
+        case let .own(entry):
+            entries.contains { $0.name == entry.name && $0.kind == entry.kind && $0.incarnation == entry.incarnation }
+        case let .elsewhere(password):
+            programsElsewhere.contains { deletable($0) == password }
+        }
     }
 
     // MARK: Revoke
@@ -351,28 +365,28 @@ final class SecretsViewModel {
     /// statement, then signs it and sends it once. The page itself always
     /// shows the statement on the confirmation sheet first
     /// (`reviewDelete`, then `confirmDelete`).
-    func delete(_ entry: SecretListEntry, on reviewed: SecretVaultSession?) async {
-        guard let review = await reviewDelete(entry, on: reviewed) else { return }
+    func delete(_ target: SecretDeleteTarget, on reviewed: SecretVaultSession?) async {
+        guard let review = await reviewDelete(target, on: reviewed) else { return }
         await confirmDelete(review)
     }
 
     /// Step one: asks the home for the delete statement and checks it names
-    /// this secret. Nil when there is nothing to confirm; the notice then says
+    /// this target. Nil when there is nothing to confirm; the notice then says
     /// why. Only the request for the statement is sent: an issued statement
     /// the person never confirms simply expires at the vault.
     ///
-    /// `reviewed` is the session whose list showed the entry. Nothing is asked
+    /// `reviewed` is the session whose list showed the target. Nothing is asked
     /// for when another vault is current, or when that list no longer has
-    /// the entry.
-    func reviewDelete(_ entry: SecretListEntry, on reviewed: SecretVaultSession?) async -> DeleteReview? {
+    /// the target.
+    func reviewDelete(_ target: SecretDeleteTarget, on reviewed: SecretVaultSession?) async -> DeleteReview? {
         if case .checking = home.phase { await home.waitForCheck() }
         guard !Task.isCancelled, canChange, let session, session === reviewed, session === listOwner,
-              deleting == nil, checkingDelete == nil, stillLists(entry) else { return nil }
-        checkingDelete = entry.name
+              deleting == nil, checkingDelete == nil, stillLists(target) else { return nil }
+        checkingDelete = target.id
         notice = nil
         defer { checkingDelete = nil }
         do {
-            let proposal = try await session.proposeDelete(of: entry)
+            let proposal = try await session.proposeDelete(of: target)
             guard self.session === session else { return nil }
             return DeleteReview(proposal: proposal, session: session)
         } catch {
@@ -381,7 +395,13 @@ final class SecretsViewModel {
             // found, and leave the retry to the person.
             if await handleWrongVault(error) { return nil }
             if case let .refused(refusal) = error, refusal.code == Self.syncConflictCode {
-                notice = Self.syncConflictLine(name: entry.name)
+                notice = Self.syncConflictLine(name: target.name)
+                return nil
+            }
+            if case .elsewhere = target, case let .refused(refusal) = error, refusal.known == .notFound {
+                // The vault has other versions than the ones on screen.
+                notice = Self.changedElsewhereLine
+                await reload()
                 return nil
             }
             notice = Self.changeFailureLine(error, action: "delete", computer: computerLabel)
@@ -393,20 +413,19 @@ final class SecretsViewModel {
     /// statement with Face ID, sends it once and reads the list again.
     /// Nothing is signed unless the session that issued the statement is
     /// still current, its list is the one on screen, and that list still
-    /// has the secret, even when reading another vault's list failed.
+    /// has the target, even when reading another vault's list failed.
     func confirmDelete(_ review: DeleteReview) async {
         if case .checking = home.phase { await home.waitForCheck() }
-        let entry = review.proposal.entry
+        let target = review.proposal.target
         guard !Task.isCancelled, canChange, let session, session === review.session, session === listOwner,
-              deleting == nil, checkingDelete == nil, stillLists(entry) else { return }
-        deleting = entry.name
+              deleting == nil, checkingDelete == nil, stillLists(target) else { return }
+        deleting = target.id
         notice = nil
         defer { deleting = nil }
         let outcome = await session.confirmDelete(review.proposal)
         guard self.session === session else { return }
         if outcome == .deleted { Haptics.play(.success) }
-        notice = Self.deleteLine(outcome, name: entry.name, computer: computerLabel,
-                                 synced: review.proposal.statement.syncedItems != nil)
+        notice = Self.deleteLine(outcome, of: review.proposal, computer: computerLabel)
         await reload()
     }
 
@@ -447,6 +466,20 @@ final class SecretsViewModel {
     /// the reviewed versions are stale and nothing was deleted.
     static func syncedChangedLine(name: String) -> String {
         "\(name) changed on another computer, so nothing was deleted. Review it again."
+    }
+
+    /// The notice for a password of another computer that the vault refused to
+    /// delete with `not_found`: its versions are no longer the listed ones.
+    nonisolated static let changedElsewhereLine = "This changed in the meantime, so nothing was deleted."
+
+    static func deleteLine(_ outcome: SecretDeleteOutcome, of proposal: SecretDeleteProposal, computer: String) -> String {
+        switch proposal.subject {
+        case let .own(entry, statement):
+            return deleteLine(outcome, name: entry.name, computer: computer, synced: statement.syncedItems != nil)
+        case let .elsewhere(password):
+            if case let .refused(refusal) = outcome, refusal.known == .notFound { return changedElsewhereLine }
+            return deleteLine(outcome, name: password.name, computer: computer)
+        }
     }
 
     /// The refusal of a signed delete whose statement no longer describes the

@@ -7,23 +7,23 @@ enum AppPermission: CaseIterable, Hashable {
 
     var title: String {
         switch self {
-        case .notifications: "Notifications"
-        case .camera: "Camera"
-        case .microphone: "Microphone"
-        case .speech: "Speech recognition"
-        case .photos: "Photos"
-        case .localNetwork: "Local network"
+        case .notifications: String(localized: .Settings.setNotifications)
+        case .camera: String(localized: .Settings.callCamera)
+        case .microphone: String(localized: .Settings.permissionMicrophone)
+        case .speech: String(localized: .Settings.permissionSpeech)
+        case .photos: String(localized: .Settings.permissionPhotos)
+        case .localNetwork: String(localized: .Settings.permissionLocalNetwork)
         }
     }
 
     var explanation: String {
         switch self {
-        case .notifications: "Asks, approvals and replies while the app is closed"
-        case .camera: "Scanning a computer's pairing code"
-        case .microphone: "Voice messages and calls"
-        case .speech: "Turning voice messages into text on this phone"
-        case .photos: "Sending photos from your library"
-        case .localNetwork: "Finding paired computers on Wi-Fi"
+        case .notifications: String(localized: .Settings.permissionNotificationsWhy)
+        case .camera: String(localized: .Settings.permissionCameraWhy)
+        case .microphone: String(localized: .Settings.permissionMicrophoneWhy)
+        case .speech: String(localized: .Settings.permissionSpeechWhy)
+        case .photos: String(localized: .Settings.permissionPhotosWhy)
+        case .localNetwork: String(localized: .Settings.permissionLocalNetworkWhy)
         }
     }
 
@@ -41,11 +41,11 @@ enum AppPermissionStatus: Equatable {
 
     var title: String {
         switch self {
-        case .allowed: "Allowed"
-        case .notAllowed: "Not allowed"
-        case .notAsked: "Not asked yet"
-        case .limited: "Limited"
-        case .quiet: "Delivered quietly"
+        case .allowed: String(localized: .Settings.connRuleAllowed)
+        case .notAllowed: String(localized: .Settings.connRuleNotAllowed)
+        case .notAsked: String(localized: .Settings.permissionNotAsked)
+        case .limited: String(localized: .Settings.permissionLimited)
+        case .quiet: String(localized: .Settings.permissionQuiet)
         }
     }
 

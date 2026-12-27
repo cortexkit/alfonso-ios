@@ -166,7 +166,7 @@ import SignedKit
         return toSign.flatMap { signing.blocker($0.picked, computerID: authorization.binding.installed.computerKey) }
     }
 
-    func incompleteDetails(for failure: Failure, computer: String) -> [String] {
+    func incompleteDetails(for failure: Failure, computer: String?) -> [String] {
         switch failure {
         case .incomplete(let review):
             CatalogReviewIncompleteWarning.lines(review.incomplete, subject: review.subject, computer: computer)

@@ -6,7 +6,7 @@ import Foundation
 /// Unknown kinds, statuses and outcomes decode as plain strings, and an
 /// absent time, model or score means prefrontal doesn't know it, never zero.
 struct AgentDetailsPage: Decodable, Equatable, Sendable {
-    static let readFailureMessage = "The details could not be read yet."
+    static let readFailureMessage = String(localized: .Home.detailsNotRead)
 
     var project: ProjectInformation?
     var purpose: String?

@@ -24,40 +24,40 @@ func deviceTokenRenewalPresentation(
         case let .renewed(date):
             var calendar = Calendar(identifier: .gregorian)
             calendar.timeZone = timeZone
-            if calendar.isDate(date, inSameDayAs: now) { return "Renewed today." }
+            if calendar.isDate(date, inSameDayAs: now) { return String(localized: .Enrollment.renewedToday) }
             formatter.dateStyle = .medium
-            return "Renewed on \(formatter.string(from: date))."
+            return String(localized: .Enrollment.renewedOn(date: formatter.string(from: date)))
         case let .paused(date):
             formatter.timeStyle = .short
             if date.timeIntervalSince(now) > 24 * 60 * 60 { formatter.dateStyle = .medium }
-            return "Renewal paused: try again after \(formatter.string(from: date))."
+            return String(localized: .Enrollment.renewalPaused(time: formatter.string(from: date)))
         case let .stopped(reason):
             switch reason {
             case .deviceRemoved:
-                return "This phone was removed from your account. Re-enroll to reconnect."
+                return String(localized: .Enrollment.renewalRemoved)
             case .revoked:
-                return "This phone's sign-in is no longer valid. Re-enroll to reconnect."
+                return String(localized: .Enrollment.renewalRevoked)
             case .authFailed:
-                return "Couldn't renew: the account no longer accepts this phone's token. Re-enroll."
+                return String(localized: .Enrollment.renewalTokenRefused)
             case .accountNotActive:
-                return "Your account is not active. Restore your account, then re-enroll this phone."
+                return String(localized: .Enrollment.renewalNotActive)
             case .signatureInvalid:
-                return "Couldn't renew: the account rejected this phone's key. Re-enroll."
+                return String(localized: .Enrollment.renewalKeyRefused)
             }
         case .storeFailed:
-            return "Couldn't save the renewed account token. We'll try again when you reopen the app."
+            return String(localized: .Enrollment.renewalNotSaved)
         case .invalidReply:
-            return "Couldn't renew: the account returned an unexpected reply. We'll try again when you reopen the app."
+            return String(localized: .Enrollment.renewalUnclear)
         case .failed:
-            return "Couldn't renew the account token. We'll try again when you reopen the app."
+            return String(localized: .Enrollment.renewalFailed)
         }
     }
 
     let renewalDate = claims.expiry.addingTimeInterval(-DeviceTokenRenewalWindow.duration)
     guard renewalDate >= now else {
-        return "Renews automatically the next time the app opens."
+        return String(localized: .Enrollment.renewsNextOpen)
     }
     formatter.dateStyle = .medium
     formatter.timeStyle = .none
-    return "Renews automatically around \(formatter.string(from: renewalDate))."
+    return String(localized: .Enrollment.renewsAround(date: formatter.string(from: renewalDate)))
 }

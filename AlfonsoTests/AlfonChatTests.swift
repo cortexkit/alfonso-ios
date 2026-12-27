@@ -584,7 +584,7 @@ private enum S3SendSamples {
 struct AlfonChatSendSampleTests {
     @Test(arguments: [
         ("phone-reader-broca-echo-v1", "0f548590e0707a956e31e0389abbb76f4724036224bff2c3225a1cd18cf0e9a2", 12, "f2ff649f8b2c600bbc0ef00cb81d204d7f992b1eaff3031cbd32619724dd1d27"),
-        ("phone-reader-broca-sends-v1", "f67cfa8b5bf03cece3c9b6463b1a3fad45d152ef9ff84c2715dccfcad76d4bd1", 20, "d0cd3ea0c5808df852ddb759a108a90e5c0a78a02208c143f91a2abc0cda67d5"),
+        ("phone-reader-broca-sends-v1", "e12409ca133015ab84f9d319233f74f17397f2f358d3c4d58f26ac538b2eb465", 20, "dabc7bf856d99fd5ff9db9a327f6bf2e048a89a4aff754e981c845d8cd0f4c83"),
         ("phone-reader-no-runner-v1", "0aa061805aa3827ee434d63c22cc2a23ff63d3c64a89bb7f8ec555abfeb7c0e5", 33, "445f0cfc1ef3b924ab11bd7281eaef1ad8b37570039146ca54348bd7e7f799de"),
     ])
     func everyProducerFileMatchesThePinnedManifest(_ set: String, _ digest: String, _ count: Int, _ readmeDigest: String) throws {

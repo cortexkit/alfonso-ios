@@ -38,7 +38,7 @@ final class DiagnosticsConnectionLogPage: DiagnosticsLocalSnapshotPage<Diagnosti
     init(access: DiagnosticsConnectionLogAccess, onPreview: @escaping (Data) -> Void, onBack: @escaping () -> Void) {
         self.access = access
         self.onPreview = onPreview
-        super.init(title: "Connection log", read: {
+        super.init(title: String(localized: .Diagnostics.diagLog), read: {
             DiagnosticsConnectionLogSnapshot(report: await access.build())
         }, onBack: onBack)
     }
@@ -70,43 +70,43 @@ final class DiagnosticsConnectionLogPage: DiagnosticsLocalSnapshotPage<Diagnosti
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let menu = DiagnosticsMenu(width: width, category: category)
-        let heading = menu.card([menu.status("Last 30 minutes",
-            detail: "Includes this app and the share sheet. Nothing is sent until you choose where to share it.",
+        let heading = menu.card([menu.status(String(localized: .Diagnostics.diagLast),
+            detail: String(localized: .Diagnostics.diagNothingSent),
             symbol: "doc.text")])
         var sections = [heading, menu.gap]
         let displayed = snapshot
         switch displayed?.report {
         case let .report(bytes, omittedCount):
-            sections += menu.section("What’s included", [
-                menu.value("Connection attempts"),
-                menu.value("Computers", "Names hidden"),
-                menu.value("Network types and timings"),
-                menu.value("Request types and error codes"),
+            sections += menu.section(String(localized: .Diagnostics.diagIncluded), [
+                menu.value(String(localized: .Diagnostics.diagAttempts)),
+                menu.value(String(localized: .Diagnostics.diagComputers), String(localized: .Diagnostics.diagNamesHidden)),
+                menu.value(String(localized: .Diagnostics.diagNetworks)),
+                menu.value(String(localized: .Diagnostics.diagRequests)),
             ])
-            sections += [menu.note("No messages, file contents, account details, keys or network addresses.")]
+            sections += [menu.note(String(localized: .Diagnostics.diagNotIncluded))]
             if omittedCount > 0 { sections += [menu.note(omissions(omittedCount))] }
             sections += [menu.gap, menu.card([
-                menu.link("Preview file", symbol: "doc.plaintext", enabled: !isReading && shareID == nil) { [weak self] in
+                menu.link(String(localized: .Diagnostics.diagPreview), symbol: "doc.plaintext", enabled: !isReading && shareID == nil) { [weak self] in
                     guard let self, let displayed, canUse(displayed) else { return }
                     onPreview(bytes)
                 },
-                menu.anchoredAction("Share connection log", symbol: "square.and.arrow.up",
+                menu.anchoredAction(String(localized: .Diagnostics.diagShare), symbol: "square.and.arrow.up",
                                      enabled: !isReading && shareID == nil) { [weak self] source in
                     guard let displayed else { return }
                     self?.share(displayed, from: source)
                 },
             ])]
-            if shareFailed { sections += [menu.note("Couldn’t prepare the file for sharing.")] }
+            if shareFailed { sections += [menu.note(String(localized: .Diagnostics.diagShareFailed))] }
         case .empty:
-            sections += [menu.card([menu.value("No connections logged in the last 30 minutes")])]
+            sections += [menu.card([menu.value(String(localized: .Diagnostics.diagEmpty))])]
         case let .nothingRecognizable(omittedCount):
-            sections += [menu.card([menu.value("No recognizable entries", omissions(omittedCount))])]
+            sections += [menu.card([menu.value(String(localized: .Diagnostics.logUnrecognizable), omissions(omittedCount))])]
         case .failed:
-            sections += [menu.card([menu.value("Couldn’t prepare the connection log")])]
+            sections += [menu.card([menu.value(String(localized: .Diagnostics.diagFailed))])]
         case nil:
             sections += [menu.card([menu.value(DiagnosticsStatus.notChecked.title)])]
         }
-        return sections + [menu.gap, menu.card([menu.action("Refresh", enabled: !isReading && shareID == nil) { [weak self] in
+        return sections + [menu.gap, menu.card([menu.action(String(localized: .Diagnostics.refreshLog), enabled: !isReading && shareID == nil) { [weak self] in
             guard let self, acceptsActions, !isReading, shareID == nil else { return }
             shareFailed = false
             readSnapshot()
@@ -114,7 +114,7 @@ final class DiagnosticsConnectionLogPage: DiagnosticsLocalSnapshotPage<Diagnosti
     }
 
     private func omissions(_ count: Int) -> String {
-        count == 1 ? "1 entry omitted" : "\(count.formatted()) entries omitted"
+        String(localized: .Diagnostics.logOmitted(count: count))
     }
 
     private var acceptsActions: Bool {

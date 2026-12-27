@@ -43,7 +43,7 @@ import UIKit
         let shown = isCut ? Array(users.prefix(Self.mostAtFirst)) : users
         var rows = [MenuFurnitureLayout.chipFlow(shown.map(chip), width: layout.inside, gap: 6)]
         if isCut, let showAll {
-            let title = "Show all \(users.count)"
+            let title = String(localized: .Catalog.catUsersAll(count: String(users.count)))
             rows.append(layout.words(title, width: layout.inside, weight: .semibold, color: PaperPalette.info)
                 .inset(top: 6, bottom: 6).action(title, perform: showAll))
         }

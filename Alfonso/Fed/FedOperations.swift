@@ -67,6 +67,8 @@ enum FedOperation: String, CaseIterable, Sendable {
 
     case permissionsListAll = "permissions.list_all"
     case permissionsRevoke = "permissions.revoke"
+    /// Ends, on every device, the note that a computer's permissions come from an older day.
+    case permissionsWentBackSeen = "permissions.went_back_seen"
     /// What this phone has to sign so that a permission counts on a stricter
     /// computer, or so that a refusal of several computers goes away. It
     /// stores nothing. The second call brings the signed records there. An
@@ -201,6 +203,7 @@ enum FedOperation: String, CaseIterable, Sendable {
     case usageStepsRead = "usage.steps.read"
     case usageStepsSubscribe = "usage.steps.subscribe"
     case usageCacheSteps = "usage.cache.steps"
+    case usageStepsContext = "usage.steps.context"
     /// Magic Context's read of one session's stored data, one section at a
     /// time. The session details page reads its `token_breakdown` section:
     /// what fills the session's context, part by part.
@@ -460,7 +463,7 @@ enum FedOperation: String, CaseIterable, Sendable {
              .awaitedApprovals,
              .agentSwitchStatus, .agentSwitchTargets, .agentMoveStatus, .agentMoves, .agentArchiveTargets, .agentConfiguration, .workerRoles, .projectGetPack, .pluginAccessList, .pluginAccessPrepare, .abilityAccessList,
              .projectKinds, .projectGetDomain, .catalogInstalled,
-             .usageGet, .usageStepsRead, .usageCacheSteps, .sessionDataRead, .spendLimitsStatus, .spendLimitsEvents,
+             .usageGet, .usageStepsRead, .usageCacheSteps, .usageStepsContext, .sessionDataRead, .spendLimitsStatus, .spendLimitsEvents,
              .spendLimitsMediaCheck,
              .contextCacheWhy, .contextStates, .contextSearch, .flowOverview, .flowDetails, .flowTemplates,
              .roomsListForUser, .roomsReadForUser, .boardState, .boardVersions,
@@ -486,7 +489,7 @@ enum FedOperation: String, CaseIterable, Sendable {
 
         case .noticeRead, .noticeDismiss, .noticeMute, .noticeUnmute, .presenceReport,
              .askPersistAnswer, .askRequestClarification, .askResolveUserAskChecked, .askKeepForLater,
-             .consentAnswer, .consentHistoryDelete, .consentKeyRegister, .tapKeyRegister, .presenceAnswer, .permissionsRevoke, .fleetRecordPublish,
+             .consentAnswer, .consentHistoryDelete, .consentKeyRegister, .tapKeyRegister, .presenceAnswer, .permissionsRevoke, .permissionsWentBackSeen, .fleetRecordPublish,
              .sessionEnqueueUserMessage, .sessionStop, .sessionChatTakeBack, .commandsRun, .usageUseSavedReset, .flowDisable, .flowEnable, .flowUninstall,
              .agentHire, .agentSwitchHarness, .agentSwitchHarnessCancel, .agentMove, .agentMoveAbort, .agentConfigure,
              .pluginAccessGrant, .abilityAccessGrant, .abilityAccessRevoke,

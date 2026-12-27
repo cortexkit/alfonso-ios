@@ -49,6 +49,8 @@ Run the full suite on a claimed pool simulator:
 scripts/run-suite.sh
 ```
 
+On an isolated computer, set `ALFONSO_SIM_POOL=0` to use an available iPhone simulator without claiming a pool slot.
+
 The tests read recorded replies of the CortexKit services from `AlfonsoTests/Fixtures/`. [Testing](docs/testing.md) says where they come from, how the simulator pool works and what GitHub runs.
 
 ## Documentation

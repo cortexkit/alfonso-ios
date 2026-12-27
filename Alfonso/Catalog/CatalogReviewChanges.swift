@@ -3,16 +3,16 @@ import UIKit
 extension CatalogReview.ChangeRow.Kind {
     var label: String {
         switch self {
-        case .added: "Added"
-        case .removed: "Removed"
-        case .changed: "Changed"
+        case .added: String(localized: .Catalog.pkgChangeAdded)
+        case .removed: String(localized: .Catalog.pkgChangeRemoved)
+        case .changed: String(localized: .Catalog.pkgChangeChanged)
         }
     }
 }
 
 extension CatalogReviewContent {
     func changes(from previous: CatalogReview, to review: CatalogReview) -> [MenuBox] {
-        var boxes = [warning("The review changed. Check the new list before deciding again.")]
+        var boxes = [warning(String(localized: .Catalog.pkgReviewReplaced))]
         var rows: [MenuBox] = []
         let names = review.packages.map(\.package.name)
             + previous.packages.map(\.package.name).filter { name in !review.packages.contains { $0.package.name == name } }
@@ -25,8 +25,8 @@ extension CatalogReviewContent {
                 guard old != new else { continue }
                 // Keep the new warnings visible here as well as next to the affected flow or plugin.
                 differences.append(.column([layout.words(label, width: layout.inside, weight: .semibold),
-                    fact("Before", old.isEmpty ? "—" : old.joined(separator: "\n")),
-                    fact("After", new.isEmpty ? "—" : new.joined(separator: "\n"))], gap: 4, width: layout.inside))
+                    fact(String(localized: .Catalog.pkgBefore), old.isEmpty ? "—" : old.joined(separator: "\n")),
+                    fact(String(localized: .Catalog.pkgAfter), new.isEmpty ? "—" : new.joined(separator: "\n"))], gap: 4, width: layout.inside))
             }
             if !differences.isEmpty {
                 rows.append(.column([layout.words(CatalogPackageLabel.reviewed(name), width: layout.inside, style: .headline)] + differences,
@@ -42,11 +42,11 @@ extension CatalogReviewContent {
             let after = newShared.first { $0.key == key }
             guard before != after, let question = after ?? before else { continue }
             let renamed = before != nil && after != nil && before?.label != after?.label
-            rows.append(.column([layout.words(renamed ? "Choices" : question.label, width: layout.inside, style: .headline),
-                                 fact("Before", sharedChoiceSummary(before, includeLabel: renamed)),
-                                 fact("After", sharedChoiceSummary(after, includeLabel: renamed))], gap: 8, width: layout.inside))
+            rows.append(.column([layout.words(renamed ? String(localized: .Catalog.pkgChoicesHeading) : question.label, width: layout.inside, style: .headline),
+                                 fact(String(localized: .Catalog.pkgBefore), sharedChoiceSummary(before, includeLabel: renamed)),
+                                 fact(String(localized: .Catalog.pkgAfter), sharedChoiceSummary(after, includeLabel: renamed))], gap: 8, width: layout.inside))
         }
-        if !rows.isEmpty { boxes.append(section("What changed", rows)) }
+        if !rows.isEmpty { boxes.append(section(String(localized: .Catalog.pkgWhatChanged), rows)) }
         return boxes
     }
 
@@ -58,7 +58,17 @@ extension CatalogReviewContent {
     }
 
     private struct ChangeFields {
-        static let labels = ["Package", "Version", "Publisher", "Included skills", "Warnings", "Access", "Source digest", "Choices", "Checksum"]
+        static let labels = [
+            String(localized: .Catalog.pkgAspectPackage),
+            String(localized: .Catalog.pkgAspectVersion),
+            String(localized: .Catalog.pkgAspectPublisher),
+            String(localized: .Catalog.pkgAspectSkills),
+            String(localized: .Catalog.pkgAspectWarnings),
+            String(localized: .Catalog.pkgAspectAccess),
+            String(localized: .Catalog.pkgSourceDigest),
+            String(localized: .Catalog.pkgChoicesHeading),
+            String(localized: .Catalog.pkgChecksum),
+        ]
         let values: [[String]]
 
         init(_ review: CatalogReview, name: String) {
@@ -67,16 +77,16 @@ extension CatalogReviewContent {
                 return
             }
             let status = switch row.status {
-            case .added: "Will install"
-            case .present: row.needsApprovalHere ? "Needs approval" : "Already installed"
-            case .updated: "Will update"
-            case .removed: "Will remove"
+            case .added: String(localized: .Catalog.pkgStatusWillInstall)
+            case .present: row.needsApprovalHere ? String(localized: .Catalog.catStateNeedsApproval) : String(localized: .Catalog.pkgStatusThere)
+            case .updated: String(localized: .Catalog.pkgStatusWillUpdate)
+            case .removed: String(localized: .Catalog.pkgStatusWillGo)
             }
             let package = [status, row.kind.rawValue] + row.parents
             let publisher = switch row.provenance {
             case .publisher(let publisher): [publisher.scope, publisher.fingerprint,
-                                             publisher.firstParty ? "Verified first-party publisher" : "Outside publisher"]
-            case .gitHub(let skill): ["From GitHub: \(skill.name.repository)"]
+                                             publisher.firstParty ? String(localized: .Catalog.pkgPublisherVerified) : String(localized: .Catalog.pkgPublisherOutside)]
+            case .gitHub(let skill): [String(localized: .Catalog.pkgGithubSource(repository: skill.name.repository))]
             }
             var warnings: [String] = []
             var access: [String] = []
@@ -86,7 +96,10 @@ extension CatalogReviewContent {
                 case .flows(let facts):
                     for fact in facts where fact.package == row.package {
                         warnings += fact.fields.warnings
-                        access += ["Can read:"] + fact.fields.canRead + ["Can change:"] + fact.fields.canChange
+                        access.append(String(localized: .Catalog.pkgCanReadList))
+                        access += fact.fields.canRead
+                        access.append(String(localized: .Catalog.pkgCanChangeList))
+                        access += fact.fields.canChange
                         access += fact.fields.extra.map { "\($0.label): \($0.value)" }
                         sources.append(fact.source.sha256)
                     }
@@ -96,40 +109,54 @@ extension CatalogReviewContent {
                         if let connector = fact.connector {
                             access += [connector.name, connector.url]
                             switch connector.tools {
-                            case .reviewed(let reads, let writes): access += ["Reads: \(reads)", "Writes: \(writes)"]
-                            case .fromServer: access.append("The server supplies the tool list.")
+                            case .reviewed(let reads, let writes):
+                                access += [String(localized: .Catalog.pkgReadsLine(count: String(reads))),
+                                           String(localized: .Catalog.pkgWritesLine(count: String(writes)))]
+                            case .fromServer: access.append(String(localized: .Catalog.pkgToolsFromServer))
                             }
                         } else if let old = fact.update?.removedConnector {
-                            access += ["Removed connection", old.name, old.url]
+                            access += [String(localized: .Catalog.pkgConnectionRemovedTitle), old.name, old.url]
                         } else {
                             access.append(CatalogReviewContent.noConnection)
                         }
                         for (mark, permission) in fact.permissionRows {
                             // Equal display words can describe different permissions.
                             let name = permission.label.map { "\($0) (\(permission.scope))" } ?? permission.scope
-                            access.append("\(mark?.rawValue ?? "Requested"): \(name)")
+                            access.append("\(mark?.title ?? String(localized: .Catalog.pkgScopeRequested)): \(name)")
                         }
-                        if let old = fact.update?.removedSignIn { access.append("Removed sign-in: \(old.resource ?? old.provider)") }
+                        if let old = fact.update?.removedSignIn { access.append(String(localized: .Catalog.pkgSignInRemoved(name: old.resource ?? old.provider))) }
                         for change in fact.update?.connectionChanges ?? [] {
                             switch change {
-                            case .connectorAdded(let connector): access.append("Added connection: \(connector.name), \(connector.url)")
+                            case .connectorAdded(let connector): access.append(String(localized: .Catalog.pkgConnectionAdded(name: connector.name, address: connector.url)))
                             case .signIn(.changed, let before, let after) where before == after:
                                 access.append(CatalogReviewContent.signInMethodChanged)
                             case .signIn(let kind, let before, let after):
                                 let side = { (need: CatalogReview.Connection.Need) in need.resource.map { "\(need.provider): \($0)" } ?? need.provider }
-                                access.append("\(kind.label) sign-in: \(before.map(side).map { "\($0) → " } ?? "")\(side(after))")
+                                let names = [before, after].compactMap(\.self).map(side).joined(separator: " → ")
+                                let line = switch kind {
+                                case .added: String(localized: .Catalog.pkgSignInAdded(name: names))
+                                case .removed: String(localized: .Catalog.pkgSignInRemoved(name: names))
+                                case .changed: String(localized: .Catalog.pkgSignInChanged(names: names))
+                                }
+                                access.append(line)
                             }
                         }
                         for action in fact.update?.actions ?? [] {
                             // Equal titles can belong to different actions, so keep each action's name.
-                            access.append("\(action.change.label) action: \(action.title.map { "\($0) (\(action.name))" } ?? action.name)")
+                            let name = action.title.map { "\($0) (\(action.name))" } ?? action.name
+                            let line = switch action.change {
+                            case .added: String(localized: .Catalog.pkgActionAdded(action: name))
+                            case .removed: String(localized: .Catalog.pkgActionRemoved(action: name))
+                            case .changed: String(localized: .Catalog.pkgActionChanged(action: name))
+                            }
+                            access.append(line)
                             for (label, lines) in CatalogReviewContent.actionLines(action) {
                                 let prefix = label.isEmpty ? "" : "\(label): "
                                 access.append(prefix + lines.joined(separator: " · "))
                             }
                         }
                         if let update = fact.update, fact.connector != nil || update.removedConnector != nil {
-                            access.append(update.keepsAccess ? "Keeps access" : "Does not keep access")
+                            access.append(update.keepsAccess ? String(localized: .Catalog.pkgAccessKept) : String(localized: .Catalog.pkgAccessLost))
                         }
                     }
                 case .text(let text, let packages):

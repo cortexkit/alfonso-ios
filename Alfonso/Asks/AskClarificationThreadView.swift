@@ -10,7 +10,7 @@ final class AskClarificationThreadView: UIView {
         let project: ProjectInformation?
         let mentions: MentionDisplaySnapshot
         let linkComputer: Int?
-        let recipient: String
+        let recipient: AskClarificationRecipient
         /// The Fonso that a question lies with, which speaks in the thread
         /// where the person does in their own questions.
         var answerer: String? = nil
@@ -22,7 +22,7 @@ final class AskClarificationThreadView: UIView {
     }
 
     private(set) var input: Input
-    private let heading = AskPageUI.section("Clarification")
+    private let heading = AskPageUI.section(String(localized: .Asks.talkTitle))
     private let makeRow: (Int, Input, AskProseDiagrams?) -> Row
     private let removeRow: (Int) -> Void
     private let relayout: (AskClarificationThreadView) -> Void
@@ -339,7 +339,7 @@ private extension AskClarificationThreadView {
                 prose = rounded(meter.size(text, width: width, rounds: false).height)
             }
             let references = (entry.attachmentIndexes ?? []).reduce(CGFloat.zero) { height, index in
-                let title = plan.input.attachmentTitles[index] ?? "Attachment \(index)"
+                let title = plan.input.attachmentTitles[index] ?? String(localized: .Asks.attachmentNumber(index: index))
                 let text = NSAttributedString(string: title, attributes: [.font: plan.caption])
                 return height + 5 + rounded(meter.size(text, width: max(1, width - 24), rounds: false).height)
             }

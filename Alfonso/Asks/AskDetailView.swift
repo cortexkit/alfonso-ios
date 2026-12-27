@@ -19,7 +19,7 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
     var hireProposalPlace: HireProposalPlace? { didSet { refreshContent() } }
     var retireProposalFacts: RetireProposalFacts? { didSet { refreshContent() } }
     var changeHireProposal: ((AskRequest, HireDecision) -> Void)? { didSet { refreshContent() } }
-    var hireFailureSentence: (String?) -> String = { _ in "The hire couldn't be made." }
+    var hireFailureSentence: (String?) -> String = { _ in String(localized: .Asks.hireWhyOther) }
     var hireDeclining = false { didSet { refreshContent() } }
     let hireReplyKey = "hire-decline-reply"
     private var sceneState: UIScene.ActivationState
@@ -125,7 +125,7 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
         let isProposal = HireDecision.isProposal(ask)
         content = AskPageColumn(padding: UIEdgeInsets(top: isProposal ? 0 : 6, left: 18, bottom: isProposal ? 0 : 48, right: 18))
         super.init(nibName: nil, bundle: nil)
-        title = "Ask"
+        title = String(localized: .Asks.askTab)
     }
 
     @available(*, unavailable)
@@ -877,7 +877,7 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
         ask.thread?.isEmpty == false
     }
 
-    static let unopenableLinkText = "This link can't be opened here: the ask didn't include a web address."
+    static let unopenableLinkText = String(localized: .Asks.attachmentNoAddress)
 
     /// Where a link attachment points, or nil when the phone won't open it.
     ///
@@ -968,9 +968,9 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
     /// Known speakers are distinct; an unfamiliar wire value remains a visible
     /// third presentation rather than an enum decode failure or a hidden turn.
     static func clarificationSpeaker(for entry: AskThreadEntry) -> String {
-        if entry.who == "user" { return "You" }
+        if entry.who == "user" { return String(localized: .Asks.talkYou) }
         if entry.who == "agent" { return "Fonso" }
-        return "Other"
+        return String(localized: .Asks.talkOther)
     }
 
     /// The notice to render for the ask on screen, or nil when the recorded
@@ -1001,13 +1001,13 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
 
     static func outcomeState(_ ask: AskRequest) -> String {
         switch terminalOutcome(ask) {
-        case .answered: return "Answered"
-        case .dismissed: return "Dismissed"
-        case .cancelled: return "Cancelled"
-        case .proceeded: return "Proceeded without an answer"
+        case .answered: return String(localized: .Asks.askAnswered)
+        case .dismissed: return String(localized: .Asks.askDismissed)
+        case .cancelled: return String(localized: .Asks.askCancelled)
+        case .proceeded: return String(localized: .Asks.askWentAhead)
         case .other:
             // For an outcome this build doesn't model, report the server's own word.
-            return ask.state ?? "Resolved"
+            return ask.state ?? String(localized: .Asks.askResolved)
         }
     }
 
@@ -1025,13 +1025,17 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
     }
 
     /// The quiet line under the outcome explains a cancellation or pending delivery.
-    /// `answerer` is who was to answer: the person, or another Fonso.
-    static func outcomeExtraLine(_ ask: AskRequest, answerer: String = "you") -> String? {
+    /// With no other recipient, the question was the person's to answer.
+    static func outcomeExtraLine(_ ask: AskRequest, recipient: AskRecipientFacts? = nil) -> String? {
         switch cancellationKind(ask) {
-        case .taskEnded: return "The work it was for ended before \(answerer) answered."
-        case .unspecified: return "It was cancelled before \(answerer) answered."
+        case .taskEnded:
+            let words: LocalizedStringResource = recipient.map { .Asks.askCancelledWorkEndedRecipient(name: $0.name) } ?? .Asks.askCancelledWorkEnded
+            return String(localized: words)
+        case .unspecified:
+            let words: LocalizedStringResource = recipient.map { .Asks.askCancelledBeforeRecipient(name: $0.name) } ?? .Asks.askCancelledBefore
+            return String(localized: words)
         case .dismissed, nil:
-            return isAwaitingDelivery(ask) ? "Delivering to the Fonso." : nil
+            return isAwaitingDelivery(ask) ? String(localized: .Asks.askDelivering) : nil
         }
     }
 
@@ -1059,7 +1063,7 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
     static func outcomeNoteLabel(_ ask: AskRequest) -> String? {
         if let kind = cancellationKind(ask), kind != .dismissed { return nil }
         guard let answer = ask.answer, !answer.isEmpty, outcomeFormRounds(ask).isEmpty else { return nil }
-        return ask.answeredAt != nil ? "Answer" : "Note"
+        return ask.answeredAt != nil ? String(localized: .Asks.askAnswer) : String(localized: .Asks.askNote)
     }
 
     /// The symbol shown beside a settled ask's outcome line. It reads the same

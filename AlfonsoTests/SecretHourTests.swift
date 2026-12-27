@@ -25,7 +25,7 @@ struct SecretHourTests {
     @Test(arguments: [("once_after_five_hours", SecretModule.Duration.once), ("for_a_day_after_five_hours", .session),
                       ("once_in_the_last_millisecond", .once)])
     func aLateYesIsTheRecordedOne(_ name: String, _ duration: SecretModule.Duration) throws {
-        let file = Self.fixtures.appendingPathComponent("secret-card-day-v1-pretag/cases.json")
+        let file = Self.fixtures.appendingPathComponent("secret-card-day-v1/cases.json")
         let cases = try #require((JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])?["cases"] as? [[String: Any]])
         let day = try #require(cases.first { $0["case"] as? String == name })
         let filed = try #require((day["filing"] as? [String: Any])?["params"] as? [String: Any])

@@ -177,7 +177,7 @@ struct FlowsScreensTests {
     }
 
     @Test func anInstallReadsWhoAskedAndHowItWasApproved() {
-        func install(_ approval: FlowApproval?, by requester: String? = "ANTAUTH") -> String? {
+        func install(_ approval: FlowApproval?, by requester: FlowPresentation.Requester? = .named("ANTAUTH")) -> String? {
             FlowPresentation.installLine(
                 FlowInstall(version: 1, codeHash: nil, requestedBy: "agent_x", requestedAtMs: nil,
                             approval: approval, state: "approved", decidedAtMs: nil),
@@ -189,6 +189,8 @@ struct FlowsScreensTests {
         #expect(install(FlowApproval(kind: "policy", rule: nil)) == "Asked by ANTAUTH · by a rule")
         #expect(install(FlowApproval(kind: "unknown", rule: nil)) == "Asked by ANTAUTH",
                 "an approval basal didn't record was spelled out")
+        #expect(install(nil, by: .you) == "Asked by you")
+        #expect(install(nil, by: .unnamedFonso) == "Asked by a Fonso")
         #expect(install(nil, by: nil) == nil)
     }
 
@@ -197,10 +199,10 @@ struct FlowsScreensTests {
     /// raw id.
     @Test func anInstallNamesWhoAskedWithoutRawIDs() {
         let names = ["agent_ant": "ANTAUTH"]
-        func who(_ raw: String?) -> String? { FlowPresentation.requester(raw, agentName: { names[$0] }) }
-        #expect(who("agent_ant") == "ANTAUTH")
-        #expect(who("operator") == "you")
-        #expect(who("agent_gone") == "a Fonso")
+        func who(_ raw: String?) -> FlowPresentation.Requester? { FlowPresentation.requester(raw, agentName: { names[$0] }) }
+        #expect(who("agent_ant") == .named("ANTAUTH"))
+        #expect(who("operator") == .you)
+        #expect(who("agent_gone") == .unnamedFonso)
         #expect(who("local") == nil)
         #expect(who(" ") == nil)
         #expect(who(nil) == nil)

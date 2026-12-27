@@ -106,9 +106,9 @@ enum BoardTime {
     /// Compact relative age for fleet glances ("now", "5m ago", "2h ago", "3d ago").
     static func relative(_ epochMs: Int64, now: Date = Date()) -> String {
         let delta = max(0, now.timeIntervalSince1970 - Double(epochMs) / 1_000)
-        if delta < 90 { return "now" }
-        if delta < 3_600 { return "\(Int(delta / 60))m ago" }
-        if delta < 86_400 { return "\(Int(delta / 3_600))h ago" }
-        return "\(Int(delta / 86_400))d ago"
+        if delta < 90 { return String(localized: .Boards.ageNow) }
+        if delta < 3_600 { return String(localized: .Boards.ageShortMinutesAgo(minutes: Int(delta / 60))) }
+        if delta < 86_400 { return String(localized: .Boards.ageShortHoursAgo(hours: Int(delta / 3_600))) }
+        return String(localized: .Boards.ageShortDaysAgo(days: String(Int(delta / 86_400))))
     }
 }

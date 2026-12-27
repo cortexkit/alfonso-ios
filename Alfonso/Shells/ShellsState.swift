@@ -162,7 +162,7 @@ struct ShellOutputBuffer: Equatable, Sendable {
     var resumePoint: ShellOffsets? { hasStarted ? received : nil }
 
     /// The output as one string, for tests and accessibility.
-    var text: String { lines.map { $0.withheld ? "Output withheld" : $0.text }.joined(separator: "\n") }
+    var text: String { lines.map { $0.withheld ? String(localized: .Shells.textWithheld) : $0.text }.joined(separator: "\n") }
 
     mutating func apply(_ entry: ShellOutputEntry) {
         switch entry {

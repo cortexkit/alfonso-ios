@@ -58,11 +58,15 @@ use serde_json::{Value, json, value::RawValue};
 
 use crate::{bytes::Bytes, fonsos::Fonsos, say::Say};
 
+mod approval;
 mod bytes;
 mod fonsos;
+mod links;
 mod records;
 mod review;
 mod say;
+
+pub use approval::RulesApproval;
 
 /// One reading of one card.
 pub struct Card {

@@ -24,7 +24,7 @@ final class AccountDeletionRequestPage: SettingsMenuSurfacePage {
         self.availability = availability
         self.makePrompt = makePrompt
         returnToSettings = close
-        super.init(title: "Delete account", onBack: close)
+        super.init(title: String(localized: .Settings.setDelete), onBack: close)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -113,18 +113,18 @@ final class AccountDeletionRequestPage: SettingsMenuSurfacePage {
                         self?.applyStep()
                     }
                 }
-            boxes = [Self.heading("Confirm it's you", width: width, category: category),
-                     Self.prose("We sent a code to \(flow.email).", width: width, category: category).inset(top: 12),
+            boxes = [Self.heading(String(localized: .Settings.delCodeTitle), width: width, category: category),
+                     Self.prose(String(localized: .Settings.deleteCodeSent(address: flow.email)), width: width, category: category).inset(top: 12),
                      menu.card([entry], retainRows: true).inset(top: 24)]
         case .addressHasAccount, .chooseWay:
             let menu = PairingPaperMenu(width: width, category: category)
             let known: (sentence: String, methods: [LoginMethod]) = if case let .addressHasAccount(refusal) = flow.step {
                 (refusal.sentence, refusal.methods)
             } else {
-                ("This account has no email address, so we can't send a code. Sign in the way you always do.",
+                (String(localized: .Settings.deleteNoEmail),
                  LoginMethod.allCases.filter { $0 != .email })
             }
-            boxes = [Self.heading("Confirm it's you", width: width, category: category),
+            boxes = [Self.heading(String(localized: .Settings.delCodeTitle), width: width, category: category),
                      Self.prose(known.sentence, width: width, category: category).inset(top: 12)]
             let ways = PhoneSignInMethodButton.boxes(known.methods.filter(availability.methods.contains), menu: menu,
                 dark: traitCollection.userInterfaceStyle == .dark, enabled: !flow.isWorking,
@@ -132,9 +132,9 @@ final class AccountDeletionRequestPage: SettingsMenuSurfacePage {
             boxes += ways.enumerated().map { index, button in button.inset(top: index == 0 ? 24 : PairingPaperMenu.gap) }
         case .hold, .onlyAdmin, .finished:
             let size = CGSize(width: width, height: PaperHoldButton.height(width: width, category: category))
-            boxes = [Self.heading("Deletion starts 48 hours from now.", width: width, category: category), .empty(24),
+            boxes = [Self.heading(String(localized: .Settings.delHoldTitle), width: width, category: category), .empty(24),
                      MenuBox(size: size) { [weak self, flow] in
-                         let button = PaperHoldButton("Hold to delete account", symbol: "person.crop.circle.badge.xmark") { [weak self] in
+                         let button = PaperHoldButton(String(localized: .Settings.delHold), symbol: "person.crop.circle.badge.xmark") { [weak self] in
                              Task { await self?.submitFromHold() }
                          }
                          button.isEnabled = !flow.isWorking && flow.step != .finished
@@ -148,22 +148,22 @@ final class AccountDeletionRequestPage: SettingsMenuSurfacePage {
     }
 
     private func overview(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
-        let title = Self.heading("Delete your CortexKit account?", width: width, category: category)
+        let title = Self.heading(String(localized: .Settings.delTitle), width: width, category: category)
         let email = SettingsRows.text(flow.email.replacingOccurrences(of: "@", with: "@\u{200B}"),
             font: PaperText.font(.title3, category: category), color: PaperPalette.inkSoft, width: width).combined(flow.email)
         let paragraphs = [
-            "This deletes your account and everything CortexKit keeps for it online: sign-ins, devices, notifications, GitHub connections, the computers CortexKit lends you for builds, and cloud backups.",
-            "Nothing is deleted on the account's computers or on this phone. They are signed out and keep their data.",
-            "What stays: usage and billing records, for 13 months. Packages you published in the catalog stay, and nothing new can be published under your name.",
+            String(localized: .Settings.delWhat),
+            String(localized: .Settings.delNot),
+            String(localized: .Settings.delStays),
             flow.email.isEmpty
-                ? "It starts 48 hours after you confirm. Every device gets a notice, and you can cancel from any device. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days."
-                : "It starts 48 hours after you confirm. Every device gets a notice, and you can cancel from any device or from the email. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days. An email tells you when your account is gone.",
+                ? String(localized: .Settings.deleteWhenNoEmail)
+                : String(localized: .Settings.delWhen),
         ]
         let inset: CGFloat = category.isAccessibilityCategory ? 16 : 20
         let inner = width - 2 * inset
         let card = MenuBox.column(paragraphs.map { Self.prose($0, width: inner, category: category) }, gap: 24, width: inner)
             .inset(x: inset, top: 22, bottom: 22, width: width).card(SettingsRows.cardStyle)
-        let button = Self.button("Continue", width: width, category: category, enabled: !flow.isWorking) { [flow] in
+        let button = Self.button(String(localized: .Settings.deleteContinue), width: width, category: category, enabled: !flow.isWorking) { [flow] in
             Task { await flow.begin() }
         }
         return [title] + (flow.email.isEmpty ? [] : [email.inset(top: 10)]) + [card.inset(top: 24), button.inset(top: 20)]
@@ -221,8 +221,8 @@ private final class OnlyAdminDeletionPage: SettingsMenuSurfacePage {
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         [AccountDeletionRequestPage.prose(
-            "You're the admin of an organization that has other members. Dissolve the organization or remove its other members first.",
+            String(localized: .Settings.delOnlyAdmin),
             width: width, category: category),
-         AccountDeletionRequestPage.button("OK", width: width, category: category, action: acknowledge).inset(top: 20)]
+         AccountDeletionRequestPage.button(String(localized: .Settings.delOk), width: width, category: category, action: acknowledge).inset(top: 20)]
     }
 }

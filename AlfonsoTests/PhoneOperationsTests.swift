@@ -191,10 +191,10 @@ struct PhoneOperationsTests {
         #expect(detail([on, wrongSurface]) == named)
         #expect(detail([unresolved, wrongSurface, on]) == named)
         #expect(detail([titled]) == .init("Not available: needs Write notes"))
-        #expect(detail([untitled]) == .init(code: "export", prefix: "Not available: needs "))
-        #expect(detail([missing]) == .init(code: "missing", prefix: "Not available: needs "))
+        #expect(detail([untitled]) == .init(code: "export") { "Not available: needs \($0)" })
+        #expect(detail([missing]) == .init(code: "missing") { "Not available: needs \($0)" })
         #expect(detail([on, unresolved, wrongSurface, untitled, missing]) == .init("Not available: needs Voice and Media and 2 more"))
-        #expect(detail([untitled, missing]) == .init(code: "export", prefix: "Not available: needs ", suffix: " and 1 more"))
+        #expect(detail([untitled, missing]) == .init(code: "export") { "Not available: needs \($0) and 1 more" })
     }
 
     @Test func watchPayloadOnlyQueuesAReadAndVisitKeepsTheLastAnswer() async throws {

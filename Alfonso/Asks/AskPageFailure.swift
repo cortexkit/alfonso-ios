@@ -8,8 +8,8 @@ import Foundation
 /// shows only a plain sentence for the kind of failure, never the computer's
 /// text or a refusal code.
 enum AskPageFailure {
-    static let askClosed = "This question is already answered or closed."
-    static let checkFailed = "Couldn't check this ask for changes, so it may be out of date."
+    static let askClosed = String(localized: .Asks.checkAskClosed)
+    static let checkFailed = String(localized: .Asks.checkAskFailed)
 
     /// What the reader was doing when the call failed.
     enum Action {
@@ -32,15 +32,26 @@ enum AskPageFailure {
         /// Parking the ask for later, or taking it back.
         case parking(AskParkingChange)
 
-        /// What didn't happen, as the end of a sentence.
-        fileprivate var undone: String {
+        /// A separate sentence after the explanation that the Fonso may have moved.
+        fileprivate var notDone: LocalizedStringResource {
             switch self {
-            case .check: "it couldn't be checked"
-            case .answerNotRecorded: "your answer wasn't recorded"
-            case .dismissal, .dismissalNotRecorded: "this wasn't dismissed"
-            case .question: "your question wasn't sent"
-            case .parking(.park): "this wasn't parked"
-            case .parking(.unpark): "this wasn't unparked"
+            case .check: .Asks.askMoveNotChecked
+            case .answerNotRecorded: .Asks.askMoveNotAnswered
+            case .dismissal, .dismissalNotRecorded: .Asks.askMoveNotDismissed
+            case .question: .Asks.askMoveNotAsked
+            case .parking(.park): .Asks.askMoveNotParked
+            case .parking(.unpark): .Asks.askMoveNotUnparked
+            }
+        }
+
+        fileprivate func moving(fonso: String?) -> LocalizedStringResource {
+            switch self {
+            case .check: .Asks.askMovingNotChecked(name: fonso)
+            case .answerNotRecorded: .Asks.askMovingNotAnswered(name: fonso)
+            case .dismissal, .dismissalNotRecorded: .Asks.askMovingNotDismissed(name: fonso)
+            case .question: .Asks.askMovingNotAsked(name: fonso)
+            case .parking(.park): .Asks.askMovingNotParked(name: fonso)
+            case .parking(.unpark): .Asks.askMovingNotUnparked(name: fonso)
             }
         }
     }
@@ -58,7 +69,8 @@ enum AskPageFailure {
     /// have it now couldn't be read. That says neither that the question is
     /// gone nor that it's closed.
     static func mayHaveMoved(while action: Action, fonso: String?) -> String {
-        FonsoMoveWords.mayHaveMoved(fonso, undone: action.undone)
+        let name = fonso.flatMap { $0.isEmpty ? nil : $0 }
+        return String(localized: .Asks.askMayHaveMoved(name: name)) + " " + String(localized: action.notDone)
     }
 
     /// The plain sentence. A call fails in one of three ways: the computer
@@ -69,33 +81,33 @@ enum AskPageFailure {
     /// was saved, and trying again in a moment works.
     static func sentence(for error: Error, while action: Action, fonso: String? = nil) -> String {
         if case .check = action { return checkFailed }
-        if error.isFonsoMoving { return FonsoMoveWords.moving(fonso, undone: action.undone) }
+        if error.isFonsoMoving { return String(localized: action.moving(fonso: fonso.flatMap { $0.isEmpty ? nil : $0 })) }
         let refused = error.managementCode != nil && error.storeBusyRetryDelay == nil
         switch action {
         case .check:
             return checkFailed
         case .answerNotRecorded:
             return refused
-                ? "The computer refused the answer, so it wasn't recorded."
-                : "Your answer didn't reach the computer, so it wasn't recorded. Try again."
+                ? String(localized: .Asks.notDoneAnswerRefused)
+                : String(localized: .Asks.notDoneAnswerUnreachable)
         case .dismissal:
-            if refused { return "The computer refused the dismissal." }
+            if refused { return String(localized: .Asks.notDoneDismissRefused) }
             switch SendFailureDisposition(error) {
-            case .notEnqueued: return "The dismissal wasn't sent: your phone couldn't reach the computer."
-            case .unknown: return "The connection dropped, so it's not known whether the ask was dismissed."
+            case .notEnqueued: return String(localized: .Asks.notDoneDismissUnreachable)
+            case .unknown: return String(localized: .Asks.settlingDismiss)
             }
         case .dismissalNotRecorded:
             return refused
-                ? "The computer refused the dismissal."
-                : "The dismissal wasn't sent: your phone couldn't reach the computer."
+                ? String(localized: .Asks.notDoneDismissRefused)
+                : String(localized: .Asks.notDoneDismissUnreachable)
         case .question:
-            if refused { return "The computer refused the question." }
+            if refused { return String(localized: .Asks.notDoneQuestionRefused) }
             switch SendFailureDisposition(error) {
-            case .notEnqueued: return "Your question wasn't sent: your phone couldn't reach the computer."
-            case .unknown: return "The connection dropped, so it's not known whether your question arrived."
+            case .notEnqueued: return String(localized: .Asks.notDoneQuestionUnreachable)
+            case .unknown: return String(localized: .Asks.settlingQuestion)
             }
         case .parking:
-            return error.managementCode == "ask_not_open" ? askClosed : "Couldn't park it"
+            return error.managementCode == "ask_not_open" ? askClosed : String(localized: .Asks.notDonePark)
         }
     }
 }

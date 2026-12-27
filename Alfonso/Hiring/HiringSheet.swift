@@ -85,7 +85,7 @@ class HiringSheet: UIViewController {
     }
 
     func boxes(_ layout: HiringLayout) -> (content: MenuBox, footer: MenuBox) {
-        (.empty(0), layout.button("Close") { [weak self] in self?.dismiss(animated: true) })
+        (.empty(0), layout.button(String(localized: .Hiring.verifyClose)) { [weak self] in self?.dismiss(animated: true) })
     }
 
     func positionEditors() {}

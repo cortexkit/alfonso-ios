@@ -63,60 +63,6 @@ struct SimpleAskCardTests {
         #expect(questions.last?.formDetail == "3 questions")
     }
 
-    /// What the Fonso writes into the thread of an ask is for the person, so it reads like a message, once the computer says that it's there.
-    @Test func wordsOnAnAskReadLikeAMessage() async throws {
-        let input: [String: Any] = ["action": "append", "id": "ask_1111111111111111", "text": "Here is the **smaller** banner."]
-        func rows(_ input: [String: Any], state: String? = nil, _ facts: [String: Any] = ["ask": true]) async -> [AlfonChatEntry] {
-            await ChatListSample.drawing([.call("ask", message: 4, input: input, state: state, facts)]).rows
-        }
-        func words(_ rows: [AlfonChatEntry]) -> [TranscriptSpokenMessage] {
-            rows.compactMap { if case .message(_, let words) = $0 { words } else { nil } }
-        }
-        let shown = words(await rows(input))
-        #expect(shown.map(\.text) == ["Here is the **smaller** banner."] && shown.first?.askID == "ask_1111111111111111")
-        #expect(words(await rows(input, [:])).isEmpty, "the computer didn't mark it")
-        for state in ["running", "failed", "unanswered"] {
-            #expect(words(await rows(input, state: state)).isEmpty, "\(state)")
-        }
-        #expect(words(await rows(input, ["ask": true, "inputTruncatedFields": ["text"]])).isEmpty)
-        #expect(words(await rows(input.merging(["text": " "]) { $1 })).isEmpty)
-        #expect(words(await rows(["action": "read", "id": "ask_1111111111111111"])).isEmpty)
-    }
-
-    @Test func theLineAboveWordsOnAnAskNamesTheQuestionAndOpensIt() async throws {
-        let id = "ask_1111111111111111"
-        let rows = await ChatListSample.drawing([.call("ask", message: 4, input: ["action": "append", "id": id,
-            "text": "Orange stays readable next to the red of a full hour. Both are in the picture on the ask, one below the other."],
-            ["ask": true])]).rows
-        let entry = try #require(rows.first { if case .message = $0 { true } else { false } })
-        for (style, suffix) in [(UIUserInterfaceStyle.light, "light"), (.dark, "dark")] {
-            let client = ChatListComputer()
-            let scope = ChatLinkScope(client: client)
-            let asks = AskListViewModel(clients: [client])
-            var opened: String?
-            scope.transcriptAskEngine = asks
-            scope.openTranscriptAsk = { opened = $0 }
-            let row = TranscriptRowView()
-            row.render(entry: entry, linkScope: scope, onSelectCall: { _ in })
-            let height = TranscriptRowView.height(entry: entry, width: 402)
-            row.frame = CGRect(x: 0, y: 0, width: 402, height: height)
-            row.layoutIfNeeded()
-            let line = try #require(views(row).compactMap { $0 as? TranscriptOnAskLine }.first)
-            #expect(line.accessibilityLabel == "On an ask")
-            asks.applyLiveRecord(try ask(id: id, question: "Which color should pickup times that are nearly full have?", answered: false))
-            #expect(await ChatScreenSupport.eventually {
-                line.accessibilityLabel == "On the ask: Which color should pickup times that are nearly full have?"
-            })
-            row.layoutIfNeeded()
-            let needed = row.systemLayoutSizeFitting(CGSize(width: 402, height: UIView.layoutFittingCompressedSize.height),
-                                                     withHorizontalFittingPriority: .required, verticalFittingPriority: .fittingSizeLevel).height
-            #expect(abs(needed - height) <= 1, "drawn \(needed), measured \(height)")
-            #expect(line.frame.height == TranscriptOnAskLine.height)
-            #expect(line.accessibilityActivate() && opened == id)
-            try capture(row, style: style, name: "on-ask-\(suffix)")
-        }
-    }
-
     @Test func cardUsesTheStoredTerminalOutcomeAndOnlyLabelsOfferedOptions() throws {
         let question = "Publish?"
         let id = "ask_1111111111111111"

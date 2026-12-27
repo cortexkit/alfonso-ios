@@ -5,8 +5,8 @@ import UIKit
 struct AttachmentPagePosition: Equatable {
     let index: Int
     let count: Int
-    var text: String { "\(index + 1) of \(count)" }
-    var accessibilityLabel: String { "Attachment \(text)" }
+    var text: String { String(localized: .Asks.stepPlace(number: index + 1, count: count)) }
+    var accessibilityLabel: String { String(localized: .Asks.attachmentPosition(number: index + 1, count: count)) }
 }
 
 @MainActor
@@ -536,13 +536,13 @@ final class AskAttachmentPageController: UIViewController {
             controller.view.backgroundColor = .black
             show(controller)
         case .stillBeingWritten:
-            show(AskAttachmentMessage(symbol: "hourglass", symbolLabel: "Duration", title: "This video is still being written.",
-                detail: "It plays once your Fonso has finished it.", retry: retry))
+            show(AskAttachmentMessage(symbol: "hourglass", symbolLabel: String(localized: .Asks.videoPendingHeading), title: String(localized: .Asks.videoPendingTitle),
+                detail: String(localized: .Asks.videoPendingDetail), retry: retry))
         case .refused(let message):
-            show(AskAttachmentMessage(symbol: "nosign", symbolLabel: "Stop", title: "This video can't be played here.", detail: message))
+            show(AskAttachmentMessage(symbol: "nosign", symbolLabel: String(localized: .Asks.videoStoppedHeading), title: String(localized: .Asks.videoUnsupported), detail: message))
         case .failed(let message):
-            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: "Warning",
-                title: "Couldn't play this video.", detail: message, retry: retry))
+            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: String(localized: .Asks.contextWarning),
+                title: String(localized: .Asks.videoPlayFailed), detail: message, retry: retry))
         }
     }
 
@@ -571,14 +571,14 @@ final class AskAttachmentPageController: UIViewController {
         case .pdf(let data): show(PDFReaderSurface(data: data))
         case .undecodablePDF: show(PDFReaderSurface.unreadableNotice())
         case .undecodableText:
-            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: "Warning",
-                                      title: "This text attachment could not be decoded."))
+            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: String(localized: .Asks.contextWarning),
+                                      title: String(localized: .Asks.attachmentNotText)))
         case .undecodableImage:
-            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: "Warning",
-                                      title: "This image attachment could not be decoded."))
+            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: String(localized: .Asks.contextWarning),
+                                      title: String(localized: .Asks.attachmentNotImage)))
         case .unknown(let digest):
-            show(AskAttachmentMessage(symbol: "doc", symbolLabel: "Document",
-                                      title: "This kind of file can't be shown here.", detail: digest))
+            show(AskAttachmentMessage(symbol: "doc", symbolLabel: String(localized: .Asks.attachmentUnsupportedHeading),
+                                      title: String(localized: .Asks.attachmentUnsupportedBody), detail: digest))
         case .refused, .failed:
             guard let failure = state?.failure else { return }
             show(AskAttachmentMessage(failed: item, failure: failure, computerName: reader.computerName,

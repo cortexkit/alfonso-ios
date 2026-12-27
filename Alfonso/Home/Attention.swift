@@ -42,9 +42,11 @@ struct ComputerProblem: Equatable, Identifiable {
 
     var id: String { "\(computerKey):\(kind.rawValue)" }
 
-    /// The words for a computer that has no name. Not "your computer": the
-    /// reader can pair several, some of them cloud computers.
+    /// Marks a computer that has no name. The titles have whole sentences for
+    /// it. Not "your computer": the reader can pair several, some of them cloud
+    /// computers.
     static let unnamed = "a computer"
+    private var name: String? { computerName == Self.unnamed ? nil : computerName }
 
     /// The key a computer's problems are filed under: its
     /// `ManagementClient.computerID`, or, while it has none, its place in the
@@ -55,25 +57,24 @@ struct ComputerProblem: Equatable, Identifiable {
 
     var title: String {
         switch kind {
-        // The titles that start with the computer capitalize the unnamed one.
-        case .notAnswering: "\(computerName == Self.unnamed ? "A computer" : computerName) isn't answering"
-        case .unconfirmed: UnconfirmedAppWords.title(computerName == Self.unnamed ? nil : computerName)
-        case .unpaired: EndedPairingWords.title(computerName == Self.unnamed ? nil : computerName)
-        case .asksUnread: "Asks from \(computerName) can't be read"
-        case .asksStale: "Asks from \(computerName) can't be refreshed"
-        case .approvalsUnread: "Approvals from \(computerName) can't be read"
-        case .approvalsStale: "Approvals from \(computerName) can't be refreshed"
+        case .notAnswering: String(localized: .Home.bellComputerSilent(computer: name))
+        case .unconfirmed: UnconfirmedAppWords.title(name)
+        case .unpaired: EndedPairingWords.title(name)
+        case .asksUnread: String(localized: .Home.bellUnreadAsks(computer: name))
+        case .asksStale: String(localized: .Home.bellOldAsks(computer: name))
+        case .approvalsUnread: String(localized: .Home.bellUnreadApprovals(computer: name))
+        case .approvalsStale: String(localized: .Home.bellOldApprovals(computer: name))
         }
     }
 
     /// Nil when the title says it all.
     var detail: String? {
         switch kind {
-        case .notAnswering: "Its Fonsos show what it last sent."
-        case .unconfirmed, .unpaired: holdsFonsos ? "Its Fonsos show what it last sent." : nil
-        case .asksUnread: "None of its asks are on show."
-        case .approvalsUnread: "None of its approvals are on show."
-        case .asksStale, .approvalsStale: "Showing the last ones received."
+        case .notAnswering: String(localized: .Home.bellComputerShowsLast)
+        case .unconfirmed, .unpaired: holdsFonsos ? String(localized: .Home.bellComputerShowsLast) : nil
+        case .asksUnread: String(localized: .Home.bellNoAsksShown)
+        case .approvalsUnread: String(localized: .Home.bellNoApprovalsShown)
+        case .asksStale, .approvalsStale: String(localized: .Home.bellShowsOld)
         }
     }
 

@@ -32,7 +32,7 @@ import UniformTypeIdentifiers
         let enabled = !model.isSubmitting && !waiting
         let icon = AskPageUI.symbol("photo.on.rectangle.angled", font: .systemFont(ofSize: 15, weight: .medium),
                                    color: AskPageUI.Palette.ink)
-        let button = AskPageButton("Add photos", content: AskPageCard(icon, radius: 18,
+        let button = AskPageButton(String(localized: .Asks.photosAdd), content: AskPageCard(icon, radius: 18,
             stroke: AskPageUI.Palette.inkFaint.withAlphaComponent(0.6), inset: 0, castsShadow: false), size: CGSize(width: 36, height: 36),
              enabled: capacity > 0 && enabled && !model.isPreparingPhotos, disabledOpacity: 0.35) { [weak self] in
                 Task { await self?.openPicker() }

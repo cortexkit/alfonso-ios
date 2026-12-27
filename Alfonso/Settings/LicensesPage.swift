@@ -16,7 +16,7 @@ final class LicensesPage: SettingsMenuSurfacePage {
     }) {
         self.navigator = navigator
         self.read = read
-        super.init(title: "Licenses", onBack: navigator.close)
+        super.init(title: String(localized: .Settings.setLicenses), onBack: navigator.close)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -57,13 +57,13 @@ final class LicensesPage: SettingsMenuSurfacePage {
                 let view = UIView()
                 view.addSubview(wheel)
                 return view
-            }.combined("Loading licenses", traits: .updatesFrequently)
+            }.combined(String(localized: .Settings.licensesLoading), traits: .updatesFrequently)
             return [labelled.inset(top: 8, width: width, centered: true)]
         case .failed:
-            return [note("Couldn't load the licenses.", width: width, category: category)]
+            return [note(String(localized: .Settings.licFailed), width: width, category: category)]
         case let .loaded(projects):
             let rows = projects.map { row($0, width: width, category: category) }
-            return [note("Alfonso contains open-source software from these projects.", width: width, category: category),
+            return [note(String(localized: .Settings.licText), width: width, category: category),
                     .empty(16), SettingsRows.group(rows, width: width, ruleInset: SettingsRows.inset)]
         }
     }

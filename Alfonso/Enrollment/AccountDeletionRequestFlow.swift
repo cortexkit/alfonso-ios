@@ -176,7 +176,7 @@ final class AccountDeletionRequestFlow {
             switch (refusal.status, refusal.code) {
             case (404, "not_found"):
                 self.authorization = nil
-                toasts.show("Deleting an account isn't available right now.")
+                toasts.show(String(localized: .Enrollment.delNotNow))
                 step = .finished
             case (409, "org_admin_required"):
                 self.authorization = nil

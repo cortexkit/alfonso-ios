@@ -94,12 +94,12 @@ extension AskDetailView {
             return attachment.kind == AskAttachment.linkKind ? self.linkRow(attachment) : self.fileRow(
                 attachment, ask: ask, state: fetchStates[index], notes: notes[index], computerName: computerName)
         }, sizeDidChange: { [weak self] changed in self?.relayoutContent(from: changed) })
-        let block = UI.block("Attachments", [rows])
+        let block = UI.block(String(localized: .Asks.askAttachments), [rows])
         evidenceSection = (key, block, rows)
         return block
     }
 
-    private static let missingAttachmentIdentity = "This attachment cannot be opened: the ask did not say where it lives."
+    private static let missingAttachmentIdentity = String(localized: .Asks.attachmentNoPlace)
 
     /// The line under a file's title: its type and size, then its unsent notes.
     private static func rowLine(_ attachment: AskAttachment, notes: String?) -> String {
@@ -124,7 +124,7 @@ extension AskDetailView {
         let failure = state?.failure
         return .init(kind: .file(title: attachment.title, digest: Self.rowLine(attachment, notes: notes), enabled: ref != nil && !Self.isRefused(state),
             explanation: ref == nil ? Self.missingAttachmentIdentity : nil, failure: failure?.rowLine(computerName: computerName),
-            label: failure?.rowLabel(title: attachment.title) ?? "Open \(attachment.title)", notes: notes))
+            label: failure?.rowLabel(title: attachment.title) ?? String(localized: .Asks.attachmentOpen(title: attachment.title)), notes: notes))
     }
 
     private func linkRow(_ attachment: AskAttachment) -> UIView {
@@ -136,8 +136,8 @@ extension AskDetailView {
             let text = UI.column([UI.text(attachment.title, .preferredFont(forTextStyle: .body), .label), subtitle], gap: 2)
             let view = AskPageLine(leading: UI.symbol("link", font: .preferredFont(forTextStyle: .body), color: .secondaryLabel),
                 body: text, trailing: UI.symbol("arrow.up.right", font: .preferredFont(forTextStyle: .caption1), color: .secondaryLabel), gap: 10)
-            let button = AskPageButton("Open \(attachment.title) in the browser", content: view, traits: .link) {
-                UIApplication.shared.open(url)
+            let button = AskPageButton(String(localized: .Asks.attachmentOpenBrowser(title: attachment.title)), content: view, traits: .link) {
+                ChatLinks.shared.openPage(url, words: attachment.title)
             }
             button.accessibilityHint = line
             return button
@@ -173,7 +173,7 @@ extension AskDetailView {
             affordance = UI.symbol("chevron.right", font: .preferredFont(forTextStyle: .caption1), color: .secondaryLabel)
         }
         let line = AskPageLine(leading: icon, body: lines, trailing: affordance, gap: 10)
-        let label = failure?.rowLabel(title: attachment.title) ?? "Open \(attachment.title)"
+        let label = failure?.rowLabel(title: attachment.title) ?? String(localized: .Asks.attachmentOpen(title: attachment.title))
         let button = AskPageButton(label, content: line, enabled: ref != nil && !Self.isRefused(state),
                                     disabledOpacity: failure == nil ? 0.5 : 1) { [weak self, weak line] in
             guard let self, let ref, let source = line?.superview else { return }
@@ -195,12 +195,13 @@ extension AskDetailView {
 
     private func outcomeSectionRows(_ ask: AskRequest, recipient: AskRecipientFacts?) -> [PageSectionRow] {
         var sections: [PageSectionRow] = []
-        let unanswered = recipient.map { "If \($0.who) doesn't answer" } ?? "If you don't answer"
+        let silence: LocalizedStringResource = recipient.map { .Asks.askSilenceRecipient(name: $0.name) } ?? .Asks.askSilence
+        let unanswered = String(localized: silence)
         if ask.isPending, let fallback = ask.defaultDecision, !fallback.isEmpty {
             sections.append((.defaultDecision, UI.block(unanswered, [UI.text(fallback, Font.body, Pal.inkSoft)] + silenceDeadlineRow(ask, recipient: recipient))))
         } else if ask.isPending, AskForm.isForm(ask), ask.materialDamage == true || (ask.silencePolicy?.waitUntil ?? 0) > 0 {
             let description: [UIView] = ask.materialDamage == true ? [] :
-                [UI.text("The Fonso goes ahead with the recommended answers.", Font.body, Pal.inkSoft)]
+                [UI.text(String(localized: .Asks.askSilenceForm), Font.body, Pal.inkSoft)]
             sections.append((.defaultDecision, UI.block(unanswered, description + silenceDeadlineRow(ask, recipient: recipient))))
         }
         if let notice = Self.noticeText(for: ask.requestID, notice: model.actionNotice) {
@@ -217,12 +218,13 @@ extension AskDetailView {
     }
 
     fileprivate static func deadlinePassedCaption() -> UIView {
-        UI.caption("Silence deadline passed — may auto-proceed at any moment.", symbol: "clock.badge.exclamationmark", color: Pal.amber)
+        UI.caption(String(localized: .Asks.askAheadAnyTime), symbol: "clock.badge.exclamationmark", color: Pal.amber)
     }
 
     private func silenceDeadlineRow(_ ask: AskRequest, recipient: AskRecipientFacts?) -> [UIView] {
         if ask.materialDamage == true {
-            return [UI.caption("Waits for \(recipient?.who ?? "you") — material damage never auto-proceeds.", symbol: "hand.raised")]
+            let waits: LocalizedStringResource = recipient.map { .Asks.askNeverAheadRecipient(name: $0.name) } ?? .Asks.askNeverAhead
+            return [UI.caption(String(localized: waits), symbol: "hand.raised")]
         }
         guard let waitUntil = ask.silencePolicy?.waitUntil, waitUntil > 0 else { return [] }
         let deadline = Date(timeIntervalSince1970: TimeInterval(waitUntil) / 1_000)
@@ -289,7 +291,7 @@ private final class AskSilenceCountdown: UIView {
         guard passed || displayed != duration else { return }
         displayed = duration ?? ""
         caption.removeFromSuperview()
-        caption = duration.map { UI.caption("Auto-proceeds \($0) from now", symbol: "clock", color: Pal.amber) }
+        caption = duration.map { UI.caption(String(localized: .Asks.askAheadIn(time: $0)), symbol: "clock", color: Pal.amber) }
             ?? AskDetailView.deadlinePassedCaption()
         addSubview(caption)
         if !first { relayout() }
@@ -345,29 +347,29 @@ extension AskDetailView {
     }
 
     private func optionsSection(_ options: [AskOption], ask: AskRequest) -> UIView {
-        var rows: [AskPageColumn.Row] = [.init(view: UI.section("Your answer"), inset: 2, fillsWidth: false)]
+        var rows: [AskPageColumn.Row] = [.init(view: UI.section(String(localized: .Asks.askYourAnswer)), inset: 2, fillsWidth: false)]
         rows += options.map { option in
             let control = SendControl.option(option.id)
             let sending = isSending(control)
             let armed = sending || model.isArmed(option.label, requestID: ask.requestID, expectedRevision: ask.revision ?? 1)
-            let confirmation = documentNotes.confirmation("Tap again to send this answer", leavingText: hasOwnAnswer)
+            let confirmation = documentNotes.confirmation(String(localized: .Asks.askArmedOption), leavingText: hasOwnAnswer)
             let recommended = option.recommended == true
             let title = UI.text(option.label, Font.option)
-            let recommendation = recommended ? UI.text("Recommended", Font.meta, Pal.amber) : nil
+            let recommendation = recommended ? UI.text(String(localized: .Asks.askRecommended), Font.meta, Pal.amber) : nil
             var lines: [UIView] = [AskPageLine(body: title, trailing: recommendation, topAligned: true, alignsTextBaseline: true)]
             if let description = option.description, !description.isEmpty { lines.append(inline(description, color: Pal.inkSoft)) }
             if let tradeoff = option.tradeoff, !tradeoff.isEmpty { lines.append(UI.text(tradeoff, Font.meta, Pal.inkFaint)) }
             var groups: [UIView] = [UI.column(lines, gap: 4)]
             if armed {
                 groups.append(UI.caption(confirmation, symbol: "paperplane.fill", color: Pal.amber,
-                    sending: sending, sendingText: sending ? "Sending this answer" : nil))
+                    sending: sending, sendingText: sending ? String(localized: .Asks.askSending) : nil))
             }
             let card = AskPageCard(UI.column(groups, gap: 8), radius: 16,
                 fill: armed ? Pal.amberWash : Pal.card, stroke: armed || recommended ? Pal.amberLine : Pal.hairline)
-            let label = [option.label, recommended ? "Recommended" : nil, option.description, option.tradeoff,
+            let label = [option.label, recommended ? String(localized: .Asks.askRecommended) : nil, option.description, option.tradeoff,
                          armed ? confirmation : nil]
                 .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
-            let button = AskPageButton(sending ? "Sending answer" : label, content: card, enabled: canSend,
+            let button = AskPageButton(sending ? String(localized: .Asks.answerSendingAccessibility) : label, content: card, enabled: canSend,
                 disabledOpacity: model.isSubmitting && !sending ? 0.35 : 1) { [weak self] in
                 guard let self else { return }
                 send(control) {
@@ -424,7 +426,7 @@ extension AskDetailView {
     }
 
     func freeTextSection(_ ask: AskRequest) -> UIView {
-        let editor = editor(key: "free-answer", placeholder: "Type an answer", text: freeText,
+        let editor = editor(key: "free-answer", placeholder: String(localized: .Asks.askTypeAnswer), text: freeText,
                             identifier: "ask-free-answer-field")
         let voice = voiceInput(for: editor, key: "free-answer", ask: ask)
         let sendSlot = AskPageControlSlot()
@@ -439,7 +441,7 @@ extension AskDetailView {
                 sendButton?.setEnabled(enabled)
                 return
             }
-            let label = armed ? documentNotes.confirmation("Tap again to send") : documentNotes.sendTitle("Send answer")
+            let label = armed ? documentNotes.confirmation(String(localized: .Asks.askArmed)) : documentNotes.sendTitle(multiple: false)
             let send = UI.capsule(label, armed: armed,
                                   enabled: enabled, sending: sending) { [weak self, weak editor] in
                 guard let self else { return }
@@ -487,7 +489,7 @@ extension AskDetailView {
         }
         let actions = AskPageControlSlot()
         actions.show(row)
-        let card = UI.block("Or answer in your own words", [editor, actions])
+        let card = UI.block(String(localized: .Asks.askOwnWords), [editor, actions])
         freeTextComposer = (card, actions)
         editor.onFocus = { [weak self, weak card] focused in
             if focused, let card { self?.revealCard(card) }
@@ -502,7 +504,7 @@ extension AskDetailView {
                                                      project: referenceProject, mentions: .fleet(directory: referenceDirectory),
                                                      linkComputer: model.linkComputer(for: ask.requestID),
                                                      recipient: AskAsker.clarificationRecipient(ask, in: referenceDirectory),
-                                                     answerer: recipientFacts(ask).map { $0.name ?? "The other Fonso" })
+                                                     answerer: recipientFacts(ask).map { $0.name ?? String(localized: .Asks.recipientOtherFonsoSpeaker) })
         if let clarificationThreadView, clarificationThreadView.input == input { return clarificationThreadView }
         if let clarificationThreadView {
             var displayed = clarificationThreadView.input
@@ -535,12 +537,12 @@ extension AskDetailView {
         let speaker = ours ? input.answerer : nil
         var rows: [UIView] = [UI.text(speaker ?? Self.clarificationSpeaker(for: entry), Font.meta, Pal.inkSoft), text]
         for index in entry.attachmentIndexes ?? [] {
-            let title = input.attachmentTitles[index] ?? "Attachment \(index)"
+            let title = input.attachmentTitles[index] ?? String(localized: .Asks.attachmentNumber(index: index))
             rows.append(UI.caption(title, symbol: "paperclip", font: .preferredFont(forTextStyle: .caption1), color: .secondaryLabel))
         }
         if let strip = photoStrip(.thread(index), entry.attachments ?? [], requestID: requestID) { rows.append(strip) }
         let receipt: AskClarificationReceipt? = ours
-            ? AskClarificationReceipt(atMs: entry.atMs, deliveredMs: entry.deliveredMs, alfonsoName: input.recipient,
+            ? AskClarificationReceipt(atMs: entry.atMs, deliveredMs: entry.deliveredMs, recipient: input.recipient,
                                       locale: locale, now: now, presenter: self)
             : nil
         if let receipt { rows.append(receipt) }
@@ -564,10 +566,10 @@ extension AskDetailView {
         if model.clarificationAvailability == .notPermitted {
             return AskPageColumn([.init(view: UI.text(AskListViewModel.clarificationRefusalText, Font.meta, Pal.inkSoft), inset: 2, fillsWidth: false)])
         }
-        let editor = editor(key: "clarification", placeholder: "Ask for clarification", text: clarificationText,
+        let editor = editor(key: "clarification", placeholder: String(localized: .Asks.talkField), text: clarificationText,
                             identifier: "ask-clarification-field")
         let voice = voiceInput(for: editor, key: "clarification", ask: ask)
-        let send = UI.capsule("Send question", enabled: canSend && !clarificationText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+        let send = UI.capsule(String(localized: .Asks.talkSend), enabled: canSend && !clarificationText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                               sending: isSending(.question), showsSendingLabel: true) { [weak self, weak editor] in
             guard let self else { return }
             let question = clarificationText
@@ -591,7 +593,7 @@ extension AskDetailView {
             relayoutContent(from: composer.actions)
             return composer.block
         }
-        let explanation = UI.text("This asks for more information without sending an answer or closing the ask.", Font.meta, Pal.inkFaint)
+        let explanation = UI.text(String(localized: .Asks.talkPurpose), Font.meta, Pal.inkFaint)
         editor.onChange = { [weak self] text in
             guard let self else { return }
             voiceInputs["clarification"]?.fieldDidChange()
@@ -600,7 +602,7 @@ extension AskDetailView {
         }
         let actions = AskPageControlSlot()
         actions.show(row)
-        let card = UI.block("Ask the Fonso a question", [editor, explanation, actions])
+        let card = UI.block(String(localized: .Asks.talkComposerHeading), [editor, explanation, actions])
         clarificationComposer = (card, actions, send)
         editor.onFocus = { [weak self, weak card] focused in
             if focused, let card { self?.revealCard(card) }
@@ -618,15 +620,15 @@ extension AskDetailView {
         let revision = ask.revision ?? 1
         let sending = isSending(.dismiss)
         let armed = sending || model.isDismissalArmed(requestID: ask.requestID, expectedRevision: revision)
-        let title = UI.caption("Dismiss this ask", symbol: "xmark.circle", font: Font.action, color: Pal.brick, gap: 6.5, sending: sending)
-        let confirm = "Tap again to dismiss without answering"
-        let meaning = "Ends the request without an answer. Use it when the ask has gone stale."
+        let title = UI.caption(String(localized: .Asks.askDismissAction), symbol: "xmark.circle", font: Font.action, color: Pal.brick, gap: 6.5, sending: sending)
+        let confirm = String(localized: .Asks.askArmedDismiss)
+        let meaning = String(localized: .Asks.dismissExplained)
         let body = useCard
-            ? actionRow(symbol: "xmark.circle", title: "Dismiss this ask",
+            ? actionRow(symbol: "xmark.circle", title: String(localized: .Asks.askDismissAction),
                 detail: armed ? confirm : meaning,
                 color: Pal.brick, detailColor: armed ? Pal.amber : Pal.inkFaint, sending: sending)
             : armed ? UI.column([title, UI.text(confirm, Font.meta, Pal.amber)], gap: 6) : title
-        let label = sending ? "Dismissing the ask" : armed ? "Dismiss this ask, \(confirm)" : "Dismiss this ask"
+        let label = String(localized: sending ? .Asks.askDismissing : armed ? .Asks.askDismissArmedAccessibility : .Asks.askDismissAction)
         let dismiss = AskPageButton(label, content: body, enabled: canSend,
             disabledOpacity: model.isSubmitting && !sending ? 0.35 : 1) { [weak self] in
             guard let self else { return }
@@ -640,7 +642,7 @@ extension AskDetailView {
             if !armed { dismiss.accessibilityHint = meaning }
             return actionCard(ask, canPark: showParking && mark == nil, dismiss: dismiss)
         }
-        let explanation = UI.text("Dismissing ends the request without an answer. Use it when the ask has gone stale.", Font.meta, Pal.inkFaint)
+        let explanation = UI.text(String(localized: .Asks.askDismissExplanation), Font.meta, Pal.inkFaint)
         return AskPageColumn([.init(view: dismiss, inset: 4, fillsWidth: false),
                               .init(view: explanation, before: 6, inset: 4, fillsWidth: false)],
                              padding: UIEdgeInsets(top: 6, left: 0, bottom: 0, right: 0))
@@ -650,13 +652,13 @@ extension AskDetailView {
     /// shown. The phone never falls back to the unchecked dismissal, which
     /// could close a question the agent changed after it was shown.
     private func dismissNeedingUpdate(_ ask: AskRequest, useCard: Bool, canPark: Bool) -> UIView {
-        let computer = model.computerName(for: ask.requestID, in: computerNames) ?? "The computer"
+        let computer = model.computerName(for: ask.requestID, in: computerNames)
         let note = AskListViewModel.dismissNeedsUpdateText(computer: computer)
         let body = useCard
-            ? actionRow(symbol: "xmark.circle", title: "Dismiss this ask", detail: note,
+            ? actionRow(symbol: "xmark.circle", title: String(localized: .Asks.askDismissAction), detail: note,
                         color: Pal.inkFaint, detailColor: Pal.inkSoft)
-            : UI.caption("Dismiss this ask", symbol: "xmark.circle", font: Font.action, color: Pal.inkFaint, gap: 6.5)
-        let dismiss = AskPageButton("Dismiss this ask", content: body, enabled: false) {}
+            : UI.caption(String(localized: .Asks.askDismissAction), symbol: "xmark.circle", font: Font.action, color: Pal.inkFaint, gap: 6.5)
+        let dismiss = AskPageButton(String(localized: .Asks.askDismissAction), content: body, enabled: false) {}
         dismiss.accessibilityHint = note
         if useCard { return actionCard(ask, canPark: canPark, dismiss: dismiss) }
         return AskPageColumn([.init(view: dismiss, inset: 4, fillsWidth: false),
@@ -681,8 +683,8 @@ final class AskOpeningSections: UIView {
         let question = Self.question(ask, project: project, mentions: mentions, now: now, linkScope: linkScope, recipient: recipient)
         var sections: [UIView] = [question]
         if !ask.isPending { sections.append(settledSection) }
-        let notes: [(String, String?)] = [("Context", ask.context), ("Why it matters", ask.whyItMatters),
-                                           ("Scope", AskDetailView.scopeText(ask))]
+        let notes: [(String, String?)] = [(String(localized: .Asks.askContext), ask.context), (String(localized: .Asks.askWhy), ask.whyItMatters),
+                                           (String(localized: .Asks.askScope), AskDetailView.scopeText(ask))]
         for (title, text) in notes {
             guard let text, !text.isEmpty else { continue }
             sections.append(UI.block(title, [Self.markdown(text, style: AskPageProse.explainer, project: project,
@@ -706,14 +708,15 @@ final class AskOpeningSections: UIView {
         var children: [UIView] = [markdown(ask.question, style: AskPageProse.question, project: project,
                                            mentions: mentions, linkScope: linkScope)]
         if AskDetailView.isBlocking(ask) {
-            children.append(UI.caption("Stopped until \(recipient.map { "\($0.who) answers" } ?? "you answer")", symbol: "pause.circle.fill", font: Font.action, color: Pal.brick))
+            let stopped: LocalizedStringResource = recipient.map { .Asks.askStopsRecipient(name: $0.name) } ?? .Asks.askStops
+            children.append(UI.caption(String(localized: stopped), symbol: "pause.circle.fill", font: Font.action, color: Pal.brick))
         }
         var tags: [UIView] = []
         if let urgency = ask.urgency, !urgency.isEmpty, urgency.lowercased() != "normal" {
             tags.append(tag(urgency.prefix(1).uppercased() + urgency.dropFirst(), color: Pal.amber))
         }
-        if ask.materialDamage == true { tags.append(tag("Material damage", color: Pal.brick)) }
-        if AskDetailView.isHardToUndo(ask) { tags.append(tag("Hard to undo", color: Pal.amber)) }
+        if ask.materialDamage == true { tags.append(tag(String(localized: .Asks.askDamage), color: Pal.brick)) }
+        if AskDetailView.isHardToUndo(ask) { tags.append(tag(String(localized: .Asks.bellHardToUndo), color: Pal.amber)) }
         let age = AgentPagePresentation.compactAge(Int64(ask.askedDate.timeIntervalSince1970 * 1_000), now: now)
         let ageLabel = UI.text(age, Font.meta, Pal.amber.withAlphaComponent(0.8))
         let badges = tags.reduce(nil as UIView?) { row, tag in
@@ -743,7 +746,7 @@ final class AskOpeningSections: UIView {
         let rounds = AskDetailView.outcomeFormRounds(ask)
         if !rounds.isEmpty {
             children.append(AskFormAnswerList(rounds: rounds, project: project, mentions: mentions, linkScope: linkScope,
-                                              ownAnswer: recipient == nil ? "Your answer" : "Own answer"))
+                                              ownAnswer: recipient == nil ? String(localized: .Asks.ownWordsAnswer) : String(localized: .Asks.ownAnswerHeading)))
         } else if let label = AskDetailView.outcomeNoteLabel(ask), let answer = ask.answer {
             let text = AskPageInlineProse(text: answer, style: AskPageProse.body, mentions: .init(), verbatim: true, linkScope: linkScope)
             children.append(UI.column([UI.text(label, Font.meta, Pal.inkSoft), text], gap: 3))
@@ -755,8 +758,8 @@ final class AskOpeningSections: UIView {
                 openAttachment?(item, source)
             })
         }
-        if let line = AskDetailView.outcomeExtraLine(ask, answerer: recipient?.who ?? "you") { children.append(UI.text(line, Font.meta, Pal.inkSoft)) }
-        return UI.block("Outcome", children)
+        if let line = AskDetailView.outcomeExtraLine(ask, recipient: recipient) { children.append(UI.text(line, Font.meta, Pal.inkSoft)) }
+        return UI.block(String(localized: .Asks.askOutcome), children)
     }
 
     override func sizeThatFits(_ size: CGSize) -> CGSize { content.sizeThatFits(size) }

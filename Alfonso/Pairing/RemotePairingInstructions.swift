@@ -25,7 +25,7 @@ final class RemotePairingInstructions: MenuScrollPage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setBar("Add a computer")
+        setBar(String(localized: .Pairing.addComputer))
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -54,14 +54,14 @@ final class RemotePairingInstructions: MenuScrollPage {
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let card = PairingTrustCard(width: width, category: category)
         let name = target.computer.name
-        var children = [card.text("First, on a computer you're at, open Computers and choose Add a phone or app on \(name)'s card, or run the command below. When it says Ready, tap Continue and compare the codes.")]
+        var children = [card.text(String(localized: .Pairing.confirmFirstHere(computer: name)))]
         if let phoneFingerprint, let command = Self.remoteCommand(computerKey: target.computer.key, phone: phoneFingerprint) {
             children.append(commandBox(command, card: card))
         }
-        children.append(card.button("Continue", fullWidth: true) { [weak self] in
+        children.append(card.button(String(localized: .Pairing.continueToCode), fullWidth: true) { [weak self] in
             self?.openRemote()
         })
-        let heading = legacyTrustText("Confirm on another computer",
+        let heading = legacyTrustText(String(localized: .Pairing.confirmTitle),
             font: PaperText.font(.title3, category: category, weight: .semibold, design: .rounded),
             color: PaperPalette.ink, width: width, header: true)
         return [.column([heading, card.card(children)], gap: 10, width: width)]

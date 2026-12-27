@@ -155,17 +155,18 @@ private enum Refusal: CaseIterable, Sendable {
 private struct RefusalSample: Decodable {
     let code: String
     let message: String
+    let detail: FedJSONValue?
 
     init(_ name: String) throws {
         let directory = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/phone-reader-chat-not-readable-v2")
+            .appendingPathComponent("Fixtures/phone-reader-chat-not-readable-v3")
         self = try JSONDecoder().decode(Self.self, from: Data(contentsOf: directory.appendingPathComponent(name + ".json")))
     }
 
     /// The connection throws a module's refusal rather than returning a reply.
     func error(for operation: FedOperation) -> any Error {
         FedManagementClient.moduleSource(for: operation.rawValue).attributing(
-            FedFailure.moduleError(code: code, message: message, detail: nil))
+            FedFailure.moduleError(code: code, message: message, detail: detail))
     }
 }
 

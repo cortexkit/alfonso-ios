@@ -45,6 +45,7 @@ extension FedManagementClient {
         FedOperation.projectComputers.rawValue: "entorhinal",
         FedOperation.permissionsListAll.rawValue: "cingulate",
         FedOperation.permissionsRevoke.rawValue: "cingulate",
+        FedOperation.permissionsWentBackSeen.rawValue: "cingulate",
         // Callosum keeps the phone's consent key for settings-change approvals.
         FedOperation.consentKeyStatus.rawValue: "callosum",
         FedOperation.consentKeyRegister.rawValue: "callosum",
@@ -66,6 +67,7 @@ extension FedManagementClient {
         FedOperation.usageStepsRead.rawValue: "astrocyte",
         FedOperation.usageStepsSubscribe.rawValue: "astrocyte",
         FedOperation.usageCacheSteps.rawValue: "astrocyte",
+        FedOperation.usageStepsContext.rawValue: "astrocyte",
         // Magic Context (module `magic-context`, executable `ck-mc`) serves
         // the app reads of what fills a session's context and why its cache
         // was rebuilt.
@@ -253,6 +255,7 @@ extension FedManagementClient {
         FedOperation.usageStepsRead.rawValue,
         FedOperation.usageStepsSubscribe.rawValue,
         FedOperation.usageCacheSteps.rawValue,
+        FedOperation.usageStepsContext.rawValue,
         FedOperation.sessionDataRead.rawValue,
         FedOperation.contextCacheWhy.rawValue,
         FedOperation.contextStates.rawValue,
@@ -379,6 +382,8 @@ extension FedManagementClient {
         FedOperation.noticeUnmute.rawValue,
         FedOperation.noticeWatch.rawValue,
         FedOperation.connectorsWatch.rawValue,
+        // Approvals takes exactly the notice's own time.
+        FedOperation.permissionsWentBackSeen.rawValue,
         // The attested operator route seats the person. Ambient identities
         // must not become creator fields or change a retried request.
         FedOperation.roomsCreate.rawValue,
@@ -461,6 +466,7 @@ extension FedManagementClient {
         FedOperation.usageStepsRead.rawValue,
         FedOperation.usageStepsSubscribe.rawValue,
         FedOperation.usageCacheSteps.rawValue,
+        FedOperation.usageStepsContext.rawValue,
         FedOperation.sessionDataRead.rawValue,
         FedOperation.contextCacheWhy.rawValue,
         FedOperation.contextStates.rawValue,

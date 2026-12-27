@@ -224,14 +224,6 @@ struct CatalogInstalledSnapshot: Equatable, Sendable {
 
     enum Selection: Equatable, Sendable {
         case selected, notSelected, notReported
-
-        var label: String {
-            switch self {
-            case .selected: "Selected"
-            case .notSelected: "Not selected"
-            case .notReported: "Selection not reported"
-            }
-        }
     }
 
     enum Readiness: Equatable, Sendable {
@@ -240,21 +232,6 @@ struct CatalogInstalledSnapshot: Equatable, Sendable {
         case waiting(services: [String])
         case unavailable
         case unknown
-
-        var label: String {
-            switch self {
-            case .ready: "Ready to use"
-            case .needsApproval: "Needs approval"
-            case .waiting: "Not ready yet"
-            case .unavailable: "Not available"
-            case .unknown: "Status unknown"
-            }
-        }
-
-        var removalLabel: String? {
-            if case .ready(removalPending: true) = self { "Removal pending" }
-            else { nil }
-        }
     }
 
     let answer: CatalogInstalledAnswer?
@@ -297,7 +274,7 @@ struct CatalogInstalledSnapshot: Equatable, Sendable {
         case "waiting":
             var seen: Set<String> = []
             let services = row.waitingFor.map {
-                ModuleNames.knownName(for: $0 == "automations" ? "basal" : $0) ?? "another service"
+                ModuleNames.knownName(for: $0 == "automations" ? "basal" : $0) ?? Self.anotherService
             }.filter { seen.insert($0).inserted }
             return .waiting(services: services)
         case "skipped":

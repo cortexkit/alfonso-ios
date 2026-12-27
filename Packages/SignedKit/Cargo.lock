@@ -291,6 +291,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
+name = "form_urlencoded"
+version = "1.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
+dependencies = [
+ "percent-encoding",
+]
+
+[[package]]
 name = "generic-array"
 version = "0.14.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -471,6 +480,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
+name = "link-words"
+version = "0.3.0"
+source = "git+https://github.com/cortexkit/alfonso-rules.git?rev=0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261#0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261"
+dependencies = [
+ "url",
+]
+
+[[package]]
 name = "litemap"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -495,9 +512,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "percent-encoding"
+version = "2.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
+
+[[package]]
+name = "phone-approval"
+version = "0.3.0"
+source = "git+https://github.com/cortexkit/alfonso-rules.git?rev=0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261#0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261"
+dependencies = [
+ "phone-signed",
+ "serde",
+ "serde_json",
+ "service-answers",
+]
+
+[[package]]
 name = "phone-signed"
-version = "0.2.0"
-source = "git+https://github.com/cortexkit/alfonso-rules.git?rev=5b5aee0241b1f89e0c0f5f390e10bf6b207d434f#5b5aee0241b1f89e0c0f5f390e10bf6b207d434f"
+version = "0.3.0"
+source = "git+https://github.com/cortexkit/alfonso-rules.git?rev=0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261#0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261"
 dependencies = [
  "base64",
  "cingulate-grant",
@@ -511,8 +545,8 @@ dependencies = [
 
 [[package]]
 name = "phone-signed-fakes"
-version = "0.2.0"
-source = "git+https://github.com/cortexkit/alfonso-rules.git?rev=5b5aee0241b1f89e0c0f5f390e10bf6b207d434f#5b5aee0241b1f89e0c0f5f390e10bf6b207d434f"
+version = "0.3.0"
+source = "git+https://github.com/cortexkit/alfonso-rules.git?rev=0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261#0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261"
 dependencies = [
  "base64",
  "cingulate-grant",
@@ -693,6 +727,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "service-answers"
+version = "0.3.0"
+source = "git+https://github.com/cortexkit/alfonso-rules.git?rev=0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261#0ee274a43b6d129f3b9b0c4cdbcdd418f6b81261"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "sha2"
 version = "0.10.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -724,11 +767,14 @@ name = "signed-kit"
 version = "0.1.0"
 dependencies = [
  "base64",
+ "link-words",
  "p256",
+ "phone-approval",
  "phone-signed",
  "phone-signed-fakes",
  "serde",
  "serde_json",
+ "service-answers",
 ]
 
 [[package]]
@@ -819,6 +865,17 @@ name = "untrusted"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
+
+[[package]]
+name = "url"
+version = "2.5.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
+dependencies = [
+ "form_urlencoded",
+ "idna",
+ "percent-encoding",
+]
 
 [[package]]
 name = "utf8_iter"

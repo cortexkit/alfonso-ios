@@ -92,7 +92,7 @@ enum ThingOnTheWay: Hashable, Sendable {
 
         // The app sends these by itself, or as one step of something that is
         // already counted.
-        case .noticeRead, .presenceReport, .consentKeyRegister, .tapKeyRegister, .fleetRecordPublish, .roomsAck,
+        case .noticeRead, .permissionsWentBackSeen, .presenceReport, .consentKeyRegister, .tapKeyRegister, .fleetRecordPublish, .roomsAck,
              .roomsMarkRead, .roomsDismissRejected, .pushSenderKeyAck, .pageBundle, .secretPhoneKeysRegister, .routeSelect,
              .realtimeToken, .realtimeCallStarted, .realtimeToolCall, .realtimeCallReport, .realtimeCallEnded,
              .headReaderGrant, .headReaderEnd, .attachmentBegin, .attachmentAppend, .attachmentCommit,

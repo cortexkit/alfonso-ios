@@ -137,7 +137,7 @@ struct FlowAuthorTextTests {
 
     @Test func pageReusesThePlainSelectableBlocksAfterFactsAndBeforeHistory() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        let source = try String(contentsOf: root.appendingPathComponent("Alfonso/Flows/FlowViews.swift"), encoding: .utf8)
+        let source = try UserFacingCopyTests.sourceWithCatalogCopy(at: root.appendingPathComponent("Alfonso/Flows/FlowViews.swift"))
         let markers = ["[header(layout), facts(layout)]",
                        "if let changes = details?.changes", "authorText(\"WHAT CHANGED\", changes, width)",
                        "if let explanation = details?.explanation", "authorText(\"WHAT IT DOES\", explanation, width)",

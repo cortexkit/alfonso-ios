@@ -60,7 +60,7 @@ enum HarnessMoveWords {
 
     /// The line under a harness that can't be chosen, when its refusal code has
     /// no words of its own. The code itself is never shown. Matches Desktop.
-    static let notAvailableYet = "Not available right now."
+    static let notAvailableYet = String(localized: .Home.setupWhyOtherMove)
 
     /// The sheet's rows, in the order `agent.switch_targets` lists them.
     /// `options` is nil when that read failed or the computer doesn't offer it;
@@ -86,31 +86,31 @@ enum HarnessMoveWords {
     /// refusal after a press.
     private static func rowLine(_ option: HarnessMoveOption, name: String, destination: String, computer: String) -> String {
         switch option.reason {
-        case "same_harness": return "\(name) already runs on \(destination)."
-        case "harness_unsupported": return "Moving there isn’t supported yet."
+        case "same_harness": return String(localized: .Home.setupMoveAlreadyRuns(name: name, harness: destination))
+        case "harness_unsupported": return String(localized: .Home.setupMoveNotSupported)
         case "move_unavailable":
             let modules = option.missingModules.compactMap(ModuleNames.knownName(for:))
             var seen = Set<String>()
             let names = modules.filter { seen.insert($0).inserted }
-            guard let last = names.last else { return "Not available on \(computer) right now." }
-            let list = names.count == 1 ? last : names.dropLast().joined(separator: ", ") + " and " + last
-            return "Not available on \(computer) right now. \(list) \(names.count == 1 ? "isn’t" : "aren’t") ready for it."
-        case "sealed_history_source_unsupported": return "\(name)’s harness can’t pass on its older messages yet."
-        case "sealed_history_destination_unsupported": return "It can’t take over \(name)’s older messages yet."
-        case "sealed_history_parts_unreadable": return "It can’t open \(name)’s older messages."
-        case "sealed_history_compaction_unsupported": return "\(name)’s memory can’t follow its older messages there yet."
+            guard let last = names.last else { return String(localized: .Home.setupMoveNotAvailableOn(computer: computer)) }
+            let list = names.count == 1 ? last : String(localized: .Home.listTwo(first: names.dropLast().joined(separator: ", "), second: last))
+            return names.count == 1 ? String(localized: .Home.setupMoveNotReadyOne(computer: computer, service: list))
+                : String(localized: .Home.setupMoveNotReadyMany(computer: computer, services: list))
+        case "sealed_history_source_unsupported": return String(localized: .Home.setupWhyCannotLeave(name: name))
+        case "sealed_history_destination_unsupported": return String(localized: .Home.setupWhyCannotArrive(name: name))
+        case "sealed_history_parts_unreadable": return String(localized: .Home.setupWhyUnreadable(name: name))
+        case "sealed_history_compaction_unsupported": return String(localized: .Home.setupWhyMemory(name: name))
         default: return notAvailableYet
         }
     }
 
-    static let open = "Move to another harness…"
-    static let stop = "Stop the move"
-    static let retry = "Try again"
-    static let stopTooLate = "The move can't be stopped any more. It finishes on its own."
+    static let open = String(localized: .Home.setupMoveOpen)
+    static let stop = String(localized: .Home.setupStopMove)
+    static let retry = String(localized: .Home.tryAgain)
+    static let stopTooLate = String(localized: .Home.moveStopTooLate)
 
     static func moving(to harness: String) -> String {
-        guard let harness = Harness(rawValue: harness) else { return "Moving to another harness" }
-        return "Moving to \(harness.title)"
+        String(localized: .Home.setupMoveTo(harness: Harness(rawValue: harness)?.title))
     }
 
     /// Harnesses no runner can export a chat from yet, so a move onto one
@@ -124,20 +124,21 @@ enum HarnessMoveWords {
         let destination = harness.title
         if harness.keepsOlderMessages {
             let notice = harness.notice.map { "\n\n\($0)" } ?? ""
-            return ("Move \(name) to \(destination)?",
-                    "\(name) pauses for a few seconds while the messages in use move to a new chat on \(destination) with \(model). The older ones stay readable in this chat, and its memory goes with it. Messages you send meanwhile wait and arrive afterwards.\(notice)",
-                    "Move to \(destination)")
+            return (String(localized: .Home.setupMoveQuestionTitle(name: name, harness: destination)),
+                    String(localized: .Home.setupMoveQuestionStays(name: name, harness: destination, model: model)) + notice,
+                    String(localized: .Home.setupMoveYes(harness: destination)))
         }
-        let ending = oneWayHarnesses.contains(harness.harness)
-            ? "It can’t move off \(destination) yet." : "A second move brings it back."
-        return ("Move \(name) to \(destination)?",
-                "\(name) pauses while its whole history moves to a new chat on \(destination) with \(model). Its memory goes with it. Then it carries on there. Messages you send meanwhile wait and arrive afterwards. \(ending)",
-                "Move to \(destination)")
+        let body = oneWayHarnesses.contains(harness.harness)
+            ? String(localized: .Home.setupMoveQuestionOneWay(name: name, harness: destination, model: model, again: destination))
+            : String(localized: .Home.setupMoveQuestionCopied(name: name, harness: destination, model: model))
+        return (String(localized: .Home.setupMoveQuestionTitle(name: name, harness: destination)),
+                body,
+                String(localized: .Home.setupMoveYes(harness: destination)))
     }
 
     static func refusal(code: String?, name: String, harness: Destination, model: String, computer: String) -> String {
-        if code == "model_not_served" { return "\(harness.title) doesn't offer \(model)." }
-        return code.flatMap { refusalWords(code: $0, name: name, destination: harness.title, computer: computer) } ?? "The move couldn't start."
+        if code == "model_not_served" { return String(localized: .Home.setupMoveRefuseModel(harness: harness.title, model: model)) }
+        return code.flatMap { refusalWords(code: $0, name: name, destination: harness.title, computer: computer) } ?? String(localized: .Home.setupMoveStartOther)
     }
 
     /// The words for an `agent.switch_harness` refusal that names no model.
@@ -145,24 +146,24 @@ enum HarnessMoveWords {
     /// harness the computer already says it would refuse.
     private static func refusalWords(code: String, name: String, destination: String, computer: String) -> String? {
         switch code {
-        case "agent_moving": "\(name) is moving to another computer. Try again once it's there."
-        case "agent_archived": "\(name) is archived."
-        case "switch_in_progress": "\(name) is already moving to another harness."
-        case "same_harness": "\(name) already runs on \(destination)."
+        case "agent_moving": String(localized: .Home.setupFonsoMoves(name: name))
+        case "agent_archived": String(localized: .Home.setupMoveRefuseArchived(name: name))
+        case "switch_in_progress": String(localized: .Home.setupMoveRefuseInProgress(name: name))
+        case "same_harness": String(localized: .Home.setupMoveAlreadyRuns(name: name, harness: destination))
         // Names the harness: the sheet lists this beside harnesses that are offered.
-        case "harness_unsupported": "\(name) can't move to \(destination) from here."
-        case "move_unavailable": "Moving to another harness isn't ready on \(computer) yet."
-        case "agent_unknown": "\(name) isn't on \(computer)."
-        case "store_unavailable": "The computer couldn't start the move just now. Try again in a moment."
+        case "harness_unsupported": String(localized: .Home.setupMoveRefuseUnsupported(name: name, harness: destination))
+        case "move_unavailable": String(localized: .Home.setupMoveRefuseUnavailable(computer: computer))
+        case "agent_unknown": String(localized: .Home.setupMoveRefuseUnknown(name: name, computer: computer))
+        case "store_unavailable": String(localized: .Home.setupMoveRefuseStore)
         case "sealed_history_source_unsupported":
-            "\(name)'s harness can't pass on its older messages yet. Update CortexKit on \(computer) and try again."
+            String(localized: .Home.setupMoveRefuseSource(name: name, computer: computer))
         case "sealed_history_destination_unsupported":
-            "\(destination) can't take over \(name)'s older messages yet. Pick another harness, or update CortexKit on \(computer) and try again."
+            String(localized: .Home.setupMoveRefuseDest(harness: destination, name: name, computer: computer))
         case "sealed_history_parts_unreadable":
-            "\(destination) can't open \(name)'s older messages, so they would be missing there. Pick another harness."
+            String(localized: .Home.setupMoveRefuseParts(harness: destination, name: name))
         case "sealed_history_compaction_unsupported":
-            "\(name)'s memory can't follow its older messages to \(destination) yet. Update CortexKit on \(computer) and try again."
-        case "move_check_unavailable": "Magic Context couldn't check the move just now. Try again in a moment."
+            String(localized: .Home.setupMoveRefuseMemory(name: name, harness: destination, computer: computer))
+        case "move_check_unavailable": String(localized: .Home.setupMoveRefuseCheck)
         default: nil
         }
     }
@@ -171,36 +172,36 @@ enum HarnessMoveWords {
         if step.name == "hold", step.state == "waiting" {
             return holdWaiting(step.blockerCode)
         }
-        return knownStep(step.name, name: name, harness: harness) ?? "One more step"
+        return knownStep(step.name, name: name, harness: harness) ?? String(localized: .Home.setupStepOther)
     }
 
     private static func holdWaiting(_ code: String?) -> String {
         switch code {
-        case "send_queued": "Waiting for message delivery"
-        case "tool_call_in_flight": "Waiting for a tool call"
-        case "session_moving": "Waiting for the transfer to another computer"
-        case "compaction_wait": "Waiting for the history summary"
-        case "turn_in_flight": "Waiting for a change to the chat"
-        case "run_active": "Waiting for a run to finish"
-        case "command_pending": "Waiting for a command"
-        default: "Waiting to pause the chat"
+        case "send_queued": String(localized: .Home.setupWaitDelivery)
+        case "tool_call_in_flight": String(localized: .Home.setupWaitTool)
+        case "session_moving": String(localized: .Home.setupWaitTransfer)
+        case "compaction_wait": String(localized: .Home.setupWaitSummary)
+        case "turn_in_flight": String(localized: .Home.setupWaitChat)
+        case "run_active": String(localized: .Home.setupWaitRun)
+        case "command_pending": String(localized: .Home.setupWaitCommand)
+        default: String(localized: .Home.setupWaitPause)
         }
     }
 
     private static func knownStep(_ step: String, name: String, harness: String) -> String? {
         switch step {
-        case "hold": "Pausing \(name)"
-        case "wrap_up": "Summarizing its history"
-        case "translate": "Preparing the new chat"
-        case "seal": "Preparing older messages"
-        case "export": "Collecting the current messages"
-        case "import": "Bringing its history into \(Harness(rawValue: harness)?.title ?? "the new harness")"
-        case "leave": "Closing the old chat"
-        case "code_history": "Copying its undo history"
-        case "check": "Checking its memory can move"
-        case "move_memory": "Moving its memory"
-        case "first_view": "Setting up the new chat"
-        case "start": Harness(rawValue: harness).map { "Starting on \($0.title)" }
+        case "hold": String(localized: .Home.setupStepPause(name: name))
+        case "wrap_up": String(localized: .Home.setupStepSummarize)
+        case "translate": String(localized: .Home.setupStepTranslate)
+        case "seal": String(localized: .Home.setupStepPrepareOlder)
+        case "export": String(localized: .Home.setupStepCollect)
+        case "import": String(localized: .Home.setupStepImport(harness: Harness(rawValue: harness)?.title))
+        case "leave": String(localized: .Home.setupStepLeave)
+        case "code_history": String(localized: .Home.setupStepUndo)
+        case "check": String(localized: .Home.setupStepCheck)
+        case "move_memory": String(localized: .Home.setupStepMemory)
+        case "first_view": String(localized: .Home.setupStepSetup)
+        case "start": Harness(rawValue: harness).map { String(localized: .Home.setupStepStart(harness: $0.title)) }
         default: nil
         }
     }
@@ -208,7 +209,7 @@ enum HarnessMoveWords {
     static func stepDetail(_ step: HarnessMoveRecord.Step, now: Date, calendar: Calendar = .current) -> String? {
         var words: [String] = []
         if step.state == "waiting" {
-            words.append(step.untilMs.map { "Waits until \(time($0, now: now, calendar: calendar))" } ?? "Waiting")
+            words.append(step.untilMs.map { String(localized: .Home.setupWaitsUntil(time: time($0, now: now, calendar: calendar))) } ?? String(localized: .Home.setupStepWaits))
         }
         if ["running", "waiting"].contains(step.state), let figures = figures(step) {
             words.append(figures)
@@ -223,21 +224,23 @@ enum HarnessMoveWords {
     static func chatLine(_ move: HarnessMoveRecord, name: String, now: Date,
                          calendar: Calendar = .current) -> SummarizerProgress? {
         guard move.isOpen else { return nil }
-        let to = Harness(rawValue: move.to.harness)?.title ?? "another harness"
+        let to = Harness(rawValue: move.to.harness)?.title
         if move.state == "stuck" {
-            return .init(tone: .paused, title: "The move to \(to) didn't finish. \(name) is paused until it does.")
+            return .init(tone: .paused, title: String(localized: .Home.setupMoveLineStuck(harness: to, name: name)))
         }
         guard let current = move.steps.first(where: { $0.name == move.step }) else {
-            return .init(tone: .running, title: "Moving to \(to)")
+            return .init(tone: .running, title: String(localized: .Home.setupMoveTo(harness: to)))
         }
-        let words = "Moving to \(to): " + step(current, name: name, harness: move.to.harness)
+        let stepWords = step(current, name: name, harness: move.to.harness)
+        let words = String(localized: .Home.setupMoveLineStep(harness: to, step: stepWords))
         let count = figures(current).map { " · " + $0 } ?? ""
         // A waiting hold already says it is waiting in the step's title.
         guard current.state == "waiting", current.name != "hold" else {
             return .init(tone: .running, title: words + count)
         }
         if let until = current.untilMs {
-            return .init(tone: .waiting, title: words + " waits until \(time(until, now: now, calendar: calendar))")
+            return .init(tone: .waiting, title: String(localized: .Home.setupMoveLineWaits(harness: to, step: stepWords,
+                                                    time: time(until, now: now, calendar: calendar))))
         }
         return .init(tone: .waiting, title: words + count)
     }
@@ -250,7 +253,7 @@ enum HarnessMoveWords {
         default: (nil, nil) as (Int?, Int?)
         }
         guard let done = counts.0, let total = counts.1 else { return nil }
-        return "\(done.formatted()) of \(total.formatted())"
+        return String(localized: .Home.setupMoveProgress(done: done.formatted(), total: total.formatted()))
     }
 
     /// A time today reads as the time alone; another day adds its date.
@@ -261,20 +264,36 @@ enum HarnessMoveWords {
     }
 
     static func done(name: String, harness: String) -> String {
-        let destination = Harness(rawValue: harness)?.title ?? "the new harness"
-        return "\(name) now runs on \(destination)."
+        String(localized: .Home.setupMoveDone(name: name, harness: Harness(rawValue: harness)?.title))
     }
 
-    static func stuck(name: String) -> String { "The move didn't finish. \(name) is paused until it does." }
-    static func stopped(name: String) -> String { "The move stopped. \(name) carries on as before." }
+    static func stuck(name: String) -> String { String(localized: .Home.setupMoveStuck(name: name)) }
+    static func stopped(name: String) -> String { String(localized: .Home.setupMoveStopped(name: name)) }
 
     static func stoppedReason(_ move: HarnessMoveRecord, name: String) -> String? {
-        if move.stopped?.code == "cancelled" { return "You stopped the move." }
+        if move.stopped?.code == "cancelled" { return String(localized: .Home.setupMoveStoppedByYou) }
         guard let failed = move.steps.first(where: { $0.state == "failed" }),
-              let words = knownStep(failed.name, name: name, harness: move.to.harness),
-              let first = words.first else { return nil }
-        return ["It stopped while \(first.lowercased())\(words.dropFirst()).", stoppedBy(move.stopped)]
-            .compactMap(\.self).joined(separator: " ")
+              let words = stoppedWhile(failed.name, name: name, harness: move.to.harness) else { return nil }
+        return [words, stoppedBy(move.stopped)].compactMap(\.self).joined(separator: " ")
+    }
+
+    /// At which step a move stopped. Nil for a step that `knownStep` doesn't name either.
+    private static func stoppedWhile(_ step: String, name: String, harness: String) -> String? {
+        switch step {
+        case "hold": String(localized: .Home.setupStoppedWhilePause(name: name))
+        case "wrap_up": String(localized: .Home.setupStoppedWhileSummarize)
+        case "translate": String(localized: .Home.setupStoppedWhileTranslate)
+        case "seal": String(localized: .Home.setupStoppedWhilePrepare)
+        case "export": String(localized: .Home.setupStoppedWhileCollect)
+        case "leave": String(localized: .Home.setupStoppedWhileLeave)
+        case "code_history": String(localized: .Home.setupStoppedWhileUndo)
+        case "check": String(localized: .Home.setupStoppedWhileCheck)
+        case "move_memory": String(localized: .Home.setupStoppedWhileMemory)
+        case "first_view": String(localized: .Home.setupStoppedWhileSetup)
+        case "import": String(localized: .Home.setupStoppedWhileImport(harness: Harness(rawValue: harness)?.title))
+        case "start": Harness(rawValue: harness).map { String(localized: .Home.setupStoppedWhileStart(harness: $0.title)) }
+        default: nil
+        }
     }
 
     /// Whose fault it was, in the app's own words: the module's are technical.
@@ -283,9 +302,9 @@ enum HarnessMoveWords {
         let part = module == "magic-context" ? "Magic Context" : ModuleNames.knownName(for: module)
         guard let part else { return nil }
         return switch stop.code {
-        case "owner_refused": "\(part) refused that step."
-        case "owner_unreachable": "\(part) didn't answer."
-        case "owner_reply_unreadable": "\(part) gave an answer that couldn't be read."
+        case "owner_refused": String(localized: .Home.moveStepRefused(service: part))
+        case "owner_unreachable": String(localized: .Home.moveStepUnanswered(service: part))
+        case "owner_reply_unreadable": String(localized: .Home.moveStepUnreadable(service: part))
         default: nil
         }
     }

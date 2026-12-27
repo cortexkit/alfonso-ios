@@ -138,12 +138,15 @@ extension ManagementClient {
         }
     }
 
-    /// The name-only `secret.delete {name}`: asks the computer to draw up a
-    /// delete statement for this secret, which the person then approves with
-    /// Face ID and sends back as the signed delete.
-    func requestSecretDelete(name: String) async throws(SecretCallFailure) -> SecretReply.DeleteRequest {
-        let data = try await secretCall(
-            FedOperation.secretDelete, SecretRequest.deleteRequest(name: name))
+    /// The first `secret.delete`: asks the computer to draw up a delete
+    /// statement for this target, which the person then approves with Face ID
+    /// and sends back as the signed delete.
+    func requestSecretDelete(_ target: SecretDeleteTarget) async throws(SecretCallFailure) -> SecretReply.DeleteRequest {
+        let body: [String: any Sendable] = switch target {
+        case let .own(entry): SecretRequest.deleteRequest(name: entry.name)
+        case let .elsewhere(password): SecretRequest.deleteRequest(password)
+        }
+        let data = try await secretCall(FedOperation.secretDelete, body)
         do {
             return try SecretReply.deleteRequest(from: data)
         } catch {

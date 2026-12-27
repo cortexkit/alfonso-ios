@@ -148,9 +148,9 @@ enum PushSealingKeyRotationFailure: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingAPNsToken:
-            return "The new notification key was enrolled, but no APNs token is available. Run Check push registration, then retry; both keys were kept."
+            return String(localized: .Enrollment.rotationNoToken)
         case .missingDeviceCredential:
-            return "The new notification key was enrolled, but its device credential could not be read. Retry; both keys were kept."
+            return String(localized: .Enrollment.rotationNoCredential)
         }
     }
 }
@@ -163,12 +163,12 @@ struct EnrollmentFailureNotice: Equatable {
 
         var fallback: String {
             switch self {
-            case .sendCode: "Couldn't email you a code."
-            case .verifyCode: "Couldn't verify the code."
-            case .preflight: "Couldn't check whether this phone can be added."
-            case .enroll: "Couldn't finish adding this phone."
-            case .setUpNotifications: "Couldn't finish setting up notifications."
-            case let .provider(method): "Couldn’t sign in with \(method.name). Try again."
+            case .sendCode: String(localized: .Enrollment.failedSendCode)
+            case .verifyCode: String(localized: .Enrollment.failedVerifyCode)
+            case .preflight: String(localized: .Enrollment.failedPreflight)
+            case .enroll: String(localized: .Enrollment.failedEnroll)
+            case .setUpNotifications: String(localized: .Enrollment.failedNotifications)
+            case let .provider(method): method.failed
             }
         }
     }
@@ -178,8 +178,8 @@ struct EnrollmentFailureNotice: Equatable {
 
         var guidance: String {
             switch self {
-            case .gear: "To switch, tap the gear, then Repair options, then Allow a different account."
-            case .reopenDiagnostics: "To switch, return to Repair options and tap Allow a different account."
+            case .gear: String(localized: .Enrollment.switchAccountGear)
+            case .reopenDiagnostics: String(localized: .Enrollment.switchAccountRepair)
             }
         }
     }
@@ -204,7 +204,8 @@ struct EnrollmentFailureNotice: Equatable {
         }
         switch error as? EnrollmentError {
         case let refusal? where refusal.isUndeliverableEmail:
-            copy = .sentence("We can't send email to this address. Check the spelling" + (offersOtherWays ? ", or sign in another way." : "."))
+            copy = .sentence(offersOtherWays ? String(localized: .Enrollment.emailUndeliverableOtherWay)
+                : String(localized: .Enrollment.emailUndeliverable))
         case .notPersonalAccount:
             if case .provider = step { copy = .sentence(step.fallback) }
             else { copy = .sentence(EnrollmentError.notPersonalAccountSentence) }
@@ -217,14 +218,14 @@ struct EnrollmentFailureNotice: Equatable {
         case .refused(code: "enrolled_elsewhere", _, _):
             // The phone's key can be in one account at a time, so signing in
             // again doesn't help.
-            copy = .sentence("This phone still belongs to another account. Remove it there first.")
+            copy = .sentence(String(localized: .Enrollment.refusalOtherAccount))
         case .refused(code: "enroll_limit", _, _):
-            copy = .sentence("Your account has no room for another device. Remove one you don't use, then sign in again.")
+            copy = .sentence(String(localized: .Enrollment.accountFull))
         case let .notYet(code, until):
             copy = .sentence(EnrollmentError.notYetSentence(code, until: until))
         case nil where (error as? PhoneLogin.Failure) == .expired:
             if case let .provider(method) = step {
-                copy = .sentence("\(method.name) sign-in expired. Sign in again.")
+                copy = .sentence(method.expired)
             } else {
                 copy = .sentence(step.fallback)
             }
@@ -236,14 +237,14 @@ struct EnrollmentFailureNotice: Equatable {
     func sentence(accountRecovery: AccountRecovery) -> String {
         switch copy {
         case let .sentence(text): text
-        case .accountMismatch: "This phone is linked to a different account. " + accountRecovery.guidance
-        case .accountUnverifiable: "This phone couldn’t confirm the account. Sign in again."
+        case .accountMismatch: String(localized: .Enrollment.linkedElsewhere) + " " + accountRecovery.guidance
+        case .accountUnverifiable: String(localized: .Enrollment.notConfirmedAccount)
         }
     }
 
     var firstUseSentence: String {
         if copy == .accountMismatch {
-            return "That’s a different account. This phone is still linked to the original one."
+            return String(localized: .Enrollment.differentAccountFirst)
         }
         return sentence(accountRecovery: .gear).replacingOccurrences(of: "'", with: "’")
     }
@@ -728,7 +729,7 @@ final class LoginModel {
               attempt == nil, committedEnrollment == nil, isCurrent(signInGeneration) else { return }
         let address = email.trimmingCharacters(in: .whitespacesAndNewlines)
         guard address.contains("@") else {
-            message = .status("Enter the email for your CortexKit account.")
+            message = .status(String(localized: .Enrollment.emailMissing))
             return
         }
         let generation: Int
@@ -749,7 +750,7 @@ final class LoginModel {
                 clearCode()
                 attempt?.phase = .emailCode(handle: start.loginHandle, address: address)
                 step = .code(email: address)
-                message = .status("We emailed you an 8-digit code.")
+                message = .status(String(localized: .Enrollment.codeSent))
             case .rateLimited:
                 failSignIn(EnrollmentError.refused(code: "rate_limited", message: "rate_limited"), while: .sendCode)
             }
@@ -770,12 +771,12 @@ final class LoginModel {
         guard case .code = step, !isBusy, isCurrent(signInGeneration) else { return }
         guard let attempt, attempt.method == .email,
               case let .emailCode(handle, address) = attempt.phase else {
-            message = .status("Request a code first.")
+            message = .status(String(localized: .Enrollment.codeNotRequested))
             return
         }
         let digits = code.trimmingCharacters(in: .whitespaces)
         guard digits.count == 8, digits.allSatisfy(\.isNumber) else {
-            message = .status("The code is 8 digits.")
+            message = .status(String(localized: .Enrollment.codeLength))
             return
         }
         let generation = attempt.generation
@@ -871,7 +872,7 @@ final class LoginModel {
                 checkAttempt: { try self.checkAttempt(generation) })
             try checkAttempt(generation)
             preflightPackage = package.clipboardText
-            message = .status("Preflight proofs ready — verify externally, then enroll.")
+            message = .status(String(localized: .Enrollment.proofsReady))
         } catch let saved as SavedApprovalWaitFound {
             guard ownsAttempt(generation) else { return }
             resumeKeptWait(saved)
@@ -887,7 +888,7 @@ final class LoginModel {
         guard step != .waitingForApproval, !isBusy, !isEnrolling, committedEnrollment == nil, isCurrent(signInGeneration) else { return }
         guard let attempt, case .verified = attempt.phase else {
             resetSignIn()
-            message = .status("Session expired — request a new code.")
+            message = .status(String(localized: .Enrollment.sessionExpired))
             return
         }
         isBusy = true
@@ -1003,7 +1004,7 @@ final class LoginModel {
                 joining = nil
                 savedHandover = nil
                 resetAfterEnrollmentFailure()
-                message = .status("Couldn't read the request this phone sent. Sign in again.")
+                message = .status(String(localized: .Enrollment.requestUnreadable))
             }
         } catch let saved as SavedApprovalWaitFound {
             guard ownsAttempt(generation) else { return }
@@ -1327,7 +1328,7 @@ final class LoginModel {
         case .enrolled:
             step = .done
         case .enrolledNeedsSnapshotSync:
-            message = .status("Enrolled. Device registry sync pending.")
+            message = .status(String(localized: .Enrollment.enrolledSyncPending))
             step = .done
         }
     }

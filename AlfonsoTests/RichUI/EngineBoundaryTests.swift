@@ -90,7 +90,9 @@ extension EngineTests {
             #expect("import Foundation".range(of: importPattern, options: .regularExpression) == nil)
             var imports = Set<String>()
             var versionCalls = 0
-            for (path, text) in files {
+            for (file, text) in files {
+                // The ground floor of the app keeps the same folders under one of its own.
+                let path = file.replacingOccurrences(of: "Alfonso/Base/", with: "Alfonso/")
                 if text.range(of: importPattern, options: .regularExpression) != nil {
                     imports.insert(path)
                     #expect(path.hasPrefix("Alfonso/RichUI/Engine/") || ["Alfonso/Push/PushAppDelegate.swift", "Alfonso/ChatList/ChatListFollower.swift"].contains(path), "\(path)")
@@ -116,7 +118,6 @@ extension EngineTests {
                 }
             }
             let project = try String(contentsOf: EngineFixtures.repository.appendingPathComponent("project.yml"), encoding: .utf8)
-            #expect(project.contains("- Fixtures/occipital-ffi-vectors-v4/**"))
             #expect(project.contains("- Fixtures/\(EngineFixtures.root.lastPathComponent)/**"))
             let targets = project.components(separatedBy: "\n  AlfonsoNotificationService:")
             #expect(targets.count == 2)

@@ -4,7 +4,7 @@ final class CatalogListPage: MenuScrollPage {
     private let model: CatalogSessionModel
     private let logoStore: CatalogLogoStore
     private let onSelection: (CatalogSessionModel.Selection) -> Void
-    private let search = PaperSearchRow(prompt: "Search the catalog", style: .paper)
+    private let search = PaperSearchRow(prompt: String(localized: .Catalog.catSearch), style: .paper)
     private let filters = UIScrollView()
     private var filterContent: UIView?
     private var restoredScroll = false
@@ -32,7 +32,7 @@ final class CatalogListPage: MenuScrollPage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setBar("Catalog")
+        setBar(String(localized: .Catalog.menuCatalog))
         scroll.rowGap = 12
         scroll.keyboardDismissMode = .onDrag
         filters.showsHorizontalScrollIndicator = false
@@ -77,10 +77,10 @@ final class CatalogListPage: MenuScrollPage {
             } : nil))
         }
         if content.computerResultsStale {
-            boxes.append(layout.note("Showing earlier results from some computers."))
+            boxes.append(layout.note(String(localized: .Catalog.catComputerStale)))
         }
         if content.computerResultsPartial {
-            boxes.append(layout.note("Computer results are partial."))
+            boxes.append(layout.note(String(localized: .Catalog.catComputerPartial)))
         }
         if !pendingOnly.isEmpty {
             boxes.append(layout.group(pendingOnly.map { link in
@@ -95,7 +95,7 @@ final class CatalogListPage: MenuScrollPage {
                 packageRow($0, layout: layout, names: names, selected: selection == .package($0.id))
             }, ruleStart: 48))
         } else if pendingOnly.isEmpty && content.canShowEmpty {
-            boxes.append(notice(query.isEmpty ? "No packages to show." : "Nothing in the catalog matches “\(query)”.",
+            boxes.append(notice(query.isEmpty ? String(localized: .Catalog.catNoPackages) : String(localized: .Catalog.catNoMatch(query: query)),
                                 layout: layout, prominent: true))
         }
         if model.canOfferDirectory {
@@ -113,7 +113,7 @@ final class CatalogListPage: MenuScrollPage {
             let box = pill.card(.init(radius: pill.size.height / 2, fill: active ? PaperPalette.bubble : PaperPalette.card,
                                      border: .init(width: 1, color: PaperPalette.hairline), shadow: nil))
             let vertical = max(0, (44 - pill.size.height) / 2)
-            return box.inset(top: vertical, bottom: vertical).action(filter.title, value: active ? "Selected" : nil) { [weak self] in
+            return box.inset(top: vertical, bottom: vertical).action(filter.title, value: active ? String(localized: .Catalog.catSelected) : nil) { [weak self] in
                 guard let self else { return }
                 model.setFilter(filter)
             }
@@ -128,9 +128,9 @@ final class CatalogListPage: MenuScrollPage {
         return layout.box(filters, width: layout.width, height: strip.size.height).retainingView(for: "catalog-filters")
     }
 
-    static let autoUpdatesTitle = "Automatic package updates"
-    static let autoUpdatesScope = "Applies to all computers. Updates can install 24 hours after publication."
-    static let autoUpdatesAccess = "CortexKit updates can add access. Other publishers' updates need prior approval on that computer and can't add access."
+    static let autoUpdatesTitle = String(localized: .Catalog.catSwitchTitle)
+    static let autoUpdatesScope = String(localized: .Catalog.catSwitchScope)
+    static let autoUpdatesAccess = String(localized: .Catalog.catSwitchAccess)
 
     /// The shared switch between the search field and the filters. Its
     /// position always follows what the computers report: a tap sends a
@@ -205,7 +205,7 @@ final class CatalogListPage: MenuScrollPage {
         let parts = [row.id.kindLabel, row.listing?.memory?.role, row.useLine(names: names)]
             .compactMap { $0 } + metadata.map { "\($0.label) \($0.value)" }
         let detail = parts.joined(separator: " · ")
-        let update = row.installations.contains { $0.offeredVersion != nil } ? "Update available" : nil
+        let update = row.installations.contains { $0.offeredVersion != nil } ? String(localized: .Catalog.catUpdateAvailable) : nil
         let title = row.displayTitle
         let identifier = title == row.id.name ? nil : row.id.name
         let body = layout.row(leading: .catalogLogo(row.logoHash, symbol: row.id.symbol, size: 17, store: logoStore),
@@ -228,14 +228,14 @@ final class CatalogListPage: MenuScrollPage {
     private func directoryBoxes(_ layout: HiringLayout, query: String, selection: CatalogSessionModel.Selection?) -> [MenuBox] {
         let toggle = UISwitch()
         toggle.isOn = model.directoryEnabled
-        toggle.accessibilityLabel = "More: the open MCP directory"
+        let label = String(localized: .Catalog.catDirectorySwitch)
+        toggle.accessibilityLabel = label
         toggle.addAction(UIAction { [weak self, weak toggle] _ in
             guard let toggle else { return }
             self?.model.setDirectoryEnabled(toggle.isOn)
         }, for: .valueChanged)
         let toggleSize = toggle.intrinsicContentSize
         let control = layout.box(toggle, width: toggleSize.width, height: toggleSize.height)
-        let label = "More: the open MCP directory"
         let row: MenuBox
         if layout.category.isAccessibilityCategory {
             row = .column([layout.words(label, width: layout.inside, weight: .semibold), control], gap: 8)
@@ -247,30 +247,30 @@ final class CatalogListPage: MenuScrollPage {
         boxes.append(CatalogPageLayout.warning(CatalogDirectoryEntry.reviewWarning, layout: layout))
         switch model.directoryState {
         case .off: break
-        case .loading: boxes.append(layout.note("Reading the open directory…"))
+        case .loading: boxes.append(layout.note(String(localized: .Catalog.catDirectoryReading)))
         case .failed:
-            boxes.append(notice("Couldn't load the open directory.", layout: layout, prominent: false) { [weak self] in
+            boxes.append(notice(String(localized: .Catalog.catDirectoryFailed), layout: layout, prominent: false) { [weak self] in
                 self?.model.retryDirectory()
             })
         case .loaded(let entries):
             let rows = entries.enumerated().compactMap { index, entry -> MenuBox? in
-                let title = entry.name ?? "Open directory entry"
+                let title = entry.name ?? String(localized: .Catalog.catDirectoryEntry)
                 guard query.isEmpty || entry.name.map({ CatalogPublicSearch.matches($0, query: query) }) == true else { return nil }
                 let detail = ([entry.category].compactMap { $0 }
-                              + entry.facts.filter { $0.label != "Category" }.map { "\($0.label): \($0.value)" })
+                              + entry.factsBesideCategory.map { "\($0.label): \($0.value)" })
                     .joined(separator: " · ")
                 let row = layout.row(title, detail: detail, leading: .icon("puzzlepiece.extension", size: 17), trailing: layout.chevron())
                 return tappable(row, title: "\(title), \(detail)", selected: selection == .directory(index), target: .directory(index))
             }
-            boxes.append(layout.note("Open directory"))
-            if rows.isEmpty { boxes.append(layout.note("No directory entries to show.")) }
+            boxes.append(layout.note(String(localized: .Catalog.catDirectory)))
+            if rows.isEmpty { boxes.append(layout.note(String(localized: .Catalog.catDirectoryEmpty))) }
             else { boxes.append(layout.group(rows, ruleStart: 48)) }
         }
         return boxes
     }
 
     private func tappable(_ box: MenuBox, title: String, selected: Bool, target: CatalogSessionModel.Selection) -> MenuBox {
-        box.action(title, value: selected ? "Selected" : nil) { [weak self] in
+        box.action(title, value: selected ? String(localized: .Catalog.catSelected) : nil) { [weak self] in
             guard let self, model.select(target) else { return }
             view.endEditing(true)
             model.rememberScroll(scroll.contentOffset.y)
@@ -283,7 +283,7 @@ final class CatalogListPage: MenuScrollPage {
                                  width: layout.width, alignment: prominent ? .center : .natural)
         var boxes = [label]
         if let retry {
-            boxes.append(.capsule("Try again", font: PaperText.font(.subheadline, category: layout.category, weight: .semibold),
+            boxes.append(.capsule(String(localized: .Catalog.tryAgain), font: PaperText.font(.subheadline, category: layout.category, weight: .semibold),
                                   width: layout.width, perform: retry))
         }
         return .column(boxes, gap: 10, centered: prominent, width: layout.width).inset(top: prominent ? 24 : 0)

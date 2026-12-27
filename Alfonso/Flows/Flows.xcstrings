@@ -1,0 +1,2802 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "a_fonso_first": {
+      "comment": "For whom a flow runs, after the label “Reaches”. The computer doesn’t say which Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso"
+          }
+        }
+      }
+    },
+    "age_days_ago": {
+      "comment": "How long ago a flow ran last, at the end of “last run succeeded 30 min ago”. n: whole days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 day ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(n)lld days ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "age_h_ago": {
+      "comment": "How long ago a flow ran last, at the end of “last run succeeded 30 min ago”. hours: 1 to 23.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)lld h ago"
+          }
+        }
+      }
+    },
+    "age_just_now": {
+      "comment": "How long ago something happened: less than a minute. It stands after other words, so it begins small.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "just now"
+          }
+        }
+      }
+    },
+    "age_min_ago": {
+      "comment": "How long ago a flow ran last, at the end of “last run succeeded 30 min ago”. minutes: 1 to 59.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lld min ago"
+          }
+        }
+      }
+    },
+    "cat_used_fonsos": {
+      "comment": "Beside a group of flows that a persona brings: how many Fonsos have them. count: 1 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 Fonso"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld Fonsos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "flow_a_workspace": {
+      "comment": "For whom a flow runs, after the label “Reaches”. Also on the filter’s button. A workspace is a group of Fonsos; its name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A workspace"
+          }
+        }
+      }
+    },
+    "flow_action_pause": {
+      "comment": "Button on a flow’s page that stops it until somebody resumes it. A verb. A flow is a small automatic routine that wakes a Fonso, such as a reminder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "flow_action_pause_note": {
+      "comment": "Below the button Pause. A run is one time that the flow does its work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausing also stops a run that's under way."
+          }
+        }
+      }
+    },
+    "flow_action_pausing": {
+      "comment": "On the button while the computer hasn’t answered yet: the flow is being paused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausing…"
+          }
+        }
+      }
+    },
+    "flow_action_resume": {
+      "comment": "Button on a paused flow’s page that lets it run again. A verb.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume"
+          }
+        }
+      }
+    },
+    "flow_action_resume_note": {
+      "comment": "Below the button Resume. Resume is that button’s name. It: the flow, which doesn’t catch up on the times it missed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After Resume, it goes on from its next time."
+          }
+        }
+      }
+    },
+    "flow_action_resuming": {
+      "comment": "On the button while the computer hasn’t answered yet: the flow is being resumed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resuming…"
+          }
+        }
+      }
+    },
+    "flow_ago_days": {
+      "comment": "How long ago a flow ran or was installed, in short form. days: 1 or more; d stands for days.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(days)@d ago"
+          }
+        }
+      }
+    },
+    "flow_ago_hours": {
+      "comment": "How long ago a flow ran or was installed, in short form. hours: 1 to 23; h stands for hours.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)lldh ago"
+          }
+        }
+      }
+    },
+    "flow_ago_minutes": {
+      "comment": "How long ago a flow ran or was installed, in short form. minutes: 1 to 59; m stands for minutes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lldm ago"
+          }
+        }
+      }
+    },
+    "flow_asked_by": {
+      "comment": "Who asked for this version of a flow to be installed. name: a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asked by %(name)@"
+          }
+        }
+      }
+    },
+    "flow_asked_by__a_fonso": {
+      "comment": "Who asked for this version of a flow to be installed. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asked by a Fonso"
+          }
+        }
+      }
+    },
+    "flow_asked_by__you": {
+      "comment": "Who asked for this version of a flow to be installed. Use this form for the person using the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asked by you"
+          }
+        }
+      }
+    },
+    "flow_at_day": {
+      "comment": "A piece of a flow’s own name, such as “Remind Cedar at 09:00 tomorrow”. The computer writes what stands before it, in English. time: such as 09:00. day: such as 21 Dec.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ on %(day)@"
+          }
+        }
+      }
+    },
+    "flow_at_tomorrow": {
+      "comment": "A piece of a flow’s own name, such as “Remind Cedar at 09:00 tomorrow”. The computer writes what stands before it, in English. time: such as 09:00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ tomorrow"
+          }
+        }
+      }
+    },
+    "flow_at_yesterday": {
+      "comment": "A piece of a flow’s own name, such as “Remind Cedar at 09:00 tomorrow”. The computer writes what stands before it, in English. time: such as 09:00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ yesterday"
+          }
+        }
+      }
+    },
+    "flow_by_a_rule": {
+      "comment": "How a version of a flow was allowed, after a middle dot, so it begins small: “Asked by Cedar · by a rule”. Nobody was asked, and the rule has no name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "by a rule"
+          }
+        }
+      }
+    },
+    "flow_by_rule_named": {
+      "comment": "How a version of a flow was allowed, after a middle dot, so it begins small: “Asked by Cedar · by the rule own-agent-crons”. Nobody was asked. rule: a technical name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "by the rule %(rule)@"
+          }
+        }
+      }
+    },
+    "flow_came_from": {
+      "comment": "Label on a flow’s page before the text that says where the flow is from, such as “Made from Reminders by you”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Came from"
+          }
+        }
+      }
+    },
+    "flow_computer": {
+      "comment": "Label on a flow’s page before the name of the computer on which it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer"
+          }
+        }
+      }
+    },
+    "flow_daily": {
+      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily at %(time)@"
+          }
+        }
+      }
+    },
+    "flow_details_reading": {
+      "comment": "Beside a spinner in place of the list of runs, while the flow’s page is being read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the flow…"
+          }
+        }
+      }
+    },
+    "flow_details_unread": {
+      "comment": "In place of the list of runs, above the button Try again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flow's details could not be read."
+          }
+        }
+      }
+    },
+    "flow_due_day": {
+      "comment": "When a flow that runs only once does so, after the label “Fires”. time: such as 09:00, or 09:00 (Europe/Madrid) for another time zone. day: such as 21 Dec.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(day)@ at %(time)@"
+          }
+        }
+      }
+    },
+    "flow_due_today": {
+      "comment": "When a flow that runs only once does so, after the label “Fires”. time: such as 09:00, or 09:00 (Europe/Madrid) for another time zone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today at %(time)@"
+          }
+        }
+      }
+    },
+    "flow_due_tomorrow": {
+      "comment": "When a flow that runs only once does so, after the label “Fires”. time: such as 09:00, or 09:00 (Europe/Madrid) for another time zone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow at %(time)@"
+          }
+        }
+      }
+    },
+    "flow_every_day": {
+      "comment": "How often a flow runs, after the label “Runs on”. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every day"
+          }
+        }
+      }
+    },
+    "flow_every_days": {
+      "comment": "How often a flow runs, after the label “Runs on”. count: 2 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every %(count)@ days"
+          }
+        }
+      }
+    },
+    "flow_every_fonso": {
+      "comment": "For whom a flow runs, after the label “Reaches”. Also the choice in the filter that shows the flows of all Fonsos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Fonso"
+          }
+        }
+      }
+    },
+    "flow_every_hour": {
+      "comment": "How often a flow runs, after the label “Runs on”. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every hour"
+          }
+        }
+      }
+    },
+    "flow_every_hours": {
+      "comment": "How often a flow runs, after the label “Runs on”. count: 2 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every %(count)@ hours"
+          }
+        }
+      }
+    },
+    "flow_every_minute": {
+      "comment": "How often a flow runs, after the label “Runs on”. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every minute"
+          }
+        }
+      }
+    },
+    "flow_every_minutes": {
+      "comment": "How often a flow runs, after the label “Runs on”. count: 2 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every %(count)@ minutes"
+          }
+        }
+      }
+    },
+    "flow_every_second": {
+      "comment": "How often a flow runs, after the label “Runs on”. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every second"
+          }
+        }
+      }
+    },
+    "flow_every_seconds": {
+      "comment": "How often a flow runs, after the label “Runs on”. count: 2 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every %(count)@ seconds"
+          }
+        }
+      }
+    },
+    "flow_fires": {
+      "comment": "Label on a flow’s page before the one time at which it runs, such as “Tomorrow at 09:00”. A verb: the flow goes off, like an alarm.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fires"
+          }
+        }
+      }
+    },
+    "flow_from_persona": {
+      "comment": "Where a flow is from, after the label “Came from”. A persona is a role that a Fonso has, with its own flows and tools. title: its name, such as Software engineer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comes with the %(title)@ persona"
+          }
+        }
+      }
+    },
+    "flow_from_template": {
+      "comment": "Where a flow is from, after the label “Came from”. title: the template’s name, such as Reminders.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made from %(title)@"
+          }
+        }
+      }
+    },
+    "flow_from_template_by": {
+      "comment": "Where a flow is from, after the label “Came from”. title: the template’s name, such as Reminders. name: the Fonso that made it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made from %(title)@ by %(name)@"
+          }
+        }
+      }
+    },
+    "flow_from_template_you": {
+      "comment": "Where a flow is from, after the label “Came from”. title: the template’s name, such as Reminders. You: the person using the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made from %(title)@ by you"
+          }
+        }
+      }
+    },
+    "flow_group_failed": {
+      "comment": "Red badge on a group of flows of the same kind: how many of them failed at their last run. count: 1 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld failed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld failed"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "flow_head_changes": {
+      "comment": "Heading in capitals on a flow’s page, above the author’s text about what is new in this version.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WHAT CHANGED"
+          }
+        }
+      }
+    },
+    "flow_head_explanation": {
+      "comment": "Heading in capitals on a flow’s page, above the author’s text about what the flow does.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WHAT IT DOES"
+          }
+        }
+      }
+    },
+    "flow_head_installs": {
+      "comment": "Heading in capitals on a flow’s page, above the list of versions that were installed or asked for. A noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "INSTALLS"
+          }
+        }
+      }
+    },
+    "flow_head_runs": {
+      "comment": "Heading in capitals on a flow’s page, above the list of its last runs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RECENT RUNS"
+          }
+        }
+      }
+    },
+    "flow_hold": {
+      "comment": "In place of a flow’s state: the computer hasn’t yet made sure that this version is still good, and holds it back. No full stop. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for %(computer)@ to confirm this version"
+          }
+        }
+      }
+    },
+    "flow_hold__the_computer": {
+      "comment": "In place of a flow’s state: the computer hasn’t yet made sure that this version is still good, and holds it back. No full stop. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the computer to confirm this version"
+          }
+        }
+      }
+    },
+    "flow_hold_detail": {
+      "comment": "On the flow’s page: the computer hasn’t yet made sure that this version is still good, and holds it back. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for %(computer)@ to confirm this version. Nothing runs until then."
+          }
+        }
+      }
+    },
+    "flow_hold_detail__the_computer": {
+      "comment": "On the flow’s page: the computer hasn’t yet made sure that this version is still good, and holds it back. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the computer to confirm this version. Nothing runs until then."
+          }
+        }
+      }
+    },
+    "flow_hold_other": {
+      "comment": "In place of a flow’s state: it’s held back for a reason that the app doesn’t know.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not running for now"
+          }
+        }
+      }
+    },
+    "flow_hold_other_detail": {
+      "comment": "On the flow’s page: it’s held back for a reason that the app doesn’t know.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not running for now. Nothing runs until then."
+          }
+        }
+      }
+    },
+    "flow_hold_since": {
+      "comment": "After the sentences that say why a flow is held back. time: a day and time, such as 21 Dec 2026 at 18:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Held since %(time)@."
+          }
+        }
+      }
+    },
+    "flow_install_approved": {
+      "comment": "State of one version of a flow: it was allowed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approved"
+          }
+        }
+      }
+    },
+    "flow_install_declined": {
+      "comment": "State of one version of a flow: the person said no.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declined"
+          }
+        }
+      }
+    },
+    "flow_installed_approved": {
+      "comment": "Where a flow is from, after the label “Came from”. name: the Fonso that installed it; day: when the person allowed it, such as 21 Dec.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed by %(name)@, approved by you on %(day)@"
+          }
+        }
+      }
+    },
+    "flow_installed_by": {
+      "comment": "Where a flow is from, after the label “Came from”. name: the Fonso that installed it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed by %(name)@"
+          }
+        }
+      }
+    },
+    "flow_kept_by": {
+      "comment": "Why a flow has no button Uninstall: a part of CortexKit would install it again. module: that part’s name, such as Agent Coordination.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ puts this flow back if it's removed."
+          }
+        }
+      }
+    },
+    "flow_key_add": {
+      "comment": "Button beside a key that a flow still needs. A key is a secret with which the flow reaches a service. The three dots mean that a page follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add key…"
+          }
+        }
+      }
+    },
+    "flow_key_add_spoken": {
+      "comment": "VoiceOver label of the button “Add key…”. key: the service and, if it has one, the key’s own name, such as OpenAI · work. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add key for %(key)@ on %(computer)@"
+          }
+        }
+      }
+    },
+    "flow_key_changed": {
+      "comment": "After the page for adding a key closed by itself: the flow now needs something else.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This key request changed. Check the flow again."
+          }
+        }
+      }
+    },
+    "flow_key_needed": {
+      "comment": "Heading above the keys that a flow still needs. A key is a secret with which it reaches a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key needed"
+          }
+        }
+      }
+    },
+    "flow_key_on": {
+      "comment": "Small line below the name of a key that a flow still needs: on which computer it’s missing. It begins small. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on %(computer)@"
+          }
+        }
+      }
+    },
+    "flow_key_spoken": {
+      "comment": "What VoiceOver reads for a key that a flow still needs. key: the service and, if it has one, the key’s own name, such as OpenAI · work. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(key)@, on %(computer)@"
+          }
+        }
+      }
+    },
+    "flow_last_failed": {
+      "comment": "State of a flow, below its name. It didn’t manage its work the last time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last run failed"
+          }
+        }
+      }
+    },
+    "flow_manifest": {
+      "comment": "Heading that opens and closes the flow’s technical description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manifest"
+          }
+        }
+      }
+    },
+    "flow_moved": {
+      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This: the flow. name: the Fonso; computer: where it is now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This came along when %(name)@ moved to %(computer)@."
+          }
+        }
+      }
+    },
+    "flow_moved__its_fonso": {
+      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This: the flow. computer: a name, such as Studio. Use this form when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This came along when its Fonso moved to %(computer)@."
+          }
+        }
+      }
+    },
+    "flow_moved__its_fonso__this_computer": {
+      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This: the flow. Use this form when neither name is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This came along when its Fonso moved to this computer."
+          }
+        }
+      }
+    },
+    "flow_moved__this_computer": {
+      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This: the flow. name: the Fonso. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This came along when %(name)@ moved to this computer."
+          }
+        }
+      }
+    },
+    "flow_moved_ask": {
+      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. After the sentence that it doesn’t run there. It: the flow; name: the Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To have it run, ask %(name)@ to install a new version."
+          }
+        }
+      }
+    },
+    "flow_moved_ask__its_fonso": {
+      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. After the sentence that it doesn’t run there. It: the flow. Use this form when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To have it run, ask its Fonso to install a new version."
+          }
+        }
+      }
+    },
+    "flow_moved_stopped": {
+      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This and it: the flow. name: the Fonso; computer: where it is now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This came along when %(name)@ moved to %(computer)@, and it doesn't run there."
+          }
+        }
+      }
+    },
+    "flow_moved_stopped__its_fonso": {
+      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This and it: the flow. computer: a name, such as Studio. Use this form when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This came along when its Fonso moved to %(computer)@, and it doesn't run there."
+          }
+        }
+      }
+    },
+    "flow_moved_stopped__its_fonso__this_computer": {
+      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This and it: the flow. Use this form when neither name is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This came along when its Fonso moved to this computer, and it doesn't run there."
+          }
+        }
+      }
+    },
+    "flow_moved_stopped__this_computer": {
+      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This and it: the flow. name: the Fonso. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This came along when %(name)@ moved to this computer, and it doesn't run there."
+          }
+        }
+      }
+    },
+    "flow_no_runs": {
+      "comment": "Below the heading “RECENT RUNS”: the flow hasn’t run yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No runs yet."
+          }
+        }
+      }
+    },
+    "flow_nobody": {
+      "comment": "For whom a flow runs, after the label “Reaches”. The flow names no one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No set audience"
+          }
+        }
+      }
+    },
+    "flow_not_installed_key": {
+      "comment": "In place of a flow’s state: it was never taken. A key is a secret with which the flow reaches a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not installed. Access to a required key ended or was refused."
+          }
+        }
+      }
+    },
+    "flow_not_installed_late": {
+      "comment": "In place of a flow’s state: it was never taken. Nobody allowed the key that it needs in time. A key is a secret with which the flow reaches a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not installed. The time to get key access ran out."
+          }
+        }
+      }
+    },
+    "flow_not_installed_plain": {
+      "comment": "In place of a flow’s state: it was never taken. The reason isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not installed."
+          }
+        }
+      }
+    },
+    "flow_not_installed_state": {
+      "comment": "State of one version of a flow: it was never taken, because a key that it needs wasn’t allowed. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not installed"
+          }
+        }
+      }
+    },
+    "flow_note_closed": {
+      "comment": "Below a list of flows, or in its place: the computer doesn’t offer them to phones. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't share its flows with this phone."
+          }
+        }
+      }
+    },
+    "flow_note_closed__the_computer": {
+      "comment": "Below a list of flows, or in its place: the computer doesn’t offer them to phones. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't share its flows with this phone."
+          }
+        }
+      }
+    },
+    "flow_note_closed_all": {
+      "comment": "In place of the list: none of the several computers offers its flows to phones.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These computers don't share their flows with this phone."
+          }
+        }
+      }
+    },
+    "flow_note_no_answer": {
+      "comment": "Below a list of several computers’ flows: this one’s are missing or old. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't answer. Its flows aren't in this list."
+          }
+        }
+      }
+    },
+    "flow_note_no_templates": {
+      "comment": "Below the list of templates: this computer is too old to have them, or doesn’t offer them to phones. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Templates aren't available on %(computer)@."
+          }
+        }
+      }
+    },
+    "flow_note_old": {
+      "comment": "Below a list of several computers’ flows: this one’s are missing or old. computer: a name, such as Studio. time: when they were read, such as 18:05, or 21 Dec, 18:05 for another day.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't answer. Its flows are from %(time)@."
+          }
+        }
+      }
+    },
+    "flow_on_card": {
+      "comment": "How a version of a flow was allowed, after a middle dot, so it begins small: “Asked by Cedar · on an approval card”. The person was asked on a card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on an approval card"
+          }
+        }
+      }
+    },
+    "flow_on_feedback": {
+      "comment": "When a flow runs, after the label “Runs on”: whenever this happens. A pull request is a proposed change to code on GitHub.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pull request gets feedback"
+          }
+        }
+      }
+    },
+    "flow_on_proposal": {
+      "comment": "When a flow runs, after the label “Runs on”: whenever this happens. Magic Context is a product’s name; it proposes changes to a project’s documents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New proposal from Magic Context"
+          }
+        }
+      }
+    },
+    "flow_on_review": {
+      "comment": "When a flow runs, after the label “Runs on”: whenever this happens. Magic Context is a product’s name; it asks to look through what it remembers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When Magic Context’s memory review has items"
+          }
+        }
+      }
+    },
+    "flow_open_settings": {
+      "comment": "Link on the page of a flow that comes with a persona: opens the page where the Fonso’s flows are switched on and off. name: the Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open %(name)@’s flow settings"
+          }
+        }
+      }
+    },
+    "flow_or": {
+      "comment": "Joins the last two names of a list of personas. first: a name, or several with commas between them; second: the last name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(first)@ or %(second)@"
+          }
+        }
+      }
+    },
+    "flow_paused": {
+      "comment": "State of a flow, below its name. It doesn’t run until somebody resumes it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        }
+      }
+    },
+    "flow_paused_by": {
+      "comment": "State of a flow, below its name. name: the Fonso that paused it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused by %(name)@"
+          }
+        }
+      }
+    },
+    "flow_persona": {
+      "comment": "Badge on a flow or group of flows that a persona brings. A persona is a role that a Fonso has, with its own flows and tools. title: its name, such as Software engineer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ persona"
+          }
+        }
+      }
+    },
+    "flow_ran": {
+      "comment": "Part of the line below a flow’s name, after a middle dot, so it begins small: how its last run went. outcome: succeeded, failed, cancelled, needs reconciling or waiting to run; age: such as 30 min ago.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "last run %(outcome)@ %(age)@"
+          }
+        }
+      }
+    },
+    "flow_ran_cancelled": {
+      "comment": "Stands for the outcome in “last run succeeded 30 min ago”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cancelled"
+          }
+        }
+      }
+    },
+    "flow_ran_failed": {
+      "comment": "Stands for the outcome in “last run succeeded 30 min ago”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "failed"
+          }
+        }
+      }
+    },
+    "flow_ran_pending": {
+      "comment": "Stands for the outcome in “last run succeeded 30 min ago”. The run hasn’t started.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting to run"
+          }
+        }
+      }
+    },
+    "flow_ran_reconcile": {
+      "comment": "Stands for the outcome in “last run succeeded 30 min ago”. Nobody knows how the run went, so somebody has to look.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "needs reconciling"
+          }
+        }
+      }
+    },
+    "flow_ran_succeeded": {
+      "comment": "Stands for the outcome in “last run succeeded 30 min ago”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "succeeded"
+          }
+        }
+      }
+    },
+    "flow_reaches": {
+      "comment": "Label on a flow’s page before those for whom the flow runs, such as a Fonso or “Every Fonso”. A verb: the flow reaches them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reaches"
+          }
+        }
+      }
+    },
+    "flow_reaches_who": {
+      "comment": "Part of the line below a flow’s name, after a middle dot: for whom it runs. name: a Fonso or a workspace.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reaches %(name)@"
+          }
+        }
+      }
+    },
+    "flow_reaches_who__a_fonso": {
+      "comment": "Part of the line below a flow’s name, after a middle dot: for whom it runs. Use this form for a Fonso that the computer doesn’t name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reaches A Fonso"
+          }
+        }
+      }
+    },
+    "flow_reaches_who__a_workspace": {
+      "comment": "Part of the line below a flow’s name, after a middle dot: for whom it runs. Use this form for a workspace whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reaches A workspace"
+          }
+        }
+      }
+    },
+    "flow_reaches_who__every_fonso": {
+      "comment": "Part of the line below a flow’s name, after a middle dot: for whom it runs. Use this form for all Fonsos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reaches Every Fonso"
+          }
+        }
+      }
+    },
+    "flow_reaches_who__nobody": {
+      "comment": "Part of the line below a flow’s name, after a middle dot: for whom it runs. Use this form for nobody, because the flow names no one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reaches No set audience"
+          }
+        }
+      }
+    },
+    "flow_reconcile": {
+      "comment": "State of a flow, below its name. Nobody knows how a run went, so somebody has to look.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs reconciling"
+          }
+        }
+      }
+    },
+    "flow_refused_other": {
+      "comment": "Below a flow’s buttons: the computer said no and gave no reason. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ refused the request."
+          }
+        }
+      }
+    },
+    "flow_refused_other__the_computer": {
+      "comment": "Below a flow’s buttons: the computer said no and gave no reason. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused the request."
+          }
+        }
+      }
+    },
+    "flow_refused_owner": {
+      "comment": "Below the button Uninstall after the computer said no. Theirs: the owner’s. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ lets only its owner manage flows, and didn't accept this request as theirs."
+          }
+        }
+      }
+    },
+    "flow_refused_owner__the_computer": {
+      "comment": "Below the button Uninstall after the computer said no. Theirs: the owner’s. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer lets only its owner manage flows, and didn't accept this request as theirs."
+          }
+        }
+      }
+    },
+    "flow_refused_params": {
+      "comment": "Below the button Uninstall after the computer said no. Alfonso is the app’s name. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't accept the request. This version of Alfonso may not match the computer's version."
+          }
+        }
+      }
+    },
+    "flow_refused_params__the_computer": {
+      "comment": "Below the button Uninstall after the computer said no. Alfonso is the app’s name. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer didn't accept the request. This version of Alfonso may not match the computer's version."
+          }
+        }
+      }
+    },
+    "flow_refused_unconfirmed": {
+      "comment": "Below the button Uninstall after the computer said no.  computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ couldn't confirm this request came from your paired phone, so it refused it."
+          }
+        }
+      }
+    },
+    "flow_refused_unconfirmed__the_computer": {
+      "comment": "Below the button Uninstall after the computer said no.  computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't confirm this request came from your paired phone, so it refused it."
+          }
+        }
+      }
+    },
+    "flow_removed": {
+      "comment": "State of a flow, below its name. It was uninstalled.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed"
+          }
+        }
+      }
+    },
+    "flow_rows_unread": {
+      "comment": "Below a list of flows: how many are missing because this version of the app can’t read them. count: 1 or more flows. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld on %(computer)@ can't be read."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld on %(computer)@ can't be read."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "flow_run_cancelled": {
+      "comment": "Outcome of one run of a flow. Somebody stopped it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled"
+          }
+        }
+      }
+    },
+    "flow_run_failed": {
+      "comment": "Outcome of one run of a flow. It didn’t manage its work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        }
+      }
+    },
+    "flow_run_none": {
+      "comment": "In place of a flow’s last run in a list: it hasn’t run yet. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No runs yet"
+          }
+        }
+      }
+    },
+    "flow_run_pending": {
+      "comment": "Outcome of one run of a flow. It hasn’t started yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting to run"
+          }
+        }
+      }
+    },
+    "flow_run_reconcile": {
+      "comment": "Outcome of one run of a flow. Nobody knows how a run went, so somebody has to look.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs reconciling"
+          }
+        }
+      }
+    },
+    "flow_run_running": {
+      "comment": "In place of a run’s outcome: it’s doing its work at this moment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
+          }
+        }
+      }
+    },
+    "flow_run_succeeded": {
+      "comment": "Outcome of one run of a flow. It did its work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Succeeded"
+          }
+        }
+      }
+    },
+    "flow_running": {
+      "comment": "State of a flow, below its name. It’s switched on and does its work when it’s due.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
+          }
+        }
+      }
+    },
+    "flow_runs_on": {
+      "comment": "Label on a flow’s page before what makes it run, such as “Every 6 hours” or “A pull request gets feedback”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runs on"
+          }
+        }
+      }
+    },
+    "flow_state_disabled": {
+      "comment": "State of a flow, below its name. It doesn’t run until somebody resumes it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disabled"
+          }
+        }
+      }
+    },
+    "flow_state_enabled": {
+      "comment": "State of a flow, below its name. It’s switched on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enabled"
+          }
+        }
+      }
+    },
+    "flow_state_not_running": {
+      "comment": "State of a flow, below its name. It came along with its Fonso from another computer and doesn’t run here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not running"
+          }
+        }
+      }
+    },
+    "flow_stops": {
+      "comment": "Label on a flow’s page before what ends the flow, such as “After the first match”. A verb: the flow stops.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stops"
+          }
+        }
+      }
+    },
+    "flow_stops_match": {
+      "comment": "After the label “Stops”: the flow ends as soon as what it waits for has happened once.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After the first match"
+          }
+        }
+      }
+    },
+    "flow_switch_gone": {
+      "comment": "Below the button Pause or Resume after the computer said no. It: the flow. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ no longer has it."
+          }
+        }
+      }
+    },
+    "flow_switch_gone__the_computer": {
+      "comment": "Below the button Pause or Resume after the computer said no. It: the flow. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer no longer has it."
+          }
+        }
+      }
+    },
+    "flow_switch_not_sent": {
+      "comment": "Below the button Pause or Resume: the request never left the phone. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach %(computer)@. Nothing was changed."
+          }
+        }
+      }
+    },
+    "flow_switch_not_sent__the_computer": {
+      "comment": "Below the button Pause or Resume: the request never left the phone. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach the computer. Nothing was changed."
+          }
+        }
+      }
+    },
+    "flow_switch_persona_off": {
+      "comment": "Below the button Pause or Resume after the computer said no. It: the flow, which comes with a persona, a role that Fonsos have. There: in the persona’s settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's switched off for all Fonsos with this persona. Switch it on there first."
+          }
+        }
+      }
+    },
+    "flow_switch_removed": {
+      "comment": "Below the button Pause or Resume after the computer said no. It: the flow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was uninstalled, so it can't be turned back on."
+          }
+        }
+      }
+    },
+    "flow_switch_retired": {
+      "comment": "Below the button Pause or Resume after the computer said no. It: the flow. A retired Fonso has stopped working for good.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its Fonso has retired, so it can't run again."
+          }
+        }
+      }
+    },
+    "flow_switch_unsure": {
+      "comment": "Below the button Pause or Resume: the request was sent, but no answer came.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't tell whether that worked. Try again."
+          }
+        }
+      }
+    },
+    "flow_template": {
+      "comment": "Badge on a group of flows that were made from the same template.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Template"
+          }
+        }
+      }
+    },
+    "flow_template_asks": {
+      "comment": "Label before the things that a Fonso has to fill in when it makes a flow from this template, such as a time. It: the template.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What it asks for"
+          }
+        }
+      }
+    },
+    "flow_template_copies": {
+      "comment": "Heading in capitals above the flows that were made from this template. It: the template. count: how many there are.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MADE FROM IT · %(count)@"
+          }
+        }
+      }
+    },
+    "flow_template_made": {
+      "comment": "Beside a template: how many flows have been made from it. count: 1 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld made"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld made"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "flow_template_makers": {
+      "comment": "Label before the Fonsos that may make a flow from this template. One: such a flow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who may make one"
+          }
+        }
+      }
+    },
+    "flow_template_none_made": {
+      "comment": "Beside a template: no flow has been made from it yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None made"
+          }
+        }
+      }
+    },
+    "flow_template_show": {
+      "comment": "Button below a template that opens the list of all flows made from it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show its flows"
+          }
+        }
+      }
+    },
+    "flow_this_fonso": {
+      "comment": "For whom a flow runs, after the label “Reaches”. It’s the Fonso whose page this is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso"
+          }
+        }
+      }
+    },
+    "flow_turned_off_for": {
+      "comment": "State of a flow, below its name. The flow comes with a persona and doesn’t run for this Fonso. name: the Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turned off for %(name)@"
+          }
+        }
+      }
+    },
+    "flow_uninstall": {
+      "comment": "Button on a flow’s page that removes it for good, and the button that confirms it. A verb.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uninstall"
+          }
+        }
+      }
+    },
+    "flow_uninstall_ask": {
+      "comment": "Title of the question before a flow is removed. title: the flow’s name, such as Morning briefing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uninstall “%(title)@”?"
+          }
+        }
+      }
+    },
+    "flow_uninstall_busy": {
+      "comment": "Below the button Uninstall: only one flow can be removed at a time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another flow is still being uninstalled. Try again once it finishes."
+          }
+        }
+      }
+    },
+    "flow_uninstall_gone": {
+      "comment": "Below the button Uninstall after the computer said no.  computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ no longer has this flow."
+          }
+        }
+      }
+    },
+    "flow_uninstall_gone__the_computer": {
+      "comment": "Below the button Uninstall after the computer said no.  computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer no longer has this flow."
+          }
+        }
+      }
+    },
+    "flow_uninstall_managed": {
+      "comment": "Below the button Uninstall after the computer said no. Agent Coordination is a part of CortexKit; a persona is a role that a Fonso has. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent Coordination manages this flow as part of a Fonso's persona or a package, so it can't be uninstalled here. Change that configuration on %(computer)@ instead."
+          }
+        }
+      }
+    },
+    "flow_uninstall_managed__the_computer": {
+      "comment": "Below the button Uninstall after the computer said no. Agent Coordination is a part of CortexKit; a persona is a role that a Fonso has. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent Coordination manages this flow as part of a Fonso's persona or a package, so it can't be uninstalled here. Change that configuration on the computer instead."
+          }
+        }
+      }
+    },
+    "flow_uninstall_not_sent": {
+      "comment": "Below the button Uninstall: the request never left the phone. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach %(computer)@. Nothing was uninstalled."
+          }
+        }
+      }
+    },
+    "flow_uninstall_not_sent__the_computer": {
+      "comment": "Below the button Uninstall: the request never left the phone. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach the computer. Nothing was uninstalled."
+          }
+        }
+      }
+    },
+    "flow_uninstall_removed": {
+      "comment": "Below the button Uninstall after the computer said no. ",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This flow was uninstalled, so it can't be turned back on."
+          }
+        }
+      }
+    },
+    "flow_uninstall_stops": {
+      "comment": "In the question before a flow is removed. Its: the flow’s. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It stops running on %(computer)@. Its history stays."
+          }
+        }
+      }
+    },
+    "flow_uninstall_stops__the_computer": {
+      "comment": "In the question before a flow is removed. Its: the flow’s. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It stops running on the computer. Its history stays."
+          }
+        }
+      }
+    },
+    "flow_uninstall_stops_every": {
+      "comment": "In the question before a flow is removed. Its: the flow’s. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It stops for every Fonso on %(computer)@. Its history stays."
+          }
+        }
+      }
+    },
+    "flow_uninstall_stops_every__unnamed_computer": {
+      "comment": "In the question before a flow is removed. Its: the flow’s. Unnamed computer stands for a computer whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It stops for every Fonso on Unnamed computer. Its history stays."
+          }
+        }
+      }
+    },
+    "flow_uninstall_unsure": {
+      "comment": "Below the button Uninstall: the request was sent, but no answer came. Uninstall is the button’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reply was lost, so the flow may already be uninstalled. Tap Uninstall again to find out: repeating it is safe."
+          }
+        }
+      }
+    },
+    "flow_uninstalled": {
+      "comment": "On a flow’s page after it was removed. Its: the flow’s. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uninstalled. The flow won't run again, and %(computer)@ keeps its history."
+          }
+        }
+      }
+    },
+    "flow_uninstalled__the_computer": {
+      "comment": "On a flow’s page after it was removed. Its: the flow’s. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uninstalled. The flow won't run again, and the computer keeps its history."
+          }
+        }
+      }
+    },
+    "flow_uninstalled_before": {
+      "comment": "On a flow’s page after pressing Uninstall: somebody had already removed it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This flow was already uninstalled."
+          }
+        }
+      }
+    },
+    "flow_uninstalling": {
+      "comment": "On the button while the computer hasn’t answered yet: the flow is being removed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uninstalling…"
+          }
+        }
+      }
+    },
+    "flow_update_label": {
+      "comment": "Label before the line that says how a new version is getting on, when no version runs yet. A noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update"
+          }
+        }
+      }
+    },
+    "flow_update_needs_key": {
+      "comment": "Below a flow whose new version doesn’t run yet. version: a number. The vault is where the computer keeps secrets; the person has to choose one there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %(version)@ needs a key from the vault."
+          }
+        }
+      }
+    },
+    "flow_update_not_asked": {
+      "comment": "Below a flow whose new version doesn’t run yet. version: a number. The person was never asked, because that failed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %(version)@ couldn’t request approval."
+          }
+        }
+      }
+    },
+    "flow_update_not_installed": {
+      "comment": "Below a flow: its new version wasn’t taken, so the old one goes on. The reason isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update not installed."
+          }
+        }
+      }
+    },
+    "flow_update_not_installed_key": {
+      "comment": "Below a flow: its new version wasn’t taken, so the old one goes on. A key is a secret with which the flow reaches a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update not installed. Access to a required key ended or was refused."
+          }
+        }
+      }
+    },
+    "flow_update_not_installed_late": {
+      "comment": "Below a flow: its new version wasn’t taken, so the old one goes on. Nobody allowed the key that it needs in time. A key is a secret with which the flow reaches a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update not installed. The time to get key access ran out."
+          }
+        }
+      }
+    },
+    "flow_update_waits_approval": {
+      "comment": "Below a flow whose new version doesn’t run yet. version: a number. The person hasn’t allowed it yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %(version)@ is waiting for approval."
+          }
+        }
+      }
+    },
+    "flow_update_waits_key": {
+      "comment": "Below a flow whose new version doesn’t run yet. version: a number. Access to a key that it needs hasn’t been allowed yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %(version)@ is waiting for key access."
+          }
+        }
+      }
+    },
+    "flow_version": {
+      "comment": "Number of a flow’s version, such as Version 3.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %(version)@"
+          }
+        }
+      }
+    },
+    "flow_version_label": {
+      "comment": "Label before the number of a flow’s or template’s version.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "flow_version_now": {
+      "comment": "Label before the number of the version that runs now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current version"
+          }
+        }
+      }
+    },
+    "flow_waiting": {
+      "comment": "State of a flow, below its name. It runs once, and its time hasn’t come yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting"
+          }
+        }
+      }
+    },
+    "flow_waits_approval": {
+      "comment": "State of a flow, below its name. The person hasn’t allowed it yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for approval"
+          }
+        }
+      }
+    },
+    "flow_waits_key": {
+      "comment": "State of a flow, below its name. Access to a key that it needs hasn’t been allowed yet. A key is a secret with which the flow reaches a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for key access"
+          }
+        }
+      }
+    },
+    "flow_weekdays": {
+      "comment": "How often a flow runs, after the label “Runs on”. Weekdays are Monday to Friday. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdays at %(time)@"
+          }
+        }
+      }
+    },
+    "flow_weekly_friday": {
+      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Friday at %(time)@"
+          }
+        }
+      }
+    },
+    "flow_weekly_monday": {
+      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Monday at %(time)@"
+          }
+        }
+      }
+    },
+    "flow_weekly_saturday": {
+      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Saturday at %(time)@"
+          }
+        }
+      }
+    },
+    "flow_weekly_sunday": {
+      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Sunday at %(time)@"
+          }
+        }
+      }
+    },
+    "flow_weekly_thursday": {
+      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Thursday at %(time)@"
+          }
+        }
+      }
+    },
+    "flow_weekly_tuesday": {
+      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Tuesday at %(time)@"
+          }
+        }
+      }
+    },
+    "flow_weekly_wednesday": {
+      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Wednesday at %(time)@"
+          }
+        }
+      }
+    },
+    "flow_word_unknown": {
+      "comment": "In place of a flow’s state, audience or outcome, when the computer sent an empty word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        }
+      }
+    },
+    "flows_all": {
+      "comment": "On the button that filters the list, when nothing is filtered.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All flows"
+          }
+        }
+      }
+    },
+    "flows_failed_of": {
+      "comment": "Below the name of a group of flows, when only the failed ones are listed. count: how many failed; all: how many the group has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ of %(all)@ failed"
+          }
+        }
+      }
+    },
+    "flows_filter_all": {
+      "comment": "Choice in the menu that filters the list of flows, and on its button: every flow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "flows_filter_failed": {
+      "comment": "Choice in the menu that filters the list of flows, and on its button: flows whose last run failed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        }
+      }
+    },
+    "flows_filter_paused": {
+      "comment": "Choice in the menu that filters the list of flows, and on its button: flows that somebody paused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        }
+      }
+    },
+    "flows_filter_running": {
+      "comment": "Choice in the menu that filters the list of flows, and on its button: flows that are switched on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
+          }
+        }
+      }
+    },
+    "flows_filter_spoken": {
+      "comment": "VoiceOver label of the button that chooses which flows the list shows. filter: what is chosen, such as All flows or Paused · Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter: %(filter)@"
+          }
+        }
+      }
+    },
+    "flows_no_match": {
+      "comment": "In place of the list when a search finds nothing. query: what the person typed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No flows match “%(query)@”"
+          }
+        }
+      }
+    },
+    "flows_no_template_match": {
+      "comment": "In place of the list of templates when a search finds nothing. query: what the person typed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No templates match “%(query)@”"
+          }
+        }
+      }
+    },
+    "flows_no_templates": {
+      "comment": "In place of the list of templates when there are none. Fonsos make flows from templates.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No templates."
+          }
+        }
+      }
+    },
+    "flows_none": {
+      "comment": "In place of the list when there are no flows. A flow is a small automatic routine that wakes a Fonso, such as a reminder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No flows are installed."
+          }
+        }
+      }
+    },
+    "flows_none_here": {
+      "comment": "On a page that has nothing to list, such as the one with uninstalled flows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No flows."
+          }
+        }
+      }
+    },
+    "flows_none_reach": {
+      "comment": "In place of the list when it’s filtered by a Fonso. Reach: run for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No flows reach this Fonso."
+          }
+        }
+      }
+    },
+    "flows_none_reach_workspace": {
+      "comment": "In place of the list when it’s filtered by a workspace, which is a group of Fonsos. Reach: run for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No flows reach this workspace."
+          }
+        }
+      }
+    },
+    "flows_reading": {
+      "comment": "Below a spinner while the list is read for the first time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading flows…"
+          }
+        }
+      }
+    },
+    "flows_removed": {
+      "comment": "Last row of the list, which opens the page with uninstalled flows. total: how many there are.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed · %(total)@"
+          }
+        }
+      }
+    },
+    "flows_removed_shown": {
+      "comment": "Below the uninstalled flows of a computer while older ones aren’t loaded yet. count: how many are shown; total: how many there are.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing the newest %(count)@ of %(total)@."
+          }
+        }
+      }
+    },
+    "flows_removed_title": {
+      "comment": "Title of the page with the flows that were uninstalled.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed"
+          }
+        }
+      }
+    },
+    "flows_search_prompt": {
+      "comment": "Placeholder in the search field above the flows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search flows"
+          }
+        }
+      }
+    },
+    "flows_search_templates_prompt": {
+      "comment": "Placeholder in the search field above the templates, from which Fonsos make flows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search templates"
+          }
+        }
+      }
+    },
+    "flows_tab_flows": {
+      "comment": "First tab of the Flows page: the flows that exist. A flow is a small automatic routine that wakes a Fonso, such as a reminder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flows"
+          }
+        }
+      }
+    },
+    "flows_tab_templates": {
+      "comment": "Second tab of the Flows page: patterns from which Fonsos make flows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Templates"
+          }
+        }
+      }
+    },
+    "flows_unread": {
+      "comment": "In place of the list, above the button Try again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flows could not be read."
+          }
+        }
+      }
+    },
+    "makeup_flows_incomplete": {
+      "comment": "Below the list of one Fonso’s flows. A workspace is a group of Fonsos. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ couldn't tell which workspace this Fonso is in, so flows that reach it only through a workspace are missing."
+          }
+        }
+      }
+    },
+    "makeup_flows_incomplete__the_computer": {
+      "comment": "Below the list of one Fonso’s flows. A workspace is a group of Fonsos. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't tell which workspace this Fonso is in, so flows that reach it only through a workspace are missing."
+          }
+        }
+      }
+    },
+    "template_every_fonso": {
+      "comment": "After the label “Who may make one”: who may make a flow from this template. One: such a flow. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Fonso may make one"
+          }
+        }
+      }
+    },
+    "template_no_fonso": {
+      "comment": "After the label “Who may make one”: who may make a flow from this template. One: such a flow. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonso may make one"
+          }
+        }
+      }
+    },
+    "template_persona": {
+      "comment": "After the label “Who may make one”: who may make a flow from this template. One: such a flow. A persona is a role that a Fonso has, with its own flows and tools. persona: its name, or a list such as Software engineer, Writer or Reviewer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Fonso with the %(persona)@ persona may make one"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button that repeats what just failed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "verify_close": {
+      "comment": "VoiceOver label of the cross that closes a flow’s page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

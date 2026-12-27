@@ -82,7 +82,7 @@ struct ConnectionToolWireTests {
 
     @Test func everyRecordedApprovalIsBuiltAndItsAnswerRead() throws {
         let exchanges = try Self.recorded(.connectionsToolsApprove)
-        #expect(exchanges.count == 8)
+        #expect(exchanges.count == 9)
         var refusals: [String: String] = [:]
         for exchange in exchanges {
             let id = try #require(exchange.params["connection_id"] as? String)

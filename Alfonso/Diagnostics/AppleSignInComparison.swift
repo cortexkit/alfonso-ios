@@ -3,18 +3,18 @@ import UIKit
 /// Compares an ordinary Apple sign-in with the account already pinned on this phone.
 @MainActor
 final class AppleSignInComparison {
-    static let actionTitle = "Check Apple sign-in with CortexKit…"
-    static let confirmationTitle = "Check Apple sign-in?"
-    static let confirmationMessage = "CortexKit will count a sign-in. It may update your email or create an account if it doesn’t recognize your Apple account. This phone will stay signed in as it is."
+    static let actionTitle = String(localized: .Diagnostics.appleCheckAction)
+    static let confirmationTitle = String(localized: .Diagnostics.appleCheckQuestion)
+    static let confirmationMessage = String(localized: .Diagnostics.appleCheckText)
 
     enum State: Equatable {
         case idle, confirming, checking, matched, different, failed
 
         var line: String? {
             switch self {
-            case .matched: "Apple sign-in matched this phone’s account."
-            case .different: "Apple sign-in returned a different account."
-            case .failed: "Couldn’t verify Apple sign-in."
+            case .matched: String(localized: .Diagnostics.appleCheckMatched)
+            case .different: String(localized: .Diagnostics.appleCheckDifferent)
+            case .failed: String(localized: .Diagnostics.appleCheckFailed)
             case .idle, .confirming, .checking: nil
             }
         }

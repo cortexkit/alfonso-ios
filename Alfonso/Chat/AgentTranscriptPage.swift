@@ -621,6 +621,8 @@ struct TranscriptLastRun: Codable, Equatable, Hashable, Sendable {
         struct Person: Codable, Equatable, Hashable, Sendable {
             var action: String? = nil
             var on: String? = nil
+            /// Why it's needed, for example `key_refused` beside `sign_in`: then it takes a new key, and no sign-in helps.
+            var cause: String? = nil
         }
 
         struct Message: Codable, Equatable, Hashable, Sendable {
@@ -790,6 +792,7 @@ struct TranscriptLastRun: Codable, Equatable, Hashable, Sendable {
                 if let problem = ModelListProblem(cause: error?.cause) {
                     return problem.stoppedReply(computerName: computerName)
                 }
+            case SpendingChanged.runnerCode where error?.cause == SpendingChanged.cause: return SpendingChanged.stoppedReply
             case "account_selection_final": return "No answer: none of the Fonso's accounts can take this turn."
             // Something was reached whose certificate didn't hold, so nothing was sent.
             case "tls_untrusted":
@@ -818,6 +821,8 @@ struct TranscriptLastRun: Codable, Equatable, Hashable, Sendable {
             }
             switch error?.class {
             case "transient": return "A temporary error stopped the reply."
+            case "auth_required" where error?.cause == "key_refused":
+                return "No answer: the model's provider refused the key on \(computerName ?? "the Fonso's computer")."
             case "auth_required": return "The model's provider needs you to sign in again."
             case "provider_unavailable":
                 guard let reset = error?.resetsAtMs.map({ Date(timeIntervalSince1970: Double($0) / 1000) }),
@@ -863,8 +868,8 @@ struct TranscriptLastRun: Codable, Equatable, Hashable, Sendable {
         return " It gives up at \(SendProblem.accountTime(deadline, now: now, calendar: calendar, locale: locale))."
     }
 
-    private func waitingText(
-        _ awaits: Awaits, now: Date, calendar: Calendar, locale: Locale, computerName: String?
+    func waitingText(
+        _ awaits: Awaits, now: Date, calendar: Calendar = .current, locale: Locale = .current, computerName: String?
     ) -> String? {
         let time = awaits.nextMs.flatMap { milliseconds -> String? in
             let date = Date(timeIntervalSince1970: Double(milliseconds) / 1000)
@@ -873,6 +878,8 @@ struct TranscriptLastRun: Codable, Equatable, Hashable, Sendable {
         }
         if awaits.party == "person" {
             switch awaits.person?.action {
+            case "sign_in" where awaits.person?.cause == "key_refused":
+                return "Waiting for a new key: the model's provider refused the one on \(computerName ?? "the Fonso's computer")."
             case "sign_in":
                 let on = awaits.person?.on?.trimmingCharacters(in: .whitespacesAndNewlines)
                 let provider = on.flatMap { $0.isEmpty ? nil : "“\($0)”" } ?? "the model's provider"

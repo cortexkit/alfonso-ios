@@ -92,3 +92,22 @@ struct UsageCacheStepsRequest: Equatable, Sendable {
         return params
     }
 }
+
+/// A page of joined context steps. `before` comes from a context page's `next`,
+/// never from a history step or from the live feed.
+struct UsageStepsContextRequest: Equatable, Sendable {
+    static let newestLimit = 200
+    static let earlierLimit = 500
+
+    let harness: String
+    let session: String
+    let limit: Int?
+    var before: String? = nil
+
+    var params: [String: any Sendable] {
+        var params: [String: any Sendable] = ["harness": harness, "session": session]
+        if let limit { params["limit"] = limit }
+        if let before { params["before"] = before }
+        return params
+    }
+}

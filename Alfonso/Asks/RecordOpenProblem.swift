@@ -25,26 +25,34 @@ enum RecordOpenProblem {
     enum Record { case ask, approval }
 
     static func unreachableTitle(_ name: String?) -> String {
-        name.map { "Can't reach \($0)" } ?? "Can't reach the computer"
+        String(localized: .Asks.cantReach(computer: name))
     }
 
     static func unreachableDetail(_ name: String?, _ record: Record) -> String {
-        "\(record == .ask ? "This ask" : "This approval") opens as soon as \(name ?? "the computer") answers again."
+        switch record {
+        case .ask: String(localized: .Asks.askAway(computer: name))
+        case .approval: String(localized: .Asks.approvalAway(computer: name))
+        }
     }
 
     static func unconfirmedDetail(_ record: Record) -> String {
-        "\(record == .ask ? "This ask" : "This approval") opens as soon as it has."
+        switch record {
+        case .ask: String(localized: .Asks.askUnconfirmed)
+        case .approval: String(localized: .Asks.approvalUnconfirmed)
+        }
     }
 
     static func goneTitle(_ record: Record) -> String {
-        record == .ask ? "This ask isn't available" : "This approval isn't available"
+        record == .ask ? String(localized: .Asks.askGone) : String(localized: .Asks.approvalGone)
     }
 
     static func goneDetail(_ name: String?, _ record: Record) -> String {
-        let holder = name.map { "\($0) no longer has it." } ?? "No paired computer has it."
-        return record == .ask
-            ? "\(holder) It may have been withdrawn."
-            : "\(holder) It may have been answered, withdrawn or expired."
+        switch (record, name) {
+        case let (.ask, name?): String(localized: .Asks.askGoneFrom(computer: name))
+        case (.ask, nil): String(localized: .Asks.askGoneEverywhere)
+        case let (.approval, name?): String(localized: .Asks.approvalGoneFrom(computer: name))
+        case (.approval, nil): String(localized: .Asks.approvalGoneEverywhere)
+        }
     }
 
     /// A computer's name for these pages: its saved name, or nil when it has

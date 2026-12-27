@@ -23,11 +23,11 @@ enum ComputerConnectionPresentation {
     static func line(_ snapshot: ComputerConnectionSnapshot) -> String? {
         guard snapshot.isReady else { return nil }
         switch snapshot.connectedVia {
-        case .lanDirect: return "Local network"
-        case .wanDirect: return "Direct over the internet"
+        case .lanDirect: return String(localized: .Settings.viaLocalNetwork)
+        case .wanDirect: return String(localized: .Settings.viaDirectInternet)
         case .relay:
             return snapshot.lanPathUnavailable
-                ? "Through the relay · local network didn't answer" : "Through the relay"
+                ? String(localized: .Settings.viaRelayNoLocal) : String(localized: .Settings.viaRelay)
         case nil: return nil
         }
     }

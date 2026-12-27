@@ -10,6 +10,7 @@ struct SavedPermissionsInventory: Codable, Sendable {
     var requiresFullRead: Bool? = nil
     /// The build of the app that read this inventory.
     var readByBuild: String? = nil
+    var wentBack: PermissionsWentBack? = nil
 
     fileprivate func withoutSensitiveGrants() -> (inventory: Self, removedEmailRows: Bool) {
         var omitted = false
@@ -35,7 +36,7 @@ struct SavedPermissionsInventory: Codable, Sendable {
         }
         guard omitted else { return (self, false) }
         return (Self(version: version, modules: kept, checkedAt: checkedAt, agentNames: agentNames,
-                     requiresFullRead: true, readByBuild: readByBuild), removedEmailRows)
+                     requiresFullRead: true, readByBuild: readByBuild, wentBack: wentBack), removedEmailRows)
     }
 }
 

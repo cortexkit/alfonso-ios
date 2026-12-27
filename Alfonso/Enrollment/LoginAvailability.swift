@@ -24,15 +24,6 @@ enum LoginMethod: CaseIterable, Hashable, Sendable {
         default: return nil
         }
     }
-
-    /// How the way is named after "Sign in with".
-    fileprivate var nameInSentence: String {
-        switch self {
-        case .apple, .google, .github: name
-        case .passkey: "a passkey"
-        case .email: "a code by email"
-        }
-    }
 }
 
 extension PhoneLogin {
@@ -51,18 +42,6 @@ extension PhoneLogin {
             methods = names.compactMap(LoginMethod.init(serviceName:)).reduce(into: []) { known, method in
                 if !known.contains(method) { known.append(method) }
             }
-        }
-
-        var sentence: String {
-            let account = "This address already has a CortexKit account."
-            let names = methods.map(\.nameInSentence)
-            guard let last = names.last else { return account }
-            let ways = switch names.count {
-            case 1: last
-            case 2: "\(names[0]) or \(last)"
-            default: names.dropLast().joined(separator: ", ") + ", or \(last)"
-            }
-            return "\(account) Sign in with \(ways), as you did before."
         }
     }
 }

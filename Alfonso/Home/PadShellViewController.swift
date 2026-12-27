@@ -258,11 +258,11 @@ final class PadShellViewController: UIViewController, HomeShell, UIAdaptivePrese
         desk.addSubview(divider)
 
         configure(chatTitle, title: "", action: { [weak self] in self?.presentDetails() })
-        configure(searchButton, symbol: "magnifyingglass", label: "Search chat", action: { [weak self] in
+        configure(searchButton, symbol: "magnifyingglass", label: String(localized: .Home.chatSearchButton), action: { [weak self] in
             (self?.chatPage as? AlfonChatViewController)?.openHistorySearch()
         })
         searchButton.isEnabled = false
-        configure(infoButton, symbol: "info.circle", label: "Fonso details", action: { [weak self] in self?.presentDetails() })
+        configure(infoButton, symbol: "info.circle", label: String(localized: .Home.deskDetails), action: { [weak self] in self?.presentDetails() })
         configure(chatDetailButton, symbol: ChatDetailGear.symbol, label: ChatDetailGear.accessibilityLabel)
         chatDetail.follow(nil)
         registerForTraitChanges([UITraitHorizontalSizeClass.self]) { (controller: Self, _) in
@@ -487,7 +487,7 @@ final class PadShellViewController: UIViewController, HomeShell, UIAdaptivePrese
         checkingTitle.nameLabel.text = name
         checkingTitle.isHidden = !shows
         chatTitle.configuration?.title = shows ? nil : name
-        chatTitle.accessibilityLabel = name.map { "\($0), details" }
+        chatTitle.accessibilityLabel = name.map { String(localized: .Home.titleButtonSpoken(name: $0)) }
         checkingTitle.updateAccessibility(of: chatTitle)
         sizeCheckingTitle()
         if changed && animated && view.window != nil {
@@ -541,7 +541,7 @@ final class PadShellViewController: UIViewController, HomeShell, UIAdaptivePrese
         sectionTitle.font = .preferredFont(forTextStyle: .headline)
         sectionTitle.textColor = AgentPagePalette.UIColors.ink
         sectionTitle.accessibilityTraits.insert(.header)
-        configure(sectionAdd, symbol: "plus", label: "Add a room")
+        configure(sectionAdd, symbol: "plus", label: String(localized: .Home.deskAddRoom))
         sectionAdd.removeAction(identifiedBy: UIAction.Identifier("pad-section-add"), for: .touchUpInside)
         sectionAdd.addAction(UIAction(identifier: UIAction.Identifier("pad-section-add")) { [weak self] _ in
             self?.sectionAddAction?()
@@ -647,7 +647,7 @@ private final class PadDetailsSheet: UIViewController {
         page.didMove(toParent: self)
         let close = UIButton(configuration: .glass())
         close.configuration?.image = UIImage(systemName: "xmark")
-        close.accessibilityLabel = "Close"
+        close.accessibilityLabel = String(localized: .Home.pkgClose)
         close.addAction(UIAction { [weak self] _ in self?.onClose?() }, for: .touchUpInside)
         close.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(close)

@@ -322,9 +322,9 @@ import UIKit
 
     @Test func openedNoticeShowsThreeDescribedArtifactsInBothAppearances() async throws {
         let artifacts = [
-            ("art_efb5c59bea3486bd", "sprouts-2d-fable52-agents.webp"),
-            ("art_ded76fcb4145a516", "sprouts-2d-fable52-variety.webp"),
-            ("art_6f6a8ac3e198a884", "dock.webp"),
+            ("art_0000000000000005", "sprouts-2d-fable52-agents.webp"),
+            ("art_0000000000000002", "sprouts-2d-fable52-variety.webp"),
+            ("art_0000000000000001", "dock.webp"),
         ]
         let now = Int64(Date.now.timeIntervalSince1970 * 1_000)
         let fixture = try NoticeTestData.row(updated: now - 120_000, title: "Sprout image previews are ready")

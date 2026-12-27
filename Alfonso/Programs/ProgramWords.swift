@@ -4,22 +4,24 @@ import Foundation
 /// dialog, with the computer's name in place of "this computer". What the desktop offers a button for and the
 /// phone can't do (its settings, its updates, its check) is named with the place to do it.
 enum ProgramWords {
-    static let install = "Install"
-    static let notNow = "Not now"
-    static let close = "Close"
-    static let done = "Done"
-    static let tryAgain = "Try again"
-    static let installMore = "Install…"
+    static let install = String(localized: .Programs.pkgYesBaseInstall)
+    static let notNow = String(localized: .Programs.notNow)
+    static let close = String(localized: .Programs.verifyClose)
+    static let done = String(localized: .Programs.doneCommand)
+    static let tryAgain = String(localized: .Programs.tryAgain)
+    static let installMore = String(localized: .Programs.programInstallOpens)
     /// For a program of the person's own that CortexKit doesn't use yet: it is there, and only what CortexKit adds is missing.
-    static let setUp = "Set up"
-    static let setUpMore = "Set up…"
-    static let tryAgainMore = "Try again…"
-    static let goesOn = "It goes on when you close this."
-    static let starting = "Starting…"
-    static let checking = "Checking…"
+    static let setUp = String(localized: .Programs.programSetUp)
+    static let setUpMore = String(localized: .Programs.programSetUpOpens)
+    static let tryAgainMore = String(localized: .Programs.programTryAgainOpens)
+    static let goesOn = String(localized: .Programs.programGoesOnClosed)
+    static let starting = String(localized: .Programs.programStarting)
+    static let checking = String(localized: .Programs.foldersChecking)
 
     struct Terms: Equatable {
         let name: String
+        /// The sentence that ends the paragraph. The words of `name` in it become the link.
+        let sentence: String
         let url: URL
     }
 
@@ -35,79 +37,98 @@ enum ProgramWords {
     /// Whose terms apply to the program. OpenCode 2 and Pi have none to agree to.
     static func terms(_ program: HarnessProgram) -> Terms? {
         switch program {
-        case .claudeCode: terms("Anthropic’s terms", "https://code.claude.com/docs/en/legal-and-compliance")
-        case .antigravity: terms("Google’s terms", "https://antigravity.google/terms")
+        case .claudeCode: terms(.Programs.programTermsAnthropic, .Programs.programTermsAnthropicApply,
+                                "https://code.claude.com/docs/en/legal-and-compliance")
+        case .antigravity: terms(.Programs.programTermsGoogle, .Programs.programTermsGoogleApply, "https://antigravity.google/terms")
         case .openCode, .pi: nil
         }
     }
 
-    private static func terms(_ name: String, _ address: String) -> Terms? {
-        URL(string: address).map { Terms(name: name, url: $0) }
+    private static func terms(_ name: LocalizedStringResource, _ sentence: LocalizedStringResource, _ address: String) -> Terms? {
+        URL(string: address).map { Terms(name: String(localized: name), sentence: String(localized: sentence), url: $0) }
     }
 
     // MARK: The first page
 
-    static func asks(_ program: HarnessProgram, on computer: String) -> String { "Install \(name(program)) on \(computer)?" }
+    static func asks(_ program: HarnessProgram, on computer: String) -> String { String(localized: .Programs.programAskInstall(program: name(program), computer: computer)) }
     static func asksForOneThatWorks(_ program: HarnessProgram, on computer: String) -> String {
-        "Install \([.antigravity, .openCode].contains(program) ? "an" : "a") \(name(program)) that works on \(computer)?"
+        [.antigravity, .openCode].contains(program)
+            ? String(localized: .Programs.programAskInstallWorkingVowel(program: name(program), computer: computer))
+            : String(localized: .Programs.programAskInstallWorking(program: name(program), computer: computer))
     }
-    static func isMissing(_ program: HarnessProgram, on computer: String) -> String { "\(name(program)) isn’t on \(computer)" }
+    static func isMissing(_ program: HarnessProgram, on computer: String) -> String { String(localized: .Programs.programMissingTitle(program: name(program), computer: computer)) }
     static func copyFails(_ program: HarnessProgram, on computer: String) -> String {
-        "The copy of \(name(program)) on \(computer) doesn’t work"
+        String(localized: .Programs.programCopyFailsTitle(program: name(program), computer: computer))
     }
 
     static func why(_ program: HarnessProgram, on computer: String) -> String {
         let only = switch program {
-        case .claudeCode: "Your Claude subscription works only through Claude Code, Anthropic’s own program."
-        case .antigravity: "Your Google sign-in works only through Antigravity, Google’s own program."
-        case .openCode: "Some chats run only in OpenCode 2."
-        case .pi: "Some chats run only in Pi."
+        case .claudeCode: String(localized: .Programs.programOnlyClaude)
+        case .antigravity: String(localized: .Programs.programOnlyGoogle)
+        case .openCode: String(localized: .Programs.programOnlyOpencode)
+        case .pi: String(localized: .Programs.programOnlyPi)
         }
-        return "\(only) It isn’t on \(computer) yet."
+        return "\(only) \(String(localized: .Programs.programNotThereYet(computer: computer)))"
     }
 
     static func downloads(_ computer: String, bytes: UInt64?) -> String {
-        "\(computer) downloads a version that CortexKit has tested\(size(bytes)) and keeps it for itself."
+        guard let amount = size(bytes) else { return String(localized: .Programs.programDownload(computer: computer)) }
+        return String(localized: .Programs.programDownloadSize(computer: computer, size: amount))
     }
 
     static func asksToSetUp(_ program: HarnessProgram, on computer: String) -> String {
-        "Set up your \(name(program)) on \(computer) for CortexKit?"
+        String(localized: .Programs.programAskSetUp(program: name(program), computer: computer))
     }
 
     static func isUnused(_ row: ProgramRow, on computer: String) -> String {
-        let version = served(row.version, limit: 40).map { " \($0)" } ?? ""
-        return "\(name(row.program))\(version) is on \(computer), and CortexKit doesn’t use it yet."
+        String(localized: .Programs.programUnused(program: nameWithVersion(row), computer: computer))
     }
 
     static func adds(_ row: ProgramRow, on computer: String) -> String {
-        "\(computer) downloads what CortexKit adds\(size(row.downloadBytes)) and keeps it for itself. Your \(name(row.program)) stays as it is."
+        let adds = if let amount = size(row.downloadBytes) {
+            String(localized: .Programs.programAddsSize(computer: computer, size: amount))
+        } else { String(localized: .Programs.programAdds(computer: computer)) }
+        return "\(adds) \(String(localized: .Programs.programYoursStaysNamed(program: name(row.program))))"
     }
 
-    private static func size(_ bytes: UInt64?) -> String {
-        bytes.flatMap { $0 > 0 ? ", \(megabytes(total: $0)) MB," : nil } ?? ""
+    private static func size(_ bytes: UInt64?) -> String? {
+        bytes.flatMap { $0 > 0 ? String(megabytes(total: $0)) : nil }
+    }
+
+    /// "Claude Code 2.1.9", or the name alone.
+    private static func nameWithVersion(_ row: ProgramRow) -> String {
+        [name(row.program), served(row.version, limit: 40)].compactMap(\.self).joined(separator: " ")
     }
 
     /// Why nothing can be installed for a program that is missing or doesn't work. CortexKit has no Pi of its own.
     static func cantInstall(_ row: ProgramRow, on computer: String) -> String {
-        guard row.program == .pi else { return "\(computer) has no list of tested versions yet." }
-        return row.state == .needsUpdate ? "Update Pi on \(computer) first." : "CortexKit uses the Pi that you install on \(computer)."
+        guard row.program == .pi else { return String(localized: .Programs.programNoList(computer: computer)) }
+        return row.state == .needsUpdate ? String(localized: .Programs.programUpdatePi(computer: computer)) : String(localized: .Programs.programOwnPi(computer: computer))
     }
 
     /// "Your Claude Code 2.1.9 doesn’t work with CortexKit: ‹reason›."
     static func doesntWork(_ row: ProgramRow) -> String {
-        let whose = row.source == "thalamus" ? "CortexKit’s" : "Your"
-        let version = served(row.version, limit: 40).map { " \($0)" } ?? ""
-        return doesntWork("\(whose) \(name(row.program))\(version)", reason: row.reason)
+        let program = nameWithVersion(row)
+        return switch (row.source == "thalamus", inSentence(row.reason)) {
+        case let (true, reason?): String(localized: .Programs.programCortexkitCopyFailsWhy(program: program, reason: reason))
+        case (true, nil): String(localized: .Programs.programCortexkitCopyFails(program: program))
+        case let (false, reason?): String(localized: .Programs.programYourCopyFailsWhy(program: program, reason: reason))
+        case (false, nil): String(localized: .Programs.programYourCopyFails(program: program))
+        }
     }
 
     static func settingsCopyFails(_ program: HarnessProgram, reason: String?, on computer: String) -> String {
-        doesntWork("The \(name(program)) named in the settings", reason: reason) + " Open the settings in Alfonso on \(computer)."
+        let fails = if let reason = inSentence(reason) {
+            String(localized: .Programs.programSettingsCopyFailsWhy(program: name(program), reason: reason))
+        } else { String(localized: .Programs.programSettingsCopyFails(program: name(program))) }
+        return "\(fails) \(String(localized: .Programs.programOpenSettings(computer: computer)))"
     }
 
-    private static func doesntWork(_ what: String, reason: String?) -> String {
+    /// The computer's reason without its own full stop, for a sentence that ends with it.
+    private static func inSentence(_ reason: String?) -> String? {
         var reason = served(reason, limit: 200) ?? ""
         while reason.hasSuffix(".") { reason.removeLast() }
-        return reason.isEmpty ? "\(what) doesn’t work with CortexKit." : "\(what) doesn’t work with CortexKit: \(reason)."
+        return reason.isEmpty ? nil : reason
     }
 
     /// Text from the computer as it may stand on the screen: one line, of limited length, and without the
@@ -119,17 +140,30 @@ enum ProgramWords {
     // MARK: While it runs
 
     static func installs(_ program: HarnessProgram, on computer: String, setsUp: Bool) -> String {
-        "\(setsUp ? "Setting up" : "Installing") \(name(program)) on \(computer)…"
+        ProgramLine.installing(program, on: computer, .starting, setsUp: setsUp)
     }
-    static func waiting(for computer: String) -> String { "Waiting for \(computer)…" }
+    static func waiting(for computer: String) -> String { String(localized: .Programs.pairingWaiting(computer: computer)) }
 
-    /// How far an installation is, in words and as a share for the bar. Without a total the share isn't known.
-    static func progress(received: UInt64?, total: UInt64?) -> (words: String, share: Double?) {
+    /// How far an installation is. `amount` holds the megabytes, such as "84 of 231 MB".
+    enum Stage: Equatable {
+        case starting, amount(String), checking
+    }
+
+    static func stage(received: UInt64?, total: UInt64?) -> Stage {
         let received = received ?? 0
-        guard received > 0 else { return (starting, 0) }
-        guard let total, total > 0 else { return ("\(received / 1_000_000) MB", nil) }
-        if received >= total { return (checking, 1) }
-        return ("\(received / 1_000_000) of \(megabytes(total: total)) MB", Double(received) / Double(total))
+        guard received > 0 else { return .starting }
+        guard let total, total > 0 else { return .amount(String(localized: .Programs.sizeMb(count: String(received / 1_000_000)))) }
+        if received >= total { return .checking }
+        return .amount(String(localized: .Programs.programProgress(received: String(received / 1_000_000), total: String(megabytes(total: total)))))
+    }
+
+    /// The same in words under a bar, and as a share for it. Without a total the share isn't known.
+    static func progress(received: UInt64?, total: UInt64?) -> (words: String, share: Double?) {
+        switch stage(received: received, total: total) {
+        case .starting: (starting, 0)
+        case .checking: (checking, 1)
+        case .amount(let words): (words, total.flatMap { $0 > 0 ? Double(received ?? 0) / Double($0) : nil })
+        }
     }
 
     /// Whole megabytes, rounded up, so a size never reads as 0.
@@ -137,30 +171,31 @@ enum ProgramWords {
 
     // MARK: How it ended
 
-    static func isReady(_ program: HarnessProgram, on computer: String) -> String { "\(name(program)) is ready on \(computer)" }
+    static func isReady(_ program: HarnessProgram, on computer: String) -> String { String(localized: .Programs.programReady(program: name(program), computer: computer)) }
 
     static func nowPossible(_ program: HarnessProgram) -> String {
         switch program {
-        case .claudeCode: "Your Claude models can be used now."
-        case .antigravity: "Your Google models can be used now."
-        case .openCode, .pi: "Chats can run in it now."
+        case .claudeCode: String(localized: .Programs.programNowClaude)
+        case .antigravity: String(localized: .Programs.programNowGoogle)
+        case .openCode, .pi: String(localized: .Programs.programNowChats)
         }
     }
 
-    static func couldnt(_ program: HarnessProgram, on computer: String?) -> String {
-        "\(name(program)) couldn’t be \(program == .pi ? "set up" : "installed")" + (computer.map { " on \($0)" } ?? "")
+    static func couldnt(_ program: HarnessProgram, on computer: String) -> String {
+        program == .pi ? String(localized: .Programs.programNotSetUpTitle(program: name(program), computer: computer))
+            : String(localized: .Programs.programNotInstalledTitle(program: name(program), computer: computer))
     }
 
     static func failure(_ row: ProgramRow, on computer: String) -> String {
         switch row.failure {
         case .downloadFailed where row.connection != nil: noConnection(row.connection!, on: computer)
-        case .downloadFailed: "The download didn’t finish. Check \(computer)’s internet connection, then try again."
-        case .checksumMismatch: "What arrived isn’t the version CortexKit tested, so it wasn’t installed. Try again."
-        case .diskFull: "\(computer)’s disk is full. Make some room, then try again."
+        case .downloadFailed: String(localized: .Programs.programFailedDownload(computer: computer))
+        case .checksumMismatch: String(localized: .Programs.programFailedWrongFile)
+        case .diskFull: String(localized: .Programs.programFailedDiskFull(computer: computer))
         // Nothing is downloaded for a copy of the person's own. The computer's own words, shown below, say what is wrong with it.
-        case .doesntStart where row.source == "person", .unnamed where row.source == "person": "The copy of \(name(row.program)) on \(computer) can’t be used."
-        case .doesntStart: "It was downloaded, but it doesn’t start on \(computer)."
-        case .tookTooLong: "\(name(row.program)) didn’t answer in time on \(computer). Close other programs there, then try again."
+        case .doesntStart where row.source == "person", .unnamed where row.source == "person": String(localized: .Programs.programFailedOwnCopy(program: name(row.program), computer: computer))
+        case .doesntStart: String(localized: .Programs.programFailedDoesntStart(computer: computer))
+        case .tookTooLong: String(localized: .Programs.programFailedTooSlow(program: name(row.program), computer: computer))
         case .unsafePath: recordDamaged(computer)
         case .other, .unnamed: wentWrong(computer)
         }
@@ -169,35 +204,35 @@ enum ProgramWords {
     /// Something stood between the computer and the publisher. What helps differs for each.
     private static func noConnection(_ trouble: ProgramRow.ConnectionTrouble, on computer: String) -> String {
         switch trouble {
-        case .proxyUnreachable: "The proxy of \(computer) doesn’t answer. Check its network or its proxy settings, then try again."
-        case .proxyRefused: "The proxy of \(computer) doesn’t let it download this. Whoever runs that network can allow it."
-        case .proxyWantsSignIn: "The proxy of \(computer) wants a sign-in. Add it to the proxy settings of that computer."
-        case .untrusted: "The connection of \(computer) isn’t trusted. A company network or an antivirus program may be inspecting it."
-        case .expired: "The certificate on the connection has expired. Check the date and time of \(computer)."
-        case .wrongHost: "Something else answered in place of the download. Check the network of \(computer), for example for a sign-in page."
+        case .proxyUnreachable: String(localized: .Programs.programProxyUnreachable(computer: computer))
+        case .proxyRefused: String(localized: .Programs.programProxyRefused(computer: computer))
+        case .proxyWantsSignIn: String(localized: .Programs.programProxySignIn(computer: computer))
+        case .untrusted: String(localized: .Programs.programConnectionUntrusted(computer: computer))
+        case .expired: String(localized: .Programs.programConnectionExpired(computer: computer))
+        case .wrongHost: String(localized: .Programs.programConnectionWrongHost(computer: computer))
         }
     }
 
-    static func isOff(_ program: HarnessProgram, on computer: String) -> String { "\(name(program)) is switched off on \(computer)" }
+    static func isOff(_ program: HarnessProgram, on computer: String) -> String { String(localized: .Programs.programsSwitchedOff(program: name(program), computer: computer)) }
     static func switchOn(_ computer: String) -> String {
-        "Switch it on in Alfonso on \(computer), in the settings under Third-Party Harnesses."
+        String(localized: .Programs.programsSwitchOn(computer: computer))
     }
 
-    static func wentWrong(_ computer: String) -> String { "Something went wrong on \(computer). Try again." }
+    static func wentWrong(_ computer: String) -> String { String(localized: .Programs.programWentWrong(computer: computer)) }
     static func recordDamaged(_ computer: String) -> String {
-        "CortexKit can’t read its record of installed programs. Check CortexKit in Alfonso on \(computer)."
+        String(localized: .Programs.programRecordDamaged(computer: computer))
     }
 
     // MARK: When it couldn't start
 
-    static func installThere(_ computer: String) -> String { "Install it in Alfonso on \(computer)." }
-    static func notReached(_ computer: String) -> String { "Not installed. Couldn’t reach \(computer)." }
-    static func nothingStarted(_ computer: String) -> String { "\(computer) didn’t answer, and nothing was installed." }
+    static func installThere(_ computer: String) -> String { String(localized: .Programs.programInstallThere(computer: computer)) }
+    static func notReached(_ computer: String) -> String { String(localized: .Programs.programNotReached(computer: computer)) }
+    static func nothingStarted(_ computer: String) -> String { String(localized: .Programs.programNothingStarted(computer: computer)) }
     static func mayRun(_ program: HarnessProgram, on computer: String) -> String {
-        "\(computer) didn’t answer, so \(name(program)) may be installing already. Trying again doesn’t start it twice."
+        String(localized: .Programs.programMayRun(computer: computer, program: name(program)))
     }
-    static let notVerified = "Not installed. \(VerificationWords.incomplete)"
-    static func cantReach(_ computer: String) -> String { "Can’t reach \(computer)" }
+    static let notVerified = "\(String(localized: .Programs.programNothingInstalled)) \(VerificationWords.incomplete)"
+    static func cantReach(_ computer: String) -> String { String(localized: .Programs.programCantReachTitle(computer: computer)) }
     static func isntAnswering(_ computer: String) -> String { SignInsWords.sourceOffline(computer) }
 }
 
@@ -261,7 +296,7 @@ extension ProgramPage {
             self = Self.refused(program, computer, code: code, message: message)
             return
         case .asksAlready?:
-            self = Self.stopped(program, computer, "\(computer) is waiting for your answer to an earlier question. Answer that first, then try again.")
+            self = Self.stopped(program, computer, String(localized: .Programs.programAsksAlready(computer: computer)))
             return
         case .notSent?:
             self = Self.stopped(program, computer, ProgramWords.notReached(computer))
@@ -282,7 +317,7 @@ extension ProgramPage {
         // "Ready" from an earlier look may no longer hold, so it waits for this one.
         guard let row = facts.row, row.state != .ready || (facts.isChecked && !facts.isUnanswered) else {
             if !facts.isChecked {
-                self = ProgramPage(kind: .waits, title: "\(ProgramWords.name(program)) on \(computer)", buttons: [Self.close])
+                self = ProgramPage(kind: .waits, title: String(localized: .Programs.programWaitsTitle(program: ProgramWords.name(program), computer: computer)), buttons: [Self.close])
             } else if facts.isUnanswered {
                 self = ProgramPage(kind: .unreachable, title: ProgramWords.cantReach(computer),
                                    paragraphs: [ProgramWords.isntAnswering(computer)],
@@ -345,7 +380,7 @@ extension ProgramPage {
                 paragraphs: [why, ProgramWords.cantInstall(row, on: computer)], buttons: [close])
         }
         // CortexKit replaces its own copy and leaves anybody else's alone.
-        let staysAsItIs = isBroken && row.source != "thalamus" ? " Yours stays as it is." : ""
+        let staysAsItIs = isBroken && row.source != "thalamus" ? " \(String(localized: .Programs.programYoursStays))" : ""
         return ProgramPage(
             kind: .asks,
             title: isBroken ? ProgramWords.asksForOneThatWorks(program, on: computer) : ProgramWords.asks(program, on: computer),
@@ -379,19 +414,18 @@ extension ProgramPage {
         let name = ProgramWords.name(program)
         return switch code {
         case "no_list", "not_listed":
-            stopped(program, computer, "CortexKit doesn’t have its list of tested versions yet. "
-                + "Check \(computer)’s internet connection, then try again.")
+            stopped(program, computer, String(localized: .Programs.programListMissing(computer: computer)))
         // Why the list is no good is in the computer's own sentence, with the date.
         case "list_expired", "clock_wrong":
             stopped(program, computer, ProgramWords.served(message, limit: 300) ?? ProgramWords.wentWrong(computer))
         case "busy":
-            stopped(program, computer, "\(name) is in use right now. Try again in a moment.")
+            stopped(program, computer, String(localized: .Programs.programInUse(program: name)))
         case "update_required":
-            stopped(program, computer, "This needs a newer CortexKit. Open Updates in Alfonso on \(computer).", canHelp: false)
+            stopped(program, computer, String(localized: .Programs.programNeedsNewer(computer: computer)), canHelp: false)
         case "unsupported_platform":
-            stopped(program, computer, "There is no \(name) for this kind of computer.", canHelp: false)
+            stopped(program, computer, String(localized: .Programs.programNoPlatform(program: name)), canHelp: false)
         case "unsupported_harness":
-            stopped(program, computer, "CortexKit can’t install it in this version yet.", canHelp: false)
+            stopped(program, computer, String(localized: .Programs.programNotYet), canHelp: false)
         case "harness_broken":
             stopped(program, computer, ProgramWords.settingsCopyFails(program, reason: message, on: computer), canHelp: false)
         case "list_damaged", "install_state_damaged", "unsafe_path":
@@ -425,29 +459,31 @@ struct ProgramLine: Equatable {
             return
         }
         if row.isSwitchedOff {
-            words = "\(ProgramWords.isOff(program, on: computer)). \(ProgramWords.switchOn(computer))"
+            words = "\(String(localized: .Programs.programLineSwitchedOff(program: name, computer: computer))) \(ProgramWords.switchOn(computer))"
             return
         }
         if row.settingsCopyFails {
-            words = "The \(name) named in the settings of \(computer) doesn’t work."
+            words = String(localized: .Programs.programLineSettingsCopy(program: name, computer: computer))
             return
         }
-        let noList = row.canInstall ? "" : " \(ProgramWords.cantInstall(row, on: computer))"
+        let withoutList = { (words: String) in row.canInstall ? words : "\(words) \(ProgramWords.cantInstall(row, on: computer))" }
         let offers = { (title: String) in row.isInstallable ? title : nil }
         switch row.state {
         case .ready, .installing, .unknown:
             return nil
         case .notInstalled where row.isOwnUnused:
-            words = "Needs \(name), and yours on \(computer) isn’t set up for CortexKit yet."
+            words = String(localized: .Programs.programsNeedsSetup(name: name, computer: computer))
             button = offers(ProgramWords.setUpMore)
         case .notInstalled:
-            words = "Needs \(name), which isn’t on \(computer).\(noList)"
+            words = withoutList(String(localized: .Programs.programLineMissing(program: name, computer: computer)))
             button = offers(ProgramWords.installMore)
         case .needsUpdate:
-            words = "\(ProgramWords.copyFails(program, on: computer)).\(noList)"
+            words = withoutList(String(localized: .Programs.programLineCopyFails(program: name, computer: computer)))
             button = offers(ProgramWords.installMore)
         case .failed:
-            words = "\(ProgramWords.couldnt(program, on: namesComputer ? computer : nil)).\(noList)"
+            let place = namesComputer ? computer : nil
+            words = withoutList(program == .pi ? String(localized: .Programs.programLineNotSetUp(program: name, computer: place))
+                : String(localized: .Programs.programLineNotInstalled(program: name, computer: place)))
             button = offers(ProgramWords.tryAgainMore)
         }
     }
@@ -455,11 +491,18 @@ struct ProgramLine: Equatable {
     /// "Installing Claude Code, 84 of 231 MB"
     static func installing(_ program: HarnessProgram, on computer: String?, received: UInt64?, total: UInt64?,
                            setsUp: Bool) -> String {
-        let what = "\(setsUp ? "Setting up" : "Installing") \(ProgramWords.name(program))" + (computer.map { " on \($0)" } ?? "")
-        return switch ProgramWords.progress(received: received, total: total).words {
-        case ProgramWords.starting: "\(what)…"
-        case ProgramWords.checking: "\(what), almost done"
-        case let far: "\(what), \(far)"
+        installing(program, on: computer, ProgramWords.stage(received: received, total: total), setsUp: setsUp)
+    }
+
+    static func installing(_ program: HarnessProgram, on computer: String?, _ stage: ProgramWords.Stage, setsUp: Bool) -> String {
+        let name = ProgramWords.name(program)
+        return switch (stage, setsUp) {
+        case (.starting, false): String(localized: .Programs.programInstalling(program: name, computer: computer))
+        case (.starting, true): String(localized: .Programs.programSettingUp(program: name, computer: computer))
+        case (.checking, false): String(localized: .Programs.programInstallingChecks(program: name, computer: computer))
+        case (.checking, true): String(localized: .Programs.programSettingUpChecks(program: name, computer: computer))
+        case let (.amount(amount), false): String(localized: .Programs.programInstallingAmount(program: name, computer: computer, amount: amount))
+        case let (.amount(amount), true): String(localized: .Programs.programSettingUpAmount(program: name, computer: computer, amount: amount))
         }
     }
 }

@@ -12,14 +12,14 @@ enum ReviewHistoryPresentation {
         _ version: ReviewHistory.Version, isCurrent: Bool, now: Date,
         calendar: Calendar = .current, locale: Locale = .current
     ) -> String {
-        if isCurrent { return "Now" }
-        guard case let .milliseconds(ms) = version.createdAtMs else { return "Round \(version.id)" }
+        if isCurrent { return String(localized: .Reviews.versionNow) }
+        guard case let .milliseconds(ms) = version.createdAtMs else { return String(localized: .Reviews.versionRound(number: version.id)) }
         let date = Date(timeIntervalSince1970: Double(ms) / 1_000)
         var style = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
         style = calendar.isDate(date, inSameDayAs: now)
             ? style.hour().minute()
             : style.day().month(.abbreviated).hour().minute()
-        return "Your notes · \(date.formatted(style))"
+        return String(localized: .Reviews.versionYours(time: date.formatted(style)))
     }
 
     /// One row of a version's text or of its changes.
@@ -224,7 +224,7 @@ private final class ReviewVersionChip: ReviewControl {
         isEnabled = !input.current
         alpha = input.current ? 0.5 : 1
         accessibilityHint = input.current ? nil : input.faded
-            ? "No copy of it was kept. Shows the notes written on it." : "Shows the file as it was"
+            ? String(localized: .Reviews.versionOpensNotes) : String(localized: .Reviews.versionOpensFile)
         title.text = input.title
         title.font = PaperText.font(13, weight: input.current ? .semibold : .medium, design: .rounded)
         title.textAlignment = .center
@@ -352,10 +352,10 @@ final class ReviewVersionPage: ReviewSheetController {
     }
 
     private func render(focusOnOpen: Bool = false) {
-        let title = version.map { ReviewHistoryPresentation.label($0, isCurrent: false, now: clock.now()) } ?? "Earlier version"
+        let title = version.map { ReviewHistoryPresentation.label($0, isCurrent: false, now: clock.now()) } ?? String(localized: .Reviews.versionEarlier)
         if barTitle != title {
             barTitle = title
-            setBar(title: title, leading: .init(title: "Close", perform: close), wrappedTitleLineSpacing: 1.75)
+            setBar(title: title, leading: .init(title: String(localized: .Reviews.reviewPageClose), perform: close), wrappedTitleLineSpacing: 1.75)
         }
         modePicker = nil
         notice = nil
@@ -381,7 +381,7 @@ final class ReviewVersionPage: ReviewSheetController {
             if !notes.isEmpty { content += noteRows(notes) }
             rows.rowInsets.bottom = 24
         } else if version == nil {
-            notice = ReviewHistoryNotice(title: "This version isn't in the review anymore.", retry: nil)
+            notice = ReviewHistoryNotice(title: String(localized: .Reviews.versionNotListed), retry: nil)
         } else {
             notice = ReviewHistoryLoading()
         }
@@ -390,7 +390,7 @@ final class ReviewVersionPage: ReviewSheetController {
     }
 
     private var tooLarge: ReviewRow {
-        .label("This file is too long to show line by line on the phone.", font: reviewMetaFont, color: PaperPalette.inkSoft)
+        .label(String(localized: .Reviews.versionTooLong), font: reviewMetaFont, color: PaperPalette.inkSoft)
             .inset(UIEdgeInsets(top: 24, left: 24, bottom: 24, right: 24))
     }
 
@@ -409,8 +409,7 @@ final class ReviewVersionPage: ReviewSheetController {
         rows.rowInsets = UIEdgeInsets(top: 14, left: 0, bottom: 14, right: 0)
         if !notes.isEmpty { content += [.spacer(14)] + noteRows(notes) }
         if unplaced > 0 {
-            let message = unplaced == 1 ? "One note couldn't be placed on this version, so it's listed without a place."
-                : "\(unplaced) notes couldn't be placed on this version, so they're listed without a place."
+            let message = String(localized: .Reviews.versionNotesUnplaced(count: unplaced))
             content.append(.label(message, font: reviewMetaFont, color: PaperPalette.inkSoft)
                 .inset(UIEdgeInsets(top: 14, left: 18, bottom: 0, right: 18)))
         }
@@ -420,7 +419,7 @@ final class ReviewVersionPage: ReviewSheetController {
     private func changes(_ older: String) -> [ReviewRow] {
         guard let lines = ReviewHistoryPresentation.changes(from: older, to: model.file) else { return [tooLarge] }
         guard ReviewHistoryPresentation.hasChanges(lines) else {
-            return [.label("Nothing changed since this version.", font: reviewMetaFont, color: PaperPalette.inkSoft, centered: true)
+            return [.label(String(localized: .Reviews.versionSame), font: reviewMetaFont, color: PaperPalette.inkSoft, centered: true)
                 .inset(UIEdgeInsets(top: 24, left: 24, bottom: 24, right: 24))]
         }
         rows.rowInsets = UIEdgeInsets(top: 14, left: 0, bottom: 14, right: 0)
@@ -428,7 +427,7 @@ final class ReviewVersionPage: ReviewSheetController {
     }
 
     private func noteRows(_ notes: [ReviewVersionNote]) -> [ReviewRow] {
-        let title = "NOTES WRITTEN ON THIS VERSION"
+        let title = String(localized: .Reviews.versionNotesCaption)
         let section = ReviewRow { width, category in
             PaperSectionHeader.height(for: title, width: width, category: category)
         } make: { width, category in
@@ -482,9 +481,9 @@ private final class ReviewVersionPicker: UIView {
     private let divider = UIView()
 
     init(mode: ReviewVersionPage.Mode, select: @escaping (ReviewVersionPage.Mode) -> Void) {
-        group = PaperChipGroup(label: "Show", chips: [
-            PaperChip("As it was", selected: mode == .asItWas) { select(.asItWas) },
-            PaperChip("Changes since", selected: mode == .changes) { select(.changes) },
+        group = PaperChipGroup(label: String(localized: .Reviews.projectShow), chips: [
+            PaperChip(String(localized: .Reviews.versionAsItWas), selected: mode == .asItWas) { select(.asItWas) },
+            PaperChip(String(localized: .Reviews.versionChanges), selected: mode == .changes) { select(.changes) },
         ])
         super.init(frame: .zero)
         addSubview(group)
@@ -496,7 +495,7 @@ private final class ReviewVersionPicker: UIView {
     required init?(coder: NSCoder) { nil }
 
     override func sizeThatFits(_ size: CGSize) -> CGSize {
-        CGSize(width: size.width, height: PaperChipGroup.height(titles: ["As it was", "Changes since"],
+        CGSize(width: size.width, height: PaperChipGroup.height(titles: [String(localized: .Reviews.versionAsItWas), String(localized: .Reviews.versionChanges)],
             width: size.width - 36, category: traitCollection.preferredContentSizeCategory) + 21)
     }
 
@@ -545,7 +544,7 @@ private final class ReviewHistoryNotice: UIView {
 private func lineRow(_ row: ReviewHistoryPresentation.Row, noted: Set<Int>, markers: [Int: [Int]]) -> ReviewRow {
     switch row {
     case let .folded(_, count):
-        return ReviewRow.label(count == 1 ? "1 unchanged line" : "\(count) unchanged lines",
+        return ReviewRow.label(String(localized: .Reviews.versionFolded(count: count)),
             font: PaperText.font(12, weight: .medium, design: .rounded), color: PaperPalette.inkFaint)
             .inset(UIEdgeInsets(top: 6, left: 62, bottom: 6, right: 0))
             .card(fill: PaperPalette.ink.withAlphaComponent(0.03), radius: 0)
@@ -603,9 +602,9 @@ private func historyBadge(_ title: String, size: CGFloat, minimum: CGFloat) -> U
 private func versionNote(_ number: Int, _ note: ReviewVersionNote) -> ReviewRow {
     let place = switch note.placement {
     case let .placed(_, lines), let .asRecorded(lines):
-        lines.count == 1 ? "Line \(lines.lowerBound)" : "Lines \(lines.lowerBound)–\(lines.upperBound)"
-    case .wholeDocument: "Whole file"
-    case .notFoundOnItsVersion: "Not placed"
+        lines.count == 1 ? String(localized: .Reviews.stepReadLine(line: String(lines.lowerBound))) : String(localized: .Reviews.stepReadLines(first: String(lines.lowerBound), last: String(lines.upperBound)))
+    case .wholeDocument: String(localized: .Reviews.noteWhole)
+    case .notFoundOnItsVersion: String(localized: .Reviews.noteNotPlaced)
     }
     let title = ReviewRow.label(note.note.kind.title, font: PaperText.font(13, weight: .semibold, design: .rounded))
     let origin = ReviewRow.label(place, font: reviewMetaFont, color: PaperPalette.inkFaint)

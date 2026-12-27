@@ -45,35 +45,39 @@ struct PermissionRevokeQuestion: Equatable {
 }
 
 enum PermissionRevokeWords {
-    static let title = "Revoke this permission?"
-    static let everywhere = "On all computers"
-    static let offline = "An offline computer may still have access until it reconnects. The removal never expires."
-    static let everywhereButton = "Revoke on all computers"
+    static let title = String(localized: .Permissions.permEverywhereTitle)
+    static let everywhere = String(localized: .Permissions.permEverywhereChoice)
+    static let offline = String(localized: .Permissions.permEverywhereOffline)
+    static let everywhereButton = String(localized: .Permissions.permEverywhereButton)
 
-    static func only(_ computer: String) -> String { "Only on \(computer)" }
-    static func button(_ computer: String) -> String { "Revoke on \(computer)" }
+    static func only(_ computer: String) -> String { String(localized: .Permissions.signInOnlyOn(computer: computer)) }
+    static func button(_ computer: String) -> String { String(localized: .Permissions.permEverywhereButtonOne(computer: computer)) }
 
-    /// "Home", "Home and Mini", and from four names on "Home and 3 others".
-    private static func some(_ names: [String]) -> String {
-        names.count > 3 ? "\(names[0]) and \(names.count - 1) others" : PermissionSigningWords.list(names)
-    }
+    /// Both say "Home", "Home and Mini", and from four names on "Home and 3 others".
     static func keeps(_ names: [String]) -> String {
-        "\(some(names)) \(names.count == 1 ? "keeps" : "keep") this permission."
+        switch names.count {
+        case 1: String(localized: .Permissions.permStays(computer: names[0]))
+        case 4...: String(localized: .Permissions.permStaysOthers(computer: names[0], count: names.count - 1))
+        default: String(localized: .Permissions.permStaysSeveral(computers: PermissionSigningWords.list(names)))
+        }
     }
     static func unconfirmed(_ names: [String]) -> String {
-        names.count == 1 ? "\(names[0]) hasn't confirmed the removal. It may still have access."
-            : "\(some(names)) haven't confirmed the removal. They may still have access."
+        switch names.count {
+        case 1: String(localized: .Permissions.permUnconfirmed(computer: names[0]))
+        case 4...: String(localized: .Permissions.permUnconfirmedOthers(computer: names[0], count: names.count - 1))
+        default: String(localized: .Permissions.permUnconfirmedSeveral(computers: PermissionSigningWords.list(names)))
+        }
     }
-    static func removed(on names: [String]) -> String { "Removed on \(PermissionSigningWords.list(names))" }
+    static func removed(on names: [String]) -> String { String(localized: .Permissions.permRemovedOn(computers: PermissionSigningWords.list(names))) }
 
-    static let changed = "This changed in the meantime, so nothing was revoked."
+    static let changed = String(localized: .Permissions.permRevokeChanged)
 
     /// Refusals that only a request with a reach can get.
-    static func refusal(_ code: String?, on computer: String) -> String? {
+    static func refusal(_ code: String?, on computer: String?) -> String? {
         switch code {
         case "row_changed": changed
-        case "grant_id_required": "\(computer) couldn't tell which permission was meant, so nothing was revoked."
-        case "scope_unsupported": "\(computer) can't revoke this on all computers. Revoke it on each computer instead."
+        case "grant_id_required": String(localized: .Permissions.makeupPluginUnclearRevokeTarget(computer: computer))
+        case "scope_unsupported": String(localized: .Permissions.makeupPluginCannotRevokeAll(computer: computer))
         default: nil
         }
     }

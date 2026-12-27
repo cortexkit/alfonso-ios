@@ -2,7 +2,7 @@
 
 The Diagnostics references were recorded before the UIKit rewrite from base `c9abae8c4b1ef73230d6ffae77ec6ea16045af2b`, with the original fixture seeds and launch profiler. The Settings references were recorded when Settings became a menu.
 
-Only `.ax.json` files are versioned. Original and native pictures and pixel diffs stay under `.cortexkit/internal-docs/uikit-port/settings/`.
+Only `.ax.json` files are versioned.
 
 ## Geometry and type
 
@@ -26,4 +26,4 @@ export TEST_RUNNER_ALFONSO_RECORD_SETTINGS_MENU_REFERENCES=1
 SIM_UDID="$UDID" scripts/run-suite.sh '-only-testing:AlfonsoTests/SettingsPortReferenceTests/settingsMenuAndPagesMatchTheReferences()'
 ```
 
-`TEST_RUNNER_ALFONSO_SETTINGS_REPLAY_STATES` accepts a comma-separated subset of the raw state names. `TEST_RUNNER_ALFONSO_WRITE_SETTINGS_RENDERS=1` also writes review pictures to `.cortexkit/internal-docs/uikit-port/settings/after/`; it does not change accessibility references by itself.
+`TEST_RUNNER_ALFONSO_SETTINGS_REPLAY_STATES` accepts a comma-separated subset of the raw state names. `TEST_RUNNER_ALFONSO_WRITE_SETTINGS_RENDERS=1` also writes review pictures; it does not change accessibility references by itself.

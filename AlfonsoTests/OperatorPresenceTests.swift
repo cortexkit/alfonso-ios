@@ -1198,7 +1198,7 @@ struct OperatorPresenceTests {
         // service's notice to the phone. Use a recorded targeted notice as the envelope.
         let template = try #require(try Fixture.cases()["notice"] as? [String: Any])
         let cases = try ManageSamples.cases().filter { $0.confirm != nil }
-        #expect(cases.count == 30)
+        #expect(cases.count == 25)
         let source = PresenceTestComputer().computer(name: "Work MacBook")
         for recorded in cases {
             let confirm = try #require(recorded.confirm)

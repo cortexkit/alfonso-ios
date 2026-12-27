@@ -2,7 +2,7 @@
 
 These are real requests and replies of the apps' session reader, served by the harness
 module `ck-thalamus-harness` at commit `b9eedeffd2784a0ba1366f8a12312595f52040e7`, for one
-Broca worker session (`alfonso:bg_0e46af454901d03e`). The phone team (CKIOS) recorded them
+Broca worker session (`alfonso:bg_0000000000000002`). The phone team (CKIOS) recorded them
 on 2026-10-23 from a simulator, through Callosum, against the build placed on the Mac at
 14:05:04Z. They pin the shapes the phone decodes: a newest page, the next older page by
 its cursor, a claim for exactly the newest page, a claim one turn behind, and the
@@ -30,3 +30,5 @@ Nothing else was changed. `SHA256SUMS` lists the files as committed here.
 
 A later version of this directory replaces these files when those fields exist. This one
 stays as it is.
+
+The ids of the chats, workers and questions were replaced here by invented ones of the same length, so these files differ from the recording.

@@ -2,8 +2,8 @@ import UIKit
 
 extension CatalogReviewRequest.Change {
     var savingTitle: String {
-        if case .approveHere = self { return "Saving the approval…" }
-        return "Saving the selection…"
+        if case .approveHere = self { return String(localized: .Catalog.pkgSavingApproval) }
+        return String(localized: .Catalog.pkgSavingSelection)
     }
 }
 
@@ -48,13 +48,13 @@ extension CatalogReviewRequest.Change {
         func compare(_ package: String) -> MenuBox? {
             guard canCompare, let open, CatalogGitHubSkillName(package) == nil,
                   let row = review.update?.rows.first(where: { $0.package == package }) else { return nil }
-            return action("Compare files") { open(.compare(row)) }
+            return action(String(localized: .Catalog.pkgCompareTitle)) { open(.compare(row)) }
         }
         let flowCards = Set(review.sections.flatMap { section -> [CatalogReview.PackageVersion] in
             if case .flows(let facts) = section.content { facts.map(\.package) } else { [] }
         })
         if case .proposal(let requester) = review.origin {
-            boxes.append(layout.note("Requested by \(agentName(requester))"))
+            boxes.append(layout.note(String(localized: .Catalog.pkgRequestedBy(agent: agentName(requester)))))
         }
         let subject = review.subject
         if let row = review.packages.first(where: { $0.package == subject.package }) {
@@ -81,15 +81,14 @@ extension CatalogReviewRequest.Change {
         // dependencies still needs approval on this computer.
         let groups: [(String, [CatalogReview.Package])]
         if case .approveHere = review.change {
-            let location = approvalComputer.map { " on \($0)" } ?? ""
-            groups = [("No approval needed" + location, review.packages.filter { !$0.needsApprovalHere }),
-                      ("Needs approval" + location, review.packages.filter(\.needsApprovalHere))]
+            groups = [(String(localized: .Catalog.pkgGroupApproved(computer: approvalComputer)), review.packages.filter { !$0.needsApprovalHere }),
+                      (String(localized: .Catalog.pkgGroupNeedsApproval(computer: approvalComputer)), review.packages.filter(\.needsApprovalHere))]
         } else {
             let others = review.packages.filter { $0.package != subject.package }
-            groups = [("Will install", others.filter { $0.status == .added }),
-                      ("Already installed", others.filter { $0.status == .present }),
-                      ("Will update", others.filter { $0.status == .updated }),
-                      ("Will remove", others.filter { $0.status == .removed })]
+            groups = [(String(localized: .Catalog.pkgStatusWillInstall), others.filter { $0.status == .added }),
+                      (String(localized: .Catalog.pkgStatusThere), others.filter { $0.status == .present }),
+                      (String(localized: .Catalog.pkgStatusWillUpdate), others.filter { $0.status == .updated }),
+                      (String(localized: .Catalog.pkgStatusWillGo), others.filter { $0.status == .removed })]
         }
         for (title, packages) in groups where !packages.isEmpty {
             boxes.append(section(title, packages.map { row in
@@ -99,9 +98,9 @@ extension CatalogReviewRequest.Change {
                 if let skill = row.gitHubSkill {
                     // Nobody has signed it. One that only leaves needs no warning.
                     if row.status != .removed {
-                        rows.append(warning("Not published by CortexKit. It comes from \(skill.name.repository) on GitHub.", width: layout.inside))
+                        rows.append(warning(String(localized: .Catalog.pkgGithubWarning(repository: skill.name.repository)), width: layout.inside))
                     }
-                    if let open { rows.append(action("Details") { open(.skill(row)) }) } else { rows += details(row) }
+                    if let open { rows.append(action(String(localized: .Catalog.pkgDetails)) { open(.skill(row)) }) } else { rows += details(row) }
                 }
                 if !flowCards.contains(row.package), let compare = compare(row.package.name) { rows.append(compare) }
                 return .column(rows, gap: 8, width: layout.inside)
@@ -152,7 +151,7 @@ extension CatalogReviewRequest.Change {
         }
         if !remaining.isEmpty {
             let sharedNames = Self.providersSharingNames(in: review, signIns: signIns)
-            boxes.append(section("Connect what it needs", remaining.map { need, packages in
+            boxes.append(section(String(localized: .Catalog.pkgConnectHeading), remaining.map { need, packages in
                 let provider = signIns?.providers[need.provider]
                 let title = need.resource ?? provider?.name ?? need.provider
                 let current = signIns.map { report in
@@ -161,12 +160,12 @@ extension CatalogReviewRequest.Change {
                 let status: MenuBox = switch current {
                 case .connected:
                     leading("checkmark", width: layout.inside, color: PaperPalette.moss) {
-                        layout.words("Connected", width: $0, color: PaperPalette.moss)
+                        layout.words(String(localized: .Catalog.pkgConnected), width: $0, color: PaperPalette.moss)
                     }
-                case .notSignedIn: layout.words("Not signed in here. Finish on the computer.", width: layout.inside)
-                case .needsKey: layout.words("Needs a key", width: layout.inside)
-                case .unknown: layout.note("Couldn’t check what’s connected.", width: layout.inside)
-                case nil: layout.note("Checking sign-in…", width: layout.inside)
+                case .notSignedIn: layout.words(String(localized: .Catalog.pkgNotSignedIn), width: layout.inside)
+                case .needsKey: layout.words(String(localized: .Catalog.pkgNeedsKey), width: layout.inside)
+                case .unknown: layout.note(String(localized: .Catalog.pkgConnectedUnchecked), width: layout.inside)
+                case nil: layout.note(String(localized: .Catalog.pkgSignInChecking), width: layout.inside)
                 }
                 let sources = packages.map { package -> MenuBox in
                     let name = layout.note(packageVersion(package), width: layout.inside)
@@ -182,18 +181,18 @@ extension CatalogReviewRequest.Change {
                 rows.append(status)
                 if need.resource == nil, let keyAction = keyActions[need.provider], let openKey {
                     if case .add(let binding) = keyAction, case .replacing = binding.opening {
-                        rows.append(layout.note("The key wasn’t sent.", width: layout.inside))
+                        rows.append(layout.note(String(localized: .Catalog.keyNotSentLine), width: layout.inside))
                     }
                     let label = switch keyAction {
-                    case .add: "Add key"
-                    case .outcome: "View key save"
+                    case .add: String(localized: .Catalog.keyAddButton)
+                    case .outcome: String(localized: .Catalog.keyViewSave)
                     }
                     rows.append(action(label) { openKey(keyAction) })
                 }
                 return .column(rows, gap: 5, width: layout.inside)
             }))
-            boxes.append(layout.note(inlineSignIns.isEmpty ? "You can approve before connecting. Each one starts working once it’s connected."
-                                     : "You can approve before connecting."))
+            boxes.append(layout.note(inlineSignIns.isEmpty ? String(localized: .Catalog.pkgApproveBeforeAll)
+                                     : String(localized: .Catalog.pkgApproveBeforeSome)))
         }
         boxes += review.picks.map { pick in
             let votes = selections[pick.key] ?? []
@@ -206,7 +205,7 @@ extension CatalogReviewRequest.Change {
         return boxes
     }
 
-    private var outsidePublisher: String { "This package is from an outside publisher." }
+    private var outsidePublisher: String { String(localized: .Catalog.pkgOutsidePublisher) }
 
     /// The providers in this review whose displayed names match another
     /// provider's, ignoring surrounding spaces and letter case. Rows for these
@@ -221,14 +220,15 @@ extension CatalogReviewRequest.Change {
         return Set(byName.values.filter { $0.count > 1 }.joined())
     }
 
-    static func providerIDLine(_ provider: String) -> String { "Provider ID: \(provider)" }
+    static func providerIDLine(_ provider: String) -> String { String(localized: .Catalog.pkgProviderId(provider: provider)) }
 
     /// A shared sign-in can serve packages from different publishers. Use
     /// the package that owns this connection, not the review's main package.
     func servicePublisher(_ row: CatalogReview.Package) -> MenuBox {
         guard let owner = row.publisher else { return publisher(row, width: layout.inside) }
-        let source = owner.firstParty ? "CortexKit" : "Not from CortexKit"
-        return layout.words("Publisher: \(owner.scope) · \(source)", width: layout.inside, weight: .semibold)
+        let source = owner.firstParty ? "CortexKit" : String(localized: .Catalog.pkgNotCortexkit)
+        let line = "\(String(localized: .Catalog.pkgPublisherLine(publisher: owner.scope))) · \(source)"
+        return layout.words(line, width: layout.inside, weight: .semibold)
     }
 
     private func header(_ row: CatalogReview.Package, title: String, summary: String, width: CGFloat) -> MenuBox {
@@ -238,9 +238,9 @@ extension CatalogReviewRequest.Change {
             // A GitHub skill's name repeats its title and the repository in the line above.
             if title != row.package.name, row.gitHubSkill == nil { items.append(code(row.package.name, width: width)) }
             if !summary.isEmpty { items.append(layout.words(summary, width: width)) }
-            for parent in row.parents { items.append(layout.note("Parent: \(parent)", width: width)) }
+            for parent in row.parents { items.append(layout.note(String(localized: .Catalog.pkgParent(parent: parent)), width: width)) }
             if !row.bundledSkills.isEmpty {
-                items.append(layout.words("Included skills", width: width, weight: .semibold))
+                items.append(layout.words(String(localized: .Catalog.pkgAspectSkills), width: width, weight: .semibold))
                 for skill in row.bundledSkills { items.append(code(skill, width: width)) }
             }
             return .column(items, gap: 4, width: width)
@@ -251,10 +251,11 @@ extension CatalogReviewRequest.Change {
         let version = Self.versions(row)
         let (name, isCertified) = switch row.provenance {
         case .publisher(let publisher): (publisher.firstParty ? "CortexKit" : publisher.scope, publisher.firstParty)
-        case .gitHub(let skill): ("From GitHub: \(skill.name.repository)", false)
+        case .gitHub(let skill): (String(localized: .Catalog.pkgGithubSource(repository: skill.name.repository)), false)
         }
-        let line = "\(name) · Version \(version)"
-        return isCertified ? sealed(line, width: width) : layout.note(line, width: width)
+        let line = "\(name) · \(String(localized: .Catalog.catVersionLabel(version: version)))"
+        guard isCertified else { return layout.note(line, width: width) }
+        return sealed(line, spoken: String(localized: .Catalog.pkgCertifiedSpoken(version: version)), width: width)
     }
 
     nonisolated static func versions(_ row: CatalogReview.Package) -> String {
@@ -279,18 +280,18 @@ extension CatalogReviewRequest.Change {
         }
         if saysAccess { items += flowUpdateAccess(fields.update?.access) }
         items += fields.warnings.map { warning($0, width: layout.inside) }
-        items += [fact("Can read", access(fields.canRead)), fact("Can change", access(fields.canChange))]
+        items += [fact(String(localized: .Catalog.pkgCanRead), access(fields.canRead)), fact(String(localized: .Catalog.pkgCanChange), access(fields.canChange))]
         items += fields.extra.compactMap { row in
             guard !row.label.isEmpty || !row.value.isEmpty else { return nil }
             return fact(row.label, row.value)
         }
         if let update = fields.update {
-            if let changes = update.changes { items.append(fact("Changes", changes)) }
+            if let changes = update.changes { items.append(fact(String(localized: .Catalog.pkgFlowChanges), changes)) }
             items += update.rows.map(changeRow)
         }
         if let open {
-            items.append(action("Details") { open(.details(flow)) })
-            if canReadSource { items.append(action("Source code") { open(.source(flow)) }) }
+            items.append(action(String(localized: .Catalog.pkgDetails)) { open(.details(flow)) })
+            if canReadSource { items.append(action(String(localized: .Catalog.pkgSourceTitle)) { open(.source(flow)) }) }
             if let compare { items.append(compare) }
         } else {
             items += details(flow)
@@ -298,7 +299,7 @@ extension CatalogReviewRequest.Change {
         return layout.group(items, ruleStart: layout.cardInset)
     }
 
-    nonisolated static let noConnection = "Adds no service connection."
+    nonisolated static let noConnection = String(localized: .Catalog.pkgNoConnection)
 
     private func pluginCard(_ plugin: CatalogReview.PluginFact, package: CatalogReview.Package) -> MenuBox {
         var items = [leading("puzzlepiece.extension", width: layout.inside) { width in
@@ -308,42 +309,46 @@ extension CatalogReviewRequest.Change {
         }]
         if let connector = plugin.connector {
             items.append(servicePublisher(package))
-            items.append(fact("URL", connector.url))
+            items.append(fact(String(localized: .Catalog.pkgUrlLabel), connector.url))
             switch connector.tools {
-            case .reviewed(let reads, let writes): items += [fact("Reads", "\(reads)"), fact("Writes", "\(writes)")]
-            case .fromServer: items.append(layout.words("The server supplies the tool list.", width: layout.inside))
+            case .reviewed(let reads, let writes): items += [fact(String(localized: .Catalog.pkgReadsFact), "\(reads)"), fact(String(localized: .Catalog.pkgWritesFact), "\(writes)")]
+            case .fromServer: items.append(layout.words(String(localized: .Catalog.pkgToolsFromServer), width: layout.inside))
             }
         } else {
             items.append(layout.words(Self.noConnection, width: layout.inside))
         }
         items += plugin.warnings.map { warning($0, width: layout.inside) }
         if let update = plugin.update, plugin.connector != nil {
-            items.append(fact("Keeps access", update.keepsAccess ? "Yes" : "No"))
+            items.append(fact(String(localized: .Catalog.pkgAccessKept), update.keepsAccess ? String(localized: .Catalog.pkgAccessYes) : String(localized: .Catalog.pkgAccessNo)))
             items += update.rows.map(changeRow)
         }
         return layout.group(items, ruleStart: layout.cardInset)
     }
 
     func details(_ flow: CatalogReview.FlowFact) -> [MenuBox] {
-        [fact("Runs", flow.fields.runs), fact("Explanation", flow.fields.explanation), fact("Package", flow.package.name)]
+        [fact(String(localized: .Catalog.pkgRuns), flow.fields.runs), fact(String(localized: .Catalog.pkgExplanation), flow.fields.explanation),
+         fact(String(localized: .Catalog.pkgAspectPackage), flow.package.name)]
     }
 
     func details(_ row: CatalogReview.Package) -> [MenuBox] {
         guard let skill = row.gitHubSkill else { return [] }
         let version = row.fromVersion.map { "\($0) → \(row.package.version)" } ?? row.package.version
-        return [fact("Repository", skill.name.repository), code("Version", version), code("Checksum", skill.checksum)]
+        return [fact(String(localized: .Catalog.resourceRepository), skill.name.repository),
+                code(String(localized: .Catalog.pkgAspectVersion), version), code(String(localized: .Catalog.pkgChecksum), skill.checksum)]
     }
 
     func changeRow(_ row: CatalogReview.ChangeRow) -> MenuBox {
         .column([layout.words(row.label, width: layout.inside, weight: .semibold),
-                  fact("Change", row.change.label), fact("Before", row.before ?? "—"), fact("After", row.after ?? "—")],
+                  fact(String(localized: .Catalog.pkgChangeLabel), row.change.label),
+                  fact(String(localized: .Catalog.pkgBefore), row.before ?? "—"), fact(String(localized: .Catalog.pkgAfter), row.after ?? "—")],
                 gap: 6, width: layout.inside)
     }
 
     /// `onlyHere` are the ticked options that count on one computer alone, and the line that says so.
     private func pickCard(_ section: CatalogReview.PickSection, votes: [String], onlyHere: (options: Set<String>, line: String)?,
                           choose: ((String, String) -> Void)?) -> MenuBox {
-        let limit = section.min == section.max ? "Choose \(section.min)" : "Choose \(section.min) to \(section.max)"
+        let limit = section.min == section.max ? String(localized: .Catalog.pickExactly(count: String(section.min)))
+            : String(localized: .Catalog.pickBetween(min: String(section.min), max: String(section.max)))
         // One answer counts for each of them. So a question for several names them here, too, as the review has them.
         let asked = section.packages.map(packageVersion)
         let instruction = asked.count == 1 ? "\(asked[0]) · \(limit)" : (asked + [limit]).joined(separator: "\n")

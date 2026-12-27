@@ -159,10 +159,10 @@ enum HomeSection: Equatable {
     var title: String? {
         switch self {
         case .alfonsos: nil
-        case .rooms: "Rooms"
-        case .computers: "Computers"
-        case .flows: "Flows"
-        case .quotas: "Quotas"
+        case .rooms: String(localized: .Home.menuRooms)
+        case .computers: String(localized: .Home.menuComputers)
+        case .flows: String(localized: .Home.menuFlows)
+        case .quotas: String(localized: .Home.menuQuotas)
         }
     }
 }
@@ -249,7 +249,7 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
             systemName: "phone", withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium))
         configuration.baseForegroundColor = .label
         let button = UIButton(configuration: configuration)
-        button.accessibilityLabel = "Start call"
+        button.accessibilityLabel = String(localized: .Home.callStart)
         button.isHidden = true
         return button
     }()
@@ -558,11 +558,11 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
             self.onCall?(agentID)
         }, for: .touchUpInside)
 
-        menuButton.accessibilityLabel = "Menu"
+        menuButton.accessibilityLabel = String(localized: .Home.menu)
         menuButton.addAction(UIAction { [weak self] _ in self?.onMenu?() }, for: .touchUpInside)
         titleRow.addSubview(menuButton)
         searchButton.isHidden = true
-        searchButton.accessibilityLabel = "Search chat"
+        searchButton.accessibilityLabel = String(localized: .Home.chatSearchButton)
         searchButton.accessibilityIdentifier = "chat-history-search"
         searchButton.addAction(UIAction { [weak self] _ in
             (self?.chatPage as? AlfonChatViewController)?.openHistorySearch()
@@ -570,12 +570,12 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
         searchButton.place(in: trailingGroup.contentView, slot: 1)
 
         titleRow.addSubview(trailingGroup)
-        bellButton.accessibilityLabel = "Needs you"
+        bellButton.accessibilityLabel = String(localized: .Home.bellTitle)
         bellButton.addAction(UIAction { [weak self] _ in self?.onBell?() }, for: .touchUpInside)
         bellButton.isHidden = true
         bellButton.place(in: trailingGroup.contentView, slot: 2)
 
-        sectionAddButton.accessibilityLabel = "New room"
+        sectionAddButton.accessibilityLabel = String(localized: .Home.newRoom)
         sectionAddButton.isHidden = true
         sectionAddButton.addAction(UIAction { [weak self] _ in self?.sectionAddAction?() }, for: .touchUpInside)
         sectionAddButton.place(in: trailingGroup.contentView, slot: 0)
@@ -592,7 +592,7 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
         bellBadge.isAccessibilityElement = false
         titleRow.addSubview(bellBadge)
 
-        filterButton.accessibilityLabel = "Filter"
+        filterButton.accessibilityLabel = String(localized: .Home.homeFilter)
         filterButton.addAction(UIAction { [weak self] _ in self?.onFilter?() }, for: .touchUpInside)
         filterButton.place(in: trailingGroup.contentView, slot: 3)
         titleRow.addSubview(filterDot)
@@ -1234,7 +1234,7 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
         let freshnessChanged = updateChatFreshnessVisibility()
         let buttonTitle = checkingTitle.isHidden ? name : nil
         if agentTitleButton.configuration?.title != buttonTitle { agentTitleButton.configuration?.title = buttonTitle }
-        agentTitleButton.accessibilityLabel = name.map { "\($0), details" }
+        agentTitleButton.accessibilityLabel = name.map { String(localized: .Home.titleButtonSpoken(name: $0)) }
         checkingTitle.updateAccessibility(of: agentTitleButton)
         layoutTitleRow(animated: animates || (freshnessChanged && view.window != nil))
     }

@@ -8,10 +8,20 @@ struct PadAgentSummary: Equatable {
 }
 
 enum PadGridFilter: String, CaseIterable {
+    // The raw values are parts of the buttons' identifiers and never shown.
     case all = "All"
     case needsYou = "Needs you"
     case working = "Working"
     case idle = "Idle"
+
+    var title: String {
+        switch self {
+        case .all: String(localized: .Home.deskFilterAll)
+        case .needsYou: String(localized: .Home.deskNeedsYou)
+        case .working: String(localized: .Home.deskFilterWorking)
+        case .idle: String(localized: .Home.deskFilterIdle)
+        }
+    }
 }
 
 @MainActor
@@ -119,7 +129,7 @@ final class PadAgentGrid: UIViewController {
     private let clock: MenuPageClock
     private var now: Date
     private var tick: Task<Void, Never>?
-    private let titleLabel = PaperText.label("Fonsos", header: true)
+    private let titleLabel = PaperText.label(String(localized: .Home.menuFonsos), header: true)
     private let pills = UIScrollView()
     private let icons = PadGlassControls.glass()
     private let filterButton: UIButton
@@ -149,9 +159,9 @@ final class PadAgentGrid: UIViewController {
         emptyView = HomeEmptyView(onAction: onEmptyAction)
         self.clock = clock
         now = clock.now()
-        filterButton = PadGlassControls.button("line.3.horizontal.decrease", label: "Filter Fonsos", action: openFilter)
+        filterButton = PadGlassControls.button("line.3.horizontal.decrease", label: String(localized: .Home.deskFilterFonsos), action: openFilter)
         super.init(nibName: nil, bundle: nil)
-        let search = PadGlassControls.button("magnifyingglass", label: "Search Fonsos") { [weak self] in self?.toggleSearch() }
+        let search = PadGlassControls.button("magnifyingglass", label: String(localized: .Home.deskSearchFonsos)) { [weak self] in self?.toggleSearch() }
         search.frame = CGRect(x: 0, y: 0, width: 44, height: 44)
         filterButton.frame = CGRect(x: 44, y: 0, width: 44, height: 44)
         filterDot.place(onButtonAt: filterButton.frame)
@@ -180,7 +190,7 @@ final class PadAgentGrid: UIViewController {
         divider.backgroundColor = PaperPalette.hairline
         divider.isUserInteractionEnabled = false
         titleLabel.numberOfLines = 1
-        searchField.placeholder = "Search Fonsos"
+        searchField.placeholder = String(localized: .Home.deskSearchFonsos)
         searchField.borderStyle = .roundedRect
         searchField.addAction(UIAction { [weak self] _ in
             guard let self else { return }
@@ -264,9 +274,9 @@ final class PadAgentGrid: UIViewController {
         let safe = view.safeAreaLayoutGuide.layoutFrame
         let titleFont = PaperText.font(.title2, category: input.category, weight: .bold)
         let font = PaperText.font(.subheadline, category: input.category, weight: .medium)
-        let title = MenuBox.text("Fonsos", titleFont, PaperPalette.ink, width: max(1, input.width - 150), lines: 1)
+        let title = MenuBox.text(String(localized: .Home.menuFonsos), titleFont, PaperPalette.ink, width: max(1, input.width - 150), lines: 1)
         let filters = PadGridFilter.allCases.map { filter in
-            let label = "\(filter.rawValue) \(grid.agents(filter).count)"
+            let label = "\(filter.title) \(grid.agents(filter).count)"
             let selected = filter == input.filter
             let words = MenuBox.text(label, font, selected ? PaperPalette.paper : PaperPalette.ink, width: 400, lines: 1)
             let bubble = words.inset(x: 12, top: 7, bottom: 7)
@@ -297,7 +307,7 @@ final class PadAgentGrid: UIViewController {
         searchField.isHidden = !input.searches
         searchField.font = fieldFont
         if searchField.text != input.query { searchField.text = input.query }
-        searchField.accessibilityLabel = input.query.isEmpty ? "Search Fonsos" : nil
+        searchField.accessibilityLabel = input.query.isEmpty ? String(localized: .Home.deskSearchFonsos) : nil
         searchField.frame = CGRect(x: safe.minX + left, y: y + height + 8, width: max(0, input.width - left - 20), height: fieldHeight)
         headerHeight = height + 20 + (input.searches ? 8 + fieldHeight : 0)
     }
@@ -348,7 +358,7 @@ final class PadAgentGrid: UIViewController {
         let visible = input.emptyState != nil ? [] : grid.agents(input.filter, query: input.query)
         if input.emptyState == nil, visible.isEmpty {
             let font = PaperText.font(.body, category: input.category)
-            let empty = MenuBox.text("No matching Fonsos", font, PaperPalette.inkSoft, width: width - 48)
+            let empty = MenuBox.text(String(localized: .Home.deskNone), font, PaperPalette.inkSoft, width: width - 48)
             cardPrefix.append(add(empty, to: cards, at: CGPoint(x: (width - empty.size.width) / 2, y: y + 24)))
             y += empty.size.height + 48
         }
@@ -394,7 +404,7 @@ final class PadAgentGrid: UIViewController {
                            category: UIContentSizeCategory) -> (box: MenuBox, label: String) {
         let inside = width - 28
         let badge: MenuBox?
-        let waitingText = "\(waiting) waiting"
+        let waitingText = String(localized: .Home.deskWaitingCount(waiting: waiting))
         if waiting > 0 {
             let font = PaperText.font(.caption1, category: category, weight: .semibold)
             let words = MenuBox.text(waitingText, font, PaperPalette.ink, width: max(1, inside - 64), lines: 1)
@@ -446,7 +456,7 @@ final class PadAgentGrid: UIViewController {
 
     private func askList(_ rows: [PadGridContent.AskRow], grid: PadGridContent, width: CGFloat, faces: [String: UIImage]) -> MenuBox {
         let portraits = Dictionary(uniqueKeysWithValues: grid.items.compactMap { item in item.avatar.map { (item.agentID, $0) } })
-        let heading = MenuBox.text("Needs you · \(rows.count)", MenuFurnitureLayout.rounded(12, .bold),
+        let heading = MenuBox.text(String(localized: .Home.deskNeedsYouCount(count: String(rows.count))), MenuFurnitureLayout.rounded(12, .bold),
                                    PaperPalette.inkSoft, width: width, header: true)
         let boxes = rows.map { row -> MenuBox in
             let face = row.agentID.flatMap { faces[$0] ?? portraits[$0] }

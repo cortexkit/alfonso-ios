@@ -35,7 +35,7 @@ struct PermissionsIncompleteTests {
     }
 
     private func modules(_ data: Data) throws -> [PermissionModuleReading] {
-        guard case let .inventory(_, modules) = try PermissionsReplyParser.listReply(from: data) else { return [] }
+        guard case let .inventory(_, modules, _) = try PermissionsReplyParser.listReply(from: data) else { return [] }
         return modules
     }
 
@@ -89,9 +89,9 @@ struct PermissionsIncompleteTests {
     /// bring the list again, or the page would never say that some are missing.
     @Test func replaysTheFirstReadAfterTheUpdate() throws {
         let file = "since-version-upgrade"
-        guard case let .inventory(saved, old) = try PermissionsReplyParser.listReply(
+        guard case let .inventory(saved, old, _) = try PermissionsReplyParser.listReply(
             from: Self.recording("saved_without_feature", in: file)) else { Issue.record("Expected a list"); return }
-        guard case let .inventory(version, new) = try PermissionsReplyParser.listReply(
+        guard case let .inventory(version, new, _) = try PermissionsReplyParser.listReply(
             from: Self.recording("upgrade_request", in: file), sinceVersion: saved) else { Issue.record("Expected a list"); return }
         #expect(version != saved && !old.contains(where: \.mayMissRows) && new.contains(where: \.mayMissRows))
         #expect(try PermissionsReplyParser.listReply(from: Self.recording("then_unchanged", in: file), sinceVersion: version)

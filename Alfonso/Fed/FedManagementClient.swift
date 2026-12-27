@@ -528,6 +528,11 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
 
     func hasQuantumSafeLink() async -> Bool { await client?.hasQuantumSafeLink ?? false }
 
+    func moduleProvides(_ capability: String, module: String) async -> Bool {
+        guard let catalog = try? await ensureClient().appliedCatalog() else { return false }
+        return catalog.provides(moduleID: module).contains(capability)
+    }
+
     private func isOperationAvailable(_ method: String, routedTo module: String?) async -> Bool {
         do {
             let client = try await ensureClient()

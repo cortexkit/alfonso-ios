@@ -316,7 +316,7 @@ import UIKit
     }
 
     private static let labelRequirement = "Use up to 64 letters A–Z or a–z, digits, periods, hyphens or underscores."
-    private static let unreadableFile = "Couldn’t read this file. Choose a .p8 key file up to 4 KB."
+    private static let unreadableFile = "Couldn’t read this file. Choose a key file up to 4 KB."
     private static let longestLabel = String(String(repeating: "Az9.-_", count: 11).prefix(64))
 
     @Test func onlyAReferenceTheVaultAcceptsOffersAKeySave() throws {

@@ -1,7 +1,7 @@
 # fleet-two-call-v3
 
 Producers: **Entorhinal** and **prefrontal-core**. Consumers: the phone and desktop
-fleet views. Contract: [fleet-two-call.md](../../docs/contracts/fleet-two-call.md).
+fleet views.
 
 ## Cutover from v2
 
@@ -18,7 +18,7 @@ files are preserved. Those records came from Entorhinal's real `ProjectsHandler`
 at revision `c3ea4b9`; the SHA-256 of its original `agent_reads.rs` was
 `afcb46fddd2edf58a502296649681dc3faa12a116abc85d6cfbf970401ac4d03`.
 No Entorhinal regeneration is needed for this core-only cutover. The v2 directory
-is retired; [v1](../fleet-two-call-v1/README.md) remains a historical record.
+is retired. The earlier v1 record is not included here.
 
 ## Contents and provenance
 

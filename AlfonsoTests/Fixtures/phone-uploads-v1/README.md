@@ -2,7 +2,7 @@
 
 The phone's project uploads, recorded by CKIOS on 2026-10-26 from an iOS simulator
 against the production harness module (`thalamus-harness` `c306be0f2`, daemon 0.37.10),
-uploading into a throwaway Broca worker, `alfonso:bg_906640f571fdda6b`.
+uploading into a throwaway Broca worker, `alfonso:bg_0000000000000006`.
 
 Each case has three files:
 
@@ -43,3 +43,5 @@ the module, not from the module.
 
 The recording machine's user name is replaced in every path with the same-length
 `user-redact`, so every byte length is unchanged. No other personal data was found.
+
+The ids of the chats, workers and questions were replaced here by invented ones of the same length, so these files differ from the recording.

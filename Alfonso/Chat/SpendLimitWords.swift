@@ -1,5 +1,18 @@
 import Foundation
 
+/// A paid request that was stopped because the approval given for it was for another key or another cost. Nothing goes out again by itself: only
+/// the person can ask for today's cost, with a new message.
+enum SpendingChanged {
+    static let runnerCode = "account_selection_final"
+    static let cause = "spending_placement_changed"
+
+    private static let why = "The spending check was for a different key or cost."
+    static let stoppedReply = "No answer: the spending check was for a different key or cost. Send a new message to check the current cost."
+    static let unsent = "\(why) Send it again to check the current cost."
+
+    static func isTheReason(runnerCode: String?, cause: String?) -> Bool { runnerCode == Self.runnerCode && cause == Self.cause }
+}
+
 /// The words for work paused at a spending limit the person set. The line
 /// under a reply and a worker's card both use them, so they read the same.
 struct SpendLimitWords: Equatable, Sendable {

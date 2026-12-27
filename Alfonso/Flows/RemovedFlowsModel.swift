@@ -18,7 +18,7 @@ final class RemovedFlowsModel {
         var unreadable = 0
 
         var hasMore: Bool { started ? cursor != nil : total > 0 }
-        var footer: String? { started && hasMore ? "Showing the newest \(rows.count) of \(total)." : nil }
+        var footer: String? { started && hasMore ? String(localized: .Flows.flowsRemovedShown(count: String(rows.count), total: String(total))) : nil }
     }
 
     private let computers: [FlowsModel.Computer]

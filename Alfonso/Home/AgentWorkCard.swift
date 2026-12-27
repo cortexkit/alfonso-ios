@@ -27,11 +27,11 @@ final class WakeWorkItemOpener {
             guard let self else { return }
             pending.remove(id)
             if !succeeded {
-                toast("Couldn't load the work item. Try again.")
+                toast(String(localized: .Home.workNotLoaded))
             } else if let entry = model.entry(id: id) {
                 show(entry)
             } else {
-                toast("This work item isn't listed anymore.")
+                toast(String(localized: .Home.workItemGone))
             }
         }
     }
@@ -50,7 +50,7 @@ final class AgentWorkCard: UIViewController {
     private let sleep: @MainActor (Duration) async -> Void
     private let scroll = UIScrollView()
     private let column = UIStackView()
-    private lazy var missing = text("This work is no longer listed.", font: Self.meta, color: Palette.inkFaint)
+    private lazy var missing = text(String(localized: .Home.workGone), font: Self.meta, color: Palette.inkFaint)
     private var details: WorkSessionDetails?
     private var detailsUnreadable = false
     private var expanded = false
@@ -224,15 +224,15 @@ final class AgentWorkCard: UIViewController {
         }
         if let name = AgentHistoryPresentation.modelName(entry)
             ?? details?.model.map(AgentHistoryPresentation.modelName) {
-            facts("Model", rows: [name.provider.map { ("Provider", $0) }, ("Model", name.model),
-                                 name.variant.map { ("Variant", $0) }].compactMap { $0 })
+            facts(String(localized: .Home.workModel), rows: [name.provider.map { (String(localized: .Home.workProvider), $0) }, (String(localized: .Home.workModel), name.model),
+                                 name.variant.map { (String(localized: .Home.workVariant), $0) }].compactMap { $0 })
         }
         if let usage = details?.usage {
             facts(AgentHistoryPresentation.tokensHeading, rows: AgentHistoryPresentation.tokenRows(usage))
         } else if detailsUnreadable {
-            column.addArrangedSubview(note("Token use couldn't be read."))
+            column.addArrangedSubview(note(String(localized: .Home.workTokensUnread)))
         }
-        facts("Time", rows: times)
+        facts(String(localized: .Home.workTime), rows: times)
         column.addArrangedSubview(selectable(entry.id, font: .monospacedSystemFont(ofSize: 11, weight: .regular),
                                              color: AgentPagePalette.UIColors.inkFaint))
     }
@@ -281,10 +281,10 @@ final class AgentWorkCard: UIViewController {
             icon.tintColor = color
             icon.isAccessibilityElement = true
             let symbolLabel: String = switch tone {
-            case .paused: "Pause"
-            case .succeeded: "Selected"
-            case .failed: "Warning"
-            case .stopped: "Close"
+            case .paused: String(localized: .Home.workSignPaused)
+            case .succeeded: String(localized: .Home.workSignSucceeded)
+            case .failed: String(localized: .Home.contextWarning)
+            case .stopped: String(localized: .Home.workSignStopped)
             case .running, .other: symbol
             }
             icon.accessibilityLabel = symbolLabel
@@ -305,10 +305,10 @@ final class AgentWorkCard: UIViewController {
             let amount = AgentHistoryPresentation.score(score)
             let scoreView = stack(.vertical, spacing: 2, alignment: .center, [
                 text(amount, font: PaperText.font(26, weight: .bold, design: .rounded, monoDigits: true), color: tint.accentColor),
-                heading("Score", color: Palette.inkFaint),
+                heading(String(localized: .Home.workScoreLabel), color: Palette.inkFaint),
             ])
             scoreView.isAccessibilityElement = true
-            scoreView.accessibilityLabel = "\(amount), SCORE"
+            scoreView.accessibilityLabel = String(localized: .Home.workScoreSpoken(score: amount))
             scoreView.accessibilityTraits = .staticText
             row.setCustomSpacing(0, after: spacer)
             row.addArrangedSubview(scoreView)
@@ -351,7 +351,7 @@ final class AgentWorkCard: UIViewController {
         let text = selectable(brief, font: .systemFont(ofSize: 15), lines: expanded ? 0 : AgentWorkPrompt.foldedLines)
         let box = stack(.vertical, spacing: 0, alignment: .fill, [text])
         setMargins(box, top: 14, horizontal: 14, bottom: 14)
-        let section = stack(.vertical, spacing: 8, alignment: .fill, [headed("Brief"), card(box)])
+        let section = stack(.vertical, spacing: 8, alignment: .fill, [headed(String(localized: .Home.workBrief)), card(box)])
         if !expanded, AgentWorkPrompt.isLong(brief) {
             let button = WorkCardMoreButton { [weak self] in
                 self?.expanded = true
@@ -469,17 +469,17 @@ final class AgentWorkCard: UIViewController {
     /// When the work started and finished and how long it ran. Unknown times are omitted.
     private func timeRows(_ entry: AgentWorkEntry, now: Date) -> [(String, String)] {
         var rows: [(String, String)] = []
-        if let start = entry.startedAtMs { rows.append(("Started", AgentHistoryPresentation.moment(start, now: now))) }
+        if let start = entry.startedAtMs { rows.append((String(localized: .Home.workStarted), AgentHistoryPresentation.moment(start, now: now))) }
         if entry.status == "paused", let paused = entry.pausedAtMs {
-            rows.append(("Paused", AgentHistoryPresentation.moment(paused, now: now)))
+            rows.append((String(localized: .Home.detailsPaused), AgentHistoryPresentation.moment(paused, now: now)))
         }
         if let end = entry.endedAtMs {
-            rows.append(("Finished", AgentHistoryPresentation.moment(end, now: now)))
+            rows.append((String(localized: .Home.workFinished), AgentHistoryPresentation.moment(end, now: now)))
         } else if AgentHistoryPresentation.isRunning(entry) {
-            rows.append(("Finished", "Still running"))
+            rows.append((String(localized: .Home.workFinished), String(localized: .Home.workStillRunning)))
         }
         if let duration = AgentHistoryPresentation.duration(of: entry, now: now, receivedAt: model.receivedAt[entry.key]) {
-            rows.append((entry.endedAtMs == nil ? "Running for" : "Ran for", duration))
+            rows.append((entry.endedAtMs == nil ? String(localized: .Home.workRunningFor) : String(localized: .Home.workRanFor), duration))
         }
         return rows
     }
@@ -499,7 +499,7 @@ private final class WorkCardResultImage: UIImageView {
 }
 
 private final class WorkCardMoreButton: UIControl {
-    private let title = PaperText.label("Show all", color: PaperPalette.inkSoft)
+    private let title = PaperText.label(String(localized: .Home.workBriefAll), color: PaperPalette.inkSoft)
 
     init(action: @escaping () -> Void) {
         super.init(frame: .zero)

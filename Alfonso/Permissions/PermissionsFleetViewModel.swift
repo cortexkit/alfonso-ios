@@ -109,7 +109,7 @@ enum PermissionSourceGroupKind: CaseIterable, Hashable {
 
     var title: String {
         switch self {
-        case .workersAccess: return "Workers' access"
+        case .workersAccess: return String(localized: .Permissions.permWorkersAccess)
         }
     }
 
@@ -255,7 +255,7 @@ final class PermissionsFleetViewModel {
         }
         return rows.map { holder, grants in
             let title: String
-            if let id = holder.fonsoID { title = holder.fonsoTitle(names[id] ?? "Unknown Fonso") }
+            if let id = holder.fonsoID { title = holder.fonsoTitle(names[id]) }
             else { title = titles[holder] ?? holder.listTitle }
             return FleetPermissionSection(holder: holder, title: title, grants: grants.sorted {
                 let lhs = $0.grant, rhs = $1.grant
@@ -279,7 +279,7 @@ final class PermissionsFleetViewModel {
               let agent = row.grant.owningAgentID, let fonso = fleet.agents[agent],
               let current = fonso.computerID, current != row.computerID,
               let computer = inventories.first(where: { $0.computer.id == current })?.computer else { return nil }
-        return "Left on \(row.computerName). \(fonso.name) now runs on \(computer.name)."
+        return String(localized: .Permissions.permLeft(computer: row.computerName, name: fonso.name, other: computer.name))
     }
 
     /// Two Gmail connections can use the same account, so their rules can look
@@ -293,7 +293,7 @@ final class PermissionsFleetViewModel {
         guard var lines = row.grant.emailDetails else { return nil }
         guard row.grant.module == "plexus", let connection = row.grant.emailScope?.connectionID else { return lines }
         let label = connectionNames[row.computerID]?.label(for: connection) ?? EmailConnectionLabel(id: connection)
-        lines.insert(contentsOf: ["Connection: \(label.title)"] + [label.identifier].compactMap { $0 }, at: 1)
+        lines.insert(contentsOf: [String(localized: .Permissions.permMailConnection(name: label.title))] + [label.identifier].compactMap { $0 }, at: 1)
         return lines
     }
 
@@ -331,11 +331,13 @@ final class PermissionsFleetViewModel {
     }
     /// Who will have to ask again: "<Fonso> and its workers" for a grant the
     /// Fonso shares with its workers.
-    func holderPhrase(for row: LocatedPermissionGrant) -> String {
+    func holderPhrase(for row: LocatedPermissionGrant) -> String { asking(for: row).title }
+
+    private func asking(for row: LocatedPermissionGrant) -> PermissionAskingHolder {
         if let agent = row.grant.owningAgentID, let name = fleet.agents[agent]?.name {
-            return row.grant.isForFonsoAndWorkers ? PermissionSection.Holder.workersTitle(name) : name
+            return row.grant.isForFonsoAndWorkers ? .withWorkers(name) : .named(name)
         }
-        return inventory(for: row)?.model.holderPhrase(for: row.grant) ?? "Its holder"
+        return inventory(for: row)?.model.askingHolder(for: row.grant) ?? .unknown
     }
 
     func revoke(_ row: LocatedPermissionGrant) async {
@@ -346,23 +348,22 @@ final class PermissionsFleetViewModel {
         if row.grant.isPlexusRule { return PermissionRuleRemovalCopy.message(for: row.grant, computerName: row.computerName) }
         if let details = emailDetails(for: row) {
             let consequence = row.grant.effect == "deny"
-                ? "Removing this refusal may allow sending. Other rules still apply."
-                : "Other email rules still apply."
+                ? String(localized: .Permissions.permMailRefusalText)
+                : String(localized: .Permissions.permMailRuleText)
             return ([holderPhrase(for: row), row.computerName] + details + [consequence]).joined(separator: "\n")
         }
-        // The name of a module the person installed ends in an added remark, which a comma closes.
-        let holder = holderPhrase(for: row) + (row.grant.installedModuleTitle == nil ? "" : ",")
+        let holder = asking(for: row)
         if row.grant.effect == "deny" {
             // An earlier yes that this refusal held back is valid again at once, so nothing here may promise a question.
-            return "Remove this refusal on \(row.computerName). \(holder) can then do again what you allowed before, unless another refusal covers it."
+            return [String(localized: .Permissions.permRefusalRemoveOn(computer: row.computerName)), holder.canAgain].joined(separator: " ")
         }
-        return ["Revoke on \(row.computerName). \(holder) will have to ask again.", row.grant.removalNote].compactMap(\.self).joined(separator: " ")
+        return [String(localized: .Permissions.permRevokeOn(computer: row.computerName)), holder.willAskAgain, row.grant.removalNote].compactMap(\.self).joined(separator: " ")
     }
 
     func revokeConfirmationTitle(for row: LocatedPermissionGrant) -> String {
         if row.grant.isEmailRule {
             let method = row.grant.module == "plexus" ? "Gmail" : "Apple Mail"
-            return row.grant.effect == "deny" ? "Remove this \(method) refusal?" : "Revoke this \(method) rule?"
+            return row.grant.effect == "deny" ? String(localized: .Permissions.permMailRefusalTitle(service: method)) : String(localized: .Permissions.permMailRuleTitle(service: method))
         }
         return PermissionRuleRemovalCopy.title(for: row.grant)
     }
@@ -377,20 +378,39 @@ final class PermissionsFleetViewModel {
             let model = inventory.model, name = inventory.computer.name
             guard model.modules == nil else { return nil }
             if let failure = model.loadFailure {
-                switch failure {
-                case "This connection isn't allowed to view permissions.":
-                    return "This connection isn't allowed to view permissions on \(name)."
-                case "Couldn't reach the permissions service. Pull to try again.":
-                    return "Couldn't reach the permissions service on \(name). Pull to try again."
-                default:
-                    return "\(name) isn't answering, so its grants aren't listed here."
+                if failure == String(localized: .Permissions.permViewNotAllowedNoComputer) {
+                    return String(localized: .Permissions.permViewNotAllowed(computer: name))
                 }
+                if failure == String(localized: .Permissions.permServiceUnreachablePullNoComputer) {
+                    return String(localized: .Permissions.permServiceUnreachablePull(computer: name))
+                }
+                return String(localized: .Permissions.permComputerSilent(computer: name))
             }
             if model.availability == .listUnavailable {
-                return "Permissions can't be viewed on \(name) through this connection."
+                return String(localized: .Permissions.permNotViewable(computer: name))
             }
             return nil
         }
+    }
+
+    /// A computer whose permissions are from an older day.
+    struct WentBack: Equatable, Identifiable {
+        let id: String
+        let line: String
+        let end: PermissionsViewModel.WentBackEnd?
+    }
+
+    func wentBack(now: Date) -> [WentBack] {
+        let names = computerDisplayNames
+        return inventories.compactMap { inventory in
+            guard let note = inventory.model.wentBack else { return nil }
+            let id = inventory.computer.id
+            return WentBack(id: id, line: note.line(on: names.label(for: id) ?? inventory.computer.name, now: now), end: inventory.model.wentBackEnd)
+        }
+    }
+
+    func dismissWentBack(on computerID: String) async {
+        await inventories.first { $0.computer.id == computerID }?.model.dismissWentBack()
     }
 
     var revokeNotices: [String] {
@@ -422,6 +442,6 @@ struct EmailConnectionLabel {
     var name: String? = nil
     var unique = false
 
-    var title: String { name ?? "Unknown connection" }
-    var identifier: String? { unique ? nil : "Connection ID: \(DisplayLiteral.text(id))" }
+    var title: String { name ?? String(localized: .Permissions.permMailConnectionUnknown) }
+    var identifier: String? { unique ? nil : String(localized: .Permissions.permMailConnectionId(id: DisplayLiteral.text(id))) }
 }

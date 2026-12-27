@@ -9,7 +9,7 @@ final class DiagnosticsAccountPage: DiagnosticsMenuPage {
     init(checks: DiagnosticsCheckStore, onRepair: @escaping () -> Void, onBack: @escaping () -> Void) {
         self.checks = checks
         self.onRepair = onRepair
-        super.init(title: "Account", onBack: onBack)
+        super.init(title: String(localized: .Diagnostics.accountTitle), onBack: onBack)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -31,21 +31,21 @@ final class DiagnosticsAccountPage: DiagnosticsMenuPage {
         let checkAgain = attempt.time != nil && !checking
         let card = menu.card([
             membership(attempt, menu: menu),
-            menu.action(checkAgain ? "Check again" : "Check account", enabled: !checkTask.isRunning && !checking) {
+            menu.action(checkAgain ? String(localized: .Diagnostics.deviceCheckAgain) : String(localized: .Diagnostics.checkAccount), enabled: !checkTask.isRunning && !checking) {
                 [weak self] in self?.checkAccount()
             },
         ])
-        let signIn = menu.section("Sign-in", [
-            menu.value("Last renewal", date(accountFacts.lastRenewal)),
-            menu.value("Next expiry", date(accountFacts.expiry)),
+        let signIn = menu.section(String(localized: .Diagnostics.signInHeading), [
+            menu.value(String(localized: .Diagnostics.lastRenewal), date(accountFacts.lastRenewal)),
+            menu.value(String(localized: .Diagnostics.nextExpiry), date(accountFacts.expiry)),
         ])
-        let repair = menu.link("Repair options", symbol: "wrench.and.screwdriver", onTap: onRepair)
-        return [card, menu.gap] + signIn + [menu.note("Alfonso renews your sign-in automatically."),
+        let repair = menu.link(String(localized: .Diagnostics.repairOptions), symbol: "wrench.and.screwdriver", onTap: onRepair)
+        return [card, menu.gap] + signIn + [menu.note(String(localized: .Diagnostics.renewsSignIn)),
                                            menu.gap, menu.card([repair])]
     }
 
     private func membership(_ attempt: DiagnosticsCheckAttempt<AccountClient.DeviceMembership>, menu: DiagnosticsMenu) -> MenuBox {
-        let lastChecked = attempt.time.map { "Last checked: \(DiagnosticsMenu.date($0))." }
+        let lastChecked = attempt.time.map { String(localized: .Diagnostics.lastCheckedAt(time: DiagnosticsMenu.date($0))) }
         switch attempt.outcome {
         case let .status(status):
             return menu.status(status.title, detail: status == .checking ? nil : lastChecked, symbol: "info.circle")

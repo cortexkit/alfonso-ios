@@ -27,37 +27,37 @@ struct BudgetMediaPresentation {
 
     /// The five kinds, in the order the check lists them.
     static let kinds = [
-        Kind(key: "image", title: "Images", symbol: "photo"),
-        Kind(key: "video", title: "Video", symbol: "video"),
-        Kind(key: "speech", title: "Speech", symbol: "waveform"),
-        Kind(key: "transcription", title: "Transcription", symbol: "text.quote"),
-        Kind(key: "music", title: "Music", symbol: "music.note"),
+        Kind(key: "image", title: String(localized: .Budgets.budgetImages), symbol: "photo"),
+        Kind(key: "video", title: String(localized: .Budgets.budgetVideo), symbol: "video"),
+        Kind(key: "speech", title: String(localized: .Budgets.budgetSpeech), symbol: "waveform"),
+        Kind(key: "transcription", title: String(localized: .Budgets.budgetTranscription), symbol: "text.quote"),
+        Kind(key: "music", title: String(localized: .Budgets.budgetMusic), symbol: "music.note"),
     ]
 
-    static let unshown = "Can't be shown on this phone"
-    static let askEveryTime = "Ask every time"
-    static let defaultDecision = "No allowance set · Ask every time (default)"
+    static let unshown = String(localized: .Budgets.budgetUnshown)
+    static let askEveryTime = String(localized: .Budgets.budgetAskEveryTime)
+    static let defaultDecision = String(localized: .Budgets.budgetCheckDefault)
 
     let names: BudgetNames
 
     func what(_ covers: String) -> String {
-        if covers == "media" { return "All generated media" }
-        return Self.kinds.first { $0.key == covers }?.title ?? "Other media"
+        if covers == "media" { return String(localized: .Budgets.budgetAllMedia) }
+        return Self.kinds.first { $0.key == covers }?.title ?? String(localized: .Budgets.budgetOtherMedia)
     }
 
     func who(_ rule: BudgetMediaRule) -> (name: String, artwork: Artwork) {
         switch rule.scope {
         case "alfonso":
             let agent = rule.id.flatMap { names.agents[$0] }
-            return (agent?.name ?? "A Fonso", .creature(agent?.creature))
+            return (agent?.name ?? String(localized: .Budgets.aFonsoFirst), .creature(agent?.creature))
         case "project":
-            return (rule.id.flatMap { names.projects[$0]?.name } ?? "A project", .symbol("folder"))
+            return (rule.id.flatMap { names.projects[$0]?.name } ?? String(localized: .Budgets.budgetAProject), .symbol("folder"))
         case "workspace":
-            return (rule.id.flatMap { names.workspaces[$0] } ?? "A workspace", .symbol("square.stack"))
+            return (rule.id.flatMap { names.workspaces[$0] } ?? String(localized: .Budgets.budgetAWorkspace), .symbol("square.stack"))
         case "overall":
-            return ("Everyone", .symbol("person.2"))
+            return (String(localized: .Budgets.budgetEveryone), .symbol("person.2"))
         default:
-            return ("Some Fonsos", .symbol("person.2"))
+            return (String(localized: .Budgets.budgetSome), .symbol("person.2"))
         }
     }
 
@@ -70,9 +70,9 @@ struct BudgetMediaPresentation {
             guard let limit = rule.limitNanos else { return nil }
             let amount = BudgetsPresentation.Period.money(Decimal(limit))
             switch rule.period {
-            case "day": return "\(amount) a day"
-            case "month": return "\(amount) a month"
-            case "once": return "One-off \(amount)"
+            case "day": return String(localized: .Budgets.budgetADay(amount: amount))
+            case "month": return String(localized: .Budgets.budgetAMonth(amount: amount))
+            case "once": return String(localized: .Budgets.budgetOnce(amount: amount))
             default: return nil
             }
         default:
@@ -92,7 +92,7 @@ struct BudgetMediaPresentation {
         } else {
             return nil
         }
-        return "\(BudgetsPresentation.Period.money(Decimal(nanos))) left"
+        return String(localized: .Budgets.budgetLeft(amount: BudgetsPresentation.Period.money(Decimal(nanos))))
     }
 
     private func subject(_ rule: BudgetMediaRule, name: String? = nil) -> String {
@@ -134,12 +134,13 @@ struct BudgetMediaPresentation {
         let limits = entries.compactMap(\.value).filter { $0.mode == "limit" && covers($0) && targets($0) }
         var lines: [AgentNameLine] = []
         /// One line for a rule, starting with whom it's for, and marking the name when that is a Fonso.
-        func add(_ rule: BudgetMediaRule?, _ details: [String?], prefix: String = "") {
+        func add(_ rule: BudgetMediaRule?, _ details: [String?], isDeciding: Bool = true) {
             lines.append(AgentNameLine.write { names in
                 let subject = rule.map {
                     subject($0, name: names.mark(who($0).name, as: $0.scope == "alfonso" ? $0.id : nil))
-                } ?? "A rule"
-                return prefix + ([subject] + details.compactMap { $0 }).joined(separator: " · ")
+                } ?? String(localized: .Budgets.budgetARule)
+                let line = ([subject] + details.compactMap { $0 }).joined(separator: " · ")
+                return isDeciding ? line : String(localized: .Budgets.budgetCheckAlso(rule: line))
             })
         }
         switch (decision.mode, decision.default == true, decision.ruleId) {
@@ -158,12 +159,11 @@ struct BudgetMediaPresentation {
         }
         for limit in limits where decision.ruleId == nil || limit.ruleId != decision.ruleId {
             let amount = left(limit) ?? allowance(limit) ?? Self.unshown
-            add(limit, [amount], prefix: "Also applies: ")
+            add(limit, [amount], isDeciding: false)
         }
         let unreadable = entries.count - limits.count
         if unreadable > 0 {
-            lines.append(AgentNameLine(unreadable == 1 ? "Another limit can't be shown on this phone."
-                : "\(unreadable) other limits can't be shown on this phone."))
+            lines.append(AgentNameLine(String(localized: .Budgets.budgetCheckHidden(count: unreadable))))
         }
         return KindRow(title: kind.title, symbol: kind.symbol, namedLines: lines)
     }

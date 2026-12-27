@@ -1,17 +1,21 @@
 import Foundation
 
-enum DiagnosticsStatus: String, CaseIterable, Equatable, Sendable {
-    case checking = "Checking"
-    case notChecked = "Not checked"
-    case couldntCheck = "Couldn't check"
-    case refused = "Refused"
-    case notAnswering = "Not answering"
-    case unpaired
-    case notRecorded = "Not recorded"
-    case notPaired = "Not paired"
+enum DiagnosticsStatus: CaseIterable, Equatable, Sendable {
+    case checking, notChecked, couldntCheck, refused, notAnswering, unpaired, notRecorded, notPaired
 
-    /// The words for a computer that ended the pairing are the ones every page uses.
-    var title: String { self == .unpaired ? EndedPairingWords.state : rawValue }
+    var title: String {
+        switch self {
+        case .checking: String(localized: .Diagnostics.statusChecking)
+        case .notChecked: String(localized: .Diagnostics.statusNotChecked)
+        case .couldntCheck: String(localized: .Diagnostics.statusCouldntCheck)
+        case .refused: String(localized: .Diagnostics.statusRefused)
+        case .notAnswering: String(localized: .Diagnostics.computerNotAnswering)
+        // The words for a computer that ended the pairing are the ones every page uses.
+        case .unpaired: EndedPairingWords.state
+        case .notRecorded: String(localized: .Diagnostics.statusNotRecorded)
+        case .notPaired: String(localized: .Diagnostics.accountNotPaired)
+        }
+    }
 }
 
 enum DiagnosticsMeasurement<Value: Equatable & Sendable>: Equatable, Sendable {

@@ -16,9 +16,9 @@ final class AnswerHistoryModel {
 
         var title: String {
             switch self {
-            case .person: "You"
-            case .fonsos: "Your Fonsos"
-            case .everybody: "Everybody"
+            case .person: String(localized: .Permissions.answersAnswererYou)
+            case .fonsos: String(localized: .Permissions.answersAnswererFonsos)
+            case .everybody: String(localized: .Permissions.answersAnswererEverybody)
             }
         }
 

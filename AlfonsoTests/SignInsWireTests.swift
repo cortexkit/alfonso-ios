@@ -177,7 +177,7 @@ enum ManageSamples {
     }
 
     @Test(arguments: [
-        ("success", Optional("subscription_included")), ("success.confirmed", Optional("subscription_included")),
+        ("success", Optional("subscription_included")), ("success.careful", Optional("subscription_included")),
         ("success.metered", Optional("metered_api")), ("success.allowance", Optional("metered_api")),
         ("success.cleared", nil), ("success.synced", Optional("subscription_included")),
     ])
@@ -291,7 +291,7 @@ enum ManageSamples {
             case "row_changed": .rowChanged
             case "not_found": .notFound
             case "reviewed_set": recorded.name == "reviewed_set.conflict" ? .syncConflictUnresolved : .notFound
-            case "sync_not_ready": .syncNotReady(nil)
+            case "sync_not_ready": .syncNotReady(.savedKeys)
             case "pairing_unavailable": .pairingUnavailable
             case "phone_not_registered": .phoneNotRegistered
             case "phone_not_attested": .phoneNotAttested
@@ -308,7 +308,7 @@ enum ManageSamples {
         for (name, recorded) in routes {
             let reply = try #require(recorded["reply"] as? [String: Any])
             let body = try ManageSamples.body(reply, method: FedOperation.manageLogout.rawValue)
-            let expected: SignInRefusal.Code = name == "phone" ? .pairingUnavailable : .notFound
+            let expected: SignInRefusal.Code = ["phone", "fed_app"].contains(name) ? .pairingUnavailable : .notFound
             #expect(SignInsClient.result(body, for: .manageLogout) == .refused(.init(code: expected)), "\(name)")
         }
     }
@@ -371,7 +371,7 @@ enum ManageSamples {
         try expectSent(fixture.setPlan(tier: "pro"), ManageSamples.recorded(.manageSetPlan, "success", "success"))
         try expectSent(fixture.setChargeBasis(.coveredByPlan), ManageSamples.recorded(.manageSetChargeBasis, "success", "success"))
         try expectSent(fixture.setChargeBasis(.coveredByPlan),
-                       ManageSamples.recorded(.manageSetChargeBasis, "success", "success.confirmed"))
+                       ManageSamples.recorded(.manageSetChargeBasis, "success", "success.careful"))
         try expectSent(fixture.setChargeBasis(.payPerUse),
                        ManageSamples.recorded(.manageSetChargeBasis, "success", "success.metered"))
         try expectSent(fixture.setChargeBasis(.payPerUse, allowance: .init(amount: "10", unit: "usd")),
@@ -447,7 +447,7 @@ enum ManageSamples {
 
 /// The vault says what is switched off on its computer when a change can't travel to the others.
 struct SharingOffRefusalTests {
-    @Test(arguments: ["manage-phone-v1.2-pretag/cases.json", "manage-this-computer-only-v1.1-pretag/samples.json"])
+    @Test(arguments: ["manage-phone-v1/cases.json", "manage-this-computer-only-v1/samples.json"])
     func theRecordedRefusalsNameWhatIsOff(_ path: String) throws {
         let file = ManageSamples.folder.deletingLastPathComponent().appendingPathComponent(path)
         let root = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])

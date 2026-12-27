@@ -42,7 +42,7 @@ enum LiveReplySamples {
         ("diagram", "The route:\n\n```mermaid\ngraph TD\n  A[Harbour] --> B{Tide?}\n\n  B -->|high| C\n```\n\nWords after the diagram.\n\n---\n\nAfter a rule.\n***\nRight after another.\n\n--- not a rule\n\n--"),
         ("links", "See [the station guide](https://example.com/guide) and [a [nested] label](https://example.com/a_(b)).\n\nA note [1] in brackets, and one at the end [2]\n\nA [label that\n\nspans two paragraphs](https://example.com) and goes on.\n\n![A picture](https://example.com/p.png) and <https://example.com/auto>.\n\nAn open bracket [ never closes\n\nso nothing after it shows, **not even this**."),
         ("definitions", "Look at [Issue 322] and cortexkit/aft#12 first.\n\nMore words, PR #7.\n\n[Issue 322]: https://example.com/322\n\nAfter the definition, Issue 9 and [Issue 322]."),
-        ("references", "Issue 322 and PR #499 are open; cortexkit/aft#12 is not.\n\nThe ask is ask_1c9bc2164e7a3b05 and `ask_1c9bc2164e7a3b05`, the report art_12ab34cd12ab34cd.\n\n[The question](ask_1c9bc216) was posted as #42 in the room; @all saw it.\n\n[File.swift](/abs/path/File.swift:12) and `/abs/path/File.swift:12` changed.\n\n[only a link](https://example.com)\n\n[only a link](https://example.com)\n\nEnd."),
+        ("references", "Issue 322 and PR #499 are open; cortexkit/aft#12 is not.\n\nThe ask is ask_000000014e7a3b05 and `ask_000000014e7a3b05`, the report art_12ab34cd12ab34cd.\n\n[The question](ask_00000001) was posted as #42 in the room; @all saw it.\n\n[File.swift](/abs/path/File.swift:12) and `/abs/path/File.swift:12` changed.\n\n[only a link](https://example.com)\n\n[only a link](https://example.com)\n\nEnd."),
         ("code spans", "It`s an odd backtick.\n\nThen [a link](https://example.com) after it, and `code` here.\n\nA ``double `tick` span`` and `one\n\nopen across paragraphs` too.\n\nEnds with a backslash \\\n\n\\[not a link\\] and \\*not bold\\*."),
         ("tags", "<div class=\"x\">\n\nWords in <b>a tag</b>.\n\n</div>\n\n<Card title=\"Tide\">\n\n<Row label=\"north\" />\n\nWords **inside** a card.\n\n</Card>\n\nAfter the card. 3 < 4 and 5 > 2."),
         ("emoji", "Ship it 🚢👩‍👩‍👧‍👦 now 🇹🇷.\n\nRésumé with cafe\u{301} and e\u{301}\u{327}, **ığüşöç** too — “quoted”…\n\n\u{301}A paragraph that starts with a combining mark.\n\n中文字符在这里换行测试一下看看效果如何，没有空格的一行。\n\n👩🏽‍💻 closes."),
@@ -56,7 +56,7 @@ enum LiveReplySamples {
     private static let pieces = [
         "Plain words of a reply.", "**bold** and *italic*", "an open **span", "closes** here", "a `code` span", "an odd ` tick", "``two",
         "[a link](https://example.com/x)", "[a label", "the rest](https://example.com)", "[1]", "[Issue 322]", "[Issue 322]: https://e.com",
-        "Issue 322", "cortexkit/aft#12", "PR #7 and #8", "ask_1c9bc2164e7a3b05", "# Heading", "### Third **level**", "- item", "- item with `code",
+        "Issue 322", "cortexkit/aft#12", "PR #7 and #8", "ask_000000014e7a3b05", "# Heading", "### Third **level**", "- item", "- item with `code",
         "* star item", "1. first", "2. second", "9. ninth", "  indented words", "\tafter a tab", "> quoted", ">not quoted", "| a | b |", "|---|---|",
         "| --- | :-: |", "| 1 | Issue 322 |", "a | b", "``` | x |", "```", "```swift", "```mermaid", "````", "`````", "~~~", "~~~~", "~~~ x", "---", "***", "___", "--",
         "ends with a backslash \\", "\\", "\\[escaped\\]", "<Card title=\"x\">", "</Card>", "<br>", "https://example.com/a[b", "🚢👩‍👩‍👧‍👦", "\u{301}mark",

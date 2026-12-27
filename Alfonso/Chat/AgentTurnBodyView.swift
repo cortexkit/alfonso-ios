@@ -639,7 +639,8 @@ final class SelectableMarkdownTextView: QuoteTextView, UITextViewDelegate {
         let links = self.links
         let scope = linkScope
         let source = anchor(over: textItem.range)
-        return UIAction { _ in links.open(target, scope: scope, source: source) }
+        let words = textView.attributedText.attributedSubstring(from: textItem.range).string
+        return UIAction { _ in links.open(target, words: words, scope: scope, source: source) }
     }
 
     func toolItemPrimaryAction(at range: NSRange) -> (() -> Void)? {

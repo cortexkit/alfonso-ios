@@ -92,6 +92,46 @@ import UIKit
         #expect(await client.calls == [FedOperation.spendLimitsStatus.rawValue])
     }
 
+    /// A tracker that says so is asked only for what the page shows: the newest decisions first, and later what came after them.
+    @Test func aTrackerWithSmallerAnswersIsAskedForThem() async throws {
+        let client = Self.Client(status: try Self.statusData("status-in-period"), events: try Self.sample("budget-owner-v1.4", "events.reply"),
+                                 provides: [BudgetWire.screenReads])
+        let model = BudgetsModel(computers: [computer("home", "Studio", client)])
+        await model.refresh()
+        #expect(model.reading?.events.count == 2)
+        await model.refresh()
+        #expect(model.reading?.events.count == 2, "what stood there already counts once")
+        let asked = await client.asked
+        try #require(asked.count == 4)
+        #expect(asked[0]["view"] as? String == "budgets" && asked[0].count == 1)
+        #expect(asked[1]["newest"] as? Bool == true && asked[1]["limit"] as? Int == 50 && asked[1].count == 2)
+        #expect(asked[3]["after"] as? String == "c2" && asked[3].count == 1)
+    }
+
+    /// The tracker's own recording: from the smaller answer the page writes every line as it does from the whole one.
+    @Test func theSmallerAnswerDrawsTheSamePage() throws {
+        struct Exchange: Decodable { let request: Request; let reply: FedJSONValue }
+        struct Request: Decodable { let method: String; let params: [String: FedJSONValue] }
+        let recorded = try JSONDecoder().decode([Exchange].self, from: Data(contentsOf: Self.fixtures("budget-screen-v1-pretag").appendingPathComponent("exchanges.json")))
+        func status(_ params: [String: FedJSONValue]) throws -> BudgetStatus {
+            let exchange = try #require(recorded.first { $0.request.method == FedOperation.spendLimitsStatus.rawValue && $0.request.params == params })
+            return try BudgetWire.decode(BudgetStatus.self, from: JSONEncoder().encode(exchange.reply))
+        }
+        let whole = try status([:]), small = try status(["view": .string("budgets")])
+        #expect(whole.alfonso.values.contains { $0.day.byComputer != nil } && small.alfonso.values.allSatisfy { $0.day.byComputer == nil })
+        let now = BudgetsPresentation.date(1_773_144_000_000)
+        func lines(_ status: BudgetStatus) -> String {
+            let page = presentation(status, at: now)
+            return [String(reflecting: page.overall), String(reflecting: page.defaults), String(reflecting: page.alfonsos),
+                    String(reflecting: page.projects), String(reflecting: page.signIns), String(reflecting: page.uncountedKeys),
+                    String(reflecting: page.computerRows), page.differingLimits.compactMap(\.self).joined(), page.zoneSentence, String(reflecting: status.media)].joined(separator: "\n")
+        }
+        #expect(lines(small) == lines(whole))
+        let newest = try #require(recorded.first { $0.request.method == FedOperation.spendLimitsEvents.rawValue })
+        let events = try BudgetWire.decode(BudgetEvents.self, from: JSONEncoder().encode(newest.reply))
+        #expect(events.rows.map(\.cursor) == ["c2", "c4"] && events.through == "c4")
+    }
+
     @Test func sharesFollowEachPeriodAndMissingIsNotZero() throws {
         let status = try Self.status("status-stale-rollover")
         let date = BudgetsPresentation.date(1767398400000)
@@ -254,7 +294,7 @@ import UIKit
             == Array(["apikey:nano-gpt", "apikey:my-provider:work"].prefix(count)))
         let keys = presentation(status, at: Date()).uncountedKeys
         #expect(keys.map(\.name) == Array(["NanoGPT", "Another API key"].prefix(count)))
-        #expect(keys.map(\.calls) == Array(["12 calls", "3 calls"].prefix(count)))
+        #expect(keys.map(\.calls) == Array(["12 calls this month", "3 calls this month"].prefix(count)))
 
         let page = BudgetsPage(model: BudgetsModel(computers: [computer("home", "home-mac")],
             reading: .init(computer: computer("home", "home-mac"), status: status, events: [], readAt: Date())),
@@ -292,7 +332,7 @@ import UIKit
     @Test func anUnreadableKeyWithoutAPayerHidesNothingElse() throws {
         let rows: [Any] = [["credential_id": "apikey:nano-gpt", "calls_this_month": 1], ["credential_id": 7]]
         let status = try Self.status("status-in-period", edits: ["unknown_payer": rows])
-        #expect(presentation(status, at: Date()).uncountedKeys.map(\.calls) == ["1 call"])
+        #expect(presentation(status, at: Date()).uncountedKeys.map(\.calls) == ["1 call this month"])
         #expect(try Self.status("status-in-period", edits: ["unknown_payer": "later"]).unknownPayer?.keys.isEmpty == true)
     }
 
@@ -341,8 +381,11 @@ import UIKit
         let status: Data?
         let events: Data?
         let errorCode: String?
+        let provides: Set<String>
+        private(set) var asked: [[String: any Sendable]] = []
 
-        init(status: Data? = nil, events: Data? = nil, errorCode: String? = nil) {
+        init(status: Data? = nil, events: Data? = nil, errorCode: String? = nil, provides: Set<String> = []) {
+            self.provides = provides
             self.status = status
             self.events = events
             self.errorCode = errorCode
@@ -350,6 +393,7 @@ import UIKit
 
         func call(method: String, params: [String: any Sendable]) async throws -> Data {
             calls.append(method)
+            asked.append(params)
             switch method {
             case FedOperation.spendLimitsStatus.rawValue: if let status { return status }
             case FedOperation.spendLimitsEvents.rawValue: if let events { return events }
@@ -357,5 +401,7 @@ import UIKit
             }
             throw ManagementCallError(message: "A different explanation", code: errorCode)
         }
+
+        func moduleProvides(_ capability: String, module: String) async -> Bool { module == "astrocyte" && provides.contains(capability) }
     }
 }

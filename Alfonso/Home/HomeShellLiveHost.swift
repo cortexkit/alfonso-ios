@@ -202,7 +202,7 @@ final class HomeShellLiveController {
                 }
                 coordinator.attach(to: controller, restoring: selection)
             })
-        container.navigationItem.title = "Home"
+        container.navigationItem.title = String(localized: .Home.homeTitle)
         coordinator.setSceneState(sceneState)
         coordinator.watchAgentMessageLinks(agentMessageLink)
         coordinator.watchAgentCalls(agentCallLink, revealHome: revealCallHome)
@@ -887,11 +887,11 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             guard let presenter, presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil,
                   !connections.isEmpty else { return }
             let listed = HiringPlaceList.listed(places, holders: holders) { index in
-                Self.computerName(index, names: computerNames) ?? "Unnamed computer"
+                Self.computerName(index, names: computerNames) ?? String(localized: .Home.hireUnnamedComputer)
             }
             let entries: [HiringPlacesSheet.Entry] = listed.map { offer in
                 let connection = HiringConnection(client: computers[offer.computer])
-                let name = Self.computerName(offer.computer, names: computerNames) ?? "Unnamed computer"
+                let name = Self.computerName(offer.computer, names: computerNames) ?? String(localized: .Home.hireUnnamedComputer)
                 return .init(place: offer.place, computerName: name) { [weak self] sheet, name in
                     self?.presentHire(offer.place, computerName: name, on: connection, from: sheet)
                 }
@@ -942,7 +942,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                       guard case .project(let id, let head) = place.kind else { return false }
                       return id == projectID && head.id == headID && place.enabled
                   }) else { return nil }
-            return .init(title: "Hire a Fonso…") { openFromPage(.project(projectID: projectID, computerID: computerID)) }
+            return .init(title: String(localized: .Home.menuHire)) { openFromPage(.project(projectID: projectID, computerID: computerID)) }
         }
         page.reportsLastRow = { [weak self, weak page] headID in
             guard self?.holders[agentID] == index, let page, let workspaceID = page.teamWorkspaceID,
@@ -950,7 +950,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                       guard case .workspace(let id, _) = place.kind else { return false }
                       return id == workspaceID && place.enabled
                   }) else { return nil }
-            return .init(title: "Hire under \(page.teamAgentName)…") {
+            return .init(title: String(localized: .Home.hireUnder(name: page.teamAgentName))) {
                 openFromPage(.workspace(workspaceID: workspaceID, computerID: computerID, reportsTo: headID))
             }
         }
@@ -960,17 +960,17 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                   isCurrent: @escaping @MainActor () -> Bool = { true }) {
         let show: @MainActor (String) -> Void = { [toasts] text in toasts?.show(text, placement: toastPlacement) }
         guard let index = computers.firstIndex(where: { $0.computerID == route.computerID }) else {
-            show(route.isProposal ? "The computer this proposal came from isn't paired with this phone any more."
-                : "That computer isn't paired with this phone any more.")
+            show(route.isProposal ? String(localized: .Home.hireProposalUnpaired)
+                : String(localized: .Home.hireComputerUnpaired))
             return
         }
         let pairedName = Self.computerName(index, names: computerNames)
-        let name = pairedName ?? "Unnamed computer"
+        let name = pairedName ?? String(localized: .Home.hireUnnamedComputer)
         let connection = HiringConnection(client: computers[index])
         Task { [weak self, weak presenter] in
             let offered = await connection.offers()
             guard isCurrent(), self != nil else { show(HiringWords.formUnavailable); return }
-            guard offered else { show("\(name) doesn't let this phone hire Fonsos."); return }
+            guard offered else { show(String(localized: .Home.hireNotAllowed(computer: name))); return }
             let placement: HiringWire.Placement
             let proposal: HiringProposalPrefill?
             switch route {
@@ -984,7 +984,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 guard prefill.decision.action == "hire", let target = prefill.decision.placement,
                       target.role == "workspace_head" && target.workspaceId != nil
                         || target.role == nil && target.hire == true && target.projectId != nil else {
-                    show("This proposal can't be changed on the phone.")
+                    show(String(localized: .Home.hireProposalFixed))
                     return
                 }
                 placement = .init(target)
@@ -1005,9 +1005,13 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 case .workspace(let id, _): id == placement.workspaceID && placement.role == "workspace_head"
                 }
             }) else {
-                let kind = placement.role == "workspace_head" ? "workspace" : "project"
-                let subject = route.isProposal ? "This proposal's \(kind)" : "This \(kind)"
-                show("\(subject) isn't on \(name) any more.")
+                let sentence = switch (placement.role == "workspace_head", route.isProposal) {
+                case (true, true): String(localized: .Home.hireProposalWorkspaceGone(computer: name))
+                case (false, true): String(localized: .Home.hireProposalProjectGone(computer: name))
+                case (true, false): String(localized: .Home.hireWorkspaceGone(computer: name))
+                case (false, false): String(localized: .Home.hireProjectGone(computer: name))
+                }
+                show(sentence)
                 return
             }
             let computerName = pairedName ?? hiringLocations(lastHiringFacts).name(of: index, at: place)
@@ -1606,7 +1610,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private func publishPermissionsFleet() {
         guard permissionsFleet != nil else { return }
         let inputs = latestRows.flatMap { row in
-            [row.id, row.agent.displayName ?? "Unknown Fonso",
+            [row.id, row.agent.displayName ?? String(localized: .Home.permUnknownFonso),
              fleetStaleSources.isEmpty ? String(holders[row.id] ?? -1) : "stale",
              dockFaces[row.id].map { String(describing: ObjectIdentifier($0)) } ?? ""]
         }
@@ -1617,7 +1621,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 ? holders[row.id].flatMap { computers.indices.contains($0) ? computers[$0].computerID : nil }
                 : nil
             return (row.id, PermissionsFleetContext.Agent(
-                name: row.agent.displayName ?? "Unknown Fonso", computerID: computerID,
+                name: row.agent.displayName ?? String(localized: .Home.permUnknownFonso), computerID: computerID,
                 creature: face(for: row.id, needsFocus: false)))
         }, uniquingKeysWith: { first, _ in first }))
     }
@@ -1869,7 +1873,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 }
             }
             guard !items.isEmpty else { return nil }
-            return .init(agentID: row.agentId, name: row.displayName ?? "Fonso", items: items)
+            return .init(agentID: row.agentId, name: row.displayName ?? String(localized: .Home.fonso), items: items)
         }
         attentionList.askGroups = AgentPagePresentation.ordered(groups, .oldestFirst)
         attentionList.faces = Dictionary(attentionList.askGroups.compactMap { group in
@@ -2578,7 +2582,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
 
     private func holderName(for agentID: String) -> String? {
         guard let holder = holders[agentID] else { return nil }
-        return displayName(at: holder) ?? "Unnamed computer"
+        return displayName(at: holder) ?? String(localized: .Home.hireUnnamedComputer)
     }
 
     private func displayName(at index: Int) -> String? {
@@ -3296,7 +3300,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     /// poll.
     private func buildDetailsController(for agentID: String) -> UIViewController {
         guard let row = latestRows.first(where: { $0.agent.agentId == agentID })
-        else { return placeholder("Details") }
+        else { return placeholder(String(localized: .Home.details)) }
         let push = self.push
         let pushConsent = self.pushConsent
         let source = pageSource(for: row.agent)
@@ -3458,7 +3462,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
               let current = chatSession(for: agent), current.harness == chat.harness, current.session == chat.session
         else { return [] }
         return ChatApproval.matched(feed.rows, pending: attention().consents,
-            computer: index, computerID: key, agentID: agentID, name: agent.displayName ?? "Fonso",
+            computer: index, computerID: key, agentID: agentID, name: agent.displayName ?? String(localized: .Home.fonso),
             chat: .init(harness: current.harness, session: current.session), now: now())
     }
 
@@ -3491,7 +3495,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
 
     private func buildBoardController(for agentID: String) -> UIViewController {
         guard let row = latestRows.first(where: { $0.agent.agentId == agentID })
-        else { return placeholder("Board") }
+        else { return placeholder(String(localized: .Home.boardTab)) }
         let push = self.push
         let pushConsent = self.pushConsent
         let source = pageSource(for: row.agent)
@@ -3645,7 +3649,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             binding = previous
         }
         let controller = AlfonChatViewController(
-            agentLabel: row.agent.displayName ?? "Fonso",
+            agentLabel: row.agent.displayName ?? String(localized: .Home.fonso),
             session: session,
             sender: SessionRouteOutboxSender(
                 base: LiveAlfonChatSender(client: client, session: session),
@@ -3817,10 +3821,10 @@ final class EmptyChatPane: UIViewController {
         let body: String?
         switch content {
         case .chat:
-            title = "Chat"
+            title = String(localized: .Home.emptyChatTitle)
             body = nil
         case let .unavailable(state):
-            title = "No chat to show"
+            title = String(localized: .Home.emptyChatNone)
             body = state
         case let .startStatus(status):
             titleLabel.isHidden = true

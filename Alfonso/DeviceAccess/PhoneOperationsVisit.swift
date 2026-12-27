@@ -6,7 +6,8 @@ import Observation
 /// back and forth doesn't read again; the next visit starts empty.
 @MainActor @Observable
 final class PhoneOperationsVisit: Hashable {
-    let computerName: String
+    /// Nil for a computer without a name.
+    let computerName: String?
     private(set) var answer: PhoneOperations?
     private(set) var checkedAt: Date?
     private(set) var failed: Bool
@@ -19,7 +20,7 @@ final class PhoneOperationsVisit: Hashable {
     @ObservationIgnored private var readTask: Task<Void, Never>?
     @ObservationIgnored private var watchTask: Task<Void, Never>?
 
-    init(computerName: String, client: (any ManagementClient)?, now: @escaping () -> Date = { Date() },
+    init(computerName: String?, client: (any ManagementClient)?, now: @escaping () -> Date = { Date() },
          log: ConnectionLog = .app,
          answer: PhoneOperations? = nil, checkedAt: Date? = nil, failed: Bool = false) {
         self.computerName = computerName

@@ -257,13 +257,6 @@ enum ShellsFilter: String, CaseIterable, Identifiable, Sendable {
 
     var id: String { rawValue }
 
-    var title: String {
-        switch self {
-        case .thisAgent: "This Fonso"
-        case .withWorkers: "With workers"
-        }
-    }
-
     var includesWorkers: Bool { self == .withWorkers }
 }
 

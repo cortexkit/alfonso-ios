@@ -488,7 +488,18 @@ final class RoomTranscriptController: UIViewController, UICollectionViewDelegate
         }
     }
 
-    enum ProblemAction: String { case tryNow = "Try now", edit = "Edit", copy = "Copy", delete = "Delete" }
+    enum ProblemAction {
+        case tryNow, edit, copy, delete
+
+        var title: String {
+            switch self {
+            case .tryNow: String(localized: .Rooms.tryNow)
+            case .edit: String(localized: .Rooms.postEdit)
+            case .copy: String(localized: .Rooms.postCopy)
+            case .delete: String(localized: .Rooms.postDelete)
+            }
+        }
+    }
 
     /// What the card of an unsent post offers. A post for a computer that is
     /// gone can be copied, too, since it isn't sent again by itself.
@@ -511,7 +522,7 @@ final class RoomTranscriptController: UIViewController, UICollectionViewDelegate
               let row = model.pendingPosts.first(where: { $0.id == id }), let problem = row.problem else { return }
         guard problem.kind == .waiting || problem.kind == .refused else { return }
         let actions: [SendProblemCard.Action] = Self.problemActions(for: row).map { kind in
-            let title = kind.rawValue
+            let title = kind.title
             return SendProblemCard.Action(id: title, title: title, role: kind == .delete ? .destructive : nil,
                 isProminent: kind == .tryNow || kind == .edit) { [weak self, weak presenter] in
                 presenter?.dismiss(animated: true) { [weak self] in
@@ -596,12 +607,12 @@ final class RoomTranscriptController: UIViewController, UICollectionViewDelegate
             var configuration = UIContentUnavailableConfiguration.empty()
             if placeholder == .empty {
                 configuration.image = UIImage(systemName: "text.bubble")
-                configuration.text = "No activity yet"
-                configuration.secondaryText = "Nobody has posted in this room yet."
+                configuration.text = String(localized: .Rooms.roomEmpty)
+                configuration.secondaryText = String(localized: .Rooms.roomEmptyText)
             } else {
                 configuration.image = UIImage(systemName: "wifi.exclamationmark")
-                configuration.text = "Transcript unavailable"
-                configuration.secondaryText = "This room could not be read just now. It will fill in when the connection recovers."
+                configuration.text = String(localized: .Rooms.roomTranscriptFailed)
+                configuration.secondaryText = String(localized: .Rooms.roomTranscriptFailedExplained)
             }
             let unavailable: UIContentUnavailableView
             #if DEBUG

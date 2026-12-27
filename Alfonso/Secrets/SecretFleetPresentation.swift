@@ -14,6 +14,8 @@ enum SecretFleetPresentation {
     static let unpairedHeading = "A computer that isn't paired here"
     /// The same computer inside a state line.
     static let unpairedInLine = "a computer that isn't paired here"
+    /// With the first digits of its id, where the person has to tell it apart from another one.
+    static func unpairedWithDigits(_ digits: String) -> String { "\(unpairedInLine) (\(digits))" }
     /// Under a computer that hasn't recently said how it holds the name.
     static func mayDifferNote(_ computer: String) -> String { "May not be the same key as \(computer)'s" }
     static let notActiveYet = "Not active yet"

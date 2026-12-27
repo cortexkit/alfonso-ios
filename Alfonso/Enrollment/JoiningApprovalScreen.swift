@@ -39,15 +39,15 @@ struct JoiningApprovalPresentation: Equatable {
     let notice: String?
     let actions: [Action]
 
-    static let withdrawTitle = "Withdraw request"
-    static let codeNote = "Type this code on the device that approves this phone."
-    private static let withdrawFailure = "Couldn't withdraw the request. Check your connection and try again."
+    static let withdrawTitle = String(localized: .Enrollment.withdrawRequest)
+    static let codeNote = String(localized: .Enrollment.joiningCodeNote)
+    private static let withdrawFailure = String(localized: .Enrollment.withdrawFailed)
 
     static func gated(locked: Bool, previous: Self?, withdrawFailed: Bool) -> Self {
-        let reason = locked ? "Unlock this phone to continue waiting for approval."
+        let reason = locked ? String(localized: .Enrollment.unlockToContinue)
             : EnrollmentFailureNotice.Step.enroll.fallback
         return Self(
-            title: previous?.title ?? "Waiting for approval", waiting: true, symbol: previous?.symbol ?? "checkmark.shield",
+            title: previous?.title ?? String(localized: .Enrollment.waitingTitle), waiting: true, symbol: previous?.symbol ?? "checkmark.shield",
             lead: previous?.lead ?? "", deviceName: previous?.deviceName, code: nil, codeNote: nil,
             deadline: previous?.deadline, progress: nil, notice: withdrawFailed ? "\(withdrawFailure) \(reason)" : reason,
             actions: [])
@@ -56,14 +56,12 @@ struct JoiningApprovalPresentation: Equatable {
     /// The account is changing its approval settings, so the enrollment
     /// itself is retried; there is no request yet.
     static func preparing(retryAt: Date?, clock: DeviceApprovalClock) -> Self {
-        let when = retryAt.map { "Alfonso will try again \(clock.moment($0))." }
-            ?? "Alfonso will try again shortly."
+        let again = String(localized: .Enrollment.joinTryAgain(time: retryAt.map(clock.moment)))
         return Self(
-            title: "Your account is changing its settings", waiting: true, symbol: "gearshape.2",
-            lead: "Your account is changing how it approves new devices, so it can't add this phone "
-                + "right now. \(when)",
+            title: String(localized: .Enrollment.accountChangingTitle), waiting: true, symbol: "gearshape.2",
+            lead: String(localized: .Enrollment.accountChangingText) + " " + again,
             deviceName: nil, code: nil, codeNote: nil, deadline: nil, progress: nil, notice: nil,
-            actions: [Action(button: .stop, title: "Stop and sign in later")])
+            actions: [Action(button: .stop, title: String(localized: .Enrollment.stopAndSignInLater))])
     }
 
     static func make(
@@ -76,58 +74,55 @@ struct JoiningApprovalPresentation: Equatable {
         switch phase {
         case .waiting:
             return Self(
-                title: "Waiting for approval", waiting: true, symbol: "checkmark.shield",
-                lead: "Your account needs another of its devices to approve this phone before it can join. "
-                    + "Approve the request on that device.",
+                title: String(localized: .Enrollment.waitingTitle), waiting: true, symbol: "checkmark.shield",
+                lead: String(localized: .Enrollment.waitingLead),
                 deviceName: view.deviceName, code: code, codeNote: codeNote,
                 deadline: deadlineLine(view, clock: clock), progress: nil, notice: noticeLine,
                 actions: [withdraw])
         case .approved:
             return Self(
-                title: "Approved", waiting: true, symbol: "checkmark.shield",
-                lead: "Your account approved this phone.",
+                title: String(localized: .Enrollment.foldersApproved), waiting: true, symbol: "checkmark.shield",
+                lead: String(localized: .Enrollment.approvedLead),
                 deviceName: view.deviceName, code: code, codeNote: nil, deadline: nil,
-                progress: "Finishing adding this phone\u{2026}", notice: noticeLine,
+                progress: String(localized: .Enrollment.finishingJoining), notice: noticeLine,
                 actions: [withdraw])
         case .keyMismatch:
             return Self(
-                title: "Can't finish adding this phone", waiting: true, symbol: "exclamationmark.shield",
-                lead: "This phone was approved, but your account's signing key isn't the one this phone "
-                    + "recorded when it last joined. If you know the account's key was changed, forget the "
-                    + "recorded key to finish. Otherwise withdraw the request.",
+                title: String(localized: .Enrollment.cannotFinishTitle), waiting: true, symbol: "exclamationmark.shield",
+                lead: String(localized: .Enrollment.accountKeyChanged),
                 deviceName: view.deviceName, code: code, codeNote: nil, deadline: nil, progress: nil,
                 notice: noticeLine,
-                actions: [Action(button: .forgetAccountKey, title: "Forget the recorded account key"), withdraw])
+                actions: [Action(button: .forgetAccountKey, title: String(localized: .Enrollment.forgetKeyButton)), withdraw])
         case .missingPushKey:
             return Self(
-                title: "Can't finish adding this phone", waiting: true, symbol: "exclamationmark.shield",
-                lead: "Your account approved this phone.", deviceName: view.deviceName,
+                title: String(localized: .Enrollment.cannotFinishTitle), waiting: true, symbol: "exclamationmark.shield",
+                lead: String(localized: .Enrollment.approvedLead), deviceName: view.deviceName,
                 code: code, codeNote: nil, deadline: nil, progress: nil, notice: noticeLine, actions: [withdraw])
         case let .ended(ending):
             let (title, lead): (String, String)
             switch ending {
             case .withdrawn:
-                (title, lead) = ("Request withdrawn",
-                                 "This phone won't join your account. Sign in again to send a new request.")
+                (title, lead) = (String(localized: .Enrollment.requestWithdrawnTitle),
+                                 String(localized: .Enrollment.requestWithdrawnLead))
             case .cancelled:
-                (title, lead) = ("Request cancelled",
-                                 "The request to add this phone was cancelled. Sign in again to send a new one.")
+                (title, lead) = (String(localized: .Enrollment.requestCancelledTitle),
+                                 String(localized: .Enrollment.requestCancelledLead))
             case .unavailable:
-                (title, lead) = ("Request no longer available",
-                                 "Your account no longer has this phone's request. Sign in again to send a new one.")
+                (title, lead) = (String(localized: .Enrollment.requestGoneTitle),
+                                 String(localized: .Enrollment.requestGoneLead))
             }
             return Self(
                 title: title, waiting: false, symbol: "xmark.circle", lead: lead, deviceName: nil,
                 code: nil, codeNote: nil, deadline: nil, progress: nil, notice: nil,
-                actions: [Action(button: .signInAgain, title: "Sign in again")])
+                actions: [Action(button: .signInAgain, title: String(localized: .Enrollment.signInAgain))])
         case .completed:
             return added
         }
     }
 
     static let added = Self(
-        title: "Added to your account", waiting: false, symbol: "checkmark.circle",
-        lead: "This phone is now one of your account's devices.", deviceName: nil, code: nil,
+        title: String(localized: .Enrollment.joinedTitle), waiting: false, symbol: "checkmark.circle",
+        lead: String(localized: .Enrollment.joinedLead), deviceName: nil, code: nil,
         codeNote: nil, deadline: nil, progress: nil, notice: nil, actions: [])
 
     /// When the account adds the phone by itself if nobody decides first.
@@ -135,27 +130,26 @@ struct JoiningApprovalPresentation: Equatable {
     static func deadlineLine(_ view: DeviceApprovalEnrollmentView, clock: DeviceApprovalClock) -> String {
         let deadline = deviceApprovalDate(view.activateAfterMS)
         if view.automaticHold != nil {
-            return "If nobody approves or cancels it, this phone joins by itself "
-                + "\(clock.moment(deadline)) at the earliest."
+            return String(localized: .Enrollment.joinsByItselfEarliest(time: clock.moment(deadline)))
         }
         if deadline <= clock.now {
-            return "This phone joins by itself soon unless someone cancels the request."
+            return String(localized: .Enrollment.joinsByItselfSoon)
         }
-        return "If nobody approves or cancels it, this phone joins by itself \(clock.moment(deadline))."
+        return String(localized: .Enrollment.joinsByItself(time: clock.moment(deadline)))
     }
 
     private static func noticeText(
         _ notice: JoiningApprovalModel.Notice, nextPollAt: Date, clock: DeviceApprovalClock,
         accountRecovery: EnrollmentFailureNotice.AccountRecovery
     ) -> String {
-        let again = nextPollAt > clock.now ? "Trying again \(clock.moment(nextPollAt))." : "Trying again now."
+        let again = nextPollAt > clock.now ? String(localized: .Enrollment.checkingAgain(time: clock.moment(nextPollAt))) : String(localized: .Enrollment.checkingAgainNow)
         switch notice {
-        case .checkFailed: return "Couldn't check with your account. \(again)"
+        case .checkFailed: return String(localized: .Enrollment.joiningCheckFailed) + " " + again
         case .appTooOld: return AppTooOld.sentence
-        case .accountChanging: return "Your account is changing its settings. \(again)"
+        case .accountChanging: return String(localized: .Enrollment.accountChangingNotice) + " " + again
         case .withdrawFailed: return withdrawFailure
         case .missingPushKey:
-            return "This phone no longer has the notification key for this request. Withdraw the request to sign in again."
+            return String(localized: .Enrollment.notificationKeyLost)
         case let .couldNotFinish(failure): return failure.sentence(accountRecovery: accountRecovery)
         }
     }
@@ -312,10 +306,9 @@ final class JoiningApprovalScreen: UIViewController {
     }
 
     static let forgetKeyPrompt = PaperConfirmationContent.Prompt(
-        title: "Forget the recorded account key?",
-        message: "Do this only if you know your account's signing key was changed. "
-            + "This phone then trusts the key the account sends next.",
-        confirmTitle: "Forget the key", cancelTitle: "Keep it", multilineTextSpacing: 2)
+        title: String(localized: .Enrollment.forgetKeyTitle),
+        message: String(localized: .Enrollment.forgetKeyText),
+        confirmTitle: String(localized: .Enrollment.forgetKeyYes), cancelTitle: String(localized: .Enrollment.leaveKeep), multilineTextSpacing: 2)
 
     static func forgetKeyConfirmation(confirm: @escaping () -> Void) -> PaperConfirmationController {
         PaperConfirmationController(forgetKeyPrompt, onConfirm: confirm)
@@ -377,10 +370,10 @@ struct JoiningApprovalContent {
         var rows: [MenuBox] = []
         if !presentation.lead.isEmpty { rows.append(Draw.text(presentation.lead, width: w)) }
         if let name = presentation.deviceName {
-            rows.append(Draw.named("\u{201C}\(name)\u{201D}", prefix: "This phone is listed as ", width: w))
+            rows.append(Draw.named("\u{201C}\(name)\u{201D}", in: { String(localized: .Enrollment.joiningListedAs(name: $0)) }, width: w))
         }
         if let code = presentation.code {
-            var items = [MenuBox.section("CODE", width: w), Draw.highlightedCode(code, width: w, inset: 16, vertical: 14, radius: 16)]
+            var items = [MenuBox.section(String(localized: .Enrollment.codeHeading), width: w), Draw.highlightedCode(code, width: w, inset: 16, vertical: 14, radius: 16)]
             if let note = presentation.codeNote { items.append(Draw.text(note, Draw.meta, PaperPalette.inkSoft, width: w)) }
             rows.append(.column(items, gap: 6, width: w))
         }

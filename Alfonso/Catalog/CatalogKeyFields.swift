@@ -44,10 +44,10 @@ import UIKit
 }
 
 @MainActor final class CatalogKeyFields {
-    let apiKey = CatalogKeyTextField("API key", secure: true)
-    let issuerID = CatalogKeyTextField("Issuer ID")
-    let keyID = CatalogKeyTextField("Key ID")
-    let label = CatalogKeyTextField("Label (optional)", placeholder: "For example, Work")
+    let apiKey = CatalogKeyTextField(String(localized: .Catalog.secretKindKey), secure: true)
+    let issuerID = CatalogKeyTextField(String(localized: .Catalog.keyIssuerId))
+    let keyID = CatalogKeyTextField(String(localized: .Catalog.keyKeyId))
+    let label = CatalogKeyTextField(String(localized: .Catalog.keyLabel), placeholder: String(localized: .Catalog.keyLabelExample))
     let form: CatalogSignIns.KeyForm
     let keyPage: URL?
     let note: String?
@@ -62,8 +62,9 @@ import UIKit
     private(set) var refusedNames = RefusedKeyNames()
     private var providerName = ""
 
-    static let labelRequirement = "Use up to 64 letters A–Z or a–z, digits, periods, hyphens or underscores."
-    static let unreadableFile = "Couldn’t read this file. Choose a .p8 key file up to 4 KB."
+    static let labelRequirement = String(localized: .Catalog.keyLabelLetters)
+    static let unreadableFile = String(localized: .Catalog.keyFileUnreadable(
+        size: ByteCountFormatter.string(fromByteCount: Int64(CatalogSignIns.KeyForm.privateKey.maxBytes), countStyle: .binary)))
 
     init(form: CatalogSignIns.KeyForm, provider: CatalogSignIns.Provider? = nil) {
         self.form = form
@@ -74,7 +75,7 @@ import UIKit
     /// Names the site, so the person knows where the tap leads.
     static func keyPageTitle(_ page: URL) -> String {
         let host = page.host() ?? ""
-        return "Get a key on \(host.hasPrefix("www.") ? String(host.dropFirst(4)) : host)"
+        return String(localized: .Catalog.keyGetOn(site: host.hasPrefix("www.") ? String(host.dropFirst(4)) : host))
     }
 
     var editors: [CatalogKeyTextField] {
@@ -87,8 +88,8 @@ import UIKit
     /// Why the label can't be sent as typed, or nil when it can.
     var labelProblem: String? {
         let name = label.text ?? ""
-        if refusedNames.contains(name), !name.isEmpty { return "A key named \(name) already exists. Choose another name." }
-        if !refusedNames.allow(name) { return "Another \(providerName) key is already saved. Give this one a name." }
+        if refusedNames.contains(name), !name.isEmpty { return String(localized: .Catalog.keyNameTaken(name: name)) }
+        if !refusedNames.allow(name) { return String(localized: .Catalog.keyNeedsName(provider: providerName)) }
         return CatalogKeyDeposit.isValidLabel(name) ? nil : Self.labelRequirement
     }
 
@@ -111,7 +112,7 @@ import UIKit
         settleLabelProblem()
     }
 
-    private var labelTitle: String { refusedNames.isEmpty ? "Label (optional)" : "Name" }
+    private var labelTitle: String { refusedNames.isEmpty ? String(localized: .Catalog.keyLabel) : String(localized: .Catalog.secretName) }
 
     var canSubmit: Bool {
         func filled(_ field: CatalogKeyTextField) -> Bool {
@@ -162,7 +163,7 @@ import UIKit
         var rows: [MenuBox]
         switch form {
         case .apiKey:
-            rows = standalone(apiKey, title: "API key")
+            rows = standalone(apiKey, title: String(localized: .Catalog.secretKindKey))
             if let keyPage, let field = rows.popLast() {
                 let title = Self.keyPageTitle(keyPage)
                 let words = layout.words(title, width: width - 12, weight: .medium, color: PaperPalette.info)
@@ -171,8 +172,8 @@ import UIKit
                     .action(title) { openKeyPage(keyPage) }], gap: 0, width: width))
             }
         case .appStoreConnect:
-            let title = file == nil ? "Choose file…" : "Change file…"
-            let fileLabel = "Private key (.p8)"
+            let title = file == nil ? String(localized: .Catalog.keyChooseFile) : String(localized: .Catalog.keyChangeFile)
+            let fileLabel = String(localized: .Catalog.keyPrivateKey)
             let fileRow: MenuBox
             if layout.category.isAccessibilityCategory {
                 let words = layout.words(title, width: inner, color: PaperPalette.info)
@@ -189,17 +190,17 @@ import UIKit
                                        (pick, CGPoint(x: inner - pick.size.width, y: 0))], width: inner, height: height)
             }
             let details = MenuBox.column([
-                caption("Issuer ID", width: inner), editor(issuerID, width: inner),
+                caption(String(localized: .Catalog.keyIssuerId), width: inner), editor(issuerID, width: inner),
                 MenuFurnitureLayout.rule(inner).inset(bottom: 6),
-                caption("Key ID", width: inner), editor(keyID, width: inner),
+                caption(String(localized: .Catalog.keyKeyId), width: inner), editor(keyID, width: inner),
                 MenuFurnitureLayout.rule(inner),
                 fileRow,
             ], gap: 2, width: inner)
-            rows = [caption("Key details", width: width).inset(x: 6, top: 0, bottom: 0, width: width),
+            rows = [caption(String(localized: .Catalog.keyDetails), width: width).inset(x: 6, top: 0, bottom: 0, width: width),
                     Self.card(details.inset(x: inset, top: 10, bottom: 6, width: width))]
             if file != nil {
                 let check = MenuBox.icon("checkmark.circle", size: 15, color: PaperPalette.moss)
-                let status = layout.words("File selected", width: width - check.size.width - 6, color: PaperPalette.moss)
+                let status = layout.words(String(localized: .Catalog.keyFileSelected), width: width - check.size.width - 6, color: PaperPalette.moss)
                 rows.append(.line([check, status], gap: 6))
             } else if fileUnreadable {
                 rows.append(layout.note(Self.unreadableFile, width: width))

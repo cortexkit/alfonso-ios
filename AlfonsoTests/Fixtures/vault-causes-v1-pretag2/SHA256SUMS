@@ -1,0 +1,6 @@
+a772a96d40b07a2a54e906d003ba8fc9358d66a7c985c9fcb54eeac3d848248f  0.7.0/vectors/secret-key-unusable-v1/deposit.placeholder_text.json
+14a4b91fd197c9b1535bd95994e87f079b15717cae16f4b450066acd9a064e0d  0.7.0/vectors/secret-key-unusable-v1/deposit.too_short.json
+382b79606b5e56ee165b8839a7eba37d20be85da477ff11cb2480adae8fd3e7a  0.7.0/vectors/secret-key-unusable-v1/deposit.unsendable_character.json
+62f19ae78b7c9f96c4691e98b281f87241a748b588cfabe572a2cbb23e5be2de  next/vectors/secret-key-unusable-v1/deposit.placeholder_text.json
+44c4a9a3f53cb7acb66576c5fba8318e963b7df6799a85200bf5ed016f49ad16  next/vectors/secret-key-unusable-v1/deposit.too_short.json
+d3144fbb97a8a8f91e6a9b0b9bae5214a5b56a138d6d64ca7a74969174421103  next/vectors/secret-key-unusable-v1/deposit.unsendable_character.json

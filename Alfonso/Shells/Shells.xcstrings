@@ -1,0 +1,714 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "countdown_hours": {
+      "comment": "How long a shell has run or been quiet, alone or in a sentence such as “Quiet for 4 min”; also how long a call took. h stands for hours. hours: 1 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)@ h"
+          }
+        }
+      }
+    },
+    "countdown_hours_minutes": {
+      "comment": "How long a shell has run or been quiet, alone or in a sentence such as “Quiet for 4 min”; also how long a call took. h stands for hours, min for minutes. hours: 1 or more; minutes: 1 to 59.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)@ h %(minutes)lld min"
+          }
+        }
+      }
+    },
+    "countdown_minutes": {
+      "comment": "How long a shell has run or been quiet, alone or in a sentence such as “Quiet for 4 min”; also how long a call took. min stands for minutes. count: 1 to 59.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lld min"
+          }
+        }
+      }
+    },
+    "countdown_seconds": {
+      "comment": "How long a shell has run or been quiet, alone or in a sentence such as “Quiet for 4 min”; also how long a call took. s stands for seconds. count: 0 to 59.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lld s"
+          }
+        }
+      }
+    },
+    "end_cancelled": {
+      "comment": "Under a shell’s output: how it ended. The time it took can follow after a middle dot. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. The piece of work that had started the command was over.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped when its work ended"
+          }
+        }
+      }
+    },
+    "end_ended": {
+      "comment": "How a shell ended, in its row and under its output, where the time it took can follow after a middle dot. Nobody knows more than that it ended. A shell is a command that a Fonso, an AI partner of the person, runs on a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ended"
+          }
+        }
+      }
+    },
+    "end_exit": {
+      "comment": "Under a shell’s output: how it ended. The time it took can follow after a middle dot. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. how: Finished or Failed. code: the number with which a program says how it went; 0 means well, any other number means a fault.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(how)@ · exit %(code)@"
+          }
+        }
+      }
+    },
+    "end_failed": {
+      "comment": "Under a shell’s output, before “ · exit 1”: the command ended with a fault. A shell is a command that a Fonso, an AI partner of the person, runs on a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        }
+      }
+    },
+    "end_finished": {
+      "comment": "How a shell ended, in its row and under its output, where the time it took can follow after a middle dot: by itself. A shell is a command that a Fonso, an AI partner of the person, runs on a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finished"
+          }
+        }
+      }
+    },
+    "end_folder": {
+      "comment": "Under a shell’s output: how it ended. The time it took can follow after a middle dot. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. The person no longer allows the Fonso to use the folder in which the command ran.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped when its folder access was withdrawn"
+          }
+        }
+      }
+    },
+    "end_killed": {
+      "comment": "Under a shell’s output: how it ended. The time it took can follow after a middle dot. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. The Fonso or the computer stopped it. It: the command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped before it finished"
+          }
+        }
+      }
+    },
+    "end_lost": {
+      "comment": "Under a shell’s output: how it ended. The time it took can follow after a middle dot. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. The computer doesn’t know the outcome.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ended, but how it ended was lost"
+          }
+        }
+      }
+    },
+    "end_signal": {
+      "comment": "Under a shell’s output: how it ended. The time it took can follow after a middle dot. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. The computer’s system ended it. number: the number of the system’s signal, such as 9.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped by signal %(number)@"
+          }
+        }
+      }
+    },
+    "end_timeout": {
+      "comment": "Under a shell’s output: how it ended. The time it took can follow after a middle dot. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. It took longer than it was allowed to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped by a timeout"
+          }
+        }
+      }
+    },
+    "pkg_close": {
+      "comment": "VoiceOver label for the close icon at the top of a shell’s page: closes the page. The shell goes on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "shell_earlier_output": {
+      "comment": "In place of a shell’s output or above it. Output is what a command prints. The computer sent only the last part.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier output isn't shown."
+          }
+        }
+      }
+    },
+    "shell_had_ended": {
+      "comment": "Below a shell’s output, in place of the button “Hold to stop” or above it. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. It: the shell. The person tried to stop it, but it had ended before.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It had already ended."
+          }
+        }
+      }
+    },
+    "shell_hold_hint": {
+      "comment": "VoiceOver hint on the button “Hold to stop”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold for a second and a half to stop the command."
+          }
+        }
+      }
+    },
+    "shell_hold_to_stop": {
+      "comment": "Button below the output of a shell that is still running. It works only when it’s held for a second and a half. A shell is a command that a Fonso, an AI partner of the person, runs on a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold to stop"
+          }
+        }
+      }
+    },
+    "shell_not_listed": {
+      "comment": "Below a shell’s output, in place of the button “Hold to stop” or above it. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. The computer no longer knows this shell, so it can’t be stopped.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This shell isn't listed any more."
+          }
+        }
+      }
+    },
+    "shell_output_dropped": {
+      "comment": "In place of a shell’s output or above it. Output is what a command prints. The app threw the oldest lines away while the page was open, because there were too many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Older output was dropped to keep the phone's copy small."
+          }
+        }
+      }
+    },
+    "shell_output_not_live": {
+      "comment": "In place of a shell’s output or above it. Output is what a command prints. The program on the computer is too old to send it while the command runs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live output isn't available yet."
+          }
+        }
+      }
+    },
+    "shell_read_only": {
+      "comment": "Below a shell’s output, in place of the button “Hold to stop” or above it. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. This phone doesn’t have the right to stop them. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can look at shells on %(computer)@, but not stop them."
+          }
+        }
+      }
+    },
+    "shell_read_only__the_computer": {
+      "comment": "Below a shell’s output, in place of the button “Hold to stop” or above it. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. This phone doesn’t have the right to stop them. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can look at shells on the computer, but not stop them."
+          }
+        }
+      }
+    },
+    "shell_stop": {
+      "comment": "Stops the command that runs in a shell: the button that says yes to “Stop the command?”, and the action that VoiceOver offers on the button “Hold to stop”. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "shell_stop_ends": {
+      "comment": "Below the button “Hold to stop” on a shell’s page, and in the question whether to stop it. This: stopping it. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ends the command on %(computer)@."
+          }
+        }
+      }
+    },
+    "shell_stop_ends__the_computer": {
+      "comment": "Below the button “Hold to stop” on a shell’s page, and in the question whether to stop it. This: stopping it. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ends the command on the computer."
+          }
+        }
+      }
+    },
+    "shell_stop_question": {
+      "comment": "Title of the question that VoiceOver users answer instead of holding the button. The command: what runs in the shell.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop the command?"
+          }
+        }
+      }
+    },
+    "shell_stop_seen": {
+      "comment": "Below the button “Hold to stop” on a shell’s page, and in the question whether to stop it. It: the command. name: the Fonso that runs it, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ sees that you stopped it."
+          }
+        }
+      }
+    },
+    "shell_stop_seen__this_fonso": {
+      "comment": "Below the button “Hold to stop” on a shell’s page, and in the question whether to stop it. It: the command. This Fonso: the AI partner that runs it. Use this form when its name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso sees that you stopped it."
+          }
+        }
+      }
+    },
+    "shell_stop_unanswered": {
+      "comment": "Below a shell’s output, in place of the button “Hold to stop” or above it. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. The person tried to stop the command, and it may still run. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't answer."
+          }
+        }
+      }
+    },
+    "shell_stop_unanswered__the_computer": {
+      "comment": "Below a shell’s output, in place of the button “Hold to stop” or above it. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. The person tried to stop the command, and it may still run. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer didn't answer."
+          }
+        }
+      }
+    },
+    "shell_stop_unconfirmed": {
+      "comment": "Below a shell’s output, in place of the button “Hold to stop” or above it. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. It: the command. The person tried to stop it, and it may still run. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ couldn't confirm that it stopped."
+          }
+        }
+      }
+    },
+    "shell_stop_unconfirmed__the_computer": {
+      "comment": "Below a shell’s output, in place of the button “Hold to stop” or above it. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. It: the command. The person tried to stop it, and it may still run. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't confirm that it stopped."
+          }
+        }
+      }
+    },
+    "shell_stop_unreachable": {
+      "comment": "Below a shell’s output, in place of the button “Hold to stop” or above it. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. This: the command. The phone has no connection to the computer now. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn't answering, so this can't be stopped from here."
+          }
+        }
+      }
+    },
+    "shell_stop_unreachable__the_computer": {
+      "comment": "Below a shell’s output, in place of the button “Hold to stop” or above it. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. This: the command. The phone has no connection to the computer now. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer isn't answering, so this can't be stopped from here."
+          }
+        }
+      }
+    },
+    "shell_stopping": {
+      "comment": "Below a shell’s output, in place of the button “Hold to stop” or above it. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. The computer hasn’t confirmed yet that the command was stopped.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopping…"
+          }
+        }
+      }
+    },
+    "shells_and_workers": {
+      "comment": "Choice above the list of shells: those of this Fonso and also those of the workers to which it gave work. A shell is a command that a Fonso, an AI partner of the person, runs on a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With workers"
+          }
+        }
+      }
+    },
+    "shells_build_server": {
+      "comment": "Where a shell runs, in the last line of its row and on its page. A build server is a separate computer that builds and tests programs. The state of the job there can follow after a middle dot.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build server"
+          }
+        }
+      }
+    },
+    "shells_exit": {
+      "comment": "Short state of a shell at the end of its row and at the top of its page. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. It ended. code: the number with which a program says how it went; 0 means well, any other number means a fault.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit %(code)@"
+          }
+        }
+      }
+    },
+    "shells_lost": {
+      "comment": "Short state of a shell at the end of its row and at the top of its page. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. It ended, but the computer doesn’t know how.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lost"
+          }
+        }
+      }
+    },
+    "shells_minutes_seconds": {
+      "comment": "How long a shell has run or been quiet, alone or in a sentence such as “Quiet for 4 min”; also how long a call took. min stands for minutes, s for seconds. Both: 1 to 59.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lld min %(seconds)lld s"
+          }
+        }
+      }
+    },
+    "shells_newest": {
+      "comment": "Button over a shell’s output, with an arrow down: goes to the end, where new output appears.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest"
+          }
+        }
+      }
+    },
+    "shells_no_output_yet": {
+      "comment": "In place of a shell’s output or above it. Output is what a command prints. The page has just been opened, and nothing has arrived yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for output…"
+          }
+        }
+      }
+    },
+    "shells_nothing_printed": {
+      "comment": "In place of a shell’s output or above it. Output is what a command prints. The command hasn’t printed anything.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing printed."
+          }
+        }
+      }
+    },
+    "shells_only_own": {
+      "comment": "Choice above the list of shells: only those that this Fonso itself runs, not its workers’. A shell is a command that a Fonso, an AI partner of the person, runs on a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso"
+          }
+        }
+      }
+    },
+    "shells_phase_done": {
+      "comment": "State of a job on the build server, after “Build server · ”, so it begins small. The job has ended.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "done"
+          }
+        }
+      }
+    },
+    "shells_queued": {
+      "comment": "State of a job on the build server, after “Build server · ”, so it begins small. The job stands in the server’s line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "queued"
+          }
+        }
+      }
+    },
+    "shells_quiet": {
+      "comment": "Short state of a shell at the end of its row and at the top of its page. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. It’s still running but has printed nothing for a while. time: how long, such as 4 min.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiet for %(time)@"
+          }
+        }
+      }
+    },
+    "shells_running": {
+      "comment": "State of a job on the build server, after “Build server · ”, so it begins small. The job is being worked on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "running"
+          }
+        }
+      }
+    },
+    "shells_running_for": {
+      "comment": "Short state of a shell at the end of its row and at the top of its page. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. It’s running. time: for how long, such as 2 min 14 s.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running · %(time)@"
+          }
+        }
+      }
+    },
+    "shells_sending": {
+      "comment": "State of a job on the build server, after “Build server · ”, so it begins small. The job is on its way to the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sending"
+          }
+        }
+      }
+    },
+    "shells_signal": {
+      "comment": "Short state of a shell at the end of its row and at the top of its page. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. The computer’s system ended it. signal: the number of the system’s signal, such as 9.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signal %(signal)@"
+          }
+        }
+      }
+    },
+    "shells_stopped": {
+      "comment": "Short state of a shell at the end of its row and at the top of its page. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. It was stopped before it had finished, by the Fonso or by the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped"
+          }
+        }
+      }
+    },
+    "shells_stopped_by_reader": {
+      "comment": "How a shell ended: the person using the app stopped it. In its row, at the top of its page, and under its output, where the time of day can follow after a middle dot. A shell is a command that a Fonso, an AI partner of the person, runs on a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped by you"
+          }
+        }
+      }
+    },
+    "shells_timed_out": {
+      "comment": "Short state of a shell at the end of its row and at the top of its page. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. It was stopped because it took too long.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timed out"
+          }
+        }
+      }
+    },
+    "shells_waiting": {
+      "comment": "Short state of a shell at the end of its row and at the top of its page. A shell is a command that a Fonso, an AI partner of the person, runs on a computer. It hasn’t begun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting to start"
+          }
+        }
+      }
+    },
+    "shells_waits_for_runner": {
+      "comment": "State of a job on the build server, after “Build server · ”, so it begins small. A runner is one of the server’s machines; all are busy or being started.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for a runner"
+          }
+        }
+      }
+    },
+    "text_withheld": {
+      "comment": "In place of a line of a shell’s output: the computer didn’t send it, because it couldn’t make sure that it holds no secret.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Output withheld"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

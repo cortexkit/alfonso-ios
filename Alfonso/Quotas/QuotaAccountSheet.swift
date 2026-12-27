@@ -124,7 +124,7 @@ final class QuotaAccountSheet: MenuScrollPage {
         let providerName = QuotasPresentation.providerName(entry.provider)
         let inside = width - 32
         var heading: [MenuBox] = [.section(providerName.uppercased(), width: width),
-            .text(QuotasPresentation.accountName(entry) ?? providerName, MenuFurnitureLayout.rounded(22, .semibold),
+            .text(QuotasPresentation.rowName(entry), MenuFurnitureLayout.rounded(22, .semibold),
                   PaperPalette.ink, width: width, selectable: true)]
         if let org = entry.organisation, org != entry.email {
             heading.append(.text(org, .systemFont(ofSize: 14), PaperPalette.inkSoft, width: width))
@@ -134,25 +134,25 @@ final class QuotaAccountSheet: MenuScrollPage {
             let windows = entry.windows.map { window -> MenuBox in
                 let row = QuotaWindowRow.row(window, now: now, width: inside).combined
                 guard let resets = window.resetsAt else { return row }
-                let exact = MenuBox.text("Starts over \(resets.formatted(date: .abbreviated, time: .shortened))",
+                let exact = MenuBox.text(String(localized: .Quotas.quotaStartsOver(time: resets.formatted(date: .abbreviated, time: .shortened))),
                     MenuFurnitureLayout.rounded(11, .medium), PaperPalette.inkFaint, width: inside)
                 return .column([row, exact], gap: 6, width: inside)
             }
-            groups.append(section("LIMITS", rows: windows, width: width))
+            groups.append(section(String(localized: .Quotas.quotaHeadLimits), rows: windows, width: width))
         }
         if !entry.unmeteredPools.isEmpty {
-            groups.append(section("POOLS", rows: entry.unmeteredPools.map { QuotaUnmeteredRow.row($0, width: inside).combined },
+            groups.append(section(String(localized: .Quotas.quotaHeadPools), rows: entry.unmeteredPools.map { QuotaUnmeteredRow.row($0, width: inside).combined },
                                   width: width))
         }
         if !entry.pools.isEmpty {
-            groups.append(section("CREDIT", rows: entry.pools.map { QuotaPoolRow.row($0, now: now, width: inside).combined }, width: width))
+            groups.append(section(String(localized: .Quotas.quotaHeadCredit), rows: entry.pools.map { QuotaPoolRow.row($0, now: now, width: inside).combined }, width: width))
         }
         let codexResult = savedResetOutcome.flatMap { $0.isVisible(in: current) ? $0 : nil }
         let claudeResults = claudeResetOutcomes.filter { $0.value.isVisible(in: current) }
         if let saved = entry.savedResets, saved.availableCount > 0 || codexResult != nil || !claudeResults.isEmpty {
             let rows = entry.provider == "claude" ? claudeRows(saved, display: current, results: claudeResults, width: inside) :
                 codexRows(saved, display: current, result: codexResult, width: inside)
-            groups.append(section("SAVED RESETS", rows: rows, width: width))
+            groups.append(section(String(localized: .Quotas.quotaHeadResets), rows: rows, width: width))
         }
         var facts: [MenuBox] = []
         func fact(_ title: String, _ value: String?) {
@@ -162,15 +162,15 @@ final class QuotaAccountSheet: MenuScrollPage {
             let detail = MenuBox.text(value, font, PaperPalette.ink, width: inside - name.size.width - 8, alignment: .right)
             facts.append(MenuFurnitureLayout.trailing(name, font: font, detail, rightFont: font, width: inside))
         }
-        fact("Plan", entry.plan.map(QuotasPresentation.plan))
-        fact("Read", entry.fetchedAt.map { QuotasPresentation.age(of: $0, now: now) })
+        fact(String(localized: .Quotas.quotasPlan), entry.plan.map(QuotasPresentation.plan))
+        fact(String(localized: .Quotas.quotasRead), entry.fetchedAt.map { QuotasPresentation.age(of: $0, now: now) })
         if let stale = entry.stale {
-            fact("Refresh", "failing" + (stale.since.map { " since \(QuotasPresentation.age(of: $0, now: now))" } ?? ""))
-            fact("Why", QuotasPresentation.staleReason(stale.reason))
+            fact(String(localized: .Quotas.quotasRefresh), stale.since.map { String(localized: .Quotas.quotaFailingSince(age: QuotasPresentation.age(of: $0, now: now))) } ?? String(localized: .Quotas.quotaFailing))
+            fact(String(localized: .Quotas.quotasWhy), QuotasPresentation.staleReason(stale.reason))
         }
-        fact(current.computers.count > 1 ? "Computers" : "Computer",
+        fact(String(localized: .Quotas.quotaComputers(count: current.computers.count)),
              current.computers.isEmpty ? nil : current.computers.joined(separator: ", "))
-        groups.append(section("READING", rows: facts, width: width))
+        groups.append(section(String(localized: .Quotas.quotaHeadReading), rows: facts, width: width))
         scroll.rowGap = 22
         return groups
     }
@@ -183,9 +183,9 @@ final class QuotaAccountSheet: MenuScrollPage {
     }
 
     private func codexRows(_ saved: QuotaSavedResets, display: Display, result: ResetResult?, width: CGFloat) -> [MenuBox] {
-        var rows: [MenuBox] = [.text(saved.availableCount == 1 ? "1 reset to use" : "\(saved.availableCount) resets to use",
+        var rows: [MenuBox] = [.text(String(localized: .Quotas.quotaResets(count: saved.availableCount)),
                                      .systemFont(ofSize: 15), PaperPalette.ink, width: width)]
-        rows += saved.expiries.map { .text("Expires \(QuotasPresentation.date($0, now: now))",
+        rows += saved.expiries.map { .text(String(localized: .Quotas.quotaExpiresFirst(day: QuotasPresentation.date($0, now: now))),
                                            MenuFurnitureLayout.meta, PaperPalette.inkSoft, width: width) }
         let controls = SavedResetControl.rows(remaining: saved.availableCount,
              computerName: result?.computer ?? display.resetComputer,
@@ -204,13 +204,13 @@ final class QuotaAccountSheet: MenuScrollPage {
             var parts = [MenuFurnitureLayout.trailing(title, font: titleFont, count, rightFont: MenuFurnitureLayout.meta, width: width)]
             if let note = kind.explanation { parts.append(.text(note, MenuFurnitureLayout.meta, PaperPalette.inkSoft, width: width)) }
             if let expires = kind.soonestExpiresAt {
-                parts.append(.text("Expires \(QuotasPresentation.date(expires, now: now))", MenuFurnitureLayout.meta, PaperPalette.inkSoft, width: width))
+                parts.append(.text(String(localized: .Quotas.quotaExpiresFirst(day: QuotasPresentation.date(expires, now: now))), MenuFurnitureLayout.meta, PaperPalette.inkSoft, width: width))
             }
             if kind.isKnown {
                 let state = ClaudeSavedResetRows.controlState(kind: kind.kind, checkingKind: kindChecking,
                      workingKind: workingKind, canUse: display.allowedKinds.contains(kind.kind) && !display.resetInFlight)
                 let result = results[kind.kind]
-                let controls = SavedResetControl.rows(remaining: kind.availableCount, provider: "claude", kindName: kind.name,
+                let controls = SavedResetControl.rows(remaining: kind.availableCount, provider: "claude", kind: kind.kind,
                      computerName: result?.computer ?? display.resetComputer,
                     enabled: useClaudeSavedReset != nil && display.offersHold, checking: state.checking,
                     working: workingKind == kind.kind, blocked: state.blocked, showsFootnote: false,

@@ -89,6 +89,13 @@ struct PermissionsReferenceTests {
                         button.sendActions(for: .touchUpInside)
                         // The fitted sheet can animate again after its first layout recalculates the detent.
                         try await Task.sleep(for: .milliseconds(700))
+                        // Until the sheet has arrived, nothing on it takes a touch, and a slow machine needs longer.
+                        _ = await WatchTestSupport.eventually {
+                            guard let revoke = WindowAccessibilityTree.elements(in: window).compactMap({ $0 as? UIControl })
+                                .last(where: { $0.accessibilityLabel == "Revoke" }) else { return false }
+                            let center = revoke.convert(CGPoint(x: revoke.bounds.midX, y: revoke.bounds.midY), to: window)
+                            return window.hitTest(center, with: nil)?.isDescendant(of: revoke) == true
+                        }
                     }
                     if state == .holdersBottom {
                         let scroll = page.scroll

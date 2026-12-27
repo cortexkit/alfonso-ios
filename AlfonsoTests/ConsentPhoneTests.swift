@@ -894,7 +894,8 @@ struct CingulateCardTests {
             """.utf8))
         #expect(AgentPagePresentation.needsYouGroups(rows: [row], asks: [], consents: store.pending).isEmpty,
                 "an empty read left an agent's group in the bell's list")
-        let source = try Self.source("Alfonso/Home/AttentionListView.swift")
+        let source = try UserFacingCopyTests.sourceWithCatalogCopy(
+            at: UserFacingCopyTests.repositoryRoot.appendingPathComponent("Alfonso/Home/AttentionListView.swift"))
         // The All tab shows "Nothing needs you." when neither the bell's model,
         // the account's device approvals nor a pending account deletion has
         // anything to show.

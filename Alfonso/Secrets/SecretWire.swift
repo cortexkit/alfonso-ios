@@ -38,6 +38,10 @@ enum SecretModule {
     static let depositAADTag = "ck-secret-deposit-aad/v1"
     static let depositPlaintextTag = "ck-secret-deposit-plaintext/v1"
 
+    /// What a vault provides that can delete a password saved on another
+    /// computer (`secret.delete {name, computer, items}`).
+    static let deleteElsewhere = "secret-delete-elsewhere/v1"
+
     /// The version tag every approval envelope carries.
     static let envelopeTag = "ck-secret-use-envelope/v1"
 
@@ -85,6 +89,8 @@ enum SecretModule {
     /// Envelope items. An agent card or a delete carries exactly one; a
     /// flow-install card carries up to this many.
     static let maximumEnvelopeItems = 16
+    /// The synced versions one delete names. The vault refuses more.
+    static let maximumDeleteItems = 256
 
     /// Header names a location may never name, in any ASCII case. The vault
     /// refuses them because a secret must not overwrite the header that

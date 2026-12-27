@@ -886,7 +886,7 @@ struct PermissionSigningTests {
 
     private func pressed(_ action: PreparedRecords.Action, _ recording: S.Object) throws -> PressedRecords {
         let list = try JSONSerialization.data(withJSONObject: S.page(for: recording))
-        guard case let .inventory(_, modules) = try PermissionsReplyParser.listReply(from: list) else { throw CocoaError(.fileReadCorruptFile) }
+        guard case let .inventory(_, modules, _) = try PermissionsReplyParser.listReply(from: list) else { throw CocoaError(.fileReadCorruptFile) }
         let ids = try S.objects(recording, "prepare", "params", "targets").compactMap { $0["id"] as? String }
         return try #require(PressedRecords.read(action, ids.map { .init(module: "plexus", id: $0) }, in: modules))
     }
