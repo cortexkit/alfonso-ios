@@ -111,6 +111,24 @@ struct FonsoListTests {
         #expect(home.focusedAgentID == "finch" && !home.fonsoList.isOpen && home.titleText == "Finch")
     }
 
+    /// The strip draws its creatures itself again once the last one has landed, or at once without a flight.
+    @Test func theStripTakesItsCreaturesBack() async throws {
+        let (home, pages) = home()
+        defer { withExtendedLifetime(pages) {} }
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = home
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        window.layoutIfNeeded()
+        home.dockDidPullOpen(home.dock)
+        try #require(home.fonsoList.list).onClose?()
+        #expect(await WatchTestSupport.eventually { home.dock.showsFaces })
+        home.dockDidPullOpen(home.dock)
+        home.fonsoList.close(animated: false)
+        #expect(home.dock.showsFaces)
+    }
+
     /// The bell and the menu open another page over the list, and coming back finds the agents as always.
     @Test func anotherPageClosesTheList() {
         let (home, pages) = home()

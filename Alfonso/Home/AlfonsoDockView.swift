@@ -115,7 +115,7 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
         contentMask.mask = contentOutline
         contentMask.startPoint = CGPoint(x: 0, y: 0.5)
         contentMask.endPoint = CGPoint(x: 1, y: 0.5)
-        contentMask.colors = [UIColor.clear, .black, .black, .clear].map(\.cgColor)
+        contentMask.colors = Self.edgeColors(faded: true)
         scrollView.layer.mask = contentMask
         scrollView.showsHorizontalScrollIndicator = false
         // A flick carries the strip as far as it would carry any scroll view;
@@ -181,6 +181,7 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
         for view in itemViews { view.removeFromSuperview() }
         itemViews = newItems.enumerated().map { index, item in
             let view = DockItemView(item: item)
+            view.showsFace = showsFaces
             view.tapHandler = { [weak self] in self?.focus(index: index, animated: true, notify: true) }
             view.listHandler = { [weak self] in
                 guard let self else { return }
@@ -442,8 +443,54 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
     /// Where the lens is, in the coordinate space of `target`.
     func lensFrame(in target: UIView) -> CGRect { convert(Self.lensFrame(in: bounds), to: target) }
 
-    /// The avatars and the glass come and go separately: the avatars are somewhere else while the glass is still fading.
-    func setAvatarsShown(_ shown: Bool) { scrollView.alpha = shown ? 1 : 0 }
+    /// The avatars, with their badges, and the glass come and go separately: the avatars are somewhere else while the glass is still fading.
+    func setAvatarsShown(_ shown: Bool) {
+        // One that still waits for its moment would show them all the same.
+        scrollView.layer.removeAnimation(forKey: "opacity")
+        scrollView.alpha = shown ? 1 : 0
+    }
+
+    /// Whether the creatures themselves are drawn. Without them the badges and the quiet marks can already be there while copies of the
+    /// creatures are still on their way.
+    var showsFaces = true {
+        didSet { for view in itemViews { view.showsFace = showsFaces } }
+    }
+
+    /// The fade at the strip's ends for creatures that aren't in the strip: a mask for a view as large as `target`. Above the strip it hides
+    /// nothing. `ends` is what `fadeEnds` moves.
+    func edgeFadeMask(in target: UIView) -> (mask: CALayer, ends: CAGradientLayer) {
+        let strip = convert(bounds, to: target), mask = CALayer(), above = CALayer(), ends = CAGradientLayer()
+        mask.frame = target.bounds
+        above.backgroundColor = UIColor.black.cgColor
+        above.frame = CGRect(x: 0, y: 0, width: target.bounds.width, height: strip.minY)
+        ends.frame = CGRect(x: strip.minX, y: strip.minY, width: strip.width, height: max(0, target.bounds.maxY - strip.minY))
+        (ends.startPoint, ends.endPoint, ends.locations) = (contentMask.startPoint, contentMask.endPoint, contentMask.locations)
+        ends.colors = Self.edgeColors(faded: false)
+        mask.addSublayer(above)
+        mask.addSublayer(ends)
+        return (mask, ends)
+    }
+
+    /// Lets the ends of such a mask fade, or show everything again.
+    static func fadeEnds(_ ends: CAGradientLayer, faded: Bool, delay: TimeInterval, duration: TimeInterval) {
+        let fade = CABasicAnimation(keyPath: "colors")
+        fade.preferredFrameRateRange = AppFrameRate.standard
+        (fade.fromValue, fade.toValue) = (edgeColors(faded: !faded), edgeColors(faded: faded))
+        fade.beginTime = CACurrentMediaTime() + delay
+        fade.duration = duration
+        fade.fillMode = .backwards
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        ends.colors = edgeColors(faded: faded)
+        ends.add(fade, forKey: "ends")
+        CATransaction.commit()
+    }
+
+    private static func edgeColors(faded: Bool) -> [CGColor] {
+        let end: UIColor = faded ? .clear : .black
+        return [end, .black, .black, end].map(\.cgColor)
+    }
+
     func setGlassShown(_ shown: Bool) { glass.alpha = shown ? Self.stripOpacity : 0 }
 
     // MARK: focus and snapping
@@ -644,6 +691,10 @@ private final class DockItemView: UIView {
     private let quiet = QuietMarkView()
 
     var faceFrame: CGRect { face.frame }
+    var showsFace: Bool {
+        get { !face.isHidden }
+        set { face.isHidden = !newValue }
+    }
 
     init(item: DockItem) {
         let diameter = AlfonsoDockView.restingDiameter

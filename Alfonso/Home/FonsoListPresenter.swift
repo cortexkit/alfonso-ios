@@ -29,6 +29,11 @@ final class FonsoListPresenter {
     private static let flightBounce: CGFloat = 0.2
     /// Each creature leaves a little after the one in the row above.
     private static let stagger: TimeInterval = 0.012
+    /// On the way back no creature swings: a spring looks settled long before it is, and the strip can only take over once it is.
+    private static let returnDuration: TimeInterval = 0.42
+    private static let returnStagger: TimeInterval = 0.008
+    /// The last part of the way back, in which the strip's badges and the fade at its ends come, and all of it is there with the landing.
+    private static let settling: TimeInterval = 0.2
 
     init(card: UIView, pages: UIView, titleRow: UIView, dock: AlfonsoDockView) {
         self.card = card
@@ -77,7 +82,8 @@ final class FonsoListPresenter {
         }
 
         fly(list.items, from: { starts[$0] }, to: { list.creatureFrame(of: $0, in: self.card) }, appearing: true)
-        dock.setAvatarsShown(false)
+        dock.showsFaces = false
+        UIView.animate(withDuration: 0.12) { self.dock.setAvatarsShown(false) }
         list.ground.alpha = 0
         list.closeButton.alpha = 0
         list.closeButton.transform = CGAffineTransform(scaleX: 0.4, y: 0.4)
@@ -132,11 +138,13 @@ final class FonsoListPresenter {
         guard animated else {
             list.removeFromSuperview()
             pages.alpha = 1
+            dock.showsFaces = true
             dock.setAvatarsShown(true)
             dock.setGlassShown(true)
             return
         }
         guard !UIAccessibility.isReduceMotionEnabled else {
+            dock.showsFaces = true
             UIView.animate(withDuration: 0.2) {
                 list.alpha = 0
                 self.pages.alpha = 1
@@ -150,9 +158,11 @@ final class FonsoListPresenter {
             list.creatureFrame(of: item.agentID, in: card).map { (item.agentID, $0) }
         }, uniquingKeysWith: { first, _ in first })
         let places = dock.faceFrames(in: card)
-        fly(list.items, from: { rows[$0] }, to: { places[$0] }, appearing: false) { [weak self] in
-            self?.dock.setAvatarsShown(true)
+        dock.showsFaces = false
+        let landing = fly(list.items, from: { rows[$0] }, to: { places[$0] }, appearing: false) { [weak self] in
+            self?.dock.showsFaces = true
         }
+        UIView.animate(withDuration: Self.settling, delay: max(0, landing - Self.settling)) { self.dock.setAvatarsShown(true) }
         slidePages(up: false)
         UIView.animate(withDuration: 0.12) { list.table.alpha = 0 }
         UIView.animate(withDuration: 0.2) {
@@ -181,12 +191,16 @@ final class FonsoListPresenter {
         pages.layer.add(slide, forKey: Self.slideKey)
     }
 
-    /// Sends a copy of every creature that starts or lands on screen from one place to the other.
+    /// Sends a copy of every creature that starts or lands on screen from one place to the other. Returns when the last one lands on its way
+    /// back to the strip.
+    @discardableResult
     private func fly(_ items: [DockItem], from start: (String) -> CGRect?, to end: (String) -> CGRect?, appearing: Bool,
-                     landed: (() -> Void)? = nil) {
+                     landed: (() -> Void)? = nil) -> TimeInterval {
         clearFlights()
         flights.frame = card.bounds
         card.addSubview(flights)
+        let (mask, ends) = dock.edgeFadeMask(in: flights)
+        flights.layer.mask = mask
         let screen = card.bounds
         var copies: [(view: UIImageView, end: CGRect, fades: Bool)] = []
         var travelling: Set<String> = []
@@ -225,19 +239,33 @@ final class FonsoListPresenter {
         if !appearing { copies.reverse() }
         for (index, copy) in copies.enumerated() {
             let shown = items.first { $0.avatar === copy.view.image }?.quietMark.map(\.faceAlpha) ?? 1
-            UIView.animate(springDuration: Self.flightDuration, bounce: Self.flightBounce,
-                           delay: Double(min(index, 16)) * Self.stagger, options: .curveEaseInOut) {
+            let place = Double(min(index, 16))
+            func move() {
                 copy.view.frame = copy.end
                 copy.view.alpha = copy.fades ? 0 : shown
-            } completion: { [weak self] _ in
+            }
+            func arrive() {
                 left -= 1
-                guard left == 0, let self, self.movement == current else { return }
-                self.list?.travelling = []
+                guard left == 0, movement == current else { return }
+                list?.travelling = []
                 landed?()
-                self.clearFlights()
+                clearFlights()
+            }
+            if appearing {
+                UIView.animate(springDuration: Self.flightDuration, bounce: Self.flightBounce, delay: place * Self.stagger,
+                               options: .curveEaseInOut, animations: move) { _ in arrive() }
+            } else {
+                let way = UIViewPropertyAnimator(duration: Self.returnDuration, controlPoint1: CGPoint(x: 0.3, y: 0),
+                                                 controlPoint2: CGPoint(x: 0.35, y: 1), animations: move)
+                way.addCompletion { _ in arrive() }
+                way.startAnimation(afterDelay: place * Self.returnStagger)
             }
         }
+        let landing = Self.returnDuration + Double(min(max(copies.count - 1, 0), 16)) * Self.returnStagger
+        AlfonsoDockView.fadeEnds(ends, faded: !appearing, delay: appearing ? 0 : landing - Self.settling,
+                                 duration: appearing ? 0.12 : Self.settling)
         if copies.isEmpty { landed?() }
+        return landing
     }
 
     private func clearFlights() {
