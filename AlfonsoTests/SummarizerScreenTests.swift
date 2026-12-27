@@ -182,7 +182,7 @@ struct SummarizerScreenTests {
         host.summarizerWatch.send(.notice(notice))
         try await waitFor("the notice in the card") {
             self.element("summarizer-join-notice", in: card)?.accessibilityLabel
-                == "Magic Context is already summarizing this chat, A run you start now joins the one in progress."
+                == "Context and Memory Manager is already summarizing this chat, A run you start now joins the one in progress."
         }
         window.layoutIfNeeded()
         // The card grows upward, so its bottom is recomputed from a new top and

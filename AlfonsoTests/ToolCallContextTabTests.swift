@@ -124,7 +124,7 @@ struct ToolCallContextTabTests {
         ("07-pi-unsupported", "This Fonso doesn't show its tools."),
         ("12-too-large-runner", "The tool list is too large to show."),
         ("13-too-large-reply", "The tool list is too large to show."),
-        ("", "Studio doesn't show the current tools."),
+        ("", "Studio is too old to show the current tools."),
     ])
     func terminalLinesAreLocalAndNeverReadAgainForThisCallInTheSheet(_ vector: String, _ line: String) async throws {
         let client = Client(granted: !vector.isEmpty)

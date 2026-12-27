@@ -377,7 +377,7 @@ struct SharedRoomsTests {
             ("invalid_request", .post(reply: false), "Studio didn't accept it."),
             ("rate_limited", .post(reply: false), "You posted too fast. Wait a moment, then send it again."),
             ("stale_lease", .other, "The floor moved to someone else first."),
-            ("validation", .leave(meeting: true), "That would leave the meeting unable to continue."),
+            ("validation", .leave(meeting: true), "The meeting can't go on without this member."),
             ("validation", .leave(meeting: false), "Studio didn't accept it."),
             ("driver_cap_exceeded", .other, "Try again shortly."),
             ("wrong_kind", .other, "That doesn't match this kind of room."),

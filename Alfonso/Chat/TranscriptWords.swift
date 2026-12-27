@@ -121,9 +121,9 @@ extension WakeAskAnswer {
         case let (.person, .option(option)): String(localized: .Chat.wakeYouAnswered(answer: option))
         case let (.person, .text(text)): String(localized: .Chat.wakeYouWrote(text: text))
         case let (.person, .form(answered, total, false)): String(localized: .Chat.wakeAnsweredForm(
-            answered: String(answered), total: String(total), count: Int(clamping: total)))
+            answered: String(answered), total: Int(clamping: total)))
         case let (.person, .form(answered, total, true)): String(localized: .Chat.wakeAnsweredFollowUps(
-            answered: String(answered), total: String(total), count: Int(clamping: total)))
+            answered: String(answered), total: Int(clamping: total)))
         case let (.default, .option(option)): String(localized: .Chat.wakeDefaultOption(answer: option))
         case (.default, .form): String(localized: .Chat.wakeDefaultForm)
         case (.default, .text): String(localized: .Chat.wakeDefaultText)

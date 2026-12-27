@@ -2,14 +2,16 @@ import Foundation
 import SignedKit
 import UIKit
 
-/// Writes a sentence of `CauseWords`. Numbers, sizes, amounts and times are written in the sentence's language, which isn't always the
-/// phone's, and otherwise as is usual in the phone's region.
+/// Writes a sentence that all Alfonso apps share. Numbers, sizes, amounts and times are written in the sentence's language, which isn't
+/// always the phone's, and otherwise as is usual in the phone's region.
 struct CauseText {
     var now = Date()
+    /// The same moment on the clock of the approvals, in milliseconds. Only their pages count something down, and they set it.
+    var steady: Int64?
     var region = Locale.current
     var calendar = Calendar.current
 
-    func string(_ sentence: CauseWords.Sentence) -> String {
+    func string(_ sentence: SharedSentence) -> String {
         let values = SentenceValues(now: now, locale: locale(for: sentence.language), calendar: calendar)
         return sentence.pieces.map { piece in
             switch piece {
@@ -20,13 +22,22 @@ struct CauseText {
             case let .time(at, .moment): values.moment(Self.date(at))
             case let .time(at, .day): values.day(Self.date(at))
             case let .time(at, .left): values.span(at - Int64(now.timeIntervalSince1970 * 1_000))
+            case let .countdown(until): countdown(until, values)
             case let .duration(milliseconds): values.span(milliseconds)
             }
         }.joined()
     }
 
+    private func countdown(_ until: Int64, _ values: SentenceValues) -> String {
+        guard let steady else {
+            assertionFailure("a countdown on a page without the approvals' clock")
+            return ""
+        }
+        return values.span(until - steady)
+    }
+
     /// With the sentence's language, so that VoiceOver reads it with the right voice.
-    func attributed(_ sentence: CauseWords.Sentence, _ attributes: [NSAttributedString.Key: Any] = [:]) -> NSAttributedString {
+    func attributed(_ sentence: SharedSentence, _ attributes: [NSAttributedString.Key: Any] = [:]) -> NSAttributedString {
         NSAttributedString(string: string(sentence),
                            attributes: attributes.merging([.accessibilitySpeechLanguage: sentence.language]) { _, language in language })
     }
@@ -42,19 +53,4 @@ struct CauseText {
     }
 
     private static func date(_ milliseconds: Int64) -> Date { Date(timeIntervalSince1970: Double(milliseconds) / 1_000) }
-}
-
-/// The one sentence about a trouble in a row of a list. What the person can do stands on the page behind the row.
-struct TroubleLine {
-    let text: String
-    /// The same for VoiceOver.
-    let spoken: NSAttributedString
-
-    /// `lead` is what the row says before the sentence, such as "Last reading 3 h ago".
-    init(_ trouble: Trouble, after lead: String? = nil, text: CauseText = CauseText()) {
-        let line = NSMutableAttributedString(string: lead.map { "\($0) · " } ?? "")
-        line.append(text.attributed(trouble.short))
-        spoken = line
-        self.text = line.string
-    }
 }

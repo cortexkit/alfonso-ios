@@ -285,7 +285,7 @@ public enum Answer: Decodable, Sendable, Equatable {
 
 /// Both calls of a yes that a vault hears first. Each text goes out as it is, each time that it is sent.
 public struct VaultCalls: Decodable, Sendable, Equatable {
-    public enum Call: String, Decodable, Sendable {
+    public enum Call: String, Codable, ApprovalPayload {
         case secretApprove = "secret_approve"
         case accessApprove = "access_approve"
     }

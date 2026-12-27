@@ -92,7 +92,7 @@ struct UserFacingCopyDeviceOwnerCheckTests {
             == "Nothing changed. Verifying it’s you didn’t complete.")
         #expect(SecretsScreen.deleteQuestion(computer: "Studio")
             == "Studio removes it for good, with every grant on it. This phone asks you to verify it’s you.")
-        #expect(ApprovalUI.choiceLabel(SecretUseCard.permanentChoice, check: .passcode, inline: true)
+        #expect(ApprovalUI.choiceLabel("Allow until revoked", check: .passcode, inline: true)
             == "Allow until revoked, then verify it’s you")
         #expect(DeviceApprovalCardPresentation.firstAnswerLine
             == "The first time, this phone asks twice: once to let Alfonso approve here, once for this request.")
@@ -122,73 +122,5 @@ private final class CheckContext: LAContext {
 
     override func canEvaluatePolicy(_ policy: LAPolicy, error: NSErrorPointer) -> Bool {
         available
-    }
-}
-
-@MainActor @Suite(.serialized)
-struct UserFacingCopyDeviceCheckRenderTests {
-    @Test(arguments: [DeviceOwnerCheck.faceID, .touchID, .passcode])
-    func secretCardUsesTheSameVerificationCopy(_ check: DeviceOwnerCheck) async throws {
-        let expected = (button: "Verify it’s you to approve", cancelled: "Nothing was sent. Verifying it’s you didn’t complete.")
-        let fixture = SecretSessionFixture()
-        fixture.maker.signingRefusal = .authenticationRefused
-        let expiry = Int64(Date().timeIntervalSince1970 * 1_000) + 600_000
-        let statement = try SecretUseSamples.statement { $0["request_expires_at_ms"] = expiry }
-        var object = try SecretUseSamples.recordObject(items: [(SecretUseSamples.firstID, statement)])
-        object["expiresAtMs"] = expiry
-        let record = try ElicitationRecord(wire: object)
-        let store = ElicitationStore(clients: [fixture.vault], makeSecretSession: { _ in fixture.session() })
-        store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-        let model = store.secretUseModel(for: record)
-        model.ownerCheck = check
-        model.chosenDuration = .hour
-        let window = try host(record: record, store: store)
-        defer { window.isHidden = true }
-        #expect(await WatchTestSupport.eventually {
-            SecretUseSamples.accessibilityLabels(in: window).contains(expected.button)
-        })
-        await model.allow(record, store: store, computer: "Studio")
-        #expect(model.notice == expected.cancelled)
-        #expect(await WatchTestSupport.eventually {
-            SecretUseSamples.accessibilityLabels(in: window).contains(expected.cancelled)
-        })
-        #expect(await fixture.vault.calls(.secretApprove).isEmpty)
-    }
-
-    @Test(arguments: [DeviceOwnerCheck.faceID, .touchID, .passcode])
-    func settingsCardUsesTheSameVerificationCopy(_ check: DeviceOwnerCheck) async throws {
-        let expected = (button: "Verify it’s you to approve", cancelled: "Nothing was approved. Verifying it’s you didn’t complete.")
-        let harness = try await ConfigPlanCardTests.harness()
-        let expiry = Int64(Date().timeIntervalSince1970 * 1_000) + 600_000
-        let record = try ConfigPlanCardTests.show(ConfigConsentSamples.typedCard { $0["expiresAtMs"] = expiry }, in: harness)
-        let model = harness.store.configPlanModel(for: record)
-        model.ownerCheck = check
-        harness.maker.signingRefusal = .authenticationRefused
-        let window = try host(record: record, store: harness.store, clock: { harness.clock.date })
-        defer { window.isHidden = true }
-        #expect(await WatchTestSupport.eventually {
-            SecretUseSamples.accessibilityLabels(in: window).contains(expected.button)
-        })
-        await harness.client.script(.consentGet, try ConfigPlanCardTests.served { $0["expiresAtMs"] = expiry })
-        await model.approve(record, store: harness.store)
-        #expect(model.notice == expected.cancelled)
-        #expect(await WatchTestSupport.eventually {
-            SecretUseSamples.accessibilityLabels(in: window).contains(expected.cancelled)
-        })
-        #expect(await harness.client.calls(.consentAnswer).isEmpty)
-    }
-
-    private func host(
-        record: ElicitationRecord, store: ElicitationStore, clock: (() -> Date)? = nil
-    ) throws -> UIWindow {
-        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
-        let window = UIWindow(windowScene: scene)
-        window.frame = CGRect(x: 0, y: 0, width: 390, height: 1_900)
-        window.rootViewController = ElicitationScreen(
-            elicitationID: record.id, store: store, computerNames: ["Studio"], clock: clock,
-            sceneState: .foregroundInactive,
-            sleep: { _ in try? await Task.sleep(for: .seconds(60)) })
-        window.makeKeyAndVisible()
-        return window
     }
 }

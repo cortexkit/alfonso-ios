@@ -111,4 +111,13 @@ enum BoardTime {
         if delta < 86_400 { return String(localized: .Boards.ageShortHoursAgo(hours: Int(delta / 3_600))) }
         return String(localized: .Boards.ageShortDaysAgo(days: String(Int(delta / 86_400))))
     }
+
+    /// The age alone, for a place where "ago" goes without saying: "now", "25m", "3h", "2d".
+    static func age(_ epochMs: Int64, now: Date) -> String {
+        let seconds = max(0, now.timeIntervalSince1970 - Double(epochMs) / 1_000)
+        if seconds < 90 { return String(localized: .Boards.ageNow) }
+        if seconds < 3_600 { return String(localized: .Boards.ageMinutes(count: Int(seconds / 60))) }
+        if seconds < 86_400 { return String(localized: .Boards.ageHours(count: Int(seconds / 3_600))) }
+        return String(localized: .Boards.ageDays(count: String(Int(seconds / 86_400))))
+    }
 }

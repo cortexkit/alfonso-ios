@@ -54,7 +54,7 @@ struct Trouble: Equatable, Sendable {
     }
 
     /// The sentence for a place with room for only one.
-    var short: CauseWords.Sentence { first.short ?? first.says }
+    var short: SharedSentence { first.short ?? first.says }
 
     /// The code as it came, when the words don't know it. Somebody who helps can look it up.
     var unknownCode: String? {

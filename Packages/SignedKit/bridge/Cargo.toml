@@ -12,6 +12,7 @@ crate-type = ["staticlib", "rlib"]
 [dependencies]
 approval-words = { workspace = true }
 base64 = "0.22"
+card-words = { workspace = true }
 cause-words = { workspace = true }
 link-words = { workspace = true }
 phone-approval = { workspace = true }
@@ -21,6 +22,7 @@ sentences = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true, features = ["raw_value"] }
 service-answers = { workspace = true }
+signed-answers = { workspace = true }
 tick-list = { workspace = true }
 
 [dev-dependencies]

@@ -681,6 +681,7 @@ def check(catalogs, base, rules_path, unchecked=None):
     sources = {path: path.read_text(encoding="utf-8") for path in repo_swift_files()}
     checked = []
     shared = ({}, {})
+    codes = {}  # Each file without its comments and texts, which most catalogs need.
     for catalog in catalogs:
         entries = catalog_entries(catalog)
         generated = catalog.with_name(f"{catalog.stem}+Sisters.swift")
@@ -693,7 +694,9 @@ def check(catalogs, base, rules_path, unchecked=None):
         for path, source in sources.items():
             if path == generated or catalog.stem not in source:
                 continue
-            code = swift_code(source)
+            if path not in codes:
+                codes[path] = swift_code(source)
+            code = codes[path]
             for match in pattern.finditer(code):
                 symbol = match[1]
                 if symbol not in symbols:

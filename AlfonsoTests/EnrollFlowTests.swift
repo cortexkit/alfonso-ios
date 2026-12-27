@@ -712,6 +712,7 @@ extension StoredFedSettingsTests {
             try await Harness.withoutPins {
                 let preferences = try #require(SharedPreferences.injected)
                 var settings = FedSettings.load(preferences: preferences)
+                settings.accountULID = try Samples.account(of: Samples.case("joining: enroll challenge"))
                 settings.accountKeyId = "0000000000000000"
                 settings.accountSigningPubkeyHex = try Samples.device("approver").ed25519PublicHex
                 settings.save(preferences: preferences)

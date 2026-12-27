@@ -3,15 +3,16 @@ import Foundation
 enum RecordedApprovalCards {
     private typealias Object = [String: Any]
 
-    /// Every open card without a signature that stands anywhere in the fixtures, each once, or those of one recording.
-    static func cards(in file: String? = nil) throws -> [SignedSample] {
+    /// Every open card without a signature that stands anywhere in the fixtures, each once, or those of one recording. With `isSigned` it's
+    /// those whose yes is a signature.
+    static func cards(in file: String? = nil, isSigned: Bool = false) throws -> [SignedSample] {
         let root = SignedSample.fixtures
         let files = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil)?.compactMap { ($0 as? URL)?.path } ?? []
         var seen = Set<Data>(), found: [SignedSample] = []
         func collect(_ value: Any, at name: String) throws {
             if let object = value as? Object {
                 if object["elicitationId"] is String, object["options"] is [Any], (object["state"] as? String ?? "pending") == "pending",
-                   !SignedSample.kinds.contains(object["kind"] as? String ?? "") {
+                   SignedSample.kinds.contains(object["kind"] as? String ?? "") == isSigned {
                     let data = try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys, .withoutEscapingSlashes])
                     if seen.insert(data).inserted { found.append(SignedSample(name: name, data: data)) }
                 }

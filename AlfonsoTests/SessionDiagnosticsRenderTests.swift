@@ -326,13 +326,13 @@ extension SessionDiagnosticsRenderTests {
         defer { window.isHidden = true; window.rootViewController = nil }
         try await Task.sleep(for: .milliseconds(100))
         var text = Self.accessibleText(in: window)
-        #expect(text.contains("Magic Context built the history because the context was full."))
-        #expect(text.contains("Magic Context built the history because a flush was requested."))
+        #expect(text.contains("Context and Memory Manager built the history because the context was full."))
+        #expect(text.contains("Context and Memory Manager built the history because a flush was requested."))
         window.rootViewController = ChatSideCardTestHost(SessionStepsCard(steps: [oversized], reasons: store.reasons))
         try await Task.sleep(for: .milliseconds(100))
         text = Self.accessibleText(in: window)
-        #expect(text.contains("Magic Context rebuilt the history."))
-        #expect(!text.contains("Magic Context built the history"))
+        #expect(text.contains("Context and Memory Manager rebuilt the history."))
+        #expect(!text.contains("Context and Memory Manager built the history"))
     }
 
     @Test(arguments: [false, true])
@@ -379,8 +379,8 @@ extension SessionDiagnosticsRenderTests {
         defer { window.isHidden = true; window.rootViewController = nil }
         try await Task.sleep(for: .milliseconds(100))
         let text = Self.accessibleText(in: window)
-        #expect(text.contains("Magic Context rebuilt the history."))
-        #expect(!text.contains("Magic Context built the history"), "a missing version adds no reason")
+        #expect(text.contains("Context and Memory Manager rebuilt the history."))
+        #expect(!text.contains("Context and Memory Manager built the history"), "a missing version adds no reason")
     }
 
     @Test(arguments: [false, true])
@@ -419,7 +419,7 @@ extension SessionDiagnosticsRenderTests {
             #expect(text.contains("Other reason."))
             #expect(!text.contains("future_provider_internal_code"))
             for (code, _) in UsageCacheCausesVectors.labels { #expect(!text.contains(code)) }
-            let causeRange = try #require(text.range(of: "Magic Context rebuilt the history."))
+            let causeRange = try #require(text.range(of: "Context and Memory Manager rebuilt the history."))
             let reasonRange = try #require(text.range(of: explanation))
             #expect(causeRange.lowerBound < reasonRange.lowerBound)
 

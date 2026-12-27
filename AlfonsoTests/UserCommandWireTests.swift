@@ -202,7 +202,7 @@ struct UserCommandWireTests {
         #expect(!flush.available)
         #expect(flush.reason == "queued_in_recent_tail")
         #expect(CommandWording.unavailable(flush.reason, module: "magic-context")
-            == "The queued drops are all in the Fonso's recent work, so nothing can be flushed yet.")
+            == "Everything marked to be dropped is from the Fonso's latest work, so nothing can be taken out yet.")
     }
 
     @Test func anApproximateZeroReadsNone() throws {

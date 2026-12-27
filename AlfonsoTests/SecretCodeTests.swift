@@ -37,16 +37,15 @@ struct SecretCodeTests {
 
     @Test func flowEntryRefusalsExplainTheProblemWithoutSuggestingARetry() {
         let cases = [
-            "grant_conflict": "This flow already uses this service with a different name, key or connection.",
+            "grant_conflict": "This automation already uses this service with a different name, key or connection.",
             "credential_replaced": "The saved key changed or was removed.",
-            "provider_not_flow_usable": "This service doesn't support the access the flow requested.",
+            "provider_not_flow_usable": "This service doesn't support the access the automation requested.",
         ]
         for (code, message) in cases {
             let refusal = SecretRefusal(code: code, sentClass: "transient")
             #expect(refusal.codeClass == .permanent)
             #expect(!refusal.isRetryable)
             #expect(refusal.sentence == message)
-            #expect(FlowSecretsCard.resultLine(.refused(code: code, refusal: nil)) == "Not allowed. " + message)
         }
     }
 

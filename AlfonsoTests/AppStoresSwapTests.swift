@@ -52,7 +52,7 @@ struct AppStoresSwapTests {
             ("UnknownRoomShares", { UnknownRoomShares.shared }), ("AccountDeletionCenter", { AccountDeletionCenter.live }),
             ("AttachmentRefusalLog", { AttachmentRefusalLog.shared }), ("PushWakeLog", { PushWakeLog.shared }),
             ("AvatarRenderDiagnosticLog", { AvatarRenderDiagnosticLog.shared }),
-            ("VoiceRecordingStore", { VoiceRecordingStore.shared }), ("SecretApprovalJournal", { SecretApprovalJournal.device }),
+            ("VoiceRecordingStore", { VoiceRecordingStore.shared }),
             ("ReviewServices", { ReviewServices.shared }),
             ("OccipitalThumbnailStore", { OccipitalThumbnailStore.shared }), ("BoardSnapshotStore", { BoardSnapshotStore.shared }),
             ("RoomCacheStore", { RoomCacheStore.shared }), ("CatalogLogoStore", { CatalogLogoStore.shared }),
@@ -123,7 +123,8 @@ struct AppStoresSwapTests {
         await PushWakeLog.shared.record(.noPayload)
         await AvatarRenderDiagnosticLog.shared.record("detail")
         _ = VoiceRecordingStore.shared.newRecording(fileExtension: "m4a")
-        try SecretApprovalJournal.device.save(.init(effect: "effect", computerKey: "computer", cardID: "card", envelope: Data()))
+        try AppStores.current.vaultAnswers.write(.yes(line: .init(
+            card: .init(computer: "computer", id: "card", round: 1), vault: "vault", content: "answer")))
         let reviews = try #require(ReviewServices.shared.drafts)
         try reviews.save(ReviewNoteDraft(kind: .comment, text: "note"), for: .init(computer: "computer", subject: .review("review")))
         try reviews.finishWriting()

@@ -1,5 +1,6 @@
 import CoreHaptics
 import Foundation
+import SignedKit
 import Testing
 import UIKit
 @testable import Alfonso
@@ -108,39 +109,30 @@ struct HapticsTests {
         }
     }
 
+    @Test func anApprovalIsFeltOnlyWhenItWasGivenOnThisPage() throws {
+        func state(_ json: String) throws -> ApprovalMachine.State {
+            let decoder = JSONDecoder()
+            decoder.keyDecodingStrategy = .convertFromSnakeCase
+            return try decoder.decode(ApprovalMachine.State.self, from: Data(json.utf8))
+        }
+        func settled(_ by: String) throws -> ApprovalMachine.State {
+            try state(#"{"settled": {"settled": {"how": {"allowed": {"option": null}}, "by": "\#(by)", "at": null, "lasting": [], "outcome": null, "replaced_by": null}}}"#)
+        }
+        let open = try state(#"{"open": {"without": null}}"#), sending = try state(#"{"sending": {"option": "allow"}}"#)
+        let vault = try state(#"{"at_the_vault": {"stage": "asking"}}"#), checking = try state(#"{"checking": {"option": "allow"}}"#)
+        let here = try settled("this_phone"), elsewhere = try settled("another_device")
+        let expected: [(ApprovalMachine.State, ApprovalMachine.State, Haptics.Pattern?)] = [
+            (sending, here, .success), (vault, here, .success), (.unsure, here, .success), (sending, elsewhere, .warning), (sending, open, .warning),
+            (open, here, nil), (open, elsewhere, nil), (.looking, here, nil), (checking, open, nil), (.unsure, open, nil), (sending, .unsure, nil),
+        ]
+        for (old, new, pattern) in expected { #expect(ApprovalDesk.feedback(from: old, to: new) == pattern, "\(old) to \(new)") }
+    }
+
     @Test func savedResetConfirmsOnlyAnActualReset() {
         withFeedback { recording, _ in
             SavedResetControl.playFeedback(.reset)
             SavedResetControl.playFeedback(.notSent)
             #expect(recording.events == [.pattern(.success), .pattern(.warning)])
-        }
-    }
-
-    @Test func recoveredApprovalsStaySilentAndForegroundAnswersOptIn() async throws {
-        let name = "HapticsTests.\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: name)!
-        defer { defaults.removePersistentDomain(forName: name) }
-        let preferences = SharedPreferences(shared: defaults, legacy: defaults)
-        let recording = Recording()
-        try await SharedPreferences.$injected.withValue(preferences) {
-            try await Haptics.$recordingSink.withValue({ recording.append($0) }) {
-                for foreground in [false, true] {
-                    let fixture = SecretSessionFixture()
-                    await fixture.vault.script(.consentAnswer, .body(try SecretUseSamples.answerReply(choice: "allow")))
-                    // The store's dispatch deadline and the vault use the same sample clock.
-                    let store = ElicitationStore(clients: [fixture.vault], now: { SecretSessionFixture.issuedAt }, makeSecretSession: { _ in fixture.session() })
-                    let record = try SecretUseSamples.record("single-phone-get.json")
-                    store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-                    if foreground {
-                        _ = await store.answerSecretUse(record, envelope: Data(), feedback: true)
-                    } else {
-                        _ = await store.answerSecretUse(record, envelope: Data())
-                        #expect(recording.events.isEmpty)
-                    }
-                    #expect(store.localState(id: record.id) == .answeredHere)
-                }
-                #expect(recording.events == [.pattern(.success)])
-            }
         }
     }
 

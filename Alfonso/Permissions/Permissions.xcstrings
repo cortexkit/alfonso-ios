@@ -104,7 +104,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "a Fonso’s answer"
+            "value": "A Fonso’s answer"
           }
         }
       }
@@ -296,7 +296,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "by A Fonso"
+            "value": "by a Fonso"
           }
         }
       }
@@ -308,7 +308,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Backups keep these entries until newer backups replace them. One line stays in the list: that you deleted it, when, and from where."
+            "value": "Backups keep these entries until newer backups replace them. One line stays in the list: that you deleted it, when, and on which device."
           }
         }
       }
@@ -488,7 +488,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ stopped answering, so this may not be deleted yet. Refresh to see."
+            "value": "%(computer)@ stopped answering, so this may not have been deleted. Refresh to see."
           }
         }
       }
@@ -500,7 +500,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer stopped answering, so this may not be deleted yet. Refresh to see."
+            "value": "The computer stopped answering, so this may not have been deleted. Refresh to see."
           }
         }
       }
@@ -1232,7 +1232,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Everybody in %(project)@ can then do again what you allowed before, unless another refusal covers it."
+            "value": "Everyone in %(project)@ can then do again what you allowed before, unless another refusal covers it."
           }
         }
       }
@@ -1262,13 +1262,13 @@
       }
     },
     "perm_can_again__the_flow": {
-      "comment": "Second sentence in the question before a refusal is removed: earlier permissions count again then. Use this form when it’s for a flow, which is a small automatic routine.",
+      "comment": "Second sentence in the question before a refusal is removed: earlier permissions count again then. Use this form when it’s for an automation, which is a small automatic routine.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The flow can then do again what you allowed before, unless another refusal covers it."
+            "value": "The automation can then do again what you allowed before, unless another refusal covers it."
           }
         }
       }
@@ -1532,7 +1532,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "An offline computer may still have access until it reconnects. The removal never expires."
+            "value": "An offline computer may still have access until it reconnects. It’s revoked there then, however long that takes."
           }
         }
       }
@@ -1562,13 +1562,13 @@
       }
     },
     "perm_expiry_flow": {
-      "comment": "Below a permission: when it ends. It begins small, because it can stand after a middle dot. A flow is a small automatic routine; an update of it ends the permission.",
+      "comment": "Below a permission: when it ends. It begins small, because it can stand after a middle dot. An automation is a small automatic routine; an update of it ends the permission.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "while this flow version is installed"
+            "value": "while this automation version is installed"
           }
         }
       }
@@ -1634,13 +1634,13 @@
       }
     },
     "perm_heading_flows": {
-      "comment": "Heading of the permissions that flows hold. A flow is a small automatic routine that wakes a Fonso, such as a reminder.",
+      "comment": "Heading of the permissions that automations hold. An automation is a small automatic routine that wakes a Fonso, such as a reminder.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flows"
+            "value": "Automations"
           }
         }
       }
@@ -2156,7 +2156,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't check %(module)@: not reachable"
+            "value": "Couldn't reach %(module)@."
           }
         }
       }
@@ -2180,7 +2180,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't check %(module)@: its answer couldn't be read"
+            "value": "Couldn't read %(module)@'s answer."
           }
         }
       }
@@ -2204,7 +2204,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(module)@ doesn't list its permissions yet"
+            "value": "%(module)@ doesn't list its permissions yet."
           }
         }
       }
@@ -2516,7 +2516,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove this refusal on %(computer)@."
+            "value": "This removes the refusal on %(computer)@."
           }
         }
       }
@@ -2529,6 +2529,78 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove this refusal?"
+          }
+        }
+      }
+    },
+    "perm_refusal_removed_all": {
+      "comment": "Below a refusal that was removed. After it stand the computers, one on each line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed on all computers."
+          }
+        }
+      }
+    },
+    "perm_refusal_removed_failed": {
+      "comment": "Below a refusal that was removed. Other computers didn’t confirm that it’s gone there; they stand below this line, each with its state. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed on %(computer)@. It couldn’t be confirmed elsewhere. Remove it on any computer below where it’s still active."
+          }
+        }
+      }
+    },
+    "perm_refusal_removed_from": {
+      "comment": "Below a refusal that was removed. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_refusal_removed_on": {
+      "comment": "Below a refusal that was removed: the computers that have confirmed it. No full stop. computers: one name or a list, such as Home and Mini.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed on %(computers)@"
+          }
+        }
+      }
+    },
+    "perm_refusal_state_removed": {
+      "comment": "State of a refusal on one computer, after its name and a colon: “Studio: Removed”. It’s gone there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed"
+          }
+        }
+      }
+    },
+    "perm_refusal_unconfirmed": {
+      "comment": "Below a refusal that was removed: computers that haven’t said that it’s gone there. computers: one name or a list, such as Home and Mini.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not confirmed yet on %(computers)@. The refusal may still apply there."
           }
         }
       }
@@ -2552,7 +2624,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Removal pending. Access may still be allowed."
+            "value": "Revoke pending. Access may still be allowed."
           }
         }
       }
@@ -2564,7 +2636,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Removal status unavailable."
+            "value": "It isn’t known whether this was revoked."
           }
         }
       }
@@ -2600,7 +2672,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Removed on all computers."
+            "value": "Revoked on all computers."
           }
         }
       }
@@ -2612,7 +2684,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Removed on %(computer)@. Its removal elsewhere couldn’t be confirmed. Remove it on any computer below where it’s still active."
+            "value": "Revoked on %(computer)@. It couldn’t be confirmed elsewhere. Revoke it on any computer below where it’s still active."
           }
         }
       }
@@ -2624,7 +2696,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Removed on %(computer)@."
+            "value": "Revoked on %(computer)@."
           }
         }
       }
@@ -2636,7 +2708,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Removed on %(computers)@"
+            "value": "Revoked on %(computers)@"
           }
         }
       }
@@ -2708,7 +2780,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't revoke (this connection isn't allowed to change permissions)"
+            "value": "Couldn't revoke (this connection isn't allowed to change permissions)."
           }
         }
       }
@@ -2732,7 +2804,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't revoke (that module no longer manages permissions)"
+            "value": "Couldn't revoke (that module no longer manages permissions)."
           }
         }
       }
@@ -2756,7 +2828,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't revoke (the module refused the request)"
+            "value": "Couldn't revoke (the module refused the request)."
           }
         }
       }
@@ -2792,7 +2864,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke on %(computer)@."
+            "value": "This revokes it on %(computer)@."
           }
         }
       }
@@ -2936,7 +3008,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't read some of %(module)@'s permissions"
+            "value": "Couldn't read some of %(module)@'s permissions."
           }
         }
       }
@@ -2972,7 +3044,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Removing this refusal on %(computer)@ may allow this action. Other settings and rules will apply."
+            "value": "Removing this refusal on %(computer)@ may allow this action. The other settings and rules still apply."
           }
         }
       }
@@ -2984,7 +3056,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke this rule on %(computer)@. Other settings and rules will apply."
+            "value": "This revokes the rule on %(computer)@. The other settings and rules still apply."
           }
         }
       }
@@ -3460,7 +3532,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Needs your confirmation on %(computer)@"
+            "value": "Needs your confirmation for %(computer)@"
           }
         }
       }
@@ -3475,13 +3547,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(count)lld needs your confirmation on %(computer)@"
+                  "value": "%(count)lld needs your confirmation for %(computer)@"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(count)lld need your confirmation on %(computer)@"
+                  "value": "%(count)lld need your confirmation for %(computer)@"
                 }
               }
             }
@@ -3754,13 +3826,13 @@
       }
     },
     "perm_state_removed": {
-      "comment": "State of a permission on one computer, after its name and a colon: “Studio: Removed”. It’s gone there.",
+      "comment": "State of a permission on one computer, after its name and a colon: “Studio: Revoked”. It’s gone there.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Removed"
+            "value": "Revoked"
           }
         }
       }
@@ -3862,13 +3934,13 @@
       }
     },
     "perm_the_flow": {
-      "comment": "Who holds a permission, on a line of its own: a flow, which is a small automatic routine that wakes a Fonso.",
+      "comment": "Who holds a permission, on a line of its own: an automation, which is a small automatic routine that wakes a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The flow"
+            "value": "The automation"
           }
         }
       }
@@ -3960,7 +4032,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ hasn't confirmed the removal. It may still have access."
+            "value": "%(computer)@ hasn’t confirmed this yet. It may still have access."
           }
         }
       }
@@ -3975,13 +4047,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(computer)@ and %(count)lld other haven't confirmed the removal. They may still have access."
+                  "value": "%(computer)@ and %(count)lld other haven’t confirmed this yet. They may still have access."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(computer)@ and %(count)lld others haven't confirmed the removal. They may still have access."
+                  "value": "%(computer)@ and %(count)lld others haven’t confirmed this yet. They may still have access."
                 }
               }
             }
@@ -3996,7 +4068,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computers)@ haven't confirmed the removal. They may still have access."
+            "value": "%(computers)@ haven’t confirmed this yet. They may still have access."
           }
         }
       }
@@ -4080,7 +4152,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The permissions on %(computer)@ were restored from %(day)@. Some that you removed since then may be back."
+            "value": "The permissions on %(computer)@ were restored from %(day)@. Some that you revoked since then may be back."
           }
         }
       }
@@ -4146,13 +4218,13 @@
       }
     },
     "perm_will_ask_again__the_flow": {
-      "comment": "Second sentence in the question before a permission is taken back: this one needs a new permission then. Use this form when it’s for a flow, which is a small automatic routine.",
+      "comment": "Second sentence in the question before a permission is taken back: this one needs a new permission then. Use this form when it’s for an automation, which is a small automatic routine.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The flow will have to ask again."
+            "value": "The automation will have to ask again."
           }
         }
       }

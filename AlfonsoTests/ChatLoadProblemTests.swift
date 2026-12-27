@@ -24,7 +24,8 @@ struct ChatLoadProblemTests {
         computer.refuse(code, message: rawMessage, detail: cause.map { .object(["cause": .string($0)]) })
         let screen = try ChatScreenSupport.makeScreen(client: computer)
         defer { screen.window.isHidden = true }
-        #expect(await ChatScreenSupport.eventually { Self.words(screen).contains(sentence) })
+        #expect(await ChatScreenSupport.eventually { Self.words(screen).contains(sentence) },
+                "\(Self.words(screen)), \(screen.controller.readState), refused: \(screen.controller.list.drawing.refused != nil)")
         let words = ChatScreenSupport.words(in: screen.window).joined(separator: "\n")
         #expect(!words.contains(rawMessage) && !words.contains(code))
     }
@@ -219,6 +220,16 @@ extension ChatLoadProblemTests {
         let refusal = ManagementCallError(message: "retry", code: "timeout",
                                           detail: .object(["cause": .string("key_unavailable")]))
         #expect(ChatLoadProblem(refusal) == .notReachable)
+    }
+
+    /// Above messages that the phone still has, "this chat can't be read" would be false.
+    @Test func aChatWithMessagesSaysThatNewOnesComeLater() {
+        #expect(ChatLoadProblem.notReachable.sentence(computerName: "Studio", hasMessages: true)
+            == "Studio can’t be reached right now. New messages come when it answers again.")
+        #expect(ChatLoadProblem.notReachable.sentence(computerName: nil, hasMessages: true)
+            == "The computer can’t be reached right now. New messages come when it answers again.")
+        #expect(ChatLoadProblem.chatNotReadable.sentence(computerName: "Studio", hasMessages: true)
+            == ChatLoadProblem.chatNotReadable.sentence(computerName: "Studio"))
     }
 
     @Test func aConnectionFailureNamesTheComputerAndExplainsTheRetry() {

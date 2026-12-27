@@ -31,7 +31,7 @@ struct PageBundleClientTests {
         #expect(reply.files == 3 && reply.bytes == 129)
         #expect(reply.reused == false)
         #expect(reply.omitted.map(\.reason) == [.notRelative, .remote, .overFileLimit, .other("something_new")])
-        #expect(reply.omitted.last?.reason.phrase == "left out")
+        #expect(reply.omitted.last?.reason.phrase == "reason unknown")
     }
 
     @Test(arguments: [

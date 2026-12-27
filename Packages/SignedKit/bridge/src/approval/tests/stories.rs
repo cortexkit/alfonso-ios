@@ -644,7 +644,7 @@ fn the_names_come_from_the_app_and_never_an_id() {
     let opened = walk.open(card, None);
     walk.read_card(&opened, card);
     let app = |projects: Value| {
-        json!({"device": "iphone", "check": "face_id", "computers": {}, "fonsos": {}, "projects": projects, "workspaces": {},
+        json!({"languages": ["en"], "device": "iphone", "check": "face_id", "computers": {}, "fonsos": {}, "projects": projects, "workspaces": {},
                "providers": {}, "saved": {}})
     };
     let project = card["scope"]["project_id"]
@@ -654,7 +654,13 @@ fn the_names_come_from_the_app_and_never_an_id() {
     let named = walk.wire.know(&app(json!({project: "Orchard"})));
     let value = |words: &Value| words["ok"]["media"]["project"]["value"].to_string();
     assert!(value(&named).contains("Orchard") && !value(&nameless).contains("Orchard"));
-    assert!(!nameless.to_string().contains(project), "an id is no name");
+    // The id stands beside a name so that the app can look something up. No text that the app draws has it.
+    each(&nameless, "text", &mut |text| {
+        assert!(
+            !text.as_str().unwrap_or_default().contains(project),
+            "an id is no name"
+        );
+    });
     assert_eq!(
         walk.wire.know(&json!({"device": "iphone"})),
         json!({"refused": {"bad_request": {"part": "app"}}})
@@ -664,4 +670,45 @@ fn the_names_come_from_the_app_and_never_an_id() {
         nameless["ok"],
         "the machine goes on after a wrong request"
     );
+}
+
+/// Never two languages on one page, also when the app hasn't the wanted one in all of its sentences.
+#[test]
+fn a_page_is_in_one_language() {
+    let recorded = recorded("consent-requester-astrocyte-media-v1.3/rule-ask-phone-get-reply.json");
+    let card = &recorded["result"];
+    let mut walk = Walk::new(starts_at(card));
+    let opened = walk.open(card, None);
+    walk.read_card(&opened, card);
+    let app = |languages: Value| {
+        json!({"languages": languages, "device": "iphone", "check": "face_id", "computers": {}, "fonsos": {}, "projects": {},
+               "workspaces": {}, "providers": {}, "saved": {}})
+    };
+    let languages = |wanted: Value| {
+        let said = walk.wire.know(&app(wanted));
+        let mut found = std::collections::BTreeSet::new();
+        each(&said["ok"], "language", &mut |tag| {
+            found.insert(tag.as_str().unwrap().to_owned());
+        });
+        found.into_iter().collect::<Vec<_>>()
+    };
+    assert_eq!(languages(json!(["en"])), ["en"]);
+    assert_eq!(languages(json!([])), ["en"]);
+    assert_eq!(languages(json!(["xx", "de-AT", "en"])), ["de"]);
+}
+
+/// Every member with this name, however deep it is.
+fn each(value: &Value, name: &str, see: &mut impl FnMut(&Value)) {
+    match value {
+        Value::Object(members) => {
+            for (key, value) in members {
+                if key == name {
+                    see(value);
+                }
+                each(value, name, see);
+            }
+        }
+        Value::Array(values) => values.iter().for_each(|value| each(value, name, see)),
+        _ => {}
+    }
 }

@@ -46,15 +46,6 @@ final class SecretsScreen: MenuScrollPage {
     override var topPadding: CGFloat { 8 }
     override var bottomPadding: CGFloat { 40 }
 
-    /// A vault opened by an approval card keeps its own navigation and its card's model.
-    static func vaultSheet(model: SecretsViewModel, sceneState: UIScene.ActivationState) -> UINavigationController {
-        let page = SecretsScreen(model: model, sceneState: sceneState)
-        page.navigationItem.rightBarButtonItem = UIBarButtonItem(title: String(localized: .Secrets.doneCommand), primaryAction: UIAction { [weak page] _ in
-            page?.dismiss(animated: true)
-        })
-        return navigation(page)
-    }
-
     static func navigation(_ page: SecretsScreen) -> UINavigationController {
         let navigation = UINavigationController(rootViewController: page)
         let appearance = UINavigationBarAppearance()

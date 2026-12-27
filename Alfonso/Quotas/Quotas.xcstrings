@@ -264,7 +264,7 @@
       }
     },
     "quota_day": {
-      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “Day left”. ",
+      "comment": "Name of a limit by its length, beside how much of it is used.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -276,7 +276,7 @@
       }
     },
     "quota_days": {
-      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “3 days left”. days: a whole number. The English has no form of its own for 1; other languages may have one.",
+      "comment": "Name of a limit by its length, beside how much of it is used. days: a whole number.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -285,7 +285,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(days)lld days"
+                  "value": "%(days)lld day"
                 }
               },
               "other": {
@@ -348,7 +348,7 @@
       }
     },
     "quota_five_hours": {
-      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “5 hours left”. ",
+      "comment": "Name of a limit by its length, beside how much of it is used.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -480,7 +480,7 @@
       }
     },
     "quota_hours": {
-      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “3 hours left”. hours: a whole number. The English has no form of its own for 1; other languages may have one.",
+      "comment": "Name of a limit by its length, beside how much of it is used. hours: a whole number.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -489,7 +489,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(hours)lld hours"
+                  "value": "%(hours)lld hour"
                 }
               },
               "other": {
@@ -539,20 +539,140 @@
         }
       }
     },
-    "quota_left": {
-      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. limit: its name, such as Week or 5 hours.",
+    "quota_left_day": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. The limit for a day.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(limit)@ left"
+            "value": "Daily limit left"
+          }
+        }
+      }
+    },
+    "quota_left_days": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. days: a whole number, such as 3.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(days)lld-day limit left"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(days)lld-day limit left"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_left_hours": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. The limit counts what was used in the last hours; it isn’t the time that is left. hours: a whole number, such as 5.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(hours)lld-hour limit left"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(hours)lld-hour limit left"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_left_minutes": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. minutes: a whole number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(minutes)lld-minute limit left"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(minutes)lld-minute limit left"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_left_month": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. The limit for a month.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly limit left"
+          }
+        }
+      }
+    },
+    "quota_left_named": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. name: the limit’s own name from its company, such as Opus.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(name)@” left"
+          }
+        }
+      }
+    },
+    "quota_left_unknown": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. Nothing is known about the limit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit left"
+          }
+        }
+      }
+    },
+    "quota_left_week": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. The limit for a week.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly limit left"
           }
         }
       }
     },
     "quota_limit": {
-      "comment": "Name of a limit whose length isn’t known, beside how much of it is used. It also stands in “Limit left”.",
+      "comment": "Name of a limit whose length isn’t known, beside how much of it is used.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -564,7 +684,7 @@
       }
     },
     "quota_minutes": {
-      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “3 minutes left”. minutes: a whole number. The English has no form of its own for 1; other languages may have one.",
+      "comment": "Name of a limit by its length, beside how much of it is used. minutes: a whole number.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -573,7 +693,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(minutes)lld minutes"
+                  "value": "%(minutes)lld minute"
                 }
               },
               "other": {
@@ -588,7 +708,7 @@
       }
     },
     "quota_month": {
-      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “Month left”. ",
+      "comment": "Name of a limit by its length, beside how much of it is used.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1212,13 +1332,13 @@
       }
     },
     "quota_tile_left": {
-      "comment": "What VoiceOver reads for a provider’s tile at the top of the page. provider: such as Claude. percent: 0 to 100; limit: a limit’s name, such as Week or 5 hours.",
+      "comment": "What VoiceOver reads for a provider’s tile at the top of the page. provider: such as Claude. percent: 0 to 100. limit: what stands on the tile, such as “5-hour limit left”.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(provider)@, %(percent)lld percent of %(limit)@ left"
+            "value": "%(provider)@, %(percent)lld percent, %(limit)@"
           }
         }
       }
@@ -1290,7 +1410,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use Model weekly reset for this Claude account"
+            "value": "Use the model's weekly reset for this Claude account"
           }
         }
       }
@@ -1302,7 +1422,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use Another saved reset for this Claude account"
+            "value": "Use another saved reset for this Claude account"
           }
         }
       }
@@ -1326,7 +1446,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use Weekly reset for this Claude account"
+            "value": "Use weekly reset for this Claude account"
+          }
+        }
+      }
+    },
+    "quota_used": {
+      "comment": "How much of a limit is used, at the end of its row; when it starts over may follow, as “· in 2h 13m”. percent: such as 41%.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(percent)@ used"
           }
         }
       }
@@ -1380,7 +1512,7 @@
       }
     },
     "quota_week": {
-      "comment": "Name of a limit by its length, beside how much of it is used. It also stands in “Week left”. ",
+      "comment": "Name of a limit by its length, beside how much of it is used.",
       "extractionState": "manual",
       "localizations": {
         "en": {

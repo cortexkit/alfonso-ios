@@ -9,11 +9,11 @@
         77.33333333333333
       ],
       [
-        90,
+        126,
         19.33333333333333
       ]
     ],
-    "label" : "From Studio",
+    "label" : "Approval needed",
     "readingOrder" : 0,
     "traits" : 64
   },
@@ -41,15 +41,15 @@
     ],
     "frame" : [
       [
-        36,
-        148
+        18,
+        130
       ],
       [
-        184,
-        26.333333333333314
+        56.33333333333334,
+        14.333333333333343
       ]
     ],
-    "label" : "Settings on Studio",
+    "label" : "On Studio",
     "readingOrder" : 2,
     "traits" : 64
   },
@@ -59,17 +59,17 @@
     ],
     "frame" : [
       [
-        37,
-        186.7275390625
+        36,
+        184.33333333333331
       ],
       [
-        118.66667175292969,
-        14.333328247070312
+        255,
+        54.33333333333334
       ]
     ],
-    "label" : "Expires in 10 min",
+    "label" : "A setting was changed in CortexKit’s files",
     "readingOrder" : 3,
-    "traits" : 64
+    "traits" : 65600
   },
   {
     "customActions" : [
@@ -77,15 +77,15 @@
     ],
     "frame" : [
       [
-        18,
-        241.06087239583331
+        36,
+        250.66666666666669
       ],
       [
-        341.3333333333333,
-        14.333333333333343
+        246,
+        18
       ]
     ],
-    "label" : "The last approval couldn't be verified. Nothing was changed.",
+    "label" : "It doesn’t count until you approve it.",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -95,17 +95,17 @@
     ],
     "frame" : [
       [
-        20,
-        277.39420572916663
+        36,
+        280.6666666666667
       ],
       [
-        91.66666666666666,
-        14.333333333333371
+        330,
+        18
       ]
     ],
-    "label" : "THE CHANGE",
+    "label" : "Expires in 10 min",
     "readingOrder" : 5,
-    "traits" : 64
+    "traits" : 576
   },
   {
     "customActions" : [
@@ -113,15 +113,15 @@
     ],
     "frame" : [
       [
-        32,
-        313.7275390625
+        23.5,
+        338.6666666666667
       ],
       [
-        122.33333333333331,
-        19.33333333333337
+        356.5,
+        36
       ]
     ],
-    "label" : "Example module",
+    "label" : "The approval couldn’t be verified. Nothing was changed.",
     "readingOrder" : 6,
     "traits" : 64
   },
@@ -131,15 +131,15 @@
     ],
     "frame" : [
       [
-        32,
-        337.06087239583337
+        20,
+        396.6666666666667
       ],
       [
-        140,
+        135.33333333333334,
         14.333333333333314
       ]
     ],
-    "label" : "Project: example-project",
+    "label" : "UNNAMED SERVICE",
     "readingOrder" : 7,
     "traits" : 64
   },
@@ -150,11 +150,11 @@
     "frame" : [
       [
         32,
-        355.3942057291667
+        433
       ],
       [
-        158.33333333333331,
-        19.333333333333314
+        128.66666666666666,
+        15.666666666666686
       ]
     ],
     "label" : "settings.enabled",
@@ -168,14 +168,14 @@
     "frame" : [
       [
         32,
-        378.7275390625
+        454.6666666666667
       ],
       [
-        81.66666666666666,
+        57.66666666666666,
         18
       ]
     ],
-    "label" : "false → true",
+    "label" : "off → on",
     "readingOrder" : 9,
     "traits" : 64
   },
@@ -186,10 +186,10 @@
     "frame" : [
       [
         32,
-        400.7275390625
+        478.6666666666667
       ],
       [
-        141.33333333333331,
+        141.33333333333334,
         14.333333333333314
       ]
     ],
@@ -204,14 +204,14 @@
     "frame" : [
       [
         32,
-        419.1066666666667
+        499
       ],
       [
-        189.33333333333334,
-        14.333333333333314
+        224.33333333333337,
+        14.333333333333371
       ]
     ],
-    "label" : "Applies when the module restarts",
+    "label" : "Applies when Unnamed service restarts",
     "readingOrder" : 11,
     "traits" : 64
   },
@@ -221,15 +221,15 @@
     ],
     "frame" : [
       [
-        20,
-        469.39420572916663
+        33.5,
+        519.3333333333334
       ],
       [
-        114.66666666666666,
-        14.333333333333314
+        115.66666666666666,
+        14.333333333333371
       ]
     ],
-    "label" : "HOW IT APPLIES",
+    "label" : "example-project",
     "readingOrder" : 12,
     "traits" : 64
   },
@@ -239,17 +239,17 @@
     ],
     "frame" : [
       [
-        32,
-        505.7275390625
+        20,
+        569.6666666666667
       ],
       [
-        298.3333435058594,
-        78
+        74,
+        14.333333333333371
       ]
     ],
-    "label" : "Example module\nRestarts the module\nAll of the module's new settings take effect together.\nHeld until then: settings.enabled",
+    "label" : "PROJECTS",
     "readingOrder" : 13,
-    "traits" : 0
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -258,16 +258,16 @@
     "frame" : [
       [
         32,
-        599.7275390625
+        606
       ],
       [
-        335.66666666666663,
-        28.66666666666663
+        112.33333333333331,
+        18
       ]
     ],
-    "label" : "Afterwards, the computer applies the new module settings. Modules may start, stop or restart to match them.",
+    "label" : "example-project",
     "readingOrder" : 14,
-    "traits" : 0
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -276,14 +276,14 @@
     "frame" : [
       [
         20,
-        664.3942057291666
+        660
       ],
       [
-        150.33333333333331,
+        165.33333333333334,
         14.333333333333371
       ]
     ],
-    "label" : "PROJECTS AFFECTED",
+    "label" : "WHEN IT TAKES EFFECT",
     "readingOrder" : 15,
     "traits" : 64
   },
@@ -294,16 +294,16 @@
     "frame" : [
       [
         32,
-        700.7275390625
+        696.3333333333334
       ],
       [
-        112.33333333333331,
-        18
+        313,
+        54
       ]
     ],
-    "label" : "example-project",
+    "label" : "Afterwards, the computer applies the new settings. Parts of CortexKit may start, stop or restart to match them.",
     "readingOrder" : 16,
-    "traits" : 0
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -311,15 +311,15 @@
     ],
     "frame" : [
       [
-        22,
-        754.7275390625
+        32,
+        764.3333333333334
       ],
       [
-        350.66666666666663,
-        28.66666666666663
+        129.33333333333334,
+        19.33333333333337
       ]
     ],
-    "label" : "This phone isn't set up to approve settings changes on Studio yet. You can still decline.",
+    "label" : "Unnamed service",
     "readingOrder" : 17,
     "traits" : 64
   },
@@ -329,16 +329,125 @@
     ],
     "frame" : [
       [
+        32,
+        787.6666666666666
+      ],
+      [
+        180.33333333333334,
+        18
+      ]
+    ],
+    "label" : "Restarts Unnamed service",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        809.6666666666667
+      ],
+      [
+        286.6666666666667,
+        36
+      ]
+    ],
+    "label" : "All new settings of Unnamed service take effect together.",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        849.6666666666666
+      ],
+      [
+        128.66666666666666,
+        15.666666666666629
+      ]
+    ],
+    "label" : "settings.enabled",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        869.3333333333334
+      ],
+      [
+        251.66666666666663,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Restart the module to apply its new settings.",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        927.6666666666666
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "label" : "In progress",
+    "readingOrder" : 22,
+    "traits" : 0,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        919.6666666666666
+      ],
+      [
+        328,
+        36
+      ]
+    ],
+    "label" : "Setting up approvals from this iPhone for Studio…",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
         18,
-        793.3333333333333
+        965.6666666666666
       ],
       [
         366,
         42
       ]
     ],
-    "label" : "Decline",
-    "readingOrder" : 18,
+    "label" : "Undo the change",
+    "readingOrder" : 24,
     "traits" : 1
   }
 ]

@@ -13,7 +13,7 @@
         123
       ]
     ],
-    "label" : "Codex, 63 percent of 5 hours left",
+    "label" : "Codex, 63 percent, 5-hour limit left",
     "readingOrder" : 0,
     "traits" : 1
   },
@@ -31,7 +31,7 @@
         123
       ]
     ],
-    "label" : "Claude, 63 percent of 5 hours left",
+    "label" : "Claude, 63 percent, 5-hour limit left",
     "readingOrder" : 1,
     "traits" : 1
   },
@@ -121,7 +121,7 @@
         122.66666666666663
       ]
     ],
-    "label" : "quota-01@example.com, Pro, +2 resets, 5 hours, 37.5%, Week, 10%",
+    "label" : "quota-01@example.com, Pro, +2 resets, 5 hours, 37.5% used, Week, 10% used",
     "readingOrder" : 6,
     "traits" : 1
   },
@@ -157,7 +157,7 @@
         122.66666666666663
       ]
     ],
-    "label" : "reports-and-financial-operations-with-a-very-long-name@example.com, Pro, 5 hours, 37.5%, Week, 10%",
+    "label" : "reports-and-financial-operations-with-a-very-long-name@example.com, Pro, 5 hours, 37.5% used, Week, 10% used",
     "readingOrder" : 8,
     "traits" : 1
   },
@@ -175,7 +175,7 @@
         122.66666666666663
       ]
     ],
-    "label" : "quota-04@example.com, Pro, 5 hours, 37.5%, Week, 10%",
+    "label" : "quota-04@example.com, Pro, 5 hours, 37.5% used, Week, 10% used",
     "readingOrder" : 9,
     "traits" : 1
   },
@@ -193,7 +193,7 @@
         122.66666666666663
       ]
     ],
-    "label" : "quota-06@example.com, Pro, +2 resets, 5 hours, 37.5%, Week, 10%",
+    "label" : "quota-06@example.com, Pro, +2 resets, 5 hours, 37.5% used, Week, 10% used",
     "readingOrder" : 10,
     "traits" : 1
   },
@@ -229,7 +229,7 @@
         122.66666666666663
       ]
     ],
-    "label" : "quota-05@example.com, Pro, 5 hours, 37.5%, Week, 10%",
+    "label" : "quota-05@example.com, Pro, 5 hours, 37.5% used, Week, 10% used",
     "readingOrder" : 12,
     "traits" : 1
   },

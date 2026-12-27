@@ -32,7 +32,7 @@ struct PermissionsWentBackTests {
     }
 
     private static let folder = ConfigConsentSamples.fixtures.appendingPathComponent("permissions-went-back-v1")
-    private static let sunday = "The permissions on home-pc were restored from 20 December. Some that you removed since then may be back."
+    private static let sunday = "The permissions on home-pc were restored from 20 December. Some that you revoked since then may be back."
     private static let now = Date(timeIntervalSince1970: 1_798_059_700)
 
     private static func recording(_ file: String, _ step: String? = nil, part: String = "reply") throws -> Data {

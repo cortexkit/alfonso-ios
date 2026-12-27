@@ -212,7 +212,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This approval opens as soon as it has."
+            "value": "This approval opens once the computer has confirmed this app."
           }
         }
       }
@@ -536,7 +536,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dismiss this ask, Tap again to dismiss without answering"
+            "value": "Dismiss this ask. Tap again to dismiss it without answering."
           }
         }
       }
@@ -716,7 +716,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It couldn't be checked."
+            "value": "Whether the question still waits couldn't be checked."
           }
         }
       }
@@ -1256,7 +1256,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This ask opens as soon as it has."
+            "value": "This ask opens once the computer has confirmed this app."
           }
         }
       }
@@ -1448,7 +1448,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This image attachment could not be decoded."
+            "value": "This image can't be shown."
           }
         }
       }
@@ -1484,7 +1484,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This text attachment could not be decoded."
+            "value": "This text can't be shown."
           }
         }
       }
@@ -2420,7 +2420,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New persona, written by A Fonso. Saved in the %(workspace)@ workspace if you hire."
+            "value": "New persona, written by a Fonso. Saved in the %(workspace)@ workspace if you hire."
           }
         }
       }
@@ -2432,7 +2432,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New persona, written by A Fonso. Saved in its workspace if you hire."
+            "value": "New persona, written by a Fonso. Saved in the new Fonso's workspace if you hire."
           }
         }
       }
@@ -2444,7 +2444,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New persona, written by %(name)@. Saved in its workspace if you hire."
+            "value": "New persona, written by %(name)@. Saved in the new Fonso's workspace if you hire."
           }
         }
       }
@@ -2690,7 +2690,7 @@
       }
     },
     "not_done_park": {
-      "comment": "Error heading when an attempt to park an ask or bring it back fails; it means the ask, not the computer.",
+      "comment": "Error heading when an attempt to park an ask, to put it aside for later, fails; “it” means the ask, not the computer.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2721,6 +2721,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your question wasn't sent: your phone couldn't reach the computer."
+          }
+        }
+      }
+    },
+    "not_done_unpark": {
+      "comment": "Error heading when an attempt to bring a parked ask back fails; “it” means the ask, not the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't bring it back"
           }
         }
       }
@@ -3914,7 +3926,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ still has heads reporting to it. Move or retire them first."
+            "value": "Other Fonsos still report to %(name)@. Have them report to somebody else, or retire them first."
           }
         }
       }
@@ -3926,7 +3938,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ still has heads reporting to it: %(reports)@. Move or retire them first."
+            "value": "Other Fonsos still report to %(name)@: %(reports)@. Have them report to somebody else, or retire them first."
           }
         }
       }
@@ -4196,13 +4208,13 @@
       }
     },
     "video_pending_heading": {
-      "comment": "VoiceOver label for the hourglass icon on a video attachment that is still being written; Duration refers to the wait, not playback length.",
+      "comment": "VoiceOver label for the hourglass icon on a video attachment that is still being written.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duration"
+            "value": "Not finished"
           }
         }
       }
@@ -4232,13 +4244,13 @@
       }
     },
     "video_stopped_heading": {
-      "comment": "VoiceOver label for the blocked icon when the video is unsupported; Stop is an icon description, not a playback command.",
+      "comment": "VoiceOver label for the blocked icon when this device can't play the video.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stop"
+            "value": "Can't be played"
           }
         }
       }

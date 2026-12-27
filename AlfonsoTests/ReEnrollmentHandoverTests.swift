@@ -807,7 +807,7 @@ final class HandoverFixture {
     func login(client override: AccountClient? = nil, availability: LoginAvailability = .emailOnly) -> LoginModel {
         let login = LoginModel(client: override ?? client, pendingStorage: storage, pushSealingKey: keys,
                                 publicationExclusion: publicationExclusion,
-                               protectedDataAvailable: { !self.store.snapshot.locked }, approvalTrust: { .firstEnrollment },
+                               protectedDataAvailable: { !self.store.snapshot.locked }, approvalTrust: { .proof(.testing(.current)) },
                                readAPNsToken: { self.apns }, readDeviceToken: {
                                    self.store.note(.route)
                                    return self.store.snapshot.credential

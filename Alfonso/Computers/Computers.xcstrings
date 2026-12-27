@@ -32,7 +32,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This phone may have been unpaired there."
+            "value": "Somebody may have removed this phone there."
           }
         }
       }
@@ -188,7 +188,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When this is off, the bell never lists The computer, even while it isn't answering."
+            "value": "When this is off, the bell never lists the computer, even while it isn't answering."
           }
         }
       }
@@ -272,7 +272,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The identity of The computer has changed since you paired it, so its alerts don't open on this phone. Remove it below, then pair it again."
+            "value": "The identity of the computer has changed since you paired it, so its alerts don't open on this phone. Remove it below, then pair it again."
           }
         }
       }
@@ -308,7 +308,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Alfonso app on The computer?"
+            "value": "No Alfonso app on the computer?"
           }
         }
       }
@@ -380,7 +380,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Alfonso on The computer and choose Computers, then Check this phone again. Scan the code it shows."
+            "value": "Open Alfonso on the computer and choose Computers, then Check this phone again. Scan the code it shows."
           }
         }
       }
@@ -404,7 +404,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some approvals only count from a confirmed Alfonso app, such as running a command outside its sandbox."
+            "value": "Some approvals, such as running a command outside its sandbox, only count from a confirmed Alfonso app."
           }
         }
       }
@@ -428,7 +428,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Without the Alfonso app, on a server for example, run this on The computer instead:"
+            "value": "Without the Alfonso app, on a server for example, run this on the computer instead:"
           }
         }
       }
@@ -464,7 +464,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove The computer from this phone?"
+            "value": "Remove the computer from this phone?"
           }
         }
       }

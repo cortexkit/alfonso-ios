@@ -1,16 +1,13 @@
-import SwiftUI
+import Foundation
+import SignedKit
 import Testing
 import UIKit
 @testable import Alfonso
 
-/// The settings-change card hosted on its approval page and drawn to PNG in
-/// light and dark, into `/private/tmp/config-plan-renders`, for review: a typed
-/// plan, a plan that can only be declined, a card reopened after the computer
-/// couldn't verify an approval, and a computer without this phone's key.
+/// Light and dark snapshots of settings cards with details included in only some recorded samples.
 @MainActor
 @Suite(.serialized)
 struct ConfigPlanCardRenderTests {
-    private static let folder = URL(fileURLWithPath: "/private/tmp/config-plan-renders", isDirectory: true)
     private static let expiry = Int64(Date().timeIntervalSince1970 * 1_000) + 240_000
 
     private static func open(_ card: [String: Any]) -> [String: Any] {
@@ -139,70 +136,91 @@ struct ConfigPlanCardRenderTests {
         try await render("no-key", card: Self.open(ConfigConsentSamples.typedCard()), registered: false)
     }
 
-    /// It shows no end, and both answers.
     @Test func aCardWithoutAnEndIsOpen() async throws {
-        let (registry, _) = try ConfigConsentKeyTests.registry()
-        let client = ConfigConsentClient()
-        await client.script(.consentKeyStatus, try ConfigConsentKeyTests.reply("status_registered"))
-        await registry.sessionReady(computerID: ConfigConsentKeyTests.computer, client: client)
-        let store = ElicitationStore(clients: [client], configConsent: registry)
-        let record = try ElicitationRecord(wire: ConfigConsentSamples.typedCard { $0["expiresAtMs"] = nil })
-        store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
-        let window = UIWindow(windowScene: scene)
-        window.rootViewController = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"],
-                                                      sleep: { _ in try? await Task.sleep(for: .seconds(60)) })
-        window.makeKeyAndVisible()
-        defer { window.isHidden = true }
-        window.layoutIfNeeded()
-        let labels = SecretUseSamples.accessibilityLabels(in: window)
-        #expect(labels.contains { $0.contains("approve") || $0.contains("Approve") }, "\(labels)")
-        #expect(labels.contains("Decline"))
-        #expect(!labels.contains { $0.contains("xpire") })
+        let phone = try SignedApprovalTestPage.phone(ConfigConsentSamples.typedCard { $0["expiresAtMs"] = nil })
+        phone.advance(1_000)
+        try #require(phone.page?.signed?.yes != nil)
+        let yes = ApprovalText(now: phone.now).plain(try #require(phone.words?.signed?.yes))
+        try await SignedApprovalTestPage.host(phone) { _ in
+            let texts = UIKitComparison.visibleTexts(in: phone.view)
+            let buttons = SignedApprovalTestPage.buttons(in: phone.view).compactMap(\.accessibilityLabel)
+            #expect(buttons.contains { $0.hasPrefix(yes) })
+            #expect(buttons.contains("Undo the change"))
+            #expect(!texts.contains { $0.localizedCaseInsensitiveContains("xpire") })
+        }
     }
 
     private func render(_ name: String, card: [String: Any], registered: Bool = true,
                         height: CGFloat = 1_300, width: CGFloat? = nil) async throws {
         for style in [UIUserInterfaceStyle.light, .dark] {
-            let (registry, _) = try ConfigConsentKeyTests.registry()
-            let client = ConfigConsentClient()
-            if registered {
-                await client.script(.consentKeyStatus, try ConfigConsentKeyTests.reply("status_registered"))
-                await registry.sessionReady(computerID: ConfigConsentKeyTests.computer, client: client)
+            let phone = try SignedApprovalTestPage.phone(card, registered: registered)
+            try await SignedApprovalTestPage.host(phone, style: style, size: .init(width: width ?? 402, height: height)) { window in
+                #expect(!UIKitComparison.visibleTexts(in: phone.view).isEmpty, "\(name) drew no card text")
+                let cut = UIKitComparison.truncations(in: window)
+                #expect(cut.isEmpty, "\(name): \(cut.map(\.text))")
+                if let folder = try TestRenders.folder("settings-approvals") {
+                    let suffix = style == .dark ? "dark" : "light"
+                    try UIKitComparison.ReviewArtifacts(folder: folder).writeReferencePNG(
+                        UIKitComparison.capture(window).png, named: "\(name)-\(suffix)")
+                }
             }
-            let store = ElicitationStore(clients: [client], configConsent: registry)
-            let record = try ElicitationRecord(wire: card)
-            store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-            // `consent.get` stays unscripted: the page's own read fails and it
-            // keeps the copy the store holds.
-            let screen = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"],
-                                           sleep: { _ in try? await Task.sleep(for: .seconds(60)) })
-            try await draw(screen, name: "\(name)-\(style == .dark ? "dark" : "light")", style: style, height: height, width: width)
         }
     }
+}
 
-    private func draw(_ view: UIViewController, name: String, style: UIUserInterfaceStyle, height: CGFloat, width: CGFloat?) async throws {
-        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
-        let window = UIWindow(windowScene: scene)
-        var frame = scene.screen.bounds
-        if let width { frame.size.width = width }
-        frame.size.height = height
-        window.frame = frame
-        window.overrideUserInterfaceStyle = style
-        window.rootViewController = view
-        window.makeKeyAndVisible()
-        defer { window.isHidden = true }
-        try await Task.sleep(for: .seconds(1.2))
-        window.layoutIfNeeded()
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = window.screen.scale
-        let data = UIGraphicsImageRenderer(bounds: window.bounds, format: format).pngData { _ in
-            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+extension ApprovalSignedPageTests {
+    @Test func settingsIdentifiersWrapWithoutChangingTheText() async throws {
+        let identifier = "settings." + String(repeating: "intentionally_long_", count: 8) + "value"
+        let literal = "[x](https://a) a_b_c"
+        var wire = try ConfigConsentSamples.typedCard()
+        var plan = try #require(wire["configPlan"] as? [String: Any])
+        var rows = try #require(plan["changes"] as? [[String: Any]])
+        try #require(!rows.isEmpty)
+        rows[0]["path"] = identifier
+        rows[0]["new"] = literal
+        plan["changes"] = rows
+        wire["configPlan"] = plan
+        let phone = try SignedApprovalTestPage.phone(wire)
+        try await SignedApprovalTestPage.host(phone, size: .init(width: 320, height: 1_600), category: .accessibilityExtraExtraExtraLarge) { window in
+            let labels = UIKitComparison.visibleTexts(in: phone.view)
+            #expect(labels.contains(identifier), "The exact identifier must be readable and selectable without inserted hyphens")
+            #expect(labels.contains { $0.contains(literal) }, "Setting values must not be interpreted as Markdown")
+            #expect(UIKitComparison.truncations(in: window).isEmpty)
         }
-        #expect(data.count > 10_000, "\(name) drew almost nothing")
-        try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
-        let url = Self.folder.appendingPathComponent("config-plan-\(name).png")
-        try data.write(to: url, options: .atomic)
-        print("config plan render: \(url.path)")
+    }
+}
+
+@MainActor
+enum SignedApprovalTestPage {
+    static func phone(_ wire: [String: Any], at now: Int64? = nil, registered: Bool = true) throws -> ApprovalPageTests.Phone {
+        let phone = try ApprovalPageTests.Phone(JSONSerialization.data(withJSONObject: wire), at: now)
+        let pairing = SignedPhone.pairing
+        let signer = ApprovalMachine.Signer(key: SignedPhone.publicKey, pairing: pairing,
+            session: .init(computer: String(repeating: "a", count: 64), pairing: pairing, pairingID: "pairing-1"))
+        let here: ApprovalMachine.SigningHere = registered ? .ready(signer: signer) : .not(why: .notAccepted)
+        for _ in 0..<2 {
+            guard let about = phone.signsFor else { break }
+            phone.tell(.signing(.init(about: about, here: here, clock: nil, second: .not)))
+        }
+        return phone
+    }
+
+    static func host(_ phone: ApprovalPageTests.Phone, style: UIUserInterfaceStyle = .light,
+                     size: CGSize = .init(width: 402, height: 874), category: UIContentSizeCategory = .large,
+                     _ body: (UIWindow) async throws -> Void) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let previous = scene.keyWindow, window = UIWindow(windowScene: scene)
+        window.frame = CGRect(origin: .zero, size: size)
+        window.overrideUserInterfaceStyle = style
+        window.traitOverrides.preferredContentSizeCategory = category
+        defer { window.isHidden = true; previous?.makeKey() }
+        try await AppearanceProbe().show(ApprovalCardTestHost(phone.view), in: window)
+        window.layoutIfNeeded()
+        try await body(window)
+    }
+
+    static func buttons(in view: UIView) -> [AskPageButton] {
+        guard !view.isHidden else { return [] }
+        return ((view as? AskPageButton).map { [$0] } ?? []) + view.subviews.flatMap { buttons(in: $0) }
     }
 }

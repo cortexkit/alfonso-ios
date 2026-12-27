@@ -420,7 +420,7 @@ struct HireDecisionPageTests {
         #expect(await model.submitHireDecision("Approve", ask: ask) == nil)
         let page = AskDetailView(model: model, ask: ask)
         page.loadViewIfNeeded()
-        #expect(page.view.words.contains("hiree still has heads reporting to it: MC, ALF. Move or retire them first."))
+        #expect(page.view.words.contains("Other Fonsos still report to hiree: MC, ALF. Have them report to somebody else, or retire them first."))
         #expect(!page.view.words.contains("Never show this sentence"))
         #expect(page.view.button("Close") != nil)
         #expect(page.view.button("Hold to retire hiree") == nil)
@@ -434,7 +434,7 @@ struct HireDecisionPageTests {
         var noNames = done
         noNames.resolution = "has_reports"
         #expect(HireDecisionOutcome(ask: noNames, proposal: proposal, refusal: nil).sentence(name: "hiree", hireFailure: { _ in "" })
-            == "hiree still has heads reporting to it. Move or retire them first.")
+            == "Other Fonsos still report to hiree. Have them report to somebody else, or retire them first.")
         let merged = try HireDecisionFixture.body("ask-answered-retire-merged")
         let mergedModel = AskListViewModel(client: HireDecisionTestClient(merged))
         let mergedAsk = try #require(await mergedModel.loadDetail(requestID: "ask-retire-merged"))

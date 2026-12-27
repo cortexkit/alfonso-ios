@@ -22,10 +22,11 @@ final class AppApprovalHands: ApprovalHands {
     private let keys: ApprovalKeys
     private let field: ApprovalField
     private let moment: @Sendable () -> Rules.Now
+    private let answers: VaultAnswers?
     private let deviceLock = DeviceLock()
 
-    init(calls: ApprovalCalls, keys: ApprovalKeys, field: ApprovalField, now: @escaping @Sendable () -> Rules.Now) {
-        (self.calls, self.keys) = (calls, keys)
+    init(calls: ApprovalCalls, keys: ApprovalKeys, field: ApprovalField, answers: VaultAnswers? = nil, now: @escaping @Sendable () -> Rules.Now) {
+        (self.calls, self.keys, self.answers) = (calls, keys, answers)
         (self.field, moment) = (field, now)
     }
 
@@ -52,8 +53,16 @@ final class AppApprovalHands: ApprovalHands {
         return await OwnerPrompt.ask(reason)
     }
 
-    func sign(_ bytes: Data, saying words: ApprovalWords.Prompt, on computer: String) async -> (end: Rules.SignEnd, at: Int64) {
-        await keys.sign(bytes, reason: ApprovalText.prompt(words, now: now()), on: computer)
+    func sign(_ bytes: Data, saying words: ApprovalWords.Prompt, for about: Rules.SignsFor) async -> (end: Rules.SignEnd, at: Int64) {
+        await keys.sign(bytes, reason: ApprovalText.prompt(words, now: now()), for: about)
+    }
+
+    func bringToAVault(_ yes: SignedYes, handed: @escaping @Sendable (Rules.Handed) -> Void) {
+        Task { [answers, keys] in
+            guard let answers, let vault = await keys.checker(vault: yes.vault, computer: yes.card.computer) else { return handed(.notSent) }
+            answers.take(.init(card: yes.card, vault: vault, call: yes.call, params: yes.params, requests: yes.requests, allOrNothing: yes.allOrNothing,
+                               answer: yes.answer, tapped: yes.tapped, until: yes.until), handed: handed)
+        }
     }
 
     func signByTap(_ bytes: Data, with key: Data) async -> Rules.SignEnd { await keys.signByTap(bytes, with: key) }
@@ -87,6 +96,34 @@ final class AppApprovalHands: ApprovalHands {
         switch note {
         case .cannotBeWritten: Self.log.error("an answer couldn't be written")
         case let .wrongSignature(why): Self.log.error("this phone's signature was refused: \(why.rawValue, privacy: .public)")
+        }
+    }
+}
+
+/// The hands of the shared rules that bring a signed yes to its vault.
+struct AppVaultAnswerHands: VaultAnswerHands {
+    private static let log = Logger(subsystem: "io.cortexkit.alfonso", category: "approvals")
+
+    let calls: ApprovalCalls
+    let keys: ApprovalKeys
+    let moment: @Sendable () -> ApprovalMachine.Now
+
+    func now() -> ApprovalMachine.Now { moment() }
+    func sleep(_ duration: Duration) async throws { try await Task.sleep(for: duration, clock: .continuous) }
+    func send(_ call: ApprovalMachine.Call, within milliseconds: Int64) async -> SignedAnswers.Outcome { await calls.send(call, within: milliseconds) }
+    func register(on computer: String) async { await keys.registerAgain(on: computer) }
+
+    func note(_ failure: ApprovalMachine.Failure) {
+        switch failure {
+        case let .badRequest(part): Self.log.error("the rules for signed answers refused a \(part, privacy: .public)")
+        case .notStarted, .panicked, .ended, .unreadableReply: Self.log.fault("the rules for signed answers have failed")
+        }
+    }
+
+    func note(_ said: SignedAnswers.Said) {
+        switch said {
+        case let .code(code): Self.log.error("a vault left it open whether it has allowed something: \(code, privacy: .public)")
+        case .unreadable: Self.log.error("a vault's answer couldn't be read")
         }
     }
 }

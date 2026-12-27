@@ -44,7 +44,7 @@ struct PermissionTroubleTests {
         let list = try Self.unreadList()
         let now = await Self.moduleNotes(try ReasonsComputer.result(list))
         let before = await Self.moduleNotes(try ReasonsComputer.result(CausesBesideTests.withoutCauses(list)))
-        #expect(before == ["Couldn't check Browser and Computer Use: not reachable"])
+        #expect(before == ["Couldn't reach Browser and Computer Use."])
         #expect(now.map(\.text) == before.map(\.text))
         #expect(now.map(\.short) == [Self.unreadable])
     }

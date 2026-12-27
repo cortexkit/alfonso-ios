@@ -58,7 +58,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
     private var sceneState: UIScene.ActivationState
     private var contentController: UIViewController?
     private var toastHost: ToastHostView?
-    private var transportStatusBar: TransportStatusBar?
+    private var setupGear: SetupGear?
     private var homeClient: ObjectIdentifier?
     private var homeComputerClients: [ObjectIdentifier] = []
     private var homeHasComputers = false
@@ -214,24 +214,19 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
             environment: environment,
             sceneState: sceneState)
         installContent(host)
-        let bar = TransportStatusBar(environment: environment) { [weak self] in self?.openSettingsBeforePairing() }
-        transportStatusBar = bar
-        view.addSubview(bar)
-        // The transport controls preceded the pairing content in reading order.
-        view.accessibilityElements = [bar, host.view as UIView]
+        let gear = SetupGear { [weak self] in self?.openSettingsBeforePairing() }
+        setupGear = gear
+        view.addSubview(gear)
+        view.accessibilityElements = [host.view as UIView, gear]
         view.setNeedsLayout()
         observePairingState(model)
     }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        guard let bar = transportStatusBar else { return }
-        let contentHeight = bar.contentHeight
-        if let contentController, contentController.additionalSafeAreaInsets.bottom != contentHeight {
-            contentController.additionalSafeAreaInsets.bottom = contentHeight
-        }
-        let height = contentHeight + view.safeAreaInsets.bottom
-        bar.frame = CGRect(x: 0, y: view.bounds.maxY - height, width: view.bounds.width, height: height)
+        guard let gear = setupGear else { return }
+        gear.frame = PaperPageTopBar.actionFrame(in: view.bounds.inset(by: view.safeAreaInsets),
+                                                 rightToLeft: view.effectiveUserInterfaceLayoutDirection == .rightToLeft)
     }
 
     private func observePairingState(_ model: PairingFlowModel) {
@@ -335,8 +330,8 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         spinner = nil
         toastHost?.removeFromSuperview()
         toastHost = nil
-        transportStatusBar?.removeFromSuperview()
-        transportStatusBar = nil
+        setupGear?.removeFromSuperview()
+        setupGear = nil
         view.accessibilityElements = nil
         if let old = contentController {
             old.willMove(toParent: nil)
@@ -431,7 +426,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         if attention.isPresented { showBell() }
     }
 
-    /// The gear below the setup pages. Without an account there's nothing to set, so it leads to Diagnostics alone.
+    /// The gear above the setup pages. Without an account there's nothing to set, so it leads to Diagnostics alone.
     private func openSettingsBeforePairing() {
         guard isOnAccount() else { return showConnectionSettings() }
         let sheet = router.makeSettingsSheet()
@@ -750,7 +745,6 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         // Leaving itself goes on: only this window no longer shows its end.
         leaving?.cancel()
         leaving = nil
-        transportStatusBar?.stop()
         toastHost?.removeFromSuperview()
         toastHost = nil
         router?.stop()

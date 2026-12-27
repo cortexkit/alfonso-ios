@@ -263,7 +263,7 @@ struct PluginRevokeModelTests {
         #expect(button.accessibilityValue == "Off")
         model.switchPlugin(row)
         let lines = ConfigurationModelTests.descendants(page.view).compactMap { ($0 as? UILabel)?.text }
-        #expect(lines.contains { $0.contains("Verify it’s you before home-mac can use Team docs.") })
+        #expect(lines.contains { $0.contains("Verify it’s you to turn on Team docs on home-mac.") })
         await host.failListsAfterGrant()
         await model.save()
         let writes = await host.writes
@@ -664,7 +664,7 @@ struct PluginRevokeModelTests {
 
     @Test func refusedAndUnsentRevokesNeedANewSwitchAndSave() async throws {
         let cases: [(Step, String)] = [
-            (.answer("served-revoke-provider-refused", listAfter: nil), "Couldn't revoke (the module refused the request)"),
+            (.answer("served-revoke-provider-refused", listAfter: nil), "Couldn't revoke (the module refused the request)."),
             (.refusal("operator_declined"), "plugin-notion stays on. Verifying it’s you didn’t complete."),
             (.refusal("route_closed"), "plugin-notion stays on. Verifying it’s you didn’t complete."),
             (.notSent, PermissionsViewModel.notSentNotice),

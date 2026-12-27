@@ -5,27 +5,6 @@ import UIKit
 @MainActor
 @Suite(.serialized)
 struct SecretBasicAuthRenderTests {
-    @Test func signInCard() async throws {
-        var object = try SecretBasicVectors.statement()
-        let expiry = Int64(Date().timeIntervalSince1970 * 1000) + 540_000
-        object["request_expires_at_ms"] = expiry
-        let bytes = try SecretLocalVectors.canonical(object)
-        let id = try #require(object["request_id"] as? String)
-        var wire = try SecretUseSamples.recordObject(items: [(id, bytes)])
-        wire["expiresAtMs"] = expiry
-        for style in [UIUserInterfaceStyle.light, .dark] {
-            let fixture = SecretSessionFixture()
-            let store = ElicitationStore(clients: [fixture.vault], makeSecretSession: { _ in fixture.session() })
-            let record = try ElicitationRecord(wire: wire)
-            store.apply(page: .init(records: [record], unreadable: []))
-            let items = SecretUseCard.items(record, members: store.secretVaultMembers)
-            #expect(items.first?.readable != nil)
-            #expect(SecretUseCard.useLines(try #require(items.first?.statement)).first == "Sign in as git with this token")
-            try await draw(ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"],
-                sleep: { _ in try? await Task.sleep(for: .seconds(60)) }), name: "basic-card", style: style)
-        }
-    }
-
     @Test func signInSecretsAndGrants() async throws {
         let listing = try SecretBasicVectors.listing()
         for style in [UIUserInterfaceStyle.light, .dark] {

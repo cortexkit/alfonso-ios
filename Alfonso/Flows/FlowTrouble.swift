@@ -65,13 +65,13 @@ extension FlowPresentation {
     /// A line below a list, with the sentence in it that can be in another language than the app.
     struct ListNote: Equatable {
         let text: String
-        var reason: CauseWords.Sentence?
+        var reason: SharedSentence?
     }
 }
 
 extension MenuBox {
     /// Gives VoiceOver `label` with the language of `reason`, which is a part of it.
-    func speaking(_ label: String, reason: CauseWords.Sentence?, text: CauseText) -> MenuBox {
+    func speaking(_ label: String, reason: SharedSentence?, text: CauseText) -> MenuBox {
         guard let reason else { return self }
         let spoken = NSMutableAttributedString(string: label)
         let range = (label as NSString).range(of: text.string(reason), options: .backwards)

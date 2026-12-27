@@ -14,13 +14,13 @@
       }
     },
     "file_too_large_to_send": {
-      "comment": "Notice in the message field about a file that somebody tried to add to a message. Encoded: packed for sending, which makes a file about a third larger. limit: a size, such as 5 MB.",
+      "comment": "Notice in the message field about a file that somebody tried to add to a message. Packing it for sending makes a file about a third larger. limit: a size, such as 5 MB.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That file is too large to send. The limit is about %(limit)@ once encoded."
+            "value": "That file is too large to send. Packed for sending, a file may have about %(limit)@."
           }
         }
       }

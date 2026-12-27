@@ -120,7 +120,7 @@ struct HarnessMoveRouterTests {
             "move-unavailable": "Moving to another harness isn't ready on Studio yet.",
             "agent-unknown": "Lark isn't on Studio.",
             "store-unavailable": "The computer couldn't start the move just now. Try again in a moment.",
-            "move-check-unavailable": "Magic Context couldn't check the move just now. Try again in a moment.",
+            "move-check-unavailable": "Context and Memory Manager couldn't check the move just now. Try again in a moment.",
             "invalid-params": "The move couldn't start.",
         ]
         for (sample, expected) in refusals.sorted(by: { $0.key < $1.key }) {

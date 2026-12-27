@@ -105,7 +105,7 @@ struct AddressHasAccountTests {
         // The attempt with the wish fails in another way, and the next one starts from the list.
         let failure = method == .email ? refusal.replying(with: Data(#"{"status":"expired"}"#.utf8))
             : refusal.replying(with: Data(#"{"error":"bad_request"}"#.utf8), status: 400)
-        let notice = method == .email ? "That code expired. Request a new one." : "Couldn’t sign in with \(method.name). Try again."
+        let notice = method == .email ? "That code expired. Request a new one." : "Couldn’t sign in with \(method == .passkey ? "your passkey" : method.name). Try again."
         rig.script(try AddressReplies.attempt(method, ending: refusal) + AddressReplies.attempt(method, ending: failure)
             + AddressReplies.attempt(method, ending: refusal))
         try await rig.withPages(makePrompt: { AddressReplies.prompt($0, host: rig.host) }) { navigation, window in

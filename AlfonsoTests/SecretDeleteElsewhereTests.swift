@@ -256,7 +256,7 @@ struct SecretDeleteElsewhereTests {
         #expect(program.items?.count == 2 && rig.page.deletable(program) == nil)
         let screen = rig.screen()
         #expect(DrawnPage.titles(screen).filter { $0 == "Delete sudo" }.count == 1, "only Cedar's own password can be deleted")
-        #expect(DrawnPage.texts(screen).contains("Only on a computer that isn't paired here"))
+        #expect(DrawnPage.texts(screen).contains("Only on an unpaired computer"))
         let password = try #require(SecretPasswordElsewhere(program))
         #expect(await rig.page.reviewDelete(.elsewhere(password), on: rig.page.session) == nil)
         #expect(await rig.deletes.isEmpty)
@@ -413,8 +413,8 @@ struct SecretDeleteElsewhereTests {
         let screen = rig.screen()
         #expect(DrawnPage.titles(screen).filter { $0 == "Delete sudo" }.count == 4)
         let texts = DrawnPage.texts(screen)
-        for place in ["Only on Birch", "Only on a computer that isn't paired here (12345678aaaa)",
-                      "Only on a computer that isn't paired here (12345678bbbb)", "Only on a computer that isn't paired here (99999999)"] {
+        for place in ["Only on Birch", "Only on an unpaired computer (12345678aaaa)",
+                      "Only on an unpaired computer (12345678bbbb)", "Only on an unpaired computer (99999999)"] {
             #expect(texts.contains(place), "\(place)")
         }
 

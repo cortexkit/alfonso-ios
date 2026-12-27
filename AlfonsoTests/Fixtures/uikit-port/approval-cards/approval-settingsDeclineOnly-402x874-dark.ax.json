@@ -9,11 +9,11 @@
         77.33333333333333
       ],
       [
-        90,
+        126,
         19.33333333333333
       ]
     ],
-    "label" : "From Studio",
+    "label" : "Approval needed",
     "readingOrder" : 0,
     "traits" : 64
   },
@@ -41,15 +41,15 @@
     ],
     "frame" : [
       [
-        36,
-        148
+        18,
+        130
       ],
       [
-        184,
-        26.333333333333314
+        56.33333333333334,
+        14.333333333333343
       ]
     ],
-    "label" : "Settings on Studio",
+    "label" : "On Studio",
     "readingOrder" : 2,
     "traits" : 64
   },
@@ -59,17 +59,17 @@
     ],
     "frame" : [
       [
-        37,
-        186.7275390625
+        36,
+        184.33333333333331
       ],
       [
-        118.66667175292969,
-        14.333328247070312
+        255,
+        54.33333333333334
       ]
     ],
-    "label" : "Expires in 10 min",
+    "label" : "A setting was changed in CortexKit’s files",
     "readingOrder" : 3,
-    "traits" : 64
+    "traits" : 65600
   },
   {
     "customActions" : [
@@ -77,15 +77,15 @@
     ],
     "frame" : [
       [
-        20,
-        241.06087239583331
+        36,
+        250.66666666666669
       ],
       [
-        91.66666666666666,
-        14.333333333333343
+        246,
+        18
       ]
     ],
-    "label" : "THE CHANGE",
+    "label" : "It doesn’t count until you approve it.",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -95,17 +95,17 @@
     ],
     "frame" : [
       [
-        32,
-        277.39420572916663
+        36,
+        280.6666666666667
       ],
       [
-        122.33333333333331,
-        19.33333333333337
+        330,
+        18
       ]
     ],
-    "label" : "Example module",
+    "label" : "Expires in 10 min",
     "readingOrder" : 5,
-    "traits" : 64
+    "traits" : 576
   },
   {
     "customActions" : [
@@ -113,15 +113,15 @@
     ],
     "frame" : [
       [
-        32,
-        300.7275390625
+        20,
+        338.6666666666667
       ],
       [
-        140,
-        14.333333333333371
+        135.33333333333334,
+        14.333333333333314
       ]
     ],
-    "label" : "Project: example-project",
+    "label" : "UNNAMED SERVICE",
     "readingOrder" : 6,
     "traits" : 64
   },
@@ -132,11 +132,11 @@
     "frame" : [
       [
         32,
-        319.06087239583337
+        375
       ],
       [
-        158.33333333333331,
-        19.333333333333314
+        128.66666666666666,
+        15.666666666666686
       ]
     ],
     "label" : "settings.enabled",
@@ -150,14 +150,14 @@
     "frame" : [
       [
         32,
-        342.3942057291667
+        396.6666666666667
       ],
       [
-        81.66666666666666,
+        57.66666666666666,
         18
       ]
     ],
-    "label" : "false → true",
+    "label" : "off → on",
     "readingOrder" : 8,
     "traits" : 64
   },
@@ -168,10 +168,10 @@
     "frame" : [
       [
         32,
-        364.3942057291667
+        420.6666666666667
       ],
       [
-        141.33333333333331,
+        141.33333333333334,
         14.333333333333314
       ]
     ],
@@ -186,14 +186,14 @@
     "frame" : [
       [
         32,
-        382.7733333333333
+        441
       ],
       [
-        189.33333333333334,
+        224.33333333333337,
         14.333333333333314
       ]
     ],
-    "label" : "Applies when the module restarts",
+    "label" : "Applies when Unnamed service restarts",
     "readingOrder" : 10,
     "traits" : 64
   },
@@ -203,15 +203,15 @@
     ],
     "frame" : [
       [
-        20,
-        433.0608723958333
+        33.5,
+        461.33333333333337
       ],
       [
-        114.66666666666666,
+        115.66666666666666,
         14.333333333333314
       ]
     ],
-    "label" : "HOW IT APPLIES",
+    "label" : "example-project",
     "readingOrder" : 11,
     "traits" : 64
   },
@@ -221,51 +221,51 @@
     ],
     "frame" : [
       [
-        32,
-        469.3941955566406
-      ],
-      [
-        298.3333435058594,
-        77.99996948242188
-      ]
-    ],
-    "label" : "Example module\nRestarts the module\nAll of the module's new settings take effect together.\nHeld until then: settings.enabled",
-    "readingOrder" : 12,
-    "traits" : 0
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        32,
-        563.3942057291666
-      ],
-      [
-        335.66666666666663,
-        28.66666666666663
-      ]
-    ],
-    "label" : "Afterwards, the computer applies the new module settings. Modules may start, stop or restart to match them.",
-    "readingOrder" : 13,
-    "traits" : 0
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
         20,
-        628.0608723958333
+        511.6666666666667
       ],
       [
-        150.33333333333331,
+        289.3333333333333,
+        14.333333333333314
+      ]
+    ],
+    "label" : "WHAT UNNAMED SERVICE SAYS IT NEEDS",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        548
+      ],
+      [
+        32.33333333333334,
+        15.666666666666629
+      ]
+    ],
+    "label" : "read",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        567.6666666666667
+      ],
+      [
+        37.33333333333334,
         14.333333333333371
       ]
     ],
-    "label" : "PROJECTS AFFECTED",
+    "label" : "Added",
     "readingOrder" : 14,
     "traits" : 64
   },
@@ -276,16 +276,16 @@
     "frame" : [
       [
         32,
-        664.3942057291666
+        586
       ],
       [
-        112.33333333333331,
+        17.33333333333333,
         18
       ]
     ],
-    "label" : "example-project",
+    "label" : "on",
     "readingOrder" : 15,
-    "traits" : 0
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -293,15 +293,15 @@
     ],
     "frame" : [
       [
-        20,
-        718.3942057291666
+        32,
+        618
       ],
       [
-        215.33333333333331,
+        108.66666666666669,
         14.333333333333371
       ]
     ],
-    "label" : "PERMISSIONS AND PROGRAMS",
+    "label" : "Allow project reads",
     "readingOrder" : 16,
     "traits" : 64
   },
@@ -311,17 +311,17 @@
     ],
     "frame" : [
       [
-        32,
-        754.7275390625
+        20,
+        668.3333333333334
       ],
       [
-        216.33333333333334,
-        41.33331298828125
+        207,
+        14.333333333333371
       ]
     ],
-    "label" : "Example module permissions\nread: not set → true",
+    "label" : "CORTEXKIT’S OWN SETTINGS",
     "readingOrder" : 17,
-    "traits" : 0
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -330,34 +330,16 @@
     "frame" : [
       [
         32,
-        812.0608520507812
+        704.6666666666667
       ],
       [
-        326.3333435058594,
-        59.3333740234375
+        311.3333333333333,
+        36
       ]
     ],
-    "label" : "CortexKit's own settings\nChanges. Its contents are hidden, so they can't be shown here.",
+    "label" : "This changes, but its contents are hidden, so they can’t be shown here.",
     "readingOrder" : 18,
-    "traits" : 0
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        32,
-        887.3942260742188
-      ],
-      [
-        262.3333333333333,
-        42.6666259765625
-      ]
-    ],
-    "label" : "Example module approved program\nnone → bin/tool",
-    "readingOrder" : 19,
-    "traits" : 0
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -366,14 +348,32 @@
     "frame" : [
       [
         20,
-        966.0608723958333
+        776.6666666666667
       ],
       [
-        156,
+        344.6666666666667,
         14.333333333333371
       ]
     ],
-    "label" : "HOW MODULES START",
+    "label" : "THE APPROVED PROGRAM OF UNNAMED SERVICE",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        813.0000000000001
+      ],
+      [
+        169,
+        15.666666666666629
+      ]
+    ],
+    "label" : "No program → bin/tool",
     "readingOrder" : 20,
     "traits" : 64
   },
@@ -383,17 +383,17 @@
     ],
     "frame" : [
       [
-        32,
-        1002.3942260742188
+        20,
+        864.6666666666667
       ],
       [
-        287,
-        63.66668701171875
+        193,
+        14.333333333333371
       ]
     ],
-    "label" : "Example module, from Project setting\nbin/tool: not set → bin/tool --safe",
+    "label" : "PROGRAMS THAT WILL RUN",
     "readingOrder" : 21,
-    "traits" : 0
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -401,15 +401,15 @@
     ],
     "frame" : [
       [
-        22,
-        1102.0608723958333
+        32,
+        901.0000000000001
       ],
       [
-        354.66666666666663,
-        28.666666666666742
+        129.33333333333334,
+        19.33333333333337
       ]
     ],
-    "label" : "This change can't be shown in full on this phone, so it can only be declined here.",
+    "label" : "Unnamed service",
     "readingOrder" : 22,
     "traits" : 64
   },
@@ -419,16 +419,286 @@
     ],
     "frame" : [
       [
+        32,
+        924.3333333333334
+      ],
+      [
+        44,
+        14.333333333333371
+      ]
+    ],
+    "label" : "bin/tool",
+    "readingOrder" : 23,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        942.6666666666667
+      ],
+      [
+        81.66666666666667,
+        18
+      ]
+    ],
+    "label" : "No program",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        964.6666666666667
+      ],
+      [
+        11.666666666666664,
+        18
+      ]
+    ],
+    "label" : "↓",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        986.6666666666667
+      ],
+      [
+        64.33333333333333,
+        15.666666666666629
+      ]
+    ],
+    "label" : "bin/tool",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1006.3333333333335
+      ],
+      [
+        48.33333333333334,
+        15.666666666666629
+      ]
+    ],
+    "label" : "--safe",
+    "readingOrder" : 27,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1058
+      ],
+      [
+        74,
+        14.333333333333258
+      ]
+    ],
+    "label" : "PROJECTS",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1094.3333333333335
+      ],
+      [
+        112.33333333333331,
+        18
+      ]
+    ],
+    "label" : "example-project",
+    "readingOrder" : 29,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1148.3333333333335
+      ],
+      [
+        165.33333333333334,
+        14.333333333333258
+      ]
+    ],
+    "label" : "WHEN IT TAKES EFFECT",
+    "readingOrder" : 30,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1184.6666666666667
+      ],
+      [
+        313,
+        54
+      ]
+    ],
+    "label" : "Afterwards, the computer applies the new settings. Parts of CortexKit may start, stop or restart to match them.",
+    "readingOrder" : 31,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1252.6666666666667
+      ],
+      [
+        129.33333333333334,
+        19.333333333333258
+      ]
+    ],
+    "label" : "Unnamed service",
+    "readingOrder" : 32,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1276.0000000000002
+      ],
+      [
+        180.33333333333334,
+        18
+      ]
+    ],
+    "label" : "Restarts Unnamed service",
+    "readingOrder" : 33,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1298.0000000000002
+      ],
+      [
+        286.6666666666667,
+        36
+      ]
+    ],
+    "label" : "All new settings of Unnamed service take effect together.",
+    "readingOrder" : 34,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1338.0000000000002
+      ],
+      [
+        128.66666666666666,
+        15.666666666666742
+      ]
+    ],
+    "label" : "settings.enabled",
+    "readingOrder" : 35,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        1357.6666666666667
+      ],
+      [
+        251.66666666666663,
+        14.333333333333258
+      ]
+    ],
+    "label" : "Restart the module to apply its new settings.",
+    "readingOrder" : 36,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        1408.0000000000002
+      ],
+      [
+        351.6666666666667,
+        54
+      ]
+    ],
+    "label" : "A value in this request is hidden, and this iPhone can’t tell whether it changes. So it can’t be allowed here.",
+    "readingOrder" : 37,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
         18,
-        1140.6666666666665
+        1472.0000000000002
       ],
       [
         366,
         42
       ]
     ],
-    "label" : "Decline",
-    "readingOrder" : 23,
+    "label" : "Undo the change",
+    "readingOrder" : 38,
     "traits" : 1
   }
 ]

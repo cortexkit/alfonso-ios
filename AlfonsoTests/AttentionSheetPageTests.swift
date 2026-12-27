@@ -46,10 +46,8 @@ struct AttentionSheetPageTests {
 
     @Test func approvalSheetInTheBellReceivesSceneState() async throws {
         let app = try #require(UIApplication.shared.delegate as? PushAppDelegate)
+        // The page asks again every few seconds for as long as its request can't be read.
         let client = ScriptedConsentClient()
-        var wire = ConsentFixture.record()
-        wire[ElicitationWireKeys.kind] = ElicitationWireKeys.kindSecretUse
-        await client.setGet(ConsentFixture.data(wire))
         let environment = app.environment
         let activity = UserActivityMonitor()
         let bell = AttentionSheetController(model: AttentionModel(), environment: environment,

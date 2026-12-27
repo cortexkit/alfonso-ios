@@ -402,7 +402,7 @@ final class FirstUseSignInRig {
         let login = LoginModel(client: client, pendingStorage: store.storage, pushSealingKey: store.keys,
                                publicationExclusion: PushRoutePublicationExclusion(),
                                protectedDataAvailable: { [store] in !store.snapshot.locked },
-                               approvalTrust: { .firstEnrollment }, readAPNsToken: { nil }, readDeviceToken: { nil },
+                               approvalTrust: { .proof(.testing(.current)) }, readAPNsToken: { nil }, readDeviceToken: { nil },
                                availability: availability)
         login.now = { [clock] in clock.now }
         login.sleep = { _ in throw CancellationError() }

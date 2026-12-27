@@ -71,7 +71,9 @@ actor ApprovalDriver {
     private var checkBegan: Int64?
     private var wakesAt: Int64?
     private var alarm: Task<Void, Never>?
-    private var signer: (about: Signs, news: Task<Void, Never>, isKnown: Bool)?
+    private var signer: (about: Signs, for: Rules.SignsFor, news: Task<Void, Never>, isKnown: Bool)?
+    /// How each yes stands that a vault hears first. A page that is opened has to know, or it would offer a no that takes nothing back.
+    private var atVaults: [Card: Rules.VaultNews] = [:]
 
     /// One request of one computer.
     struct Card: Hashable, Sendable { let computer: String, id: String }
@@ -80,11 +82,11 @@ actor ApprovalDriver {
 
     /// Whose word counts for a signature, in a form that can be compared.
     private struct Signs: Equatable {
-        let computer: String, vaultFirst: Bool, vault: String?, cardChecksToo: Bool, couldTakeATap: Bool
+        let computer: String, vaultFirst: Bool, vault: String?, cardChecksToo: Bool, namesThePairing: Bool, couldTakeATap: Bool
 
         init(_ about: Rules.SignsFor, couldTakeATap: Bool) {
             self.couldTakeATap = couldTakeATap
-            (computer, cardChecksToo) = (about.computer, about.cardChecksToo)
+            (computer, cardChecksToo, namesThePairing) = (about.computer, about.cardChecksToo, about.namesThePairing)
             (vaultFirst, vault) = (about.vault != nil, about.vault?.vault)
         }
     }
@@ -142,6 +144,8 @@ actor ApprovalDriver {
         case let .checked(number, _, _): promptEnded(.check(number), isThePerson: event.isThePerson)
         case let .signed(id, _, _): promptEnded(.signature(id), isThePerson: event.isThePerson)
         case let .answered(number, _): answering[number] = nil
+        case let .handed(number, _): answering[number] = nil
+        case let .vault(news): atVaults[Card(computer: news.computer, id: news.id)] = news
         default: break
         }
         let isBroken = opened.map(broken.contains) ?? false
@@ -220,6 +224,7 @@ actor ApprovalDriver {
         if let app { _ = try started.know(app) }
         if !isInFront { _ = try started.handle(.inFront(isInFront: false), now: now) }
         for (computer, proof) in proofs { _ = try started.handle(.appProof(computer: computer, proof: proof), now: now) }
+        for news in atVaults.values { _ = try started.handle(.vault(news), now: now) }
         rules = started
         starts += 1
         return started
@@ -245,8 +250,10 @@ actor ApprovalDriver {
         case let .endCheck(number):
             prompts.removeValue(forKey: .check(number))?.task.cancel()
         case let .sign(id, words, bytes):
+            let about = signer?.for
             prompts[.signature(id)] = (Task {
-                let said = await hands.sign(bytes, saying: words, on: computer ?? "")
+                guard let about else { return end(.signed(id: id, end: .keyGone, at: hands.now().steady), for: asker) }
+                let said = await hands.sign(bytes, saying: words, for: about)
                 end(.signed(id: id, end: said.end, at: said.at), for: asker)
             }, hands.now().steady)
         case let .signByTap(id, key, bytes):
@@ -264,9 +271,14 @@ actor ApprovalDriver {
             }
         case let .seal(version, publicKey, info, maxBytes):
             Task { end(.sealed(version: version, sealed: await hands.seal(to: publicKey, info: info, maxBytes: Int(clamping: maxBytes))), for: asker) }
-        case let .toTheVault(number, _, _, _, _, _, _, _, _, _, _, _):
-            // Requests that go to a vault first still have their own pages, so none is opened here. Nothing leaves.
-            end(.handed(number: number, end: .notSent), for: asker)
+        case let .toTheVault(number, computer, id, round, vault, call, params, requests, allOrNothing, answer, tapped, until):
+            answering[number] = card
+            // The signature was given for the one who held the phone. Once it was locked, that can be somebody else.
+            guard !hands.wasLocked(since: checkBegan ?? hands.now().steady) else { return end(.handed(number: number, end: .notSent), for: asker) }
+            hands.bringToAVault(.init(card: .init(computer: computer, id: id, round: round), vault: vault, call: call, params: params, requests: requests,
+                                      allOrNothing: allOrNothing, answer: answer, tapped: tapped, until: until)) { [self] end in
+                self.end(.handed(number: number, end: end), for: asker)
+            }
         case let .note(note):
             hands.note(note)
         case let .answer(number, call, until, _, sealedAfterCheck):
@@ -314,7 +326,7 @@ actor ApprovalDriver {
         }
         signer?.news.cancel()
         let news = hands.signing(for: about, couldTakeATap: reply.couldTakeATap), asker = starts
-        signer = (wanted, Task { for await state in news { end(.signing(state), for: asker) } }, false)
+        signer = (wanted, about, Task { for await state in news { end(.signing(state), for: asker) } }, false)
     }
 }
 
@@ -330,7 +342,7 @@ private extension ApprovalMachine.Event {
     /// It says something that isn't about the open request, or that it's gone.
     var isForAllRequests: Bool {
         switch self {
-        case .close, .inFront, .appProof, .tick: true
+        case .close, .inFront, .appProof, .vault, .tick: true
         default: false
         }
     }

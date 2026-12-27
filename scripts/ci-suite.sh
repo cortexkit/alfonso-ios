@@ -30,12 +30,16 @@ build() {
   xcodegen generate
   # One processor architecture, no index and no separate debug files: nothing here reads them, and disk is short.
   local status=0
-  xcodebuild -project Alfonso.xcodeproj -scheme Alfonso -sdk iphonesimulator -configuration Debug \
+  # Go on after an error, so that one run names all of them.
+  xcodebuild -IDEBuildingContinueBuildingAfterErrors=YES \
+    -project Alfonso.xcodeproj -scheme Alfonso -sdk iphonesimulator -configuration Debug \
     -destination 'generic/platform=iOS Simulator' -derivedDataPath "$DATA" \
     ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO DEBUG_INFORMATION_FORMAT=dwarf \
     build-for-testing > "$LOGS/build.log" 2>&1 || status=$?
   if [ "$status" != 0 ]; then
-    grep -E "error:|Killed|signal" "$LOGS/build.log" | sort -u | head -40 >&2 || tail -40 "$LOGS/build.log" >&2
+    # The compiler draws each error once more below its line. Only the line with the place says where it is.
+    sed $'s/\x1b\\[[0-9;]*m//g' "$LOGS/build.log" | grep -E "[^-] error:|^error:|Killed|signal" | sort -u | head -150 >&2 \
+      || tail -40 "$LOGS/build.log" >&2
     exit "$status"
   fi
   # The machines with iOS 26.5 have an older Xcode, whose test library lacks what these tests were compiled against.

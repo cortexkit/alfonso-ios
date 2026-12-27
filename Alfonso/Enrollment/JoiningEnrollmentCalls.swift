@@ -1,4 +1,5 @@
 import Foundation
+import os
 import SubcFed
 
 /// The joining phone's calls to the enrollment routes, authenticated with
@@ -30,6 +31,9 @@ struct JoiningEnrollmentCalls: Sendable {
         /// The collect reply's account signing key isn't the one this phone
         /// recorded at an earlier enrollment.
         case accountKeyMismatch
+        /// Nothing shows that the collect reply's account signing key comes
+        /// from CortexKit.
+        case accountKeyUnproven
         /// The reply broke the route's contract, which includes a refusal
         /// code the route doesn't list. Named by SubcFed's code and field.
         case malformed(String)
@@ -121,16 +125,29 @@ struct JoiningEnrollmentCalls: Sendable {
     /// Posts a signed collect proof. Returns the reply's bytes once SubcFed's
     /// closed collect decoder has accepted them under `trust`, which checks
     /// the account signing key and the registry snapshot's signature.
-    func collect(_ proof: SignedProof, token: String, trust: DeviceApprovalCollectTrust)
+    /// `account` is the one that the person signed in to.
+    func collect(_ proof: SignedProof, token: String, account: String, trust: AccountKeyTrust)
         async throws(Failure) -> Data
     {
         let request = proof.request
-        let reply = try await exchange(request.method, request.path, request.body, token)
+        var asksForCertificate = false
+        if case .proof = trust { asksForCertificate = true }
+        let reply = try await exchange(request.method, request.path, request.body, token, provesAccountKey: asksForCertificate)
         let decoded: DeviceApprovalDecisionReply
         do {
-            decoded = try request.decodeCollectReply(reply.body, statusCode: reply.status, trust: trust)
+            decoded = switch trust {
+            case let .recorded(pin):
+                try request.decodeCollectReply(reply.body, statusCode: reply.status, trust: .pinned(pin))
+            case let .proof(keys):
+                try await keys.judged(for: account) {
+                    try request.decodeCollectReply(reply.body, statusCode: reply.status, trust: .proven($0))
+                }
+            }
         } catch let error as DeviceApprovalError where error.code == .accountKeyMismatch {
             throw .accountKeyMismatch
+        } catch let error as DeviceApprovalError where [.accountKeyUnproven, .accountKeyIssuerUnknown].contains(error.code) {
+            PendingEnrollmentStorage.log.error("collect refused: \(error.code.rawValue, privacy: .public)")
+            throw .accountKeyUnproven
         } catch {
             throw .malformed(Self.describe(error))
         }
@@ -172,11 +189,11 @@ struct JoiningEnrollmentCalls: Sendable {
         }
     }
 
-    private func exchange(_ method: String, _ path: String, _ body: Data?, _ token: String)
+    private func exchange(_ method: String, _ path: String, _ body: Data?, _ token: String, provesAccountKey: Bool = false)
         async throws(Failure) -> (body: Data, status: Int)
     {
         do {
-            return try await transport.exchange(method: method, path: path, body: body, bearer: token)
+            return try await transport.exchange(method: method, path: path, body: body, bearer: token, provesAccountKey: provesAccountKey)
         } catch is AppTooOldError {
             throw .appTooOld
         } catch {

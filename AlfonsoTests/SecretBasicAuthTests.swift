@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import SignedKit
 import Testing
 @testable import Alfonso
 
@@ -20,7 +21,6 @@ enum SecretBasicVectors {
         return bytes
     }
     static func cases() throws -> [[String: Any]] { try #require(pack()["cases"] as? [[String: Any]]) }
-    static func statement() throws -> [String: Any] { try SecretStatementReader.object(bytes(cases()[0]["statement"])) }
     static func listing() throws -> Data {
         let statement = try SecretUseStatement(bytes: bytes(cases()[0]["statement"]))
         return try SecretLocalVectors.canonical(["secrets": [[
@@ -51,42 +51,42 @@ struct SecretBasicAuthTests {
         }
     }
 
-    @MainActor @Test func namedAndNamelessCardsAndEnvelopesMatchTaggedBytes() async throws {
-        let pack = try SecretBasicVectors.pack()
+    @Test func namedAndNamelessApprovalsSignTheRecordedEnvelope() throws {
         let cases = try SecretBasicVectors.cases()
-        #expect(cases.count == 2)
-        var requests: [SecretUseRequest] = []
+        #expect(cases.compactMap { $0["case"] as? String } == ["named", "nameless"])
+        let pack = try SecretBasicVectors.pack()
+        let publicKey = try SecretBasicVectors.bytes(pack["approval_public"])
+        let fingerprint = Hex.lowercase(Data(SHA256.hash(data: publicKey)))
         for sample in cases {
             let request = try SecretStatementReader.object(SecretBasicVectors.bytes(sample["request"]))
             #expect((request["name"] == nil) == (sample["case"] as? String == "nameless"))
-            let bytes = try SecretBasicVectors.bytes(sample["statement"])
-            let statement = try SecretUseStatement(bytes: bytes)
+            let original = try SecretBasicVectors.bytes(sample["statement"])
             let reply = try SecretReply.deleteRequest(from: SecretBasicVectors.bytes(sample["approval_required"]))
-            #expect(reply.statement == bytes && reply.requestID == statement.requestID)
-            let record = try SecretUseSamples.record(items: [(statement.requestID, bytes)])
-            let items = SecretUseCard.items(record, members: .init(memberIDs: [SecretFakeVault.memberID]))
-            let item = try #require(items.first?.readable)
-            #expect(item.request.statementSHA256 == (sample["statement"] as? [String: Any])?["sha256"] as? String)
-            #expect(SecretUseCard.useLines(statement) == ["Sign in as git with this token", "Used on x.test, under /repos/a"])
-            #expect(SecretUseCard.useDetails(statement) == [.location("Sign in as git with this token"), .destination("Used on x.test, under /repos/a", explanation: nil)])
-            #expect(SecretUseCard.coverageLine(statement) == "Covers only this Fonso, not its workers.")
-            #expect(SecretUseCardModel().allowBlocker(record, items: items, nowMillis: 1_700_000_000_000) == nil)
-            #expect(SecretUseCardModel().allowBlocker(record, items: items, nowMillis: statement.requestExpiresAtMillis) != nil)
-            let envelope = try SecretBasicVectors.bytes(sample["envelope"])
-            let signed = try await SecretApproval(signer: SecretSoftwareSigner(seed: Data(repeating: 7, count: 32)),
-                deviceFingerprint: SecretSessionFixture.phoneFingerprint, clock: { Date(timeIntervalSince1970: 1_700_000_000) })
-                .approve([item.request], duration: .hour, cardRef: nil, reason: "Approve")
-            #expect(signed.envelope == envelope)
-            let key = try SecretBasicVectors.bytes(pack["approval_public"])
-            #expect(SecretSignature.isValid(signed.signature, for: envelope, publicKey: key))
-            #expect(SecretSignature.isValid(try SecretBasicVectors.bytes(sample["signature_der"]), for: envelope, publicKey: key))
-            #expect(try SecretReply.results(from: SecretBasicVectors.bytes(sample["approval_result"])).first?.outcome == .granted)
-            let release = try SecretStatementReader.object(SecretBasicVectors.bytes(sample["release"]))
-            #expect(try SecretLocation(wire: #require(release["location"] as? String)) == .authorizationBasic("git"))
-            #expect((release["key_b64url"] as? String).flatMap(Base64URL.decode) == Data([0, 255, 58, 10, 116, 111, 107, 101, 110]))
-            requests.append(item.request)
+            #expect(reply.statement == original)
+            let wire = try SecretUseSamples.recordObject(items: [(reply.requestID, reply.statement)])
+            let card = try SignedCard(JSONSerialization.data(withJSONObject: wire),
+                place: .init(thisComputer: nil, thisVault: SecretFakeVault.memberID, fonsos: .judgedByApp))
+            guard case let .secretUse(use)? = card.contents.facts,
+                  case let .secret(name, _, .key(rules, location))? = use.requests.first?.says?.wants else {
+                Issue.record("The approval did not read the recorded Basic Auth destination")
+                return
+            }
+            #expect(name == "git" && rules.map(\.text) == ["x.test/repos/a"] && location == "authorization_basic:git")
+            let choice = try #require(card.contents.choices.first { $0.lasts == .hourFromNow })
+            func yes(_ now: Int64) -> SignedCard.Yes {
+                .init(choice: choice.id, nowMs: now, clock: .computer, key: fingerprint, pairing: SecretSessionFixture.phoneFingerprint)
+            }
+            let prepared = try card.prepare(yes(1_700_000_000_000))
+            #expect(prepared.isForTheVault)
+            #expect(prepared.bytes == (try SecretBasicVectors.bytes(sample["envelope"])))
+            let signature = try SecretBasicVectors.bytes(sample["signature_der"])
+            guard case let .toTheVault(calls) = try prepared.answer(signature: signature, publicKey: publicKey, clientFeatures: []) else {
+                Issue.record("The vault must hear the recorded approval first")
+                return
+            }
+            #expect(calls.call == .secretApprove && calls.requests == [reply.requestID])
+            #expect(throws: SignedKit.Refusal.self) { try card.prepare(yes(reply.expiresAtMillis)) }
         }
-        #expect(requests[0] == requests[1])
     }
 
     @MainActor @Test func grammarSamplesUseTheSameStrictReaderAndFormValidation() throws {
@@ -108,17 +108,6 @@ struct SecretBasicAuthTests {
             model.locationChoice = .basic; model.locationValue = String(wire.dropFirst("authorization_basic:".count))
             #expect(model.validate() == nil)
             #expect(model.errors[.location] == fault.sentence)
-            for version in 1...3 {
-                var statement = try SecretBasicVectors.statement()
-                statement["v"] = "ck-secret-use-statement/v\(version)"
-                if version == 2 { statement["asking_member_id"] = SecretFakeVault.memberID }
-                statement["use"] = version == 3
-                    ? ["rules": [["host": "*.x.test", "path_prefix": "/repos/a"]], "location": wire]
-                    : ["host": "x.test", "path_prefix": "/repos/a", "location": wire]
-                let bytes = try SecretLocalVectors.canonical(statement)
-                let record = try SecretUseSamples.record(items: [(try #require(statement["request_id"] as? String), bytes)])
-                #expect(SecretUseCard.items(record, members: .init(memberIDs: [SecretFakeVault.memberID])).first?.readable == nil)
-            }
         }
         for user in ["a", "AZaz09._@+-", String(repeating: "a", count: 128)] {
             #expect(try SecretLocation(wire: "authorization_basic:\(user)").wire == "authorization_basic:\(user)")
@@ -130,38 +119,6 @@ struct SecretBasicAuthTests {
 }
 
 extension SecretBasicAuthTests {
-    @MainActor @Test func basicLocationUsesExistingStatementVersionsAndRejectsUnknownLocations() throws {
-        for flow in [false, true] {
-            for version in 1...3 {
-                var object = try flow ? FlowSecretsSamples.statementObject() : SecretBasicVectors.statement()
-                object["v"] = "ck-secret-\(flow ? "flow" : "use")-statement/v\(version)"
-                let asker = "fed-computer:33333333333333333333333333333333"
-                if version == 2 { object["asking_member_id"] = asker }
-                for wire in ["authorization_basic:git", "authorization_basic_future:git", "authorization_basic:git:password"] {
-                    var use: [String: Any] = version == 3
-                        ? ["rules": [["host": "*.x.test", "path_prefix": "/repos/a"]], "location": wire]
-                        : ["host": "x.test", "path_prefix": "/repos/a", "location": wire]
-                    if flow { use["methods"] = ["GET"] }
-                    object["use"] = use
-                    let bytes = try SecretLocalVectors.canonical(object)
-                    let valid = wire == "authorization_basic:git"
-                    if flow {
-                        if valid {
-                            #expect(try FlowSecretsCard.useLines(SecretFlowStatement(bytes: bytes)).first == "Sign in as git with this token")
-                        } else { #expect(throws: SecretReplyFault.self) { try SecretFlowStatement(bytes: bytes) } }
-                    } else {
-                        let id = try #require(object["request_id"] as? String)
-                        var record = try SecretUseSamples.record(items: [(id, bytes)])
-                        record.computer = version == 2 ? 1 : 0
-                        let items = SecretUseCard.items(record, members: .init(memberIDs: [SecretFakeVault.memberID, asker]))
-                        #expect((items.first?.readable != nil) == valid)
-                        if valid { #expect(try SecretUseCard.useLines(SecretUseStatement(bytes: bytes)).first == "Sign in as git with this token") }
-                    }
-                }
-            }
-        }
-    }
-
     @Test func binaryProducerDepositUsesAuthHPKEAndExactDataFraming() throws {
         let deposit = try SecretBasicVectors.object(SecretBasicVectors.pack()["deposit"])
         let request = try SecretStatementReader.object(SecretBasicVectors.bytes(deposit["request"]))

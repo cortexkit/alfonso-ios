@@ -8,7 +8,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Or confirm on another computer"
+            "value": "Or pair without a code"
           }
         }
       }
@@ -464,7 +464,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ is already paired with it, and stays paired. Only the check that this is the official app can't be done here."
+            "value": "This device stays paired with %(computer)@. Only the check that this is the official app can't be done here."
           }
         }
       }
@@ -1105,18 +1105,6 @@
         }
       }
     },
-    "line_label": {
-      "comment": "VoiceOver’s name of the small symbol at the beginning of the thin line about the connection, at the bottom of the first pages.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connection"
-          }
-        }
-      }
-    },
     "line_no_computer": {
       "comment": "In the thin line at the bottom of the first pages, where a person signs in and adds a computer. This phone has no computer yet.",
       "extractionState": "manual",
@@ -1137,18 +1125,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Offline"
-          }
-        }
-      }
-    },
-    "line_settings": {
-      "comment": "VoiceOver’s name of the button with a gear at the end of the thin line about the connection.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connection settings"
           }
         }
       }
@@ -1418,13 +1394,13 @@
       }
     },
     "pairing_done_text": {
-      "comment": "Below the heading “Paired”. computer: its name, such as Studio. Asks are questions that the assistants on the computer have for the person.",
+      "comment": "Below the heading “Paired”. computer: its name, such as Studio. The questions are those that the Fonsos on the computer have for the person.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This phone and %(computer)@ now trust each other. Your asks are on the way."
+            "value": "This phone and %(computer)@ now trust each other. The questions for you are on the way."
           }
         }
       }
@@ -2294,7 +2270,7 @@
       }
     },
     "wrong_computer_warning": {
-      "comment": "Security warning below “Waiting for Studio…”. computer: its name. “It” at the end is that other computer.",
+      "comment": "Security warning below “Waiting for Studio…”. computer: its name. “It” at the end is the other computer that the phone reached.",
       "extractionState": "manual",
       "localizations": {
         "en": {

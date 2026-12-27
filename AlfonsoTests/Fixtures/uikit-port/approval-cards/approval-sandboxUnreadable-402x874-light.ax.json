@@ -243,11 +243,11 @@
         606.9466666666667
       ],
       [
-        219.33333333333334,
+        314.3333333333333,
         18
       ]
     ],
-    "label" : "Keeps running after you answer.",
+    "label" : "If allowed, it keeps running in the background.",
     "readingOrder" : 13,
     "traits" : 64
   },

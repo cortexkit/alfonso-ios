@@ -2,7 +2,7 @@ import Testing
 import UIKit
 @testable import Alfonso
 
-/// The full approval surfaces and deposit form at the phone's reading width.
+/// The Secrets page and deposit form at the phone's reading width.
 @MainActor
 @Suite(.serialized)
 struct SecretMultiHostRenderTests {
@@ -11,44 +11,6 @@ struct SecretMultiHostRenderTests {
         ["host": "api.openai.com", "path_prefix": "/v1"],
         ["host": "uploads.openai.com", "path_prefix": ""],
     ]
-
-    @Test func threeRulesIncludingAWildcard() async throws {
-        try await renderUse("use-three-rules", kind: "agent_api_key", use: [
-            "rules": Self.rules, "location": "authorization_bearer",
-        ])
-    }
-
-    @Test func eightRulesFromTheSample() async throws {
-        let object = try statementSample("secret-approval-v3", name: "local-eight-rules")
-        try await renderUse("use-eight-rules", kind: "agent_api_key", use: #require(object["use"] as? [String: Any]))
-    }
-
-    @Test func fourOriginsFromTheSample() async throws {
-        let object = try statementSample("secret-approval-v3", name: "local-four-origins")
-        try await renderUse("use-four-origins", kind: "site_login", use: #require(object["use"] as? [String: Any]))
-    }
-
-    @Test func flowWithAnExtendedSecret() async throws {
-        let expiry = Int64(Date().timeIntervalSince1970 * 1000) + 540_000
-        let statement = try FlowSecretsSamples.statement { object in
-            object["v"] = SecretFlowStatement.extendedTag
-            object["request_expires_at_ms"] = expiry
-            object["use"] = ["rules": Self.rules, "location": "authorization_bearer", "methods": ["GET", "POST"]]
-        }
-        var object = try FlowSecretsSamples.object { body in
-            body["secrets"] = FlowSecretsSamples.entries([(FlowSecretsSamples.firstID, statement)])
-        }
-        object["expiresAtMs"] = expiry
-        for style in [UIUserInterfaceStyle.light, .dark] {
-            let fixture = SecretSessionFixture()
-            let store = ElicitationStore(clients: [fixture.vault], makeSecretSession: { _ in fixture.session() })
-            let record = try ElicitationRecord(wire: object)
-            store.apply(page: .init(records: [record], unreadable: []))
-            #expect(FlowSecretsCard.body(record, members: store.secretVaultMembers) != nil)
-            try await draw(ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"],
-                sleep: { _ in try? await Task.sleep(for: .seconds(60)) }), name: "flow-extended", style: style)
-        }
-    }
 
     @Test func secretsPageWithSeveralHosts() async throws {
         let row: [String: Any] = ["name": "openai", "kind": "agent_api_key", "state": "active",
@@ -72,36 +34,6 @@ struct SecretMultiHostRenderTests {
 
     @Test func depositDisabledRefusal() async throws {
         try await renderDeposit("deposit-disabled", disabled: true)
-    }
-
-    private func statementSample(_ file: String, name: String) throws -> [String: Any] {
-        let sample = try #require(SecretMultiHostVectors.cases(file).first { $0["case"] as? String == name })
-        return try #require(sample["statement"] as? [String: Any])
-    }
-
-    private func renderUse(_ name: String, kind: String, use: [String: Any]) async throws {
-        let expiry = Int64(Date().timeIntervalSince1970 * 1000) + 540_000
-        let statement = try SecretUseSamples.statement { object in
-            object["v"] = SecretUseStatement.extendedTag
-            object["request_expires_at_ms"] = expiry
-            object["secret"] = ["name": kind == "site_login" ? "provider-login" : "provider-key", "kind": kind,
-                                "incarnation": "00000000000000000000000000000149"]
-            object["use"] = use
-        }
-        var object = try SecretUseSamples.recordObject(items: [(SecretUseSamples.firstID, statement)])
-        object["expiresAtMs"] = expiry
-        for style in [UIUserInterfaceStyle.light, .dark] {
-            let fixture = SecretSessionFixture()
-            let store = ElicitationStore(clients: [fixture.vault], makeSecretSession: { _ in fixture.session() })
-            let record = try ElicitationRecord(wire: object)
-            store.apply(page: .init(records: [record], unreadable: []))
-            let model = store.secretUseModel(for: record)
-            model.chosenDuration = .hour
-            #expect(SecretUseCard.items(record, members: store.secretVaultMembers).first?.readable != nil)
-            try await draw(ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"],
-                directory: SecretUseSamples.directory(creature: UIImage(systemName: "hare.fill")),
-                sleep: { _ in try? await Task.sleep(for: .seconds(60)) }), name: name, style: style)
-        }
     }
 
     private func renderDeposit(_ name: String, disabled: Bool) async throws {

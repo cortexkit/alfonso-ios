@@ -248,7 +248,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You're the admin of an organization that has other members. Dissolve the organization or remove its other members first."
+            "value": "You're the only admin of an organization that has other members. Dissolve the organization or remove its other members first."
           }
         }
       }

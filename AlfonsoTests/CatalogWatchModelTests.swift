@@ -908,7 +908,7 @@ struct CatalogAutoUpdatesTests {
     @Test(arguments: [
         ("operator_declined", "Not changed. Verifying it’s you didn’t complete."),
         ("operator_presence_unavailable", "Not changed. Verifying it’s you didn’t complete."),
-        ("hub_not_ready", "Not changed. The computer isn't up to date yet."),
+        ("hub_not_ready", "Not changed. The computers aren't connected to each other yet. Try again in a moment."),
         ("request_key_conflict", "Not changed."),
         ("invalid_request", "Not changed."),
     ])

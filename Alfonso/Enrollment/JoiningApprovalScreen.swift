@@ -145,6 +145,7 @@ struct JoiningApprovalPresentation: Equatable {
         let again = nextPollAt > clock.now ? String(localized: .Enrollment.checkingAgain(time: clock.moment(nextPollAt))) : String(localized: .Enrollment.checkingAgainNow)
         switch notice {
         case .checkFailed: return String(localized: .Enrollment.joiningCheckFailed) + " " + again
+        case .accountKeyUnproven: return String(localized: .Enrollment.keyUnproven) + " " + again
         case .appTooOld: return AppTooOld.sentence
         case .accountChanging: return String(localized: .Enrollment.accountChangingNotice) + " " + again
         case .withdrawFailed: return withdrawFailure

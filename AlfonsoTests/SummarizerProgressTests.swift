@@ -78,7 +78,7 @@ struct SummarizerProgressTests {
 
     @Test func publishedPausesAndStoppedWrapupWaitsUseTheSameWords() throws {
         let timed = try SummarizerSamples.presentation(SummarizerSamples.reply("paused"))
-        #expect(timed.progress(in: .card)?.detail == "Magic Context tries again at 13:14.")
+        #expect(timed.progress(in: .card)?.detail == "Context and Memory Manager tries again at 13:14.")
         #expect(timed.progress(in: .card)?.count == "40 of 70")
         #expect(timed.progress(in: .details)?.detail == "Tries again at 13:14")
         let untimed = try SummarizerSamples.presentation(SummarizerSamples.reply("paused-no-timer"))
@@ -152,7 +152,7 @@ struct SummarizerProgressTests {
         let card = try #require(running.progress(in: .card))
         #expect(card.title == "Summarizing 70 messages")
         #expect(card.count == "40 of 70")
-        #expect(card.detail == "Run 3. Magic Context writes the summaries over several model runs, a few minutes in all.")
+        #expect(card.detail == "Run 3. Context and Memory Manager writes the summaries over several model runs, a few minutes in all.")
         #expect(card.fraction == 40.0 / 70)
         #expect(card.isActive)
         #expect(running.progress(in: .details)?.title == "Summarizing history")
@@ -258,7 +258,7 @@ struct SummarizerProgressTests {
         let card = try #require(wrapup.progress(in: .card))
         #expect(card.tone == .paused)
         #expect(card.title == "A summary run failed")
-        #expect(card.detail == "Magic Context tries again at 13:14.")
+        #expect(card.detail == "Context and Memory Manager tries again at 13:14.")
         #expect(card.count == "40 of 70")
         #expect(card.fraction == 40.0 / 70)
         for presentation in [own, wrapup] {
@@ -296,7 +296,7 @@ struct SummarizerProgressTests {
     @Test func noWrapupOrCountsDoesNotInventProgress() throws {
         let own = try SummarizerSamples.presentation(SummarizerSamples.reply("running"))
         #expect(own.progress(in: .card)?.title == "Summarizing history")
-        #expect(own.progress(in: .card)?.detail == "Magic Context writes the summaries over several model runs, a few minutes in all.")
+        #expect(own.progress(in: .card)?.detail == "Context and Memory Manager writes the summaries over several model runs, a few minutes in all.")
         #expect(own.progress(in: .details)?.title == "Summarizing history")
         #expect(own.progress(in: .details)?.count == "30 waiting")
         let noCounts = try SummarizerSamples.presentation(SummarizerSamples.wireState(["state": "running"]))
@@ -323,7 +323,7 @@ struct SummarizerProgressTests {
         let presentation = SummarizerPresentation(value: value, now: now, calendar: calendar)
         let stamp = today ? "13:14" : "3 Dec 13:14"
         #expect(presentation.progress(in: .details)?.detail == "Tries again at \(stamp)")
-        #expect(presentation.progress(in: .card)?.detail == "Magic Context tries again at \(stamp).")
+        #expect(presentation.progress(in: .card)?.detail == "Context and Memory Manager tries again at \(stamp).")
     }
 
     @Test func aReportedZeroTotalStillHasCountWords() throws {
@@ -346,7 +346,7 @@ struct SummarizerProgressTests {
         let presentation = try SummarizerSamples.presentation(SummarizerSamples.wireState(wire))
         if ["running", "waiting", "paused"].contains(state), wrapup != "in-progress" {
             let notice = try #require(presentation.joinNotice)
-            #expect(notice.title == "Magic Context is already summarizing this chat")
+            #expect(notice.title == "Context and Memory Manager is already summarizing this chat")
             #expect(notice.detail == "A run you start now joins the one in progress.")
             #expect(notice.count == nil)
             #expect(notice.fraction == nil)

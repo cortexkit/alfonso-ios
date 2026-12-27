@@ -67,9 +67,7 @@ struct FlowApprovalReplayTests {
             try #require(types == expected[name])
             let flow = try #require(identities.first)
             #expect(identities.allSatisfy { $0 == flow })
-            let check = SecretApprovalDispatchCheck(requests: requests, duration: .version,
-                clock: { Date(timeIntervalSince1970: Double(instant) / 1000) })
-            #expect(check.currentFault == nil)
+            #expect(requests.allSatisfy { $0.expiresAtMillis > instant })
             let calls = try #require(item["approvals"] as? [Object])
             try #require(calls.count == 1)
             let params = try #require(calls[0]["params"] as? [String: String])

@@ -188,7 +188,7 @@ structs! {
     Age { asked, clock_ahead }
     Listed { computer, cards, age }
     Sealed { enc, ciphertext }
-    SignsFor { computer, vault, card_checks_too }
+    SignsFor { computer, vault, card_checks_too, names_the_pairing }
     VaultFirst { vault }
     Signing { about, here, clock, second }
     Signer { key, pairing, session }

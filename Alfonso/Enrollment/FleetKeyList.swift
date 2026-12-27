@@ -22,6 +22,8 @@ struct FleetKeyList {
         case catalogRoot = "catalog-root"
         case publisherCert = "publisher-cert"
         case modelsRelease = "models-release"
+        /// Signs the certificates that an account's signing key gets.
+        case accountKey = "account-key"
 
         func accepts(_ kind: CatalogProof.Kind) -> Bool {
             switch self {
@@ -195,7 +197,7 @@ struct FleetKeyList {
 
     private static func readCutoff(_ value: FleetKeyListJSON, purpose: Purpose?) throws(Refusal) -> Cutoff {
         switch purpose {
-        case .releaseIndex, .deviceRecord, .peerCheck:
+        case .releaseIndex, .deviceRecord, .peerCheck, .accountKey:
             throw .cutoff
         case .harnessVersions, .botPolicy:
             guard case .object(let fields) = value, fields.hasExactly("seq", "sha256"),

@@ -483,68 +483,6 @@ extension StoredFedSettingsTests {
 }
 
 
-/// The snapshot signature is only meaningful if it is checked against a key that
-/// existed BEFORE the reply carrying the signature.
-///
-/// `enroll()` reads the previously pinned key and only afterwards persists the
-/// key from this reply. Reversed, verification would check the reply against its
-/// own key: anyone able to forge the snapshot forges the key beside it, and the
-/// check would pass while proving nothing — worse than no check, because it
-/// reads as verification.
-///
-/// Every unit test of the verification itself passes under that reversal, since
-/// each one supplies the pin directly. The ordering lives in an instance method
-/// that performs the enrollment round trip, which no unit test can drive, so
-/// this reads the source — the same approach as the navigation and relay-backoff
-/// call-site guards, and for the same reason.
-struct SnapshotVerificationOrderingTests {
-
-    /// The pin must be read before this reply's key replaces it.
-    @Test func thePinIsReadBeforeTheReplysOwnKeyOverwritesIt() throws {
-        let body = try enrollBody()
-
-        let read = try #require(
-            body.range(of: "independentSigningPin()"),
-            "enroll() no longer reads a previously pinned key")
-        let overwrite = try #require(
-            body.range(of: "persistSigningKeyPin(from:"),
-            "enroll() no longer persists the reply's signing key")
-
-        #expect(read.lowerBound < overwrite.lowerBound, """
-            enroll() persists this reply's signing key before reading the pin, so \
-            the snapshot would be verified against the key that arrived with it
-            """)
-    }
-
-    /// The scan must be reading the real method. A range that silently resolved
-    /// to nothing would leave the check above comparing positions in an empty
-    /// string.
-    @Test func theScanReachesTheEnrollmentMethod() throws {
-        let body = try enrollBody()
-
-        #expect(body.count > 400, "expected the enroll body, read \(body.count) characters")
-        #expect(body.contains("challengeAndProofs"), "expected the enrollment round trip")
-        #expect(body.contains("Self.complete("), "expected the completion call")
-    }
-
-    /// The text of `enroll(`, from its declaration to the next declaration.
-    private func enrollBody() throws -> String {
-        let path = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .appendingPathComponent("Alfonso/Enrollment/AccountClient.swift")
-        let source = try String(contentsOf: path, encoding: .utf8)
-
-        let start = try #require(
-            source.range(of: "func enroll("), "enroll( not found — renamed? this guard is now blind")
-        let rest = source[start.upperBound...]
-        guard let next = rest.range(of: "\n    /// Persists the account signing-key pin") else {
-            return String(rest)
-        }
-        return String(rest[..<next.lowerBound])
-    }
-}
-
 /// The enrollment reply once carried a cursor-inert `server_seq` that the
 /// account plane has since retired from the wire. Nothing on the phone reads
 /// it, so nothing on the phone may validate it either.

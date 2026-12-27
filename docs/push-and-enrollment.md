@@ -43,7 +43,7 @@ The home screen's menu shows the email of the account the phone is signed in to.
 
 A cancellation that fails is described in a sentence, too, in Settings and on the approval card (`AccountDeletionCenter`). It says that the deletion isn't cancelled when that is certain. After a lost answer the phone reads the state again, and if that fails as well, it says that the deletion may be cancelled already, until a later read settles it.
 
-While the account waits to be deleted, `pairComputer` shows only that, with "Cancel deletion" (`AccountDeletionPresentation.approvalCard`): the account takes no new pairing until then, and a phone without a computer reaches neither the bell nor Settings, where it is shown otherwise. The page reads it when it opens and when the app comes back to the front. Test: `thePairingPageOfAPhoneWithoutAComputerSaysItAndCancels`.
+While the account waits to be deleted, `pairComputer` shows only that, with "Cancel deletion" (`AccountDeletionPresentation.approvalCard`): the account takes no new pairing until then, and a phone without a computer has no bell, where it is shown otherwise. The page reads it when it opens and when the app comes back to the front. Test: `thePairingPageOfAPhoneWithoutAComputerSaysItAndCancels`.
 
 The account's device list is read over the rendezvous socket. In Settings that is a paired computer's (`FedManagementClient.accountDevices()`); in the first-run flow, where no computer is paired yet, it is a link made for the pairing (`AppEnvironment.linkForPairing()`, `FedManagementClient.accountDevices(account:link:)`). Either way the computer is saved and connected through `AppEnvironment.addPairedComputer`, and the first-run flow then moves on (`PairingFlowModel.computerPaired()`).
 

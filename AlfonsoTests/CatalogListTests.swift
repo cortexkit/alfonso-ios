@@ -88,7 +88,7 @@ struct CatalogListTests {
             rows.append(row)
         }
         let content = CatalogListContent(browse: try catalogBrowseResult(rows), snapshots: [:], computerKeys: [])
-        #expect(CatalogFilter.allCases.map(\.title) == ["All", "Plugins", "Skills", "Flows", "Personas", "Memory packs", "Abilities"])
+        #expect(CatalogFilter.allCases.map(\.title) == ["All", "Plugins", "Skills", "Automations", "Personas", "Memory packs", "Abilities"])
         #expect(CatalogFilter.allCases.map { content.visiblePackages(filter: $0, query: "").map(\.id.kind) } == [
             ["flow", "persona", "skill", "ability", "plugin", "role", "future"] + Array(repeating: "memory-profile", count: 4),
             ["plugin"], ["skill"], ["flow"], ["persona"], Array(repeating: "memory-profile", count: 4), ["ability"],

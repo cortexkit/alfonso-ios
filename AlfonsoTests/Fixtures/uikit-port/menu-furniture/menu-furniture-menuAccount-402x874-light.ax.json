@@ -7,7 +7,7 @@
     "frame" : [
       [
         26,
-        83.66666666666666
+        83.66666666666667
       ],
       [
         165,
@@ -165,7 +165,7 @@
         52
       ]
     ],
-    "label" : "Flows",
+    "label" : "Automations",
     "readingOrder" : 8,
     "traits" : 65,
     "value" : ""

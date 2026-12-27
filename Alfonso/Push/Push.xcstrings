@@ -86,13 +86,13 @@
       }
     },
     "push_flow_install": {
-      "comment": "Text of a notification on the lock screen. A request that waits for the person's approval in this app; what it is about may follow on a second line. A flow is an automation.",
+      "comment": "Text of a notification on the lock screen. A request that waits for the person's approval in this app; what it is about may follow on a second line. An automation is an automation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Approve a flow install"
+            "value": "Approve an automation install"
           }
         }
       }
@@ -152,7 +152,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Its contents weren’t complete, or didn’t match."
+            "value": "Its contents weren’t complete, or didn’t match what the computer sent."
           }
         }
       }
@@ -170,13 +170,13 @@
       }
     },
     "push_no_secret": {
-      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification. The secret is the key with which the computer locks its notifications.",
+      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification. With this key the computer locks its notifications.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This phone didn’t have the computer’s secret for it yet."
+            "value": "This phone didn’t have the computer’s key for it yet."
           }
         }
       }

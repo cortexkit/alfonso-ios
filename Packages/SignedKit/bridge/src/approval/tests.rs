@@ -364,7 +364,7 @@ fn check_payload(wire: &Value, direct: &Action) {
             );
         }
         // Whose words these are is the shared crate's business. That they are its words, the comparison of all actions has shown.
-        Action::Check(_) => assert!(wire["check"]["words"]["line"].is_array()),
+        Action::Check(_) => assert!(wire["check"]["words"]["line"]["pieces"].is_array()),
         Action::Sign(sign) => assert!(bytes(&wire["sign"]["bytes"]) == sign.bytes),
         Action::SignByTap(sign) => {
             assert!(bytes(&wire["sign_by_tap"]["bytes"]) == sign.bytes);

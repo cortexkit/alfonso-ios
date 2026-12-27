@@ -2,7 +2,7 @@
   "sourceLanguage": "en",
   "strings": {
     "a_fonso_first": {
-      "comment": "For whom a flow runs, after the label “Reaches”. The computer doesn’t say which Fonso. A Fonso is one of the person’s AI partners.",
+      "comment": "For whom an automation runs, after the label “Reaches”. The computer doesn’t say which Fonso. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -14,7 +14,7 @@
       }
     },
     "age_days_ago": {
-      "comment": "How long ago a flow ran last, at the end of “last run succeeded 30 min ago”. n: whole days.",
+      "comment": "How long ago an automation ran last, at the end of “last run succeeded 30 min ago”. n: whole days.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -38,7 +38,7 @@
       }
     },
     "age_h_ago": {
-      "comment": "How long ago a flow ran last, at the end of “last run succeeded 30 min ago”. hours: 1 to 23.",
+      "comment": "How long ago an automation ran last, at the end of “last run succeeded 30 min ago”. hours: 1 to 23.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -62,7 +62,7 @@
       }
     },
     "age_min_ago": {
-      "comment": "How long ago a flow ran last, at the end of “last run succeeded 30 min ago”. minutes: 1 to 59.",
+      "comment": "How long ago an automation ran last, at the end of “last run succeeded 30 min ago”. minutes: 1 to 59.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -74,7 +74,7 @@
       }
     },
     "cat_used_fonsos": {
-      "comment": "Beside a group of flows that a persona brings: how many Fonsos have them. count: 1 or more.",
+      "comment": "Beside a group of automations that a persona brings: how many Fonsos have them. count: 1 or more.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -98,7 +98,7 @@
       }
     },
     "flow_a_workspace": {
-      "comment": "For whom a flow runs, after the label “Reaches”. Also on the filter’s button. A workspace is a group of Fonsos; its name isn’t known.",
+      "comment": "For whom an automation runs, after the label “Reaches”. Also on the filter’s button. A workspace is a group of Fonsos; its name isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -110,7 +110,7 @@
       }
     },
     "flow_action_pause": {
-      "comment": "Button on a flow’s page that stops it until somebody resumes it. A verb. A flow is a small automatic routine that wakes a Fonso, such as a reminder.",
+      "comment": "Button on an automation’s page that stops it until somebody resumes it. A verb. An automation is a small automatic routine that wakes a Fonso, such as a reminder.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -122,7 +122,7 @@
       }
     },
     "flow_action_pause_note": {
-      "comment": "Below the button Pause. A run is one time that the flow does its work.",
+      "comment": "Below the button Pause. A run is one time that the automation does its work.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -134,7 +134,7 @@
       }
     },
     "flow_action_pausing": {
-      "comment": "On the button while the computer hasn’t answered yet: the flow is being paused.",
+      "comment": "On the button while the computer hasn’t answered yet: the automation is being paused.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -146,7 +146,7 @@
       }
     },
     "flow_action_resume": {
-      "comment": "Button on a paused flow’s page that lets it run again. A verb.",
+      "comment": "Button on a paused automation’s page that lets it run again. A verb.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -158,7 +158,7 @@
       }
     },
     "flow_action_resume_note": {
-      "comment": "Below the button Resume. Resume is that button’s name. It: the flow, which doesn’t catch up on the times it missed.",
+      "comment": "Below the button Resume. Resume is that button’s name. It: the automation, which doesn’t catch up on the times it missed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -170,7 +170,7 @@
       }
     },
     "flow_action_resuming": {
-      "comment": "On the button while the computer hasn’t answered yet: the flow is being resumed.",
+      "comment": "On the button while the computer hasn’t answered yet: the automation is being resumed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -182,7 +182,7 @@
       }
     },
     "flow_ago_days": {
-      "comment": "How long ago a flow ran or was installed, in short form. days: 1 or more; d stands for days.",
+      "comment": "How long ago an automation ran or was installed, in short form. days: 1 or more; d stands for days.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -194,7 +194,7 @@
       }
     },
     "flow_ago_hours": {
-      "comment": "How long ago a flow ran or was installed, in short form. hours: 1 to 23; h stands for hours.",
+      "comment": "How long ago an automation ran or was installed, in short form. hours: 1 to 23; h stands for hours.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -206,7 +206,7 @@
       }
     },
     "flow_ago_minutes": {
-      "comment": "How long ago a flow ran or was installed, in short form. minutes: 1 to 59; m stands for minutes.",
+      "comment": "How long ago an automation ran or was installed, in short form. minutes: 1 to 59; m stands for minutes.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -218,7 +218,7 @@
       }
     },
     "flow_asked_by": {
-      "comment": "Who asked for this version of a flow to be installed. name: a Fonso.",
+      "comment": "Who asked for this version of an automation to be installed. name: a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -230,7 +230,7 @@
       }
     },
     "flow_asked_by__a_fonso": {
-      "comment": "Who asked for this version of a flow to be installed. Use this form for a Fonso whose name isn’t known.",
+      "comment": "Who asked for this version of an automation to be installed. Use this form for a Fonso whose name isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -242,7 +242,7 @@
       }
     },
     "flow_asked_by__you": {
-      "comment": "Who asked for this version of a flow to be installed. Use this form for the person using the app.",
+      "comment": "Who asked for this version of an automation to be installed. Use this form for the person using the app.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -254,7 +254,7 @@
       }
     },
     "flow_at_day": {
-      "comment": "A piece of a flow’s own name, such as “Remind Cedar at 09:00 tomorrow”. The computer writes what stands before it, in English. time: such as 09:00. day: such as 21 Dec.",
+      "comment": "A piece of an automation’s own name, such as “Remind Cedar at 09:00 tomorrow”. The computer writes what stands before it, in English. time: such as 09:00. day: such as 21 Dec.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -266,7 +266,7 @@
       }
     },
     "flow_at_tomorrow": {
-      "comment": "A piece of a flow’s own name, such as “Remind Cedar at 09:00 tomorrow”. The computer writes what stands before it, in English. time: such as 09:00.",
+      "comment": "A piece of an automation’s own name, such as “Remind Cedar at 09:00 tomorrow”. The computer writes what stands before it, in English. time: such as 09:00.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -278,7 +278,7 @@
       }
     },
     "flow_at_yesterday": {
-      "comment": "A piece of a flow’s own name, such as “Remind Cedar at 09:00 tomorrow”. The computer writes what stands before it, in English. time: such as 09:00.",
+      "comment": "A piece of an automation’s own name, such as “Remind Cedar at 09:00 tomorrow”. The computer writes what stands before it, in English. time: such as 09:00.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -290,7 +290,7 @@
       }
     },
     "flow_by_a_rule": {
-      "comment": "How a version of a flow was allowed, after a middle dot, so it begins small: “Asked by Cedar · by a rule”. Nobody was asked, and the rule has no name.",
+      "comment": "How a version of an automation was allowed, after a middle dot, so it begins small: “Asked by Cedar · by a rule”. Nobody was asked, and the rule has no name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -302,7 +302,7 @@
       }
     },
     "flow_by_rule_named": {
-      "comment": "How a version of a flow was allowed, after a middle dot, so it begins small: “Asked by Cedar · by the rule own-agent-crons”. Nobody was asked. rule: a technical name.",
+      "comment": "How a version of an automation was allowed, after a middle dot, so it begins small: “Asked by Cedar · by the rule own-agent-crons”. Nobody was asked. rule: a technical name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -314,7 +314,7 @@
       }
     },
     "flow_came_from": {
-      "comment": "Label on a flow’s page before the text that says where the flow is from, such as “Made from Reminders by you”.",
+      "comment": "Label on an automation’s page before the text that says where the automation is from, such as “Made from Reminders by you”.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -326,7 +326,7 @@
       }
     },
     "flow_computer": {
-      "comment": "Label on a flow’s page before the name of the computer on which it is.",
+      "comment": "Label on an automation’s page before the name of the computer on which it is.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -338,7 +338,7 @@
       }
     },
     "flow_daily": {
-      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "comment": "How often an automation runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -350,13 +350,13 @@
       }
     },
     "flow_details_reading": {
-      "comment": "Beside a spinner in place of the list of runs, while the flow’s page is being read.",
+      "comment": "Beside a spinner in place of the list of runs, while the automation’s page is being read.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reading the flow…"
+            "value": "Reading the automation…"
           }
         }
       }
@@ -368,13 +368,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The flow's details could not be read."
+            "value": "The automation's details could not be read."
           }
         }
       }
     },
     "flow_due_day": {
-      "comment": "When a flow that runs only once does so, after the label “Fires”. time: such as 09:00, or 09:00 (Europe/Madrid) for another time zone. day: such as 21 Dec.",
+      "comment": "When an automation that runs only once does so, after the label “Fires”. time: such as 09:00, or 09:00 (Europe/Madrid) for another time zone. day: such as 21 Dec.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -386,7 +386,7 @@
       }
     },
     "flow_due_today": {
-      "comment": "When a flow that runs only once does so, after the label “Fires”. time: such as 09:00, or 09:00 (Europe/Madrid) for another time zone.",
+      "comment": "When an automation that runs only once does so, after the label “Fires”. time: such as 09:00, or 09:00 (Europe/Madrid) for another time zone.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -398,7 +398,7 @@
       }
     },
     "flow_due_tomorrow": {
-      "comment": "When a flow that runs only once does so, after the label “Fires”. time: such as 09:00, or 09:00 (Europe/Madrid) for another time zone.",
+      "comment": "When an automation that runs only once does so, after the label “Fires”. time: such as 09:00, or 09:00 (Europe/Madrid) for another time zone.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -410,7 +410,7 @@
       }
     },
     "flow_every_day": {
-      "comment": "How often a flow runs, after the label “Runs on”. ",
+      "comment": "How often an automation runs, after the label “Runs on”. ",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -422,7 +422,7 @@
       }
     },
     "flow_every_days": {
-      "comment": "How often a flow runs, after the label “Runs on”. count: 2 or more.",
+      "comment": "How often an automation runs, after the label “Runs on”. count: 2 or more.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -434,7 +434,7 @@
       }
     },
     "flow_every_fonso": {
-      "comment": "For whom a flow runs, after the label “Reaches”. Also the choice in the filter that shows the flows of all Fonsos.",
+      "comment": "For whom an automation runs, after the label “Reaches”. Also the choice in the filter that shows the automations of all Fonsos.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -446,7 +446,7 @@
       }
     },
     "flow_every_hour": {
-      "comment": "How often a flow runs, after the label “Runs on”. ",
+      "comment": "How often an automation runs, after the label “Runs on”. ",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -458,7 +458,7 @@
       }
     },
     "flow_every_hours": {
-      "comment": "How often a flow runs, after the label “Runs on”. count: 2 or more.",
+      "comment": "How often an automation runs, after the label “Runs on”. count: 2 or more.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -470,7 +470,7 @@
       }
     },
     "flow_every_minute": {
-      "comment": "How often a flow runs, after the label “Runs on”. ",
+      "comment": "How often an automation runs, after the label “Runs on”. ",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -482,7 +482,7 @@
       }
     },
     "flow_every_minutes": {
-      "comment": "How often a flow runs, after the label “Runs on”. count: 2 or more.",
+      "comment": "How often an automation runs, after the label “Runs on”. count: 2 or more.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -494,7 +494,7 @@
       }
     },
     "flow_every_second": {
-      "comment": "How often a flow runs, after the label “Runs on”. ",
+      "comment": "How often an automation runs, after the label “Runs on”. ",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -506,7 +506,7 @@
       }
     },
     "flow_every_seconds": {
-      "comment": "How often a flow runs, after the label “Runs on”. count: 2 or more.",
+      "comment": "How often an automation runs, after the label “Runs on”. count: 2 or more.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -518,7 +518,7 @@
       }
     },
     "flow_fires": {
-      "comment": "Label on a flow’s page before the one time at which it runs, such as “Tomorrow at 09:00”. A verb: the flow goes off, like an alarm.",
+      "comment": "Label on an automation’s page before the one time at which it runs, such as “Tomorrow at 09:00”. A verb: the automation goes off, like an alarm.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -530,7 +530,7 @@
       }
     },
     "flow_from_persona": {
-      "comment": "Where a flow is from, after the label “Came from”. A persona is a role that a Fonso has, with its own flows and tools. title: its name, such as Software engineer.",
+      "comment": "Where an automation is from, after the label “Came from”. A persona is a role that a Fonso has, with its own automations and tools. title: its name, such as Software engineer.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -542,7 +542,7 @@
       }
     },
     "flow_from_template": {
-      "comment": "Where a flow is from, after the label “Came from”. title: the template’s name, such as Reminders.",
+      "comment": "Where an automation is from, after the label “Came from”. title: the template’s name, such as Reminders.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -554,7 +554,7 @@
       }
     },
     "flow_from_template_by": {
-      "comment": "Where a flow is from, after the label “Came from”. title: the template’s name, such as Reminders. name: the Fonso that made it.",
+      "comment": "Where an automation is from, after the label “Came from”. title: the template’s name, such as Reminders. name: the Fonso that made it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -566,7 +566,7 @@
       }
     },
     "flow_from_template_you": {
-      "comment": "Where a flow is from, after the label “Came from”. title: the template’s name, such as Reminders. You: the person using the app.",
+      "comment": "Where an automation is from, after the label “Came from”. title: the template’s name, such as Reminders. You: the person using the app.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -578,7 +578,7 @@
       }
     },
     "flow_group_failed": {
-      "comment": "Red badge on a group of flows of the same kind: how many of them failed at their last run. count: 1 or more.",
+      "comment": "Red badge on a group of automations of the same kind: how many of them failed at their last run. count: 1 or more.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -602,7 +602,7 @@
       }
     },
     "flow_head_changes": {
-      "comment": "Heading in capitals on a flow’s page, above the author’s text about what is new in this version.",
+      "comment": "Heading in capitals on an automation’s page, above the author’s text about what is new in this version.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -614,7 +614,7 @@
       }
     },
     "flow_head_explanation": {
-      "comment": "Heading in capitals on a flow’s page, above the author’s text about what the flow does.",
+      "comment": "Heading in capitals on an automation’s page, above the author’s text about what the automation does.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -626,7 +626,7 @@
       }
     },
     "flow_head_installs": {
-      "comment": "Heading in capitals on a flow’s page, above the list of versions that were installed or asked for. A noun.",
+      "comment": "Heading in capitals on an automation’s page, above the list of versions that were installed or asked for. A noun.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -638,7 +638,7 @@
       }
     },
     "flow_head_runs": {
-      "comment": "Heading in capitals on a flow’s page, above the list of its last runs.",
+      "comment": "Heading in capitals on an automation’s page, above the list of its last runs.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -650,7 +650,7 @@
       }
     },
     "flow_hold": {
-      "comment": "In place of a flow’s state: the computer hasn’t yet made sure that this version is still good, and holds it back. No full stop. computer: a name, such as Studio.",
+      "comment": "In place of an automation’s state: the computer hasn’t yet made sure that this version is still good, and holds it back. No full stop. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -662,7 +662,7 @@
       }
     },
     "flow_hold__the_computer": {
-      "comment": "In place of a flow’s state: the computer hasn’t yet made sure that this version is still good, and holds it back. No full stop. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "comment": "In place of an automation’s state: the computer hasn’t yet made sure that this version is still good, and holds it back. No full stop. computer: a name, such as Studio. Use this form when the name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -674,7 +674,7 @@
       }
     },
     "flow_hold_detail": {
-      "comment": "On the flow’s page: the computer hasn’t yet made sure that this version is still good, and holds it back. computer: a name, such as Studio.",
+      "comment": "On the automation’s page: the computer hasn’t yet made sure that this version is still good, and holds it back. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -686,7 +686,7 @@
       }
     },
     "flow_hold_detail__the_computer": {
-      "comment": "On the flow’s page: the computer hasn’t yet made sure that this version is still good, and holds it back. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "comment": "On the automation’s page: the computer hasn’t yet made sure that this version is still good, and holds it back. computer: a name, such as Studio. Use this form when the name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -698,7 +698,7 @@
       }
     },
     "flow_hold_other": {
-      "comment": "In place of a flow’s state: it’s held back for a reason that the app doesn’t know.",
+      "comment": "In place of an automation’s state: it’s held back for a reason that the app doesn’t know.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -710,19 +710,19 @@
       }
     },
     "flow_hold_other_detail": {
-      "comment": "On the flow’s page: it’s held back for a reason that the app doesn’t know.",
+      "comment": "On the automation’s page: it’s held back for a reason that the app doesn’t know.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not running for now. Nothing runs until then."
+            "value": "Not running for now, for a reason that this app doesn’t know."
           }
         }
       }
     },
     "flow_hold_since": {
-      "comment": "After the sentences that say why a flow is held back. time: a day and time, such as 21 Dec 2026 at 18:05.",
+      "comment": "After the sentences that say why an automation is held back. time: a day and time, such as 21 Dec 2026 at 18:05.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -734,7 +734,7 @@
       }
     },
     "flow_install_approved": {
-      "comment": "State of one version of a flow: it was allowed.",
+      "comment": "State of one version of an automation: it was allowed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -746,7 +746,7 @@
       }
     },
     "flow_install_declined": {
-      "comment": "State of one version of a flow: the person said no.",
+      "comment": "State of one version of an automation: the person said no.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -758,7 +758,7 @@
       }
     },
     "flow_installed_approved": {
-      "comment": "Where a flow is from, after the label “Came from”. name: the Fonso that installed it; day: when the person allowed it, such as 21 Dec.",
+      "comment": "Where an automation is from, after the label “Came from”. name: the Fonso that installed it; day: when the person allowed it, such as 21 Dec.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -770,7 +770,7 @@
       }
     },
     "flow_installed_by": {
-      "comment": "Where a flow is from, after the label “Came from”. name: the Fonso that installed it.",
+      "comment": "Where an automation is from, after the label “Came from”. name: the Fonso that installed it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -782,19 +782,19 @@
       }
     },
     "flow_kept_by": {
-      "comment": "Why a flow has no button Uninstall: a part of CortexKit would install it again. module: that part’s name, such as Agent Coordination.",
+      "comment": "Why an automation has no button Uninstall: a part of CortexKit would install it again. module: that part’s name, such as Agent Coordination.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(module)@ puts this flow back if it's removed."
+            "value": "%(module)@ puts this automation back if it's removed."
           }
         }
       }
     },
     "flow_key_add": {
-      "comment": "Button beside a key that a flow still needs. A key is a secret with which the flow reaches a service. The three dots mean that a page follows.",
+      "comment": "Button beside a key that an automation still needs. A key is a secret with which the automation reaches a service. The three dots mean that a page follows.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -818,19 +818,19 @@
       }
     },
     "flow_key_changed": {
-      "comment": "After the page for adding a key closed by itself: the flow now needs something else.",
+      "comment": "After the page for adding a key closed by itself: the automation now needs something else.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This key request changed. Check the flow again."
+            "value": "This key request changed. Check the automation again."
           }
         }
       }
     },
     "flow_key_needed": {
-      "comment": "Heading above the keys that a flow still needs. A key is a secret with which it reaches a service.",
+      "comment": "Heading above the keys that an automation still needs. A key is a secret with which it reaches a service.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -842,7 +842,7 @@
       }
     },
     "flow_key_on": {
-      "comment": "Small line below the name of a key that a flow still needs: on which computer it’s missing. It begins small. computer: a name, such as Studio.",
+      "comment": "Small line below the name of a key that an automation still needs: on which computer it’s missing. It begins small. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -854,7 +854,7 @@
       }
     },
     "flow_key_spoken": {
-      "comment": "What VoiceOver reads for a key that a flow still needs. key: the service and, if it has one, the key’s own name, such as OpenAI · work. computer: a name, such as Studio.",
+      "comment": "What VoiceOver reads for a key that an automation still needs. key: the service and, if it has one, the key’s own name, such as OpenAI · work. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -866,7 +866,7 @@
       }
     },
     "flow_last_failed": {
-      "comment": "State of a flow, below its name. It didn’t manage its work the last time.",
+      "comment": "State of an automation, below its name. It didn’t manage its work the last time.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -890,19 +890,19 @@
       }
     },
     "flow_list_lacks": {
-      "comment": "Below a list of several computers’ flows. It follows the name of one of them and a sentence about why its flows couldn’t be read. Its: the computer’s.",
+      "comment": "Below a list of several computers’ automations. It follows the name of one of them and a sentence about why its automations couldn’t be read. Its: the computer’s.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Its flows aren't in this list."
+            "value": "Its automations aren't in this list."
           }
         }
       }
     },
     "flow_manifest": {
-      "comment": "Heading that opens and closes the flow’s technical description.",
+      "comment": "Heading that opens and closes the automation’s technical description.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -914,7 +914,7 @@
       }
     },
     "flow_moved": {
-      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This: the flow. name: the Fonso; computer: where it is now.",
+      "comment": "On the page of an automation that belongs to a Fonso which moved to another computer. This: the automation. name: the Fonso; computer: where it is now.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -926,7 +926,7 @@
       }
     },
     "flow_moved__its_fonso": {
-      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This: the flow. computer: a name, such as Studio. Use this form when the Fonso’s name is unknown.",
+      "comment": "On the page of an automation that belongs to a Fonso which moved to another computer. This: the automation. computer: a name, such as Studio. Use this form when the Fonso’s name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -938,7 +938,7 @@
       }
     },
     "flow_moved__its_fonso__this_computer": {
-      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This: the flow. Use this form when neither name is known.",
+      "comment": "On the page of an automation that belongs to a Fonso which moved to another computer. This: the automation. Use this form when neither name is known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -950,7 +950,7 @@
       }
     },
     "flow_moved__this_computer": {
-      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This: the flow. name: the Fonso. Use this form when the computer’s name is unknown.",
+      "comment": "On the page of an automation that belongs to a Fonso which moved to another computer. This: the automation. name: the Fonso. Use this form when the computer’s name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -962,7 +962,7 @@
       }
     },
     "flow_moved_ask": {
-      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. After the sentence that it doesn’t run there. It: the flow; name: the Fonso.",
+      "comment": "On the page of an automation that belongs to a Fonso which moved to another computer. After the sentence that it doesn’t run there. It: the automation; name: the Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -974,7 +974,7 @@
       }
     },
     "flow_moved_ask__its_fonso": {
-      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. After the sentence that it doesn’t run there. It: the flow. Use this form when the Fonso’s name is unknown.",
+      "comment": "On the page of an automation that belongs to a Fonso which moved to another computer. After the sentence that it doesn’t run there. It: the automation. Use this form when the Fonso’s name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -986,55 +986,55 @@
       }
     },
     "flow_moved_stopped": {
-      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This and it: the flow. name: the Fonso; computer: where it is now.",
+      "comment": "On the page of an automation that belongs to a Fonso which moved to another computer. This and it: the automation. name: the Fonso; computer: where it is now.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This came along when %(name)@ moved to %(computer)@, and it doesn't run there."
+            "value": "This came along when %(name)@ moved to %(computer)@, but it doesn't run there."
           }
         }
       }
     },
     "flow_moved_stopped__its_fonso": {
-      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This and it: the flow. computer: a name, such as Studio. Use this form when the Fonso’s name is unknown.",
+      "comment": "On the page of an automation that belongs to a Fonso which moved to another computer. This and it: the automation. computer: a name, such as Studio. Use this form when the Fonso’s name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This came along when its Fonso moved to %(computer)@, and it doesn't run there."
+            "value": "This came along when its Fonso moved to %(computer)@, but it doesn't run there."
           }
         }
       }
     },
     "flow_moved_stopped__its_fonso__this_computer": {
-      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This and it: the flow. Use this form when neither name is known.",
+      "comment": "On the page of an automation that belongs to a Fonso which moved to another computer. This and it: the automation. Use this form when neither name is known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This came along when its Fonso moved to this computer, and it doesn't run there."
+            "value": "This came along when its Fonso moved to this computer, but it doesn't run here."
           }
         }
       }
     },
     "flow_moved_stopped__this_computer": {
-      "comment": "On the page of a flow that belongs to a Fonso which moved to another computer. This and it: the flow. name: the Fonso. Use this form when the computer’s name is unknown.",
+      "comment": "On the page of an automation that belongs to a Fonso which moved to another computer. This and it: the automation. name: the Fonso. Use this form when the computer’s name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This came along when %(name)@ moved to this computer, and it doesn't run there."
+            "value": "This came along when %(name)@ moved to this computer, but it doesn't run here."
           }
         }
       }
     },
     "flow_no_runs": {
-      "comment": "Below the heading “RECENT RUNS”: the flow hasn’t run yet.",
+      "comment": "Below the heading “RECENT RUNS”: the automation hasn’t run yet.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1046,7 +1046,7 @@
       }
     },
     "flow_nobody": {
-      "comment": "For whom a flow runs, after the label “Reaches”. The flow names no one.",
+      "comment": "For whom an automation runs, after the label “Reaches”. The automation names no one.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1058,7 +1058,7 @@
       }
     },
     "flow_not_installed_key": {
-      "comment": "In place of a flow’s state: it was never taken. A key is a secret with which the flow reaches a service.",
+      "comment": "In place of an automation’s state: it was never taken. A key is a secret with which the automation reaches a service.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1070,7 +1070,7 @@
       }
     },
     "flow_not_installed_late": {
-      "comment": "In place of a flow’s state: it was never taken. Nobody allowed the key that it needs in time. A key is a secret with which the flow reaches a service.",
+      "comment": "In place of an automation’s state: it was never taken. Nobody allowed the key that it needs in time. A key is a secret with which the automation reaches a service.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1082,7 +1082,7 @@
       }
     },
     "flow_not_installed_plain": {
-      "comment": "In place of a flow’s state: it was never taken. The reason isn’t known.",
+      "comment": "In place of an automation’s state: it was never taken. The reason isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1094,7 +1094,7 @@
       }
     },
     "flow_not_installed_state": {
-      "comment": "State of one version of a flow: it was never taken, because a key that it needs wasn’t allowed. No full stop.",
+      "comment": "State of one version of an automation: it was never taken, because a key that it needs wasn’t allowed. No full stop.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1106,49 +1106,49 @@
       }
     },
     "flow_note_closed": {
-      "comment": "Below a list of flows, or in its place: the computer doesn’t offer them to phones. computer: a name, such as Studio.",
+      "comment": "Below a list of automations, or in its place: the computer doesn’t offer them to phones. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ doesn't share its flows with this phone."
+            "value": "%(computer)@ doesn't share its automations with this phone."
           }
         }
       }
     },
     "flow_note_closed__the_computer": {
-      "comment": "Below a list of flows, or in its place: the computer doesn’t offer them to phones. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "comment": "Below a list of automations, or in its place: the computer doesn’t offer them to phones. computer: a name, such as Studio. Use this form when the name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer doesn't share its flows with this phone."
+            "value": "The computer doesn't share its automations with this phone."
           }
         }
       }
     },
     "flow_note_closed_all": {
-      "comment": "In place of the list: none of the several computers offers its flows to phones.",
+      "comment": "In place of the list: none of the several computers offers its automations to phones.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "These computers don't share their flows with this phone."
+            "value": "These computers don't share their automations with this phone."
           }
         }
       }
     },
     "flow_note_no_answer": {
-      "comment": "Below a list of several computers’ flows: this one’s are missing or old. computer: a name, such as Studio.",
+      "comment": "Below a list of several computers’ automations: this one’s are missing or old. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ didn't answer. Its flows aren't in this list."
+            "value": "%(computer)@ didn't answer. Its automations aren't in this list."
           }
         }
       }
@@ -1166,19 +1166,19 @@
       }
     },
     "flow_note_old": {
-      "comment": "Below a list of several computers’ flows: this one’s are missing or old. computer: a name, such as Studio. time: when they were read, such as 18:05, or 21 Dec, 18:05 for another day.",
+      "comment": "Below a list of several computers’ automations: this one’s are missing or old. computer: a name, such as Studio. time: when they were read, such as 18:05, or 21 Dec, 18:05 for another day.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ didn't answer. Its flows are from %(time)@."
+            "value": "%(computer)@ didn't answer. Its automations are from %(time)@."
           }
         }
       }
     },
     "flow_on_card": {
-      "comment": "How a version of a flow was allowed, after a middle dot, so it begins small: “Asked by Cedar · on an approval card”. The person was asked on a card.",
+      "comment": "How a version of an automation was allowed, after a middle dot, so it begins small: “Asked by Cedar · on an approval card”. The person was asked on a card.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1190,7 +1190,7 @@
       }
     },
     "flow_on_feedback": {
-      "comment": "When a flow runs, after the label “Runs on”: whenever this happens. A pull request is a proposed change to code on GitHub.",
+      "comment": "When an automation runs, after the label “Runs on”: whenever this happens. A pull request is a proposed change to code on GitHub.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1202,37 +1202,37 @@
       }
     },
     "flow_on_proposal": {
-      "comment": "When a flow runs, after the label “Runs on”: whenever this happens. Magic Context is a product’s name; it proposes changes to a project’s documents.",
+      "comment": "When an automation runs, after the label “Runs on”: whenever this happens. Context and Memory Manager is a product’s name; it proposes changes to a project’s documents.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New proposal from Magic Context"
+            "value": "New proposal from Context and Memory Manager"
           }
         }
       }
     },
     "flow_on_review": {
-      "comment": "When a flow runs, after the label “Runs on”: whenever this happens. Magic Context is a product’s name; it asks to look through what it remembers.",
+      "comment": "When an automation runs, after the label “Runs on”: whenever this happens. Context and Memory Manager is a product’s name; it asks to look through what it remembers.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When Magic Context’s memory review has items"
+            "value": "When Context and Memory Manager’s memory review has items"
           }
         }
       }
     },
     "flow_open_settings": {
-      "comment": "Link on the page of a flow that comes with a persona: opens the page where the Fonso’s flows are switched on and off. name: the Fonso.",
+      "comment": "Link on the page of an automation that comes with a persona: opens the page where the Fonso’s automations are switched on and off. name: the Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open %(name)@’s flow settings"
+            "value": "Open %(name)@’s automation settings"
           }
         }
       }
@@ -1250,7 +1250,7 @@
       }
     },
     "flow_paused": {
-      "comment": "State of a flow, below its name. It doesn’t run until somebody resumes it.",
+      "comment": "State of an automation, below its name. It doesn’t run until somebody resumes it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1262,7 +1262,7 @@
       }
     },
     "flow_paused_by": {
-      "comment": "State of a flow, below its name. name: the Fonso that paused it.",
+      "comment": "State of an automation, below its name. name: the Fonso that paused it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1274,7 +1274,7 @@
       }
     },
     "flow_persona": {
-      "comment": "Badge on a flow or group of flows that a persona brings. A persona is a role that a Fonso has, with its own flows and tools. title: its name, such as Software engineer.",
+      "comment": "Badge on an automation or group of automations that a persona brings. A persona is a role that a Fonso has, with its own automations and tools. title: its name, such as Software engineer.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1286,7 +1286,7 @@
       }
     },
     "flow_ran": {
-      "comment": "Part of the line below a flow’s name, after a middle dot, so it begins small: how its last run went. outcome: succeeded, failed, cancelled, needs reconciling or waiting to run; age: such as 30 min ago.",
+      "comment": "Part of the line below an automation’s name, after a middle dot, so it begins small: how its last run went. outcome: succeeded, failed, cancelled, needs reconciling or waiting to run; age: such as 30 min ago.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1358,7 +1358,7 @@
       }
     },
     "flow_reaches": {
-      "comment": "Label on a flow’s page before those for whom the flow runs, such as a Fonso or “Every Fonso”. A verb: the flow reaches them.",
+      "comment": "Label on an automation’s page before those for whom the automation runs, such as a Fonso or “Every Fonso”. A verb: the automation reaches them.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1370,7 +1370,7 @@
       }
     },
     "flow_reaches_who": {
-      "comment": "Part of the line below a flow’s name, after a middle dot: for whom it runs. name: a Fonso or a workspace.",
+      "comment": "Part of the line below an automation’s name, after a middle dot: for whom it runs. name: a Fonso or a workspace.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1382,55 +1382,55 @@
       }
     },
     "flow_reaches_who__a_fonso": {
-      "comment": "Part of the line below a flow’s name, after a middle dot: for whom it runs. Use this form for a Fonso that the computer doesn’t name.",
+      "comment": "Part of the line below an automation’s name, after a middle dot: for whom it runs. Use this form for a Fonso that the computer doesn’t name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reaches A Fonso"
+            "value": "Reaches a Fonso"
           }
         }
       }
     },
     "flow_reaches_who__a_workspace": {
-      "comment": "Part of the line below a flow’s name, after a middle dot: for whom it runs. Use this form for a workspace whose name isn’t known.",
+      "comment": "Part of the line below an automation’s name, after a middle dot: for whom it runs. Use this form for a workspace whose name isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reaches A workspace"
+            "value": "Reaches a workspace"
           }
         }
       }
     },
     "flow_reaches_who__every_fonso": {
-      "comment": "Part of the line below a flow’s name, after a middle dot: for whom it runs. Use this form for all Fonsos.",
+      "comment": "Part of the line below an automation’s name, after a middle dot: for whom it runs. Use this form for all Fonsos.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reaches Every Fonso"
+            "value": "Reaches every Fonso"
           }
         }
       }
     },
     "flow_reaches_who__nobody": {
-      "comment": "Part of the line below a flow’s name, after a middle dot: for whom it runs. Use this form for nobody, because the flow names no one.",
+      "comment": "Part of the line below an automation’s name, after a middle dot: for whom it runs. Use this form for nobody, because the automation names no one.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reaches No set audience"
+            "value": "Reaches nobody in particular"
           }
         }
       }
     },
     "flow_reconcile": {
-      "comment": "State of a flow, below its name. Nobody knows how a run went, so somebody has to look.",
+      "comment": "State of an automation, below its name. Nobody knows how a run went, so somebody has to look.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1442,7 +1442,7 @@
       }
     },
     "flow_refused_other": {
-      "comment": "Below a flow’s buttons: the computer said no and gave no reason. computer: a name, such as Studio.",
+      "comment": "Below an automation’s buttons: the computer said no and gave no reason. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1454,7 +1454,7 @@
       }
     },
     "flow_refused_other__the_computer": {
-      "comment": "Below a flow’s buttons: the computer said no and gave no reason. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "comment": "Below an automation’s buttons: the computer said no and gave no reason. computer: a name, such as Studio. Use this form when the name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1472,7 +1472,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ lets only its owner manage flows, and didn't accept this request as theirs."
+            "value": "%(computer)@ lets only its owner manage automations, and didn't accept this request as theirs."
           }
         }
       }
@@ -1484,7 +1484,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer lets only its owner manage flows, and didn't accept this request as theirs."
+            "value": "The computer lets only its owner manage automations, and didn't accept this request as theirs."
           }
         }
       }
@@ -1538,7 +1538,7 @@
       }
     },
     "flow_removed": {
-      "comment": "State of a flow, below its name. It was uninstalled.",
+      "comment": "State of an automation, below its name. It was uninstalled.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1550,7 +1550,7 @@
       }
     },
     "flow_rows_unread": {
-      "comment": "Below a list of flows: how many are missing because this version of the app can’t read them. count: 1 or more flows. computer: a name, such as Studio.",
+      "comment": "Below a list of automations: how many are missing because this version of the app can’t read them. count: 1 or more automations. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1574,7 +1574,7 @@
       }
     },
     "flow_run_cancelled": {
-      "comment": "Outcome of one run of a flow. Somebody stopped it.",
+      "comment": "Outcome of one run of an automation. Somebody stopped it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1586,7 +1586,7 @@
       }
     },
     "flow_run_failed": {
-      "comment": "Outcome of one run of a flow. It didn’t manage its work.",
+      "comment": "Outcome of one run of an automation. It didn’t manage its work.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1598,7 +1598,7 @@
       }
     },
     "flow_run_none": {
-      "comment": "In place of a flow’s last run in a list: it hasn’t run yet. No full stop.",
+      "comment": "In place of an automation’s last run in a list: it hasn’t run yet. No full stop.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1610,7 +1610,7 @@
       }
     },
     "flow_run_pending": {
-      "comment": "Outcome of one run of a flow. It hasn’t started yet.",
+      "comment": "Outcome of one run of an automation. It hasn’t started yet.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1622,7 +1622,7 @@
       }
     },
     "flow_run_reconcile": {
-      "comment": "Outcome of one run of a flow. Nobody knows how a run went, so somebody has to look.",
+      "comment": "Outcome of one run of an automation. Nobody knows how a run went, so somebody has to look.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1646,7 +1646,7 @@
       }
     },
     "flow_run_succeeded": {
-      "comment": "Outcome of one run of a flow. It did its work.",
+      "comment": "Outcome of one run of an automation. It did its work.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1658,7 +1658,7 @@
       }
     },
     "flow_running": {
-      "comment": "State of a flow, below its name. It’s switched on and does its work when it’s due.",
+      "comment": "State of an automation, below its name. It’s switched on and does its work when it’s due.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1670,7 +1670,7 @@
       }
     },
     "flow_runs_on": {
-      "comment": "Label on a flow’s page before what makes it run, such as “Every 6 hours” or “A pull request gets feedback”.",
+      "comment": "Label on an automation’s page before what makes it run, such as “Every 6 hours” or “A pull request gets feedback”.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1682,7 +1682,7 @@
       }
     },
     "flow_state_disabled": {
-      "comment": "State of a flow, below its name. It doesn’t run until somebody resumes it.",
+      "comment": "State of an automation, below its name. It doesn’t run until somebody resumes it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1694,7 +1694,7 @@
       }
     },
     "flow_state_enabled": {
-      "comment": "State of a flow, below its name. It’s switched on.",
+      "comment": "State of an automation, below its name. It’s switched on.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1706,7 +1706,7 @@
       }
     },
     "flow_state_not_running": {
-      "comment": "State of a flow, below its name. It came along with its Fonso from another computer and doesn’t run here.",
+      "comment": "State of an automation, below its name. It came along with its Fonso from another computer and doesn’t run here.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1718,7 +1718,7 @@
       }
     },
     "flow_stops": {
-      "comment": "Label on a flow’s page before what ends the flow, such as “After the first match”. A verb: the flow stops.",
+      "comment": "Label on an automation’s page before what ends the automation, such as “After the first match”. A verb: the automation stops.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1730,7 +1730,7 @@
       }
     },
     "flow_stops_match": {
-      "comment": "After the label “Stops”: the flow ends as soon as what it waits for has happened once.",
+      "comment": "After the label “Stops”: the automation ends as soon as what it waits for has happened once.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1742,7 +1742,7 @@
       }
     },
     "flow_switch_gone": {
-      "comment": "Below the button Pause or Resume after the computer said no. It: the flow. computer: a name, such as Studio.",
+      "comment": "Below the button Pause or Resume after the computer said no. It: the automation. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1754,7 +1754,7 @@
       }
     },
     "flow_switch_gone__the_computer": {
-      "comment": "Below the button Pause or Resume after the computer said no. It: the flow. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "comment": "Below the button Pause or Resume after the computer said no. It: the automation. computer: a name, such as Studio. Use this form when the name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1790,7 +1790,7 @@
       }
     },
     "flow_switch_persona_off": {
-      "comment": "Below the button Pause or Resume after the computer said no. It: the flow, which comes with a persona, a role that Fonsos have. There: in the persona’s settings.",
+      "comment": "Below the button Pause or Resume after the computer said no. It: the automation, which comes with a persona, a role that Fonsos have. There: in the persona’s settings.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1802,7 +1802,7 @@
       }
     },
     "flow_switch_removed": {
-      "comment": "Below the button Pause or Resume after the computer said no. It: the flow.",
+      "comment": "Below the button Pause or Resume after the computer said no. It: the automation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1814,7 +1814,7 @@
       }
     },
     "flow_switch_retired": {
-      "comment": "Below the button Pause or Resume after the computer said no. It: the flow. A retired Fonso has stopped working for good.",
+      "comment": "Below the button Pause or Resume after the computer said no. It: the automation. A retired Fonso has stopped working for good.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1838,7 +1838,7 @@
       }
     },
     "flow_template": {
-      "comment": "Badge on a group of flows that were made from the same template.",
+      "comment": "Badge on a group of automations that were made from the same template.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1850,7 +1850,7 @@
       }
     },
     "flow_template_asks": {
-      "comment": "Label before the things that a Fonso has to fill in when it makes a flow from this template, such as a time. It: the template.",
+      "comment": "Label before the things that a Fonso has to fill in when it makes an automation from this template, such as a time. It: the template.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1862,7 +1862,7 @@
       }
     },
     "flow_template_copies": {
-      "comment": "Heading in capitals above the flows that were made from this template. It: the template. count: how many there are.",
+      "comment": "Heading in capitals above the automations that were made from this template. It: the template. count: how many there are.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1874,7 +1874,7 @@
       }
     },
     "flow_template_made": {
-      "comment": "Beside a template: how many flows have been made from it. count: 1 or more.",
+      "comment": "Beside a template: how many automations have been made from it. count: 1 or more.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1898,19 +1898,19 @@
       }
     },
     "flow_template_makers": {
-      "comment": "Label before the Fonsos that may make a flow from this template. One: such a flow.",
+      "comment": "Label before the Fonsos that may make an automation from this template. It: the template.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Who may make one"
+            "value": "Who may use it"
           }
         }
       }
     },
     "flow_template_none_made": {
-      "comment": "Beside a template: no flow has been made from it yet.",
+      "comment": "Beside a template: no automation has been made from it yet.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1922,19 +1922,19 @@
       }
     },
     "flow_template_show": {
-      "comment": "Button below a template that opens the list of all flows made from it.",
+      "comment": "Button below a template that opens the list of all automations made from it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show its flows"
+            "value": "Show its automations"
           }
         }
       }
     },
     "flow_this_fonso": {
-      "comment": "For whom a flow runs, after the label “Reaches”. It’s the Fonso whose page this is.",
+      "comment": "For whom an automation runs, after the label “Reaches”. It’s the Fonso whose page this is.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1946,7 +1946,7 @@
       }
     },
     "flow_turned_off_for": {
-      "comment": "State of a flow, below its name. The flow comes with a persona and doesn’t run for this Fonso. name: the Fonso.",
+      "comment": "State of an automation, below its name. The automation comes with a persona and doesn’t run for this Fonso. name: the Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1958,7 +1958,7 @@
       }
     },
     "flow_uninstall": {
-      "comment": "Button on a flow’s page that removes it for good, and the button that confirms it. A verb.",
+      "comment": "Button on an automation’s page that removes it for good, and the button that confirms it. A verb.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1970,7 +1970,7 @@
       }
     },
     "flow_uninstall_ask": {
-      "comment": "Title of the question before a flow is removed. title: the flow’s name, such as Morning briefing.",
+      "comment": "Title of the question before an automation is removed. title: the automation’s name, such as Morning briefing.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1982,13 +1982,13 @@
       }
     },
     "flow_uninstall_busy": {
-      "comment": "Below the button Uninstall: only one flow can be removed at a time.",
+      "comment": "Below the button Uninstall: only one automation can be removed at a time.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Another flow is still being uninstalled. Try again once it finishes."
+            "value": "Another automation is still being uninstalled. Try again once it finishes."
           }
         }
       }
@@ -2000,7 +2000,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ no longer has this flow."
+            "value": "%(computer)@ no longer has this automation."
           }
         }
       }
@@ -2012,7 +2012,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer no longer has this flow."
+            "value": "The computer no longer has this automation."
           }
         }
       }
@@ -2024,7 +2024,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Agent Coordination manages this flow as part of a Fonso's persona or a package, so it can't be uninstalled here. Change that configuration on %(computer)@ instead."
+            "value": "Agent Coordination manages this automation as part of a Fonso's persona or a package, so it can't be uninstalled here. Change that configuration on %(computer)@ instead."
           }
         }
       }
@@ -2036,7 +2036,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Agent Coordination manages this flow as part of a Fonso's persona or a package, so it can't be uninstalled here. Change that configuration on the computer instead."
+            "value": "Agent Coordination manages this automation as part of a Fonso's persona or a package, so it can't be uninstalled here. Change that configuration on the computer instead."
           }
         }
       }
@@ -2072,13 +2072,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This flow was uninstalled, so it can't be turned back on."
+            "value": "This automation was uninstalled, so it can't be turned back on."
           }
         }
       }
     },
     "flow_uninstall_stops": {
-      "comment": "In the question before a flow is removed. Its: the flow’s. computer: a name, such as Studio.",
+      "comment": "In the question before an automation is removed. Its: the automation’s. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2090,7 +2090,7 @@
       }
     },
     "flow_uninstall_stops__the_computer": {
-      "comment": "In the question before a flow is removed. Its: the flow’s. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "comment": "In the question before an automation is removed. Its: the automation’s. computer: a name, such as Studio. Use this form when the name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2102,7 +2102,7 @@
       }
     },
     "flow_uninstall_stops_every": {
-      "comment": "In the question before a flow is removed. Its: the flow’s. computer: a name, such as Studio.",
+      "comment": "In the question before an automation is removed. Its: the automation’s. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2114,13 +2114,13 @@
       }
     },
     "flow_uninstall_stops_every__unnamed_computer": {
-      "comment": "In the question before a flow is removed. Its: the flow’s. Unnamed computer stands for a computer whose name isn’t known.",
+      "comment": "In the question before an automation is removed. Its: the automation’s. Use this form when the computer’s name isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It stops for every Fonso on Unnamed computer. Its history stays."
+            "value": "It stops for every Fonso on that computer. Its history stays."
           }
         }
       }
@@ -2132,49 +2132,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The reply was lost, so the flow may already be uninstalled. Tap Uninstall again to find out: repeating it is safe."
+            "value": "The reply was lost, so the automation may already be uninstalled. Tap Uninstall again to find out: repeating it is safe."
           }
         }
       }
     },
     "flow_uninstalled": {
-      "comment": "On a flow’s page after it was removed. Its: the flow’s. computer: a name, such as Studio.",
+      "comment": "On an automation’s page after it was removed. Its: the automation’s. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uninstalled. The flow won't run again, and %(computer)@ keeps its history."
+            "value": "Uninstalled. The automation won't run again, and %(computer)@ keeps its history."
           }
         }
       }
     },
     "flow_uninstalled__the_computer": {
-      "comment": "On a flow’s page after it was removed. Its: the flow’s. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "comment": "On an automation’s page after it was removed. Its: the automation’s. computer: a name, such as Studio. Use this form when the name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uninstalled. The flow won't run again, and the computer keeps its history."
+            "value": "Uninstalled. The automation won't run again, and the computer keeps its history."
           }
         }
       }
     },
     "flow_uninstalled_before": {
-      "comment": "On a flow’s page after pressing Uninstall: somebody had already removed it.",
+      "comment": "On an automation’s page after pressing Uninstall: somebody had already removed it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This flow was already uninstalled."
+            "value": "This automation was already uninstalled."
           }
         }
       }
     },
     "flow_uninstalling": {
-      "comment": "On the button while the computer hasn’t answered yet: the flow is being removed.",
+      "comment": "On the button while the computer hasn’t answered yet: the automation is being removed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2198,7 +2198,7 @@
       }
     },
     "flow_update_needs_key": {
-      "comment": "Below a flow whose new version doesn’t run yet. version: a number. The vault is where the computer keeps secrets; the person has to choose one there.",
+      "comment": "Below an automation whose new version doesn’t run yet. version: a number. The vault is where the computer keeps secrets; the person has to choose one there.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2210,7 +2210,7 @@
       }
     },
     "flow_update_not_asked": {
-      "comment": "Below a flow whose new version doesn’t run yet. version: a number. The person was never asked, because that failed.",
+      "comment": "Below an automation whose new version doesn’t run yet. version: a number. The person was never asked, because that failed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2222,7 +2222,7 @@
       }
     },
     "flow_update_not_installed": {
-      "comment": "Below a flow: its new version wasn’t taken, so the old one goes on. The reason isn’t known.",
+      "comment": "Below an automation: its new version wasn’t taken, so the old one goes on. The reason isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2234,7 +2234,7 @@
       }
     },
     "flow_update_not_installed_key": {
-      "comment": "Below a flow: its new version wasn’t taken, so the old one goes on. A key is a secret with which the flow reaches a service.",
+      "comment": "Below an automation: its new version wasn’t taken, so the old one goes on. A key is a secret with which the automation reaches a service.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2246,7 +2246,7 @@
       }
     },
     "flow_update_not_installed_late": {
-      "comment": "Below a flow: its new version wasn’t taken, so the old one goes on. Nobody allowed the key that it needs in time. A key is a secret with which the flow reaches a service.",
+      "comment": "Below an automation: its new version wasn’t taken, so the old one goes on. Nobody allowed the key that it needs in time. A key is a secret with which the automation reaches a service.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2258,7 +2258,7 @@
       }
     },
     "flow_update_waits_approval": {
-      "comment": "Below a flow whose new version doesn’t run yet. version: a number. The person hasn’t allowed it yet.",
+      "comment": "Below an automation whose new version doesn’t run yet. version: a number. The person hasn’t allowed it yet.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2270,7 +2270,7 @@
       }
     },
     "flow_update_waits_key": {
-      "comment": "Below a flow whose new version doesn’t run yet. version: a number. Access to a key that it needs hasn’t been allowed yet.",
+      "comment": "Below an automation whose new version doesn’t run yet. version: a number. Access to a key that it needs hasn’t been allowed yet.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2282,7 +2282,7 @@
       }
     },
     "flow_version": {
-      "comment": "Number of a flow’s version, such as Version 3.",
+      "comment": "Number of an automation’s version, such as Version 3.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2294,7 +2294,7 @@
       }
     },
     "flow_version_label": {
-      "comment": "Label before the number of a flow’s or template’s version.",
+      "comment": "Label before the number of an automation’s or template’s version.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2318,7 +2318,7 @@
       }
     },
     "flow_waiting": {
-      "comment": "State of a flow, below its name. It runs once, and its time hasn’t come yet.",
+      "comment": "State of an automation, below its name. It runs once, and its time hasn’t come yet.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2330,7 +2330,7 @@
       }
     },
     "flow_waits_approval": {
-      "comment": "State of a flow, below its name. The person hasn’t allowed it yet.",
+      "comment": "State of an automation, below its name. The person hasn’t allowed it yet.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2342,7 +2342,7 @@
       }
     },
     "flow_waits_key": {
-      "comment": "State of a flow, below its name. Access to a key that it needs hasn’t been allowed yet. A key is a secret with which the flow reaches a service.",
+      "comment": "State of an automation, below its name. Access to a key that it needs hasn’t been allowed yet. A key is a secret with which the automation reaches a service.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2354,7 +2354,7 @@
       }
     },
     "flow_weekdays": {
-      "comment": "How often a flow runs, after the label “Runs on”. Weekdays are Monday to Friday. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "comment": "How often an automation runs, after the label “Runs on”. Weekdays are Monday to Friday. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2366,7 +2366,7 @@
       }
     },
     "flow_weekly_friday": {
-      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "comment": "How often an automation runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2378,7 +2378,7 @@
       }
     },
     "flow_weekly_monday": {
-      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "comment": "How often an automation runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2390,7 +2390,7 @@
       }
     },
     "flow_weekly_saturday": {
-      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "comment": "How often an automation runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2402,7 +2402,7 @@
       }
     },
     "flow_weekly_sunday": {
-      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "comment": "How often an automation runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2414,7 +2414,7 @@
       }
     },
     "flow_weekly_thursday": {
-      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "comment": "How often an automation runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2426,7 +2426,7 @@
       }
     },
     "flow_weekly_tuesday": {
-      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "comment": "How often an automation runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2438,7 +2438,7 @@
       }
     },
     "flow_weekly_wednesday": {
-      "comment": "How often a flow runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
+      "comment": "How often an automation runs, after the label “Runs on”. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2450,7 +2450,7 @@
       }
     },
     "flow_word_unknown": {
-      "comment": "In place of a flow’s state, audience or outcome, when the computer sent an empty word.",
+      "comment": "In place of an automation’s state, audience or outcome, when the computer sent an empty word.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2468,13 +2468,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All flows"
+            "value": "All automations"
           }
         }
       }
     },
     "flows_failed_of": {
-      "comment": "Below the name of a group of flows, when only the failed ones are listed. count: how many failed; all: how many the group has.",
+      "comment": "Below the name of a group of automations, when only the failed ones are listed. count: how many failed; all: how many the group has.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2486,7 +2486,7 @@
       }
     },
     "flows_filter_all": {
-      "comment": "Choice in the menu that filters the list of flows, and on its button: every flow.",
+      "comment": "Choice in the menu that filters the list of automations, and on its button: every automation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2498,7 +2498,7 @@
       }
     },
     "flows_filter_failed": {
-      "comment": "Choice in the menu that filters the list of flows, and on its button: flows whose last run failed.",
+      "comment": "Choice in the menu that filters the list of automations, and on its button: automations whose last run failed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2510,7 +2510,7 @@
       }
     },
     "flows_filter_paused": {
-      "comment": "Choice in the menu that filters the list of flows, and on its button: flows that somebody paused.",
+      "comment": "Choice in the menu that filters the list of automations, and on its button: automations that somebody paused.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2522,7 +2522,7 @@
       }
     },
     "flows_filter_running": {
-      "comment": "Choice in the menu that filters the list of flows, and on its button: flows that are switched on.",
+      "comment": "Choice in the menu that filters the list of automations, and on its button: automations that are switched on.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2534,7 +2534,7 @@
       }
     },
     "flows_filter_spoken": {
-      "comment": "VoiceOver label of the button that chooses which flows the list shows. filter: what is chosen, such as All flows or Paused · Cedar.",
+      "comment": "VoiceOver label of the button that chooses which automations the list shows. filter: what is chosen, such as All automations or Paused · Cedar.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2552,7 +2552,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No flows match “%(query)@”"
+            "value": "No automations match “%(query)@”"
           }
         }
       }
@@ -2570,7 +2570,7 @@
       }
     },
     "flows_no_templates": {
-      "comment": "In place of the list of templates when there are none. Fonsos make flows from templates.",
+      "comment": "In place of the list of templates when there are none. Fonsos make automations from templates.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2582,25 +2582,25 @@
       }
     },
     "flows_none": {
-      "comment": "In place of the list when there are no flows. A flow is a small automatic routine that wakes a Fonso, such as a reminder.",
+      "comment": "In place of the list when there are no automations. An automation is a small automatic routine that wakes a Fonso, such as a reminder.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No flows are installed."
+            "value": "No automations are installed."
           }
         }
       }
     },
     "flows_none_here": {
-      "comment": "On a page that has nothing to list, such as the one with uninstalled flows.",
+      "comment": "On a page that has nothing to list, such as the one with uninstalled automations.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No flows."
+            "value": "No automations."
           }
         }
       }
@@ -2612,7 +2612,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No flows reach this Fonso."
+            "value": "No automations reach this Fonso."
           }
         }
       }
@@ -2624,7 +2624,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No flows reach this workspace."
+            "value": "No automations reach this workspace."
           }
         }
       }
@@ -2636,13 +2636,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reading flows…"
+            "value": "Reading automations…"
           }
         }
       }
     },
     "flows_removed": {
-      "comment": "Last row of the list, which opens the page with uninstalled flows. total: how many there are.",
+      "comment": "Last row of the list, which opens the page with uninstalled automations. total: how many there are.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2654,7 +2654,7 @@
       }
     },
     "flows_removed_shown": {
-      "comment": "Below the uninstalled flows of a computer while older ones aren’t loaded yet. count: how many are shown; total: how many there are.",
+      "comment": "Below the uninstalled automations of a computer while older ones aren’t loaded yet. count: how many are shown; total: how many there are.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2666,7 +2666,7 @@
       }
     },
     "flows_removed_title": {
-      "comment": "Title of the page with the flows that were uninstalled.",
+      "comment": "Title of the page with the automations that were uninstalled.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2678,19 +2678,19 @@
       }
     },
     "flows_search_prompt": {
-      "comment": "Placeholder in the search field above the flows.",
+      "comment": "Placeholder in the search field above the automations.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search flows"
+            "value": "Search automations"
           }
         }
       }
     },
     "flows_search_templates_prompt": {
-      "comment": "Placeholder in the search field above the templates, from which Fonsos make flows.",
+      "comment": "Placeholder in the search field above the templates, from which Fonsos make automations.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2702,19 +2702,19 @@
       }
     },
     "flows_tab_flows": {
-      "comment": "First tab of the Flows page: the flows that exist. A flow is a small automatic routine that wakes a Fonso, such as a reminder.",
+      "comment": "First tab of the Automations page: the automations that exist. An automation is a small automatic routine that wakes a Fonso, such as a reminder.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flows"
+            "value": "Automations"
           }
         }
       }
     },
     "flows_tab_templates": {
-      "comment": "Second tab of the Flows page: patterns from which Fonsos make flows.",
+      "comment": "Second tab of the Automations page: patterns from which Fonsos make automations.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2732,37 +2732,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The flows could not be read."
+            "value": "The automations could not be read."
           }
         }
       }
     },
     "makeup_flows_incomplete": {
-      "comment": "Below the list of one Fonso’s flows. A workspace is a group of Fonsos. computer: a name, such as Studio.",
+      "comment": "Below the list of one Fonso’s automations. A workspace is a group of Fonsos. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ couldn't tell which workspace this Fonso is in, so flows that reach it only through a workspace are missing."
+            "value": "%(computer)@ couldn't tell which workspace this Fonso is in, so automations that reach it only through a workspace are missing."
           }
         }
       }
     },
     "makeup_flows_incomplete__the_computer": {
-      "comment": "Below the list of one Fonso’s flows. A workspace is a group of Fonsos. computer: a name, such as Studio. Use this form when the name is unknown.",
+      "comment": "Below the list of one Fonso’s automations. A workspace is a group of Fonsos. computer: a name, such as Studio. Use this form when the name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer couldn't tell which workspace this Fonso is in, so flows that reach it only through a workspace are missing."
+            "value": "The computer couldn't tell which workspace this Fonso is in, so automations that reach it only through a workspace are missing."
           }
         }
       }
     },
     "template_every_fonso": {
-      "comment": "After the label “Who may make one”: who may make a flow from this template. One: such a flow. A Fonso is one of the person’s AI partners.",
+      "comment": "After the label “Who may make one”: who may make an automation from this template. One: such an automation. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2774,7 +2774,7 @@
       }
     },
     "template_no_fonso": {
-      "comment": "After the label “Who may make one”: who may make a flow from this template. One: such a flow. A Fonso is one of the person’s AI partners.",
+      "comment": "After the label “Who may make one”: who may make an automation from this template. One: such an automation. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2786,7 +2786,7 @@
       }
     },
     "template_persona": {
-      "comment": "After the label “Who may make one”: who may make a flow from this template. One: such a flow. A persona is a role that a Fonso has, with its own flows and tools. persona: its name, or a list such as Software engineer, Writer or Reviewer.",
+      "comment": "After the label “Who may make one”: who may make an automation from this template. One: such an automation. A persona is a role that a Fonso has, with its own automations and tools. persona: its name, or a list such as Software engineer, Writer or Reviewer.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2810,7 +2810,7 @@
       }
     },
     "verify_close": {
-      "comment": "VoiceOver label of the cross that closes a flow’s page.",
+      "comment": "VoiceOver label of the cross that closes an automation’s page.",
       "extractionState": "manual",
       "localizations": {
         "en": {

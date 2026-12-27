@@ -22,15 +22,11 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
     private let paper = AskPagePaper()
     private let header: AskPageHeader
     private weak var content: UIView?
-    private var bodyView: ApprovalCardBody? { content as? ApprovalCardBody }
-    private var grantBody: GrantCardBody? { content as? GrantCardBody }
-    /// The page of a request that no vault has to allow first. The shared rules read and answer it, and this screen only draws it.
     private var approvalPage: ApprovalPageView? { content as? ApprovalPageView }
     private var fieldEntry: SealedTextEntry?
     private var showings: Task<Void, Never>?
     private weak var rowsSheet: ApprovalRowsSheet?
     private var recoveryPasskeyBody: RecoveryPasskeyPhoneCardView? { content as? RecoveryPasskeyPhoneCardView }
-    private var renderKind: Kind?
     private var problem: RecordOpenProblem.Problem?
     private var renderedProblem: RecordOpenProblem.Problem?
     // A bare id can exist on two computers; keep reading the first exact card
@@ -85,20 +81,9 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         appeared = true
         refreshContent()
         openPage()
-        bodyView?.beginPresentation()
-        grantBody?.present(in: sceneState)
+        recoveryPasskeyBody?.beginPresentation()
         restartReads()
         startClock()
-    }
-
-    override func viewWillDisappear(_ animated: Bool) {
-        super.viewWillDisappear(animated)
-        if let grantBody {
-            // A scene activation during dismissal must not rearm the page.
-            // A cancelled swipe gets a new appearance and new controls.
-            appeared = false
-            grantBody.retire()
-        }
     }
 
     override func viewDidDisappear(_ animated: Bool) {
@@ -109,7 +94,7 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         readTask = nil
         clockTask?.cancel()
         clockTask = nil
-        bodyView?.endPresentation()
+        recoveryPasskeyBody?.endPresentation()
         closeOpenPage()
     }
 
@@ -133,7 +118,7 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         header.safeTop = safe.top
         header.frame = CGRect(x: 0, y: 0, width: view.bounds.width, height: top)
         header.setNeedsLayout()
-        if let scrolling: UIScrollView = bodyView ?? approvalPage {
+        if let scrolling: UIScrollView = (recoveryPasskeyBody as UIScrollView?) ?? approvalPage {
             scrolling.frame = CGRect(x: 0, y: top, width: view.bounds.width, height: max(0, view.bounds.height - top))
             let inset = UIEdgeInsets(top: 0, left: 0, bottom: safe.bottom, right: 0)
             if scrolling.contentInset != inset { scrolling.contentInset = inset }
@@ -145,7 +130,6 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
     func setSceneState(_ state: UIScene.ActivationState) {
         guard sceneState != state else { return }
         sceneState = state
-        if appeared { grantBody?.present(in: state) }
         restartReads()
     }
 
@@ -187,8 +171,7 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         clockTask = Task { [weak self] in
             while !Task.isCancelled {
                 do { try await Task.sleep(for: .seconds(1)) } catch { return }
-                self?.bodyView?.secondDidChange()
-                self?.grantBody?.refreshTime()
+                self?.recoveryPasskeyBody?.secondDidChange()
             }
         }
     }
@@ -200,8 +183,7 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         let revision = observationRevision
         let input = withObservationTracking {
             let record = store.record(id: cardKey, verifiedComputerID: verifiedComputerID)
-            let kind = record.map { Kind($0, keepsSpecializedAnswer: store.hasOpenSpecializedAnswer($0)) }
-            return (record, record.map(asker), kind)
+            return (record, record.map(asker))
         } onChange: { [weak self] in
             Task { @MainActor in
                 guard let self, self.appeared, self.observationRevision == revision else { return }
@@ -212,21 +194,17 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         header.show(input.1)
         let tint = input.1?.tint ?? .neutral
         if paper.tint != tint { paper.tint = tint }
-        if let record = input.0, let kind = input.2 {
+        if let record = input.0 {
             // Preserve the generic card's navigation title without adding titles to other cards.
-            navigationItem.title = kind == .generic ? (record.title ?? String(localized: .Elicitations.consentTitle)) : nil
-            if let bodyView, renderKind == kind, bodyView.record.id == record.id {
-                bodyView.update(record)
-            } else if let grantBody, kind == .grant, grantBody.record.id == record.id {
-                grantBody.update(record)
+            navigationItem.title = Kind(record) == .generic ? (record.title ?? String(localized: .Elicitations.consentTitle)) : nil
+            if let recoveryPasskeyBody, record.isRecoveryPasskeyPhone, recoveryPasskeyBody.record.id == record.id {
+                recoveryPasskeyBody.update(record)
             } else {
-                renderKind = kind
                 renderedProblem = nil
-                install(makeBody(record, kind: kind))
+                install(makeBody(record))
             }
-        } else if content == nil || renderKind != nil || renderedProblem != problem {
+        } else if content == nil || recoveryPasskeyBody != nil || renderedProblem != problem {
             navigationItem.title = nil
-            renderKind = nil
             renderedProblem = problem
             if let problem {
                 install(AskRecordProblem(problem: problem, record: .approval) { [weak self] in self?.restartReads() })
@@ -243,53 +221,30 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
     }
 
     private func install(_ content: UIView) {
-        grantBody?.retire()
         self.content?.removeFromSuperview()
         self.content = content
         view.insertSubview(content, belowSubview: header)
-        if appeared { grantBody?.present(in: sceneState) }
         openPage()
         view.accessibilityElements = [header, content]
         screenReconfigurations += 1
         view.setNeedsLayout()
     }
 
-    private func makeBody(_ record: ElicitationRecord, kind: Kind) -> UIView {
-        let fixtureName = Self.computerName(record, in: fixtureComputerNames)
+    private func makeBody(_ record: ElicitationRecord) -> UIView {
+        guard record.isRecoveryPasskeyPhone else {
+            return makePage(for: store.deskRequest(for: record), card: record.served)
+        }
         // The card's deadlines were written by the clock of the computer that
         // holds it, so every countdown and every "expired" on the page uses
         // that computer's time.
         let clock = clock ?? { [store, computer = record.computer] in store.time(on: computer) }
-        return switch kind {
-        case .grant:
-            GrantCardBody(record: record, store: store, computerName: fixtureName, clock: clock)
-        case .secretGrant:
-            SecretGrantCardView(store: store, record: record, computerName: fixtureName, directory: directory, clock: clock)
-        case .sandbox, .generic:
-            makePage(for: store.deskRequest(for: record), card: record.served)
-        case .settings:
-            ConfigPlanCardView(store: store, record: record, computerName: fixtureName, directory: directory, clock: clock)
-        case .secret:
-            SecretUseCardView(store: store, record: record, computerName: fixtureName, computerNames: fixtureComputerNames,
-                              directory: directory, clock: clock,
-                              showVault: { [weak self] in self?.showVault(for: $0) })
-        case .flow:
-            FlowSecretsCardView(store: store, record: record, computerName: fixtureName, computerNames: fixtureComputerNames,
-                                showVault: { [weak self] in self?.showVault(for: $0) },
-                                openPermissions: navigator.map { navigator -> () -> Void in { navigator.open(.permissions(.holders)) } },
-                                clock: clock)
-        case .vaultAccess:
-            VaultAccessCardView(store: store, record: record, computerNames: fixtureComputerNames, clock: clock,
-                                close: { [weak self] in self?.close() })
-        case .recoveryPasskey:
-            RecoveryPasskeyPhoneCardView(record: record, computerName: { [store, fixtureComputerNames] current in
-                RecoveryPasskeyPhoneCard.computer(current.recoveryPasskeyPhone, members: store.secretVaultMembers,
-                    names: store.displayComputerNames(fixtureNames: fixtureComputerNames))
-            }, attempts: store.recoveryPasskeyAttempts,
-                clock: clock, authorize: store.canApproveRecoveryPasskey, canDecline: store.canDeclineRecoveryPasskey,
-                flow: store.recoveryPasskeyFlow,
-                presenter: { [weak self] in self }, close: { [weak self] in self?.closePage() })
-        }
+        return RecoveryPasskeyPhoneCardView(record: record, computerName: { [store, fixtureComputerNames] current in
+            RecoveryPasskeyPhoneCard.computer(current.recoveryPasskeyPhone, members: store.secretVaultMembers,
+                names: store.displayComputerNames(fixtureNames: fixtureComputerNames))
+        }, attempts: store.recoveryPasskeyAttempts,
+            clock: clock, authorize: store.canApproveRecoveryPasskey, canDecline: store.canDeclineRecoveryPasskey,
+            flow: store.recoveryPasskeyFlow,
+            presenter: { [weak self] in self }, close: { [weak self] in self?.closePage() })
     }
 
     // MARK: A request that the shared rules answer
@@ -383,11 +338,6 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         present(sheet, animated: true)
     }
 
-    private func showVault(for model: SecretsViewModel) {
-        guard presentedViewController == nil else { return }
-        present(SecretsScreen.vaultSheet(model: model, sceneState: sceneState), animated: true)
-    }
-
     private func close() {
         if let recoveryPasskeyBody {
             recoveryPasskeyBody.requestClose()
@@ -399,7 +349,6 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
     func attemptedGuardedDismissal() { recoveryPasskeyBody?.requestClose() }
 
     private func closePage() {
-        grantBody?.retire()
         ScreenNavigator.performClose(navigator) { [weak self] in
             guard let self else { return }
             if let navigationController, navigationController.topViewController === self, navigationController.viewControllers.count > 1 {
@@ -477,8 +426,8 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
             let items = SecretUseCard.items(record, members: members)
             return (asker, SecretUseCard.heading(record, items: items, computer: computer), nil, SecretUseCard.earliestExpiry(items) ?? deadline)
         case .flow:
-            let body = FlowSecretsCard.body(record, members: members)
-            return (asker, FlowSecretsCard.heading(body?.flow), nil, body.flatMap(FlowSecretsCard.earliestExpiry) ?? deadline)
+            let summary = FlowSecretsCard.summary(record, members: members)
+            return (asker, FlowSecretsCard.heading(summary?.flow), nil, summary?.expiresAtMs ?? deadline)
         case .vaultAccess:
             let statement = VaultAccessCardPresentation.statement(record)
             let title = statement.map { VaultAccessCardPresentation.title($0).text } ?? VaultAccessCardPresentation.unreadable
@@ -512,16 +461,16 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
     private enum Kind {
         case sandbox, generic, settings, secret, flow, vaultAccess, recoveryPasskey, grant, secretGrant
 
-        init(_ record: ElicitationRecord, keepsSpecializedAnswer: Bool = false) {
+        init(_ record: ElicitationRecord) {
             if record.permissionCard?.offersLengths == true { self = .secretGrant }
             else if record.isGrantCard { self = .grant }
             else if record.isSandboxEscape { self = .sandbox }
             else if record.isVaultAccess { self = .vaultAccess }
             else if record.isRecoveryPasskeyPhone { self = .recoveryPasskey }
-            else if record.inputsUnreadable && !keepsSpecializedAnswer { self = .generic }
+            else if record.inputsUnreadable { self = .generic }
             else if record.isConfigPlan { self = .settings }
             else if record.isSecretUse { self = .secret }
-            else if record.isFlowInstallSecrets || (keepsSpecializedAnswer && record.kind == ElicitationWireKeys.kindFlowInstall) { self = .flow }
+            else if record.isFlowInstallSecrets { self = .flow }
             else { self = .generic }
         }
     }

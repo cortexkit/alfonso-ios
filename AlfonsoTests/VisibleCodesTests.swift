@@ -22,7 +22,9 @@ struct VisibleCodesTests {
     private func shown(_ name: String) -> String {
         let quoted = DeviceApprovalCardPresentation.quoted(name)
         guard quoted.hasPrefix("\u{201C}"), quoted.hasSuffix("\u{201D}") else { return quoted }
-        return String(quoted.dropFirst().dropLast())
+        // The system sets a name that reads from right to left apart from the sentence, with a pair of marks around it.
+        let name = quoted.dropFirst().dropLast()
+        return String(name.first == "\u{2068}" && name.last == "\u{2069}" ? name.dropFirst().dropLast() : name)
     }
 
     // MARK: The rule

@@ -61,7 +61,7 @@
               "label": "Always allow these programs for this project"
             }
           ],
-          "prompt": "Runs outside the standard sandbox, with full access to your logins and files.",
+          "prompt": "Runs outside the “Standard” sandbox, with full access to your logins and files.",
           "requesterLabel": "reserved:aft",
           "requesterName": "Agent Foundational Toolkit",
           "requirePresence": false,
@@ -121,7 +121,7 @@
               }
             },
             "prompt": {
-              "code": "runs_outside_sandbox",
+              "code": "runs_outside_sandbox_level",
               "module": "cingulate",
               "values": {
                 "level": "standard"
@@ -186,7 +186,7 @@
               "label": "Always allow these programs for this project"
             }
           ],
-          "prompt": "Runs outside the standard sandbox, with full access to your logins and files.",
+          "prompt": "Runs outside the “Standard” sandbox, with full access to your logins and files.",
           "requesterLabel": "reserved:aft",
           "requesterName": "Agent Foundational Toolkit",
           "requirePresence": false,
@@ -242,7 +242,7 @@
               }
             },
             "prompt": {
-              "code": "runs_outside_sandbox",
+              "code": "runs_outside_sandbox_level",
               "module": "cingulate",
               "values": {
                 "level": "standard"
@@ -548,7 +548,7 @@
             "label": "Always allow these programs for this project"
           }
         ],
-        "prompt": "Runs outside the standard sandbox, with full access to your logins and files.",
+        "prompt": "Runs outside the “Standard” sandbox, with full access to your logins and files.",
         "requesterLabel": "reserved:aft",
         "requesterName": "Agent Foundational Toolkit",
         "requirePresence": false,
@@ -608,7 +608,7 @@
             }
           },
           "prompt": {
-            "code": "runs_outside_sandbox",
+            "code": "runs_outside_sandbox_level",
             "module": "cingulate",
             "values": {
               "level": "standard"
@@ -659,7 +659,7 @@
             "label": "Don't run"
           }
         ],
-        "prompt": "Runs outside the standard sandbox, with full access to your logins and files.",
+        "prompt": "Runs outside the “Standard” sandbox, with full access to your logins and files.",
         "requesterLabel": "reserved:aft",
         "requesterName": "Agent Foundational Toolkit",
         "requirePresence": false,
@@ -702,7 +702,7 @@
             }
           },
           "prompt": {
-            "code": "runs_outside_sandbox",
+            "code": "runs_outside_sandbox_level",
             "module": "cingulate",
             "values": {
               "level": "standard"
@@ -1066,7 +1066,7 @@
                 "label": "Always allow these programs for this project"
               }
             ],
-            "prompt": "Runs outside the standard sandbox, with full access to your logins and files.",
+            "prompt": "Runs outside the “Standard” sandbox, with full access to your logins and files.",
             "requester_label": "reserved:aft",
             "sandbox_escape": {
               "always_programs": {
@@ -1144,7 +1144,7 @@
             "label": "Always allow these programs for this project"
           }
         ],
-        "prompt": "Runs outside the standard sandbox, with full access to your logins and files.",
+        "prompt": "Runs outside the “Standard” sandbox, with full access to your logins and files.",
         "requester_label": "reserved:aft",
         "sandbox_escape": {
           "always_programs": {

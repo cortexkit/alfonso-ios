@@ -481,11 +481,11 @@ struct PermissionsPageTests {
         #expect(!shown.broad && shown.canRevoke && shown.revokeTitle == "Remove")
         let allow = try #require(any.grants.first { $0.computerID == "beta" && $0.grant.id == "plxr_fixture_any_alfonso" })
         #expect(page.revokeConfirmationTitle(for: allow) == "Revoke Test Mail (work): Send mail?")
-        #expect(page.revokeConfirmationMessage(for: allow) == "Revoke this rule on Studio. Other settings and rules will apply.")
+        #expect(page.revokeConfirmationMessage(for: allow) == "This revokes the rule on Studio. The other settings and rules still apply.")
         #expect(page.revokeConfirmButtonTitle(for: allow) == "Revoke")
         #expect(page.revokeConfirmationTitle(for: deny) == "Remove this refusal?")
         #expect(page.revokeConfirmationMessage(for: deny) ==
-                "Removing this refusal on Studio may allow this action. Other settings and rules will apply.")
+                "Removing this refusal on Studio may allow this action. The other settings and rules still apply.")
 
         await beta.enqueue(.permissionsListAll, try listEnvelope(version: "beta-fresh", modules: [betaPlexus]))
         try await beta.enqueue(.permissionsRevoke, vector: "served-revoke-pending")
@@ -643,14 +643,14 @@ struct PermissionsPageTests {
         let model = makeModel(client)
         await model.reload()
         #expect(model.modules?.last?.state == .unreadable(.unreachable))
-        #expect(model.unreadableModules.map(\.text) == ["Couldn't check Service Connections: not reachable"])
+        #expect(model.unreadableModules.map(\.text) == ["Couldn't reach Service Connections."])
 
         await client.enqueue(.permissionsListAll, try listEnvelope(version: "only-plexus", modules: [
             ["module": "plexus", "status": "unreachable"],
         ]))
         await model.reload()
         #expect(model.sections.isEmpty)
-        #expect(model.unreadableModules.map(\.text) == ["Couldn't check Service Connections: not reachable"])
+        #expect(model.unreadableModules.map(\.text) == ["Couldn't reach Service Connections."])
         #expect(model.emptyLine == nil, "a page that read no module in full said what it holds")
     }
 
@@ -696,7 +696,7 @@ struct PermissionsPageTests {
         try await client.enqueue(.permissionsListAll, vector: "list-all-unsupported")
         let model = makeModel(client)
         await model.reload()
-        #expect(model.unreadableModules.map(\.text) == ["Agent Foundational Toolkit doesn't list its permissions yet"])
+        #expect(model.unreadableModules.map(\.text) == ["Agent Foundational Toolkit doesn't list its permissions yet."])
     }
 
     /// `unchanged` keeps the list on screen, the held version is sent back,
@@ -788,11 +788,11 @@ struct PermissionsPageTests {
             (.envelope(try PermissionsCorpus.envelope("revoke-stopping")),
              "Revoked. Stopping work that was using it."),
             (.envelope(try PermissionsCorpus.envelope("revoke-refused-not-provider")),
-             "Couldn't revoke (that module no longer manages permissions)"),
+             "Couldn't revoke (that module no longer manages permissions)."),
             (.envelope(try PermissionsCorpus.envelope("served-revoke-provider-refused")),
-             "Couldn't revoke (the module refused the request)"),
+             "Couldn't revoke (the module refused the request)."),
             (.envelope(try PermissionsCorpus.envelope("revoke-refused-not-operator")),
-             "Couldn't revoke (this connection isn't allowed to change permissions)"),
+             "Couldn't revoke (this connection isn't allowed to change permissions)."),
             (.envelope(try PermissionsCorpus.envelope("served-revoke-catalog-unavailable")),
              "Couldn't reach the permissions service. Try again."),
             (.envelope(try PermissionsCorpus.envelope(result: ["outcome": "deferred"])),
@@ -859,15 +859,15 @@ struct PermissionsPageTests {
         await model.reload()
 
         let titles = model.sections.map(\.title)
-        #expect(titles == ["Flows", "Other holders", "Yours"])
+        #expect(titles == ["Automations", "Other holders", "Yours"])
         let flows = try #require(model.sections.first { $0.holder == .flows }?.grants)
         #expect(Set(flows.map(\.id)) == ["grt_06", "grt_07"])
         let flow = try #require(flows.first { $0.id == "grt_06" })
         #expect(flow.holderFlowID == "flow_web_index")
         #expect(flow.methods == ["GET"])
         #expect(flows.first { $0.id == "grt_07" }?.methods == nil)
-        #expect(model.holderPhrase(for: flow) == "The flow")
-        #expect(PermissionsViewModel.timing(for: flow, now: Date()).expiry == "while this flow version is installed")
+        #expect(model.holderPhrase(for: flow) == "The automation")
+        #expect(PermissionsViewModel.timing(for: flow, now: Date()).expiry == "while this automation version is installed")
         let other = try #require(model.sections.first { $0.holder == .other }?.grants.first)
         #expect(other.id == "grt_08")
         #expect(model.holderPhrase(for: other) == "Its holder")
@@ -1009,7 +1009,7 @@ struct PermissionsFleetTests {
                                              resolveAgentNames: { _ in [:] })
         await page.reload()
         #expect(!page.showsComputerNames)
-        #expect(page.unreadableModules == ["Couldn't check Service Connections: not reachable"])
+        #expect(page.unreadableModules == ["Couldn't reach Service Connections."])
         #expect(!page.sections.isEmpty)
         #expect(page.coverageLines == ["Checked: Browser and Computer Use."])
         let row = try #require(page.sections.first?.grants.first)
@@ -1284,11 +1284,11 @@ extension PermissionsFleetTests {
         await model.reload()
         try await ModuleNameRender.checkScreen("07-permissions-empty-and-unreadable", label: {
             $0 == "No standing permissions from Browser and Computer Use or Context and Memory Manager."
-        }, also: ["Couldn't check Service Connections: not reachable"]) {
+        }, also: ["Couldn't reach Service Connections."]) {
             PermissionsScreen(model: model, sceneState: .foregroundInactive)
         }
         try await ModuleNameRender.checkScreen("08-permissions-of-a-holder-without-any", label: { $0 == "No permissions." },
-                                               also: ["Couldn't check Service Connections: not reachable"]) {
+                                               also: ["Couldn't reach Service Connections."]) {
             PermissionsScreen(model: model, route: .holder(.operatorHeld), sceneState: .foregroundInactive)
         }
     }
@@ -1326,7 +1326,7 @@ struct PermissionsProjectHolderTests {
             .agent("agent-alf"), .project(root: "/Users/example/Other/app", computerID: "studio"),
             .project(root: root, computerID: "lab"), .project(root: root, computerID: "studio"), .flows,
         ])
-        #expect(model.sections.map(\.title) == ["Alf", "Everyone in app", "Everyone in Example App", "Everyone in Zebra", "Flows"])
+        #expect(model.sections.map(\.title) == ["Alf", "Everyone in app", "Everyone in Example App", "Everyone in Zebra", "Automations"])
         let zebra = try #require(model.sections.first { $0.title == "Everyone in Zebra" })
         #expect(zebra.grants.map(\.grant.id) == ["cargo", "git"])
     }
@@ -1407,8 +1407,8 @@ struct PermissionsProjectHolderTests {
             window.overrideUserInterfaceStyle = style
             try await showRoster()
             let capture = try UIKitComparison.capture(window)
-            let entries = capture.accessibility.filter { ["Alf", title, "Flows"].contains($0.label ?? "") }
-            #expect(entries.compactMap(\.label) == ["Alf", title, "Flows"])
+            let entries = capture.accessibility.filter { ["Alf", title, "Automations"].contains($0.label ?? "") }
+            #expect(entries.compactMap(\.label) == ["Alf", title, "Automations"])
             #expect(entries.first { $0.label == title }?.value == root)
             #expect(capture.accessibility.filter { $0.value == root || $0.label == root }.count == 1)
             #expect(UIKitComparison.truncations(in: window).allSatisfy { $0.text != root && $0.text != title })

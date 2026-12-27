@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import SignedKit
 import SubcFed
 import SubcFedTestSupport
 import SwiftUI
@@ -605,35 +606,37 @@ import UIKit
         }
     }
 
-    @Test(arguments: [false, true]) func forwardedSecretUseShowsHoldOnlyForTheVaultComputer(remoteVault: Bool) async throws {
-        let context = await vaultRefusalContext(remoteVault: remoteVault)
-        let record = try SecretUseV2Samples.record("single-phone-get.json")
-        context.store.apply(page: .init(records: [record], unreadable: []))
-        let model = context.store.secretUseModel(for: record)
-        model.chosenDuration = .hour
-        await model.allow(record, store: context.store, computer: "Asking computer", now: SecretSessionFixture.issuedAt)
-        #expect(model.stage == .choosing)
-        #expect(model.vaultHold?.text == (remoteVault ? Self.vaultHoldCopy : nil))
-        #expect(await context.asking.calls(.secretApprove).isEmpty)
-        #expect(await context.vault.calls(.secretApprove).count == 1)
-        #expect(await context.asking.calls(.consentAnswer).isEmpty)
-        #expect(await context.vault.calls(.consentAnswer).isEmpty)
+    @Test(arguments: [false, true]) func forwardedApprovalShowsHoldOnlyForTheVaultComputer(remoteVault: Bool) async throws {
+        let fixture = SecretSessionFixture()
+        let asking = SecretFakeVault(computerID: Self.phoneKey, memberID: SecretForwardedVectors.askingMemberID)
+        let vault = SecretFakeVault(computerID: Self.keyHex, memberID: SecretForwardedVectors.homeMemberID)
+        await vault.always(.secretPhoneKeysRegister, .errorFrame("fed_not_exposed"))
+        let paired = Self.pairedVaultComputers(remoteVault: remoteVault)
+        let askingSession = fixture.session(over: asking, pairedComputers: paired)
+        let session = fixture.session(over: vault, pairedComputers: paired)
+        let keys = ApprovalKeys(registry: .shared, client: { $0 == "vault" ? vault : asking }, clock: { _ in nil },
+                                now: { .init(steady: 0, real: 0) },
+                                vaults: .init(computer: { $0 == SecretForwardedVectors.homeMemberID ? "vault" : nil },
+                                              session: { $0 == "vault" ? session : askingSession }), hasPasscode: { true })
+        let wire: [String: Any] = ["computer": "asking", "vault": ["vault": SecretForwardedVectors.homeMemberID],
+                                   "cardChecksToo": false, "namesThePairing": true]
+        let about = try JSONDecoder().decode(ApprovalMachine.SignsFor.self, from: JSONSerialization.data(withJSONObject: wire))
+        var result: ApprovalMachine.SigningHere?
+        let task = Task { await keys.follow(about, couldTakeATap: false) { result = $0.here } }
+        defer { task.cancel() }
+        try #require(await WatchTestSupport.eventually { result != nil })
+        switch (remoteVault, result) {
+        case (true, .not(.vaultWantsAWord(let phone))?): #expect(phone == SecretSessionFixture.phoneFingerprint)
+        case (false, .not(.vaultRefusesThisPhone)?): break
+        default: Issue.record("Wrong signing state: \(String(describing: result))")
+        }
+        #expect(await vault.calls(.secretPhoneKeysRegister).count == 1)
+        #expect(await asking.calls(.secretPhoneKeysRegister).isEmpty)
+        #expect(await asking.calls(.secretApprove).isEmpty)
+        #expect(await vault.calls(.secretApprove).isEmpty)
+        #expect(await asking.calls(.consentAnswer).isEmpty)
+        #expect(await vault.calls(.consentAnswer).isEmpty)
     }
-
-    @Test(arguments: [false, true]) func forwardedFlowShowsHoldOnlyForTheVaultComputer(remoteVault: Bool) async throws {
-        let context = await vaultRefusalContext(remoteVault: remoteVault)
-        let record = try FlowSecretsV2Samples.phoneRecord()
-        context.store.apply(page: .init(records: [record], unreadable: []))
-        let model = context.store.flowSecretsModel(for: record)
-        await model.allow(record, store: context.store, computer: "Asking computer", now: SecretSessionFixture.issuedAt)
-        #expect(model.stage == .choosing)
-        #expect(model.vaultHold?.text == (remoteVault ? Self.vaultHoldCopy : nil))
-        #expect(await context.asking.calls(.secretApprove).isEmpty)
-        #expect(await context.vault.calls(.secretApprove).count == 1)
-        #expect(await context.asking.calls(.consentAnswer).isEmpty)
-        #expect(await context.vault.calls(.consentAnswer).isEmpty)
-    }
-
     @Test(arguments: [false, true]) func refusedDepositShowsHoldWithoutResending(remoteVault: Bool) async throws {
         let fixture = SecretSessionFixture()
         let vault = SecretFakeVault(computerID: Self.keyHex)
@@ -651,18 +654,6 @@ import UIKit
         #expect(model.vaultHold?.text == (remoteVault ? Self.vaultHoldCopy : nil))
         #expect(line.text.contains("Confirm this phone") == remoteVault)
         #expect(await vault.calls(.secretDeposit).count == 1)
-    }
-
-    private func vaultRefusalContext(remoteVault: Bool) async -> (asking: SecretFakeVault, vault: SecretFakeVault, store: ElicitationStore) {
-        let fixture = SecretSessionFixture()
-        let asking = SecretFakeVault(computerID: Self.phoneKey, memberID: SecretForwardedVectors.askingMemberID)
-        let vault = SecretFakeVault(computerID: Self.keyHex, memberID: SecretForwardedVectors.homeMemberID)
-        await vault.always(.secretApprove, .errorFrame("fed_not_exposed"))
-        let paired = Self.pairedVaultComputers(remoteVault: remoteVault)
-        let store = ElicitationStore(clients: [asking, vault], now: { SecretSessionFixture.issuedAt }, makeSecretSession: { client in
-            fixture.session(over: client as? SecretFakeVault, pairedComputers: paired)
-        })
-        return (asking, vault, store)
     }
 
     private static func pairedVaultComputers(remoteVault: Bool) -> [PairedComputer] {

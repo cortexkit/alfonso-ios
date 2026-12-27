@@ -803,7 +803,7 @@ struct AskSendProgressTests {
             // The fixture computer offers parking, so Dismiss is a row of the
             // action card, whose height stays the same when armed: the
             // confirmation replaces the line under it.
-            case .dismiss: "Dismiss this ask, Tap again to dismiss without answering"
+            case .dismiss: "Dismiss this ask. Tap again to dismiss it without answering."
             case .typed, .form: "Tap again to send"
             }
         }

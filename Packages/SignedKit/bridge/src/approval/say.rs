@@ -83,15 +83,17 @@ structs! {
     Paragraph { parts }
     Programs { project, marked_project, programs, marked_programs, worktrees, are }
     Worktrees { folders, marked_folders, is_ticked }
-    Signed { facts, only_no, says_itself, changes, things, lengths, length, yes, no_yes, vault }
+    Signed { facts, only_no, says_itself, changes, no_does, things, lengths, length, yes, no_yes, vault }
     SaysItself { title, explanation, changes, warnings, comparison, capabilities, preview, source, dry_run, facts }
-    Switch { id, is_on, stays_off, left_out }
+    Switch { id, is_on, stays_off, left_out, can_change }
     Yes { choice, things, is_armed }
     VaultPlace { id, name }
-    ChangeRow { change, loosens, words }
+    ChangeRow { change, loosens, words, changed_by }
+    ChangedBy { authors, others }
+    Author { who, by_command, wrote }
     ChangeWords { module, title, from, to }
     LeftOut { request, code }
-    SignsFor { computer, vault, card_checks_too }
+    SignsFor { computer, vault, card_checks_too, names_the_pairing }
     SignWords { facts, who, place, vault, choice }
     Call { computer, service, operation, params }
 }
@@ -114,6 +116,7 @@ impl Say for Section {
 }
 
 words! {
+    NoDoes { PutsBack => "puts_back", LeavesTheFile => "leaves_the_file", NotKnown => "not_known", }
     AtVault { Asking => "asking", Unsure => "unsure", Telling => "telling", NotHeard => "not_heard", MayBeAllowed => "may_be_allowed", }
     Without { OnlyInforms => "only_informs", Elsewhere => "elsewhere", }
     Gone { NotThere => "not_there", FonsoDecides => "fonso_decides", }

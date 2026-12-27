@@ -50,19 +50,19 @@
       }
     },
     "command_joins": {
-      "comment": "Title of a note before the person starts a summary. Magic Context is a product’s name. It keeps a chat’s memory by summarizing older messages.",
+      "comment": "Title of a note before the person starts a summary. Context and Memory Manager is a part of CortexKit. It keeps a chat’s memory by summarizing older messages.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context is already summarizing this chat"
+            "value": "Context and Memory Manager is already summarizing this chat"
           }
         }
       }
     },
     "command_joins_text": {
-      "comment": "Below “Magic Context is already summarizing this chat”. A run is one pass of summarizing.",
+      "comment": "Below “Context and Memory Manager is already summarizing this chat”. A run is one pass of summarizing.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -98,13 +98,13 @@
       }
     },
     "command_run_again": {
-      "comment": "Below “A summary run failed”. Magic Context is a product’s name. time: such as 14:05.",
+      "comment": "Below “A summary run failed”. Context and Memory Manager is a part of CortexKit. time: such as 14:05.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context tries again at %(time)@."
+            "value": "Context and Memory Manager tries again at %(time)@."
           }
         }
       }
@@ -203,7 +203,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Summarizing %(count)lld messages"
+                  "value": "Summarizing %(count)lld message"
                 }
               },
               "other": {
@@ -230,13 +230,13 @@
       }
     },
     "command_summary_guidance": {
-      "comment": "On the sheet that shows a chat being summarized. Magic Context is a product’s name. A model run is one use of an AI model.",
+      "comment": "On the sheet that shows a chat being summarized. Context and Memory Manager is a part of CortexKit. A model run is one use of an AI model.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context writes the summaries over several model runs, a few minutes in all."
+            "value": "Context and Memory Manager writes the summaries over several model runs, a few minutes in all."
           }
         }
       }
@@ -278,7 +278,7 @@
       }
     },
     "command_summary_run": {
-      "comment": "On the sheet that shows a chat being summarized: which pass this is, then the sentence that explains it. number: such as 2. guidance: “Magic Context writes the summaries over several model runs, a few minutes in all.” “Run” is a noun.",
+      "comment": "On the sheet that shows a chat being summarized: which pass this is, then the sentence that explains it. number: such as 2. guidance: “Context and Memory Manager writes the summaries over several model runs, a few minutes in all.” “Run” is a noun.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -302,7 +302,7 @@
       }
     },
     "context_built": {
-      "comment": "Ends a sentence. sentence: one of the sentences that begin with “Magic Context built the history”, without its full stop.",
+      "comment": "Ends a sentence. sentence: one of the sentences that begin with “Context and Memory Manager built the history”, without its full stop.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -314,31 +314,31 @@
       }
     },
     "context_built_cache": {
-      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. The prompt cache is the part of a request that the provider keeps.",
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Context and Memory Manager is a part of CortexKit. “History” means the messages so far. The prompt cache is the part of a request that the provider keeps.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context built the history because the prompt cache was lost"
+            "value": "Context and Memory Manager built the history because the prompt cache was lost"
           }
         }
       }
     },
     "context_built_changed": {
-      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. Something in the earlier messages was changed.",
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Context and Memory Manager is a part of CortexKit. “History” means the messages so far. Something in the earlier messages was changed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context built the history because the conversation history changed"
+            "value": "Context and Memory Manager built the history because the conversation history changed"
           }
         }
       }
     },
     "context_built_emergency": {
-      "comment": "Ends a sentence and adds that it was done in a hurry, because the next request wouldn’t have fitted otherwise. sentence: one of the sentences that begin with “Magic Context built the history”, without its full stop.",
+      "comment": "Ends a sentence and adds that it was done in a hurry, because the next request wouldn’t have fitted otherwise. sentence: one of the sentences that begin with “Context and Memory Manager built the history”, without its full stop.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -350,61 +350,61 @@
       }
     },
     "context_built_flush": {
-      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. A flush is a command that applies all waiting changes at once.",
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Context and Memory Manager is a part of CortexKit. “History” means the messages so far. A flush is a command that applies all waiting changes at once.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context built the history because a flush was requested"
+            "value": "Context and Memory Manager built the history because a flush was requested"
           }
         }
       }
     },
     "context_built_full": {
-      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. The context is what the AI model can read in one go.",
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Context and Memory Manager is a part of CortexKit. “History” means the messages so far. The context is what the AI model can read in one go.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context built the history because the context was full"
+            "value": "Context and Memory Manager built the history because the context was full"
           }
         }
       }
     },
     "context_built_other": {
-      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. The computer named a reason that this app doesn’t know.",
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Context and Memory Manager is a part of CortexKit. “History” means the messages so far. The computer named a reason that this app doesn’t know.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context built the history for another reason"
+            "value": "Context and Memory Manager built the history for another reason"
           }
         }
       }
     },
     "context_built_own": {
-      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. “Its” means Magic Context’s own changes, such as new summaries.",
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Context and Memory Manager is a part of CortexKit. “History” means the messages so far. “Its” means Context and Memory Manager’s own changes, such as new summaries.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context built the history to apply its changes"
+            "value": "Context and Memory Manager built the history to apply its changes"
           }
         }
       }
     },
     "context_built_refresh": {
-      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. “It” is the history.",
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Context and Memory Manager is a part of CortexKit. “History” means the messages so far. “It” is the history.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context built the history to refresh it"
+            "value": "Context and Memory Manager built the history to refresh it"
           }
         }
       }
@@ -492,13 +492,13 @@
       }
     },
     "context_cannot": {
-      "comment": "On the context card, instead of its parts. Magic Context is a product’s name. “Break down” means to show which part takes how much; “here” means on this computer.",
+      "comment": "On the context card, instead of its parts. Context and Memory Manager is a part of CortexKit. “Break down” means to show which part takes how much; “here” means on this computer.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context can't break this chat's context down here."
+            "value": "Context and Memory Manager can't break this chat's context down here."
           }
         }
       }
@@ -692,13 +692,13 @@
       }
     },
     "context_estimates": {
-      "comment": "Part of the small line under the figures of the context, between middle dots. The sign ≈ stands before numbers that are estimated. Magic Context is a product’s name.",
+      "comment": "Part of the small line under the figures of the context, between middle dots. The sign ≈ stands before numbers that are estimated. Context and Memory Manager is a part of CortexKit.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "≈ marks Magic Context's estimates"
+            "value": "≈ marks Context and Memory Manager's estimates"
           }
         }
       }
@@ -848,13 +848,13 @@
       }
     },
     "context_not_managed": {
-      "comment": "On the context card, instead of its figures. Magic Context is a product’s name. It keeps the memory of a chat.",
+      "comment": "On the context card, instead of its figures. Context and Memory Manager is a part of CortexKit. It keeps the memory of a chat.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context doesn't manage this chat."
+            "value": "Context and Memory Manager doesn't manage this chat."
           }
         }
       }
@@ -980,13 +980,13 @@
       }
     },
     "context_provider_alone": {
-      "comment": "Below the number of tokens in the last prompt. Magic Context is a product’s name. It would know the parts; the provider of the AI model tells only the total.",
+      "comment": "Below the number of tokens in the last prompt. Context and Memory Manager is a part of CortexKit. It would know the parts; the provider of the AI model tells only the total.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context doesn't manage this chat, so this is the provider's total alone."
+            "value": "Context and Memory Manager doesn't manage this chat, so this is the provider's total alone."
           }
         }
       }
@@ -1626,13 +1626,13 @@
       }
     },
     "context_why_rebuilt": {
-      "comment": "Under a step that lost its cache: why. A step is one call to the AI model. Magic Context is a product’s name. “History” means the messages so far.",
+      "comment": "Under a step that lost its cache: why. A step is one call to the AI model. Context and Memory Manager is a part of CortexKit. “History” means the messages so far.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context rebuilt the history."
+            "value": "Context and Memory Manager rebuilt the history."
           }
         }
       }
@@ -1680,7 +1680,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "a lower limit learned from a refused request"
+            "value": "a smaller size learned from a refused request"
           }
         }
       }
@@ -1698,13 +1698,13 @@
       }
     },
     "context_with_next_message": {
-      "comment": "On the context card of a chat that has just begun. Magic Context is a product’s name. It starts to keep the chat’s memory once the person writes again.",
+      "comment": "On the context card of a chat that has just begun. Context and Memory Manager is a part of CortexKit. It starts to keep the chat’s memory once the person writes again.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context takes over with your next message."
+            "value": "Context and Memory Manager takes over with your next message."
           }
         }
       }
@@ -2010,13 +2010,13 @@
       }
     },
     "setup_workspace_memory_text": {
-      "comment": "Below “Workspace memory”; “it” is that memory. Magic Context is a product’s name. workspace: the workspace’s name, such as Research.",
+      "comment": "Below “Workspace memory”; “it” is that memory. Context and Memory Manager is a part of CortexKit. workspace: the workspace’s name, such as Research.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context keeps it for the %(workspace)@ workspace"
+            "value": "Context and Memory Manager keeps it for the %(workspace)@ workspace"
           }
         }
       }

@@ -19,9 +19,9 @@ protocol ApprovalHands: Sendable {
 
     /// `at` is the steady moment at which the device has said it.
     func check(saying words: ApprovalWords.Prompt) async -> (checked: ApprovalMachine.Checked, at: Int64)
-    /// Signs with the approval key, for which the device asks whether it's the person. `computer` is the one that has the request, and `at` the
-    /// steady moment at which the signature was there.
-    func sign(_ bytes: Data, saying words: ApprovalWords.Prompt, on computer: String) async -> (end: ApprovalMachine.SignEnd, at: Int64)
+    /// Signs with the key that counts there, for which the device asks whether it's the person. `at` is the steady moment at which the
+    /// signature was there.
+    func sign(_ bytes: Data, saying words: ApprovalWords.Prompt, for about: ApprovalMachine.SignsFor) async -> (end: ApprovalMachine.SignEnd, at: Int64)
     /// Signs with the second key, which asks nobody.
     func signByTap(_ bytes: Data, with key: Data) async -> ApprovalMachine.SignEnd
     /// Writes the second key's introduction down and brings it to the request's computer. False if it couldn't.
@@ -29,10 +29,23 @@ protocol ApprovalHands: Sendable {
     /// Whether this phone may sign there, now and after every change, until the calling task ends. `couldTakeATap` says that a second key
     /// would be of use for this request, so it's worth making one.
     func signing(for about: ApprovalMachine.SignsFor, couldTakeATap: Bool) -> AsyncStream<ApprovalMachine.Signing>
+    /// Hands over a signed yes that goes to a vault first. `handed` says once whether it's on its way.
+    func bringToAVault(_ yes: SignedYes, handed: @escaping @Sendable (ApprovalMachine.Handed) -> Void)
     /// Seals what stands in the page's field, or gives nil. The text itself never gets to the rules.
     func seal(to publicKey: Data, info: Data, maxBytes: Int) async -> ApprovalMachine.Sealed?
 
     /// For the app's own record. Neither holds a word of a request.
     func note(_ failure: ApprovalMachine.Failure)
     func note(_ note: ApprovalMachine.Note)
+}
+
+/// A yes that was just signed and goes to a vault before its request hears of it. Both texts go out as they are.
+struct SignedYes: Sendable {
+    let card: SignedAnswers.Card
+    /// The vault's id. Nil if it's the one of the request's computer.
+    let vault: String?
+    let call: VaultCalls.Call
+    let params: String, requests: [String], allOrNothing: Bool, answer: String
+    /// The steady moment whose time was signed, and the end of the requests by this phone's time of day.
+    let tapped: Int64, until: Int64
 }

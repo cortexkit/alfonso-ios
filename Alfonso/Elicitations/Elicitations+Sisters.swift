@@ -2,39 +2,9 @@
 import Foundation
 
 nonisolated extension LocalizedStringResource.Elicitations {
-    static func accessItsName(computer: String?, name: String) -> LocalizedStringResource {
-        guard let computer else { return accessItsNameUnnamed(name: name) }
-        return accessItsName(computer: computer, name: name)
-    }
-
-    static func appliesCore(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return appliesCoreTheComputer }
-        return appliesCore(computer: computer)
-    }
-
-    static func approvalHeld(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return approvalHeldTheComputer }
-        return approvalHeld(computer: computer)
-    }
-
-    static func askedFrom(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return askedFromAnotherComputer }
-        return askedFrom(computer: computer)
-    }
-
     static func bellApprovalFrom(computer: String?) -> LocalizedStringResource {
         guard let computer else { return bellApprovalFromTheComputer }
         return bellApprovalFrom(computer: computer)
-    }
-
-    static func effectCore(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return effectCoreTheComputer }
-        return effectCore(computer: computer)
-    }
-
-    static func effectWaitsCore(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return effectWaitsCoreTheComputer }
-        return effectWaitsCore(computer: computer)
     }
 
     static func flowInstall(flow: String?) -> LocalizedStringResource {
@@ -42,19 +12,9 @@ nonisolated extension LocalizedStringResource.Elicitations {
         return flowInstall(flow: flow)
     }
 
-    static func hereNotAccepted(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return hereNotAcceptedTheComputer }
-        return hereNotAccepted(computer: computer)
-    }
-
     static func keyUnknown(computer: String?) -> LocalizedStringResource {
         guard let computer else { return keyUnknownTheComputer }
         return keyUnknown(computer: computer)
-    }
-
-    static func localUseComputer(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return localUseComputerTheComputer }
-        return localUseComputer(computer: computer)
     }
 
     static func mediaBellCost(cost: String, name: String?, output: String) -> LocalizedStringResource {
@@ -67,34 +27,9 @@ nonisolated extension LocalizedStringResource.Elicitations {
         return mediaBellEstimate(estimate: estimate, reserve: reserve, name: name, output: output)
     }
 
-    static func memberAdded(name: String, value: String?) -> LocalizedStringResource {
-        guard let value else { return memberAddedHidden(name: name) }
-        return memberAdded(name: name, value: value)
-    }
-
-    static func memberRemoved(name: String, value: String?) -> LocalizedStringResource {
-        guard let value else { return memberRemovedHidden(name: name) }
-        return memberRemoved(name: name, value: value)
-    }
-
     static func noTooOld(computer: String?) -> LocalizedStringResource {
         guard let computer else { return noTooOldTheComputer }
         return noTooOld(computer: computer)
-    }
-
-    static func notAllowed(why: String?) -> LocalizedStringResource {
-        guard let why else { return notAllowedNoReason }
-        return notAllowed(why: why)
-    }
-
-    static func notReachedNothingSent(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return notReachedNothingSentTheComputer }
-        return notReachedNothingSent(computer: computer)
-    }
-
-    static func openSecretsOn(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return openSecretsOnUnnamed }
-        return openSecretsOn(computer: computer)
     }
 
     static func recoveryExpired(computer: String?) -> LocalizedStringResource {
@@ -130,21 +65,6 @@ nonisolated extension LocalizedStringResource.Elicitations {
     static func recoverySealing(computer: String?) -> LocalizedStringResource {
         guard let computer else { return recoverySealingTheComputer }
         return recoverySealing(computer: computer)
-    }
-
-    static func replacesUnreadable(part: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return replacesUnreadableTheComputer(part: part) }
-        return replacesUnreadable(part: part, computer: computer)
-    }
-
-    static func replacesUnreadableOwn(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return replacesUnreadableOwnTheComputer }
-        return replacesUnreadableOwn(computer: computer)
-    }
-
-    static func settingsNotSetUp(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return settingsNotSetUpTheComputer }
-        return settingsNotSetUp(computer: computer)
     }
 
     static func settingsOn(computer: String?) -> LocalizedStringResource {

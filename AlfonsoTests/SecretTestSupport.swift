@@ -363,11 +363,6 @@ struct SecretSessionFixture {
     let vault = SecretFakeVault()
     let keychain = InMemorySecretKeychain()
     let maker = SoftwareApprovalKeyMaker()
-    /// A folder of its own for the journal of lost approvals. Every session
-    /// opens a new journal over it, as the app does after a relaunch.
-    let journalFolder = FileManager.default.temporaryDirectory
-        .appendingPathComponent("secret-journal-\(UUID().uuidString)", isDirectory: true)
-    var journal: SecretApprovalJournal { SecretApprovalJournal(folder: journalFolder) }
     /// The phone fingerprint the vault's vectors sign with.
     static let phoneFingerprint = "11111111111111111111111111111111"
     /// The moment the vectors' envelopes were issued.
@@ -383,7 +378,7 @@ struct SecretSessionFixture {
     ) -> SecretVaultSession {
         let ids = IDQueue(depositIDs)
         return SecretVaultSession(
-            client: client ?? vault, keyStore: keyStore, deviceFingerprint: { fingerprint }, journal: journal,
+            client: client ?? vault, keyStore: keyStore, deviceFingerprint: { fingerprint },
             clock: { SecretSessionFixture.issuedAt }, mintID: { ids.next() }, pairedComputers: { pairedComputers })
     }
 }
@@ -450,49 +445,6 @@ enum SignedApprovalSample: String, CaseIterable {
         return String(decoding: data, as: UTF8.self)
     }
 
-    @MainActor
-    func allow(_ record: ElicitationRecord, in store: ElicitationStore) async {
-        switch self {
-        case .secretUse:
-            let model = store.secretUseModel(for: record)
-            model.chosenDuration = .hour
-            await model.allow(record, store: store, computer: "Studio", now: SecretSessionFixture.issuedAt)
-        case .flowSecrets:
-            await store.flowSecretsModel(for: record)
-                .allow(record, store: store, computer: "Studio", now: SecretSessionFixture.issuedAt)
-        }
-    }
-
-    @MainActor
-    func unconfirmed(_ record: ElicitationRecord, in store: ElicitationStore) -> SecretUnconfirmedApproval? {
-        switch self {
-        case .secretUse: store.secretUseModel(for: record).unconfirmed
-        case .flowSecrets: store.flowSecretsModel(for: record).unconfirmed
-        }
-    }
-
-    @MainActor
-    func heldEnvelope(_ record: ElicitationRecord, in store: ElicitationStore) -> Data? {
-        switch self {
-        case .secretUse: store.secretUseModel(for: record).heldEnvelope
-        case .flowSecrets: store.flowSecretsModel(for: record).heldEnvelope
-        }
-    }
-}
-
-extension SecretSessionFixture {
-    @MainActor
-    func expectSignedAllowRefused(_ record: ElicitationRecord, in store: ElicitationStore) async {
-        // Recovery can submit a saved signed approval without a new Allow tap.
-        let settled = await store.answerSecretUse(record, envelope: Data())
-        #expect(!settled)
-        #expect(store.canAnswer(record))
-        #expect(store.pending.contains(record))
-        #expect(maker.signatures == 0)
-        let calls = await vault.calls
-        #expect(calls.filter { $0.method.hasPrefix("secret.") }.count == 0)
-        #expect(calls.filter { $0.method == FedOperation.consentAnswer.rawValue }.count == 0)
-    }
 }
 
 extension SecretVaultMembers {
@@ -523,7 +475,6 @@ enum SecretGolden {
     static let registerRequest = #"{"deposit_pub":"5dfedd3b6bd47f6fa28ee15d969d5bb0ea53774d488bdaf9df1c6e0124b3ef22","approval_pub":"046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5"}"#
     static let depositAPIKeyRequest = #"{"deposit_id":"01ARZ3NDEKTSV4RRFFQ69G5FAV","member_id":"fed-computer:22222222222222222222222222222222","name":"key","kind":"agent_api_key","host":"x.test","path_prefix":"/repos/a","location":"header:X-Api-Key","enc_b64url":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","ciphertext_b64url":"AA"}"#
     static let depositLoginRequest = #"{"deposit_id":"01ARZ3NDEKTSV4RRFFQ69G5FAW","member_id":"fed-computer:22222222222222222222222222222222","name":"login","kind":"site_login","origin":"https://x.test","enc_b64url":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","ciphertext_b64url":"AA"}"#
-    static let approveRequest = #"{"envelope_b64url":"eyJkZWNpc2lvbiI6ImFsbG93IiwiZGV2aWNlX2ZpbmdlcnByaW50IjoiMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEiLCJkdXJhdGlvbiI6ImhvdXIiLCJncmFudF9leHBpcmVzX2F0X21zIjoxNzAwMDAzNjAwMDAwLCJpc3N1ZWRfYXRfbXMiOjE3MDAwMDAwMDAwMDAsIml0ZW1zIjpbeyJyZXF1ZXN0X2lkIjoiMDFIRjdZQVQwMDAwMDAwMDAwMDAwMDAwMDEiLCJzdGF0ZW1lbnRfc2hhMjU2IjoiZGUzMTc0ZmViMTRjZjJlMjllYzczMDgwZGY3ODVlZTYxNTc0OWQ2MzhjYzgxYmVkOWFhZTQ4MDc5ZDBjYjgxYiJ9XSwidiI6ImNrLXNlY3JldC11c2UtZW52ZWxvcGUvdjEifQ","signature_b64url":"MEUCIQDKRJk3gvG7EYBPT0xIKvcZn5bmJpnOEmY3t5fkhlkPtAIgBxhQIWr_XOuoTrazb1NrM-ZJ4FLMQhENmjQPQyuSlZw","card_ref":"card-1"}"#
     static let deleteSignedRequest = #"{"envelope_b64url":"eyJkZWNpc2lvbiI6ImRlbGV0ZSIsImRldmljZV9maW5nZXJwcmludCI6IjExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiZHVyYXRpb24iOiJub25lIiwiZ3JhbnRfZXhwaXJlc19hdF9tcyI6MTcwMDAwMDYwMDAwMCwiaXNzdWVkX2F0X21zIjoxNzAwMDAwMDAwMDAwLCJpdGVtcyI6W3sicmVxdWVzdF9pZCI6IjAxSEY3WUFUMDAwMDAwMDAwMDAwMDAwMDAxIiwic3RhdGVtZW50X3NoYTI1NiI6ImRmNjVhZDhjZDYzYjVlYmVlODBkNTg3ZDMwNWM4ZTE5NjExMjFhMzY3MWYxZDY2NTg0MjQyNTJhZTdiZmE1ZjIifV0sInYiOiJjay1zZWNyZXQtdXNlLWVudmVsb3BlL3YxIn0","signature_b64url":"MEUCIDo_hfKhCP8-j278u87PM-UKFEFb_AoGvVbbrjXugL8YAiEA6rbPE4zDISfvxqLF96TioYQoQ__NMZZ3mLqxLZdJyoU"}"#
     static let deleteStatementResult = #"{"status":"approval_required","request_id":"01HF7YAT000000000000000001","statement_b64url":"eyJtZW1iZXJfaWQiOiJmZWQtY29tcHV0ZXI6MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJyZXF1ZXN0X2V4cGlyZXNfYXRfbXMiOjE3MDAwMDA2MDAwMDAsInJlcXVlc3RfaWQiOiIwMUhGN1lBVDAwMDAwMDAwMDAwMDAwMDAwMSIsInNlY3JldCI6eyJpbmNhcm5hdGlvbiI6IjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTQ5Iiwia2luZCI6ImFnZW50X2FwaV9rZXkiLCJuYW1lIjoia2V5In0sInYiOiJjay1zZWNyZXQtZGVsZXRlLXN0YXRlbWVudC92MSJ9","expires_at_ms":1700000600000}"#
     static let listResult = #"{"secrets":[{"name":"key","kind":"agent_api_key","incarnation":"0123456789abcdef0123456789abcdef","state":"active","host":"x.test","path_prefix":"/repos/a","location":"header:X-Api-Key","grants":[{"grant_id":"01HF7YB0000000000000000001","scope":{"owner":"reserved:prefrontal","kind":"head","ref":"H"},"coverage":"scope","duration":"permanent","last_use_ms":1700000001000}]},{"name":"login","kind":"site_login","incarnation":"fedcba9876543210fedcba9876543210","state":"active","origin":"https://x.test","grants":[{"grant_id":"01HF7YB0000000000000000002","scope":{"owner":"reserved:prefrontal","kind":"worker","ref":"W"},"coverage":"scope","duration":"hour","expires_at_ms":1700003600000,"last_use_ms":1700000002000}]}]}"#

@@ -26,7 +26,7 @@
       }
     },
     "flow_stops": {
-      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. What ends it, such as “After the first match”. A verb, “it stops”.",
+      "comment": "Label before a fact about an automation. An automation is an automation that works for a Fonso. What ends it, such as “After the first match”. A verb, “it stops”.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -38,7 +38,7 @@
       }
     },
     "makeup_a_fonso": {
-      "comment": "Stands in place of a Fonso’s name that isn’t known, inside a sentence about a flow, such as “Paused by a Fonso”. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso.",
+      "comment": "Stands in place of a Fonso’s name that isn’t known, inside a sentence about an automation, such as “Paused by a Fonso”. A Fonso is one of the person’s AI partners. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -122,7 +122,7 @@
       }
     },
     "makeup_active": {
-      "comment": "Beside a flow or a group of flows: how many of them work right now. A flow is an automation that works for a Fonso.",
+      "comment": "Beside an automation or a group of automations: how many of them work right now. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -146,7 +146,7 @@
       }
     },
     "makeup_active_for": {
-      "comment": "Heading above the flows that work for a Fonso right now. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso. Shown in capitals. name: the Fonso’s name.",
+      "comment": "Heading above the automations that work for a Fonso right now. A Fonso is one of the person’s AI partners. An automation is an automation that works for a Fonso. Shown in capitals. name: the Fonso’s name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -158,7 +158,7 @@
       }
     },
     "makeup_active_for__the_fonso": {
-      "comment": "Heading above the flows that work for a Fonso right now. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso. Shown in capitals. Use this form for a Fonso whose name isn’t known.",
+      "comment": "Heading above the automations that work for a Fonso right now. A Fonso is one of the person’s AI partners. An automation is an automation that works for a Fonso. Shown in capitals. Use this form for a Fonso whose name isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -191,7 +191,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Turn on or update at most %(count)lld abilities in one save."
+                  "value": "Turn on or update at most %(count)lld ability in one save."
                 }
               },
               "other": {
@@ -206,7 +206,7 @@
       }
     },
     "makeup_automatic": {
-      "comment": "Name of a group of flows that start by themselves. A flow is an automation that works for a Fonso.",
+      "comment": "Name of a group of automations that start by themselves. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -218,7 +218,7 @@
       }
     },
     "makeup_automatic_hint": {
-      "comment": "Below “Automatic”, the name of a group of flows; “these” are the flows. CortexKit is a product’s name. A flow is an automation that works for a Fonso. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
+      "comment": "Below “Automatic”, the name of a group of automations; “these” are the automations. CortexKit is a product’s name. An automation is an automation that works for a Fonso. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -230,7 +230,7 @@
       }
     },
     "makeup_automatic_hint__the_fonso": {
-      "comment": "Below “Automatic”, the name of a group of flows; “these” are the flows. CortexKit is a product’s name. A flow is an automation that works for a Fonso. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
+      "comment": "Below “Automatic”, the name of a group of automations; “these” are the automations. CortexKit is a product’s name. An automation is an automation that works for a Fonso. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -242,7 +242,7 @@
       }
     },
     "makeup_available_to": {
-      "comment": "Heading above the flows that a Fonso could use. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso. Shown in capitals. name: the Fonso’s name.",
+      "comment": "Heading above the automations that a Fonso could use. A Fonso is one of the person’s AI partners. An automation is an automation that works for a Fonso. Shown in capitals. name: the Fonso’s name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -254,7 +254,7 @@
       }
     },
     "makeup_available_to__the_fonso": {
-      "comment": "Heading above the flows that a Fonso could use. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso. Shown in capitals. Use this form for a Fonso whose name isn’t known.",
+      "comment": "Heading above the automations that a Fonso could use. A Fonso is one of the person’s AI partners. An automation is an automation that works for a Fonso. Shown in capitals. Use this form for a Fonso whose name isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -278,7 +278,7 @@
       }
     },
     "makeup_box_off": {
-      "comment": "VoiceOver’s state of the check box beside a tool, a flow or a plugin: it is off.",
+      "comment": "VoiceOver’s state of the check box beside a tool, an automation or a plugin: it is off.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -290,7 +290,7 @@
       }
     },
     "makeup_box_on": {
-      "comment": "VoiceOver’s state of the check box beside a tool, a flow or a plugin: it is on.",
+      "comment": "VoiceOver’s state of the check box beside a tool, an automation or a plugin: it is on.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -338,13 +338,13 @@
       }
     },
     "makeup_built_in_memory_text": {
-      "comment": "Below “Built-in memory”. Magic Context is a product’s name. A memory pack says which kinds of memories a project keeps.",
+      "comment": "Below “Built-in memory”. Context and Memory Manager is a part of CortexKit. A memory pack says which kinds of memories a project keeps.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context uses the built-in memory pack for software projects."
+            "value": "Context and Memory Manager uses the built-in memory pack for software projects."
           }
         }
       }
@@ -386,7 +386,7 @@
       }
     },
     "makeup_capabilities": {
-      "comment": "First in a list with commas, such as “12 capabilities, 3 flows, 5 skills”: what a Fonso is made of. A Fonso is one of the person’s AI partners. A capability is a group of tools.",
+      "comment": "First in a list with commas, such as “12 capabilities, 3 automations, 5 skills”: what a Fonso is made of. A Fonso is one of the person’s AI partners. A capability is a group of tools.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -410,7 +410,7 @@
       }
     },
     "makeup_changed": {
-      "comment": "After “Save”: something else has changed the Fonso in the meantime. “It” is the Fonso. The page says what a Fonso is made of: its tools, flows, skills, plugins and abilities. A Fonso is one of the person’s AI partners.",
+      "comment": "After “Save”: something else has changed the Fonso in the meantime. “It” is the Fonso. The page says what a Fonso is made of: its tools, automations, skills, plugins and abilities. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -566,25 +566,25 @@
       }
     },
     "makeup_custom_flow_by": {
-      "comment": "Below the name of a flow: where it comes from. A flow is an automation that works for a Fonso. It isn’t from the Catalog. name: the Fonso who made it. A Fonso is one of the person’s AI partners.",
+      "comment": "Below the name of an automation: where it comes from. An automation is an automation that works for a Fonso. It isn’t from the Catalog. name: the Fonso who made it. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Custom flow by %(name)@"
+            "value": "Custom automation by %(name)@"
           }
         }
       }
     },
     "makeup_custom_flow_by_you": {
-      "comment": "Below the name of a flow: where it comes from. A flow is an automation that works for a Fonso. The person made it; it isn’t from the Catalog.",
+      "comment": "Below the name of an automation: where it comes from. An automation is an automation that works for a Fonso. The person made it; it isn’t from the Catalog.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Custom flow by you"
+            "value": "Custom automation by you"
           }
         }
       }
@@ -710,7 +710,7 @@
       }
     },
     "makeup_flow_count": {
-      "comment": "In a list with commas, such as “12 capabilities, 3 flows, 5 skills”: what a Fonso is made of. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso.",
+      "comment": "In a list with commas, such as “12 capabilities, 3 automations, 5 skills”: what a Fonso is made of. A Fonso is one of the person’s AI partners. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -719,13 +719,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(count)lld flow"
+                  "value": "%(count)lld automation"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(count)lld flows"
+                  "value": "%(count)lld automations"
                 }
               }
             }
@@ -734,19 +734,19 @@
       }
     },
     "makeup_flow_details": {
-      "comment": "Link that opens the page about one flow. A flow is an automation that works for a Fonso.",
+      "comment": "Link that opens the page about one automation. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flow details"
+            "value": "Automation details"
           }
         }
       }
     },
     "makeup_flow_does": {
-      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. “It” is the flow; its purpose stands beside or below.",
+      "comment": "Label before a fact about an automation. An automation is an automation that works for a Fonso. “It” is the automation; its purpose stands beside or below.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -758,7 +758,7 @@
       }
     },
     "makeup_flow_expires": {
-      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. The day on which it ends by itself. A verb, “it expires”.",
+      "comment": "Label before a fact about an automation. An automation is an automation that works for a Fonso. The day on which it ends by itself. A verb, “it expires”.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -770,7 +770,7 @@
       }
     },
     "makeup_flow_last_run": {
-      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. When it ran last, and how that ended. A noun.",
+      "comment": "Label before a fact about an automation. An automation is an automation that works for a Fonso. When it ran last, and how that ended. A noun.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -782,7 +782,7 @@
       }
     },
     "makeup_flow_update": {
-      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. A newer version waits or is being installed. A noun.",
+      "comment": "Label before a fact about an automation. An automation is an automation that works for a Fonso. A newer version waits or is being installed. A noun.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -794,7 +794,7 @@
       }
     },
     "makeup_flow_version": {
-      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. The number of the version that runs now.",
+      "comment": "Label before a fact about an automation. An automation is an automation that works for a Fonso. The number of the version that runs now.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -806,49 +806,49 @@
       }
     },
     "makeup_flows_not_read": {
-      "comment": "Error in place of the flows of a Fonso. The button “Try again” stands below it. A flow is an automation that works for a Fonso.",
+      "comment": "Error in place of the automations of a Fonso. The button “Try again” stands below it. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The flows could not be read yet."
+            "value": "The automations could not be read yet."
           }
         }
       }
     },
     "makeup_flows_not_shared": {
-      "comment": "In place of the flows of a Fonso: the computer doesn’t let this phone read them. “Its” means the computer’s. A flow is an automation that works for a Fonso. computer: a name, such as Studio.",
+      "comment": "In place of the automations of a Fonso: the computer doesn’t let this phone read them. “Its” means the computer’s. An automation is an automation that works for a Fonso. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ doesn't share its flows with this phone."
+            "value": "%(computer)@ doesn't share its automations with this phone."
           }
         }
       }
     },
     "makeup_flows_not_shared__the_computer": {
-      "comment": "In place of the flows of a Fonso: the computer doesn’t let this phone read them. “Its” means the computer’s. A flow is an automation that works for a Fonso. Use this form for a computer whose name isn’t known.",
+      "comment": "In place of the automations of a Fonso: the computer doesn’t let this phone read them. “Its” means the computer’s. An automation is an automation that works for a Fonso. Use this form for a computer whose name isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer doesn't share its flows with this phone."
+            "value": "The computer doesn't share its automations with this phone."
           }
         }
       }
     },
     "makeup_flows_old": {
-      "comment": "Below the flows of a Fonso: they may be out of date. A flow is an automation that works for a Fonso.",
+      "comment": "Below the automations of a Fonso: they may be out of date. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Showing the last flows read. The latest refresh failed."
+            "value": "Showing the last automations read. The latest refresh failed."
           }
         }
       }
@@ -1034,7 +1034,7 @@
       }
     },
     "makeup_install_part": {
-      "comment": "Button below a flow or a tool that needs a missing part: opens the page where it can be installed. A command.",
+      "comment": "Button below an automation or a tool that needs a missing part: opens the page where it can be installed. A command.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1166,7 +1166,7 @@
       }
     },
     "makeup_locked": {
-      "comment": "VoiceOver’s state of the check box beside a tool, a flow or a plugin: it can’t be changed.",
+      "comment": "VoiceOver’s state of the check box beside a tool, an automation or a plugin: it can’t be changed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1178,7 +1178,7 @@
       }
     },
     "makeup_mandatory": {
-      "comment": "Heading above the tools of a group, and how strongly a Fonso’s persona wants a flow. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. It must have them.",
+      "comment": "Heading above the tools of a group, and how strongly a Fonso’s persona wants an automation. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. It must have them.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1250,7 +1250,7 @@
       }
     },
     "makeup_needs_part": {
-      "comment": "Below a tool or a flow that can’t be used. part: the name of a part of the software, such as Browser and Computer Use. computer: a name, such as Studio.",
+      "comment": "Below a tool or an automation that can’t be used. part: the name of a part of the software, such as Browser and Computer Use. computer: a name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1262,7 +1262,7 @@
       }
     },
     "makeup_needs_setup": {
-      "comment": "State of a flow that can’t be used before the person has set it up. A flow is an automation that works for a Fonso.",
+      "comment": "State of an automation that can’t be used before the person has set it up. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1286,13 +1286,13 @@
       }
     },
     "makeup_no_alone": {
-      "comment": "After “Save”: nothing on the page was saved. A command. A flow is an automation that works for a Fonso.",
+      "comment": "After “Save”: nothing on the page was saved. A command. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save this flow separately from other changes."
+            "value": "Save this automation separately from other changes."
           }
         }
       }
@@ -1322,67 +1322,67 @@
       }
     },
     "makeup_no_flow_now": {
-      "comment": "After “Save”: nothing on the page was saved. A flow is an automation that works for a Fonso.",
+      "comment": "After “Save”: nothing on the page was saved. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This flow isn’t available right now."
+            "value": "This automation isn’t available right now."
           }
         }
       }
     },
     "makeup_no_flow_refused": {
-      "comment": "After “Save”: nothing on the page was saved. Automations is the name of a part of the software on the computer. A flow is an automation that works for a Fonso.",
+      "comment": "After “Save”: nothing on the page was saved. Automations is the name of a part of the software on the computer. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automations refused to turn on this flow."
+            "value": "The Automations service refused to turn this on."
           }
         }
       }
     },
     "makeup_no_flow_settings": {
-      "comment": "In place of the flows that a Fonso could use: there are none. A flow is an automation that works for a Fonso.",
+      "comment": "In place of the automations that a Fonso could use: there are none. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No flows in these settings."
+            "value": "No automations in these settings."
           }
         }
       }
     },
     "makeup_no_flow_there": {
-      "comment": "After “Save”: nothing on the page was saved. A command. Catalog is the title of a page in this app. A flow is an automation that works for a Fonso.",
+      "comment": "After “Save”: nothing on the page was saved. A command. Catalog is the title of a page in this app. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Install this flow in the Catalog first."
+            "value": "Install this automation in the Catalog first."
           }
         }
       }
     },
     "makeup_no_flows": {
-      "comment": "In place of the flows of a Fonso: there are none. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso.",
+      "comment": "In place of the automations of a Fonso: there are none. A Fonso is one of the person’s AI partners. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No flows reach this Fonso."
+            "value": "No automations reach this Fonso."
           }
         }
       }
     },
     "makeup_no_item": {
-      "comment": "After “Save”: nothing on the page was saved. An item is a tool, a flow or a skill.",
+      "comment": "After “Save”: nothing on the page was saved. An item is a tool, an automation or a skill.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1442,13 +1442,13 @@
       }
     },
     "makeup_no_pending": {
-      "comment": "After “Save”: nothing on the page was saved. A flow is an automation that works for a Fonso.",
+      "comment": "After “Save”: nothing on the page was saved. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This flow is already waiting for setup."
+            "value": "This automation is already waiting for setup."
           }
         }
       }
@@ -1538,7 +1538,7 @@
       }
     },
     "makeup_not_active": {
-      "comment": "Heading above the flows that are paused or off. A flow is an automation that works for a Fonso. Shown in capitals.",
+      "comment": "Heading above the automations that are paused or off. An automation is an automation that works for a Fonso. Shown in capitals.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1586,7 +1586,7 @@
       }
     },
     "makeup_not_running": {
-      "comment": "Below a tool or a flow that can’t be used. part: the name of a part of the software on the computer, such as Browser and Computer Use.",
+      "comment": "Below a tool or an automation that can’t be used. part: the name of a part of the software on the computer, such as Browser and Computer Use.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1598,7 +1598,7 @@
       }
     },
     "makeup_not_running__the_module": {
-      "comment": "Below a tool or a flow that can’t be used. Use this form for a part of the software on the computer whose name isn’t known.",
+      "comment": "Below a tool or an automation that can’t be used. Use this form for a part of the software on the computer whose name isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1658,7 +1658,7 @@
       }
     },
     "makeup_on_demand": {
-      "comment": "Name of a group of flows that start when a Fonso wants them. A flow is an automation that works for a Fonso.",
+      "comment": "Name of a group of automations that start when a Fonso wants them. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1670,25 +1670,25 @@
       }
     },
     "makeup_on_demand_hint": {
-      "comment": "Below “On demand”, the name of a group of flows. A flow is an automation that works for a Fonso. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
+      "comment": "Below “On demand”, the name of a group of automations. An automation is an automation that works for a Fonso. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ can use the same flow more than once."
+            "value": "%(name)@ can use the same automation more than once."
           }
         }
       }
     },
     "makeup_on_demand_hint__the_fonso": {
-      "comment": "Below “On demand”, the name of a group of flows. A flow is an automation that works for a Fonso. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
+      "comment": "Below “On demand”, the name of a group of automations. An automation is an automation that works for a Fonso. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Fonso can use the same flow more than once."
+            "value": "The Fonso can use the same automation more than once."
           }
         }
       }
@@ -1706,7 +1706,7 @@
       }
     },
     "makeup_optional": {
-      "comment": "Heading above the tools of a group, and how strongly a Fonso’s persona wants a flow. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. It may have them.",
+      "comment": "Heading above the tools of a group, and how strongly a Fonso’s persona wants an automation. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. It may have them.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1718,13 +1718,13 @@
       }
     },
     "makeup_other_flows": {
-      "comment": "Name of the group with all other flows. A flow is an automation that works for a Fonso.",
+      "comment": "Name of the group with all other automations. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Other flows"
+            "value": "Other automations"
           }
         }
       }
@@ -1742,7 +1742,7 @@
       }
     },
     "makeup_outside": {
-      "comment": "Heading above the tools of a group, and how strongly a Fonso’s persona wants a flow. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. It doesn’t name them.",
+      "comment": "Heading above the tools of a group, and how strongly a Fonso’s persona wants an automation. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. It doesn’t name them.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1790,13 +1790,13 @@
       }
     },
     "makeup_page_flows": {
-      "comment": "Name of a tab. A flow is an automation that works for a Fonso.",
+      "comment": "Name of a tab. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flows"
+            "value": "Automations"
           }
         }
       }
@@ -2204,7 +2204,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verify it’s you before %(computer)@ can use %(plugin)@."
+            "value": "Verify it’s you to turn on %(plugin)@ on %(computer)@."
           }
         }
       }
@@ -2354,13 +2354,13 @@
       }
     },
     "makeup_reading_flows": {
-      "comment": "While the phone fetches the flows of a Fonso. A flow is an automation that works for a Fonso.",
+      "comment": "While the phone fetches the automations of a Fonso. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reading flows…"
+            "value": "Reading automations…"
           }
         }
       }
@@ -2390,7 +2390,7 @@
       }
     },
     "makeup_ready": {
-      "comment": "Heading above the flows that the Fonso’s persona recommends and that aren’t on yet. A flow is an automation that works for a Fonso. Shown in capitals.",
+      "comment": "Heading above the automations that the Fonso’s persona recommends and that aren’t on yet. An automation is an automation that works for a Fonso. Shown in capitals.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2402,7 +2402,7 @@
       }
     },
     "makeup_recommended": {
-      "comment": "Heading above the tools of a group, and how strongly a Fonso’s persona wants a flow. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. It should have them.",
+      "comment": "Heading above the tools of a group, and how strongly a Fonso’s persona wants an automation. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. It should have them.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2438,7 +2438,7 @@
       }
     },
     "makeup_reminder": {
-      "comment": "Below the name of a flow: where it comes from. A flow is an automation that works for a Fonso. It only reminds somebody of something; who made it isn’t known. A noun.",
+      "comment": "Below the name of an automation: where it comes from. An automation is an automation that works for a Fonso. It only reminds somebody of something; who made it isn’t known. A noun.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2450,7 +2450,7 @@
       }
     },
     "makeup_reminder_by": {
-      "comment": "Below the name of a flow: where it comes from. A flow is an automation that works for a Fonso. It only reminds somebody of something. name: the Fonso who made it. A Fonso is one of the person’s AI partners.",
+      "comment": "Below the name of an automation: where it comes from. An automation is an automation that works for a Fonso. It only reminds somebody of something. name: the Fonso who made it. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2462,7 +2462,7 @@
       }
     },
     "makeup_reminder_by_you": {
-      "comment": "Below the name of a flow: where it comes from. A flow is an automation that works for a Fonso. It only reminds somebody of something, and the person made it.",
+      "comment": "Below the name of an automation: where it comes from. An automation is an automation that works for a Fonso. It only reminds somebody of something, and the person made it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2606,13 +2606,13 @@
       }
     },
     "makeup_search_does": {
-      "comment": "Below the choice “Search”: what it does with some tools; “them” are the tools. knowhow is the name of a tool that looks things up.",
+      "comment": "Below the choice “Search”: what it does with some tools; “them” are the tools.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leaves them for knowhow to find."
+            "value": "Leaves them for the Fonso to look up."
           }
         }
       }
@@ -2654,13 +2654,13 @@
       }
     },
     "makeup_set_up_later": {
-      "comment": "After “Save”: the flow isn’t on yet. “Save” is the name of the button. A flow is an automation that works for a Fonso.",
+      "comment": "After “Save”: the automation isn’t on yet. “Save” is the name of the button. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turning this flow on is still waiting for setup. Press Save again to check."
+            "value": "Turning this automation on is still waiting for setup. Press Save again to check."
           }
         }
       }
@@ -2714,7 +2714,7 @@
       }
     },
     "makeup_skill_count": {
-      "comment": "Last in a list with commas, such as “12 capabilities, 3 flows, 5 skills”: what a Fonso is made of. A Fonso is one of the person’s AI partners. count: the number, such as 5; “skill” or “skills” belongs to it. A skill is a written instruction that a Fonso can follow.",
+      "comment": "Last in a list with commas, such as “12 capabilities, 3 automations, 5 skills”: what a Fonso is made of. A Fonso is one of the person’s AI partners. count: the number, such as 5; “skill” or “skills” belongs to it. A skill is a written instruction that a Fonso can follow.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3234,7 +3234,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(title)@ stays on: what it reads isn’t on %(computer)@."
+            "value": "%(title)@ stays on. It can’t be changed, because what it reads isn’t on %(computer)@."
           }
         }
       }
@@ -3366,7 +3366,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(title)@ isn’t installed on %(computer)@ any more, so it stays on."
+            "value": "%(title)@ stays on. It can’t be changed, because it isn’t installed on %(computer)@ any more."
           }
         }
       }
@@ -3468,7 +3468,7 @@
       }
     },
     "makeup_title": {
-      "comment": "Title of the page with a Fonso’s tools, flows, skills, plugins and abilities. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
+      "comment": "Title of the page with a Fonso’s tools, automations, skills, plugins and abilities. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3480,7 +3480,7 @@
       }
     },
     "makeup_title__a_fonso": {
-      "comment": "Title of the page with a Fonso’s tools, flows, skills, plugins and abilities. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
+      "comment": "Title of the page with a Fonso’s tools, automations, skills, plugins and abilities. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3744,7 +3744,7 @@
       }
     },
     "makeup_with_ability": {
-      "comment": "Below a flow that belongs to an ability and is turned on together with it. ability: its name, such as Mail. A flow is an automation that works for a Fonso. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "comment": "Below an automation that belongs to an ability and is turned on together with it. ability: its name, such as Mail. An automation is an automation that works for a Fonso. An ability lets a Fonso read or change something on the computer, such as the calendar.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3816,7 +3816,7 @@
       }
     },
     "pkg_runs": {
-      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. When it runs, such as “every day at 09:00”. A verb, “it runs”.",
+      "comment": "Label before a fact about an automation. An automation is an automation that works for a Fonso. When it runs, such as “every day at 09:00”. A verb, “it runs”.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3840,7 +3840,7 @@
       }
     },
     "the_fonso": {
-      "comment": "Stands in place of a Fonso’s name that isn’t known, inside a sentence about a flow, such as “Turned off for the Fonso”. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso.",
+      "comment": "Stands in place of a Fonso’s name that isn’t known, inside a sentence about an automation, such as “Turned off for the Fonso”. A Fonso is one of the person’s AI partners. An automation is an automation that works for a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3852,7 +3852,7 @@
       }
     },
     "try_again": {
-      "comment": "Button that asks the computer for the flows once more. A command.",
+      "comment": "Button that asks the computer for the automations once more. A command.",
       "extractionState": "manual",
       "localizations": {
         "en": {

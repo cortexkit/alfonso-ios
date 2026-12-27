@@ -479,7 +479,7 @@ struct FlowKeyNeededTests {
         try await form.lose(.unconfirmed, name: nil)
         await form.client.refuseDeposits(withCode: "deposit_conflict")
         try form.press("Try again")
-        try await form.waitFor("The computer refused this save. Nothing was replaced.")
+        try await form.waitFor("The computer didn’t save this key. Nothing was replaced.")
         #expect(form.save.state == .outcome(.refused(.conflict)))
         #expect(form.kept == nil && !form.shows("Try again"))
         #expect(await form.client.deposits.count == 2)
@@ -605,7 +605,7 @@ struct FlowKeyNeededTests {
             // The first send may have arrived before the change, so the page can't say the key wasn't saved.
             try await form.waitFor("Check on the computer before adding another key.")
             #expect(form.save.state == .outcome(.unconfirmed))
-            #expect(!form.shows("Try again") && form.shows("Back to flow"))
+            #expect(!form.shows("Try again") && form.shows("Back to automation"))
             #expect(form.tally.changed == 0)
             #expect(form.kept == nil)
             try await form.reopen()
@@ -852,7 +852,7 @@ struct FlowKeyNeededTests {
         }
         await client.serve(replacement)
         await save.checkForReplacement()
-        try await host.wait { detail.presentedViewController == nil && host.labels.contains("This key request changed. Check the flow again.") }
+        try await host.wait { detail.presentedViewController == nil && host.labels.contains("This key request changed. Check the automation again.") }
         if change == .newReference {
             try await host.wait { host.labels.contains("Add key for OpenAI on Studio") }
             try host.capture("changed-402x874-light")
@@ -935,11 +935,11 @@ struct FlowKeyNeededTests {
         defer { host.close() }
         try await host.show()
         let task = try #require(save.save(.apiKey("Invented test key")))
-        try await host.wait { host.labels.contains("Checking the flow…") }
+        try await host.wait { host.labels.contains("Checking the automation…") }
         try host.capture("add-key-rechecking-402x874-light")
         await gate.release()
         await task.value
-        try await host.wait { host.labels.contains("Back to flow") }
+        try await host.wait { host.labels.contains("Back to automation") }
         #expect(host.labels.contains("Studio saved the key."))
         try host.capture("add-key-saved-402x874-light")
 
@@ -1124,7 +1124,7 @@ private extension FlowKeyNeededTests {
         var announced: [String] = []
     }
 
-    /// The flow's real form on a computer that already holds keys with the
+    /// The automation's real form on a computer that already holds keys with the
     /// `taken` names. An empty name is the provider's default key.
     @MainActor final class OpenForm {
         typealias KeyUI = CatalogKeyUIKitFixture

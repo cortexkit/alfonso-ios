@@ -78,7 +78,7 @@ struct ComputerMovePageTests {
         defer { host.close() }
         await host.rig.studio.answer(.agentArchiveTargets, try host.rig.targets([MoveSamples.d: ["can_take": true, "reasons": []]]))
         try await host.openSheet()
-        let away = "Home isn’t connected. Until it is, Cedar can’t answer. You can stop the move at any time."
+        let away = "Home isn’t connected. Until it is, Cedar can’t answer, and you can still stop the move."
         let unpaired = "This phone isn’t paired with Laptop. After the move you can’t reach Cedar from here until you add it."
         #expect(host.words.contains("Not connected · Last heard from 3 h ago") && host.words.contains(away))
         #expect(host.words.contains("Not paired with this phone · can take it") && !host.words.contains(unpaired))

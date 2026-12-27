@@ -35,7 +35,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(days)lld days ago"
+                  "value": "%(days)lld day ago"
                 }
               },
               "other": {
@@ -131,7 +131,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(weeks)lld weeks ago"
+                  "value": "%(weeks)lld week ago"
                 }
               },
               "other": {
@@ -596,7 +596,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi Error"
+            "value": "Not connected"
           }
         }
       }
@@ -812,7 +812,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folds the thread"
+            "value": "Folds the lane"
           }
         }
       }
@@ -2209,6 +2209,42 @@
         }
       }
     },
+    "fonso_list_close": {
+      "comment": "VoiceOver’s name for the round button below the list of all Fonsos. The list goes away, and the page from before is there again. An action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close the list"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listeyi kapat"
+          }
+        }
+      }
+    },
+    "fonso_list_show": {
+      "comment": "VoiceOver’s name for what pulling up the strip of Fonsos at the bottom of the screen does: they become a list, one below the other. An action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show all Fonsos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm Fonsoları göster"
+          }
+        }
+      }
+    },
     "hire_computer_unpaired": {
       "comment": "Short notice after a tap on a button that opens the form for a new Fonso; the form doesn’t open. To pair: to connect a phone and a computer with a code.",
       "extractionState": "manual",
@@ -2698,7 +2734,7 @@
       }
     },
     "journey_busy_with": {
-      "comment": "Why a Fonso is busy, after “it can’t move now:”, so it begins small and has no full stop. Its and it: the Fonso. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "Why a Fonso is busy, after “it can’t move now:”, so it begins small and has no full stop. Its and it: the Fonso. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2770,7 +2806,7 @@
       }
     },
     "journey_cannot_read": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below a computer’s name in the list to choose from: why the Fonso can’t move there. The programs on the two computers differ too much. Its: the Fonso’s. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below a computer’s name in the list to choose from: why the Fonso can’t move there. The programs on the two computers differ too much. Its: the Fonso’s. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2824,7 +2860,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ isn’t connected. Until it is, %(name)@ can’t answer. You can stop the move at any time."
+            "value": "%(computer)@ isn’t connected. Until it is, %(name)@ can’t answer, and you can still stop the move."
           }
         }
       }
@@ -2848,19 +2884,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ doesn’t run %(services)@. What those services keep for %(name)@ waits there until they do."
+            "value": "%(computer)@ doesn’t run %(services)@. What those services keep for %(name)@ stays behind until they do."
           }
         }
       }
     },
     "journey_cost_waits_one": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Warning below the list, before the person starts the move. computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Magic Context. name: the Fonso’s, such as Cedar.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Warning below the list, before the person starts the move. computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Context and Memory Manager. name: the Fonso’s, such as Cedar.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ doesn’t run %(service)@. What that service keeps for %(name)@ waits there until it does."
+            "value": "%(computer)@ doesn’t run %(service)@. What that service keeps for %(name)@ stays behind until it does."
           }
         }
       }
@@ -2902,7 +2938,7 @@
       }
     },
     "journey_doesnt_run": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below a computer’s name in the list to choose from: why the Fonso can’t move there. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below a computer’s name in the list to choose from: why the Fonso can’t move there. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2950,7 +2986,7 @@
       }
     },
     "journey_lost_absent": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below “Moved with losses”: what didn’t come along. “Its part” is what the service keeps for the Fonso; a sentence about when it follows comes next. again: the same service. computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Magic Context. name: the Fonso’s, such as Cedar. source: the computer that it leaves, such as Home.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below “Moved with losses”: what didn’t come along. “Its part” is what the service keeps for the Fonso; a sentence about when it follows comes next. again: the same service. computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Context and Memory Manager. name: the Fonso’s, such as Cedar. source: the computer that it leaves, such as Home.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2962,43 +2998,43 @@
       }
     },
     "journey_lost_absent__another_computer": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below “Moved with losses”: what didn’t come along. “Its part” is what the service keeps for the Fonso; a sentence about when it follows comes next. again: the same service. service: the name of a part of CortexKit, such as Magic Context. name: the Fonso’s, such as Cedar. source: the computer that it leaves, such as Home. Use this form when the name of the other computer is unknown.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below “Moved with losses”: what didn’t come along. “Its part” is what the service keeps for the Fonso; a sentence about when it follows comes next. again: the same service. service: the name of a part of CortexKit, such as Context and Memory Manager. name: the Fonso’s, such as Cedar. source: the computer that it leaves, such as Home. Use this form when the name of the other computer is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "another computer doesn’t run %(service)@, so %(again)@’s part of %(name)@ stayed on %(source)@."
+            "value": "The other computer doesn’t run %(service)@, so %(again)@’s part of %(name)@ stayed on %(source)@."
           }
         }
       }
     },
     "journey_lost_absent_later": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below “Moved with losses”: what didn’t come along. After the sentence that a service’s part of the Fonso stayed on the old computer. The first It is that part, the second one the Fonso; here: the computer that it left. name: the Fonso’s, such as Cedar. computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below “Moved with losses”: what didn’t come along. After the sentence that a service’s part of the Fonso stayed on the old computer. It is that part. To move back: to the computer that the Fonso left. name: the Fonso’s, such as Cedar. computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It goes with %(name)@ if it comes back here, or once %(computer)@ runs %(service)@."
+            "value": "It follows if %(name)@ moves back, or once %(computer)@ runs %(service)@."
           }
         }
       }
     },
     "journey_lost_absent_later__another_computer": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below “Moved with losses”: what didn’t come along. After the sentence that a service’s part of the Fonso stayed on the old computer. The first It is that part, the second one the Fonso; here: the computer that it left. name: the Fonso’s, such as Cedar. service: the name of a part of CortexKit, such as Magic Context. Use this form when the name of the other computer is unknown.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below “Moved with losses”: what didn’t come along. After the sentence that a service’s part of the Fonso stayed on the old computer. It is that part. To move back: to the computer that the Fonso left. name: the Fonso’s, such as Cedar. service: the name of a part of CortexKit, such as Context and Memory Manager. Use this form when the name of the other computer is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It goes with %(name)@ if it comes back here, or once another computer runs %(service)@."
+            "value": "It follows if %(name)@ moves back, or once the other computer runs %(service)@."
           }
         }
       }
     },
     "journey_lost_some": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below “Moved with losses”: what didn’t come along. It keeps: the service; for it: the Fonso. count: how many pieces of data, 1 or more. service: the name of a part of CortexKit, such as Magic Context. computer: the one it moves to, such as Studio.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below “Moved with losses”: what didn’t come along. It keeps: the service; for it: the Fonso. count: how many pieces of data, 1 or more. service: the name of a part of CortexKit, such as Context and Memory Manager. computer: the one it moves to, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3010,13 +3046,13 @@
       }
     },
     "journey_lost_some__another_computer": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below “Moved with losses”: what didn’t come along. It keeps: the service; for it: the Fonso. count: how many pieces of data, 1 or more. service: the name of a part of CortexKit, such as Magic Context. Use this form when the name of the other computer is unknown.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below “Moved with losses”: what didn’t come along. It keeps: the service; for it: the Fonso. count: how many pieces of data, 1 or more. service: the name of a part of CortexKit, such as Context and Memory Manager. Use this form when the name of the other computer is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(service)@ on another computer couldn’t carry %(count)@ of what it keeps for it."
+            "value": "%(service)@ on the other computer couldn’t carry %(count)@ of what it keeps for it."
           }
         }
       }
@@ -3142,7 +3178,7 @@
       }
     },
     "journey_not_ready": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Error below the list to choose from: the move didn’t start. service: the name of a part of CortexKit, such as Magic Context. name: the Fonso’s, such as Cedar.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Error below the list to choose from: the move didn’t start. service: the name of a part of CortexKit, such as Context and Memory Manager. name: the Fonso’s, such as Cedar.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3226,7 +3262,7 @@
       }
     },
     "journey_note_gets_ready": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below a step of the move that can’t go on yet. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below a step of the move that can’t go on yet. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3268,7 +3304,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "another computer has no folder for the project “%(project)@” yet. Choose one there first: open Alfonso on another computer, then Projects & Workspaces."
+            "value": "The other computer has no folder for the project “%(project)@” yet. Choose one there first: open Alfonso on it, then Projects & Workspaces."
           }
         }
       }
@@ -3286,7 +3322,7 @@
       }
     },
     "journey_service_newer": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: the old data must not overwrite the new. name: the Fonso’s, such as Cedar. computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: the old data must not overwrite the new. name: the Fonso’s, such as Cedar. computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3316,25 +3352,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A service has newer data for %(name)@ on another computer."
+            "value": "A service has newer data for %(name)@ on the other computer."
           }
         }
       }
     },
     "journey_service_newer__another_computer": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: the old data must not overwrite the new. name: the Fonso’s, such as Cedar. service: the name of a part of CortexKit, such as Magic Context. Use this form when the name of the other computer is unknown.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: the old data must not overwrite the new. name: the Fonso’s, such as Cedar. service: the name of a part of CortexKit, such as Context and Memory Manager. Use this form when the name of the other computer is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(service)@ has newer data for %(name)@ on another computer."
+            "value": "%(service)@ has newer data for %(name)@ on the other computer."
           }
         }
       }
     },
     "journey_service_not_prepared": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: name: the Fonso’s, such as Cedar. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: name: the Fonso’s, such as Cedar. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3358,7 +3394,7 @@
       }
     },
     "journey_service_not_verified": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: after the copy, the data on the two computers wasn’t the same. name: the Fonso’s, such as Cedar. computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: after the copy, the data on the two computers wasn’t the same. name: the Fonso’s, such as Cedar. computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3388,25 +3424,25 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A service couldn’t verify %(name)@’s data on another computer."
+            "value": "A service couldn’t verify %(name)@’s data on the other computer."
           }
         }
       }
     },
     "journey_service_not_verified__another_computer": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: after the copy, the data on the two computers wasn’t the same. name: the Fonso’s, such as Cedar. service: the name of a part of CortexKit, such as Magic Context. Use this form when the name of the other computer is unknown.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: after the copy, the data on the two computers wasn’t the same. name: the Fonso’s, such as Cedar. service: the name of a part of CortexKit, such as Context and Memory Manager. Use this form when the name of the other computer is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(service)@ couldn’t verify %(name)@’s data on another computer."
+            "value": "%(service)@ couldn’t verify %(name)@’s data on the other computer."
           }
         }
       }
     },
     "journey_service_refused": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3436,19 +3472,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A service refused the move to another computer."
+            "value": "A service refused the move to the other computer."
           }
         }
       }
     },
     "journey_service_refused__another_computer": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: service: the name of a part of CortexKit, such as Magic Context. Use this form when the name of the other computer is unknown.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move that didn’t happen. Why it didn’t: service: the name of a part of CortexKit, such as Context and Memory Manager. Use this form when the name of the other computer is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(service)@ refused the move to another computer."
+            "value": "%(service)@ refused the move to the other computer."
           }
         }
       }
@@ -3532,7 +3568,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Handing %(name)@ over to another computer"
+            "value": "Handing %(name)@ over to the other computer"
           }
         }
       }
@@ -3568,7 +3604,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting for another computer to take it"
+            "value": "Waiting for the other computer to take it"
           }
         }
       }
@@ -3592,13 +3628,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting for another computer"
+            "value": "Waiting for the other computer"
           }
         }
       }
     },
     "journey_still_arrives": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Error below the list to choose from: the move didn’t start. Its part: the data that this service keeps for the Fonso. name: the Fonso’s, such as Cedar. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Error below the list to choose from: the move didn’t start. Its part: the data that this service keeps for the Fonso. name: the Fonso’s, such as Cedar. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3670,7 +3706,7 @@
       }
     },
     "journey_stop_stuck_service": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move whose stop didn’t work. Its part: what this service has already done for the move. Alfonso is the app’s name; the person can try again only on that computer. service: the name of a part of CortexKit, such as Magic Context. source: the computer that it leaves, such as Home.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. On the card of a move whose stop didn’t work. Its part: what this service has already done for the move. Alfonso is the app’s name; the person can try again only on that computer. service: the name of a part of CortexKit, such as Context and Memory Manager. source: the computer that it leaves, such as Home.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3712,7 +3748,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You stopped the move before another computer took it over."
+            "value": "You stopped the move before the other computer took it over."
           }
         }
       }
@@ -3736,7 +3772,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It couldn’t finish, so it stopped before another computer took it over."
+            "value": "It couldn’t finish, so it stopped before the other computer took it over."
           }
         }
       }
@@ -3754,7 +3790,7 @@
       }
     },
     "journey_stuck_broke_word": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Above the steps of a move that has stopped halfway and that somebody must repair. The first it is the service, the second one the move. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Above the steps of a move that has stopped halfway and that somebody must repair. The first it is the service, the second one the move. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3766,7 +3802,7 @@
       }
     },
     "journey_stuck_take_over": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Above the steps of a move that has stopped halfway and that somebody must repair. It: the move. service: the name of a part of CortexKit, such as Magic Context. computer: the one it moves to, such as Studio. name: the Fonso’s, such as Cedar.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Above the steps of a move that has stopped halfway and that somebody must repair. It: the move. service: the name of a part of CortexKit, such as Context and Memory Manager. computer: the one it moves to, such as Studio. name: the Fonso’s, such as Cedar.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3778,19 +3814,19 @@
       }
     },
     "journey_stuck_take_over__another_computer": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Above the steps of a move that has stopped halfway and that somebody must repair. It: the move. service: the name of a part of CortexKit, such as Magic Context. name: the Fonso’s, such as Cedar. Use this form when the name of the other computer is unknown.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Above the steps of a move that has stopped halfway and that somebody must repair. It: the move. service: the name of a part of CortexKit, such as Context and Memory Manager. name: the Fonso’s, such as Cedar. Use this form when the name of the other computer is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The move is stuck: %(service)@ on another computer couldn’t take %(name)@ over, so it waits for a repair."
+            "value": "The move is stuck: %(service)@ on the other computer couldn’t take %(name)@ over, so it waits for a repair."
           }
         }
       }
     },
     "journey_target_cannot_read": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Error below the list to choose from: the move didn’t start. The programs on the two computers differ too much. computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Magic Context. name: the Fonso’s, such as Cedar.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Error below the list to choose from: the move didn’t start. The programs on the two computers differ too much. computer: the one it moves to, such as Studio. service: the name of a part of CortexKit, such as Context and Memory Manager. name: the Fonso’s, such as Cedar.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3802,13 +3838,13 @@
       }
     },
     "journey_target_cannot_read__another_computer": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Error below the list to choose from: the move didn’t start. The programs on the two computers differ too much. service: the name of a part of CortexKit, such as Magic Context. name: the Fonso’s, such as Cedar. Use this form when the name of the other computer is unknown.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Error below the list to choose from: the move didn’t start. The programs on the two computers differ too much. service: the name of a part of CortexKit, such as Context and Memory Manager. name: the Fonso’s, such as Cedar. Use this form when the name of the other computer is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "another computer can’t read what %(service)@ keeps for %(name)@ yet."
+            "value": "The other computer can’t read what %(service)@ keeps for %(name)@ yet."
           }
         }
       }
@@ -3832,7 +3868,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "another computer can’t read all of %(name)@ yet."
+            "value": "The other computer can’t read all of %(name)@ yet."
           }
         }
       }
@@ -3856,7 +3892,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "another computer isn’t one of your computers any more."
+            "value": "The other computer isn’t one of your computers any more."
           }
         }
       }
@@ -3904,7 +3940,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It can’t be stopped now: another computer has started taking it over. It finishes on another computer."
+            "value": "It can’t be stopped now: the other computer has started taking it over. It finishes there."
           }
         }
       }
@@ -3952,7 +3988,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "another computer has no folder for the workspace “%(workspace)@” yet. Choose one there first: open Alfonso on another computer, then Projects & Workspaces."
+            "value": "The other computer has no folder for the workspace “%(workspace)@” yet. Choose one there first: open Alfonso on it, then Projects & Workspaces."
           }
         }
       }
@@ -4138,13 +4174,13 @@
       }
     },
     "menu_flows": {
-      "comment": "Entry in the app’s main menu, and the title of the page that it opens. A flow is an automation that a Fonso, one of the person’s AI partners, has built.",
+      "comment": "Entry in the app’s main menu, and the title of the page that it opens. An automation is an automation that a Fonso, one of the person’s AI partners, has built.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flows"
+            "value": "Automations"
           }
         }
       }
@@ -4318,7 +4354,7 @@
       }
     },
     "move_step_refused": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another harness. A harness is a program that runs AI models, such as Claude Code. After the sentence that says at which step the move stopped: whose fault it was. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another harness. A harness is a program that runs AI models, such as Claude Code. After the sentence that says at which step the move stopped: whose fault it was. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4342,7 +4378,7 @@
       }
     },
     "move_step_unanswered": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another harness. A harness is a program that runs AI models, such as Claude Code. After the sentence that says at which step the move stopped: whose fault it was. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another harness. A harness is a program that runs AI models, such as Claude Code. After the sentence that says at which step the move stopped: whose fault it was. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4354,7 +4390,7 @@
       }
     },
     "move_step_unreadable": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another harness. A harness is a program that runs AI models, such as Claude Code. After the sentence that says at which step the move stopped: whose fault it was. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another harness. A harness is a program that runs AI models, such as Claude Code. After the sentence that says at which step the move stopped: whose fault it was. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4426,7 +4462,7 @@
       }
     },
     "move_waits_for_service": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below a step of the move that can’t go on yet. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below a step of the move that can’t go on yet. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4720,7 +4756,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Applying now can rebuild the prompt cache and cost more. Waiting lets This Fonso reuse the cache."
+            "value": "Applying now can rebuild the prompt cache and cost more. Waiting lets this Fonso reuse the cache."
           }
         }
       }
@@ -4924,7 +4960,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The phone couldn't reach the computer that runs This Fonso."
+            "value": "The phone couldn't reach the computer that runs this Fonso."
           }
         }
       }
@@ -5266,7 +5302,7 @@
       }
     },
     "setup_move_not_ready_one": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another harness. A harness is a program that runs AI models, such as Claude Code. Below a harness in the list to choose from: why it can’t be chosen. It: the move. computer: a name, such as Studio. service: the name of a part of CortexKit, such as Magic Context.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another harness. A harness is a program that runs AI models, such as Claude Code. Below a harness in the list to choose from: why it can’t be chosen. It: the move. computer: a name, such as Studio. service: the name of a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -5374,13 +5410,13 @@
       }
     },
     "setup_move_refuse_check": {
-      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another harness. A harness is a program that runs AI models, such as Claude Code. Error below the buttons of the question whether to move: the move didn’t start. Magic Context is the part of CortexKit that keeps the memory.",
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another harness. A harness is a program that runs AI models, such as Claude Code. Error below the buttons of the question whether to move: the move didn’t start. Context and Memory Manager is the part of CortexKit that keeps the memory.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Magic Context couldn't check the move just now. Try again in a moment."
+            "value": "Context and Memory Manager couldn't check the move just now. Try again in a moment."
           }
         }
       }
@@ -5764,7 +5800,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Applies with %(name)@’s next message."
+            "value": "Applies with the next message to %(name)@."
           }
         }
       }
@@ -5776,7 +5812,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Applies with This Fonso’s next message."
+            "value": "Applies with the next message to this Fonso."
           }
         }
       }
@@ -5908,7 +5944,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What This Fonso sees now"
+            "value": "What this Fonso sees now"
           }
         }
       }
@@ -6100,7 +6136,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The phone couldn't confirm the change for This Fonso."
+            "value": "The phone couldn't confirm the change for this Fonso."
           }
         }
       }
@@ -6136,7 +6172,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer couldn't save the change for This Fonso."
+            "value": "The computer couldn't save the change for this Fonso."
           }
         }
       }
@@ -6184,7 +6220,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer couldn't find This Fonso."
+            "value": "The computer couldn't find this Fonso."
           }
         }
       }
@@ -7450,13 +7486,13 @@
       }
     },
     "work_no_answer": {
-      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. The person pressed one of them; it may have worked all the same. Its state: that of the worker, at the top of the card. computer: its name, such as Studio.",
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. The person pressed one of them; it may have worked all the same. The worker’s state stands at the top of the card. computer: its name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ hasn't answered. Look at its state before you try again."
+            "value": "%(computer)@ hasn't answered. Look at the worker's state before you try again."
           }
         }
       }
@@ -7468,7 +7504,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer hasn't answered. Look at its state before you try again."
+            "value": "The computer hasn't answered. Look at the worker's state before you try again."
           }
         }
       }
@@ -7876,7 +7912,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pause"
+            "value": "Paused"
           }
         }
       }
@@ -7888,7 +7924,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Close"
+            "value": "Stopped"
           }
         }
       }
@@ -7900,7 +7936,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selected"
+            "value": "Done"
           }
         }
       }
@@ -8188,7 +8224,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waits for a free account"
+            "value": "Waits until an account can be used again"
           }
         }
       }

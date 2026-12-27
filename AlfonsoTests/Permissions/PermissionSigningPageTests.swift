@@ -74,7 +74,7 @@ struct PermissionSigningPageTests: AsyncPredicateTestWaits {
         defer { host.close() }
         let texts = host.texts
         let stop = "Stopped by “No Fonso may send email with Gmail to press@example.com.”"
-        #expect(texts.contains("Needs your confirmation on Studio") && texts.contains(stop))
+        #expect(texts.contains("Needs your confirmation for Studio") && texts.contains(stop))
         #expect(texts.filter { $0 == "Confirm…" }.count == 1 && !texts.contains { $0.hasPrefix("Confirm all") })
         try host.tap(stop)
         #expect(opened == [.permissions(.row(.anyAlfonso, try phone.row("no-2").id))])
@@ -98,7 +98,7 @@ struct PermissionSigningPageTests: AsyncPredicateTestWaits {
         try await phone.open(list)
         let host = try Host(screen(phone))
         defer { host.close() }
-        #expect(host.texts.contains("2 need your confirmation on Studio"))
+        #expect(host.texts.contains("2 need your confirmation for Studio"))
         #expect(host.control("Confirm all 2") != nil)
         #expect(host.texts.filter { $0 == "Confirm…" }.count == 2)
     }

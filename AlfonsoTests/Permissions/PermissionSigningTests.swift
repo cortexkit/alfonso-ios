@@ -45,7 +45,7 @@ struct PermissionSigningTests {
 
     /// Whatever keeps a row from counting, known to this app or not, it's never shown as a permission in force.
     @Test(arguments: [
-        (#"{"waiting":{"reason":"needs_check"}}"#, "Needs your confirmation on Studio"),
+        (#"{"waiting":{"reason":"needs_check"}}"#, "Needs your confirmation for Studio"),
         (#"{"waiting":{"reason":"something_new"}}"#, "Doesn't count on Studio. Update Alfonso to see why."),
         (#"{"waiting":true}"#, "Doesn't count on Studio. Update Alfonso to see why."),
         (#"{"stopped_by":"no-2"}"#, "Stopped by “No Fonso may send email with Gmail to press@example.com.”"),
@@ -859,9 +859,9 @@ struct PermissionSigningTests {
         #expect(signing.stage == .stopped("These can't be confirmed together. Confirm them one by one.", again: nil))
     }
 
-    @Test func onePressTakesThirtyTwo() async throws {
+    @Test func onePressTakesSixtyFour() async throws {
         let row = try S.objects(S.objects(S.page(for: recording("one_permission")), "modules")[0], "grants")[0]
-        let rows = try (0..<40).map { index in
+        let rows = try (0..<80).map { index in
             var row = row, fleet = try S.object(row, "fleet")
             row["id"] = String(format: "mail-%02d", index)
             fleet["record_digest"] = String(format: "%064x", index)
@@ -872,13 +872,13 @@ struct PermissionSigningTests {
         let phone = SigningPhone()
         try await phone.open(S.page(rows))
         let waiting = try #require(phone.page.waiting(among: phone.rows).first)
-        #expect(waiting.rows.count == 40 && waiting.taken.count == 32 && waiting.covered == 32)
-        #expect(PermissionSigningWords.confirm(32, of: 40) == "Confirm 32 of 40" && PermissionSigningWords.confirm(4, of: 4) == "Confirm all 4")
+        #expect(waiting.rows.count == 80 && waiting.taken.count == 64 && waiting.covered == 64)
+        #expect(PermissionSigningWords.confirm(64, of: 80) == "Confirm 64 of 80" && PermissionSigningWords.confirm(4, of: 4) == "Confirm all 4")
         await phone.client.script(.permissionsPrepare, .lost)
         let signing = try #require(phone.page.signing(.confirm, waiting.taken, among: waiting.rows))
-        #expect(signing.left == 8)
+        #expect(signing.left == 16)
         await signing.prepare()
-        #expect((await phone.client.calls(.permissionsPrepare)[0]["targets"] as? [Any])?.count == 32)
+        #expect((await phone.client.calls(.permissionsPrepare)[0]["targets"] as? [Any])?.count == 64)
         #expect(signing.stage == .stopped("Couldn't reach Studio.", again: .prepare))
     }
 

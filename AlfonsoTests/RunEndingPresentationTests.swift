@@ -345,7 +345,7 @@ extension RunEndingPresentationTests {
     @Test func otherRunEndLimitWindowsKeepTheirValueWithoutInventingAReset() throws {
         for (window, sentence) in [
             ("monthly", "No answer: the Fonso's account is at its monthly limit."),
-            ("credit", "No answer: the Fonso's account has used up its credits."),
+            ("credit", "No answer: the Fonso's account is out of credit."),
             ("future_window", "No answer: the Fonso's account is at its usage limit."),
         ] {
             let run = try #require(AgentTranscriptDecoder.lastRun(from: [

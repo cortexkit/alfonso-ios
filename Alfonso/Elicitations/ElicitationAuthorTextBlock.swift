@@ -1,17 +1,5 @@
 import UIKit
 
-/// Producer prose is literal, without interpreting markup or endorsing it.
-@MainActor enum ElicitationAuthorTextBlock {
-    static func views(_ block: ElicitationRecord.AuthorText) -> UIView {
-        ApprovalUI.block(block.label, [ApprovalUI.selectable(block.text)])
-    }
-
-    static func explanation(_ block: ElicitationRecord.AuthorText, expanded: Bool,
-                            didToggle: @escaping (Bool) -> Void, relayout: @escaping (AskPageDisclosure) -> Void) -> UIView {
-        ApprovalUI.block(block.label, [ApprovalExplanation(block.text, expanded: expanded, didToggle: didToggle, relayout: relayout)])
-    }
-}
-
 /// Measure at the card's actual width so a short explanation needs no button.
 final class ApprovalExplanation: UIView {
     private let full: ApprovalLiteralText

@@ -842,6 +842,11 @@
       "reason": "Diagnostic or log line for a notice that could not be read."
     },
     {
+      "file": "Alfonso/Pairing/SetupGear.swift",
+      "literal": "\"Not used\"",
+      "reason": "Programmer diagnostic for an unavailable initializer."
+    },
+    {
       "file": "Alfonso/Reviews/ReviewClient.swift",
       "literal": "\"This client does not reach the computer holding the review.\"",
       "reason": "Diagnostic for developers; the page shows a sentence of its own."
@@ -1218,11 +1223,6 @@
       "file": "Alfonso/Rooms/RoomsListView.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
-    },
-    {
-      "file": "Alfonso/Rooms/RoomsViewModel.swift",
-      "literal": "\" or \"",
-      "reason": "Joins a list of computers. Lists keep their form until the system writes them for each language."
     },
     {
       "file": "Alfonso/Rooms/RoomsViewModel.swift",
@@ -1905,11 +1905,6 @@
       "reason": "Names the connection for the transport library; no page shows it."
     },
     {
-      "file": "Alfonso/Pairing/PairComputerView.swift",
-      "literal": "\"On the computer you're adding, run \"",
-      "reason": "Compared with the beginning of a label that no page shows any more; a command that begins otherwise never matches."
-    },
-    {
       "file": "Alfonso/Pairing/PairingBatchBackgroundTime.swift",
       "literal": "\"Pair computers\"",
       "reason": "Name of the background task, for the system’s logs."
@@ -2012,7 +2007,7 @@
     },
     {
       "file": "Alfonso/Pairing/PairingLaunchFixture.swift",
-      "literal": "\"This phone and Studio now trust each other. Your asks are on the way.\"",
+      "literal": "\"This phone and Studio now trust each other. The questions for you are on the way.\"",
       "reason": "Fixed sample content, and the English labels that a debug-only launch fixture looks for."
     },
     {
@@ -2395,6 +2390,11 @@
       "file": "Alfonso/Enrollment/WebSocketProbe.swift",
       "literal": "\"A probe can only be used once\"",
       "reason": "A message for programmers when the code itself is wrong."
+    },
+    {
+      "file": "Alfonso/Shared/Trouble/CauseText.swift",
+      "literal": "\"a countdown on a page without the approvals' clock\"",
+      "reason": "Programmer diagnostic of a debug build."
     },
     {
       "file": "Alfonso/Shared/Trouble/Trouble.swift",
@@ -3248,11 +3248,6 @@
     },
     {
       "file": "Alfonso/Home/AgentPagePresentation.swift",
-      "literal": "\" ago\"",
-      "reason": "Taken off the end of an age that the Boards area wrote, where the row has no room for it. It has to change when that area's ages are translated."
-    },
-    {
-      "file": "Alfonso/Home/AgentPagePresentation.swift",
       "literal": "\"CI\"",
       "reason": "The common short name for a computer that builds and tests programs. It fills a place as a name does."
     },
@@ -3414,11 +3409,6 @@
     {
       "file": "Alfonso/Home/HarnessMoveWords.swift",
       "literal": "\"Claude Code\"",
-      "reason": "Names of products."
-    },
-    {
-      "file": "Alfonso/Home/HarnessMoveWords.swift",
-      "literal": "\"Magic Context\"",
       "reason": "Names of products."
     },
     {
@@ -4698,37 +4688,37 @@
     },
     {
       "file": "Alfonso/Navigation/MenuPagesLaunchFixture.swift",
-      "literal": "\"Reading flows…\"",
+      "literal": "\"Reading automations…\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Navigation/MenuPagesLaunchFixture.swift",
-      "literal": "\"doesn't share its flows\"",
+      "literal": "\"doesn't share its automations\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Navigation/MenuPagesLaunchFixture.swift",
-      "literal": "\"The flows could not be read.\"",
+      "literal": "\"The automations could not be read.\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Navigation/MenuPagesLaunchFixture.swift",
-      "literal": "\"No flows are installed.\"",
+      "literal": "\"No automations are installed.\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Navigation/MenuPagesLaunchFixture.swift",
-      "literal": "\"No flows.\"",
+      "literal": "\"No automations.\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Navigation/MenuPagesLaunchFixture.swift",
-      "literal": "\"No flows reach this workspace.\"",
+      "literal": "\"No automations reach this workspace.\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Navigation/MenuPagesLaunchFixture.swift",
-      "literal": "\"No flows reach this Fonso.\"",
+      "literal": "\"No automations reach this Fonso.\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -5277,7 +5267,7 @@
       "reason": "Names of folders and files."
     },
     {
-      "file": "Alfonso/Storage/AppPlaces.swift",
+      "file": "Alfonso/AppEnvironment.swift",
       "literal": "\"SecretApprovalJournal\"",
       "reason": "Names of folders and files."
     },
@@ -5356,6 +5346,11 @@
       "literal": "\"How a sent message moves is the person's taste.\"",
       "reason": "Why a setting stays when somebody leaves the account, for developers.",
       "count": 3
+    },
+    {
+      "file": "Alfonso/Storage/KeptSettings.swift",
+      "literal": "\"CortexKit's public keys, the same for every account. An older list could bring back a key that was taken away.\"",
+      "reason": "Why a setting stays when somebody leaves the account, for developers."
     },
     {
       "file": "Alfonso/Storage/KeptSettings.swift",
@@ -9069,6 +9064,26 @@
       "reason": "Written to the log."
     },
     {
+      "file": "Alfonso/Approvals/AppApprovalHands.swift",
+      "literal": "\"the rules for signed answers refused a \\(part, privacy: .public)\"",
+      "reason": "Written to the log."
+    },
+    {
+      "file": "Alfonso/Approvals/AppApprovalHands.swift",
+      "literal": "\"the rules for signed answers have failed\"",
+      "reason": "Written to the log."
+    },
+    {
+      "file": "Alfonso/Approvals/AppApprovalHands.swift",
+      "literal": "\"a vault left it open whether it has allowed something: \\(code, privacy: .public)\"",
+      "reason": "Written to the log."
+    },
+    {
+      "file": "Alfonso/Approvals/AppApprovalHands.swift",
+      "literal": "\"a vault's answer couldn't be read\"",
+      "reason": "Written to the log."
+    },
+    {
       "file": "Alfonso/Approvals/ApprovalCommandText.swift",
       "literal": "\"Not used\"",
       "reason": "Programmer diagnostic for an unavailable initializer.",
@@ -9155,11 +9170,6 @@
       "file": "Alfonso/Elicitations/ConfigConsentKey.swift",
       "literal": "\"refused \\($0)\"",
       "reason": "Written to the log."
-    },
-    {
-      "file": "Alfonso/Elicitations/ConfigPlanCardView.swift",
-      "literal": "\"Not used\"",
-      "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
       "file": "Alfonso/Elicitations/ElicitationAuthorTextBlock.swift",
@@ -9518,27 +9528,7 @@
       "reason": "Describes a broken reply or call for the log; no page shows it."
     },
     {
-      "file": "Alfonso/Elicitations/ElicitationStore.swift",
-      "literal": "\"inconsistent consent answer\"",
-      "reason": "Describes a broken reply or call for the log; no page shows it."
-    },
-    {
-      "file": "Alfonso/Elicitations/ElicitationStore.swift",
-      "literal": "\"unreadable consent answer\"",
-      "reason": "Describes a broken reply or call for the log; no page shows it."
-    },
-    {
       "file": "Alfonso/Elicitations/ElicitationStructuredSections.swift",
-      "literal": "\"Not used\"",
-      "reason": "Programmer diagnostic for an unavailable initializer."
-    },
-    {
-      "file": "Alfonso/Elicitations/FlowInstallGrants.swift",
-      "literal": "\"Use this secret\"",
-      "reason": "Compared with what the computer sends: the English label of the one action that such a permission may have is signed."
-    },
-    {
-      "file": "Alfonso/Elicitations/FlowSecretsCardView.swift",
       "literal": "\"Not used\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
@@ -9568,11 +9558,6 @@
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Elicitations/Grant/SecretGrantCardView.swift",
-      "literal": "\"Not used\"",
-      "reason": "Programmer diagnostic for an unavailable initializer."
-    },
-    {
       "file": "Alfonso/Elicitations/RecoveryPasskeyPhoneCardView.swift",
       "literal": "\"Not used\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
@@ -9585,19 +9570,7 @@
     {
       "file": "Alfonso/Elicitations/SecretApprovalFurniture.swift",
       "literal": "\"Not used\"",
-      "reason": "Programmer diagnostic for an unavailable initializer.",
-      "count": 3
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretLocalUseDetailsView.swift",
-      "literal": "\"Not used\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCardView.swift",
-      "literal": "\"Not used\"",
-      "reason": "Programmer diagnostic for an unavailable initializer.",
-      "count": 3
     },
     {
       "file": "Alfonso/Elicitations/SpendingMediaCard.swift",
@@ -9782,19 +9755,14 @@
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"MMM d, HH:mm\"",
-      "reason": "The pattern of a date, not a sentence."
+      "file": "Alfonso/Enrollment/AccountClient.swift",
+      "literal": "\"the account's signing key isn't proven: \\(error.code.rawValue, privacy: .public)\"",
+      "reason": "Written to the log."
     },
     {
-      "file": "Alfonso/Elicitations/VaultAccessCardView.swift",
-      "literal": "\"Not used\"",
-      "reason": "Programmer diagnostic for an unavailable initializer."
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessLiteralLine.swift",
-      "literal": "\"Not used\"",
-      "reason": "Programmer diagnostic for an unavailable initializer."
+      "file": "Alfonso/Enrollment/JoiningEnrollmentCalls.swift",
+      "literal": "\"collect refused: \\(error.code.rawValue, privacy: .public)\"",
+      "reason": "Written to the log."
     }
   ],
   "composed": [
@@ -15931,7 +15899,7 @@
     },
     {
       "file": "Alfonso/Pairing/PairingResultViews.swift",
-      "literal": "\"This phone and \\(model.pairedComputerName ?? \"the computer\") now trust each other. Your asks are on the way.\"",
+      "literal": "\"This phone and \\(model.pairedComputerName ?? \"the computer\") now trust each other. The questions for you are on the way.\"",
       "reason": "Each form is a whole sentence of its own.",
       "forms": {
         "pairing_done_text": [
@@ -26656,132 +26624,6 @@
       }
     },
     {
-      "file": "Alfonso/Elicitations/ConfigPlanCard.swift",
-      "literal": "\"Nothing was approved. \\(VerificationWords.incomplete)\"",
-      "reason": "Both sentences are one entry, as on Android.",
-      "forms": {
-        "line_nothing_approved": [
-          "Verifying it’s you didn’t complete."
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/ElicitationStore.swift",
-      "literal": "\"Nothing was approved. \\(VerificationWords.incomplete)\"",
-      "reason": "Both sentences are one entry, as on Android.",
-      "forms": {
-        "line_nothing_approved": [
-          "Verifying it’s you didn’t complete."
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/ConfigPlanSections.swift",
-      "literal": "\"The settings of \\(name)\"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "replaces_unreadable": [
-          "%(part)@"
-        ],
-        "replaces_unreadable__the_computer": [
-          "%(part)@"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/ConfigPlanSections.swift",
-      "literal": "\"\\(settings) on \\(computer) can't be read. Approving replaces them completely.\"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "replaces_unreadable": [
-          "The settings of %(part)@",
-          "%(computer)@"
-        ],
-        "replaces_unreadable__the_computer": [
-          "The settings of %(part)@",
-          "the computer"
-        ],
-        "replaces_unreadable_own": [
-          "CortexKit's own settings",
-          "%(computer)@"
-        ],
-        "replaces_unreadable_own__the_computer": [
-          "CortexKit's own settings",
-          "the computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/ConfigPlanSections.swift",
-      "literal": "\", from \\($0)\"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "module_start_default": [
-          "Default"
-        ],
-        "module_start_yours": [
-          "Your setting"
-        ],
-        "module_start_workspace": [
-          "Workspace setting"
-        ],
-        "module_start_project": [
-          "Project setting"
-        ]
-      },
-      "prefix": "",
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/ConfigPlanSections.swift",
-      "literal": "\"Approved then: \"",
-      "reason": "The program now has a place in the entry.",
-      "forms": {
-        "rollback_approved_then": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/ConfigPlanSections.swift",
-      "literal": "\"On disk now: \"",
-      "reason": "The program now has a place in the entry.",
-      "forms": {
-        "rollback_on_disk": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/ConfigPlanSections.swift",
-      "literal": "\"\\(key): added, \\(words(entry.new))\"",
-      "reason": "A value that the computer hides now has a sentence of its own.",
-      "forms": {
-        "member_added": [
-          "%(name)@",
-          "%(value)@"
-        ],
-        "member_added__hidden": [
-          "%(name)@",
-          "a hidden value"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/ConfigPlanSections.swift",
-      "literal": "\"\\(key): removed, was \\(words(entry.old))\"",
-      "reason": "A value that the computer hides now has a sentence of its own.",
-      "forms": {
-        "member_removed": [
-          "%(name)@",
-          "%(value)@"
-        ],
-        "member_removed__hidden": [
-          "%(name)@",
-          "a hidden value"
-        ]
-      }
-    },
-    {
       "file": "Alfonso/Elicitations/ElicitationCardPresentation.swift",
       "literal": "\"Expires in \\(countdown(remainingMs: showsSeconds ? remaining : max(60_000, remaining)))\"",
       "reason": "Swift writes the span of time before the sentence.",
@@ -26811,87 +26653,6 @@
           "%(flow)@"
         ]
       }
-    },
-    {
-      "file": "Alfonso/Elicitations/FlowSecretsCard.swift",
-      "literal": "\"Version \\(flow.version)\"",
-      "reason": "The version is handed in as digits.",
-      "forms": {
-        "install_version": [
-          "%(number)@"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/FlowSecretsCard.swift",
-      "literal": "\"\\(version) on \\(computer)\"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "install_version_on": [
-          "Version %(number)@",
-          "%(computer)@"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/FlowSecretsCard.swift",
-      "literal": "\" and \"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "only_methods_several": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/FlowSecretsCard.swift",
-      "literal": "\"Only \\(listed) requests\"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "only_methods": [
-          "%(methods)@"
-        ],
-        "only_methods_several": [
-          "%(methods)@ and %(last)@"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/FlowSecretsCard.swift",
-      "literal": "\"Not allowed. \"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "not_allowed": [],
-        "not_allowed__no_reason": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/FlowSecretsCard.swift",
-      "literal": "\"The computer didn't make this grant.\"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "not_allowed__no_reason": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\"Not allowed. \"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "not_allowed": [],
-        "not_allowed__no_reason": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\"The computer didn't make this grant.\"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "not_allowed__no_reason": []
-      },
-      "fragment": true
     },
     {
       "file": "Alfonso/Elicitations/Grant/ChoicePermissions.swift",
@@ -27051,82 +26812,6 @@
       }
     },
     {
-      "file": "Alfonso/Elicitations/Grant/SignatureList.swift",
-      "literal": "\"Update CortexKit on \\(computer ?? \"the computer\") to approve this here.\"",
-      "reason": "The missing name now has a sentence of its own.",
-      "forms": {
-        "no_too_old": [
-          "%(computer)@"
-        ],
-        "no_too_old__the_computer": [
-          "the computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/Grant/SignatureList.swift",
-      "literal": "\"Keep these permissions? (\\(count) permissions)\"",
-      "reason": "The count chooses the whole sentence.",
-      "forms": {
-        "prompt_keep#other": [
-          "%(count)lld"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/Grant/SignatureList.swift",
-      "literal": "\"Approve the automation \"",
-      "reason": "The name and the list in brackets now have places in the entry.",
-      "forms": {
-        "prompt_flow": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretApprovalFurniture.swift",
-      "literal": "\"\\(SecretsViewModel.capitalized(computer)) holds the approval, but the request isn't answered yet.\"",
-      "reason": "The missing name now has a sentence of its own.",
-      "forms": {
-        "approval_held": [
-          "%(computer)@"
-        ],
-        "approval_held__the_computer": [
-          "The computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretLocalUseDetailsView.swift",
-      "literal": "\"Command: \"",
-      "reason": "The command is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "local_use_command": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\"Asked from \\(computer ?? \"another computer\")\"",
-      "reason": "The missing name now has a sentence of its own.",
-      "forms": {
-        "asked_from": [
-          "%(computer)@"
-        ],
-        "asked_from__another_computer": [
-          "another computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\"another computer\"",
-      "reason": "The missing name now has a sentence of its own.",
-      "forms": {
-        "asked_from__another_computer": []
-      },
-      "fragment": true
-    },
-    {
       "file": "Alfonso/Elicitations/SecretUseCard.swift",
       "literal": "\"\\(entry?.name ?? \"\\(record.subject.label) ‹\\(id)›\") asks\"",
       "reason": "Swift chooses the name before the sentence.",
@@ -27161,118 +26846,6 @@
           "%(count)lld"
         ]
       }
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\"Allowed. \\(durationLabel(duration)).\"",
-      "reason": "Each length of time has a sentence of its own.",
-      "forms": {
-        "allowed_once": [
-          "Once"
-        ],
-        "allowed_hour": [
-          "For an hour"
-        ],
-        "allowed_day": [
-          "For a day"
-        ],
-        "allowed_until_revoked": [
-          "Until you revoke it"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\"Nothing was sent. \\(VerificationWords.incomplete)\"",
-      "reason": "The first sentence has an entry of its own, and Swift joins the other one with a space.",
-      "forms": {
-        "line_nothing_sent": [
-          ""
-        ]
-      },
-      "suffix": " "
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\"Open Secrets on \\(computer ?? HiringWords.unnamedComputer)\"",
-      "reason": "The missing name now has a sentence of its own.",
-      "forms": {
-        "open_secrets_on": [
-          "%(computer)@"
-        ],
-        "open_secrets_on__unnamed": [
-          "Unnamed computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\"\\(who)\\(workers ? \" and its workers\" : \"\") can use \\(secret) until you revoke it.\"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "can_use_far": [
-          "%(name)@",
-          "",
-          "%(secret)@"
-        ],
-        "can_use_far__unknown_fonso": [
-          "Fonso %(id)@",
-          "",
-          "%(secret)@"
-        ],
-        "can_use_far__unnamed": [
-          "An unnamed Fonso",
-          "",
-          "%(secret)@"
-        ],
-        "can_use_far__a_worker": [
-          "A worker",
-          "",
-          "%(secret)@"
-        ],
-        "can_use_far_with_workers": [
-          "%(name)@",
-          " and its workers",
-          "%(secret)@"
-        ],
-        "can_use_far_with_workers__unknown_fonso": [
-          "Fonso %(id)@",
-          " and its workers",
-          "%(secret)@"
-        ],
-        "can_use_far_with_workers__unnamed": [
-          "An unnamed Fonso",
-          " and its workers",
-          "%(secret)@"
-        ],
-        "can_use_far_with_workers__a_worker": [
-          "A worker",
-          " and its workers",
-          "%(secret)@"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\"An unnamed Fonso\"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "can_use_far__unnamed": [],
-        "can_use_far_with_workers__unnamed": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\" and its workers\"",
-      "reason": "The sentence was joined from parts; now each case is a whole entry.",
-      "forms": {
-        "can_use_far_with_workers": [],
-        "can_use_far_with_workers__unknown_fonso": [],
-        "can_use_far_with_workers__unnamed": [],
-        "can_use_far_with_workers__a_worker": []
-      },
-      "fragment": true
     },
     {
       "file": "Alfonso/Elicitations/SpendingMediaCardPresentation.swift",
@@ -27340,128 +26913,6 @@
       "reason": "The name is drawn in letters of its own inside of the whole sentence.",
       "forms": {
         "access_give_module": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"It asked for the name \"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_asked_for_name": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"Read \"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_reads": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"See that \"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_sees": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\" exists, without reading it\"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_sees": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"Read every secret in \"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_reads_group": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"See the secrets in \"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_sees_group": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\", without reading them\"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_sees_group": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"On \"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "approval_on": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"Another plugin already has the name \"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_name_taken": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\". Start it again with another name.\"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_name_taken": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"Its name on \\(computer): \"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_its_name": [
-          "%(computer)@"
-        ],
-        "access_its_name__unnamed": [
-          "Unnamed computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"Nothing was allowed.\"",
-      "reason": "Swift no longer replaces one sentence in a finished text with another; the sentence for an approval is an entry of its own.",
-      "forms": {
-        "nothing_allowed": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"Nothing was approved.\"",
-      "reason": "Swift no longer replaces one sentence in a finished text with another; the sentence for an approval is an entry of its own.",
-      "forms": {
-        "access_nothing_approved": []
       },
       "fragment": true
     }

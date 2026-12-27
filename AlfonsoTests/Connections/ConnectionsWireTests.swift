@@ -15,8 +15,8 @@ struct ConnectionsWireTests {
 
     @Test func fixtureInventoriesMatchTheProducerManifests() throws {
         let pins = [
-            ("connections-app-v1", "4e97a8391c492b829b55832967e7ef504acbbababaf24e217f7cd91afe76f75e", [:]),
-            ("person-action-rules-v1", "bc88073406d4de7beb214c4051f137b9a7679121b5e28e9a1cd100e82cc91c77",
+            ("connections-app-v1", "e273cee6890e3f9ba8630e2b7a94ad9dbc1fd8636558774909064de600ec44bd", [:]),
+            ("person-action-rules-v1", "0864bbc10bc7406f4a25903242a848f8c1199e179e0a5a810ca6a205ab5be3e6",
              ["README.md": "759747aa82673c3a6b330a24fde1170759551860c093e967c31557f1a888b705"]),
             ("connections-local-mcp-v1", "3d3da61eecfd563357aa4c3274927cc1c977964c44aded9c4d8490db3dd9f447", [:]),
         ]

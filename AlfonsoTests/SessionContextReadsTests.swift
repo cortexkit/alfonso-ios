@@ -255,7 +255,7 @@ struct SessionContextReadsTests {
         let task = Task { await store.run() }
         defer { task.cancel() }
         try await settle { store.breakdown == .waitsForNextMessage }
-        #expect(ContextHeaderSummary.quietLine(store.breakdown) == "Magic Context takes over with your next message.")
+        #expect(ContextHeaderSummary.quietLine(store.breakdown) == "Context and Memory Manager takes over with your next message.")
 
         clock.advance(.seconds(60))
         store.noteSteps([Self.step("a", at: 1)])

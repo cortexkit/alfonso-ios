@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import SignedKit
 import SwiftUI
 import Testing
 import UIKit
@@ -160,11 +161,14 @@ struct ConsentCardExplanationTests {
 
     @Test func authorTextShowsMarkupCharactersLiterally() throws {
         let prose = "Keep **bold** and [café](https://example.com) as typed.\n<b>Not HTML</b>"
-        let block = ElicitationAuthorTextBlock.views(.init(label: "What it does", text: prose))
+        var wire = try ConsentCardExplanationSamples.record()
+        wire["preview"] = ["label": "Summary", "text": prose]
+        let phone = try ApprovalPageTests.Phone(ConsentFixture.data(wire))
         func text(in view: UIView) -> ApprovalLiteralText? {
-            (view as? ApprovalLiteralText) ?? view.subviews.lazy.compactMap { text(in: $0) }.first
+            if let literal = view as? ApprovalLiteralText, literal.text == prose { return literal }
+            return view.subviews.lazy.compactMap { text(in: $0) }.first
         }
-        let literal = try #require(text(in: block))
+        let literal = try #require(text(in: phone.view))
         #expect(literal.text == prose)
         #expect(literal.isSelectable && !literal.isEditable)
         #expect((0..<literal.attributedText.length).allSatisfy { literal.attributedText.attribute(.link, at: $0, effectiveRange: nil) == nil })
@@ -178,15 +182,22 @@ struct ConsentCardExplanationTests {
         #expect(record.isFlowInstallSecrets)
         #expect(record.explanation == ConsentCardExplanationSamples.explanation)
         #expect(record.changes == ConsentCardExplanationSamples.changes)
-        let body = try #require(FlowSecretsCard.body(record, members: .oneFakeVault))
-        #expect(body.items.count == 2)
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        let source = try String(contentsOf: root.appendingPathComponent("Alfonso/Elicitations/FlowSecretsCardView.swift"), encoding: .utf8)
-        let positions = try ["ApprovalUI.header(heading)", "rows.append(keySection(secrets))", "if let changes = record.changes",
-                             "if let explanation = record.explanation", "if let outcome = outcomeSection()"].map {
-            try #require(source.range(of: $0)?.lowerBound)
+        let data = ConsentFixture.data(object)
+        let phone = try ApprovalPageTests.Phone(data, vault: SignedSample.home(object))
+        guard case let .install(install)? = phone.page?.signed?.facts else {
+            Issue.record("The approval page did not read an install"); return
         }
-        #expect(positions == positions.sorted())
+        #expect(install.requests.count == 2)
+        let lines = UIKitComparison.visibleTexts(in: phone.view)
+        let explanation = try #require(lines.firstIndex(of: ConsentCardExplanationSamples.explanation.text))
+        let changes = try #require(lines.firstIndex(of: ConsentCardExplanationSamples.changes.text))
+        for request in install.requests {
+            let name: String = switch request.wants {
+            case let .secret(name, _), let .savedKey(name, _, _), let .connection(name, _, _): name
+            }
+            let item = try #require(lines.firstIndex(of: VisibleCodes.display(name)))
+            #expect(item < min(explanation, changes))
+        }
     }
 
     @Test func authorBlocksPrecedeSummaryAndKeepLiteralText() throws {
@@ -198,9 +209,6 @@ struct ConsentCardExplanationTests {
         #expect(card.contains("ApprovalExplanation(explanation.text.text, expanded: expanded.contains(\"explanation\")"))
         #expect(card.contains("labeledBlock(\"preview\", preview)") && card.contains("ApprovalUI.selectable(one.text.text)"))
         #expect(card.contains("ApprovalHorizontalSource(source.text.text)"), "source has its monospaced rendering")
-        let block = try String(contentsOf: root.appendingPathComponent("Alfonso/Elicitations/ElicitationAuthorTextBlock.swift"), encoding: .utf8)
-        #expect(block.contains("ApprovalUI.block(block.label, [ApprovalUI.selectable(block.text)])"))
-        #expect(!block.contains("lineLimit"))
-        #expect(!block.contains("DisclosureGroup"))
+        #expect(card.contains("ApprovalUI.block(one.label.text, [ApprovalUI.selectable(one.text.text)])"))
     }
 }

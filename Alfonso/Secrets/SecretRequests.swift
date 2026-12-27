@@ -71,27 +71,6 @@ enum SecretRequest {
         ]
     }
 
-    /// `secret.approve {envelope_b64url, signature_b64url, card_ref?}`.
-    static func approve(envelope: Data, signature: Data, cardRef: String?) -> [String: String] {
-        var body = [
-            "envelope_b64url": Base64URL.encode(envelope),
-            "signature_b64url": Base64URL.encode(signature),
-        ]
-        if let cardRef { body["card_ref"] = cardRef }
-        return body
-    }
-
-    /// `secret.approve {envelope_b64url, signature_b64url, digests}`: an
-    /// envelope approved together with a card's records. The signature is over
-    /// the list these digests make, and the envelope's own digest is one of them.
-    static func approve(envelope: Data, signature: Data, list: SignatureList) -> [String: any Sendable] {
-        [
-            "envelope_b64url": Base64URL.encode(envelope),
-            "signature_b64url": Base64URL.encode(signature),
-            "digests": list.digests,
-        ]
-    }
-
     /// The signed delete, `secret.delete {envelope_b64url, signature_b64url}`.
     static func deleteCommit(envelope: Data, signature: Data) -> [String: String] {
         [

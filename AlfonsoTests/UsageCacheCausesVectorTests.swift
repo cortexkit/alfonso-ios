@@ -12,7 +12,7 @@ enum UsageCacheCausesVectors {
         ("account_or_model_changed", "The account or model changed."),
         ("cache_expired", "The cache expired after a pause."),
         ("tools_or_system_changed", "The tools or system prompt changed."),
-        ("view_changed", "Magic Context rebuilt the history."),
+        ("view_changed", "Context and Memory Manager rebuilt the history."),
         ("signed_floor_moved", "The model’s saved reasoning from earlier turns had to be rebuilt."),
         ("unexplained", "The reason isn’t known."),
     ]
@@ -101,7 +101,7 @@ struct UsageCacheCausesVectorTests {
         var row = try #require(UsageCacheCausesVectors.rows(feed: false).first { $0.cause == "view_changed" })
         for verdict in ["warning", "bust", "full_bust"] {
             row.verdict = verdict
-            #expect(SessionDiagnosticsPresentation.cacheCause(row) == "Magic Context rebuilt the history.")
+            #expect(SessionDiagnosticsPresentation.cacheCause(row) == "Context and Memory Manager rebuilt the history.")
         }
         for verdict in ["cold_start", "stable", "unknown", "future_verdict"] {
             row.verdict = verdict

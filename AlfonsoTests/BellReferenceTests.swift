@@ -63,7 +63,7 @@ struct BellReferenceTests {
             let page = try #require(bell.topViewController as? ElicitationScreen)
             #expect(page.elicitationID == record.id)
             page.loadViewIfNeeded()
-            #expect(page.view.subviews.contains { $0 is VaultAccessCardView })
+            #expect(page.view.subviews.contains { $0 is ApprovalPageView })
         }
     }
 

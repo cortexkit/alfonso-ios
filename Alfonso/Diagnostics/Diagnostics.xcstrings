@@ -140,7 +140,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "CortexKit will count a sign-in. It may update your email or create an account if it doesn’t recognize your Apple account. This phone will stay signed in as it is."
+            "value": "CortexKit will count a sign-in. If it doesn’t recognize your Apple account, it may create an account. It may also update your email. This phone will stay signed in as it is."
           }
         }
       }
@@ -464,7 +464,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connection upgrade"
+            "value": "Lasting connection"
           }
         }
       }
@@ -2120,13 +2120,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Updates"
+            "value": "Checks for news"
           }
         }
       }
     },
     "upgrade_succeeded": {
-      "comment": "Beside “Connection upgrade”: the test worked.",
+      "comment": "Beside “Lasting connection”: the test worked.",
       "extractionState": "manual",
       "localizations": {
         "en": {

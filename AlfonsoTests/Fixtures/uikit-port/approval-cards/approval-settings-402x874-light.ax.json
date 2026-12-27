@@ -9,11 +9,11 @@
         77.33333333333333
       ],
       [
-        90,
+        126,
         19.33333333333333
       ]
     ],
-    "label" : "From Studio",
+    "label" : "Approval needed",
     "readingOrder" : 0,
     "traits" : 64
   },
@@ -41,15 +41,15 @@
     ],
     "frame" : [
       [
-        36,
-        148
+        18,
+        130
       ],
       [
-        184,
-        26.333333333333314
+        56.33333333333334,
+        14.333333333333343
       ]
     ],
-    "label" : "Settings on Studio",
+    "label" : "On Studio",
     "readingOrder" : 2,
     "traits" : 64
   },
@@ -59,17 +59,17 @@
     ],
     "frame" : [
       [
-        37,
-        186.7275390625
+        36,
+        184.33333333333331
       ],
       [
-        118.66667175292969,
-        14.333328247070312
+        255,
+        54.33333333333334
       ]
     ],
-    "label" : "Expires in 10 min",
+    "label" : "A setting was changed in CortexKit’s files",
     "readingOrder" : 3,
-    "traits" : 64
+    "traits" : 65600
   },
   {
     "customActions" : [
@@ -77,15 +77,15 @@
     ],
     "frame" : [
       [
-        20,
-        241.06087239583331
+        36,
+        250.66666666666669
       ],
       [
-        91.66666666666666,
-        14.333333333333343
+        246,
+        18
       ]
     ],
-    "label" : "THE CHANGE",
+    "label" : "It doesn’t count until you approve it.",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -95,17 +95,17 @@
     ],
     "frame" : [
       [
-        32,
-        277.39420572916663
+        36,
+        280.6666666666667
       ],
       [
-        122.33333333333331,
-        19.33333333333337
+        330,
+        18
       ]
     ],
-    "label" : "Example module",
+    "label" : "Expires in 10 min",
     "readingOrder" : 5,
-    "traits" : 64
+    "traits" : 576
   },
   {
     "customActions" : [
@@ -113,15 +113,15 @@
     ],
     "frame" : [
       [
-        32,
-        300.7275390625
+        20,
+        338.6666666666667
       ],
       [
-        140,
-        14.333333333333371
+        135.33333333333334,
+        14.333333333333314
       ]
     ],
-    "label" : "Project: example-project",
+    "label" : "UNNAMED SERVICE",
     "readingOrder" : 6,
     "traits" : 64
   },
@@ -132,11 +132,11 @@
     "frame" : [
       [
         32,
-        319.06087239583337
+        375
       ],
       [
-        158.33333333333331,
-        19.333333333333314
+        128.66666666666666,
+        15.666666666666686
       ]
     ],
     "label" : "settings.enabled",
@@ -150,14 +150,14 @@
     "frame" : [
       [
         32,
-        342.3942057291667
+        396.6666666666667
       ],
       [
-        81.66666666666666,
+        57.66666666666666,
         18
       ]
     ],
-    "label" : "false → true",
+    "label" : "off → on",
     "readingOrder" : 8,
     "traits" : 64
   },
@@ -168,10 +168,10 @@
     "frame" : [
       [
         32,
-        364.3942057291667
+        420.6666666666667
       ],
       [
-        141.33333333333331,
+        141.33333333333334,
         14.333333333333314
       ]
     ],
@@ -186,10 +186,10 @@
     "frame" : [
       [
         32,
-        382.7275390625
+        441
       ],
       [
-        104.66666666666666,
+        104.66666666666669,
         14.333333333333314
       ]
     ],
@@ -203,15 +203,15 @@
     ],
     "frame" : [
       [
-        22,
-        433.0608723958333
+        33.5,
+        461.33333333333337
       ],
       [
-        350.66666666666663,
-        28.666666666666686
+        115.66666666666666,
+        14.333333333333314
       ]
     ],
-    "label" : "This phone isn't set up to approve settings changes on Studio yet. You can still decline.",
+    "label" : "example-project",
     "readingOrder" : 11,
     "traits" : 64
   },
@@ -221,16 +221,53 @@
     ],
     "frame" : [
       [
+        22,
+        519.6666666666667
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "label" : "In progress",
+    "readingOrder" : 12,
+    "traits" : 0,
+    "value" : "1"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        52,
+        511.6666666666667
+      ],
+      [
+        328,
+        36.00000000000006
+      ]
+    ],
+    "label" : "Setting up approvals from this iPhone for Studio…",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
         18,
-        471.66666666666663
+        557.6666666666667
       ],
       [
         366,
         42
       ]
     ],
-    "label" : "Decline",
-    "readingOrder" : 12,
+    "label" : "Undo the change",
+    "readingOrder" : 14,
     "traits" : 1
   }
 ]

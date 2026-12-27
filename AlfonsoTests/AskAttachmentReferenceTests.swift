@@ -112,15 +112,18 @@ struct AskAttachmentReferenceTests {
         let review = UIKitComparison.ReviewArtifacts(folder: Self.artifacts.appendingPathComponent("diff"),
             referencePNGFolder: Self.artifacts.appendingPathComponent("before"))
         var result = try UIKitComparison.capture(window)
-        var differences = try UIKitComparison.compare(window, referenceIn: Self.references, named: name,
-            review: review, capture: result)
+        // iOS names its own player by what it has loaded so far: Media, or Video.
+        func compared(_ capture: UIKitComparison.Capture) throws -> [String] {
+            try UIKitComparison.compare(window, referenceIn: Self.references, named: name, review: review, capture: capture)
+                .filter { state != .videoPlaying || $0 != "Element 3 (Video): label" }
+        }
+        var differences = try compared(result)
         // A slow machine needs longer than the pause above to lay out a document.
-        let deadline = ContinuousClock.now + .seconds(8)
+        let deadline = ContinuousClock.now + .seconds(30)
         while !differences.isEmpty, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(200))
             result = try UIKitComparison.capture(window)
-            differences = try UIKitComparison.compare(window, referenceIn: Self.references, named: name,
-                review: review, capture: result)
+            differences = try compared(result)
         }
         let labels = result.accessibility.compactMap(\.label)
         try #require(labels.contains("Close"), "Missing native AX for \(name): \(labels)")

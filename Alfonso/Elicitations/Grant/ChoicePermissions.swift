@@ -28,7 +28,7 @@ enum ChoiceBlocker: Sendable, Equatable {
     @MainActor func line(computer: String?) -> String {
         switch self {
         case .unreadable: Self.unreadableLine
-        case .computerTooOld: SignatureList.updateLine(computer: computer)
+        case .computerTooOld: String(localized: .Elicitations.noTooOld(computer: computer))
         case .tooMany: String(localized: .Elicitations.permissionTooMany)
         case .time(.checkClock): String(localized: .Elicitations.signedCheckClock)
         case .time(.permissionOver): String(localized: .Elicitations.signedPermissionOver)

@@ -63,11 +63,11 @@
         300
       ],
       [
-        224,
+        155.33333333333334,
         14.333333333333314
       ]
     ],
-    "label" : "Or confirm on another computer",
+    "label" : "Or pair without a code",
     "readingOrder" : 3,
     "traits" : 65600
   },

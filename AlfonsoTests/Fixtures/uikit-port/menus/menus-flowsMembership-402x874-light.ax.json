@@ -13,7 +13,7 @@
         36
       ]
     ],
-    "label" : "Flows",
+    "label" : "Automations",
     "readingOrder" : 0,
     "traits" : 9
   },
@@ -51,7 +51,7 @@
     ],
     "readingOrder" : 2,
     "traits" : 0,
-    "value" : "Search flows"
+    "value" : "Search automations"
   },
   {
     "customActions" : [
@@ -153,11 +153,11 @@
         590.6666666666666
       ],
       [
-        365,
+        350.3333333333333,
         28.66666666666663
       ]
     ],
-    "label" : "Studio couldn't tell which workspace this Fonso is in, so flows that reach it only through a workspace are missing.",
+    "label" : "Studio couldn't tell which workspace this Fonso is in, so automations that reach it only through a workspace are missing.",
     "readingOrder" : 8,
     "traits" : 64
   }

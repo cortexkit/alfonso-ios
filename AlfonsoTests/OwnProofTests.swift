@@ -15,7 +15,7 @@ struct OwnProofTests {
     private static let fingerprint = "0123456789abcdef0123456789abcdef"
     private static let headline = "studio hasn't confirmed this app yet"
     private static let commandQuestion = "No Alfonso app on studio?"
-    private static let bodyText = "Some approvals only count from a confirmed Alfonso app, such as running a command outside its sandbox. Open Alfonso on studio and choose Computers, then Check this phone again. Scan the code it shows."
+    private static let bodyText = "Some approvals, such as running a command outside its sandbox, only count from a confirmed Alfonso app. Open Alfonso on studio and choose Computers, then Check this phone again. Scan the code it shows."
 
     // MARK: Sample, tables and reader
 

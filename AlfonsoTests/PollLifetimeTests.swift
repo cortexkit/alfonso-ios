@@ -39,13 +39,13 @@ private actor PollClient: ManagementClient {
     private var waits: [String: [UUID: CheckedContinuation<Void, Error>]] = [:]
     private let cancelsHeldCalls: Bool
     private let servesNotices: Bool
-    private let consentRecord: Data?
+    private let hasConsent: Bool
     private var cancellations: [String: Int] = [:]
 
-    init(cancelsHeldCalls: Bool = false, servesNotices: Bool = false, consentRecord: Data? = nil) {
+    init(cancelsHeldCalls: Bool = false, servesNotices: Bool = false, hasConsent: Bool = true) {
         self.cancelsHeldCalls = cancelsHeldCalls
         self.servesNotices = servesNotices
-        self.consentRecord = consentRecord
+        self.hasConsent = hasConsent
     }
 
     func isOperationAvailable(_ method: String) async -> Bool {
@@ -115,7 +115,11 @@ private actor PollClient: ManagementClient {
         case FedOperation.consentListPending.rawValue:
             return ConsentFixture.list([ConsentFixture.record()])
         case FedOperation.consentGet.rawValue:
-            return consentRecord ?? ConsentFixture.data(ConsentFixture.record())
+            guard hasConsent else {
+                calls[method, default: 0] += 1
+                throw ManagementCallError(message: "No such card", code: "elicitation_not_found")
+            }
+            return ConsentFixture.data(ConsentFixture.record())
         case FedOperation.noticeList.rawValue:
             return Data("{\"notices\":[]}".utf8)
         case FedOperation.roomsListForUser.rawValue:
@@ -886,10 +890,8 @@ private actor PollClient: ManagementClient {
     }
 
     @Test func consentDetailPausesInBackgroundAndReadsOnReturn() async throws {
-        // ElicitationScreen polls the saved-key page; ApprovalDesk reads ordinary approvals.
-        var wire = ConsentFixture.record()
-        wire[ElicitationWireKeys.kind] = ElicitationWireKeys.kindSecretUse
-        let client = PollClient(consentRecord: ConsentFixture.data(wire))
+        // The desk reads a request that is shown. The page itself asks again only for one that it couldn't read.
+        let client = PollClient(hasConsent: false)
         let sleeper = PollSleeper()
         let store = ElicitationStore(client: client, now: { Date(timeIntervalSince1970: 1_700_000_100) })
         let page = ElicitationScreen(elicitationID: "eli_1", store: store, sleep: { await sleeper.sleep($0) })

@@ -232,10 +232,9 @@ final class AppStores: AppGroupStores, AppearanceStores, PushKeyStores {
         sentPhotosSlot.store { SentPhotoStore(directory: places.sentPhotos, legacyDirectory: places.formerSentPhotos, mayKeep: mayKeepCopies) }
     }
 
-    private let secretApprovalsSlot = StoreSlot<SecretApprovalJournal>()
-    var secretApprovals: SecretApprovalJournal {
-        secretApprovalsSlot.store { SecretApprovalJournal(folder: places.secretApprovals) }
-    }
+
+    /// The signed answers that a vault hasn't settled yet.
+    var vaultAnswers: VaultAnswerStore { VaultAnswerStore(folder: places.vaultAnswers) }
 
     @MainActor private(set) lazy var accountDeletion = AccountDeletionCenter(
         calls: AccountDeletionCalls(transport: accountClient, bearer: { [tokens = DeviceTokenStore(in: self)] in tokens.load() }),

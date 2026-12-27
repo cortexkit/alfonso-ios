@@ -264,7 +264,7 @@ struct ChatWorkRowsTests {
         #expect(to(["agent_id": "ag_new", "message": "hi"]) == "ag_new")
         #expect(to(["reply_to_pmid": "pm_1", "message": "Done."]) == "ALF")
         #expect(to(["reply_to_pmid": "pm_gone", "message": "CKIOS \u{2192} @SUBC-2: thanks"]) == "SUBC-2")
-        #expect(to(["external": ["session_id": "s"], "message": "hi"]) == "Another session")
+        #expect(to(["external": ["session_id": "s"], "message": "hi"]) == "Another chat")
         #expect(to(["reply_to_pmid": "pm_gone", "message": "thanks"]) == "Unknown")
     }
 

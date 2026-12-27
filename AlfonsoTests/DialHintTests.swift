@@ -28,7 +28,7 @@ struct DialFailureSummaryTests {
             ]),
             relayNote: nil)
 
-        #expect(summary.contains("provisioned"))
+        #expect(summary.contains("may not know this device any more"))
         #expect(summary.contains("Connection screen"), "a recognised cause must name its remedy")
     }
 

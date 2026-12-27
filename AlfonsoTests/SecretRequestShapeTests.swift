@@ -73,32 +73,6 @@ struct SecretRequestShapeTests {
         #expect(body["origin"] == "https://example.com")
     }
 
-    @Test func anApprovalCarriesTheEnvelopeAndItsSignature() throws {
-        let body = SecretRequest.approve(
-            envelope: Data([1, 2, 3]), signature: Data([4, 5]), cardRef: nil)
-        #expect(Set(body.keys) == ["envelope_b64url", "signature_b64url"])
-        #expect(body["envelope_b64url"] == "AQID", "strict unpadded base64url")
-        #expect(body["signature_b64url"] == "BAU")
-    }
-
-    @Test func anApprovalNamesItsCardWhenThereIsOne() throws {
-        let body = SecretRequest.approve(
-            envelope: Data([1]), signature: Data([2]), cardRef: "card-7")
-        #expect(Set(body.keys) == ["envelope_b64url", "signature_b64url", "card_ref"])
-        #expect(body["card_ref"] == "card-7")
-    }
-
-    /// An envelope approved with a card's records carries the list its
-    /// signature is over, and nothing else.
-    @Test func anApprovalInAListCarriesItsDigests() throws {
-        let list = try #require(SignatureList([Data([1]), Data([2])]))
-        let body = SecretRequest.approve(envelope: Data([1]), signature: Data([4, 5]), list: list)
-        #expect(Set(body.keys) == ["envelope_b64url", "signature_b64url", "digests"])
-        #expect(body["envelope_b64url"] as? String == "AQ")
-        #expect(body["signature_b64url"] as? String == "BAU")
-        #expect(body["digests"] as? [String] == list.digests)
-    }
-
     @Test func theSignedDeleteIsTheEnvelopeWithoutACard() throws {
         let body = SecretRequest.deleteCommit(envelope: Data([1]), signature: Data([2]))
         #expect(Set(body.keys) == ["envelope_b64url", "signature_b64url"])
@@ -115,7 +89,7 @@ struct SecretRequestShapeTests {
     }
 
     /// Every one of the seven operations has the vault module as its home, is
-    /// sent without identity fields, and has a body builder a test above covers.
+    /// sent without identity fields.
     @Test func everyOperationRoutesToTheVaultWithoutIdentity() throws {
         let identityFields: Set<String> = ["harness", "sessionId", "session", "callerDirectory"]
         #expect(SecretModule.phoneOperations.count == 7)
@@ -140,7 +114,6 @@ struct SecretRequestShapeTests {
                 memberID: "fed-computer:22222222222222222222222222222222",
                 name: "n", origin: "https://x.test",
                 sealed: SealedDeposit(enc: Data(), ciphertext: Data())),
-            SecretRequest.approve(envelope: Data(), signature: Data(), cardRef: nil),
             SecretRequest.list,
             SecretRequest.deleteCommit(envelope: Data(), signature: Data()),
             SecretRequest.deleteRequest(name: "n"),

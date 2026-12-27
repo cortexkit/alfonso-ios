@@ -364,7 +364,7 @@ struct PageBundleVectorTests {
         let unknown = manifest.omitted[1]
         #expect(unknown == PageOmission(path: "data:image/png;base64,AAAA", reason: .other("fetched_on_demand")))
         #expect(unknown.reason.code == "fetched_on_demand")
-        #expect(unknown.reason.phrase == "left out")
+        #expect(unknown.reason.phrase == "reason unknown")
         #expect(manifest.omissionsToShow.contains(unknown))
     }
 

@@ -1,12 +1,13 @@
 //! The sentences on an approval page, as JSON. A name of one of the person's Fonsos, computers, projects or workspaces comes from the app,
 //! which knows them; the rest is in the shared crate.
 //!
-//! A sentence is the list of its parts. Its key stays here, because the app only draws.
+//! All of a page is in one language, which each of its sentences names.
 
 use std::collections::BTreeMap;
 
 use approval_words::*;
 use phone_approval::Page;
+use sentences::Language;
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -16,6 +17,8 @@ use crate::say::{Say, enums, members, object, structs};
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct AppSays {
+    /// The app's languages, the wanted one first.
+    languages: Vec<String>,
     device: DeviceSays,
     check: CheckSays,
     /// Each of these by its id.
@@ -46,6 +49,7 @@ enum CheckSays {
 impl Default for AppSays {
     fn default() -> Self {
         Self {
+            languages: Vec::new(),
             device: DeviceSays::Iphone,
             check: CheckSays::ScreenLock,
             computers: BTreeMap::new(),
@@ -62,7 +66,7 @@ impl AppSays {
     /// Puts words to something with what the app knows.
     pub fn with<T>(&self, put: impl FnOnce(&App<'_>) -> T) -> T {
         put(&App {
-            language: Language::English,
+            language: Language::choose(&self.languages),
             check: match self.check {
                 CheckSays::FaceId => CheckBy::FaceId,
                 CheckSays::TouchId => CheckBy::TouchId,
@@ -83,13 +87,6 @@ impl AppSays {
 
     pub fn page(&self, shown: &Page) -> Value {
         self.with(|app| page(shown, app)).say()
-    }
-}
-
-impl Say for Sentence {
-    fn say(&self) -> Value {
-        let Self { key: _, parts } = self;
-        parts.say()
     }
 }
 
@@ -122,8 +119,10 @@ structs! {
     CrossedRow { covers, title, amounts }
     SpendsFor { covers, title }
     SettingsWords { changes, exact, safety, replaces, policies, programs_title, starts, files_title, files, projects_title,
-                    effects_title, effects, modules, rollback, not_shown }
-    ChangeWords { module, values, sources, applies, loosens }
+                    effects_title, effects, modules, rollback, not_shown, no_note }
+    ChangeWords { module, values, sources, applies, loosens, changed_by }
+    ChangedByWords { authors, others }
+    AuthorWords { line, wrote }
     PolicyWords { title, note, entries, programs }
     EntryWords { title, before, after }
     StartWords { title, note, programs }
@@ -140,29 +139,6 @@ structs! {
 }
 
 enums! {
-    Part {
-        Self::Words(text) => "words" (text),
-        Self::Name { text, of } => "name" (text, of),
-        Self::Quoted(text) => "quoted" (text),
-        Self::Plain(text) => "plain" (text),
-        Self::Moment(moment) => "moment" (moment),
-        Self::Number(number) => "number" (number),
-        Self::Money(text) => "money" (text),
-    }
-    Whose {
-        Self::Fonso(id) => "fonso" (id),
-        Self::Computer(id) => "computer" (id),
-        Self::Plugin(id) => "plugin" (id),
-        Self::Program => "program" (),
-        Self::Service(id) => "service" (id),
-        Self::Project(id) => "project" (id),
-        Self::Workspace(id) => "workspace" (id),
-        Self::Thing => "thing" (),
-    }
-    Moment {
-        Self::Left { until } => "left" (until),
-        Self::At { at } => "at" (at),
-    }
     CheckTitle {
         Self::Card(text) => "card" (text),
         Self::App(text) => "app" (text),

@@ -61,7 +61,7 @@ struct RemovedPhoneWordsTests {
         let start = "Still on the way. This phone won't hear what comes of it: "
         #expect(Words.onTheWayLine(AccountLosses(onTheWay: [.approval])) == start + "your answer to an approval")
         #expect(Words.onTheWayLine(AccountLosses(onTheWay: [.answer, .approval, .approval]))
-            == start + "2 approvals, your answer to an ask")
+            == start + "your answers to 2 approvals, your answer to an ask")
         #expect(Words.onTheWayLine(AccountLosses(onTheWay: [
             .somethingElse, .creatingRoom, .notes(to: "Juniper", count: 3), .creatingRoom, .post, .message(to: "Moss"), .question,
         ])) == start + "a message to Moss, a post to a room, your question about an ask, 3 notes to Juniper, creating a room (2), "

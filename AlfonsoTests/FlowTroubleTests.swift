@@ -290,19 +290,19 @@ struct FlowTroubleTests {
         await one.refresh()
         #expect(one.served["studio"]?.lastReadFailed == true && one.served["studio"]?.unavailable == false)
         let now = pageTexts(one)
-        #expect(now.contains(FlowCauseSamples.unreadable) && now.contains("Try again") && !now.contains("The flows could not be read."))
+        #expect(now.contains(FlowCauseSamples.unreadable) && now.contains("Try again") && !now.contains("The automations could not be read."))
 
         await computer.fail(with: try FlowCauseSamples.refusal("read-failure", method: .flowOverview, change: FlowCauseSamples.withoutCauses))
         await one.refresh()
         let before = pageTexts(one)
-        #expect(before.contains("The flows could not be read.") && before.contains("Try again") && !before.contains(FlowCauseSamples.unreadable))
+        #expect(before.contains("The automations could not be read.") && before.contains("Try again") && !before.contains(FlowCauseSamples.unreadable))
 
         await computer.fail(with: try FlowCauseSamples.refusal("read-failure", method: .flowOverview) {
             $0["error"] = ["code": "store_failure", "message": "x", "detail": ["causes": [["code": "plan_on_hold", "group": "internal"]]]]
         })
         await one.refresh()
         let unknown = pageTexts(one)
-        #expect(unknown.contains("plan_on_hold") && unknown.contains("Copy details") && !unknown.contains("The flows could not be read."))
+        #expect(unknown.contains("plan_on_hold") && unknown.contains("Copy details") && !unknown.contains("The automations could not be read."))
     }
 
     @Test func theNameLeadsWithSeveralComputersAndOneWithoutAnAnswerKeepsItsSentence() async throws {
@@ -313,11 +313,11 @@ struct FlowTroubleTests {
         await both.refresh()
         let none = pageTexts(both)
         #expect(none.contains("studio · \(FlowCauseSamples.unreadable)"))
-        #expect(none.contains("attic didn't answer. Its flows aren't in this list."))
+        #expect(none.contains("attic didn't answer. Its automations aren't in this list."))
 
         await attic.serve(FlowComputer.overview([FlowComputer.flow("fine")]))
         await both.refresh()
-        #expect(pageTexts(both).contains("studio · \(FlowCauseSamples.unreadable) Its flows aren't in this list."))
+        #expect(pageTexts(both).contains("studio · \(FlowCauseSamples.unreadable) Its automations aren't in this list."))
     }
 
     @Test func anOlderListSaysTheReasonBeforeItsTime() async throws {
@@ -337,7 +337,7 @@ struct FlowTroubleTests {
         #expect(note(served, several: true) == "studio · \(FlowCauseSamples.unreadable) This list is from \(time).")
         var silent = served
         silent.causes = nil
-        #expect(note(silent, several: false) == "studio didn't answer. Its flows are from \(time).")
+        #expect(note(silent, several: false) == "studio didn't answer. Its automations are from \(time).")
 
         await computer.serve(FlowComputer.overview([FlowComputer.flow("fine")]))
         await one.refresh()
@@ -357,9 +357,9 @@ struct FlowTroubleTests {
         }
         await computer.fail(with: try FlowCauseSamples.refusal("read-failure", method: .flowOverview))
         let now = await page()
-        #expect(now.contains(FlowCauseSamples.unreadable) && now.contains("Try again") && !now.contains("The flows could not be read."))
+        #expect(now.contains(FlowCauseSamples.unreadable) && now.contains("Try again") && !now.contains("The automations could not be read."))
         await computer.fail(with: try FlowCauseSamples.refusal("read-failure", method: .flowOverview, change: FlowCauseSamples.withoutCauses))
-        #expect(await page().contains("The flows could not be read."))
+        #expect(await page().contains("The automations could not be read."))
     }
 
     // MARK: On the way from the computer

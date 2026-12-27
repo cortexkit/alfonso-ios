@@ -266,13 +266,13 @@
       }
     },
     "cat_filter_flows": {
-      "comment": "Filter above the list of packages: shows only flows, which are automations.",
+      "comment": "Filter above the list of packages: shows only automations, which are automations.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flows"
+            "value": "Automations"
           }
         }
       }
@@ -356,7 +356,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flow"
+            "value": "Automation"
           }
         }
       }
@@ -716,7 +716,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eligible after %(date)@"
+            "value": "Can update automatically after %(date)@"
           }
         }
       }
@@ -1004,7 +1004,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not changed. The computer isn't up to date yet."
+            "value": "Not changed. The computers aren't connected to each other yet. Try again in a moment."
           }
         }
       }
@@ -1298,13 +1298,13 @@
       }
     },
     "key_back_to_flow": {
-      "comment": "Button that leaves the page about a key and returns to a flow, an automation.",
+      "comment": "Button that leaves the page about a key and returns to an automation, an automation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back to flow"
+            "value": "Back to automation"
           }
         }
       }
@@ -1358,13 +1358,13 @@
       }
     },
     "key_checking_flow": {
-      "comment": "Line before a key is sent: the phone looks whether the flow, an automation, still needs it.",
+      "comment": "Line before a key is sent: the phone looks whether the automation, an automation, still needs it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Checking the flow…"
+            "value": "Checking the automation…"
           }
         }
       }
@@ -1478,13 +1478,13 @@
       }
     },
     "key_flows_can_use": {
-      "comment": "Note under the fields for a key that a package needs. Flows are automations; “it” is the key.",
+      "comment": "Note under the fields for a key that a package needs. Automations are automations; “it” is the key.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flows you’ve already approved for this key can use it. Cancelling installation won’t remove it."
+            "value": "Automations you’ve already approved for this key can use it. Cancelling installation won’t remove it."
           }
         }
       }
@@ -1718,13 +1718,13 @@
       }
     },
     "key_not_sent_flow": {
-      "comment": "Line under the heading “The key wasn’t sent”; the flow is an automation that needs the key.",
+      "comment": "Line under the heading “The key wasn’t sent”; the automation is an automation that needs the key.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Go back to the flow before adding a key."
+            "value": "Go back to the automation before adding a key."
           }
         }
       }
@@ -1790,13 +1790,13 @@
       }
     },
     "key_refused_conflict": {
-      "comment": "After trying to save a key (a secret text that opens a service) on a computer: “save” is a noun, the attempt to save.",
+      "comment": "After trying to save a key (a secret text that opens a service) on a computer.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer refused this save. Nothing was replaced."
+            "value": "The computer didn’t save this key. Nothing was replaced."
           }
         }
       }
@@ -1850,7 +1850,7 @@
       }
     },
     "key_requested_by": {
-      "comment": "Label before the names of what needs the key, such as a plugin or a flow.",
+      "comment": "Label before the names of what needs the key, such as a plugin or an automation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1922,13 +1922,13 @@
       }
     },
     "key_save_gone": {
-      "comment": "Line in place of the outcome when the phone no longer knows about it. “Key save” is a noun: the attempt to save a key.",
+      "comment": "Line in place of the outcome when the phone no longer knows about it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This key save is no longer available here."
+            "value": "This phone no longer knows whether this key was saved."
           }
         }
       }
@@ -2030,13 +2030,13 @@
       }
     },
     "key_view_save": {
-      "comment": "Button that opens the page about a key that was sent. “Key save” is a noun: the attempt to save a key.",
+      "comment": "Button that opens the page about a key that was sent.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "View key save"
+            "value": "See whether the key was saved"
           }
         }
       }
@@ -2054,7 +2054,7 @@
       }
     },
     "menu_catalog": {
-      "comment": "Title of the page with the packages one can install: plugins, skills, flows, personas and others.",
+      "comment": "Title of the page with the packages one can install: plugins, skills, automations, personas and others.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2114,13 +2114,13 @@
       }
     },
     "pkg_access_erases": {
-      "comment": "Warning beside an update of a flow, an automation.",
+      "comment": "Warning beside an update of an automation, an automation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This flow will erase its saved data the first time it runs after the update."
+            "value": "This automation will erase its saved data the first time it runs after the update."
           }
         }
       }
@@ -2150,7 +2150,7 @@
       }
     },
     "pkg_access_new": {
-      "comment": "Heading above what a flow, an automation, can do after an update and couldn’t before.",
+      "comment": "Heading above what an automation, an automation, can do after an update and couldn’t before.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2174,7 +2174,7 @@
       }
     },
     "pkg_access_no_more": {
-      "comment": "Beside an update of a flow, an automation: it can’t do more than before.",
+      "comment": "Beside an update of an automation, an automation: it can’t do more than before.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2186,7 +2186,7 @@
       }
     },
     "pkg_access_unchecked": {
-      "comment": "Warning beside an update of a flow, an automation. “We” is the app; access is what the flow may do.",
+      "comment": "Warning beside an update of an automation, an automation. “We” is the app; access is what the automation may do.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2450,7 +2450,7 @@
       }
     },
     "pkg_aspect_package": {
-      "comment": "Label before a package: a plugin, skill, flow, persona, memory pack or ability.",
+      "comment": "Label before a package: a plugin, skill, automation, persona, memory pack or ability.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2546,7 +2546,7 @@
       }
     },
     "pkg_can_change": {
-      "comment": "Label before what a flow, an automation, can change.",
+      "comment": "Label before what an automation, an automation, can change.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2558,7 +2558,7 @@
       }
     },
     "pkg_can_change_list": {
-      "comment": "In a list of changes, on a line of its own above what a flow can change.",
+      "comment": "In a list of changes, on a line of its own above what an automation can change.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2570,7 +2570,7 @@
       }
     },
     "pkg_can_read": {
-      "comment": "Label before what a flow, an automation, can read.",
+      "comment": "Label before what an automation, an automation, can read.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2582,7 +2582,7 @@
       }
     },
     "pkg_can_read_list": {
-      "comment": "In a list of changes, on a line of its own above what a flow can read.",
+      "comment": "In a list of changes, on a line of its own above what an automation can read.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2882,7 +2882,7 @@
       }
     },
     "pkg_details": {
-      "comment": "Button and title of the page with more about a flow or a skill.",
+      "comment": "Button and title of the page with more about an automation or a skill.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2900,7 +2900,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The review was applied."
+            "value": "The decision was carried out."
           }
         }
       }
@@ -2924,7 +2924,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The installation was saved."
+            "value": "Your yes was saved. The computer installs the package by itself."
           }
         }
       }
@@ -2936,13 +2936,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The update was saved."
+            "value": "Your yes was saved. The computer updates the package by itself."
           }
         }
       }
     },
     "pkg_explanation": {
-      "comment": "Label before its publisher’s words on what a flow does.",
+      "comment": "Label before its publisher’s words on what an automation does.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2966,7 +2966,7 @@
       }
     },
     "pkg_fail_source": {
-      "comment": "Warning in place of a flow’s program text.",
+      "comment": "Warning in place of an automation’s program text.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3072,7 +3072,7 @@
       }
     },
     "pkg_flow_allow_more": {
-      "comment": "Beside a tick: the person allows what stands above it. A command. flow: the name of a flow, an automation, such as Board tidy.",
+      "comment": "Beside a tick: the person allows what stands above it. A command. automation: the name of an automation, an automation, such as Board tidy.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3084,7 +3084,7 @@
       }
     },
     "pkg_flow_can_more": {
-      "comment": "Heading above what a flow, an automation, can do after an update and couldn’t before. flow: the flow’s name, such as Board tidy.",
+      "comment": "Heading above what an automation, an automation, can do after an update and couldn’t before. automation: the automation’s name, such as Board tidy.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3096,7 +3096,7 @@
       }
     },
     "pkg_flow_changes": {
-      "comment": "Label before its publisher’s words on what is new in this version of a flow. Plural noun.",
+      "comment": "Label before its publisher’s words on what is new in this version of an automation. Plural noun.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3192,7 +3192,7 @@
       }
     },
     "pkg_grows_change_data": {
-      "comment": "In the list of what a flow, an automation, can do after an update: operation: the name of something a part of the software can do, or its publisher’s words about it.",
+      "comment": "In the list of what an automation, an automation, can do after an update: operation: the name of something a part of the software can do, or its publisher’s words about it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3204,7 +3204,7 @@
       }
     },
     "pkg_grows_claims": {
-      "comment": "In the list of what a flow, an automation, can do after an update: it says that something belongs to a Fonso, which has no effect. Agent Coordination is a part of the software. kind: what is claimed, a word from the flow, such as pull_request. recipient: the name of a Fonso, an agent, such as MC.",
+      "comment": "In the list of what an automation, an automation, can do after an update: it says that something belongs to a Fonso, which has no effect. Agent Coordination is a part of the software. kind: what is claimed, a word from the automation, such as pull_request. recipient: the name of a Fonso, an agent, such as MC.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3216,7 +3216,7 @@
       }
     },
     "pkg_grows_claims__the_audience": {
-      "comment": "In the list of what a flow, an automation, can do after an update: it says that something belongs to a Fonso, which has no effect. Agent Coordination is a part of the software. kind: what is claimed, a word from the flow, such as pull_request. Use this form for the Fonsos, agents, that the flow is made for.",
+      "comment": "In the list of what an automation, an automation, can do after an update: it says that something belongs to a Fonso, which has no effect. Agent Coordination is a part of the software. kind: what is claimed, a word from the automation, such as pull_request. Use this form for the Fonsos, agents, that the automation is made for.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3228,19 +3228,19 @@
       }
     },
     "pkg_grows_claims__the_running_fonso": {
-      "comment": "In the list of what a flow, an automation, can do after an update: it says that something belongs to a Fonso, which has no effect. Agent Coordination is a part of the software. kind: what is claimed, a word from the flow, such as pull_request. Use this form for the Fonso, an agent, that runs the flow.",
+      "comment": "In the list of what an automation, an automation, can do after an update: it says that something belongs to a Fonso, which has no effect. Agent Coordination is a part of the software. kind: what is claimed, a word from the automation, such as pull_request. Use this form for the Fonso, an agent, that runs the automation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Requests a claim for %(kind)@ for the Fonso running this flow. Agent Coordination does not act on this claim."
+            "value": "Requests a claim for %(kind)@ for the Fonso running this automation. Agent Coordination does not act on this claim."
           }
         }
       }
     },
     "pkg_grows_event": {
-      "comment": "In the list of what a flow, an automation, can do after an update: source: where the event comes from, such as github.",
+      "comment": "In the list of what an automation, an automation, can do after an update: source: where the event comes from, such as github.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3252,7 +3252,7 @@
       }
     },
     "pkg_grows_folder": {
-      "comment": "In the list of what a flow, an automation, can do after an update: folder: a path, such as ~/Work/site.",
+      "comment": "In the list of what an automation, an automation, can do after an update: folder: a path, such as ~/Work/site.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3264,7 +3264,7 @@
       }
     },
     "pkg_grows_folder_wider": {
-      "comment": "In the list of what a flow, an automation, can do after an update: folder: a path, such as ~/Work/site.",
+      "comment": "In the list of what an automation, an automation, can do after an update: folder: a path, such as ~/Work/site.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3276,7 +3276,7 @@
       }
     },
     "pkg_grows_folder_write": {
-      "comment": "In the list of what a flow, an automation, can do after an update: folder: a path, such as ~/Work/site.",
+      "comment": "In the list of what an automation, an automation, can do after an update: folder: a path, such as ~/Work/site.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3288,7 +3288,7 @@
       }
     },
     "pkg_grows_mentions": {
-      "comment": "In the list of what a flow, an automation, can do after an update: to mention a Fonso in a room, a chat, calls it there. room: the room’s name or number.",
+      "comment": "In the list of what an automation, an automation, can do after an update: to mention a Fonso in a room, a chat, calls it there. room: the room’s name or number.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3300,7 +3300,7 @@
       }
     },
     "pkg_grows_module_operation": {
-      "comment": "In the list of what a flow, an automation, can do after an update: module: the name of a part of the software, such as Automations; operation: the name of something a part of the software can do, such as send digest.",
+      "comment": "In the list of what an automation, an automation, can do after an update: module: the name of a part of the software, such as Automations; operation: the name of something a part of the software can do, such as send digest.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3312,7 +3312,7 @@
       }
     },
     "pkg_grows_on_behalf": {
-      "comment": "In the list of what a flow, an automation, can do after an update: A Fonso is an agent; don’t translate the word. operation: its publisher’s words on what the operation does.",
+      "comment": "In the list of what an automation, an automation, can do after an update: A Fonso is an agent; don’t translate the word. operation: its publisher’s words on what the operation does.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3324,7 +3324,7 @@
       }
     },
     "pkg_grows_operation": {
-      "comment": "In the list of what a flow, an automation, can do after an update: operation: the name of something a part of the software can do, or its publisher’s words about it, such as Post a message.",
+      "comment": "In the list of what an automation, an automation, can do after an update: operation: the name of something a part of the software can do, or its publisher’s words about it, such as Post a message.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3336,19 +3336,19 @@
       }
     },
     "pkg_grows_operation_of": {
-      "comment": "In the list of what a flow, an automation, can do after an update: operation: the name of a service, a colon and its publisher’s words on what the operation does, such as Slack: post a message.",
+      "comment": "In the list of what an automation, an automation, can do after an update: operation: the name of a service, a colon and its publisher’s words on what the operation does, such as Slack: post a message.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Can use a new operation of %(operation)@"
+            "value": "Can use a new operation (%(operation)@)"
           }
         }
       }
     },
     "pkg_grows_private_provider": {
-      "comment": "In the list of what a flow, an automation, can do after an update: provider: the maker of an AI model, such as openai.",
+      "comment": "In the list of what an automation, an automation, can do after an update: provider: the maker of an AI model, such as openai.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3360,7 +3360,7 @@
       }
     },
     "pkg_grows_site": {
-      "comment": "In the list of what a flow, an automation, can do after an update: site: a web address, such as api.example.com.",
+      "comment": "In the list of what an automation, an automation, can do after an update: site: a web address, such as api.example.com.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3372,7 +3372,7 @@
       }
     },
     "pkg_grows_site_method": {
-      "comment": "In the list of what a flow, an automation, can do after an update: method: a kind of web request, such as POST; site: a web address, such as api.example.com.",
+      "comment": "In the list of what an automation, an automation, can do after an update: method: a kind of web request, such as POST; site: a web address, such as api.example.com.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3384,7 +3384,7 @@
       }
     },
     "pkg_grows_spend_with": {
-      "comment": "In the list of what a flow, an automation, can do after an update: model calls are questions to an AI model. operation: the name of something a part of the software can do, or its publisher’s words about it.",
+      "comment": "In the list of what an automation, an automation, can do after an update: model calls are questions to an AI model. operation: the name of something a part of the software can do, or its publisher’s words about it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3396,19 +3396,19 @@
       }
     },
     "pkg_grows_unknown": {
-      "comment": "In the list of what a flow can do after an update: something this version of the app, Alfonso, doesn’t know.",
+      "comment": "In the list of what an automation can do after an update: something this version of the app, Alfonso, doesn’t know.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This flow requests additional access that Alfonso can’t describe."
+            "value": "This automation requests additional access that Alfonso can’t describe."
           }
         }
       }
     },
     "pkg_grows_use_on_behalf": {
-      "comment": "In the list of what a flow, an automation, can do after an update: A Fonso is an agent; don’t translate the word. operation: the name of something a part of the software can do.",
+      "comment": "In the list of what an automation, an automation, can do after an update: A Fonso is an agent; don’t translate the word. operation: the name of something a part of the software can do.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3468,7 +3468,7 @@
       }
     },
     "pkg_loading_source": {
-      "comment": "Line in place of a flow’s program text while it loads.",
+      "comment": "Line in place of an automation’s program text while it loads.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3528,7 +3528,7 @@
       }
     },
     "pkg_more_aud_agent": {
-      "comment": "In the list of what a flow, an automation, can do after an update: the flow is made for a different Fonso, an agent, than before.",
+      "comment": "In the list of what an automation, an automation, can do after an update: the automation is made for a different Fonso, an agent, than before.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3540,7 +3540,7 @@
       }
     },
     "pkg_more_aud_global": {
-      "comment": "In the list of what a flow, an automation, can do after an update: a workspace is a group of projects.",
+      "comment": "In the list of what an automation, an automation, can do after an update: a workspace is a group of projects.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3552,7 +3552,7 @@
       }
     },
     "pkg_more_aud_ws": {
-      "comment": "In the list of what a flow, an automation, can do after an update: a workspace is a group of projects.",
+      "comment": "In the list of what an automation, an automation, can do after an update: a workspace is a group of projects.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3564,7 +3564,7 @@
       }
     },
     "pkg_more_break": {
-      "comment": "In the list of what a flow, an automation, can do after an update: it can start a Fonso that the person has set to “Do not disturb”. recipient: the name of a Fonso, an agent, such as MC.",
+      "comment": "In the list of what an automation, an automation, can do after an update: it can start a Fonso that the person has set to “Do not disturb”. recipient: the name of a Fonso, an agent, such as MC.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3576,7 +3576,7 @@
       }
     },
     "pkg_more_break__the_audience": {
-      "comment": "In the list of what a flow, an automation, can do after an update: it can start a Fonso that the person has set to “Do not disturb”. Use this form for the Fonsos, agents, that the flow is made for.",
+      "comment": "In the list of what an automation, an automation, can do after an update: it can start a Fonso that the person has set to “Do not disturb”. Use this form for the Fonsos, agents, that the automation is made for.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3588,19 +3588,19 @@
       }
     },
     "pkg_more_break__the_running_fonso": {
-      "comment": "In the list of what a flow, an automation, can do after an update: it can start a Fonso that the person has set to “Do not disturb”. Use this form for the Fonso, an agent, that runs the flow.",
+      "comment": "In the list of what an automation, an automation, can do after an update: it can start a Fonso that the person has set to “Do not disturb”. Use this form for the Fonso, an agent, that runs the automation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Can wake the Fonso running this flow during Do not disturb."
+            "value": "Can wake the Fonso running this automation during Do not disturb."
           }
         }
       }
     },
     "pkg_more_cap_removed": {
-      "comment": "In the list of what a flow, an automation, can do after an update: how much money it can spend on AI models is no longer limited.",
+      "comment": "In the list of what an automation, an automation, can do after an update: how much money it can spend on AI models is no longer limited.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3612,7 +3612,7 @@
       }
     },
     "pkg_more_cap_run": {
-      "comment": "In the list of what a flow, an automation, can do after an update: model calls are questions to an AI model; a run is one time that the flow works.",
+      "comment": "In the list of what an automation, an automation, can do after an update: model calls are questions to an AI model; a run is one time that the automation works.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3624,7 +3624,7 @@
       }
     },
     "pkg_more_cap_usd": {
-      "comment": "In the list of what a flow, an automation, can do after an update: model calls are questions to an AI model.",
+      "comment": "In the list of what an automation, an automation, can do after an update: model calls are questions to an AI model.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3636,7 +3636,7 @@
       }
     },
     "pkg_more_cap_window": {
-      "comment": "In the list of what a flow, an automation, can do after an update: an amount of money counts for a stretch of time, which became shorter.",
+      "comment": "In the list of what an automation, an automation, can do after an update: an amount of money counts for a stretch of time, which became shorter.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3648,7 +3648,7 @@
       }
     },
     "pkg_more_digest_piggy": {
-      "comment": "In the list of what a flow, an automation, can do after an update: the summary waits until the Fonso gets a message anyway.",
+      "comment": "In the list of what an automation, an automation, can do after an update: the summary waits until the Fonso gets a message anyway.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3660,7 +3660,7 @@
       }
     },
     "pkg_more_digest_silent": {
-      "comment": "In the list of what a flow, an automation, can do after an update: nobody is told about it.",
+      "comment": "In the list of what an automation, an automation, can do after an update: nobody is told about it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3672,7 +3672,7 @@
       }
     },
     "pkg_more_digest_wake": {
-      "comment": "In the list of what a flow, an automation, can do after an update: it can start a Fonso that isn’t working, only for a summary.",
+      "comment": "In the list of what an automation, an automation, can do after an update: it can start a Fonso that isn’t working, only for a summary.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3684,7 +3684,7 @@
       }
     },
     "pkg_more_facts": {
-      "comment": "In the list of what a flow, an automation, can do after an update: facts are what the app has noted about a Fonso.",
+      "comment": "In the list of what an automation, an automation, can do after an update: facts are what the app has noted about a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3696,7 +3696,7 @@
       }
     },
     "pkg_more_facts_target": {
-      "comment": "In the list of what a flow, an automation, can do after an update: facts are what the app has noted about a Fonso. recipient: the name of a Fonso, an agent, such as MC.",
+      "comment": "In the list of what an automation, an automation, can do after an update: facts are what the app has noted about a Fonso. recipient: the name of a Fonso, an agent, such as MC.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3708,7 +3708,7 @@
       }
     },
     "pkg_more_facts_target__the_audience": {
-      "comment": "In the list of what a flow, an automation, can do after an update: facts are what the app has noted about a Fonso. Use this form for the Fonsos, agents, that the flow is made for.",
+      "comment": "In the list of what an automation, an automation, can do after an update: facts are what the app has noted about a Fonso. Use this form for the Fonsos, agents, that the automation is made for.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3720,19 +3720,19 @@
       }
     },
     "pkg_more_facts_target__the_running_fonso": {
-      "comment": "In the list of what a flow, an automation, can do after an update: facts are what the app has noted about a Fonso. Use this form for the Fonso, an agent, that runs the flow.",
+      "comment": "In the list of what an automation, an automation, can do after an update: facts are what the app has noted about a Fonso. Use this form for the Fonso, an agent, that runs the automation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Can read facts about the Fonso running this flow."
+            "value": "Can read facts about the Fonso running this automation."
           }
         }
       }
     },
     "pkg_more_facts_text": {
-      "comment": "In the list of what a flow, an automation, can do after an update: facts are what the app has noted about a Fonso.",
+      "comment": "In the list of what an automation, an automation, can do after an update: facts are what the app has noted about a Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3744,7 +3744,7 @@
       }
     },
     "pkg_more_max_targets": {
-      "comment": "In the list of what a flow, an automation, can do after an update: a run is one time that the flow works. count: the number as digits, such as 5.",
+      "comment": "In the list of what an automation, an automation, can do after an update: a run is one time that the automation works. count: the number as digits, such as 5.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3756,7 +3756,7 @@
       }
     },
     "pkg_more_notice_louder": {
-      "comment": "In the list of what a flow, an automation, can do after an update: such notices stand out for the person.",
+      "comment": "In the list of what an automation, an automation, can do after an update: such notices stand out for the person.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3768,7 +3768,7 @@
       }
     },
     "pkg_more_notice_sink": {
-      "comment": "In the list of what a flow, an automation, can do after an update: the owner is the person using the app.",
+      "comment": "In the list of what an automation, an automation, can do after an update: the owner is the person using the app.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3780,7 +3780,7 @@
       }
     },
     "pkg_more_secret_added": {
-      "comment": "In the list of what a flow, an automation, can do after an update: a key is a secret text that opens a service.",
+      "comment": "In the list of what an automation, an automation, can do after an update: a key is a secret text that opens a service.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3792,7 +3792,7 @@
       }
     },
     "pkg_more_secret_changed": {
-      "comment": "In the list of what a flow, an automation, can do after an update: a key is a secret text that opens a service.",
+      "comment": "In the list of what an automation, an automation, can do after an update: a key is a secret text that opens a service.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3804,7 +3804,7 @@
       }
     },
     "pkg_more_sink_digest": {
-      "comment": "In the list of what a flow, an automation, can do after an update: the summaries that it writes go to one more Fonso.",
+      "comment": "In the list of what an automation, an automation, can do after an update: the summaries that it writes go to one more Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3816,7 +3816,7 @@
       }
     },
     "pkg_more_sink_room": {
-      "comment": "In the list of what a flow, an automation, can do after an update: a room is a chat of several Fonsos and people.",
+      "comment": "In the list of what an automation, an automation, can do after an update: a room is a chat of several Fonsos and people.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3828,7 +3828,7 @@
       }
     },
     "pkg_more_sink_wait": {
-      "comment": "In the list of what a flow, an automation, can do after an update: on a board, a list of open work, something can stand as waiting, and the flow can end that.",
+      "comment": "In the list of what an automation, an automation, can do after an update: on a board, a list of open work, something can stand as waiting, and the automation can end that.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3840,7 +3840,7 @@
       }
     },
     "pkg_more_spend_money": {
-      "comment": "In the list of what a flow, an automation, can do after an update: model calls are questions to an AI model.",
+      "comment": "In the list of what an automation, an automation, can do after an update: model calls are questions to an AI model.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3852,7 +3852,7 @@
       }
     },
     "pkg_more_target_board": {
-      "comment": "In the list of what a flow, an automation, can do after an update: boards are the lists of open work that Fonsos keep.",
+      "comment": "In the list of what an automation, an automation, can do after an update: boards are the lists of open work that Fonsos keep.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3864,7 +3864,7 @@
       }
     },
     "pkg_more_target_board_read": {
-      "comment": "In the list of what a flow, an automation, can do after an update: boards are the lists of open work that Fonsos keep.",
+      "comment": "In the list of what an automation, an automation, can do after an update: boards are the lists of open work that Fonsos keep.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3876,7 +3876,7 @@
       }
     },
     "pkg_more_target_status": {
-      "comment": "In the list of what a flow, an automation, can do after an update: a Fonso is an agent; don’t translate the word.",
+      "comment": "In the list of what an automation, an automation, can do after an update: a Fonso is an agent; don’t translate the word.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3888,19 +3888,19 @@
       }
     },
     "pkg_more_template_body": {
-      "comment": "In the list of what a flow, an automation, can do after an update: the flow is made from a template, whose content changed.",
+      "comment": "In the list of what an automation, an automation, can do after an update: the automation is made from a template, whose content changed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The flow template changed."
+            "value": "The automation template changed."
           }
         }
       }
     },
     "pkg_more_template_params": {
-      "comment": "In the list of what a flow, an automation, can do after an update: the flow is made from a template, whose settings changed.",
+      "comment": "In the list of what an automation, an automation, can do after an update: the automation is made from a template, whose settings changed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3954,7 +3954,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This request needs a checked review."
+            "value": "The computer has to check the packages first."
           }
         }
       }
@@ -3996,7 +3996,7 @@
       }
     },
     "pkg_nothing_value": {
-      "comment": "Behind “Can read” or “Can change”: a flow can read or change nothing.",
+      "comment": "Behind “Can read” or “Can change”: an automation can read or change nothing.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4182,7 +4182,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The review was refused."
+            "value": "The decision was refused."
           }
         }
       }
@@ -4320,7 +4320,7 @@
       }
     },
     "pkg_runs": {
-      "comment": "Label before when a flow runs, such as “every day at 09:00”. A verb, “it runs”.",
+      "comment": "Label before when an automation runs, such as “every day at 09:00”. A verb, “it runs”.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4654,7 +4654,7 @@
       }
     },
     "pkg_source_digest": {
-      "comment": "Label before a long number that is worked out from a flow’s source code and changes with it.",
+      "comment": "Label before a long number that is worked out from an automation’s source code and changes with it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -4666,7 +4666,7 @@
       }
     },
     "pkg_source_title": {
-      "comment": "Button and title of the page that shows a flow’s program text.",
+      "comment": "Button and title of the page that shows an automation’s program text.",
       "extractionState": "manual",
       "localizations": {
         "en": {

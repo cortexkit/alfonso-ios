@@ -21,6 +21,8 @@ extension EnrollmentError: LocalizedError {
         case .accountSettingsUnreadable: return String(localized: .Enrollment.accountSettingsUnreadable)
         case .accountPinMalformed: return String(localized: .Enrollment.accountPinMalformed)
         case .accountChanged: return String(localized: .Enrollment.accountChanged)
+        case .accountKeyUnproven: return String(localized: .Enrollment.keyUnprovenJoin)
+        case .accountKeyChanged: return String(localized: .Enrollment.keyChangedJoin)
         }
     }
 

@@ -29,13 +29,6 @@ struct ConfigPlanWaitingSamplesTests {
         }
     }
 
-    /// The bytes of the phone's own recorded read by `method`.
-    private static func phone(_ member: String, _ method: FedOperation) throws -> Data {
-        let reads = try #require(try samples.object("waiting-card")[member] as? [Samples.Object])
-        let read = try #require(reads.first { $0["route"] as? String == "phone" && $0["method"] as? String == method.rawValue })
-        return try Samples.bytes(try #require(read["reply"]))
-    }
-
     @Test func everyReadShowsTheSameOpenCardWithoutAnEnd() throws {
         for (member, round) in [("operator_reads", UInt64(0)), ("operator_reads_asked_again", 1)] {
             let cards = try Self.reads(member)
@@ -43,69 +36,8 @@ struct ConfigPlanWaitingSamplesTests {
             #expect(cards.allSatisfy { $0 == card }, "\(member)")
             #expect(card.isPending && card.expiresAtMs == nil && card.round == round && card.replaces.isEmpty)
             #expect(card.unverified == (round == 0 ? nil : .init(code: "time", reportedAtMs: 259_210_000)))
-            #expect(try ConfigPlanCard.isFullyShown(#require(card.configPlan)))
+            #expect(card.isConfigPlan && card.served != nil)
         }
-    }
-
-    private func texts(_ record: ElicitationRecord, _ store: ElicitationStore) -> [String] {
-        let view = ConfigPlanCardView(store: store, record: record, computerName: "studio", clock: { store.time(on: 0) })
-        view.refreshContent()
-        view.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
-        view.layoutIfNeeded()
-        return UIKitComparison.visibleTexts(in: view)
-    }
-
-    /// The card was filed at ten seconds after 1970 on the recording's clock.
-    @Test func theCardIsApprovedThreeDaysLaterAndAgainWhenItIsAskedAgain() async throws {
-        let harness = try await ConfigPlanCardTests.harness()
-        let (client, store) = (harness.client, harness.store)
-        harness.clock.date = Date(timeIntervalSince1970: 259_210)
-        await client.script(.consentListPending, .body(try Self.phone("operator_reads", .consentListPending)))
-        await store.refresh()
-        let card = try #require(store.pending.first)
-        let model = store.configPlanModel(for: card)
-        #expect(!store.configPlanExpired(card) && ConfigPlanCard.status(card, store: store) == nil)
-        #expect(model.offersApprove(card, store: store) && model.offersDecline)
-        #expect(!texts(card, store).contains { $0.contains("Expire") })
-
-        for _ in 0..<2 { await client.script(.consentGet, .body(try Self.phone("operator_reads", .consentGet))) }
-        let recorded = try Self.samples.object("waiting-card", ["answer"])
-        await client.script(.consentAnswer, .body(try Samples.bytes(try #require(recorded["reply"]))))
-        await model.approve(card, store: store)
-        #expect(harness.maker.signatures == 1 && model.notice == nil)
-        let sent = try #require(await client.calls(.consentAnswer).first)
-        let params = try #require(recorded["params"] as? Samples.Object)
-        #expect(Set(sent.keys) == Set(params.keys))
-        for key in ["elicitationId", "choiceId", "expectedRound"] { #expect(sameJSON(sent[key]!, params[key]!), "\(key)") }
-        #expect(store.localState(id: card.id) == .answeredHere && store.pending.isEmpty)
-        #expect(ConfigPlanCard.status(card, store: store) == ConfigPlanCard.approved)
-
-        // The requester couldn't verify the answer, so the card asks again.
-        // That one has no end either.
-        harness.clock.date = Date(timeIntervalSince1970: 2 * 259_210)
-        await client.script(.consentListPending, .body(try Self.phone("operator_reads_asked_again", .consentListPending)))
-        await store.refresh()
-        let again = try #require(store.pending.first)
-        #expect(again.id == card.id && again.round == 1 && store.localState(id: again.id) == .none)
-        #expect(!store.configPlanExpired(again) && ConfigPlanCard.status(again, store: store) == nil)
-        #expect(store.configPlanModel(for: again).offersApprove(again, store: store))
-        #expect(texts(again, store).contains(ElicitationUnverifiedLine.message))
-    }
-
-    /// Core can end such a card without an answer, for example for a newer one. Nobody has said no then.
-    @Test func aWaitingCardThatEndedUnansweredSaysThatTheChangesStillWait() async throws {
-        let harness = try await ConfigPlanCardTests.harness()
-        await harness.client.script(.consentListPending, .body(try Self.phone("operator_reads", .consentListPending)))
-        await harness.store.refresh()
-        let card = try #require(harness.store.pending.first)
-        var ended = try Samples.parsed(try Self.phone("operator_reads", .consentGet))
-        var result = try #require(ended["result"] as? Samples.Object)
-        result["state"] = "expired"
-        ended["result"] = result
-        await harness.client.script(.consentGet, .body(try Samples.bytes(ended)))
-        let record = try #require(await harness.store.loadRecord(id: card.id))
-        #expect(record.state == "expired" && ConfigPlanCard.status(record, store: harness.store) == ConfigPlanCard.endedUnanswered)
-        #expect(texts(record, harness.store).contains(ConfigPlanCard.endedUnanswered))
     }
 
     @Test func onlyTheNewestCardIsListedAndTheOlderPageSaysItWasWithdrawn() async throws {
@@ -140,8 +72,6 @@ struct ConfigPlanWaitingSamplesTests {
         await computer.serve(card: try Samples.bytes(try Self.samples.object("replaced-card", ["first_card_now", "reply"])))
         let ended = try #require(await store.loadRecord(id: first.id))
         #expect(ended == cards[1])
-        let texts = texts(ended, store)
-        #expect(texts.contains(ConfigPlanCard.withdrawn) && !texts.contains("Decline"))
         #expect(store.pending == [try #require(cards.last)])
     }
 }

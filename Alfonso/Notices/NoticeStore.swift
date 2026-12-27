@@ -78,7 +78,8 @@ final class NoticeStore {
     private func publish(_ computer: String) {
         var seen = Set<Int64>()
         let rows = (heads[computer] ?? []) + (archives[computer]?.rows ?? [])
-        setRows(rows.filter { seen.insert($0.id).inserted }, computer: computer)
+        let name = computers.first { $0.id == computer }?.name
+        setRows(rows.filter { seen.insert($0.id).inserted }.map { $0.said(by: name) }, computer: computer)
     }
 
     private func setCursor(_ cursor: String?, computer: String) {

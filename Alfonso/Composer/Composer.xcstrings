@@ -2,13 +2,13 @@
   "sourceLanguage": "en",
   "strings": {
     "model_moved": {
-      "comment": "Error after the person picked another AI model for a Fonso, which has begun a new session, that is a new chat with its model, in the meantime. The list: of models. A Fonso is one of the person’s AI partners.",
+      "comment": "Error after the person picked another AI model for a Fonso, which has begun a new chat with its model in the meantime. The list: of models. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This Fonso moved to a new session, so the model wasn't changed. Open the list again."
+            "value": "This Fonso has begun a new chat, so the model wasn't changed. Open the list again."
           }
         }
       }

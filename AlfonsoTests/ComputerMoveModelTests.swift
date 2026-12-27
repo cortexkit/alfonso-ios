@@ -84,22 +84,22 @@ struct ComputerMoveModelTests {
         await rig.model.readTargets()
         let recorded = try #require(rig.model.tiles(now: MoveRig.now).last)
         #expect(recorded.canTake && recorded.warnings.last
-            == "A computer with no name doesn’t run Optional and Runner. What those services keep for Cedar waits there until they do.")
+            == "A computer with no name doesn’t run Optional and Runner. What those services keep for Cedar stays behind until they do.")
 
         let one = [["kind": "waits_for_module", "module": "colliculus"]]
-        let voice = "Home doesn’t run Voice and Media. What that service keeps for Cedar waits there until it does."
+        let voice = "Home doesn’t run Voice and Media. What that service keeps for Cedar stays behind until it does."
         await rig.studio.answer(.agentArchiveTargets, try rig.targets([MoveSamples.b: ["reasons": one]]))
         #expect(try await rig.tile(MoveSamples.b).warnings == [voice])
         let two = one + [["kind": "waits_for_module", "module": "basal"]]
         await rig.studio.answer(.agentArchiveTargets, try rig.targets([MoveSamples.b: ["reasons": two]]))
         #expect(try await rig.tile(MoveSamples.b).warnings
-            == ["Home doesn’t run Voice and Media and Automations. What those services keep for Cedar waits there until they do."])
+            == ["Home doesn’t run Voice and Media and Automations. What those services keep for Cedar stays behind until they do."])
         // The connection is said first.
         rig.fleet.computers[1].isConnected = false
         rig.publish()
         await rig.studio.answer(.agentArchiveTargets, try rig.targets([MoveSamples.b: ["reasons": one]]))
         #expect(try await rig.tile(MoveSamples.b).warnings
-            == ["Home isn’t connected. Until it is, Cedar can’t answer. You can stop the move at any time.", voice])
+            == ["Home isn’t connected. Until it is, Cedar can’t answer, and you can still stop the move.", voice])
     }
 
     @Test func aComputerThatIsOffSaysSinceWhen() async throws {
@@ -109,7 +109,7 @@ struct ComputerMoveModelTests {
         try await rig.ready()
         let tile = try await rig.tile(MoveSamples.b)
         #expect(tile.line == "Not connected · Last heard from 3 h ago" && tile.canTake)
-        #expect(tile.warnings == ["Home isn’t connected. Until it is, Cedar can’t answer. You can stop the move at any time."])
+        #expect(tile.warnings == ["Home isn’t connected. Until it is, Cedar can’t answer, and you can still stop the move."])
         // One that can't take the Fonso keeps its own reason.
         await rig.studio.answer(.agentArchiveTargets, try rig.targets([MoveSamples.b: [
             "can_take": false, "reasons": [["kind": "version_pair_untested", "module": "magic-context"]]]]))

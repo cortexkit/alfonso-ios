@@ -239,7 +239,7 @@ struct UserNoticePushTests {
             sealingKeys: { [harness.phone] }, senderComputers: { try harness.computers() },
             replayMarks: { harness.marks }, pictureDataForAgent: pictureDataForAgent,
              failureHistory: { failureHistory }, deliveredNotifications: { $0(previouslyDelivered) },
-             tapKey: { SymmetricKey(data: Data(repeating: 42, count: 32)) })
+             tapKey: { SymmetricKey(data: Data(repeating: 42, count: 32)) }, computerName: { _ in "Studio" })
         service.didReceive(request) { result = $0 }
         return try #require(result, "the extension must deliver even when a notice is unreadable")
     }
@@ -266,8 +266,8 @@ struct UserNoticePushTests {
         #expect(opened == 6)
     }
 
-    /// A notice can carry `words`, its text as codes for a translation. The English text beside them stays what the app shows.
-    @Test @MainActor func noticesWithCodesForTheirTextKeepTheirEnglish() throws {
+    /// A notice can carry `words`, its text as codes. The app and the alert write it from them, with the name of its computer.
+    @Test @MainActor func aNoticeWithCodesForItsTextNamesItsComputer() throws {
         let folder = Self.folder.deletingLastPathComponent().appendingPathComponent("notice-words-v1-pretag")
         func cases(_ file: String) throws -> [[String: Any]] {
             try #require(JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent(file))) as? [[String: Any]])
@@ -280,7 +280,23 @@ struct UserNoticePushTests {
         #expect(rows.count == 30 && rows.count { $0["words"] != nil } == 29)
         #expect(shown.notices.map(\.title) == rows.map { $0["title"] as? String })
         #expect(shown.notices.map(\.body) == rows.map { $0["body"] as? String })
-        #expect(try page(rows.map { $0.filter { $0.key != "words" } }) == shown)
+        let wordless = try page(rows.map { $0.filter { $0.key != "words" } }).notices
+        #expect(shown.notices.map { var notice = $0; notice.words = nil; return notice } == wordless)
+        // An older computer sends no words. Its notices stay as they came.
+        #expect(wordless.map { $0.said(by: "Studio") } == wordless)
+
+        // The list says them anew, so that a computer has its name in the place of "this computer" and "here".
+        let said = shown.notices.map { $0.said(by: "Studio", languages: ["en"]) }
+        for (notice, filed) in zip(said, wordless) {
+            let text = "\(notice.title) \(notice.body ?? "")", came = "\(filed.title) \(filed.body ?? "")"
+            #expect(!text.contains("this computer"), "\(text)")
+            #expect(text.contains("Studio") == (came.contains("this computer") || came.contains("The chat is here")
+                || came.contains("The copy here")), "\(text)")
+            #expect((notice.body == nil) == (filed.body == nil))
+        }
+        let gone = try #require(rows.firstIndex { ($0["title"] as? String) == "Key Guard was turned off on this computer." })
+        #expect(said[gone].title == "Key Guard was turned off on Studio.")
+        #expect(shown.notices[gone].said(by: "Studio", languages: ["de"]).title != said[gone].title)
 
         let pushes = try cases("push.json")
         #expect(pushes.count == 2)
@@ -290,8 +306,20 @@ struct UserNoticePushTests {
             let delivered = try deliver(fields, collapseID: try #require(params["collapse_id"] as? String))
             #expect(delivered.userInfo[PushPayloadKeys.extensionStage] as? String == PushExtensionStage.openedNotice)
             let title = try #require(fields["title"] as? String), body = try #require(fields["body"] as? String)
-            #expect(delivered.title == "Alfonso" && delivered.body == "\(title)\n\(body)")
+            let lines = delivered.body.components(separatedBy: "\n")
+            #expect(delivered.title == "Alfonso" && lines.first?.isEmpty == false)
+            // With codes the text is the shared library's, which can be newer than the computer's.
+            if fields["words"] == nil { #expect(delivered.body == "\(title)\n\(body)") }
+            #expect(lines.count == "\(title)\n\(body)".components(separatedBy: "\n").count)
         }
+        #expect(pushes.count { ($0["plaintext"] as? [String: Any])?["words"] != nil } == 1)
+
+        // The same alert for a notice that says "this computer".
+        var fields = try #require(pushes[0]["plaintext"] as? [String: Any])
+        for name in ["title", "body", "words"] { fields[name] = rows[gone][name] }
+        let params = try #require((pushes[0]["submit"] as? [String: Any])?["params"] as? [String: Any])
+        let delivered = try deliver(fields, collapseID: try #require(params["collapse_id"] as? String))
+        #expect(delivered.body.hasPrefix("Key Guard was turned off on Studio.") && !delivered.body.contains("this computer"))
     }
 
     @Test @MainActor func urgentAgentSampleShowsItsSenderAndWords() throws {

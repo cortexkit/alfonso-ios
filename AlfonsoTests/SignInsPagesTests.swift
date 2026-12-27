@@ -145,10 +145,10 @@ private actor SignInActionVault: ManagementClient {
 
         let imac = SignInsPresentation.row(try ManageSamples.row("oauth:anthropic:manage-imac"),
                                            computer: "Work MacBook", home: "Home iMac")
-        #expect(imac.identity == "A copy kept on Home iMac" && imac.state == nil && imac.trailing == nil)
+        #expect(imac.identity == "A copy. The original is on Home iMac." && imac.state == nil && imac.trailing == nil)
         let unknown = SignInsPresentation.row(try ManageSamples.row("oauth:anthropic:manage-copy"),
                                               computer: "Work MacBook", home: nil)
-        #expect(unknown.identity == "A copy kept on another computer")
+        #expect(unknown.identity == "A copy. The original is on another computer.")
 
         let held = SignInsPresentation.row(try ManageSamples.row("antigravity:google:manage-condition"),
                                            computer: "Work MacBook", home: nil)
@@ -237,7 +237,7 @@ private actor SignInActionVault: ManagementClient {
     @Test func aCopyShowsFactsOnlyAndWhereChangesHappen() throws {
         let page = SignInsPresentation.page(try ManageSamples.row("oauth:anthropic:manage-imac"), computer: "Work MacBook",
                                             home: "Home iMac", offered: Self.everything)
-        #expect(page.subtitle == "A copy kept on Home iMac")
+        #expect(page.subtitle == "A copy. The original is on Home iMac.")
         #expect(page.facts == [.init(label: "Kept on", value: "Home iMac", detail: "Not checked with that computer yet")])
         #expect(page.actions.isEmpty && page.access.isEmpty && page.versions == nil)
         #expect(page.closing == "Changes happen on Home iMac.")

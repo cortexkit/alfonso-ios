@@ -72,16 +72,15 @@ struct CingulateListReply: Sendable {
 /// can sign with the Secure Enclave, so a simulator requests ordinary cards only.
 enum CingulateClientFeatures {
     private static let ordinary = [ElicitationWireKeys.featureOptionGroup, ElicitationWireKeys.featureServedTime]
+    private static let grants = ["grant-card", "grant-card-groups", "grant-card-secrets", "grant-card-batch",
+                                 "grant-card-alternatives"] + ElicitationWireKeys.savedSecretFeatures
     private static let deviceAnswer = ordinary + [ElicitationWireKeys.featureSecretUseApproval,
         ConfigPlanCard.feature, ConfigPlanCard.filesFeature,
         FlowSecretsCard.grantsFeature]
     static let device = deviceAnswer + [ElicitationWireKeys.featureSecretUseEnvelope, SandboxEscapeCard.feature,
-        SandboxEscapeCard.alwaysProgramsFeature, VaultAccessCard.feature, RecoveryPasskeyPhoneCard.feature,
+        SandboxEscapeCard.alwaysProgramsFeature, SandboxEscapeCard.alwaysLabelFeature, VaultAccessCard.feature, RecoveryPasskeyPhoneCard.feature,
         FlowSecretsCard.entryStatementsFeature, FlowSecretsCard.fleetStatementsFeature]
-        + GrantAnswer.features + [ElicitationWireKeys.featureOptionPresence, ElicitationWireKeys.featureOptionGrant]
-    /// The features specific to a fleet-mode `secret_use` answer.
-    static let fleetSecretUseAnswer = [ElicitationWireKeys.featureSecretUseApproval,
-        ElicitationWireKeys.featureSecretUseEnvelope] + ElicitationWireKeys.savedSecretFeatures
+        + grants + [ElicitationWireKeys.featureOptionPresence, ElicitationWireKeys.featureOptionGrant]
     /// The computer refuses `consent.preview_open` from a simulator, so only
     /// device builds ask for cards with a temporary preview. Answers declare
     /// it only for a card that carries a preview.
@@ -100,6 +99,13 @@ enum CingulateClientFeatures {
         return Set(gated.compactMap { declared.contains($0.value) ? nil : $0.key })
     }()
 }
+
+/// A session snapshot that can be checked just before a queued write.
+protocol GrantBatchSessionSnapshot: Sendable {
+    nonisolated func presenceSessionSerial() -> UInt64?
+}
+
+extension FedManagementClient: GrantBatchSessionSnapshot {}
 
 /// One item of Cingulate's card watch (`consent.watch_pending`). The phone
 /// reads its type and the computer's time on its card (`ServedClock`), never
@@ -157,11 +163,7 @@ extension ManagementClient {
         }
     }
 
-    /// Answers one card. A vault-approved allow carries the exact envelope
-    /// bytes already accepted by the vault. A fleet-mode `secret_use` allow
-    /// carries the envelope this phone signed and its `signature`, which
-    /// Cingulate keeps for the vault to read. A settings-change approval
-    /// carries its signed statement and signature, exactly as signed.
+    /// Answers a recovery passkey request after the vault returns the file or the person declines.
     ///
     /// Sent as a tracked call: a failed call throws
     /// `ManagementTrackedCallError`, which carries the transport's effect id
@@ -169,8 +171,7 @@ extension ManagementClient {
     /// with `settledMutation` and `ElicitationReplyParser.answerOutcome(data:)`
     /// instead of being guessed at or sent again.
     func answerElicitation(
-        id: String, choiceID: String, envelope: Data? = nil, signature: Data? = nil,
-        signed: ConfigConsentSignedAnswer? = nil, expectedRound: UInt64? = nil, features: [String]? = nil,
+        id: String, choiceID: String, features: [String]? = nil,
         presenceVerified: Bool = false, clock: ServedClock? = nil, dispatchAllowed: (@Sendable () -> Bool)? = nil
     ) async throws -> ElicitationAnswerOutcome {
         var params: [String: any Sendable] = [
@@ -178,32 +179,7 @@ extension ManagementClient {
             ElicitationWireKeys.paramChoiceID: choiceID,
         ]
         if let features { params[ElicitationWireKeys.paramClientFeatures] = features }
-        if let envelope { params[ElicitationWireKeys.paramEnvelope] = Base64URL.encode(envelope) }
-        if let signature { params[ElicitationWireKeys.paramSignature] = Base64URL.encode(signature) }
-        if let expectedRound { params[ElicitationWireKeys.paramExpectedRound] = expectedRound }
         if presenceVerified { params[ElicitationWireKeys.paramUserPresence] = "verified" }
-        if let signed {
-            params["statement"] = Base64URL.encode(signed.statement)
-            params["signature_b64url"] = Base64URL.encode(signed.signature)
-        }
-        return try await submitAnswer(params, clock: clock, dispatchAllowed: dispatchAllowed)
-    }
-
-    /// Approvals accepts only the choice, card ID, features and, on Approve,
-    /// the card's one signature. Other cards' answer fields would invalidate it.
-    func answerGrant(id: String, answer: GrantAnswer, clock: ServedClock? = nil,
-                     dispatchAllowed: @escaping @Sendable () -> Bool) async throws -> ElicitationAnswerOutcome {
-        var params = answer.params
-        params[ElicitationWireKeys.paramElicitationID] = id
-        return try await submitAnswer(params, clock: clock, dispatchAllowed: dispatchAllowed)
-    }
-
-    /// Sends the card's one signature. The vault has already granted any
-    /// connections, so its envelope isn't sent here.
-    func answerFlowInstallGrants(id: String, answer: FlowInstallGrantsAnswer, clock: ServedClock? = nil,
-                                 dispatchAllowed: @escaping @Sendable () -> Bool) async throws -> ElicitationAnswerOutcome {
-        var params = answer.params
-        params[ElicitationWireKeys.paramElicitationID] = id
         return try await submitAnswer(params, clock: clock, dispatchAllowed: dispatchAllowed)
     }
 

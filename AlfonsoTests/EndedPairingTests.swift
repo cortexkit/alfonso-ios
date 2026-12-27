@@ -249,7 +249,7 @@ struct EndedPairingTests {
         (ComputerAbsence.silent, "Not answering · 1 Fonso", nil, false),
         (.accountUnreachable, "Not answering · 1 Fonso",
          "Couldn't ask for the way to Studio. Your account can't be reached right now.", false),
-        (.closesUnanswered, "Not answering · 1 Fonso", "This phone may have been unpaired there.", true),
+        (.closesUnanswered, "Not answering · 1 Fonso", "Somebody may have removed this phone there.", true),
         (.notInAccount, "Isn't in your account any more · 1 Fonso", "If you don't use it any more, remove it below.", false),
     ] as [(ComputerAbsence, String, String?, Bool)])
     func thePageSaysWhyAComputerIsntThere(_ absence: ComputerAbsence, line: String, why: String?, pairsAgain: Bool) async throws {

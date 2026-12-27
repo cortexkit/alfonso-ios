@@ -84,14 +84,14 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
     /// Switching a plugin off, removing a tool server or keeping fewer choices of an ability takes permissions away, each press as one entry
     /// however many they were.
     @Test(arguments: [
-        ("plugin-off", "Cedar | Removed: Cedar may use Mail | Removed | –", 4),
-        ("ability-reduced", "Alder | Removed: Calendar: Work and Home | Removed | Another device", 4),
+        ("plugin-off", "Cedar | Revoked: Cedar may use Mail | Revoked | –", 4),
+        ("ability-reduced", "Alder | Revoked: Calendar: Work and Home | Revoked | Another device", 4),
         ("denial-removed", "Cedar | Removed a \"Don't allow\": Mail to example.test | Removed | –", 4),
-        ("without-by", "Birch | Removed: Birch may use Maps | Removed | –", 4),
-        ("server-removed", "For Cedar, Birch, and Alder | Removed: Cedar may use Map tool 1, and 69 more | Removed | –", 68),
+        ("without-by", "Birch | Revoked: Birch may use Maps | Revoked | –", 4),
+        ("server-removed", "For Cedar, Birch, and Alder | Revoked: Cedar may use Map tool 1, and 69 more | Revoked | –", 68),
     ])
     func removalsBySomethingElseAreWorded(file: String, row: String, facts: Int) throws {
-        let url = SignedSample.fixtures.appendingPathComponent("approvals-history-removals-v1-pretag/\(file).json")
+        let url = SignedSample.fixtures.appendingPathComponent("history-removals-v1/\(file).json")
         let sample = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         let history = try #require(sample["history"] as? [String: Any])
         let page = try AnswerHistoryReader.page(from: FedManagementClient.decodeReply(
@@ -101,6 +101,17 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
         #expect(Self.rows(page.entries, names: names) == [row])
         #expect(page.entries.map(\.details.count) == [facts])
         #expect(page.entries.map { AnswerHistoryWords.tone($0) } == [.neutral])
+    }
+
+    /// A permission that was revoked says "Revoked"; only a "Don't allow" that was taken away says "Removed".
+    @Test func aRevokedPermissionAndARemovedDenialAreToldApart() async throws {
+        let step = try #require(try AnswerHistorySamples.steps("removed", set: "answer-history-v1")
+            .first { $0.story == "the removals" })
+        #expect(try await Self.rows(Self.page(step)).map { $0.components(separatedBy: " | ").dropFirst().prefix(2).joined(separator: " | ") } == [
+            "Removed a \"Don't allow\": Sending email to example.test | Removed",
+            "Revoked: use weather-key on api.weather.example/v1 | Revoked",
+            "Revoked: Send email from this account | Revoked",
+        ])
     }
 
     // MARK: pages.json
@@ -116,7 +127,7 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
         #expect(rows == [
             "Credential Vault, for Cedar | Secret weather-key, sent only to api.weather.example/v1. For Cedar, on 2 computers. | Not allowed | Zoe's phone",
             "Quick session | Run: rm -r old-plans | Not allowed | Zoe's phone",
-            "Marble | Change /Users/zoe/garden/plan.md | Allowed for this task | Alfonso on Studio",
+            "Marble | Change /Users/zoe/garden/plan.md | Always allowed | Alfonso on Studio",
             "Laptop · Marble | Change the planting board | Allowed once | Alfonso on Studio",
             "Cedar | Use 2 saved secrets | Allowed in part | Zoe's phone",
             "Cedar | Send email with Gmail | Allowed once | Zoe's phone",
@@ -183,13 +194,13 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
         let step = try Self.step("pages", story: "one agent")
         #expect(step.route == "computer" && step.params["agent_id"] as? String == "agent-marble")
         let page = try await Self.page(step)
-        #expect(Self.rows(page) == ["Marble | Change /Users/zoe/garden/plan.md | Allowed for this task | Alfonso on Studio"])
+        #expect(Self.rows(page) == ["Marble | Change /Users/zoe/garden/plan.md | Always allowed | Alfonso on Studio"])
 
         let client = RecordedHistoryPages([step])
         let model = Self.model(client)
         await model.choose(fonsoID: "agent-marble")
         #expect(model.answers.map(\.entry.id) == ["acc_9"])
-        #expect(Self.rows(model.answers.map(\.entry), names: model.names) == ["Marble | Change /Users/zoe/garden/plan.md | Allowed for this task | Alfonso on Studio"])
+        #expect(Self.rows(model.answers.map(\.entry), names: model.names) == ["Marble | Change /Users/zoe/garden/plan.md | Always allowed | Alfonso on Studio"])
     }
 
     /// Typed `answerHistory` sends the filters and cursor a step records, for
@@ -331,21 +342,22 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
         #expect(page.entries.map(\.kind) == ["permission_removed", "permission_removed", "permission_removed"])
         #expect(page.entries.map(\.summary) == [
             "Removed a \"Don't allow\": Sending email to example.test",
-            "Removed: use weather-key on api.weather.example/v1",
-            "Removed: Send email from this account",
+            "Revoked: use weather-key on api.weather.example/v1",
+            "Revoked: Send email from this account",
         ])
         // Three successful revokes left three entries; the declined one left none.
         #expect(page.entries.map(\.answeredAtMs) == [steps[3].clockMs, steps[2].clockMs, steps[1].clockMs])
         #expect(page.entries.map(\.answeredBy.verified) == [true, nil, nil] as [Bool?])
         for entry in page.entries {
             #expect(entry.title == entry.summary && entry.prompt == nil && entry.facts.isEmpty && entry.details.count == 4)
-            #expect(entry.choice?.answer == "Removed" && entry.choice?.effect == "remove" && entry.choice?.standing == false)
-            #expect(AnswerHistoryWords.answer(entry) == "Removed" && AnswerHistoryWords.tone(entry) == .neutral && !AnswerHistoryWords.isRefusal(entry))
+            let answer = entry.id == page.entries.first?.id ? "Removed" : "Revoked"
+            #expect(entry.choice?.answer == answer && entry.choice?.effect == "remove" && entry.choice?.standing == false)
+            #expect(AnswerHistoryWords.answer(entry) == answer && AnswerHistoryWords.tone(entry) == .neutral && !AnswerHistoryWords.isRefusal(entry))
         }
         #expect(Self.rows(page) == [
             "Laptop · Marble | Removed a \"Don't allow\": Sending email to example.test | Removed | Zoe's phone",
-            "Cedar | Removed: use weather-key on api.weather.example/v1 | Removed | Zoe's phone",
-            "Cedar | Removed: Send email from this account | Removed | Zoe's phone",
+            "Cedar | Revoked: use weather-key on api.weather.example/v1 | Revoked | Zoe's phone",
+            "Cedar | Revoked: Send email from this account | Revoked | Zoe's phone",
         ])
     }
 
@@ -358,7 +370,7 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
         let list = AnswerHistoryList(model, now: Date(timeIntervalSince1970: 1_800_000_000), creature: { _ in nil })
         let rows = list.days.flatMap(\.rows)
         #expect(rows.map(\.title) == model.answers.map(\.entry.summary))
-        #expect(rows.map(\.answer) == ["Removed", "Removed", "Removed"])
+        #expect(rows.map(\.answer) == ["Removed", "Revoked", "Revoked"])
         #expect(rows.allSatisfy { $0.tone == .neutral && $0.opens && $0.place == "Zoe's phone" })
         #expect(rows.map(\.asker) == ["Laptop · Marble", "Cedar", "Cedar"])
     }

@@ -77,13 +77,13 @@ struct ChatToolKindsTests {
     }
 
     /// The shared library names a kind by an English verb and noun. The words a chat
-    /// shows for it come from the catalog, and in English they are the same.
+    /// shows for it come from the catalog, and in English they are the same but for one: a channel is a room in the app.
     @Test func aCountedKindShowsWhatItsNamesInTheSharedLibrarySay() {
         for kind in ChatToolKinds.Counted.allCases {
             let tally = kind.tally
             for count in 1...3 {
                 let joined = if let noun = tally.noun {
-                    "\(tally.verb) \(count) \(count == 1 ? noun.singular : noun.plural)"
+                    "\(tally.verb) \(count) \(count == 1 ? noun.singular : noun.plural)".replacing("channel", with: "room")
                 } else { count > 1 && !tally.once ? "\(tally.verb) \(count) times" : tally.verb }
                 #expect(tally.phrase(count) == joined)
             }

@@ -524,7 +524,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn’t sign in with Email. Try again."
+            "value": "Couldn’t sign in with the code from the email. Try again."
           }
         }
       }
@@ -536,7 +536,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn’t sign in with Passkey. Try again."
+            "value": "Couldn’t sign in with your passkey. Try again."
           }
         }
       }
@@ -789,6 +789,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "This phone joins by itself soon unless someone cancels the request."
+          }
+        }
+      }
+    },
+    "key_changed_join": {
+      "comment": "Security warning after a sign-in. An account has a key with which it signs the list of its computers and phones, and this phone has kept the key from before. The gear opens the settings; “Repair options” is a page there and “Allow a different account” a button on it, which also makes the phone forget the old key.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account's signing key isn't the one this phone recorded, so it didn't join. If you know the key was changed, tap the gear, then Repair options, then Allow a different account."
+          }
+        }
+      }
+    },
+    "key_unproven": {
+      "comment": "Error on the page that waits for the account. Another sentence follows, such as “Trying again at 14:30.” An account has a key with which it signs the list of its computers and phones. The phone takes it only when CortexKit vouches for it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check that your account's key comes from CortexKit."
+          }
+        }
+      }
+    },
+    "key_unproven_join": {
+      "comment": "Error after a sign-in. An account has a key with which it signs the list of its computers and phones. The phone takes it only when CortexKit vouches for it, and otherwise doesn't join the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone couldn't check that your account's key comes from CortexKit, so it didn't join. Update the app or try again later."
           }
         }
       }
@@ -1133,7 +1169,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(count)lld approvals"
+                  "value": "your answers to %(count)lld approvals"
                 }
               }
             }

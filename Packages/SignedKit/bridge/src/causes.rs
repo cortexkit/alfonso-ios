@@ -9,13 +9,13 @@ use cause_words::{
     Asked, Causes, Names, Quote, Reader, Step, Told, Where, command_title, details, link_title,
     on_computer, tell,
 };
-use sentences::{Language, Of, Piece, Sentence, TimeForm};
+use sentences::{Language, Of, Sentence};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
 use crate::{
     Reply, input,
-    say::{Say, enums, members, object, words},
+    say::{Say, members, object, words},
 };
 
 #[derive(Deserialize)]
@@ -40,16 +40,16 @@ struct Tell {
 /// The computer that all of this is about. It's always another one than the phone.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct ComputerSays {
+pub(crate) struct ComputerSays {
     /// Empty when the app has no name for it.
-    name: String,
-    id: Option<String>,
+    pub(crate) name: String,
+    pub(crate) id: Option<String>,
 }
 
 /// What the app itself calls things, each by its id.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct NamesSay {
+pub(crate) struct NamesSay {
     computers: BTreeMap<String, String>,
     fonsos: BTreeMap<String, String>,
     projects: BTreeMap<String, String>,
@@ -66,7 +66,9 @@ impl Names for NamesSay {
             Of::Provider => &self.providers,
             Of::Module => &self.modules,
             // These have their names in the crate or in what the program has sent.
-            Of::Program | Of::Model | Of::Other => return None,
+            Of::Program | Of::Model | Of::Other | Of::Workspace | Of::Plugin | Of::Address => {
+                return None;
+            }
         };
         names.get(id).cloned()
     }
@@ -159,41 +161,6 @@ impl Say for Quote {
     }
 }
 
-impl Say for Sentence {
-    fn say(&self) -> Value {
-        let Self { language, pieces } = self;
-        let language = &language.tag();
-        members!(language, pieces)
-    }
-}
-
-impl Say for Of {
-    fn say(&self) -> Value {
-        match self {
-            Self::Fonso => "fonso",
-            Self::Computer => "computer",
-            Self::Project => "project",
-            Self::Provider => "provider",
-            Self::Program => "program",
-            Self::Module => "module",
-            Self::Model => "model",
-            Self::Other => "other",
-        }
-        .into()
-    }
-}
-
-impl Say for TimeForm {
-    fn say(&self) -> Value {
-        match self {
-            Self::Moment => "moment",
-            Self::Day => "day",
-            Self::Left => "left",
-        }
-        .into()
-    }
-}
-
 // Written out, so that a step that the crate adds stops the build here and gets its page in the app.
 words! {
     Step {
@@ -217,19 +184,6 @@ words! {
         OpenFonsos => "open_fonsos",
         RepairRoom => "repair_room",
         OpenAutomations => "open_automations",
-    }
-}
-
-enums! {
-    Piece {
-        Piece::Words(text) => "words"(text),
-        Piece::Name { text, of, id } => "name"(text, of, id),
-        Piece::Quote { text, from } => "quote"(text, from),
-        Piece::Count(count) => "count"(count),
-        Piece::Size(bytes) => "size"(bytes),
-        Piece::Money { nanos, currency } => "money"(nanos, currency),
-        Piece::Time { at, form } => "time"(at, form),
-        Piece::Duration(milliseconds) => "duration"(milliseconds),
     }
 }
 

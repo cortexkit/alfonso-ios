@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import os
 import SubcChatAskSupport
 import SubcFed
 import UIKit
@@ -37,6 +38,9 @@ struct AccountClient: Sendable {
     /// so neither this nor the lookups above ask which stores are in use when
     /// they run.
     var keychain = AppStores.current.keychain
+    /// Shows that the signing key of an account comes from CortexKit. Nil, the default, asks CortexKit's own list; tests bring theirs.
+    var keyProof: AccountKeyProof?
+    var accountKeys: AccountKeyProof { keyProof ?? .live(session, preferences: preferences) }
 
     // MARK: Login (native email code)
 
@@ -357,7 +361,7 @@ struct AccountClient: Sendable {
                 "x25519_proof_hex": proofs.x25519ProofHex,
                 "rotation_sig_hex": proofs.ed25519SignatureHex,
             ],
-            bearer: accountJWT, generation: generation)
+            bearer: accountJWT, generation: generation, provesAccountKey: true)
         // The check and the synchronous storage writes share the actor that
         // retires the sign-in attempt. Cancellation cannot occur between them.
         try recheck()
@@ -368,17 +372,35 @@ struct AccountClient: Sendable {
             try persistPending(record, pending.enrollmentToken)
             return .pending(record)
         }
+        // Nothing of the reply is kept before its key is proven. Asking for the newest list can take a moment, so the checks above run again.
+        let accountKey = try await provenKey(in: reply, of: account)
+        try recheck()
         let outcome: EnrollmentOutcome = try Self.decodeSnakeCase(reply)
-        // Verify this reply's snapshot against a key pinned by a PREVIOUS
-        // enrollment, if one exists. Read it BEFORE persistSigningKeyPin
-        // overwrites it with this reply's own key: a key that arrives beside
-        // the snapshot it would verify cannot vouch for it, so on a first
-        // enrollment this is nil and the snapshot is shape-checked only.
-        let pin = independentSigningPin()
+        // The proven key also checks this reply's snapshot. Without its
+        // certificate, a key that arrives beside the snapshot couldn't vouch for it.
+        let pin = DeviceRecordVerifier.SigningKeyPin(accountKey)
         let completion = try Self.complete(outcome, identity: identity, preferences: preferences,
                                            protectedDataAvailable: protectedDataAvailable(), persistToken: persistToken, pin: pin)
         Self.persistSigningKeyPin(from: outcome, preferences: preferences)
         return .completed(completion)
+    }
+
+    /// The account's signing key in a reply that joins this phone to `account`. Throws if nothing shows that it comes from CortexKit, and if
+    /// this phone has recorded another key for the same account: then only the person can know whether the key was changed.
+    @MainActor
+    private func provenKey(in reply: Data, of account: String) async throws -> RdvAccountSigningKeyPin {
+        let key: RdvAccountSigningKeyPin
+        do {
+            key = try await accountKeys.judged(for: account) { try $0.provenKey(inReply: reply) }
+        } catch let error as DeviceApprovalError {
+            PendingEnrollmentStorage.log.error("the account's signing key isn't proven: \(error.code.rawValue, privacy: .public)")
+            throw EnrollmentError.accountKeyUnproven
+        }
+        let recorded = try? FedSettings.loadForEnrollment(preferences: preferences)
+        if recorded?.accountULID == account, let pin = independentSigningPin(), pin != DeviceRecordVerifier.SigningKeyPin(key) {
+            throw EnrollmentError.accountKeyChanged
+        }
+        return key
     }
 
     /// Finishes an enrollment whose device token arrived in a collect reply
@@ -466,15 +488,16 @@ struct AccountClient: Sendable {
         settings.save(preferences: preferences)
     }
 
-    /// How SubcFed should trust the account signing key in a collect reply:
-    /// against the key a previous enrollment recorded, or, with none
-    /// recorded, the key the reply carries (it arrives over HTTPS on this
-    /// enrollment's own authenticated request).
-    static func collectTrust(preferences: SharedPreferences = .current) -> DeviceApprovalCollectTrust {
-        guard let pin = independentSigningPin(preferences: preferences),
+    /// Whose word counts for the account signing key in a collect reply: this
+    /// phone's own record from an earlier enrollment, or, with none recorded,
+    /// CortexKit's certificate. The record of an account that the person has
+    /// told this phone to forget says nothing about the next one.
+    func collectTrust() -> AccountKeyTrust {
+        guard let settings = try? FedSettings.loadForEnrollment(preferences: preferences), !settings.accountULID.isEmpty,
+              let pin = independentSigningPin(),
               let key = try? Curve25519.Signing.PublicKey(rawRepresentation: pin.ed25519PublicKey)
-        else { return .firstEnrollment }
-        return .pinned(RdvAccountSigningKeyPin(keyId: pin.keyID, ed25519PublicKey: key))
+        else { return .proof(accountKeys) }
+        return .recorded(RdvAccountSigningKeyPin(keyId: pin.keyID, ed25519PublicKey: key))
     }
 
     /// Records the account this device enrolled into, so a later enrollment into a
@@ -1139,10 +1162,11 @@ struct AccountClient: Sendable {
         bearer: String? = nil,
         stepUp: String? = nil,
         generation: UUID? = nil,
-        blocksRedirects: Bool = false
+        blocksRedirects: Bool = false,
+        provesAccountKey: Bool = false
     ) async throws -> Data {
         try await send(url, encodableBody: body, bearer: bearer, stepUp: stepUp,
-                       generation: generation, blocksRedirects: blocksRedirects)
+                       generation: generation, blocksRedirects: blocksRedirects, provesAccountKey: provesAccountKey)
     }
 
     private func send(
@@ -1151,7 +1175,8 @@ struct AccountClient: Sendable {
         bearer: String? = nil,
         stepUp: String? = nil,
         generation suppliedGeneration: UUID? = nil,
-        blocksRedirects: Bool = false
+        blocksRedirects: Bool = false,
+        provesAccountKey: Bool = false
     ) async throws -> Data {
         let generation = try suppliedGeneration ?? deletionGate.activeGeneration()
         try deletionGate.check(generation)
@@ -1163,6 +1188,7 @@ struct AccountClient: Sendable {
             request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization")
         }
         if let stepUp { request.setValue(stepUp, forHTTPHeaderField: "CK-Step-Up") }
+        if provesAccountKey { request.asksForAccountKeyCertificate() }
         request.httpBody = try JSONEncoder().encode(body)
 
         let (data, response) = try await CortexKitServiceCall.data(
@@ -1255,7 +1281,14 @@ struct AccountClient: Sendable {
 /// protocol so tests can stand in for the service and see the exact bytes the
 /// phone sends.
 protocol DeviceApprovalTransport: Sendable {
-    func exchange(method: String, path: String, body: Data?, bearer: String?) async throws -> (body: Data, status: Int)
+    /// With `provesAccountKey` the reply to a joining also has CortexKit's certificate for the account's signing key.
+    func exchange(method: String, path: String, body: Data?, bearer: String?, provesAccountKey: Bool) async throws -> (body: Data, status: Int)
+}
+
+extension DeviceApprovalTransport {
+    func exchange(method: String, path: String, body: Data?, bearer: String?) async throws -> (body: Data, status: Int) {
+        try await exchange(method: method, path: path, body: body, bearer: bearer, provesAccountKey: false)
+    }
 }
 
 /// Why a device-approval request got no reply, split by whether the service
@@ -1271,7 +1304,7 @@ enum DeviceApprovalTransportError: Error, Equatable {
 }
 
 extension AccountClient: DeviceApprovalTransport {
-    func exchange(method: String, path: String, body: Data?, bearer: String?) async throws -> (body: Data, status: Int) {
+    func exchange(method: String, path: String, body: Data?, bearer: String?, provesAccountKey: Bool) async throws -> (body: Data, status: Int) {
         let generation = try deletionGate.activeGeneration()
         let joining = path.hasPrefix("/v1/device/enrollment")
         if !joining { try checkBearer(bearer) }
@@ -1292,6 +1325,7 @@ extension AccountClient: DeviceApprovalTransport {
         if let bearer {
             request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization")
         }
+        if provesAccountKey { request.asksForAccountKeyCertificate() }
         let data: Data
         let response: URLResponse
         do {

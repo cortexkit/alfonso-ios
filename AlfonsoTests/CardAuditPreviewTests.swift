@@ -43,7 +43,6 @@ struct CardAuditPreviewTests {
         #expect(basalElement("Automations asks", in: window) != nil)
         let viewport = window.convert(window.bounds, to: window.screen.coordinateSpace)
         if card == .flowSecrets {
-            #expect(basalElement(FlowSecretsCard.unreadableLine, in: window) == nil)
             for name in ["inventory-token", "status-token"] {
                 #expect(SecretUseSamples.accessibilityLabels(in: window).contains { $0.contains(name) })
             }
@@ -298,9 +297,8 @@ struct CardAuditPreviewTests {
                 await registry.sessionReady(computerID: ConfigConsentKeyTests.computer, client: client)
                 let settingsStore = ElicitationStore(clients: [client], now: { date }, configConsent: registry)
                 settingsStore.apply(page: ElicitationListPage(records: [record], unreadable: []))
-                try await draw.save("approval-settings-pending", height: 920, controller: ApprovalCardTestHost(
-                    ConfigPlanCardView(store: settingsStore, record: record, computerName: "Studio", clock: { date }),
-                    asker: AskAsker(title: ConfigPlanCard.fromLine(computer: "Studio"), creature: nil, tint: .neutral)))
+                try await draw.save("approval-settings-pending", height: 920, controller: ElicitationScreen(
+                    elicitationID: record.id, store: settingsStore, computerNames: ["Studio"], clock: { date }))
             }
         }
         for kind in ["sudo-typed", "sudo-vault", "ssh-agent", "ssh-passphrase", "ssh-vault"] {

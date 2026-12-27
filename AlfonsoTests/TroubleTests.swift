@@ -79,7 +79,7 @@ struct TroubleTests {
     /// The page keeps the causes, so an open page can say them again for another language or under another name of the computer.
     @Test func theSameCausesFollowTheLanguageAndTheComputersName() throws {
         let ended = #"{"code":"local_login_ended","group":"sign_in","values":{"program":{"id":"claude-code"},"provider":{"id":"claude"}}}"#
-        func help(_ computer: String, _ languages: [String]) throws -> CauseWords.Sentence {
+        func help(_ computer: String, _ languages: [String]) throws -> SharedSentence {
             try #require(try TroubleSamples.trouble(ended, on: computer, languages: languages).first.help)
         }
         #expect(try text.string(help("studio", ["en"])) == "Sign in again in Claude Code on studio.")
@@ -96,8 +96,8 @@ struct TroubleTests {
         #expect(String(decoding: entry.causes.object, as: UTF8.self) == #"{"causes":\#(sent)}"#)
     }
 
-    private func sentence(_ language: String, _ pieces: String) throws -> CauseWords.Sentence {
-        try JSONDecoder().decode(CauseWords.Sentence.self, from: Data(#"{"language":"\#(language)","pieces":[\#(pieces)]}"#.utf8))
+    private func sentence(_ language: String, _ pieces: String) throws -> SharedSentence {
+        try JSONDecoder().decode(SharedSentence.self, from: Data(#"{"language":"\#(language)","pieces":[\#(pieces)]}"#.utf8))
     }
 
     @Test func numbersAreWrittenInTheSentencesLanguageWithThePhonesRegion() throws {
@@ -127,7 +127,7 @@ struct TroubleTests {
     /// side says, so those pages must not show one.
     @Test func noPageThatAsksForAYesShowsAReason() throws {
         let app = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Alfonso")
-        let names = try Regex(#"\b(Trouble[A-Z]?\w*|CauseWords|CauseText)\b"#)
+        let names = try Regex(#"\b(Trouble[A-Z]?\w*|CauseWords)\b"#)
         for folder in ["Approvals", "Elicitations"] {
             let walker = try #require(FileManager.default.enumerator(at: app.appendingPathComponent(folder), includingPropertiesForKeys: nil))
             let files = walker.compactMap { $0 as? URL }.filter { $0.pathExtension == "swift" }

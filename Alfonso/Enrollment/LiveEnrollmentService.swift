@@ -188,6 +188,7 @@ struct EnrollmentFailureNotice: Equatable {
         case sentence(String)
         case accountMismatch
         case accountUnverifiable
+        case accountKeyChanged
     }
 
     private let copy: Copy
@@ -215,6 +216,10 @@ struct EnrollmentFailureNotice: Equatable {
             copy = .accountMismatch
         case .accountUnverifiable:
             copy = .accountUnverifiable
+        case .accountKeyUnproven:
+            copy = .sentence(String(localized: .Enrollment.keyUnprovenJoin))
+        case .accountKeyChanged:
+            copy = .accountKeyChanged
         case .refused(code: "enrolled_elsewhere", _, _):
             // The phone's key can be in one account at a time, so signing in
             // again doesn't help.
@@ -239,6 +244,7 @@ struct EnrollmentFailureNotice: Equatable {
         case let .sentence(text): text
         case .accountMismatch: String(localized: .Enrollment.linkedElsewhere) + " " + accountRecovery.guidance
         case .accountUnverifiable: String(localized: .Enrollment.notConfirmedAccount)
+        case .accountKeyChanged: String(localized: .Enrollment.keyChangedJoin)
         }
     }
 
@@ -374,7 +380,7 @@ final class LoginModel {
     private let client: AccountClient
     private let pendingStorage: PendingEnrollmentStorage
     private let protectedDataAvailable: () -> Bool
-    private let approvalTrust: () -> DeviceApprovalCollectTrust
+    private let approvalTrust: () -> AccountKeyTrust
     private let approvalCompletion: ((Data) async throws -> Void)?
     private let readAPNsToken: () -> String?
     private let readDeviceToken: () -> String?
@@ -513,7 +519,7 @@ final class LoginModel {
          pushSealingKey: PushSealingKey = .shared,
          publicationExclusion: PushRoutePublicationExclusion = .shared,
          protectedDataAvailable: @escaping () -> Bool = { UIApplication.shared.isProtectedDataAvailable },
-         approvalTrust: (() -> DeviceApprovalCollectTrust)? = nil,
+         approvalTrust: (() -> AccountKeyTrust)? = nil,
          approvalCompletion: ((Data) async throws -> Void)? = nil,
          readAPNsToken: @escaping () -> String? = { PushRegistrationReport.shared.deviceTokenHex },
          readDeviceToken: @escaping () -> String? = { [tokens = DeviceTokenStore()] in tokens.load() },
@@ -523,7 +529,7 @@ final class LoginModel {
         self.pushSealingKey = pushSealingKey
         self.publicationExclusion = publicationExclusion
         self.protectedDataAvailable = protectedDataAvailable
-        self.approvalTrust = approvalTrust ?? { AccountClient.collectTrust(preferences: client.preferences) }
+        self.approvalTrust = approvalTrust ?? { client.collectTrust() }
         self.approvalCompletion = approvalCompletion
         self.readAPNsToken = readAPNsToken
         self.readDeviceToken = readDeviceToken
@@ -1056,7 +1062,8 @@ final class LoginModel {
         }
         let provider = attempt.map { $0.method != .email } ?? false
         switch error as? EnrollmentError {
-        case .accountMismatch, .accountUnverifiable, .accountSettingsUnreadable, .accountPinMalformed, .accountChanged:
+        case .accountMismatch, .accountUnverifiable, .accountSettingsUnreadable, .accountPinMalformed, .accountChanged,
+             .accountKeyUnproven, .accountKeyChanged:
             resetSignIn(to: .methods)
         default:
             switch stage {

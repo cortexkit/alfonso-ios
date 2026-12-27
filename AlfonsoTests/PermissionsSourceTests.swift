@@ -182,7 +182,7 @@ struct PermissionsSourceTests {
         #expect(page.revokeConfirmationTitle(for: denied) == "Remove this refusal?")
         #expect(page.revokeConfirmButtonTitle(for: denied) == "Remove")
         #expect(page.revokeConfirmationMessage(for: denied)
-            == "Remove this refusal on Juniper. Juniper · Sage can then do again what you allowed before, unless another refusal covers it.")
+            == "This removes the refusal on Juniper. Juniper · Sage can then do again what you allowed before, unless another refusal covers it.")
         #expect(page.revokeConfirmationTitle(for: allowed) == "Revoke Mail?")
         #expect(page.revokeConfirmButtonTitle(for: allowed) == "Revoke")
         #expect(page.canRevoke(allowed) && page.canRevoke(denied))

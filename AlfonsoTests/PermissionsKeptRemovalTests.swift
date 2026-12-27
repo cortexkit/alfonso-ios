@@ -6,10 +6,10 @@ import Testing
 @MainActor
 struct PermissionsKeptRemovalTests {
     private static let sourceID = "paired-listing-key"
-    private static let failed = "Removed on Study computer. Its removal elsewhere couldn’t be confirmed. Remove it on any computer below where it’s still active."
-    private static let removed = ["Removed on Study computer"]
-    private static let waiting = ["Juniper hasn't confirmed the removal. It may still have access."]
-    private static let complete = ["Removed on all computers.", "Cedar: Removed", "Juniper: Removed"]
+    private static let failed = "Revoked on Study computer. It couldn’t be confirmed elsewhere. Revoke it on any computer below where it’s still active."
+    private static let removed = ["Revoked on Study computer"]
+    private static let waiting = ["Juniper hasn’t confirmed this yet. It may still have access."]
+    private static let complete = ["Revoked on all computers.", "Cedar: Revoked", "Juniper: Revoked"]
     private static let failedTwo = [failed, "Cedar: Pending", "Juniper: Active"]
 
     @Test func manifestMatchesTheTaggedCorpus() throws {
@@ -26,7 +26,7 @@ struct PermissionsKeptRemovalTests {
             ("record-then-error", Self.complete),
             ("failed", Self.failedTwo),
             ("failed-not-found", Self.failedTwo),
-            ("failed-mixed", [Self.failed, "Cedar: Removed", "Juniper: Expired", "Birch: Replaced",
+            ("failed-mixed", [Self.failed, "Cedar: Revoked", "Juniper: Expired", "Birch: Replaced",
                               "Maple: Active", "Alder: Not confirmed"]),
         ]
         for (name, expected) in cases {
@@ -54,7 +54,7 @@ struct PermissionsKeptRemovalTests {
         for (name, expected) in [
             ("kept-awaiting-removal-record", Self.removed),
             ("kept-removal-in-progress", Self.removed),
-            ("kept-local-removal", ["Removed on Study computer."]),
+            ("kept-local-removal", ["Revoked on Study computer."]),
         ] {
             let (page, client) = try await Self.page(reading: Self.frame(name))
             let row = try Self.onlyRow(on: page)
@@ -64,6 +64,22 @@ struct PermissionsKeptRemovalTests {
             #expect(display.warnings == (name == "kept-local-removal" ? [] : Self.waiting), "\(name)")
             await page.revoke(row)
             #expect(await client.calls.map(\.method) == [FedOperation.permissionsListAll.rawValue], "\(name)")
+        }
+    }
+
+    /// A permission is revoked. Below a "Don't allow" that word would say the opposite of what happened, so a refusal is removed.
+    @Test func aRefusalThatIsGoneIsRemovedAndNotRevoked() async throws {
+        for (name, details, warnings) in [
+            ("kept-awaiting-removal-record", ["Removed on Study computer"], ["Not confirmed yet on Juniper. The refusal may still apply there."]),
+            ("kept-local-removal", ["Removed on Study computer."], []),
+        ] {
+            let frame = try Self.frame(name)
+            var grant = try Self.row(in: frame)
+            grant["effect"] = "deny"
+            let (page, _) = try await Self.page(reading: Self.replacingRow(in: frame, with: grant))
+            let display = page.rowPresentation(try Self.onlyRow(on: page), now: Date())
+            #expect(display.details.contains(details[0]) && display.warnings == warnings, "\(name): \(display)")
+            #expect(!(display.details + display.warnings).contains { $0.contains("evoked") }, "\(name)")
         }
     }
 
@@ -143,7 +159,7 @@ struct PermissionsKeptRemovalTests {
             #expect(row.grant.keptRemoval == .unreadable, "case \(index)")
             let display = page.rowPresentation(row, now: Date())
             #expect(!row.grant.grantsAccess && !display.broad && !display.canRevoke, "case \(index)")
-            #expect(display.details.last == "Removal status unavailable.", "case \(index)")
+            #expect(display.details.last == "It isn’t known whether this was revoked.", "case \(index)")
             #expect(page.coverageLines.isEmpty, "case \(index)")
             await page.revoke(row)
             #expect(await client.calls.map(\.method) == [FedOperation.permissionsListAll.rawValue], "case \(index)")
@@ -160,7 +176,7 @@ struct PermissionsKeptRemovalTests {
         let (page, client) = try await Self.page(reading: Self.replacingRow(in: frame, with: grant))
         let partial = try Self.onlyRow(on: page)
         // Without the word that it's complete it's never called that.
-        #expect(Array(page.rowPresentation(partial, now: Date()).details.dropFirst()) == ["Removed on Study computer and Juniper"])
+        #expect(Array(page.rowPresentation(partial, now: Date()).details.dropFirst()) == ["Revoked on Study computer and Juniper"])
         computers[0]["state"] = "future_state"
         revoke["computers"] = computers
         revoke["complete"] = true
@@ -170,7 +186,7 @@ struct PermissionsKeptRemovalTests {
         let unknown = try Self.onlyRow(on: page)
         #expect(unknown.grant.keptRemoval == .unreadable)
         #expect(!page.canRevoke(unknown))
-        #expect(page.rowPresentation(unknown, now: Date()).details.last == "Removal status unavailable.")
+        #expect(page.rowPresentation(unknown, now: Date()).details.last == "It isn’t known whether this was revoked.")
     }
 
     @Test func completionRequiresTheSameTargetsAndAResultTimeOnEach() async throws {
@@ -194,7 +210,7 @@ struct PermissionsKeptRemovalTests {
             let (page, client) = try await Self.page(reading: Self.replacingRow(in: frame, with: grant))
             let row = try Self.onlyRow(on: page)
             #expect(row.grant.keptRemoval == .unreadable, "\(caseName)")
-            #expect(page.rowPresentation(row, now: Date()).details.last == "Removal status unavailable.", "\(caseName)")
+            #expect(page.rowPresentation(row, now: Date()).details.last == "It isn’t known whether this was revoked.", "\(caseName)")
             #expect(!row.grant.grantsAccess && !page.canRevoke(row), "\(caseName)")
             await page.revoke(row)
             #expect(await client.calls.map(\.method) == [FedOperation.permissionsListAll.rawValue], "\(caseName)")

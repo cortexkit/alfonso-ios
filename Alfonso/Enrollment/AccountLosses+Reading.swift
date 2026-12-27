@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 
 extension AccountLosses {
     /// Reads what the phone would lose now. `roomPosts` are the posts of the
@@ -38,7 +39,6 @@ private struct AccountLossReader {
     /// Shares that another store holds already.
     private var takenShares: Set<String> = []
     /// Lost replies that a store has counted, by the transport's name for them.
-    private var countedEffects: Set<String> = []
 
     init(stores: AppStores) { self.stores = stores }
 
@@ -141,10 +141,8 @@ private struct AccountLossReader {
 
     mutating func readApprovals() {
         var cards: Set<[String]> = []
-        for entry in stores.secretApprovals.entries() where entry.granted == nil {
-            cards.insert([entry.cardComputer, entry.cardID])
-            countedEffects.insert(entry.effect)
-        }
+        // One that the vault has allowed counts already, whether or not its request has heard of it.
+        for line in (try? stores.vaultAnswers.found())?.vaults ?? [] { cards.insert([line.card.computer, line.card.id]) }
         onTheWay += cards.map { _ in .approval }
     }
 
@@ -159,9 +157,7 @@ private struct AccountLossReader {
     }
 
     mutating func readCallsUnderWay() {
-        onTheWay += stores.callsUnderWay.all.filter { call in
-            call.effect.map { !countedEffects.contains($0) } ?? true
-        }.compactMap { ThingOnTheWay($0.operation) }
+        onTheWay += stores.callsUnderWay.all.compactMap { ThingOnTheWay($0.operation) }
     }
 }
 

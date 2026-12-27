@@ -320,7 +320,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This phone can't check The computer's media rules yet."
+            "value": "This phone can't check the computer's media rules yet."
           }
         }
       }
@@ -452,7 +452,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer's Spending Tracker can't check media rules yet. Update CortexKit on The computer to check them."
+            "value": "The computer's Spending Tracker can't check media rules yet. Update CortexKit on the computer to check them."
           }
         }
       }
@@ -1341,13 +1341,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "No limit counts Another API key: 1 call this month, and nobody said how it is paid."
+                  "value": "No limit counts another API key: 1 call this month, and nobody said how it is paid."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "No limit counts Another API key: %(calls)lld calls this month, and nobody said how it is paid."
+                  "value": "No limit counts another API key: %(calls)lld calls this month, and nobody said how it is paid."
                 }
               }
             }
@@ -1518,7 +1518,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At a limit, Another computer asks you first. %(here)@ stops paid work."
+            "value": "At a limit, that computer asks you first. %(here)@ stops paid work."
           }
         }
       }
@@ -1542,7 +1542,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limits differ on Another computer."
+            "value": "Limits differ on another computer."
           }
         }
       }
@@ -1566,7 +1566,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At a limit, Another computer stops paid work. %(here)@ asks you first."
+            "value": "At a limit, that computer stops paid work. %(here)@ asks you first."
           }
         }
       }
@@ -1590,7 +1590,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If spending can't be checked, Another computer goes on. %(here)@ stops paid work."
+            "value": "If spending can't be checked, that computer goes on. %(here)@ stops paid work."
           }
         }
       }
@@ -1614,7 +1614,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If spending can't be checked, Another computer stops paid work. %(here)@ goes on."
+            "value": "If spending can't be checked, that computer stops paid work. %(here)@ goes on."
           }
         }
       }
@@ -1638,7 +1638,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A day on Another computer starts at another hour. It uses the time zone %(zone)@."
+            "value": "A day on that computer starts at another hour. It uses the time zone %(zone)@."
           }
         }
       }

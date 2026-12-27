@@ -88,8 +88,13 @@ struct FlowGrantFleetReplayTests {
         let flow = holder.filter { ["flow_id", "install_id", "version", "code_hash"].contains($0.key) }
         let body: Object = ["flow_identity": flow,
                             "secrets": [["request_id": reply["request_id"] ?? "", "grant": grant] as Object]]
-        let entries = try #require(FlowInstallGrantsReadTests.card(of: body).flowSecrets?.entries)
-        return entries.first?.permission
+        var wire = try FlowInstallGrantsSamples.result("one-key.json", "get")
+        wire["flowInstall"] = body
+        let machine = try #require(holder["machine_id"] as? String)
+        let bytes = try JSONSerialization.data(withJSONObject: wire)
+        let card = try SignedCard(bytes, place: .init(thisComputer: machine, thisVault: nil, fonsos: .judgedByApp))
+        guard case let .install(install)? = card.contents.facts, let permission = install.permissions.first?.permission else { return nil }
+        return SignedPermission(permission, served: SignedPermission.Served(grant))
     }
 
     private func checkGrantRow(_ reply: Object, matchesBinding: Bool) throws -> String {

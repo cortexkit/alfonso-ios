@@ -33,13 +33,12 @@ struct SandboxEscapeCardRenderTests {
         }
     }
 
-    @Test func servedCardDrawsTheSandboxLevelInLowercase() async throws {
+    @Test func thePageSaysInItsOwnWordsWhereTheCommandRuns() async throws {
         let client = ScriptedConsentClient()
         await client.setGet(try F.reply("phone-get"))
         let store = ElicitationStore(clients: [client], now: { F.now })
         let record = try #require(await store.loadRecord(id: "el_1"))
-        let warning = "Runs outside the standard sandbox, with full access to your logins and files."
-        #expect(record.prompt == warning)
+        #expect(record.prompt == "Runs outside the “Standard” sandbox, with full access to your logins and files.")
 
         let (window, _, restore) = try await present(record: record)
         defer { restore() }

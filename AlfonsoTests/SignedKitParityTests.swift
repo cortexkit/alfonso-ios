@@ -4,40 +4,8 @@ import SignedKit
 import Testing
 @testable import Alfonso
 
-/// What SignedKit says of every recorded card, beside what the app said and says of it.
-///
-/// Permission cards have no other reader any more. What the app's own one said of each is written down in
-/// `Fixtures/signed-permission-readings-v1`, and the library has to say the same. The other kinds of signed cards still have
-/// their Swift readers, and there both are compared: whether the person can allow it, and the bytes to sign. **Where the two
-/// differ, neither is adjusted here:** the difference is named below with its reason, and any other one fails and is printed
-/// by card and field.
+/// Recorded permissions check what the bell can list and what SignedKit can sign.
 struct SignedKitParityTests {
-    enum KnownDifference {
-        // All of them are cards that the app doesn't let the person allow, although the library does.
-
-        /// An automation's connection that is asked for as a permission. The app only knows a connection as a statement, and
-        /// has no words for this row.
-        static let connectionAsPermission = [
-            "local-desktop/approve/reply/result/elicitation", "local-desktop/decline/answer/reply/result/elicitation",
-            "local-desktop/get/reply/result", "paired-desktop/approve/reply/result/elicitation",
-            "paired-desktop/decline/answer/reply/result/elicitation",
-        ].map { "flow-install-grants-v1/saved-key-and-connection.json#/routes/" + $0 }
-
-        /// The first statement for `sudo` whose vault calls itself "fake-member". The app takes only `fed-computer:` with 32
-        /// digits there, and the library asks for that form only where the contract does, in the fleet's statements.
-        static let vaultWithoutAnID = ["local-secret-cards-served-v1/sudo-vault-get-pending.json#/result"]
-
-        /// An automation that asks for a key for another port. The app's reader of the vault's statements takes no port there,
-        /// so the person can only decline the card. The library reads the port and has it in the place that it shows.
-        static let keyForAPort = [
-            "local-desktop/approve/answer/reply/result/elicitation", "local-desktop/decline/answer/reply/result/elicitation",
-            "local-desktop/get/reply/result", "paired-desktop/approve/answer/reply/result/elicitation",
-            "paired-desktop/decline/answer/reply/result/elicitation",
-        ].map { "secret-rule-port-v1/install-card.json#/" + $0 }
-
-        static let offersYes = Set(connectionAsPermission + vaultWithoutAnID + keyForAPort)
-    }
-
     /// The table names the samples that it was made of. A changed sample needs a new look at its readings.
     @Test func theTableIsOfTheseSamples() throws {
         for (name, sum) in try PermissionReading.table().samples {
@@ -69,35 +37,6 @@ struct SignedKitParityTests {
         }
         #expect(allowed >= 134, "\(allowed)")
     }
-
-    @Test func everyOtherServedCardSaysTheSame() throws {
-        let samples = try SignedSample.served()
-        var allowed: [String: Int] = [:]
-        var differing: Set<String> = []
-        for sample in samples {
-            let card = try sample.object()
-            guard card["kind"] as? String != "grant" else { continue }
-            let phone = SignedPhone(card)
-            let app = SignedReading.app(card, phone: phone)
-            let library = SignedReading.library(sample.data, phone: phone)
-            let differences = SignedReading.differences(app: app, library: library)
-            if app.offersYes, differences.isEmpty { allowed[card["kind"] as? String ?? "", default: 0] += 1 }
-            if KnownDifference.offersYes.contains(sample.name) {
-                differing.insert(sample.name)
-                #expect(Array(differences.keys) == ["offers yes"], "\(sample.name): \(Self.lines(differences))")
-                #expect(!app.offersYes && library.offersYes, "\(sample.name)")
-            } else {
-                #expect(differences.isEmpty, "\(sample.name)\n\(Self.lines(differences))")
-            }
-        }
-        #expect(differing == KnownDifference.offersYes, "a known difference isn't there any more")
-        // Fewer would mean that samples aren't found, or that both readers have started to refuse them.
-        #expect(samples.count >= 281)
-        #expect(allowed["flow_install", default: 0] >= 53, "\(allowed)")
-        #expect(allowed["config_plan", default: 0] >= 21 && allowed["secret_use", default: 0] >= 33, "\(allowed)")
-        #expect(allowed["vault_access", default: 0] >= 8, "\(allowed)")
-    }
-
     /// The payloads that the owner's tests refuse. Three of them were refused only by an earlier version of the owner's decoder. Today
     /// they're good ones, and then a yes is offered: the drawing beside them is empty here, and nobody compares it with the bytes.
     @Test func everyRefusedPayloadIsRefused() throws {
@@ -177,9 +116,5 @@ struct SignedKitParityTests {
         #expect(refusal {
             _ = try toSign.answer(signature: signature, publicKey: other.publicKey.x963Representation, clientFeatures: [])
         } == .otherKey)
-    }
-
-    private static func lines(_ differences: [String: String]) -> String {
-        differences.keys.sorted().map { "  \($0): \(differences[$0] ?? "")" }.joined(separator: "\n")
     }
 }

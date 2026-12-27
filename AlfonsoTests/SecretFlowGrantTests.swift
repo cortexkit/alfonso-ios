@@ -245,7 +245,7 @@ struct SecretFlowGrantTests {
     @Test func flowDetailsUseTheAgentLastUsedFormatting() throws {
         let used = try #require(SecretReply.list(from: SecretListFlowVectors.body("api_key_flow_grant_used"))
             .first?.flowGrants.first)
-        #expect(SecretPresentation.flowHolder(used) == "The flow daily-fetch may use it")
+        #expect(SecretPresentation.flowHolder(used) == "The automation daily-fetch may use it")
         #expect(SecretPresentation.flowGrantDetails(used, now: Date(timeIntervalSince1970: 1_700_000_123))
             == "Version 7 · GET only · Last used 2 min ago")
         let unused = SecretFlowGrantSummary(

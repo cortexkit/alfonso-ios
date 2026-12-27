@@ -298,9 +298,7 @@ enum HarnessMoveWords {
 
     /// Whose fault it was, in the app's own words: the module's are technical.
     private static func stoppedBy(_ stop: HarnessMoveRecord.Stop?) -> String? {
-        guard let stop, let module = stop.module else { return nil }
-        let part = module == "magic-context" ? "Magic Context" : ModuleNames.knownName(for: module)
-        guard let part else { return nil }
+        guard let stop, let module = stop.module, let part = ModuleNames.knownName(for: module) else { return nil }
         return switch stop.code {
         case "owner_refused": String(localized: .Home.moveStepRefused(service: part))
         case "owner_unreachable": String(localized: .Home.moveStepUnanswered(service: part))

@@ -3,52 +3,13 @@ import SignedCore
 
 /// The app's own words on an approval page, the same in all Alfonso apps. The request's words (its title, its question, the labels of its
 /// answers) stand in `ApprovalMachine.Page` and are never mixed into these.
+/// All of a page is in one language.
 public enum ApprovalWords {
-    /// One sentence as its parts, in reading order. The spaces and marks between them are in it already.
-    public struct Sentence: Decodable, Equatable, ApprovalPayload {
-        public let parts: [Part]
-
-        public init(_ parts: [Part]) { self.parts = parts }
-        public init(from decoder: Decoder) throws { parts = try decoder.singleValueContainer().decode([Part].self) }
-    }
-
-    public enum Part: Decodable, Equatable, ApprovalPayload {
-        case words(text: String)
-        case name(text: String, of: Whose)
-        /// Somebody else's words. The quotation marks stand in the words around them.
-        case quoted(text: String)
-        /// Somebody else's words that can't be taken for the app's, such as a plain address.
-        case plain(text: String)
-        case moment(moment: Moment)
-        case number(number: UInt64)
-        /// Shown exactly as it is, because a request can cost less than a cent.
-        case money(text: String)
-    }
-
-    /// Whose name it is, for the picture beside it.
-    public enum Whose: Decodable, Equatable, ApprovalPayload {
-        case fonso(id: String?)
-        case computer(id: String?)
-        case plugin(id: String)
-        case program
-        case service(id: String)
-        case project(id: String?)
-        case workspace(id: String?)
-        case thing
-    }
-
-    public enum Moment: Decodable, Equatable, ApprovalPayload {
-        /// The end of a countdown on the clock that never stands still, in milliseconds.
-        case left(until: Int64)
-        /// A time of day by the computer's clock, in milliseconds since 1970.
-        case at(at: Int64)
-    }
-
     public struct Heading: Decodable, Equatable, ApprovalPayload {
-        public let title: Sentence
-        public let line: Sentence?
+        public let title: SharedSentence
+        public let line: SharedSentence?
         /// What VoiceOver says for the title where that is something else.
-        public let spoken: Sentence?
+        public let spoken: SharedSentence?
     }
 
     public struct Page: Decodable, Equatable, ApprovalPayload {
@@ -56,17 +17,17 @@ public enum ApprovalWords {
         public let state: Heading?
         public let settled: Settled?
         /// What has just happened.
-        public let line: Sentence?
+        public let line: SharedSentence?
         /// The app's own question, where the request's own don't stand.
         public let question: Heading?
-        public let end: Sentence?
-        public let continueUntil: Sentence?
-        public let silence: Sentence?
+        public let end: SharedSentence?
+        public let continueUntil: SharedSentence?
+        public let silence: SharedSentence?
         public let details: Details
         public let media: Media?
         /// Whose spending limit an ordinary card is about, right below its question.
         public let spendsFor: [SpendsFor]
-        public let lookalikes: Sentence?
+        public let lookalikes: SharedSentence?
         public let field: Field?
         /// Beside each of the page's sections, in the same order.
         public let sections: [Section]
@@ -75,119 +36,119 @@ public enum ApprovalWords {
         public let programs: Programs?
         /// Beside each of the page's options, in the same order.
         public let options: [Option]
-        public let onlyDecline: Sentence?
+        public let onlyDecline: SharedSentence?
         public let danger: Heading?
         public let signed: Signed?
-        public let tryAgain: Sentence?
-        public let sendAgain: Sentence?
-        public let openPermissions: Sentence?
+        public let tryAgain: SharedSentence?
+        public let sendAgain: SharedSentence?
+        public let openPermissions: SharedSentence?
     }
 
     public struct Head: Decodable, Equatable, ApprovalPayload {
         /// Who asks.
-        public let title: Sentence
-        public let work: Sentence?
+        public let title: SharedSentence
+        public let work: SharedSentence?
         /// Where the answer counts.
-        public let place: Sentence
+        public let place: SharedSentence
         /// Where it was asked, if that's another place.
-        public let askedOn: Sentence?
-        public let callsItself: Sentence?
+        public let askedOn: SharedSentence?
+        public let callsItself: SharedSentence?
         /// Which part of CortexKit has filed the request that the head names a Fonso for.
-        public let filedBy: Sentence?
+        public let filedBy: SharedSentence?
     }
 
     public struct Settled: Decodable, Equatable, ApprovalPayload {
-        public let at: Sentence?
-        public let alwaysAllowed: Sentence?
-        public let replaced: Sentence?
-        public let openNewer: Sentence?
+        public let at: SharedSentence?
+        public let alwaysAllowed: SharedSentence?
+        public let replaced: SharedSentence?
+        public let openNewer: SharedSentence?
     }
 
     public struct Details: Decodable, Equatable, ApprovalPayload {
-        public let inTheirWords: Sentence?
-        public let keepsRunning: Sentence?
-        public let source: Sentence?
-        public let trial: Sentence?
+        public let inTheirWords: SharedSentence?
+        public let keepsRunning: SharedSentence?
+        public let source: SharedSentence?
+        public let trial: SharedSentence?
         public let signIn: Heading?
         public let comparison: Comparison?
-        public let capabilities: Sentence?
+        public let capabilities: SharedSentence?
     }
 
     public struct Comparison: Decodable, Equatable, ApprovalPayload {
-        public let title: Sentence
-        public let rows: [Sentence?]
-        public let rest: Sentence
+        public let title: SharedSentence
+        public let rows: [SharedSentence?]
+        public let rest: SharedSentence
     }
 
     public struct Field: Decodable, Equatable, ApprovalPayload {
-        public let hint: Sentence
+        public let hint: SharedSentence
         /// Who alone can open what's typed.
-        public let sealed: Sentence
-        public let note: Sentence?
+        public let sealed: SharedSentence
+        public let note: SharedSentence?
     }
 
     public struct Section: Decodable, Equatable, ApprovalPayload {
-        public let limit: Sentence
-        public let missing: Sentence?
+        public let limit: SharedSentence
+        public let missing: SharedSentence?
         /// Why some rows can't be ticked now.
-        public let full: Sentence?
+        public let full: SharedSentence?
         /// Beside each of the section's things, in the same order.
         public let rows: [Row]
 
         public struct Row: Decodable, Equatable, ApprovalPayload {
-            public let staysOut: Sentence?
-            public let more: Sentence?
-            public let noLongerFollows: Sentence?
+            public let staysOut: SharedSentence?
+            public let more: SharedSentence?
+            public let noLongerFollows: SharedSentence?
         }
     }
 
     public struct Ticks: Decodable, Equatable, ApprovalPayload {
-        public let title: Sentence?
-        public let reason: Sentence?
+        public let title: SharedSentence?
+        public let reason: SharedSentence?
         public let permissions: [Permission]
     }
 
     public struct Permission: Decodable, Equatable, ApprovalPayload {
-        public let computers: Sentence?
-        public let replaces: Sentence?
+        public let computers: SharedSentence?
+        public let replaces: SharedSentence?
 
-        public init(computers: Sentence?, replaces: Sentence?) { (self.computers, self.replaces) = (computers, replaces) }
+        public init(computers: SharedSentence?, replaces: SharedSentence?) { (self.computers, self.replaces) = (computers, replaces) }
     }
 
     public struct ToRead: Decodable, Equatable, ApprovalPayload {
-        public let label: Sentence
-        public let status: Sentence?
+        public let label: SharedSentence
+        public let status: SharedSentence?
     }
 
     public struct Programs: Decodable, Equatable, ApprovalPayload {
-        public let title: Sentence
-        public let project: Sentence
-        public let programs: Sentence
-        public let worktrees: Sentence?
-        public let note: Sentence?
+        public let title: SharedSentence
+        public let project: SharedSentence
+        public let programs: SharedSentence
+        public let worktrees: SharedSentence?
+        public let note: SharedSentence?
     }
 
     public struct Option: Decodable, Equatable, ApprovalPayload {
         /// The button's words, where they aren't the request's own.
-        public let title: Sentence?
-        public let hint: Sentence?
+        public let title: SharedSentence?
+        public let hint: SharedSentence?
         /// Why it can't be tapped.
-        public let pale: Sentence?
-        public let thenATap: Sentence?
-        public let waits: Sentence?
+        public let pale: SharedSentence?
+        public let thenATap: SharedSentence?
+        public let waits: SharedSentence?
         public let permission: Permission?
     }
 
     /// What the system's prompt says.
     public struct Prompt: Decodable, Equatable, ApprovalPayload {
         public let title: PromptTitle
-        public let line: Sentence
+        public let line: SharedSentence
     }
 
     public enum PromptTitle: Decodable, Equatable, ApprovalPayload {
         /// The request's own question.
         case card(text: String)
-        case app(text: Sentence)
+        case app(text: SharedSentence)
     }
 }
 
@@ -195,31 +156,31 @@ public enum ApprovalWords {
 
 extension ApprovalWords {
     public struct Media: Decodable, Equatable, ApprovalPayload {
-        public let kind: Sentence
+        public let kind: SharedSentence
         public let model: Labelled
         public let cost: Labelled
         public let project: Labelled?
         public let askedBy: Labelled
-        public let crossedTitle: Sentence?
+        public let crossedTitle: SharedSentence?
         public let crossed: [Crossed]
-        public let mayCostMore: Sentence?
-        public let onlyThisOne: Sentence?
+        public let mayCostMore: SharedSentence?
+        public let onlyThisOne: SharedSentence?
     }
 
     public struct Labelled: Decodable, Equatable, ApprovalPayload {
-        public let label: Sentence
-        public let value: Sentence
+        public let label: SharedSentence
+        public let value: SharedSentence
     }
 
     public struct Crossed: Decodable, Equatable, ApprovalPayload {
         public let covers: Covers
-        public let title: Sentence
-        public let amounts: Sentence
+        public let title: SharedSentence
+        public let amounts: SharedSentence
     }
 
     public struct SpendsFor: Decodable, Equatable, ApprovalPayload {
         public let covers: Covers
-        public let title: Sentence
+        public let title: SharedSentence
     }
 
     public enum Covers: Decodable, Equatable, ApprovalPayload {
@@ -236,17 +197,17 @@ extension ApprovalWords {
 extension ApprovalWords {
     public struct Signed: Decodable, Equatable, ApprovalPayload {
         public let question: Heading
-        public let askerNote: Sentence?
+        public let askerNote: SharedSentence?
         public let requests: [Request]
-        public let lengths: [Sentence?]
-        public let lengthsTitle: Sentence?
-        public let reach: Sentence?
-        public let covers: [Sentence]
+        public let lengths: [SharedSentence?]
+        public let lengthsTitle: SharedSentence?
+        public let reach: SharedSentence?
+        public let covers: [SharedSentence]
         public let lastsLong: Heading?
-        public let yes: Sentence?
+        public let yes: SharedSentence?
         /// Why there's no yes.
-        public let noYes: [Sentence]
-        public let openSettings: Sentence?
+        public let noYes: [SharedSentence]
+        public let openSettings: SharedSentence?
         public let permissions: [SignedPermission]
         public let settings: Settings?
         public let install: Install?
@@ -254,117 +215,132 @@ extension ApprovalWords {
     }
 
     public struct Request: Decodable, Equatable, ApprovalPayload {
-        public let unreadable: Sentence?
-        public let `switch`: Sentence?
+        public let unreadable: SharedSentence?
+        public let `switch`: SharedSentence?
         public let destination: Destination?
-        public let undoable: Sentence?
-        public let why: Sentence?
-        public let expects: Sentence?
-        public let askedFrom: Sentence?
-        public let signsIn: Sentence?
+        public let undoable: SharedSentence?
+        public let why: SharedSentence?
+        public let expects: SharedSentence?
+        public let askedFrom: SharedSentence?
+        public let signsIn: SharedSentence?
     }
 
     public struct Destination: Decodable, Equatable, ApprovalPayload {
-        public let title: Sentence
-        public let keyPlace: Sentence?
+        public let title: SharedSentence
+        public let keyPlace: SharedSentence?
     }
 
     public struct SignedPermission: Decodable, Equatable, ApprovalPayload {
         public let rows: [PermissionRow]
-        public let computers: Sentence?
-        public let lasts: Sentence?
-        public let replaces: Sentence?
+        public let computers: SharedSentence?
+        public let lasts: SharedSentence?
+        public let replaces: SharedSentence?
     }
 
     public struct PermissionRow: Decodable, Equatable, ApprovalPayload {
-        public let holder: Sentence
-        public let subject: Sentence
-        public let unnamed: Sentence?
-        public let resource: Sentence?
-        public let effects: [Sentence]
-        public let methods: Sentence?
+        public let holder: SharedSentence
+        public let subject: SharedSentence
+        public let unnamed: SharedSentence?
+        public let resource: SharedSentence?
+        public let effects: [SharedSentence]
+        public let methods: SharedSentence?
         public let destination: Destination?
-        public let signsIn: Sentence?
+        public let signsIn: SharedSentence?
     }
 
     public struct Install: Decodable, Equatable, ApprovalPayload {
-        public let runsOn: Sentence
-        public let version: Sentence
-        public let allows: Sentence?
+        public let runsOn: SharedSentence
+        public let version: SharedSentence
+        public let allows: SharedSentence?
         public let requests: [InstallRequest]
-        public let saysItself: Sentence?
-        public let source: Sentence?
-        public let trial: Sentence?
+        public let saysItself: SharedSentence?
+        public let source: SharedSentence?
+        public let trial: SharedSentence?
         public let comparison: Comparison?
-        public let capabilities: Sentence?
+        public let capabilities: SharedSentence?
     }
 
     public struct InstallRequest: Decodable, Equatable, ApprovalPayload {
-        public let subject: Sentence
+        public let subject: SharedSentence
         public let destination: Destination
-        public let methods: Sentence?
-        public let lasts: Sentence
+        public let methods: SharedSentence?
+        public let lasts: SharedSentence
     }
 
     public struct Vault: Decodable, Equatable, ApprovalPayload {
-        public let grants: [Sentence]
-        public let askedName: Sentence?
-        public let lasts: Sentence
+        public let grants: [SharedSentence]
+        public let askedName: SharedSentence?
+        public let lasts: SharedSentence
     }
 
     public struct Settings: Decodable, Equatable, ApprovalPayload {
         public let changes: [Change]
-        public let exact: Sentence?
-        public let safety: Pair<Sentence, Sentence>?
-        public let replaces: Sentence?
+        public let exact: SharedSentence?
+        public let safety: Pair<SharedSentence, SharedSentence>?
+        public let replaces: SharedSentence?
         public let policies: [Policy]
-        public let programsTitle: Sentence?
+        public let programsTitle: SharedSentence?
         public let starts: [Start]
-        public let filesTitle: Sentence?
-        public let files: [Pair<Sentence, Sentence>]
-        public let projectsTitle: Sentence?
-        public let effectsTitle: Sentence?
-        public let effects: [Sentence]
-        public let modules: [Pair<Sentence, [Sentence]>]
+        public let filesTitle: SharedSentence?
+        public let files: [Pair<SharedSentence, SharedSentence>]
+        public let projectsTitle: SharedSentence?
+        public let effectsTitle: SharedSentence?
+        public let effects: [SharedSentence]
+        public let modules: [Pair<SharedSentence, [SharedSentence]>]
         public let rollback: [Rollback]
-        public let notShown: Sentence?
+        public let notShown: SharedSentence?
+        /// What the no means where it doesn't put the approved settings back. It stands right above the buttons.
+        public let noNote: SharedSentence?
     }
 
     public struct Change: Decodable, Equatable, ApprovalPayload {
-        public let module: Sentence?
+        public let module: SharedSentence?
         public let values: Pair<Value, Value>?
-        public let sources: Pair<Sentence, Sentence>?
-        public let applies: Sentence?
-        public let loosens: Sentence?
+        public let sources: Pair<SharedSentence, SharedSentence>?
+        public let applies: SharedSentence?
+        public let loosens: SharedSentence?
+        public let changedBy: ChangedBy?
+    }
+
+    public struct ChangedBy: Decodable, Equatable, ApprovalPayload {
+        /// One for each of the page's authors, in the same order.
+        public let authors: [Author]
+        /// That somebody else had a part in it. It has to stand there: the names alone say too much.
+        public let others: SharedSentence?
+    }
+
+    public struct Author: Decodable, Equatable, ApprovalPayload {
+        public let line: SharedSentence
+        public let wrote: SharedSentence?
     }
 
     public enum Value: Decodable, Equatable, ApprovalPayload {
-        case app(text: Sentence)
+        case app(text: SharedSentence)
         /// The setting's own value, exactly as it is.
         case own(text: String)
     }
 
     public struct Policy: Decodable, Equatable, ApprovalPayload {
-        public let title: Sentence
-        public let note: Sentence?
+        public let title: SharedSentence
+        public let note: SharedSentence?
         public let entries: [Entry]
         public let programs: Pair<Value, Value>?
     }
 
     public struct Entry: Decodable, Equatable, ApprovalPayload {
-        public let title: Sentence?
+        public let title: SharedSentence?
         public let before: Value?
         public let after: Value?
     }
 
     public struct Start: Decodable, Equatable, ApprovalPayload {
-        public let title: Sentence
-        public let note: Sentence?
+        public let title: SharedSentence
+        public let note: SharedSentence?
         public let programs: [Pair<[Value], [Value]>]
     }
 
     public struct Rollback: Decodable, Equatable, ApprovalPayload {
-        public let title: Sentence
+        public let title: SharedSentence
         public let approvedThen: Value
         public let onDiskNow: Value
     }
@@ -395,6 +371,8 @@ extension ApprovalMachine {
             case screenLock = "screen_lock"
         }
 
+        /// The app's languages, the wanted one first.
+        public var languages: [String]
         public var device: Device
         public var check: Check
         /// Each by its id. Where one is missing, a neutral word stands there, and never the id.
@@ -406,10 +384,10 @@ extension ApprovalMachine {
         /// What the vault's list calls a saved key.
         public var saved: [String: String]
 
-        public init(device: Device, check: Check, computers: [String: String] = [:], fonsos: [String: String] = [:],
+        public init(languages: [String], device: Device, check: Check, computers: [String: String] = [:], fonsos: [String: String] = [:],
                     projects: [String: String] = [:], workspaces: [String: String] = [:], providers: [String: String] = [:],
                     saved: [String: String] = [:]) {
-            (self.device, self.check, self.computers) = (device, check, computers)
+            (self.languages, self.device, self.check, self.computers) = (languages, device, check, computers)
             (self.fonsos, self.projects, self.workspaces, self.providers) = (fonsos, projects, workspaces, providers)
             self.saved = saved
         }

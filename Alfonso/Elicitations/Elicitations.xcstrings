@@ -37,54 +37,6 @@
         }
       }
     },
-    "access_added_plugin": {
-      "comment": "How a request to add a plugin ended.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Approved. The plugin can sign in now."
-          }
-        }
-      }
-    },
-    "access_asked_for_name": {
-      "comment": "Line below the question whether to add a plugin: it wanted another name than the one it gets. name: a technical name, in typewriter letters.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It asked for the name %(name)@."
-          }
-        }
-      }
-    },
-    "access_can": {
-      "comment": "Heading above a list of what a plugin may do with the vault, such as “Read github-token”. The vault is the place on a computer that keeps passwords and keys.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It will be able to:"
-          }
-        }
-      }
-    },
-    "access_expired": {
-      "comment": "Line on a request for access to the vault. The person has started it on a computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request has expired. Start it again where you began it."
-          }
-        }
-      }
-    },
     "access_give_module": {
       "comment": "Question of a request for access to the vault. The vault is the place on a computer that keeps passwords and keys. name: the technical name of a service on the computer that the app doesn’t know, in typewriter letters.",
       "extractionState": "manual",
@@ -121,186 +73,6 @@
         }
       }
     },
-    "access_given": {
-      "comment": "How a request for access to the vault ended. “It” is a plugin or a service on the computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Approved. It can use this access now."
-          }
-        }
-      }
-    },
-    "access_its_name": {
-      "comment": "Line below the question whether to add a plugin. computer: a name, such as Studio. name: the technical name that the plugin will have there, in typewriter letters.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Its name on %(computer)@: %(name)@"
-          }
-        }
-      }
-    },
-    "access_its_name__unnamed": {
-      "comment": "Line below the question whether to add a plugin. The computer has no known name. name: the technical name that the plugin will have there, in typewriter letters.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Its name on Unnamed computer: %(name)@"
-          }
-        }
-      }
-    },
-    "access_name_taken": {
-      "comment": "Line on a request to add a plugin after a tap on Approve. name: a technical name, in typewriter letters.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Another plugin already has the name %(name)@. Start it again with another name."
-          }
-        }
-      }
-    },
-    "access_not_accepted": {
-      "comment": "Line on a request for access to the vault after a tap on Approve.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The computer didn't accept the approval, so nothing changed."
-          }
-        }
-      }
-    },
-    "access_not_sent": {
-      "comment": "Line on a request for access to the vault after a tap on Approve.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The approval didn't reach the computer, so nothing changed. You can approve again."
-          }
-        }
-      }
-    },
-    "access_nothing": {
-      "comment": "Stands in the place of the list of what a plugin may do with the vault. The vault is the place on a computer that keeps passwords and keys.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It asks for no access. You can give it access later."
-          }
-        }
-      }
-    },
-    "access_nothing_approved": {
-      "comment": "Line on a request for access to the vault after a tap on Approve. why: a whole sentence with the reason.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing was approved. %(why)@"
-          }
-        }
-      }
-    },
-    "access_on_unknown": {
-      "comment": "Where a plugin gets access.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On a computer this app doesn't know"
-          }
-        }
-      }
-    },
-    "access_open_until": {
-      "comment": "How long a request can be answered. time: a time of day, with the day if it isn’t today, such as 14:05 or Jan 5, 14:05.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open until %(time)@"
-          }
-        }
-      }
-    },
-    "access_reads": {
-      "comment": "What a plugin will be able to do. name: a secret’s name, such as github-token, in typewriter letters.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read %(name)@"
-          }
-        }
-      }
-    },
-    "access_reads_group": {
-      "comment": "What a plugin will be able to do. name: a group of secrets, such as mail, in typewriter letters.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read every secret in %(name)@"
-          }
-        }
-      }
-    },
-    "access_request_changed": {
-      "comment": "Line on a request for access to the vault after a tap on Approve.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request changed or closed while you were approving. Nothing was sent."
-          }
-        }
-      }
-    },
-    "access_sees": {
-      "comment": "What a plugin will be able to do. name: a secret’s name, such as github-token, in typewriter letters.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See that %(name)@ exists, without reading it"
-          }
-        }
-      }
-    },
-    "access_sees_group": {
-      "comment": "What a plugin will be able to do: it learns their names only. name: a group of secrets, such as mail, in typewriter letters.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See the secrets in %(name)@, without reading them"
-          }
-        }
-      }
-    },
     "access_unreadable": {
       "comment": "Stands in the place of a request for access to the vault that this version of the app can’t read.",
       "extractionState": "manual",
@@ -313,18 +85,6 @@
         }
       }
     },
-    "access_wrong_computer": {
-      "comment": "Stands in the place of the button Approve on a request for access to the vault. The vault is the place on a computer that keeps passwords and keys.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request didn't come from the computer that holds your vault."
-          }
-        }
-      }
-    },
     "act_allow": {
       "comment": "Button on a page that asks for a permission: says yes to what the page describes.",
       "extractionState": "manual",
@@ -333,18 +93,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allow"
-          }
-        }
-      }
-    },
-    "act_allow_revoked": {
-      "comment": "Button below a warning: gives a permission that lasts until the person takes it back.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allow until revoked"
           }
         }
       }
@@ -385,78 +133,6 @@
         }
       }
     },
-    "allowed_day": {
-      "comment": "Line below a secret after the person said yes, and how long that counts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allowed. For a day."
-          }
-        }
-      }
-    },
-    "allowed_hour": {
-      "comment": "Line below a secret after the person said yes, and how long that counts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allowed. For an hour."
-          }
-        }
-      }
-    },
-    "allowed_once": {
-      "comment": "Line below a secret after the person said yes: for a single use.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allowed. Once."
-          }
-        }
-      }
-    },
-    "allowed_until_revoked": {
-      "comment": "Line below a secret after the person said yes, and how long that counts. Revoking means taking it back.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allowed. Until you revoke it."
-          }
-        }
-      }
-    },
-    "also_signs_in": {
-      "comment": "Line below one of several saved logins: a yes also lets the computer press the website’s button for signing in.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Also presses the sign-in button"
-          }
-        }
-      }
-    },
-    "also_workers": {
-      "comment": "Label of a switch: whether a yes also covers the helpers that the Fonso starts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Also for its workers"
-          }
-        }
-      }
-    },
     "answer_checking": {
       "comment": "State of a request for a permission after a tap on Allow or Decline, until it’s settled.",
       "extractionState": "manual",
@@ -469,42 +145,6 @@
         }
       }
     },
-    "answer_details_refused": {
-      "comment": "Line on a request for secrets after the computer refused the answer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The computer didn't accept the approval's details, so the request wasn't answered."
-          }
-        }
-      }
-    },
-    "answer_not_understood": {
-      "comment": "Line below a secret after the person allowed it: the computer’s answer about it can’t be read.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The computer answered in a way this app doesn't know."
-          }
-        }
-      }
-    },
-    "answer_send_again": {
-      "comment": "Button: the computer has taken the approval, but the answer to the request itself didn’t get through. Sends that answer once more.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send the answer again"
-          }
-        }
-      }
-    },
     "answer_time_passed": {
       "comment": "Stands in the place of the buttons: the request can’t be answered any more.",
       "extractionState": "manual",
@@ -513,150 +153,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "The time to answer has passed."
-          }
-        }
-      }
-    },
-    "answer_unconfirmed": {
-      "comment": "Line on a request: it isn’t known whether the person’s answer counts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The request's answer couldn't be confirmed."
-          }
-        }
-      }
-    },
-    "answer_unconfirmed_gone": {
-      "comment": "Line on a request that the computer doesn’t have any more: it isn’t known whether the person’s answer counts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request is unavailable. Its answer could not be confirmed."
-          }
-        }
-      }
-    },
-    "answer_unconfirmed_reopen": {
-      "comment": "Line on a request that can’t be read right now: it isn’t known whether the person’s answer counts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request is unavailable. Its answer could not be confirmed. Open it again to check."
-          }
-        }
-      }
-    },
-    "answer_unconfirmed_review": {
-      "comment": "Line on a request that has changed: it isn’t known whether the answer to its earlier version counts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Review this request again. The previous answer couldn't be confirmed."
-          }
-        }
-      }
-    },
-    "answer_version_mismatch": {
-      "comment": "Line on a request for secrets after the computer refused the answer. Alfonso is the app’s name.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The computer didn't accept the answer. This version of Alfonso may not match the computer's."
-          }
-        }
-      }
-    },
-    "applies_core": {
-      "comment": "When a change of a setting takes effect. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Applies when CortexKit restarts on %(computer)@"
-          }
-        }
-      }
-    },
-    "applies_core__the_computer": {
-      "comment": "When a change of a setting takes effect. Use this form when the computer’s name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Applies when CortexKit restarts on the computer"
-          }
-        }
-      }
-    },
-    "applies_module_next_start": {
-      "comment": "When a change of a setting takes effect. A module is one of the services of CortexKit on the computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Applies the next time the module starts"
-          }
-        }
-      }
-    },
-    "applies_module_reconnects": {
-      "comment": "When a change of a setting takes effect. A module is one of the services of CortexKit on the computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Applies when the module reconnects"
-          }
-        }
-      }
-    },
-    "applies_module_restart": {
-      "comment": "When a change of a setting takes effect. A module is one of the services of CortexKit on the computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Applies when the module restarts"
-          }
-        }
-      }
-    },
-    "applies_new_chats": {
-      "comment": "When a change of a setting takes effect: chats that are open keep the old value.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Applies to new chats"
-          }
-        }
-      }
-    },
-    "applies_now": {
-      "comment": "When a change of a setting takes effect.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Applies right away"
           }
         }
       }
@@ -681,18 +177,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "What changed"
-          }
-        }
-      }
-    },
-    "approval_check_again": {
-      "comment": "Button: asks the computer once more whether an approval arrived, after its answer got lost.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check again"
           }
         }
       }
@@ -757,30 +241,6 @@
         }
       }
     },
-    "approval_held": {
-      "comment": "Line on a request: one of two steps is done. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(computer)@ holds the approval, but the request isn't answered yet."
-          }
-        }
-      }
-    },
-    "approval_held__the_computer": {
-      "comment": "Line on a request: one of two steps is done. Use this form when the computer’s name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The computer holds the approval, but the request isn't answered yet."
-          }
-        }
-      }
-    },
     "approval_needed": {
       "comment": "Title of a request’s page when nobody can be named who asks.",
       "extractionState": "manual",
@@ -789,18 +249,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Approval needed"
-          }
-        }
-      }
-    },
-    "approval_never_arrived": {
-      "comment": "Line on a request for secrets after it was unclear whether the approval had arrived.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The approval never reached the computer, so nothing was allowed. You can allow again."
           }
         }
       }
@@ -841,30 +289,6 @@
         }
       }
     },
-    "approval_unconfirmed": {
-      "comment": "The person approved, but the computer’s answer got lost, so nobody knows whether the approval counts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't confirm the approval."
-          }
-        }
-      }
-    },
-    "approval_unconfirmed_detail": {
-      "comment": "Below “Couldn't confirm the approval.” “It” is the approval.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The computer may already hold it. Nothing is sent again by itself."
-          }
-        }
-      }
-    },
     "approval_unverified": {
       "comment": "Line on a request that is open again: the computer couldn’t check the signature of the approval before.",
       "extractionState": "manual",
@@ -901,42 +325,6 @@
         }
       }
     },
-    "ask_outcome": {
-      "comment": "Heading above the line that says how a request ended.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outcome"
-          }
-        }
-      }
-    },
-    "asked_from": {
-      "comment": "Line below the name of whoever asks. computer: where the request was made, such as Studio. The secret itself is kept on another computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Asked from %(computer)@"
-          }
-        }
-      }
-    },
-    "asked_from__another_computer": {
-      "comment": "Line below the name of whoever asks: the request was made on a computer whose name isn’t known. The secret itself is kept elsewhere.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Asked from another computer"
-          }
-        }
-      }
-    },
     "asker_not_yours": {
       "comment": "Line below the id of whoever asks for a secret: the phone doesn’t have that Fonso in its list.",
       "extractionState": "manual",
@@ -957,18 +345,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "A worker"
-          }
-        }
-      }
-    },
-    "awaiting_update": {
-      "comment": "Line on a request: the computer’s latest version of it can’t be read, so it can’t be answered until a new one comes.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request couldn't be read. Waiting for an update."
           }
         }
       }
@@ -1033,114 +409,6 @@
         }
       }
     },
-    "can_still_decline": {
-      "comment": "Line above a single button, Decline: the request can’t be approved here.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You can still decline."
-          }
-        }
-      }
-    },
-    "can_use_far": {
-      "comment": "Warning before a permission without an end: what a yes means. name: the Fonso who asks, such as ALF. secret: the name of a saved password or key, such as github-token.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@ can use %(secret)@ until you revoke it."
-          }
-        }
-      }
-    },
-    "can_use_far__a_worker": {
-      "comment": "Warning before a permission without an end: what a yes means. A helper that some Fonso has started asks. secret: the name of a saved password or key, such as github-token.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A worker can use %(secret)@ until you revoke it."
-          }
-        }
-      }
-    },
-    "can_use_far__unknown_fonso": {
-      "comment": "Warning before a permission without an end: what a yes means. The phone doesn’t have this Fonso in its list. id: its technical id. secret: the name of a saved password or key, such as github-token.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fonso %(id)@ can use %(secret)@ until you revoke it."
-          }
-        }
-      }
-    },
-    "can_use_far__unnamed": {
-      "comment": "Warning before a permission without an end: what a yes means. The request names no Fonso. secret: the name of a saved password or key, such as github-token.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "An unnamed Fonso can use %(secret)@ until you revoke it."
-          }
-        }
-      }
-    },
-    "can_use_far_with_workers": {
-      "comment": "Warning before a permission without an end: what a yes means. name: the Fonso who asks, such as ALF. Workers are helpers that a Fonso starts. secret: the name of a saved password or key, such as github-token.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@ and its workers can use %(secret)@ until you revoke it."
-          }
-        }
-      }
-    },
-    "can_use_far_with_workers__a_worker": {
-      "comment": "Warning before a permission without an end: what a yes means. A helper that some Fonso has started asks. Workers are helpers that a Fonso starts. secret: the name of a saved password or key, such as github-token.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A worker and its workers can use %(secret)@ until you revoke it."
-          }
-        }
-      }
-    },
-    "can_use_far_with_workers__unknown_fonso": {
-      "comment": "Warning before a permission without an end: what a yes means. The phone doesn’t have this Fonso in its list. id: its technical id. Workers are helpers that a Fonso starts. secret: the name of a saved password or key, such as github-token.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fonso %(id)@ and its workers can use %(secret)@ until you revoke it."
-          }
-        }
-      }
-    },
-    "can_use_far_with_workers__unnamed": {
-      "comment": "Warning before a permission without an end: what a yes means. The request names no Fonso. Workers are helpers that a Fonso starts. secret: the name of a saved password or key, such as github-token.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "An unnamed Fonso and its workers can use %(secret)@ until you revoke it."
-          }
-        }
-      }
-    },
     "choice_already": {
       "comment": "How a request ended: it had an answer before this phone’s answer arrived. choice: the words on the button that was chosen, or “a choice this app cannot name”.",
       "extractionState": "manual",
@@ -1185,66 +453,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "a choice this app cannot name"
-          }
-        }
-      }
-    },
-    "code_changed": {
-      "comment": "Line on a request for access to the vault after a tap on Approve. The card is the request.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Something changed on the computer since this card was made. Start it again where you began it."
-          }
-        }
-      }
-    },
-    "code_decided": {
-      "comment": "Line on a request for access to the vault.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request was already answered."
-          }
-        }
-      }
-    },
-    "code_expired": {
-      "comment": "Line on a request for secrets whose time has run out.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request has expired. The Fonso has to ask again."
-          }
-        }
-      }
-    },
-    "code_not_genuine": {
-      "comment": "Line on a request for access to the vault after a tap on Approve. A release build is the app as it comes from the App Store. Alfonso is the app’s name.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only a release build of Alfonso can approve this."
-          }
-        }
-      }
-    },
-    "code_other": {
-      "comment": "Line on a request to install a flow, or below one of its connections, when no reason is known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The computer refused the request."
           }
         }
       }
@@ -1309,18 +517,6 @@
         }
       }
     },
-    "connection_provider": {
-      "comment": "Line below the name of a connection. provider: the online service, such as Google.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Provider: %(provider)@"
-          }
-        }
-      }
-    },
     "consent_title": {
       "comment": "Title of the page of a request that has no title of its own.",
       "extractionState": "manual",
@@ -1377,54 +573,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(count)lld s"
-          }
-        }
-      }
-    },
-    "covers_fonso": {
-      "comment": "Whom a yes covers. Workers are helpers that a Fonso starts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Covers only this Fonso, not its workers."
-          }
-        }
-      }
-    },
-    "covers_what_asked": {
-      "comment": "Whom a yes covers when the app can’t say what kind of thing asked: that one alone.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Covers only what asked."
-          }
-        }
-      }
-    },
-    "covers_worker": {
-      "comment": "Whom a yes covers. A worker is a helper that a Fonso has started.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Covers only this worker."
-          }
-        }
-      }
-    },
-    "covers_workers": {
-      "comment": "Whom a yes covers. Workers are helpers that a Fonso starts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Covers the Fonso and all its workers."
           }
         }
       }
@@ -1621,30 +769,6 @@
         }
       }
     },
-    "effect_core": {
-      "comment": "What approving does. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restarts CortexKit on %(computer)@"
-          }
-        }
-      }
-    },
-    "effect_core__the_computer": {
-      "comment": "What approving does. Use this form when the computer’s name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restarts CortexKit on the computer"
-          }
-        }
-      }
-    },
     "effect_read": {
       "comment": "Label beside groups of actions that only read something, such as mail.",
       "extractionState": "manual",
@@ -1665,30 +789,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Send"
-          }
-        }
-      }
-    },
-    "effect_waits_core": {
-      "comment": "Line below when a change takes effect. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waits until CortexKit restarts on %(computer)@."
-          }
-        }
-      }
-    },
-    "effect_waits_core__the_computer": {
-      "comment": "Line below when a change takes effect. Use this form when the computer’s name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waits until CortexKit restarts on the computer."
           }
         }
       }
@@ -1741,30 +841,6 @@
         }
       }
     },
-    "far_footer": {
-      "comment": "Below a warning before a permission without an end. Secrets is a page of the app. Revoking means taking the permission back.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This allows more than the request needs right now. You can revoke it on the Secrets page."
-          }
-        }
-      }
-    },
-    "far_title": {
-      "comment": "Heading of a warning before a permission without an end. Revoking means taking it back.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lasts until you revoke it"
-          }
-        }
-      }
-    },
     "field_applies_on": {
       "comment": "Label beside the names of the computers on which a permission counts.",
       "extractionState": "manual",
@@ -1802,7 +878,7 @@
       }
     },
     "field_methods": {
-      "comment": "Label beside the kinds of web request that a flow may make, such as GET · POST.",
+      "comment": "Label beside the kinds of web request that an automation may make, such as GET · POST.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1849,44 +925,8 @@
         }
       }
     },
-    "flow_accepted_not_installed": {
-      "comment": "Line below one of a flow’s secrets: this one was allowed, but another one was refused. A flow is an automation that runs on the computer by itself.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accepted by the computer, but the flow wasn't installed."
-          }
-        }
-      }
-    },
-    "flow_allowed": {
-      "comment": "Line below a secret after the person said yes to installing a flow. A flow is an automation that runs on the computer by itself.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allowed for this version of the flow."
-          }
-        }
-      }
-    },
-    "flow_answer_unconfirmed": {
-      "comment": "Line on a request to install a flow: it isn’t known whether the person’s yes counts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The approval couldn't be confirmed."
-          }
-        }
-      }
-    },
     "flow_install": {
-      "comment": "Heading of a request to install a flow. A flow is an automation that runs on the computer by itself. flow: its name, such as daily-report.",
+      "comment": "Heading of a request to install an automation. An automation is an automation that runs on the computer by itself. automation: its name, such as daily-report.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1898,103 +938,19 @@
       }
     },
     "flow_install__a_flow": {
-      "comment": "Heading of a request to install a flow whose name can’t be read. A flow is an automation that runs on the computer by itself.",
+      "comment": "Heading of a request to install an automation whose name can’t be read. An automation is an automation that runs on the computer by itself.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Install a flow"
-          }
-        }
-      }
-    },
-    "flow_install_explained": {
-      "comment": "On a request to install a flow: what a yes means, and what to do if only one of the secrets is unwanted. A flow is an automation that runs on the computer by itself.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allowing installs this version of the flow and lets it use every secret listed, until it's uninstalled or its version changes. To refuse a secret, decline the install."
-          }
-        }
-      }
-    },
-    "flow_install_unreadable": {
-      "comment": "Stands in the place of a request to install a flow that this version of the app can’t read. “Install” is a noun here.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This install can't be read here, so it can't be allowed."
-          }
-        }
-      }
-    },
-    "flow_key_coverage": {
-      "comment": "Above a list of secrets that a flow will use. The vault is the place on the computer that keeps them. A flow is an automation that runs on the computer by itself.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Approval covers all the key uses below. This version can run only after the vault allows them all."
-          }
-        }
-      }
-    },
-    "flow_key_title": {
-      "comment": "Heading above a list of secrets that a flow will use. A flow is an automation that runs on the computer by itself.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Key access for this version"
-          }
-        }
-      }
-    },
-    "flow_look_under": {
-      "comment": "Hint above the button Open Permissions. Flows is a part of the page Permissions.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Look under Flows to check what this flow can use."
-          }
-        }
-      }
-    },
-    "flow_not_all_allowed": {
-      "comment": "Line on a request to install a flow after the person said yes. A flow is an automation that runs on the computer by itself.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The computer didn't allow every secret, so the flow wasn't installed. You can decline the install."
-          }
-        }
-      }
-    },
-    "flow_request_expired": {
-      "comment": "Line on a request to install a flow whose time has run out. A flow is an automation that runs on the computer by itself.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request has expired. The flow has to ask again."
+            "value": "Install an automation"
           }
         }
       }
     },
     "flow_runs_on": {
-      "comment": "Label beside the name of the computer on which a flow runs.",
+      "comment": "Label beside the name of the computer on which an automation runs.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2006,37 +962,13 @@
       }
     },
     "flow_version_label": {
-      "comment": "Label beside the version of a flow. A flow is an automation that runs on the computer by itself.",
+      "comment": "Label beside the version of an automation. An automation is an automation that runs on the computer by itself.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Version"
-          }
-        }
-      }
-    },
-    "here_not_accepted": {
-      "comment": "Above the button Decline. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This phone isn't set up to approve permissions on %(computer)@ yet. You can still decline."
-          }
-        }
-      }
-    },
-    "here_not_accepted__the_computer": {
-      "comment": "Above the button Decline. Use this form when the computer’s name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This phone isn't set up to approve permissions on the computer yet. You can still decline."
           }
         }
       }
@@ -2073,30 +1005,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@ and its workers"
-          }
-        }
-      }
-    },
-    "how_long_heading": {
-      "comment": "Small heading in capital letters above the buttons that choose how long a permission lasts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HOW LONG"
-          }
-        }
-      }
-    },
-    "how_long_label": {
-      "comment": "VoiceOver label of the group of buttons that choose how long a permission lasts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How long"
           }
         }
       }
@@ -2162,13 +1070,13 @@
       }
     },
     "id_flow": {
-      "comment": "Label above the technical id of a flow. A flow is an automation that runs on the computer by itself.",
+      "comment": "Label above the technical id of an automation. An automation is an automation that runs on the computer by itself.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flow ID"
+            "value": "Automation ID"
           }
         }
       }
@@ -2221,30 +1129,6 @@
         }
       }
     },
-    "install_version": {
-      "comment": "Line below the heading of a request to install a flow. number: the version, such as 7.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Version %(number)@"
-          }
-        }
-      }
-    },
-    "install_version_on": {
-      "comment": "Line below the heading of a request to install a flow. number: the version, such as 7. computer: where it will run, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Version %(number)@ on %(computer)@"
-          }
-        }
-      }
-    },
     "keep_all": {
       "comment": "Button of a request to write permissions down in a new way: yes to all of them. count: how many there are. English says the same for one.",
       "extractionState": "manual",
@@ -2255,7 +1139,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Keep all %(count)lld permissions"
+                  "value": "Keep %(count)lld permission"
                 }
               },
               "other": {
@@ -2348,7 +1232,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoked"
+            "value": "You revoke it"
           }
         }
       }
@@ -2365,18 +1249,6 @@
         }
       }
     },
-    "line_confirmation_now_needed": {
-      "comment": "Line on a request: it now needs Face ID, Touch ID or the passcode, which it didn’t before.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing was approved. This request now needs your confirmation."
-          }
-        }
-      }
-    },
     "line_not_answered": {
       "comment": "Line on a request: the person’s answer didn’t arrive.",
       "extractionState": "manual",
@@ -2385,78 +1257,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "The request wasn't answered. Try again."
-          }
-        }
-      }
-    },
-    "line_not_offered": {
-      "comment": "Line on a request: the button that was tapped isn’t part of it any more. The card is the request’s page.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This choice is no longer offered. Open the card again."
-          }
-        }
-      }
-    },
-    "line_nothing_approved": {
-      "comment": "Line on a request: Face ID, Touch ID or the passcode was cancelled or failed.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing was approved. Verifying it’s you didn’t complete."
-          }
-        }
-      }
-    },
-    "line_nothing_sent": {
-      "comment": "Line on a request for a secret; “Verifying it’s you didn’t complete.” follows it as the next sentence.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing was sent."
-          }
-        }
-      }
-    },
-    "local_use_command": {
-      "comment": "Line on a request to run a program with a saved password. command: what would be run, such as sudo apt update.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Command: %(command)@"
-          }
-        }
-      }
-    },
-    "local_use_computer": {
-      "comment": "Line on a request to run a program with a saved password: where it runs. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Computer: %(computer)@"
-          }
-        }
-      }
-    },
-    "local_use_computer__the_computer": {
-      "comment": "Line on a request to run a program with a saved password: where it runs. Use this form when the computer’s name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Computer: the computer"
           }
         }
       }
@@ -2533,280 +1333,6 @@
         }
       }
     },
-    "member_added": {
-      "comment": "One change in a settings file. name: the setting’s technical name, such as modules.example.program. value: the value that it gets, such as 5.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@: added, %(value)@"
-          }
-        }
-      }
-    },
-    "member_added__hidden": {
-      "comment": "One change in a settings file: the setting is new, and the computer keeps its value secret. name: the setting’s technical name, such as modules.example.program.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@: added, a hidden value"
-          }
-        }
-      }
-    },
-    "member_removed": {
-      "comment": "One change in a settings file. name: the setting’s technical name, such as modules.example.program. value: the value that it had, such as 5.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@: removed, was %(value)@"
-          }
-        }
-      }
-    },
-    "member_removed__hidden": {
-      "comment": "One change in a settings file: the setting goes away, and the computer keeps the value that it had secret. name: the setting’s technical name, such as modules.example.program.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@: removed, was a hidden value"
-          }
-        }
-      }
-    },
-    "module_approved_program": {
-      "comment": "Heading above the program that a service on the computer is allowed to run, before and after. module: the service, such as Synapse.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(module)@ approved program"
-          }
-        }
-      }
-    },
-    "module_file_absent": {
-      "comment": "Stands in the place of a file’s size, as in “not present → 312 bytes (0a1b2c3d…)”: there’s no file yet.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "not present"
-          }
-        }
-      }
-    },
-    "module_file_removed": {
-      "comment": "Stands in the place of a file’s size, as in “312 bytes (0a1b2c3d…) → removed”: the file will be gone.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "removed"
-          }
-        }
-      }
-    },
-    "module_file_size": {
-      "comment": "A file’s size and the start of its checksum. size: a number, such as 312. code: the checksum’s first characters, such as 0a1b2c3d. count: the size once more; it only chooses between “byte” and “bytes”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(size)@ %#@count@ (%(code)@…)"
-          },
-          "substitutions": {
-            "count": {
-              "argNum": 3,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "byte"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "bytes"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "module_permissions": {
-      "comment": "Heading above what a service on the computer may do. module: the service, such as Synapse.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(module)@ permissions"
-          }
-        }
-      }
-    },
-    "module_permissions_same": {
-      "comment": "Line below the heading of a service’s permissions: it’s written anew, but nothing in it changes.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No value in it changes."
-          }
-        }
-      }
-    },
-    "module_program_none": {
-      "comment": "Stands in the place of a program, as in “none → bin/tool”: the service had no approved program.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "none"
-          }
-        }
-      }
-    },
-    "module_reconnects": {
-      "comment": "What approving does. A module is one of the services of CortexKit on the computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This module's open connections close and reopen under the new settings."
-          }
-        }
-      }
-    },
-    "module_restarts": {
-      "comment": "What approving does. A module is one of the services of CortexKit on the computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restarts the module"
-          }
-        }
-      }
-    },
-    "module_settings_file": {
-      "comment": "Heading above a settings file’s size before and after. module: a service on the computer, such as Synapse. layer: whose settings are in the file, in the computer’s own word, such as user.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(module)@ %(layer)@ settings file"
-          }
-        }
-      }
-    },
-    "module_settings_together": {
-      "comment": "Line below when a change takes effect. A module is one of the services of CortexKit on the computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All of the module's new settings take effect together."
-          }
-        }
-      }
-    },
-    "module_start_default": {
-      "comment": "Name of a service on the computer, and where the way it starts comes from: nobody has set it. module: the service, such as Synapse.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(module)@, from Default"
-          }
-        }
-      }
-    },
-    "module_start_project": {
-      "comment": "Name of a service on the computer, and where the way it starts comes from: a project’s settings. module: the service, such as Synapse.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(module)@, from Project setting"
-          }
-        }
-      }
-    },
-    "module_start_workspace": {
-      "comment": "Name of a service on the computer, and where the way it starts comes from: a workspace’s settings. module: the service, such as Synapse.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(module)@, from Workspace setting"
-          }
-        }
-      }
-    },
-    "module_start_yours": {
-      "comment": "Name of a service on the computer, and where the way it starts comes from: the person has set it. module: the service, such as Synapse.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(module)@, from Your setting"
-          }
-        }
-      }
-    },
-    "module_waits_for_start": {
-      "comment": "Line below when a change takes effect. A module is one of the services of CortexKit on the computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The module isn't running, so this waits until it starts."
-          }
-        }
-      }
-    },
-    "modules_start_title": {
-      "comment": "Heading above the programs that services on the computer start with. Modules are the services of CortexKit.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How modules start"
-          }
-        }
-      }
-    },
     "name_on_phone": {
       "comment": "Warning below a permission: the request gives a Fonso another name than the phone does. name: the request’s name with the Fonso’s id behind it, such as ALF ‹a1b2›. own: the phone’s name for it.",
       "extractionState": "manual",
@@ -2855,102 +1381,6 @@
         }
       }
     },
-    "no_unreadable": {
-      "comment": "Stands in the place of a secret or of a whole request that this version of the app can’t read.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request can't be read here, so it can't be allowed."
-          }
-        }
-      }
-    },
-    "not_allowed": {
-      "comment": "Line below a secret: the computer refused it, although the person said yes. why: a whole sentence with the reason.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not allowed. %(why)@"
-          }
-        }
-      }
-    },
-    "not_allowed__no_reason": {
-      "comment": "Line below a secret: the computer refused it, although the person said yes, and gave no reason. A grant is the permission to use the secret.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not allowed. The computer didn't make this grant."
-          }
-        }
-      }
-    },
-    "not_reached_nothing_sent": {
-      "comment": "Line on a request for secrets or for access after a tap on Allow or Approve. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't reach %(computer)@, so nothing was sent. Try again."
-          }
-        }
-      }
-    },
-    "not_reached_nothing_sent__the_computer": {
-      "comment": "Line on a request for secrets or for access after a tap on Allow or Approve. Use this form when the computer’s name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't reach the computer, so nothing was sent. Try again."
-          }
-        }
-      }
-    },
-    "nothing_allowed": {
-      "comment": "Line on a request for secrets: the computer refused all of it, although the person said yes. why: a whole sentence with the reason.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing was allowed. %(why)@"
-          }
-        }
-      }
-    },
-    "nothing_sent_changed": {
-      "comment": "Line on a request: it changed before the answer left the phone.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing was sent. The request changed."
-          }
-        }
-      }
-    },
-    "nothing_sent_expired": {
-      "comment": "Line on a request: its time ran out before the answer left the phone.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing was sent. This request expired."
-          }
-        }
-      }
-    },
     "on_computers": {
       "comment": "Heading above the names of the computers on which a permission counts. count: how many there are.",
       "extractionState": "manual",
@@ -2971,102 +1401,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "on_no_length": {
-      "comment": "Line below the button Allow, which can’t be tapped: no length of time is offered for all the secrets that are switched on.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The requests switched on don't share a duration. Switch one off to allow the rest."
-          }
-        }
-      }
-    },
-    "on_none": {
-      "comment": "Line below the button Allow, which can’t be tapped: each secret has a switch, and all of them are off.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Switch on at least one request to allow it."
-          }
-        }
-      }
-    },
-    "only_methods": {
-      "comment": "Line below a saved key: what kinds of web request it may be used for. methods: a technical name, such as GET.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only %(methods)@ requests"
-          }
-        }
-      }
-    },
-    "only_methods_several": {
-      "comment": "Line below a saved key: what kinds of web request it may be used for. methods: one or more technical names with commas between them, such as GET, POST. last: the last one, such as PUT.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only %(methods)@ and %(last)@ requests"
-          }
-        }
-      }
-    },
-    "only_secret_phone": {
-      "comment": "Line on a request for secrets after the computer refused the answer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only a phone that can approve secrets can answer this request."
-          }
-        }
-      }
-    },
-    "open_permissions": {
-      "comment": "Button that opens the app’s page called Permissions.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Permissions"
-          }
-        }
-      }
-    },
-    "open_secrets_on": {
-      "comment": "Button that opens the app’s page called Secrets for one computer. computer: its name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Secrets on %(computer)@"
-          }
-        }
-      }
-    },
-    "open_secrets_on__unnamed": {
-      "comment": "Button that opens the app’s page called Secrets for one computer. The computer has no known name.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Secrets on Unnamed computer"
           }
         }
       }
@@ -3167,30 +1501,6 @@
         }
       }
     },
-    "password_typed": {
-      "comment": "Below the heading of a request for a saved login: what a yes does. The Fonso then still has to press the website’s own button.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Fonso never sees the password. The computer types it into the sign-in form."
-          }
-        }
-      }
-    },
-    "password_typed_and_sent": {
-      "comment": "Below the heading of a request for a saved login: what a yes does.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Fonso never sees the password. The computer types it into the sign-in form and presses the sign-in button."
-          }
-        }
-      }
-    },
     "perm_count": {
       "comment": "Above a list of permissions, sometimes with a middle dot and an end date behind it. count: how many there are.",
       "extractionState": "manual",
@@ -3215,18 +1525,6 @@
         }
       }
     },
-    "permission_approved": {
-      "comment": "How a request for a permission ended. Permissions is a page of the app.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Approved. Check Permissions to see where access is active."
-          }
-        }
-      }
-    },
     "permission_card_unreadable": {
       "comment": "Why a choice can’t be allowed: this version of the app doesn’t know a part of the request. Alfonso is the app’s name.",
       "extractionState": "manual",
@@ -3235,18 +1533,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "This card can't be read whole. Update Alfonso."
-          }
-        }
-      }
-    },
-    "permission_declined": {
-      "comment": "How a request for a permission ended.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Declined."
           }
         }
       }
@@ -3407,18 +1693,6 @@
         }
       }
     },
-    "permissions_one_over": {
-      "comment": "Why a request for several permissions can’t be approved any more.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One of these permissions has expired."
-          }
-        }
-      }
-    },
     "permissions_show_all": {
       "comment": "Button below the first few of many permissions: shows all of them. count: how many there are.",
       "extractionState": "manual",
@@ -3439,186 +1713,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "This phone has no passcode."
-          }
-        }
-      }
-    },
-    "policy_hidden": {
-      "comment": "Line below a settings file. “Changes” is a verb here: the file changes.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Changes. Its contents are hidden, so they can't be shown here."
-          }
-        }
-      }
-    },
-    "policy_only_comments": {
-      "comment": "Line below a settings file: only the notes for people in it differ.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only comments changed."
-          }
-        }
-      }
-    },
-    "policy_own": {
-      "comment": "Heading above changes in the settings of CortexKit itself, the software on the computer that everything else runs in.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CortexKit's own settings"
-          }
-        }
-      }
-    },
-    "policy_rest_same": {
-      "comment": "Last line below the changes in a settings file.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Everything else in this file stays the same."
-          }
-        }
-      }
-    },
-    "policy_same": {
-      "comment": "Line below a settings file that is written anew: the values in it stay the same.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No setting changes."
-          }
-        }
-      }
-    },
-    "prompt_flow": {
-      "comment": "The reason that the system shows when it asks for Face ID, Touch ID or the passcode, before an automation is installed. name: the automation, such as daily-fetch. parts: what it gets, with commas between, such as 2 keys, 1 connection.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Approve the automation %(name)@? (%(parts)@)"
-          }
-        }
-      }
-    },
-    "prompt_flow_connections": {
-      "comment": "Stands in brackets behind the question whether to approve an automation: how many connections to online services it gets.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(count)lld connection"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(count)lld connections"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "prompt_flow_keys": {
-      "comment": "Stands in brackets behind the question whether to approve an automation: how many saved keys it gets.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(count)lld key"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(count)lld keys"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "prompt_keep": {
-      "comment": "The reason that the system shows when it asks for Face ID, Touch ID or the passcode, before permissions are written down in a new way. count: how many there are.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Keep this permission?"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Keep these permissions? (%(count)lld permissions)"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "prompt_permission": {
-      "comment": "The reason that the system shows when it asks for Face ID, Touch ID or the passcode, before permissions are approved.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Approve these permissions"
-          }
-        }
-      }
-    },
-    "prompt_settings": {
-      "comment": "The reason that the system shows when it asks for Face ID, Touch ID or the passcode, before a change of a computer’s settings is approved.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Approve this settings change"
-          }
-        }
-      }
-    },
-    "prompt_vault_request": {
-      "comment": "The reason that the system shows when it asks for Face ID, Touch ID or the passcode, before a plugin gets access to the vault. The vault is the place on a computer that keeps passwords and keys.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Approve this request for your vault."
           }
         }
       }
@@ -3690,7 +1784,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "the computer asks this phone to make the file that restores its vault if every computer is lost. A passkey on this phone locks the file. You keep the file in Files or iCloud Drive."
+            "value": "The computer asks this phone to make the file that restores its vault if every computer is lost. A passkey on this phone locks the file. You keep the file in Files or iCloud Drive."
           }
         }
       }
@@ -3798,7 +1892,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "the computer has to ask again."
+            "value": "The computer has to ask again."
           }
         }
       }
@@ -3834,7 +1928,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This passkey can't lock a recovery file. the computer offers a password file instead."
+            "value": "This passkey can't lock a recovery file. The computer offers a password file instead."
           }
         }
       }
@@ -3894,7 +1988,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "the computer shows that your phone made the file."
+            "value": "The computer shows that your phone made the file."
           }
         }
       }
@@ -4031,66 +2125,6 @@
         }
       }
     },
-    "replaces_unreadable": {
-      "comment": "Warning on a request to change settings. part: one of the services on the computer, such as Synapse. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The settings of %(part)@ on %(computer)@ can't be read. Approving replaces them completely."
-          }
-        }
-      }
-    },
-    "replaces_unreadable__the_computer": {
-      "comment": "Warning on a request to change settings. part: one of the services on the computer, such as Synapse. Use this form when the computer’s name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The settings of %(part)@ on the computer can't be read. Approving replaces them completely."
-          }
-        }
-      }
-    },
-    "replaces_unreadable_own": {
-      "comment": "Warning on a request to change settings. CortexKit is the software on the computer that everything else runs in. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CortexKit's own settings on %(computer)@ can't be read. Approving replaces them completely."
-          }
-        }
-      }
-    },
-    "replaces_unreadable_own__the_computer": {
-      "comment": "Warning on a request to change settings. CortexKit is the software on the computer that everything else runs in. Use this form when the computer’s name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CortexKit's own settings on the computer can't be read. Approving replaces them completely."
-          }
-        }
-      }
-    },
-    "request_answering": {
-      "comment": "State of a request after the computer has taken the approval, while the request itself is being answered.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Answering the request…"
-          }
-        }
-      }
-    },
     "request_closed": {
       "comment": "How a request ended when the app doesn’t know the reason.",
       "extractionState": "manual",
@@ -4115,78 +2149,6 @@
         }
       }
     },
-    "request_include": {
-      "comment": "Label of a switch beside one of several secrets: whether Allow counts for it.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Include this request"
-          }
-        }
-      }
-    },
-    "request_names_itself": {
-      "comment": "Warning below the name of whoever asks: the request gives another name than the one that belongs to its signature. name: that other name.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The request calls itself %(name)@."
-          }
-        }
-      }
-    },
-    "request_no_longer_pending": {
-      "comment": "How a request ended when nothing more is known: it doesn’t wait for an answer any more.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request is no longer pending."
-          }
-        }
-      }
-    },
-    "request_no_longer_there": {
-      "comment": "Line on a request that was answered at the moment when the computer took it from its list.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request is no longer available."
-          }
-        }
-      }
-    },
-    "request_position": {
-      "comment": "Small heading above one of several secrets on one page. number: its place, such as 2. count: how many there are, such as 3.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Request %(number)lld of %(count)lld"
-          }
-        }
-      }
-    },
-    "request_unanswerable": {
-      "comment": "Stands in the place of the buttons: this phone can’t give the kind of answer that the request needs.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request can't be answered on this phone."
-          }
-        }
-      }
-    },
     "request_unavailable": {
       "comment": "State of a request, or a line on it: the computer doesn’t have it any more.",
       "extractionState": "manual",
@@ -4195,30 +2157,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "This request is unavailable."
-          }
-        }
-      }
-    },
-    "request_unavailable_later": {
-      "comment": "Line on a request after an answer that the computer couldn’t take at this moment.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request is unavailable. Try again later."
-          }
-        }
-      }
-    },
-    "request_unconfirmed": {
-      "comment": "Line on a request for permissions: the phone couldn’t make sure that the request on the page is still the current one.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't confirm this request. Nothing was sent."
           }
         }
       }
@@ -4439,174 +2377,6 @@
         }
       }
     },
-    "rollback_approved_then": {
-      "comment": "Line about going back to earlier settings: the program that was approved at that time. program: a path and a short code, such as bin/tool · 0a1b2c3d4e5f, or “not set”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Approved then: %(program)@"
-          }
-        }
-      }
-    },
-    "rollback_on_disk": {
-      "comment": "Line about going back to earlier settings: the program whose file is on the computer now. program: a path and a short code, such as bin/tool · 0a1b2c3d4e5f, or “not set”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On disk now: %(program)@"
-          }
-        }
-      }
-    },
-    "rollback_other_file": {
-      "comment": "Line about going back to earlier settings: the program’s file has changed since it was approved.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file on disk differs from the one approved then."
-          }
-        }
-      }
-    },
-    "rollback_programs_title": {
-      "comment": "Heading above the programs that run after going back to earlier settings.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Programs on rollback"
-          }
-        }
-      }
-    },
-    "rollback_same_file": {
-      "comment": "Line about going back to earlier settings: the program’s file hasn’t changed since it was approved.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file on disk is the one approved then."
-          }
-        }
-      }
-    },
-    "safety_level_balanced": {
-      "comment": "Name of a safety level, the one in the middle.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Balanced"
-          }
-        }
-      }
-    },
-    "safety_level_careful": {
-      "comment": "Name of a safety level: more is asked than on the level Balanced.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Careful"
-          }
-        }
-      }
-    },
-    "safety_level_custom": {
-      "comment": "Stands in the place of a safety level’s name when the settings on the computer fit none of the levels.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Custom"
-          }
-        }
-      }
-    },
-    "safety_level_locked": {
-      "comment": "Name of a safety level, the one with the most limits. An adjective.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Locked"
-          }
-        }
-      }
-    },
-    "safety_level_open": {
-      "comment": "Name of a safety level, the one with the fewest limits. An adjective, not a command.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open"
-          }
-        }
-      }
-    },
-    "safety_title": {
-      "comment": "Heading above the level that sets how much the services on a computer may do without asking.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Safety level"
-          }
-        }
-      }
-    },
-    "scope_workspace": {
-      "comment": "Line above a change of a settings file: it’s about a workspace whose name isn’t known. A workspace is a folder with several projects.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Workspace"
-          }
-        }
-      }
-    },
-    "secret_never_seen": {
-      "comment": "Below the heading of a request for a saved key: what a yes does. A Fonso is one of the person’s AI agents.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Fonso never sees the secret. The computer adds it to the Fonso's requests."
-          }
-        }
-      }
-    },
-    "secret_several_never_seen": {
-      "comment": "Below the heading of a request for several secrets of different kinds.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Fonso never sees these secrets."
-          }
-        }
-      }
-    },
     "secret_until_revoked": {
       "comment": "How long a permission lasts: until the person takes it back.",
       "extractionState": "manual",
@@ -4615,328 +2385,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Until revoked"
-          }
-        }
-      }
-    },
-    "secrets_none_allowed": {
-      "comment": "Line on a request for secrets. “Them” are the secrets.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The computer didn't allow any of them, so the request wasn't answered. You can decline it."
-          }
-        }
-      }
-    },
-    "settings_approval_reused": {
-      "comment": "Line on a request: the computer had seen the same signed approval before.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This approval was already used, so it wasn't accepted again. Check the request and approve again."
-          }
-        }
-      }
-    },
-    "settings_approved": {
-      "comment": "How a request to change settings ended.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Approved. The computer checks the approval before it changes anything."
-          }
-        }
-      }
-    },
-    "settings_change_spoken": {
-      "comment": "VoiceOver reads this for one change of a setting. title: the setting, such as Waiting time. old and new: its values, such as 30 min and 2 h.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(title)@: from %(old)@ to %(new)@"
-          }
-        }
-      }
-    },
-    "settings_changes": {
-      "comment": "Heading above the settings that a request wants to change. count: how many; it isn’t shown.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%#@count@"
-          },
-          "substitutions": {
-            "count": {
-              "argNum": 1,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "The change"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "The changes"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "settings_decline_only": {
-      "comment": "Stands in the place of the button Approve on a request to change settings.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This change can't be shown in full on this phone, so it can only be declined here."
-          }
-        }
-      }
-    },
-    "settings_declined": {
-      "comment": "How a request to change settings ended.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Declined. Nothing changed."
-          }
-        }
-      }
-    },
-    "settings_ended_unanswered": {
-      "comment": "How a request to change settings ended: the computer will ask about the same changes again.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request ended without an answer. The changes still wait, and a new request comes for them."
-          }
-        }
-      }
-    },
-    "settings_exact_values": {
-      "comment": "Heading of a part of the page that can be unfolded: the settings by their technical names, with their exact values.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exact values"
-          }
-        }
-      }
-    },
-    "settings_file_accepts": {
-      "comment": "Line about a settings file: what approving does. Somebody has changed the file, and the change will count. file: a file, such as settings.json. folder: its folder.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accepts %(file)@ in %(folder)@ as it was changed by hand"
-          }
-        }
-      }
-    },
-    "settings_file_changes": {
-      "comment": "Line about a settings file: what approving does. The computer writes the change. file: a file, such as settings.json. folder: its folder.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Changes %(file)@ in %(folder)@"
-          }
-        }
-      }
-    },
-    "settings_file_gone": {
-      "comment": "Line about a settings file: what approving does. Somebody has deleted the file, and that will count. file: a file, such as settings.json. folder: its folder.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accepts that %(file)@ is gone from %(folder)@"
-          }
-        }
-      }
-    },
-    "settings_files_title": {
-      "comment": "Heading above the files that a change of settings writes or accepts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Settings files"
-          }
-        }
-      }
-    },
-    "settings_held": {
-      "comment": "Line below when a change takes effect: these settings could change at once but wait for the restart. settings: their technical names, with commas between them.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Held until then: %(settings)@"
-          }
-        }
-      }
-    },
-    "settings_hidden": {
-      "comment": "Stands in the place of a setting’s value: the computer keeps the value secret.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "a hidden value"
-          }
-        }
-      }
-    },
-    "settings_hidden_other": {
-      "comment": "Stands in the place of a setting’s new value, as in “a hidden value → a different hidden value”: the computer keeps both secret, and they differ.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "a different hidden value"
-          }
-        }
-      }
-    },
-    "settings_hidden_same": {
-      "comment": "Stands in the place of a setting’s new value, as in “a hidden value → the same hidden value”: the computer keeps both secret, and they’re equal.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "the same hidden value"
-          }
-        }
-      }
-    },
-    "settings_how_applies": {
-      "comment": "Heading above the lines that say when a change of settings takes effect and what restarts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How it applies"
-          }
-        }
-      }
-    },
-    "settings_key_failed": {
-      "comment": "Line on a request after a tap on Approve. The key is what the phone signs approvals with.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This phone couldn't use its approval key. Nothing was approved."
-          }
-        }
-      }
-    },
-    "settings_loosens_protection": {
-      "comment": "Warning below a change of a setting: with it, the computer is protected less than before.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Loosens a protection"
-          }
-        }
-      }
-    },
-    "settings_modules_follow": {
-      "comment": "Line below when a change takes effect. Modules are the services of CortexKit on the computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afterwards, the computer applies the new module settings. Modules may start, stop or restart to match them."
-          }
-        }
-      }
-    },
-    "settings_not_accepted": {
-      "comment": "Line on a request after a tap on Approve or Decline.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The computer didn't accept the answer. The request wasn't answered."
-          }
-        }
-      }
-    },
-    "settings_not_set": {
-      "comment": "Stands in the place of a setting’s value, as in “not set → 5”: the setting has no value.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "not set"
-          }
-        }
-      }
-    },
-    "settings_not_set_up": {
-      "comment": "Stands in the place of the button Approve on a request to change settings. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This phone isn't set up to approve settings changes on %(computer)@ yet. You can still decline."
-          }
-        }
-      }
-    },
-    "settings_not_set_up__the_computer": {
-      "comment": "Stands in the place of the button Approve on a request to change settings. Use this form when the computer’s name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This phone isn't set up to approve settings changes on the computer yet. You can still decline."
           }
         }
       }
@@ -4961,222 +2409,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings on the computer"
-          }
-        }
-      }
-    },
-    "settings_only_in": {
-      "comment": "Line below a change of a setting: it counts for one project only. project: its name, such as Website.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only in %(project)@"
-          }
-        }
-      }
-    },
-    "settings_permissions_title": {
-      "comment": "Heading above what services on the computer may do, and which programs they run, as far as a request changes it.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permissions and programs"
-          }
-        }
-      }
-    },
-    "settings_project": {
-      "comment": "Line above a change of a setting or of a settings file: the project that it’s about. project: its name, such as Website.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Project: %(project)@"
-          }
-        }
-      }
-    },
-    "settings_projects_affected": {
-      "comment": "Heading above the names of the projects that a change of settings reaches.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Projects affected"
-          }
-        }
-      }
-    },
-    "settings_request_changed": {
-      "comment": "Line on a request after a tap on Approve or Allow.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The request changed before it was approved. Check it and approve again."
-          }
-        }
-      }
-    },
-    "settings_request_expired": {
-      "comment": "How a request to change settings ended.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request has expired."
-          }
-        }
-      }
-    },
-    "settings_roll_back": {
-      "comment": "Line on a request to go back to earlier settings. number: which earlier state, such as 41.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rolls the settings back to revision %(number)@."
-          }
-        }
-      }
-    },
-    "settings_sending": {
-      "comment": "State of a request to change settings after the person approved it.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sending the approval…"
-          }
-        }
-      }
-    },
-    "settings_text_hidden": {
-      "comment": "Stands, in brackets, in the place of a name, a path or a file that has characters the phone can’t show safely.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "(can't be shown here)"
-          }
-        }
-      }
-    },
-    "settings_unreadable": {
-      "comment": "Stands in the place of a request to change settings that this version of the app can’t read.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request can't be read here, so it can only be declined."
-          }
-        }
-      }
-    },
-    "settings_unreadable_title": {
-      "comment": "Heading above a line about a settings file on the computer that is broken.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Settings that can't be read"
-          }
-        }
-      }
-    },
-    "settings_value_new": {
-      "comment": "Label above the value that a setting gets if the person approves.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New value"
-          }
-        }
-      }
-    },
-    "settings_value_none": {
-      "comment": "Stands on a line of its own below “Old value” or “New value”: the setting has no value.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not set"
-          }
-        }
-      }
-    },
-    "settings_value_old": {
-      "comment": "Label above the present value of a setting that a request wants to change.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Old value"
-          }
-        }
-      }
-    },
-    "settings_value_unshown": {
-      "comment": "Stands in the place of a setting’s value that the phone can’t show exactly.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "a value that can't be shown here"
-          }
-        }
-      }
-    },
-    "settings_withdrawn": {
-      "comment": "How a request to change settings ended: the computer took it back.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request was withdrawn."
-          }
-        }
-      }
-    },
-    "settings_workspace": {
-      "comment": "Line above a change of a settings file: the workspace that it’s about. A workspace is a folder with several projects. workspace: its name.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Workspace: %(workspace)@"
-          }
-        }
-      }
-    },
-    "shorter_time": {
-      "comment": "Button below a warning before a permission without an end: goes back to the choice of how long it lasts.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose a shorter time"
           }
         }
       }
@@ -5241,102 +2473,6 @@
         }
       }
     },
-    "source_default": {
-      "comment": "Where a setting’s value comes from: nobody has set it. It stands beside another source, as in “Default → Your setting”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Default"
-          }
-        }
-      }
-    },
-    "source_project": {
-      "comment": "Where a setting’s value comes from: the settings of a project. It stands beside another source, as in “Default → Project setting”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Project setting"
-          }
-        }
-      }
-    },
-    "source_workspace": {
-      "comment": "Where a setting’s value comes from: the settings of a workspace. It stands beside another source, as in “Default → Workspace setting”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Workspace setting"
-          }
-        }
-      }
-    },
-    "source_yours": {
-      "comment": "Where a setting’s value comes from: the person has set it. It stands beside another source, as in “Default → Your setting”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your setting"
-          }
-        }
-      }
-    },
-    "starts_changed_active": {
-      "comment": "Line below a service on the computer. The plan is the change that the request describes.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It is running an older program. It restarts on this plan's program."
-          }
-        }
-      }
-    },
-    "starts_changed_target": {
-      "comment": "Line below a service on the computer, on a request to go back to earlier settings: the file of its program is another one than at that time.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Its program changed since that version. It restarts on the program now on disk."
-          }
-        }
-      }
-    },
-    "subject_connection": {
-      "comment": "Kind of an access: a connection to an online service, such as a mail account.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connection"
-          }
-        }
-      }
-    },
-    "subject_credential": {
-      "comment": "Kind of a secret: a key to a service, such as an API key, that is stored on the computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved key"
-          }
-        }
-      }
-    },
     "subject_named_secret": {
       "comment": "What a permission is for: a saved password or key. “Secret” is a noun. name: what the person calls it, such as github-token.",
       "extractionState": "manual",
@@ -5361,30 +2497,6 @@
         }
       }
     },
-    "the_computer": {
-      "comment": "Stands for the name of a computer inside of a few sentences, when the name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "the computer"
-          }
-        }
-      }
-    },
-    "thing_left_out": {
-      "comment": "Line below one of several secrets: the person switched it off before allowing the others.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Left out. The computer won't allow this one."
-          }
-        }
-      }
-    },
     "try_again": {
       "comment": "Button that repeats a step that failed.",
       "extractionState": "manual",
@@ -5393,18 +2505,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try again"
-          }
-        }
-      }
-    },
-    "vault_of_another_computer": {
-      "comment": "Above the button Decline. The vault is the place on a computer that keeps passwords and permissions.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request names the vault of another computer, so you can only decline it."
           }
         }
       }
@@ -5429,18 +2529,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vault on the computer"
-          }
-        }
-      }
-    },
-    "waiting_to_confirm": {
-      "comment": "Stands in the place of the buttons while the phone makes sure that the request on the page is still the current one.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waiting to confirm…"
           }
         }
       }

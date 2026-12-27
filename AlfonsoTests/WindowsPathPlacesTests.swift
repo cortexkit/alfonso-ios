@@ -62,7 +62,8 @@ struct WindowsPathPlacesTests {
         let wire = try #require(JSONSerialization.jsonObject(
             with: FedManagementClient.decodeReply(body: reply, method: FedOperation.consentGet.rawValue)) as? [String: Any])
         let record = try ElicitationRecord(wire: wire)
-        #expect(record.options.count { $0.effect.isGrant } == 2)
+        // A command can only be allowed this once. A folder also for this chat.
+        #expect(record.options.count { $0.effect.isGrant } == (file == "tool-exec" ? 1 : 2))
         let answered = try #require((phone["answer"] as? [String: Any])?["params"] as? [String: Any])
         #expect(record.options.contains { $0.id == answered["choiceId"] as? String })
 
@@ -137,10 +138,19 @@ struct WindowsPathPlacesTests {
     func aCardForASavedLoginIsReadAndNamesTheWholeFolder(_ index: Int, _ folder: String) throws {
         var statement = try SecretLocalVectors.statement(index)
         statement["workdir"] = folder
-        let record = try SecretLocalVectors.record(bytes: SecretLocalVectors.canonical(statement),
-                                                   requestID: #require(statement["request_id"] as? String))
-        let item = try #require(SecretUseCard.items(record, members: SecretLocalVectors.members).first?.readable)
-        #expect(SecretUseCard.useLines(item.statement).contains("Folder: \(folder)"))
+        let card = try SecretUseSamples.recordObject(items: [(statement["request_id"] as? String, SecretLocalVectors.canonical(statement))])
+        let phone = try ApprovalSignedPageTests.open(Self.json(card), vault: SignedSample.home(card))
+        guard case let .secretUse(use)? = phone.page?.signed?.facts else {
+            Issue.record("the page doesn't say what the login is for")
+            return
+        }
+        let folders = use.requests.compactMap(\.says).map { says in
+            switch says.wants {
+            case let .sudo(_, _, _, _, folder, _, _, _), let .ssh(_, _, _, _, _, _, _, folder): folder
+            case .secret: ""
+            }
+        }
+        #expect(folders == [folder])
     }
 
     @Test(arguments: ["C:work", #"work\app"#, #"\work"#, #"\\server"#, #"\\?\C:\work"#])
@@ -221,18 +231,6 @@ struct WindowsPathPlacesTests {
         ])
         #expect(ConfigPlanCard.projectName("folder", directory: directory) == "api-server")
         #expect(ConfigPlanCard.projectName("drive", directory: directory) == "drive")
-    }
-
-    @Test func aSettingsCardKeepsAWindowsRootInOnePiece() {
-        let joiner = "\u{2060}"
-        for (sentence, drawn) in [
-            (#"Changes a.jsonc in C:\Users\zoe"#, #"Changes a.jsonc in C\#(joiner):\#(joiner)\\#(joiner)Users\zoe"#),
-            (#"Changes a.jsonc in \\server\share"#, #"Changes a.jsonc in \\#(joiner)\\#(joiner)server\share"#),
-            ("Changes a.jsonc in /home/zoe", "Changes a.jsonc in /\(joiner)home/zoe"),
-        ] {
-            #expect(ConfigPlanSectionRow.keepingRoots(sentence) == drawn)
-            #expect(drawn.replacingOccurrences(of: joiner, with: "") == sentence)
-        }
     }
 
     // MARK: Folders

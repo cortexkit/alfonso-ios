@@ -10,99 +10,53 @@ struct GrantPageRouteTests {
     private typealias Object = [String: Any]
     private let fixtureTime = Date(timeIntervalSince1970: 1_800_000_001)
 
-    @Test(arguments: ["approve", "decline"])
-    func aQueuedPermissionTapSurvivesOnlyACallerWaitChange(_ choice: String) async throws {
-        let sample = try vector("v2-use-one-repository-paired-desktop-\(choice)")
-        let pending = try result(reply("operator_get_pending", in: sample))
-        for changeExpiry in [true, false] {
-            let h = try await ConfigPlanCardTests.harness()
-            h.clock.date = fixtureTime
-            let shown = try ConfigPlanCardTests.show(pending, in: h)
-            try #require(shown.permissionCard != nil && h.store.canAnswer(shown))
-            var updated = pending
-            updated["blockUntilMs"] = 1_800_000_010_000 as Int64
-            if changeExpiry { updated["expiresAtMs"] = 1_800_000_030_000 as Int64 }
-            let next = try ElicitationRecord(wire: updated)
-            try #require(next.id == shown.id && next != shown && next.permissionCard != nil)
-            for _ in 0..<2 { await h.client.script(.consentGet, try body(["result": updated])) }
-            await h.client.script(.consentAnswer, try body(reply("answer", in: sample)))
 
-            // The button captured `shown`. A list refresh wins the main actor
-            // before the task that calls the store gets its first turn.
-            h.store.apply(page: ElicitationListPage(records: [next], unreadable: []))
-            try #require(h.store.records[shown.id] == next && h.store.canAnswer(next))
-            if choice == "approve" { await h.store.approveGrant(shown) }
-            else { await h.store.declineGrant(shown) }
-
-            let writes = await h.client.calls(.consentAnswer)
-            if changeExpiry {
-                #expect(writes.isEmpty)
-                #expect(await h.client.calls(.consentGet).isEmpty)
-                #expect(h.maker.signatures == 0)
-                #expect(h.store.records[shown.id] == next)
-            } else {
-                try #require(writes.count == 1)
-                #expect(writes[0]["choiceId"] as? String == choice)
-                #expect(h.maker.signatures == (choice == "approve" ? 1 : 0))
-                #expect(h.store.localState(id: shown.id) == .answeredHere)
-            }
-        }
-    }
 
     @Test func ordinaryPermissionCanBeApprovedFromTheMountedPageWithTheRegisteredKey() async throws {
         let sample = try vector("v1-main-paired-desktop-approve")
         let read = try reply("operator_get_pending", in: sample)
-        let harness = try await ConfigPlanCardTests.harness()
-        harness.clock.date = fixtureTime
-        let record = try ConfigPlanCardTests.show(result(read), in: harness)
-        let asked = try #require(record.permissionCard)
-        try #require(harness.store.configPlanRegistration(record) != nil)
-        let keysBefore = harness.maker.keysMade
-        // Opening the page reads once; signing checks the displayed card before and after the owner check.
-        for _ in 0..<3 { await harness.client.script(.consentGet, try body(read)) }
-        await harness.client.script(.consentAnswer, try body(reply("answer", in: sample)))
+        let record = try ElicitationRecord(wire: result(read))
+        let client = ConfigConsentClient()
+        let (registry, maker) = try ConfigConsentKeyTests.registry()
+        await client.script(.consentKeyStatus, try ConfigConsentKeyTests.reply("status_registered"))
+        await registry.sessionReady(computerID: ConfigConsentKeyTests.computer, client: client)
+        try #require(registry.registration(computerID: ConfigConsentKeyTests.computer) != nil)
+        let keysBefore = maker.keysMade, now = fixtureTime
+        let store = ElicitationStore(clients: [client], now: { now }, configConsent: registry)
+        store.apply(page: .init(records: [record], unreadable: []))
+        for _ in 0..<4 { await client.script(.consentGet, try body(read)) }
+        await client.script(.consentAnswer, try body(reply("answer", in: sample)))
 
-        var didOpen = false
-        let page = ElicitationScreen(elicitationID: record.id, store: harness.store, clock: { harness.clock.date }, sleep: { delay in
-            didOpen = true
-            try? await Task.sleep(for: delay)
-        })
+        let page = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"], clock: { now })
         try await AppearanceProbe.withWindow(in: windowScene(), make: { page }) { window, _ in
-            try await readTestProgress("The permission page did not finish its opening read") { didOpen }
-            let card = try grantBody(in: page)
-            try #require(card.record == record)
-            let allow = try control(in: card, matching: { $0 == "Verify it’s you to approve" })
-            try bringIntoViewAndRequireHit(allow, in: window)
-            allow.sendActions(for: .touchUpInside)
-
-            try await readTestProgress("The page did not show the recorded approval") {
-                harness.store.localState(id: record.id) == .answeredHere && card.record.answeredChoiceID == "approve"
+            try await readTestProgress("The shared page did not offer to sign the permission") { store.desk.showing.page?.signed?.yes != nil }
+            // Approval buttons ignore taps until their terms have been visible long enough to read.
+            for _ in 0..<2 {
+                try await Task.sleep(for: .milliseconds(750))
+                guard case .open? = store.desk.showing.page?.state else { break }
+                guard let said = store.desk.showing.words?.signed?.yes else { break }
+                let title = ApprovalText(now: store.desk.now()).plain(said)
+                let allow = try control(in: page.view, matching: { $0.hasPrefix(title) })
+                try bringIntoViewAndRequireHit(allow, in: window)
+                #expect(allow.accessibilityActivate())
             }
-            #expect(ElicitationScreen.isFinal(card.record))
-            #expect(card.record.execution == nil)
-            #expect(descendants(of: card, as: UIControl.self).map(\.accessibilityLabel) == ["Details"])
-
-            let writes = await harness.client.calls(.consentAnswer)
+            try await readTestProgress("The mounted approval did not settle") {
+                guard case let .settled(receipt)? = store.desk.showing.page?.state, case .allowed = receipt.how else { return false }
+                return true
+            }
+            if case let .settled(receipt)? = store.desk.showing.page?.state, case nil = receipt.outcome {} else {
+                Issue.record("The approval did not settle independently of an execution report")
+            }
+            let writes = await client.calls(.consentAnswer)
             try #require(writes.count == 1)
-            let sent = writes[0]
-            #expect(Set(sent.keys) == ["elicitationId", "choiceId", "clientFeatures", "grantSignature"])
-            #expect(sent["elicitationId"] as? String == record.elicitationID)
-            #expect(sent["choiceId"] as? String == "approve")
-            #expect(sent["clientFeatures"] as? [String] == ConsentFixture.answerFeatures(GrantAnswer.features))
-            let proof = try #require(sent["grantSignature"] as? [String: String])
-            #expect(Set(proof.keys) == ["signer", "signature_b64url"])
-            let publicKey = try SecretSoftwareSigner(seed: harness.maker.seed).publicKeyX963()
-            let fingerprint = ConfigConsentKeyStore.fingerprint(publicKey: publicKey)
-            #expect(proof["signer"] == fingerprint)
-            let signature = try #require(proof["signature_b64url"].flatMap(Base64URL.decode))
-            let nowMs = Int64(fixtureTime.timeIntervalSince1970 * 1_000)
-            let signedBytes = try #require(asked.prepare(PermissionCard.approve, key: fingerprint, nowMs: nowMs, clock: .phone)).bytes
-            #expect(SecretSignature.isValid(signature, for: signedBytes, publicKey: publicKey))
-            #expect(harness.maker.signatures == 1)
-            #expect(harness.maker.keysMade == keysBefore)
-            #expect(await harness.client.calls(.consentKeyRegister).isEmpty)
+            #expect(writes[0]["elicitationId"] as? String == record.elicitationID)
+            #expect(writes[0]["choiceId"] as? String == "approve")
+            #expect(writes[0]["grantSignature"] != nil)
+            #expect(maker.signatures == 1 && maker.keysMade == keysBefore)
+            #expect(await client.calls(.consentKeyRegister).isEmpty)
         }
     }
+
 
     @Test func openingTheSecondBellRowDeclinesOnlyThatComputersCardAfterTheFirstUpdates() async throws {
         let sample = try vector("v1-main-paired-desktop-decline")
@@ -122,7 +76,7 @@ struct GrantPageRouteTests {
         let now = fixtureTime
         let store = ElicitationStore(clients: [firstClient, secondClient], now: { now }, configConsent: registry)
         store.apply(page: ElicitationListPage(records: [first, second], unreadable: []))
-        await secondClient.script(.consentGet, try body(read))
+        for _ in 0..<4 { await secondClient.script(.consentGet, try body(read)) }
         await secondClient.script(.consentAnswer, try body(reply("answer", in: sample)))
 
         let domain = "GrantPageRouteTests.\(UUID())"
@@ -136,17 +90,12 @@ struct GrantPageRouteTests {
         let nav = UINavigationController()
         nav.setNavigationBarHidden(true, animated: false)
         let clock = AttentionClock(now: { now }, sleep: { try await Task.sleep(for: $0) })
-        var didOpen = false
         // Keep the bell's rows and route mapper. The test host replaces the sheet's AppEnvironment
         // wiring so the destination can use two simulated clients and an isolated key registry.
         let list = AttentionListController(model: model, clock: clock, open: { [weak nav] item in
             guard case let .elicitation(route)? = AttentionRoute(item) else { return }
             let page = ElicitationScreen(elicitationID: route.elicitationID, store: store,
-                verifiedComputerID: route.verifiedComputerID, computerNames: names, clock: { now }, underSheetHandle: true,
-                sleep: { delay in
-                    didOpen = true
-                    try? await Task.sleep(for: delay)
-                })
+                verifiedComputerID: route.verifiedComputerID, computerNames: names, clock: { now }, underSheetHandle: true)
             nav?.pushViewController(page, animated: false)
         }, openAgent: { _ in })
         nav.setViewControllers([list], animated: false)
@@ -161,11 +110,12 @@ struct GrantPageRouteTests {
 
             let page = try #require(nav.topViewController as? ElicitationScreen)
             #expect(page.elicitationID == second.id)
-            try await readTestProgress("The bell destination did not finish its opening read") { didOpen }
-            let card = try grantBody(in: page)
-            try #require(card.record == second)
+            try await readTestProgress("The signed request did not open on the second computer") {
+                store.desk.open == store.deskRequest(for: second) && store.desk.showing.page?.options.contains { $0.id == "decline" && $0.isReady } == true
+            }
             #expect(await firstClient.calls(.consentGet).isEmpty)
-            #expect(await secondClient.calls(.consentGet).map { $0["elicitationId"] as? String } == [second.elicitationID])
+            let secondReads = await secondClient.calls(.consentGet)
+            #expect(secondReads.allSatisfy { $0["elicitationId"] as? String == second.elicitationID })
 
             // A newer detail read changes the first computer's terms without touching the displayed card.
             let update = try reply("get", in: vector("keep-existing-37-rows"))
@@ -173,34 +123,35 @@ struct GrantPageRouteTests {
             let updatedFirst = try #require(await store.loadRecord(id: first.id))
             try #require(updatedFirst.id == first.id && updatedFirst.permissionCard?.rows.count == 37)
             try #require(updatedFirst.isPending && updatedFirst != first)
-            try #require(card.record == second)
+            #expect(store.desk.open == store.deskRequest(for: second))
 
-            let decline = try control(in: card, matching: { $0 == "Decline" })
+            // Approval buttons ignore taps until their terms have been visible long enough to read.
+            try await Task.sleep(for: .milliseconds(750))
+            let decline = try control(in: page.view, matching: { $0 == "Decline" })
             try bringIntoViewAndRequireHit(decline, in: window)
-            decline.sendActions(for: .touchUpInside)
+            #expect(decline.accessibilityActivate())
             try await readTestProgress("The bell destination did not show the recorded decline") {
-                store.localState(id: second.id) == .answeredHere && card.record.answeredChoiceID == "decline"
+                guard case let .settled(receipt)? = store.desk.showing.page?.state, case .declined = receipt.how else { return false }
+                return store.pending.map(\.id) == [first.id]
             }
-            #expect(card.record.id == second.id && ElicitationScreen.isFinal(card.record))
+            #expect(store.desk.open == store.deskRequest(for: second))
             #expect(store.records[first.id] == updatedFirst && store.localState(id: first.id) == .none)
             #expect(store.pending.map(\.id) == [first.id])
             #expect(await firstClient.calls(.consentAnswer).isEmpty)
             let writes = await secondClient.calls(.consentAnswer)
             try #require(writes.count == 1)
-            #expect(sameJSON(writes[0], ["elicitationId": second.elicitationID, "choiceId": "decline",
-                                        "clientFeatures": ConsentFixture.answerFeatures(GrantAnswer.features)] as Object))
+            #expect(writes[0]["elicitationId"] as? String == second.elicitationID)
+            #expect(writes[0]["choiceId"] as? String == "decline")
+            #expect(writes[0]["grantSignature"] == nil && writes[0]["grantListSignature"] == nil)
             #expect(maker.signatures == 0)
         }
     }
 
     @Test func groupedPermissionActionsAreReachableInTheTabletPageAtTheLargestTextSize() async throws {
-        let sample = try vector("keep-existing-37-rows")
-        let read = try reply("get", in: sample)
-        let harness = try await ConfigPlanCardTests.harness()
-        harness.clock.date = fixtureTime
-        let record = try ConfigPlanCardTests.show(result(read), in: harness)
-        await harness.client.script(.consentGet, try body(read))
-        let page = ElicitationScreen(elicitationID: record.id, store: harness.store, clock: { harness.clock.date })
+        let read = try reply("get", in: vector("keep-existing-37-rows"))
+        let phone = try SignedApprovalTestPage.phone(result(read))
+        try #require(phone.page?.signed?.yes != nil)
+        phone.advance(1_000)
         let scene = try windowScene()
         let previous = try #require(scene.keyWindow)
         let window = UIWindow(windowScene: scene)
@@ -211,28 +162,23 @@ struct GrantPageRouteTests {
         window.traitOverrides.preferredContentSizeCategory = category
         window.traitOverrides.horizontalSizeClass = .regular
         window.traitOverrides.verticalSizeClass = .regular
-        try await AppearanceProbe().show(page, in: window)
-
-        try #require(page.view.bounds.size == size)
-        let card = try grantBody(in: page)
-        try #require(card.traitCollection.preferredContentSizeCategory == category)
-        let views = descendants(of: card, as: UIView.self)
-        let rows = views.compactMap(\.accessibilityIdentifier).filter { $0.hasPrefix("grantReview.permission.") }
-        #expect(rows == (1...37).map { "grantReview.permission.\($0)/37" })
-        let scroll = try #require(descendants(of: card, as: UIScrollView.self).first { $0.accessibilityIdentifier == "grantReview.body" })
-        let last = try #require(views.first { $0.accessibilityIdentifier == "grantReview.permission.37/37" })
-        // Ask for space around the row so the last pixel isn't rounded to
-        // the far side of the viewport when UIKit aligns the scroll offset.
-        let target = last.convert(last.bounds, to: scroll).insetBy(dx: 0, dy: -1)
-        scroll.scrollRectToVisible(target, animated: false)
+        try await AppearanceProbe().show(ApprovalCardTestHost(phone.view), in: window)
+        let card = try #require(phone.view)
+        try #require(card.bounds.size == size && card.traitCollection.preferredContentSizeCategory == category)
+        let rows = descendants(of: card, as: UILabel.self).filter { $0.text?.hasSuffix("/37") == true }
+        #expect(rows.compactMap(\.text) == (1...37).map { "\($0)/37" })
+        let last = try #require(rows.last)
+        card.scrollRectToVisible(last.convert(last.bounds, to: card), animated: false)
         window.layoutIfNeeded()
-        #expect(scroll.contentOffset.y > 0)
-        #expect(scroll.bounds.contains(last.convert(last.bounds, to: scroll)))
-        for label in ["Keep all 37 permissions", "Decline"] {
+        // Scrolling stops at a whole pixel.
+        #expect(card.contentOffset.y > 0 && card.bounds.insetBy(dx: -1, dy: -1).contains(last.convert(last.bounds, to: card)),
+                "\(card.bounds) and \(last.convert(last.bounds, to: card)) of \(card.contentSize)")
+        let yes = ApprovalText(now: phone.now).plain(try #require(phone.words?.signed?.yes))
+        for label in [yes, "Decline"] {
             let button = try control(in: card, matching: { $0.hasPrefix(label) })
             try bringIntoViewAndRequireHit(button, in: window)
         }
-        #expect(await harness.client.calls(.consentAnswer).isEmpty)
+        #expect(!phone.asked.contains { if case .answer = $0 { true } else { false } })
     }
 
     private func vector(_ name: String) throws -> Object {
@@ -262,10 +208,6 @@ struct GrantPageRouteTests {
 
     private func descendants<T: UIView>(of root: UIView, as type: T.Type) -> [T] {
         root.subviews.flatMap { view in ((view as? T).map { [$0] } ?? []) + descendants(of: view, as: type) }
-    }
-
-    private func grantBody(in page: ElicitationScreen) throws -> GrantCardBody {
-        try #require(descendants(of: page.view, as: GrantCardBody.self).first)
     }
 
     private func control(in root: UIView, matching label: (String) -> Bool) throws -> UIControl {

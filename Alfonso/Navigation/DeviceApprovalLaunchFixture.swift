@@ -138,7 +138,7 @@ final class DeviceApprovalLaunchFixture: UIViewController {
         func sign(_ decision: DeviceApprovalDecision, actionKeyData: Data, reason: String) async throws -> DeviceApprovalDecisionRequest {
             throw DeviceApprovalTransportError.notSent
         }
-        func exchange(method: String, path: String, body: Data?, bearer: String?) async throws -> (body: Data, status: Int) {
+        func exchange(method: String, path: String, body: Data?, bearer: String?, provesAccountKey: Bool) async throws -> (body: Data, status: Int) {
             throw DeviceApprovalTransportError.notSent
         }
     }

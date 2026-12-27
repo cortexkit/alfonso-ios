@@ -245,7 +245,7 @@ struct PushPlaintextVectorTests {
         let sample = try #require(JSONSerialization.jsonObject(
             with: PushPlaintextVectorCorpus.bytes("card-consent-delivery.jcs")) as? [String: Any])
         for (kind, heading) in [
-            ("secret_use", "Approve secret use"), ("flow_install", "Approve a flow install"),
+            ("secret_use", "Approve secret use"), ("flow_install", "Approve an automation install"),
             ("consent", "Approve on this phone"), ("rich_ui", "Approve a view"),
             ("future_kind", "Approval needed"), ("", "Approval needed"),
         ] {

@@ -252,7 +252,7 @@ actor FakeDeviceApprovalService: DeviceApprovalTransport {
         requests.filter { $0.path == path }
     }
 
-    func exchange(method: String, path: String, body: Data?, bearer: String?) async throws -> (body: Data, status: Int) {
+    func exchange(method: String, path: String, body: Data?, bearer: String?, provesAccountKey: Bool) async throws -> (body: Data, status: Int) {
         requests.append(Request(method: method, path: path, body: body.map { String(decoding: $0, as: UTF8.self) }, bearer: bearer))
         let key = "\(method) \(path)"
         guard var queue = script[key], !queue.isEmpty else { throw DeviceApprovalTransportError.notSent }

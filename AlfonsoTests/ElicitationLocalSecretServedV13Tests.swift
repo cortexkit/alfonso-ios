@@ -28,25 +28,6 @@ enum LocalSecretServedV13Samples {
 
 @MainActor
 struct ElicitationLocalSecretServedV13Tests {
-    @Test func vaultDurationChoicesUseTheContractWording() {
-        let durations: [SecretModule.Duration] = [.once, .hour, .session, .permanent]
-        #expect(durations.map(SecretUseCard.durationLabel) == ["Once", "For an hour", "For a day", "Until you revoke it"])
-    }
-
-    @Test func nonFleetSSHWithoutAnAgentOffersAllow() async throws {
-        let (store, record) = try await LocalSecretServedV13Samples.loaded("ssh-vault")
-        let items = SecretUseCard.items(record, members: store.secretVaultMembers)
-        try #require(items.count == 1)
-        let statement = try #require(items.first?.statement)
-        try #require(!statement.isFleet && statement.agentID == nil)
-        let agent = SecretUseCard.agent(for: statement, subject: record.subject, lookup: { _ in nil })
-        #expect(agent.title == "No Fonso was named")
-        #expect(agent.mismatchWarning == nil)
-        #expect(SecretUseCard.workerLine(record, items: items) == nil)
-        let model = store.secretUseModel(for: record)
-        #expect(model.allowBlocker(record, items: items, nowMillis: LocalSecretServedV13Samples.filedAt) == nil)
-    }
-
     @Test func workerSudoShowsStampedAttributionSeparatelyFromTheVaultScope() async throws {
         let (store, record) = try await LocalSecretServedV13Samples.loaded(LocalSecretServedV13Samples.worker)
         #expect(record.subject.agentID == "agent-A")
@@ -59,16 +40,6 @@ struct ElicitationLocalSecretServedV13Tests {
         #expect(SecretUseCard.asker(record, members: store.secretVaultMembers, lookup: { _ in nil }).title
             == "Build coordinator ‹agent-A› asks")
         #expect(SecretUseCard.workerLine(record, items: items) == "A worker asked: ‹Update packages›.")
-        let agent = SecretUseCard.agent(for: statement, subject: record.subject, lookup: { _ in nil })
-        #expect(agent.title == "A worker")
-        #expect(agent.mismatchWarning == nil)
-        #expect(SecretUseAgentRow(agent: agent, askedFrom: nil).accessibilityLabel == "A worker")
-        var unstamped = record.subject
-        unstamped.viaWorker = false
-        let unnamed = SecretUseCard.agent(for: statement, subject: unstamped, lookup: { _ in nil })
-        #expect(unnamed.title == "No Fonso was named")
-        #expect(unnamed.mismatchWarning == "The request calls itself Build coordinator.")
-        #expect(store.secretUseModel(for: record).offeredDurations(items) == [.once])
     }
 
     @Test func entireReplacementFolderIsPinnedIndependentlyOfV1() throws {
@@ -170,63 +141,8 @@ struct ElicitationLocalSecretServedV13Tests {
         #expect(items.count == 1)
         let item = try #require(items.first?.readable)
         #expect(item.vaultComputer == record.computer)
-        #expect(item.request.statement == bytes)
-        #expect(item.request.statementSHA256 == expected["sha256"] as? String)
-        let model = store.secretUseModel(for: record)
-        #expect(model.allowBlocker(record, items: items, nowMillis: LocalSecretServedV13Samples.filedAt) == nil)
-        #expect(model.allowBlocker(record, items: items, nowMillis: LocalSecretServedV13Samples.expiresAt) != nil)
-        #expect(model.offeredDurations(items) == (name == "sudo-vault" ? [.once] : [.once, .hour, .session]))
+        #expect(LocalSecretServedSamples.digest(bytes) == expected["sha256"] as? String)
     }
-
-    @Test(arguments: LocalSecretServedV13Samples.vault)
-    func allowingTheServedVaultCardSignsItsExactStatementAndAnswersWithTheSameEnvelope(_ name: String) async throws {
-        let fixture = SecretSessionFixture()
-        let client = try LocalSecretServedClient(name, folder: LocalSecretServedV13Samples.folder,
-                                               vaultMemberID: LocalSecretServedV13Samples.memberID)
-        let store = ElicitationStore(clients: [client], now: { LocalSecretServedV13Samples.now },
-                                    makeSecretSession: { _ in fixture.session() })
-        let record = try #require(await store.loadRecord(id: "el_1"))
-        let items = SecretUseCard.items(record, members: store.secretVaultMembers)
-        let item = try #require(items.first?.readable)
-        let sample = try SecretLocalVectors.cases()[name == "sudo-vault" ? 0 : 2]
-        let approval = try SecretLocalVectors.object(sample["approval"])
-        let expectedEnvelope = try SecretLocalVectors.bytes(approval["envelope"])
-        let expectedObject = try LocalSecretServedSamples.object(expectedEnvelope)
-        let duration = try #require((expectedObject["duration"] as? String).flatMap(SecretModule.Duration.init(rawValue:)))
-        await fixture.vault.script(.secretApprove, .body(String(decoding: try SecretLocalVectors.bytes(approval["reply"]), as: UTF8.self)))
-        let model = store.secretUseModel(for: record)
-        model.chosenDuration = duration
-        #expect(model.allowBlocker(record, items: items, nowMillis: LocalSecretServedV13Samples.filedAt) == nil)
-        await model.allow(record, store: store, computer: "the computer", now: LocalSecretServedV13Samples.now)
-
-        let calls = await fixture.vault.calls(.secretApprove)
-        #expect(calls.count == 1)
-        let sent = try #require(calls.first)
-        let envelopeText = try #require(sent.params["envelope_b64url"])
-        let envelope = try #require(Base64URL.decode(envelopeText))
-        #expect(envelope == expectedEnvelope)
-        #expect(sent.params["card_ref"] == record.elicitationID)
-        let signedObject = try LocalSecretServedSamples.object(envelope)
-        let signedItems = try #require(signedObject["items"] as? [[String: String]])
-        #expect(signedItems == [["request_id": item.request.requestID, "statement_sha256": item.request.statementSHA256]])
-        #expect(signedObject["device_fingerprint"] as? String == SecretSessionFixture.phoneFingerprint)
-        let signature = try #require(sent.params["signature_b64url"].flatMap(Base64URL.decode))
-        let publicKey = try #require((SecretLocalVectors.pack()["approval_public_sec1_b64url"] as? String).flatMap(Base64URL.decode))
-        #expect(SecretSignature.isValid(signature, for: envelope, publicKey: publicKey))
-        #expect(fixture.maker.signatures == 1)
-
-        let answers = await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }
-        #expect(answers.count == 1)
-        let answer = try #require(answers.first)
-        #expect(answer.params["choiceId"] as? String == "allow")
-        #expect(answer.params["envelope_b64url"] as? String == envelopeText)
-        #expect(model.results[item.request.requestID] == .granted)
-        #expect(model.stage == .finished)
-        #expect(store.localState(id: record.id) == .answeredHere)
-        await model.allow(record, store: store, computer: "the computer", now: LocalSecretServedV13Samples.now)
-        #expect(fixture.maker.signatures == 1)
-    }
-
     @Test(arguments: LocalSecretServedV13Samples.ordinary)
     func ordinaryQuestionsFactsDurationsAndExpiryArePreserved(_ name: String) async throws {
         let (_, record) = try await LocalSecretServedV13Samples.loaded(name)

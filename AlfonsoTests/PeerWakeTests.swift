@@ -58,7 +58,7 @@ struct PeerWakeTests {
             (#"{"option":"Keep it"}"#, "person", "", "You answered · Keep it"),
             (#"{"text":"Not used in the title"}"#, "default", "", "No answer · the default applied"),
             (#"{"form":{"answered":0,"total":1}}"#, "default", #", "round":3"#, "No answer · went ahead with the recommended answers"),
-            (#"{"form":{"answered":0,"total":1}}"#, "person", #", "round":1"#, "You answered 0 of 1 questions"),
+            (#"{"form":{"answered":0,"total":1}}"#, "person", #", "round":1"#, "You answered 0 of 1 question"),
         ] {
             let item = try wakeItem(refs: """
                 {"ask":"ask_example","question":"A question","answer":\(answer),"by":"\(by)"\(round)}

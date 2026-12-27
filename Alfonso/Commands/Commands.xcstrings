@@ -188,7 +188,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The queued drops are all in the Fonso's recent work, so nothing can be flushed yet."
+            "value": "Everything marked to be dropped is from the Fonso's latest work, so nothing can be taken out yet."
           }
         }
       }
@@ -200,7 +200,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing is waiting to land yet."
+            "value": "No change is waiting to take effect."
           }
         }
       }
@@ -230,7 +230,7 @@
       }
     },
     "command_not_managed": {
-      "comment": "Why a command can’t run now, in its card above the message field. module: a part of CortexKit, such as Magic Context.",
+      "comment": "Why a command can’t run now, in its card above the message field. module: a part of CortexKit, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -368,7 +368,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This run didn't match an earlier one, so nothing ran."
+            "value": "Nothing ran: the computer has seen this request before, with other settings."
           }
         }
       }
@@ -482,7 +482,7 @@
       }
     },
     "command_unreachable": {
-      "comment": "Error in a command’s card above the message field. module: a part of CortexKit, such as Magic Context. computer: such as Studio.",
+      "comment": "Error in a command’s card above the message field. module: a part of CortexKit, such as Context and Memory Manager. computer: such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -494,7 +494,7 @@
       }
     },
     "command_unreachable__the_computer": {
-      "comment": "Error in a command’s card above the message field. module: a part of CortexKit, such as Magic Context. Use this form when the computer’s name is unknown.",
+      "comment": "Error in a command’s card above the message field. module: a part of CortexKit, such as Context and Memory Manager. Use this form when the computer’s name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {

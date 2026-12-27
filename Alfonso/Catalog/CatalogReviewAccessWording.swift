@@ -50,7 +50,7 @@ extension CatalogReview.FlowUpdateAccess.Growth {
         if let text {
             switch kind {
             // The service's name, a colon and what it says of the operation.
-            case "op_added": return text.contains(": ") ? String(localized: .Catalog.pkgGrowsOperationOf(operation: text))
+            case "op_added": return text.contains(": ") ? String(localized: .Catalog.pkgGrowsOperationOf(operation: text.hasSuffix(".") ? String(text.dropLast()) : text))
                 : String(localized: .Catalog.pkgGrowsOperation(operation: text))
             case "op_mutate": return String(localized: .Catalog.pkgGrowsChangeData(operation: text))
             case "op_model_spend": return String(localized: .Catalog.pkgGrowsSpendWith(operation: text))

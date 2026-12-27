@@ -56,7 +56,7 @@ struct SheetRestyleTests {
         #expect(tool.contains("pageButton(symbol: \"xmark\", name: \"Close\", action: #selector(closePage))"),
                 "The call page closes from its own header")
         let choices = try UserFacingCopyTests.sourceWithCatalogCopy(at: root.appendingPathComponent(choicesPath))
-        #expect(choices.contains("view.accessibilityLabel = \"Show\""))
+        #expect(choices.contains("view.accessibilityLabel = \"View\""))
         #expect(choices.contains("config.cornerStyle = .capsule"))
         #expect(choices.contains("[.button, .selected]"))
         let notes = try UserFacingCopyTests.sourceWithCatalogCopy(at: root.appendingPathComponent(notesPath))

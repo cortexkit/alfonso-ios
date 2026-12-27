@@ -62,9 +62,9 @@ struct PermissionsLastReadTests {
     @Test func otherAnswersKeepTodaysPage() async throws {
         for (step, file, line, note) in [
             ("stopped", "empty", nil, "\(Self.off) It had no permissions when it was read \(Self.moment(now: Self.now))."),
-            ("stopped", "never-read", "Couldn't check Service Connections: not reachable", nil),
-            ("stopped", "non-durable", "Couldn't check Service Connections: not reachable", nil),
-            ("stopped_without_feature", "stopped-phone", "Couldn't check Service Connections: not reachable", nil),
+            ("stopped", "never-read", "Couldn't reach Service Connections.", nil),
+            ("stopped", "non-durable", "Couldn't reach Service Connections.", nil),
+            ("stopped_without_feature", "stopped-phone", "Couldn't reach Service Connections.", nil),
         ] as [(String, String, String?, String?)] {
             let client = SecretFakeVault(computerID: "home")
             await client.script(.permissionsListAll, try reply(step, in: file))

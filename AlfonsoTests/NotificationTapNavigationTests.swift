@@ -280,7 +280,7 @@ struct NotificationTapNavigationTests {
         #expect(await eventuallyAsync(timeout: 20) {
             guard let page = app.homeStack()?.topViewController as? ElicitationScreen,
                   page.elicitationID == "el_1" else { return false }
-            return page.view.subviews.contains { $0 is VaultAccessCardView }
+            return page.view.subviews.contains { $0 is ApprovalPageView }
         })
         #expect(await app.client.cardReads.last == "el_1")
     }

@@ -71,11 +71,11 @@ struct GrantPhoneRecordingTests {
         let card = try #require(pending.permissionCard)
         try #require(card.permissions.count == 5)
         #expect(card.title == "Keep these permissions?")
-        #expect(page.records[0].keepsGrantReviewOpen(with: pending))
+        #expect(page.records[0].hasSameTerms(as: pending))
         let notices = try #require(object(approval, "watch")["items"] as? [Object])
         let updates = notices.compactMap { $0["card"] as? Object }
         try #require(updates.count == 1)
-        #expect(try pending.keepsGrantReviewOpen(with: ElicitationRecord(wire: updates[0])))
+        #expect(try pending.hasSameTerms(as: ElicitationRecord(wire: updates[0])))
 
         for (scenario, operation, choice) in [("approved", "approve", "approve"), ("approved", "repeat", "approve"),
                                                ("declined", "answer", "decline")] {
@@ -84,7 +84,7 @@ struct GrantPhoneRecordingTests {
                 Issue.record("Expected a settled \(operation) receipt")
                 continue
             }
-            #expect(pending.sameGrantStatement(as: receipt))
+            #expect(pending.id == receipt.id && pending.permissionCard == receipt.permissionCard)
             #expect(receipt.answeredChoiceID == choice && !receipt.isPending)
         }
     }

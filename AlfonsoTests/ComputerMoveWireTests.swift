@@ -166,8 +166,8 @@ struct ComputerMoveWireTests {
             == .done(title: "Moved to Computer B", banner: "Cedar now lives on Computer B.", losses: nil))
         #expect(card(try MoveSamples.record("status-released-with-losses", in: "outcomes")) == .done(
             title: "Moved to Computer B", banner: "Cedar now lives on Computer B.",
-            losses: "Computer B doesn’t run Optional, so Optional’s part of Cedar stayed on Studio. It goes with Cedar if it comes back "
-                + "here, or once Computer B runs Optional."))
+            losses: "Computer B doesn’t run Optional, so Optional’s part of Cedar stayed on Studio. It follows if Cedar moves back, "
+                + "or once Computer B runs Optional."))
         func stopped(_ name: String, in file: String) throws -> [String] {
             guard case let .stopped(title, first, second) = card(try MoveSamples.record(name, in: file)) else { return [] }
             return [title, first, second]

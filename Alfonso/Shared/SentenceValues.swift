@@ -22,6 +22,13 @@ struct SentenceValues {
         value.formatted(.number.precision(.fractionLength(decimals)).locale(numbers))
     }
 
+    /// "41.5%" from 41.5, with the sign where the language has it.
+    func percent(_ value: Double, decimals: ClosedRange<Int> = 0...0) -> String {
+        // The system rounds a half to the even number, and beside a spoken 63 the page would say 62.
+        let steps = pow(10, Double(decimals.upperBound))
+        return ((value * steps).rounded() / steps / 100).formatted(.percent.precision(.fractionLength(decimals)).locale(numbers))
+    }
+
     /// Rounded up, so that the time never seems shorter than it is.
     static func left(_ milliseconds: Int64) -> String {
         let seconds = Int(max(1, (milliseconds + 999) / 1_000))
@@ -82,8 +89,8 @@ struct SentenceValues {
         let amount = Decimal(nanos) / 1_000_000_000
         let plain = Decimal.FormatStyle.Currency(code: currency, locale: numbers)
         let style = currency == "USD" ? plain.presentation(.narrow) : plain
-        // Something can cost less than a cent, and "$0.00" would say that it costs nothing.
-        return amount > 0 && amount < 0.01 ? amount.formatted(style.precision(.significantDigits(1...3))) : amount.formatted(style)
+        // To the last digit that isn't zero: something can cost less than a cent, and "$0.00" would say that it costs nothing.
+        return amount.formatted(style.precision(.fractionLength(2...9)))
     }
 
     /// "$5.00". Many regions would write "US$" for it, but the app says "$" in every language.

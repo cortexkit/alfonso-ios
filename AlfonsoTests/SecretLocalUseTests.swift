@@ -37,85 +37,6 @@ struct SecretLocalUseTests {
         }
     }
 
-        @MainActor @Test func allTaggedCasesUseProductionCardsAndRealFingerprintEnvelopes() async throws {
-        let pack = try SecretLocalVectors.pack()
-        let cases = try SecretLocalVectors.cases()
-        #expect(cases.count == 4)
-        let deviceFingerprint = SecretSessionFixture.phoneFingerprint
-        #expect(deviceFingerprint == "11111111111111111111111111111111")
-        for sample in cases {
-            let bytes = try SecretLocalVectors.bytes(sample["statement"])
-            let statement = try SecretUseStatement(bytes: bytes)
-            let reply = try SecretReply.deleteRequest(from: SecretLocalVectors.bytes(sample["approval_required"]))
-            #expect(reply.statement == bytes)
-            #expect(reply.requestID == statement.requestID)
-            #expect(reply.expiresAtMillis == statement.requestExpiresAtMillis)
-            var record = try SecretLocalVectors.record(bytes: bytes, requestID: statement.requestID)
-            record.computer = statement.askingMemberID == nil ? 0 : 1
-            let items = SecretUseCard.items(record, members: SecretLocalVectors.members)
-            let item = try #require(items.first?.readable)
-            #expect(item.vaultComputer == 0)
-            #expect(item.request.statement == bytes)
-            #expect(item.request.statementSHA256 == (sample["statement"] as? [String: Any])?["sha256"] as? String)
-            let local = try #require(statement.localUse)
-            #expect(local.factLines.contains("Command: \(local.command)"))
-            if local.program == "sudo" {
-                #expect(local.agentLines == ["The Fonso says: update packages", "The Fonso expects: password prompt",
-                                             "The Fonso says this can't be undone."])
-            } else {
-                #expect(local.agentLines.isEmpty)
-                #expect(SecretUseCard.useLines(statement) == local.factLines)
-            }
-            #expect(SecretUseCard.offeredDurations(items) == statement.durations)
-            let model = SecretUseCardModel()
-            #expect(model.allowBlocker(record, items: items, nowMillis: statement.requestExpiresAtMillis) != nil)
-            #expect(model.allowBlocker(record, items: items, nowMillis: 1_700_000_000_000) == nil)
-            let approval = try SecretLocalVectors.object(sample["approval"])
-            let envelope = try SecretLocalVectors.bytes(approval["envelope"])
-            let envelopeObject = try SecretLocalVectors.object(SecretLocalVectors.object(approval["envelope"])["json"])
-            #expect(envelopeObject["device_fingerprint"] as? String == deviceFingerprint)
-            let duration = try #require((envelopeObject["duration"] as? String).flatMap(SecretModule.Duration.init(rawValue:)))
-            let signer = try SecretSoftwareSigner(seed: Data(repeating: 7, count: 32))
-            let built = try await SecretApproval(signer: signer, deviceFingerprint: deviceFingerprint,
-                clock: { Date(timeIntervalSince1970: 1_700_000_000) })
-                .approve([item.request], duration: duration, cardRef: nil, reason: "Approve")
-            #expect(built.envelope == envelope)
-            let publicKey = try #require((pack["approval_public_sec1_b64url"] as? String).flatMap(Base64URL.decode))
-            #expect(SecretSignature.isValid(built.signature, for: envelope, publicKey: publicKey))
-            let signature = try #require((approval["signature_der_b64url"] as? String).flatMap(Base64URL.decode))
-            #expect(SecretSignature.isValid(signature, for: envelope, publicKey: publicKey))
-            #expect(try SecretReply.results(from: SecretLocalVectors.bytes(approval["reply"])).first?.outcome == .granted)
-            _ = try SecretLocalVectors.bytes(sample["request"])
-            _ = try SecretLocalVectors.bytes(sample["reply"])
-        }
-    }
-
-    @MainActor @Test func sshStatementsWithoutPurposeAreReadableAndOldShapesStayDeclineOnly() throws {
-        for index in [2, 3] {
-            let original = try SecretLocalVectors.statement(index)
-            #expect(original["purpose"] == nil)
-            let bytes = try SecretLocalVectors.bytes(SecretLocalVectors.cases()[index]["statement"])
-            let id = try #require(original["request_id"] as? String)
-            var record = try SecretLocalVectors.record(bytes: bytes, requestID: id)
-            record.computer = index % 2
-            let items = SecretUseCard.items(record, members: SecretLocalVectors.members)
-            let item = try #require(items.first?.readable)
-            #expect(item.statement.localUse?.agentLines == [])
-            #expect(SecretUseCardModel().allowBlocker(record, items: items, nowMillis: 1_700_000_000_000) == nil)
-            for purpose in ["connect to localhost", ""] {
-                var oldShape = original
-                oldShape["purpose"] = purpose
-                let oldBytes = try SecretLocalVectors.canonical(oldShape)
-                #expect(throws: SecretReplyFault.self) { try SecretUseStatement(bytes: oldBytes) }
-                var oldRecord = try SecretLocalVectors.record(bytes: oldBytes, requestID: id)
-                oldRecord.computer = index % 2
-                let oldItems = SecretUseCard.items(oldRecord, members: SecretLocalVectors.members)
-                #expect(oldItems.first?.readable == nil)
-                #expect(SecretUseCardModel().allowBlocker(oldRecord, items: oldItems, nowMillis: 1_700_000_000_000) != nil)
-            }
-        }
-    }
-
     @Test func sudoStillRequiresANonemptyPurpose() throws {
         for index in [0, 1] {
             let original = try SecretLocalVectors.statement(index)
@@ -127,76 +48,6 @@ struct SecretLocalUseTests {
         }
     }
 
-    @MainActor @Test func unknownMembersVersionsAndBindingMismatchesStayDeclineOnly() throws {
-        for index in 0..<4 {
-            let original = try SecretLocalVectors.statement(index)
-            let id = try #require(original["request_id"] as? String)
-            var variants: [[String: Any]] = []
-            for (field, value) in [("v", "ck-secret-local-use-statement/v2"), ("extra", "hidden"),
-                                   ("member_id", "fed-computer:33333333333333333333333333333333")] {
-                var edited = original; edited[field] = value; variants.append(edited)
-            }
-            var missingAgent = original; missingAgent.removeValue(forKey: "agent_id"); variants.append(missingAgent)
-            for object in variants {
-                var record = try SecretLocalVectors.record(bytes: SecretLocalVectors.canonical(object), requestID: id)
-                record.computer = index % 2
-                let items = SecretUseCard.items(record, members: SecretLocalVectors.members)
-                #expect(items.first?.readable == nil)
-                #expect(SecretUseCardModel().allowBlocker(record, items: items, nowMillis: 1_700_000_000_000) != nil)
-            }
-            let bytes = try SecretLocalVectors.canonical(original)
-            for invalid in [bytes + Data(" ".utf8), Data("{\"extra\":0,".utf8) + bytes.dropFirst(),
-                            Data("{\"program\":\"hidden\",".utf8) + bytes.dropFirst()] {
-                #expect(throws: SecretReplyFault.self) { try SecretUseStatement(bytes: invalid) }
-            }
-            var record = try SecretLocalVectors.record(bytes: bytes, requestID: "01HF7YAT000000000000000999")
-            record.computer = index % 2
-            #expect(SecretUseCard.items(record, members: SecretLocalVectors.members).first?.readable == nil)
-            record = try SecretLocalVectors.record(bytes: bytes, requestID: id)
-            record.computer = index % 2 == 0 ? 1 : 0
-            #expect(SecretUseCard.items(record, members: SecretLocalVectors.members).first?.readable == nil)
-        }
-    }
-
-    @MainActor @Test func everyRefusalIsReadAtThePhoneBoundary() throws {
-        let pack = try SecretLocalVectors.pack()
-        let refusals = try #require(pack["refusals"] as? [[String: Any]])
-        #expect(refusals.count == 11)
-        for refusal in refusals {
-            let request = try SecretLocalVectors.bytes(refusal["request"])
-            let record = try SecretLocalVectors.record(bytes: request, requestID: "01HF7YAT000000000000000100")
-            #expect(SecretUseCard.items(record, members: SecretLocalVectors.members).first?.readable == nil)
-            if let reply = refusal["reply"] {
-                let decoded = try #require(SecretRefusal(reply: SecretLocalVectors.bytes(reply)))
-                #expect(decoded.code == refusal["code"] as? String)
-            }
-            let name = try #require(refusal["case"] as? String)
-            if ["off-grammar-sudo-target", "cc-command", "cf-purpose", "over-cap-command", "off-grammar-ssh-target"].contains(name) {
-                let request = try SecretLocalVectors.object(SecretLocalVectors.object(refusal["request"])["json"])
-                let sudo = refusal["operation"] as? String == "secret.use"
-                let context = sudo ? try SecretLocalVectors.object(request["target"]) : request
-                var statement = try SecretLocalVectors.statement(sudo ? 0 : 2)
-                for field in ["command", "purpose", "workdir", "target", "expects", "undoable"] {
-                    if let value = context[field] { statement[field] = value }
-                }
-                #expect(throws: SecretReplyFault.self) { try SecretUseStatement(bytes: SecretLocalVectors.canonical(statement)) }
-            }
-        }
-        let refusedHour = try SecretLocalVectors.object(pack["sudo_hour_refused"])
-        let response = try SecretLocalVectors.bytes(refusedHour["reply"])
-        let results = try SecretReply.results(from: response)
-        #expect(results.count == 1)
-        guard case let .refused(code, refusal) = results[0].outcome else { Issue.record("Expected refused hour"); return }
-        #expect(code == "approval_invalid")
-        #expect(refusal?.known == .approvalInvalid)
-        let envelope = try SecretLocalVectors.bytes(refusedHour["envelope"])
-        let signature = try #require((refusedHour["signature_der_b64url"] as? String).flatMap(Base64URL.decode))
-        let publicKey = try #require((pack["approval_public_sec1_b64url"] as? String).flatMap(Base64URL.decode))
-        #expect(SecretSignature.isValid(signature, for: envelope, publicKey: publicKey))
-        var sudo = try SecretLocalVectors.statement(0)
-        sudo["durations"] = ["once", "hour"]
-        #expect(throws: SecretReplyFault.self) { try SecretUseStatement(bytes: SecretLocalVectors.canonical(sudo)) }
-    }
 }
 
 extension SecretLocalUseTests {
@@ -421,19 +272,6 @@ extension SecretLocalUseTests {
             #expect(use.agentLines.contains(line))
             #expect(!use.factLines.contains(line))
         }
-    }
-
-    @MainActor @Test func commandTypographyKeepsExactSelectableTextAtTheBodySize() throws {
-        let command = "ssh alice@web1 'git-upload-pack /srv/" + String(repeating: "long-path-", count: 20) + "'"
-        let text = SecretLocalCommandText.attributed(command: command)
-        #expect(text.string == "Command: " + command)
-        let label = try #require(text.attribute(.font, at: 0, effectiveRange: nil) as? UIFont)
-        let value = try #require(text.attribute(.font, at: 9, effectiveRange: nil) as? UIFont)
-        #expect(label == AskPageProse.body.font)
-        #expect(value.pointSize == label.pointSize)
-        #expect(value.fontDescriptor.symbolicTraits.contains(.traitMonoSpace))
-        let paragraph = try #require(text.attribute(.paragraphStyle, at: 9, effectiveRange: nil) as? NSParagraphStyle)
-        #expect(paragraph.lineBreakMode == .byCharWrapping)
     }
 
     @Test func sudoScopeDetailsUseTheTerminalSymbol() throws {

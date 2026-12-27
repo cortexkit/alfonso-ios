@@ -9,7 +9,7 @@ import UIKit
 struct ConfigurationTabsTests {
     typealias S = ConfigurationSamples
     typealias Wire = ConfigurationWire
-    static let all = ["Tools", "Flows", "Skills", "Workers", "Plugins", "Abilities", "Memory"]
+    static let all = ["Tools", "Automations", "Skills", "Workers", "Plugins", "Abilities", "Memory"]
 
     // MARK: Tabs
 
@@ -18,11 +18,11 @@ struct ConfigurationTabsTests {
         defer { live.close() }
         #expect(live.tabTitles == Self.all)
         #expect(live.tab("Tools")?.accessibilityTraits.contains(.selected) == true)
-        #expect(live.tab("Flows")?.accessibilityTraits.contains(.selected) == false)
+        #expect(live.tab("Automations")?.accessibilityTraits.contains(.selected) == false)
 
         let elsewhere = try await Hosted(page: ConfigurationPage(model: makeModel(snapshot: try S.snapshot(), elsewhere: true), startRead: false))
         defer { elsewhere.close() }
-        #expect(elsewhere.tabTitles == ["Tools", "Flows", "Skills", "Workers", "Plugins", "Abilities"])
+        #expect(elsewhere.tabTitles == ["Tools", "Automations", "Skills", "Workers", "Plugins", "Abilities"])
 
         let bare = try overlay { result in
             result["flows"] = []
@@ -44,7 +44,7 @@ struct ConfigurationTabsTests {
         let cold = try await Hosted(page: ConfigurationPage(model: model, startRead: false, initialTab: .flows))
         defer { cold.close() }
         #expect(cold.page.selectedTab == .flows)
-        #expect(cold.visibleLabels.contains("Reading flows…"))
+        #expect(cold.visibleLabels.contains("Reading automations…"))
         try cold.tap("Tools")
         await model.refresh()
         #expect(cold.page.selectedTab == .tools)
@@ -54,16 +54,16 @@ struct ConfigurationTabsTests {
         let gone = try await Hosted(page: ConfigurationPage(model: empty, startRead: false, initialTab: .flows))
         defer { gone.close() }
         #expect(gone.page.selectedTab == .flows)
-        #expect(gone.visibleLabels.contains("No flows in these settings."))
+        #expect(gone.visibleLabels.contains("No automations in these settings."))
     }
 
     @Test func theHirePreviewShowsOnlyThePersonasTabsReadOnly() async throws {
         let model = ConfigurationModel(preview: try S.snapshot("persona_defaults"), personaTitle: "SWE head", name: "CKIOS")
         let hosted = try await Hosted(page: ConfigurationPage(model: model, startRead: false))
         defer { hosted.close() }
-        #expect(hosted.tabTitles == ["Tools", "Flows"])
+        #expect(hosted.tabTitles == ["Tools", "Automations"])
         #expect(hosted.labels.contains("SWE head persona · nothing is made until you hire"))
-        for title in ["Tools", "Flows"] {
+        for title in ["Tools", "Automations"] {
             try hosted.tap(title)
             #expect(hosted.page.selectedTab.title == title)
             let checks = hosted.visible.compactMap { $0 as? UIButton }.filter { ["On", "Off", "Locked"].contains($0.accessibilityValue ?? "") }
@@ -146,7 +146,7 @@ struct ConfigurationTabsTests {
         #expect(tools.contentSize.height > tools.bounds.height + 200)
         tools.contentOffset.y = 200
 
-        try hosted.tap("Flows")
+        try hosted.tap("Automations")
         #expect(tools.isHidden)
         let flows = try #require(hosted.scroll("flows"))
         #expect(!flows.isHidden && flows.contentOffset.y == 0)
@@ -191,7 +191,7 @@ struct ConfigurationTabsTests {
         let first = try #require(hosted.visibleLabel("board/v1"))
         let note = try #require(hosted.visibleLabel(ConfigurationWords.notAPermission))
         #expect(hosted.y(heading) < hosted.y(note) && hosted.y(note) < hosted.y(first), "the explanation opens under the first heading")
-        try hosted.tap("Flows")
+        try hosted.tap("Automations")
         try hosted.tap("Tools")
         #expect(try disclosure().accessibilityValue == "Expanded")
         try disclosure().sendActions(for: .primaryActionTriggered)
@@ -341,11 +341,11 @@ struct ConfigurationTabsTests {
         let mixed = try await Hosted(page: ConfigurationPage(model: makeModel(snapshot: try runs(["board-tidy": "automatic", "remind-at": "on_demand",
                                                                                          "phone-template": "scheduled"])), startRead: false))
         defer { mixed.close() }
-        try mixed.tap("Flows")
+        try mixed.tap("Automations")
         #expect(mixed.flowGroups == ["Automatic, 1, CortexKit sets these up for CKIOS.",
-                                     "On demand, 1, CKIOS can use the same flow more than once.", "Other flows, 1"])
+                                     "On demand, 1, CKIOS can use the same automation more than once.", "Other automations, 1"])
         #expect(mixed.rowTitles.isEmpty, "each kind starts folded")
-        for group in ["Automatic", "On demand", "Other flows"] { try mixed.openFlowGroup(group) }
+        for group in ["Automatic", "On demand", "Other automations"] { try mixed.openFlowGroup(group) }
         #expect(mixed.rowTitles == ["Tidy this agent's board", "Reminder at a set time", "Fixture flow"])
         #expect(!mixed.visibleLabels.contains("Mandatory"))
         #expect(mixed.visible.compactMap { $0 as? UIButton }.filter { $0.accessibilityValue == "Locked" }.count == 2)
@@ -354,16 +354,16 @@ struct ConfigurationTabsTests {
         try #require(missingStarts.flows.count == 3 && missingStarts.flows.allSatisfy { $0.runs == nil })
         let unknown = try await Hosted(page: ConfigurationPage(model: makeModel(snapshot: missingStarts), startRead: false))
         defer { unknown.close() }
-        try unknown.tap("Flows")
-        #expect(unknown.flowGroups == ["Other flows, 3"], "no kind is guessed for a flow whose start isn't known")
+        try unknown.tap("Automations")
+        #expect(unknown.flowGroups == ["Other automations, 3"], "no kind is guessed for a flow whose start isn't known")
         #expect(!unknown.visibleLabels.contains { $0.hasPrefix("CortexKit sets") })
 
         let known = try await Hosted(page: ConfigurationPage(model: makeModel(snapshot: try runs(["board-tidy": "automatic", "remind-at": "automatic",
                                                                                          "phone-template": "on_demand"])), startRead: false))
         defer { known.close() }
-        try known.tap("Flows")
+        try known.tap("Automations")
         #expect(known.flowGroups == ["Automatic, 2, CortexKit sets these up for CKIOS.",
-                                     "On demand, 1, CKIOS can use the same flow more than once."])
+                                     "On demand, 1, CKIOS can use the same automation more than once."])
     }
 
     @Test func longTitlesAndValuesNeverOverlap() async throws {

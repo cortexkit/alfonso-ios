@@ -1009,6 +1009,30 @@
         }
       }
     },
+    "chat_unreachable_kept": {
+      "comment": "Above the messages of a chat that the phone still has, while its computer doesn’t answer. computer: such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ can’t be reached right now. New messages come when it answers again."
+          }
+        }
+      }
+    },
+    "chat_unreachable_kept__the_computer": {
+      "comment": "Above the messages of a chat that the phone still has, while its computer doesn’t answer. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer can’t be reached right now. New messages come when it answers again."
+          }
+        }
+      }
+    },
     "chip_denied": {
       "comment": "VoiceOver, on a small label with a tool’s name in a Fonso’s reply. title: the tool’s name and what it was given, such as grep TODO. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
@@ -2067,7 +2091,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "This message already has %(count)lld files."
+                  "value": "This message already has %(count)lld file."
                 }
               },
               "other": {
@@ -2622,7 +2646,7 @@
       }
     },
     "message_from": {
-      "comment": "Above a message in a chat. Who sent it. name: a Fonso, or a part of the app such as Magic Context. A Fonso is one of the person’s AI partners.",
+      "comment": "Above a message in a chat. Who sent it. name: a Fonso, or a part of the app such as Context and Memory Manager. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2670,7 +2694,7 @@
       }
     },
     "message_relayed": {
-      "comment": "Above a message in a chat. It came through a program. name: the program’s name, such as Magic Context.",
+      "comment": "Above a message in a chat. It came through a program. name: the program’s name, such as Context and Memory Manager.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2826,7 +2850,7 @@
       }
     },
     "notice_from": {
-      "comment": "On a notice in a chat that a part of the app or another program sent to the Fonso. Title. name: the program or part of the app, such as Magic Context. A Fonso is one of the person’s AI partners.",
+      "comment": "On a notice in a chat that a part of the app or another program sent to the Fonso. Title. name: the program or part of the app, such as Context and Memory Manager. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3315,7 +3339,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "This message already has %(count)lld photos."
+                  "value": "This message already has %(count)lld photo."
                 }
               },
               "other": {
@@ -3339,7 +3363,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "A message can carry up to %(count)lld photos."
+                  "value": "A message can carry up to %(count)lld photo."
                 }
               },
               "other": {
@@ -4392,7 +4416,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No answer: the Fonso's account has used up its credits."
+            "value": "No answer: the Fonso's account is out of credit."
           }
         }
       }
@@ -4866,7 +4890,7 @@
       }
     },
     "reply_refused_code": {
-      "comment": "Below a reply that stopped before its end. The provider is the company that runs the AI model. code:s: a number, such as 529.",
+      "comment": "Below a reply that stopped before its end. The provider is the company that runs the AI model. code: a number, such as 529.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -5142,13 +5166,13 @@
       }
     },
     "restore_still_used__the_computer": {
-      "comment": "Instead of a chat, or on the card about a message: the chat is in a backup and not back on its computer yet. It: the chat. There: on the computer that the backup is from. The second computer is the one where the chat comes back; its name is unknown.",
+      "comment": "Instead of a chat, or on the card about a message: the chat is in a backup and not back on its computer yet. It: the chat. Here: on the computer where it's being brought back, whose name isn't known. There: on the computer that the backup is from.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer that the backup is from still uses this chat. It comes back on the computer a few minutes after CortexKit stops there."
+            "value": "The computer that the backup is from still uses this chat. It comes back here a few minutes after CortexKit stops there."
           }
         }
       }
@@ -5399,7 +5423,7 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "bytes"
+                      "value": "byte"
                     }
                   },
                   "other": {
@@ -6497,7 +6521,7 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "tokens"
+                      "value": "token"
                     }
                   },
                   "other": {
@@ -8032,7 +8056,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ and Another Fonso"
+            "value": "%(name)@ and another Fonso"
           }
         }
       }
@@ -8080,7 +8104,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ doesn't show the current tools."
+            "value": "%(computer)@ is too old to show the current tools."
           }
         }
       }
@@ -8092,7 +8116,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "the computer doesn't show the current tools."
+            "value": "The computer is too old to show the current tools."
           }
         }
       }
@@ -8223,7 +8247,7 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "tokens"
+                      "value": "token"
                     }
                   },
                   "other": {
@@ -9048,28 +9072,18 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You answered %(answered)@ of %(total)@ follow-up %#@count@"
-          },
-          "substitutions": {
-            "count": {
-              "argNum": 3,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "questions"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "questions"
-                    }
-                  }
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You answered %(answered)@ of %(total)lld follow-up question"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You answered %(answered)@ of %(total)lld follow-up questions"
                 }
               }
             }
@@ -9082,28 +9096,18 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You answered %(answered)@ of %(total)@ %#@count@"
-          },
-          "substitutions": {
-            "count": {
-              "argNum": 3,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "questions"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "questions"
-                    }
-                  }
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You answered %(answered)@ of %(total)lld question"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You answered %(answered)@ of %(total)lld questions"
                 }
               }
             }

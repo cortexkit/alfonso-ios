@@ -260,7 +260,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Small previews of pictures in chats (up to 64 MB)"
+            "value": "Small previews of pictures in chats (up to 64 MB in all)"
           }
         }
       }
@@ -356,7 +356,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Full-size copies of photos you sent (up to 300 MB)"
+            "value": "Full-size copies of photos you sent (up to 300 MB in all)"
           }
         }
       }

@@ -40,7 +40,7 @@ struct AppStoresTests {
             "push wakes": try hiddenURL("fileURL", of: PushWakeLog(directory: places.own)),
             "avatar failures": try hiddenURL("fileURL", of: AvatarRenderDiagnosticLog(directory: places.own)),
             "voice recordings": places.voiceRecordings,
-            "secret approvals": places.secretApprovals,
+            "vault answers": places.vaultAnswers,
             "room actions": places.roomActions, "review drafts": places.reviewDrafts, "review reads": places.reviewReads,
             "connection state": places.support, "caller directory": places.own,
         ]
@@ -61,7 +61,7 @@ struct AppStoresTests {
         try await withTemporaryFolder { support in
             let manager = FileManager.default
             let leftover = support.appendingPathComponent("ManifestBindingJournal", isDirectory: true)
-            let kept = support.appendingPathComponent("SecretApprovalJournal", isDirectory: true)
+            let kept = support.appendingPathComponent("Alfonso/VaultAnswers", isDirectory: true)
             try manager.createDirectory(at: leftover, withIntermediateDirectories: true)
             try manager.createDirectory(at: kept, withIntermediateDirectories: true)
             try Data(#"{"approved":true,"envelope":"signed"}"#.utf8).write(to: leftover.appendingPathComponent("entry.json"))
@@ -81,6 +81,29 @@ struct AppStoresTests {
         let source = try String(contentsOf: root.appendingPathComponent("Alfonso/AppEnvironment.swift"), encoding: .utf8)
         let bootstrap = try #require(source.range(of: "static func bootstrap() -> AppEnvironment"))
         #expect(source[bootstrap.lowerBound...].contains("Self.removeLeftoverManifestBindingJournal(in: places.support)"))
+    }
+
+    @Test func launchRemovesOnlyTheLeftoverSecretApprovalJournal() async throws {
+        try await withTemporaryFolder { support in
+            let old = support.appendingPathComponent("SecretApprovalJournal/entry.json")
+            let kept = VaultAnswerStore(folder: support.appendingPathComponent("Alfonso/VaultAnswers", isDirectory: true))
+            let answer = VaultAnswerStore.Rules.VaultLine(card: .init(computer: "computer", id: "card", round: 1),
+                                                       vault: "vault", content: "keep")
+            try FileManager.default.createDirectory(at: old.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try Data("leftover".utf8).write(to: old)
+            try kept.write(.yes(line: answer))
+
+            AppEnvironment.removeLeftoverSecretApprovalJournal(in: support)
+            #expect(!FileManager.default.fileExists(atPath: old.deletingLastPathComponent().path))
+            AppEnvironment.removeLeftoverSecretApprovalJournal(in: support)
+
+            #expect(!FileManager.default.fileExists(atPath: old.deletingLastPathComponent().path))
+            #expect(try kept.found().vaults.map(\.content) == ["keep"])
+        }
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let source = try String(contentsOf: root.appendingPathComponent("Alfonso/AppEnvironment.swift"), encoding: .utf8)
+        let bootstrap = try #require(source.range(of: "static func bootstrap() -> AppEnvironment"))
+        #expect(source[bootstrap.lowerBound...].contains("Self.removeLeftoverSecretApprovalJournal(in: places.support)"))
     }
 
     @Test func theInstalledContainerUsesTheAppsOwnFoldersSettingsAndKeychain() {

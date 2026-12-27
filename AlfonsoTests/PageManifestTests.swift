@@ -165,12 +165,12 @@ struct PageManifestTests {
             let reason = PageOmission.Reason(code)
             #expect(reason != .other(code), "\(code) wasn't recognized")
             #expect(reason.code == code)
-            #expect(reason.phrase != "left out")
+            #expect(reason.phrase != "reason unknown")
             #expect(!reason.phrase.contains("_"))
         }
         #expect(PageOmission.Reason("brand_new") == .other("brand_new"))
         #expect(PageOmission.Reason("brand_new").code == "brand_new")
-        #expect(PageOmission.Reason("brand_new").phrase == "left out")
+        #expect(PageOmission.Reason("brand_new").phrase == "reason unknown")
     }
 
     /// The manifest is read through the artifact range reads, which check

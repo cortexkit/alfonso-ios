@@ -11,16 +11,18 @@ publish = false
 
 [workspace.dependencies]
 # The rules that the Alfonso apps share. One commit for every crate from there; Cargo.lock pins what they build on.
-approval-words = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "b149374d92ea820d621c44abc29649aabc8aaeee" }
-cause-words = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "b149374d92ea820d621c44abc29649aabc8aaeee" }
-link-words = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "b149374d92ea820d621c44abc29649aabc8aaeee" }
-phone-approval = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "b149374d92ea820d621c44abc29649aabc8aaeee" }
-phone-signed = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "b149374d92ea820d621c44abc29649aabc8aaeee" }
-phone-signed-fakes = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "b149374d92ea820d621c44abc29649aabc8aaeee" }
-phone-worker = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "b149374d92ea820d621c44abc29649aabc8aaeee" }
-sentences = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "b149374d92ea820d621c44abc29649aabc8aaeee" }
-service-answers = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "b149374d92ea820d621c44abc29649aabc8aaeee" }
-tick-list = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "b149374d92ea820d621c44abc29649aabc8aaeee" }
+approval-words = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "139e2bc72b86381768c9e559539e73be0249e3ce" }
+card-words = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "139e2bc72b86381768c9e559539e73be0249e3ce" }
+cause-words = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "139e2bc72b86381768c9e559539e73be0249e3ce" }
+link-words = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "139e2bc72b86381768c9e559539e73be0249e3ce" }
+phone-approval = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "139e2bc72b86381768c9e559539e73be0249e3ce" }
+phone-signed = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "139e2bc72b86381768c9e559539e73be0249e3ce" }
+phone-signed-fakes = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "139e2bc72b86381768c9e559539e73be0249e3ce" }
+phone-worker = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "139e2bc72b86381768c9e559539e73be0249e3ce" }
+sentences = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "139e2bc72b86381768c9e559539e73be0249e3ce" }
+service-answers = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "139e2bc72b86381768c9e559539e73be0249e3ce" }
+signed-answers = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "139e2bc72b86381768c9e559539e73be0249e3ce" }
+tick-list = { git = "https://github.com/cortexkit/alfonso-rules.git", rev = "139e2bc72b86381768c9e559539e73be0249e3ce" }
 serde = { version = "1", features = ["derive"] }
 # With the order of an object's members kept, as the shared rules are tested: answers are written out in that order.
 serde_json = { version = "1", features = ["preserve_order"] }

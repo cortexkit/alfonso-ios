@@ -369,7 +369,7 @@ struct WorkerCardTests {
         #expect(word(nil, running) == "Running" && word(.ended, paused) == "Paused" && word(.unknown, running) == "Running")
         #expect(word(.paused, running) == "Paused" && word(.running, paused) == "Running")
         #expect(word(.pausedByYou, running) == "Paused by you" && word(.pausedByFonso, running) == "Paused by Juniper")
-        #expect(word(.waitsForAccount, running) == "Waits for a free account" && word(.resuming, paused) == "Resuming…")
+        #expect(word(.waitsForAccount, running) == "Waits until an account can be used again" && word(.resuming, paused) == "Resuming…")
         #expect(WorkerControlWords.state(of: running, control: .pausedByFonso, names: .init()).word == "Paused by the Fonso")
         // A pause at a spending limit keeps its own words and its reason.
         let limited = try WorkerWork.entry(extra: ["runState": ["state": "paused", "sinceMs": 1, "waitingOn": "spend_limit"] as [String: Any]])
@@ -387,8 +387,8 @@ struct WorkerCardTests {
         #expect(words(.notFound) == "This worker isn't on Studio any more.")
         #expect(words(.onlyLooks) == "This phone may only look at workers on Studio. What each device may do is set on the computer.")
         #expect(words(.refused(code: "invalid_params")) == "Studio refused it.")
-        #expect(words(.noAnswer) == "Studio hasn't answered. Look at its state before you try again.")
-        #expect(WorkerControlWords.notice(.noAnswer, names: .init()) == "The computer hasn't answered. Look at its state before you try again.")
+        #expect(words(.noAnswer) == "Studio hasn't answered. Look at the worker's state before you try again.")
+        #expect(WorkerControlWords.notice(.noAnswer, names: .init()) == "The computer hasn't answered. Look at the worker's state before you try again.")
     }
 
     @Test func aNewStateIsSpokenOnce() async throws {

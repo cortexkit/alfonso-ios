@@ -2,7 +2,7 @@
   "sourceLanguage": "en",
   "strings": {
     "age_days_ago": {
-      "comment": "How old a notice is: beside its sender, and inside “Created … · Updated …”. N: days, from 1 on. English says “1 days ago”, too, which is a mistake to put right.",
+      "comment": "How old a notice is: beside its sender, and inside “Created … · Updated …”. N: days, from 1 on.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -11,7 +11,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(n)lld days ago"
+                  "value": "%(n)lld day ago"
                 }
               },
               "other": {
@@ -188,7 +188,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Attachment couldn't be opened. It may have moved, or the computer isn't answering."
+            "value": "The attachment couldn't be opened. It may have moved, or the computer isn't answering."
           }
         }
       }
@@ -212,7 +212,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Attachment couldn't be opened."
+            "value": "The attachment couldn't be opened."
           }
         }
       }

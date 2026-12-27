@@ -289,7 +289,7 @@ struct MenuPagesReferenceTests {
             window.makeKeyAndVisible()
             try await Task.sleep(for: .milliseconds(600))
             window.layoutIfNeeded()
-            let open = try #require(WindowAccessibilityTree.elements(in: window).first { $0.accessibilityLabel == "Open flow daily-fetch" })
+            let open = try #require(WindowAccessibilityTree.elements(in: window).first { $0.accessibilityLabel == "Open automation daily-fetch" })
             let frame = window.screen.coordinateSpace.convert(open.accessibilityFrame, to: window)
             #expect(window.hitTest(CGPoint(x: frame.midX, y: frame.midY), with: nil) != nil)
             try #require(open.accessibilityActivate(), "The installed-flow button did not activate")
@@ -325,7 +325,7 @@ struct MenuPagesReferenceTests {
         try await Task.sleep(for: .milliseconds(100))
         let firstRead = await vault.vault.calls(.secretList).count
         try #require(firstRead == 1)
-        let open = try #require(WindowAccessibilityTree.elements(in: window).first { $0.accessibilityLabel == "Open flow daily-fetch" })
+        let open = try #require(WindowAccessibilityTree.elements(in: window).first { $0.accessibilityLabel == "Open automation daily-fetch" })
         try #require(open.accessibilityActivate())
         try await Task.sleep(for: .milliseconds(450))
         let sheet = try #require(page.presentedViewController as? FlowSheet)

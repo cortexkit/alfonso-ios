@@ -39,7 +39,7 @@ struct ConfigurationRenderTests {
             .sendActions(for: .primaryActionTriggered)
         try move(root, to: "OTHER TOOLS  1")
         try await draw("03-tools-scrolled", window: window, check: "Code search")
-        for (tab, name, check) in [("Flows", "04-page-flows", "Available to CKIOS, 3"), ("Skills", "04a-skills", ConfigurationWords.skillsUnavailable),
+        for (tab, name, check) in [("Automations", "04-page-flows", "Available to CKIOS, 3"), ("Skills", "04a-skills", ConfigurationWords.skillsUnavailable),
                                    ("Workers", "04b-workers", "Masons"), ("Plugins", "04c-plugins", "Plugins, 1 of 2"),
                                    ("Abilities", "16-abilities-off", "Calendar"), ("Memory", "04e-memory", "Memory profile")] {
             try ConfigurationModelTests.tapTab(tab, in: root)
@@ -109,13 +109,13 @@ struct ConfigurationRenderTests {
             result["flows"] = flows
         }), startRead: false, tint: tint)
         nav.setViewControllers([grouped], animated: false)
-        try ConfigurationModelTests.tapTab("Flows", in: grouped)
-        try await draw("04f-flows-grouped", window: window, check: "Other flows, 1")
+        try ConfigurationModelTests.tapTab("Automations", in: grouped)
+        try await draw("04f-flows-grouped", window: window, check: "Other automations, 1")
 
         let preview = ConfigurationPage(model: .init(preview: try S.snapshot("persona_defaults"), personaTitle: "SWE head", name: "CKIOS"), startRead: false)
         nav.setViewControllers([preview], animated: false)
         try await draw("15-hire-preview", window: window, check: "SWE head persona · nothing is made until you hire")
-        try ConfigurationModelTests.tapTab("Flows", in: preview)
+        try ConfigurationModelTests.tapTab("Automations", in: preview)
         try await draw("15-hire-preview-flows", window: window, check: "Available to CKIOS, 10")
         try ConfigurationModelTests.tapTab("Tools", in: preview)
         preview.showCapability(.init(kind: .capability, id: "code.read/v1"))

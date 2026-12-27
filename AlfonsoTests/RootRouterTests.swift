@@ -275,7 +275,7 @@ struct RootRouterTests: AsyncPredicateTestWaits {
         #expect(root.currentCover == .connectionSettings && root.coverage.connectionSettings)
     }
 
-    /// Without a computer there's no home, whose menu leads to Settings otherwise. The gear below the setup pages does it then, so
+    /// Without a computer there's no home, whose menu leads to Settings otherwise. The gear above the setup pages does it then, so
     /// that the person can still delete the account or take the phone off it.
     @Test func theGearOpensSettingsForAnAccountWithoutAComputer() async throws {
         let app = RootRouterHarness(store: InMemoryPairingStateStore(paired: false))
@@ -283,7 +283,7 @@ struct RootRouterTests: AsyncPredicateTestWaits {
         try app.mount()
         let root = try #require(app.root)
         try #require(await eventually { root.hasAppearedForTesting && root.pairingModel != nil })
-        let gear = try #require(root.view.subviews.compactMap { $0 as? TransportStatusBar }.first?.settingsButton)
+        let gear = try #require(root.view.subviews.compactMap { $0 as? SetupGear }.first)
 
         root.isOnAccount = { false }
         gear.sendActions(for: .touchUpInside)
@@ -2237,15 +2237,14 @@ struct HostedNavigationSourceTests {
     }
 
     @Test func nativePresentationsKeepTheirOwnNavigation() throws {
-        for path in ["Alfonso/Elicitations/FlowSecretsCardView.swift", "Alfonso/Elicitations/SecretUseCardView.swift"] {
+        for path in ["Alfonso/Approvals/ApprovalPageView.swift", "Alfonso/Approvals/ApprovalPageView+Vault.swift"] {
             let text = try source(path)
             #expect(!text.contains("UIHostingController") && !text.contains("ScreenNavigator"))
         }
         let approval = try source("Alfonso/Elicitations/ElicitationScreen.swift")
-        #expect(approval.contains("present(SecretsScreen.vaultSheet(model: model, sceneState: sceneState)"))
+        #expect(approval.contains("let sheet = ApprovalRowsSheet(") && approval.contains("present(sheet, animated: true)"))
         let secrets = try source("Alfonso/Secrets/SecretsScreen.swift")
         #expect(secrets.contains("UINavigationController(rootViewController: page)"))
-        #expect(secrets.contains("page?.dismiss(animated: true)"))
         #expect(!secrets.contains("ScreenNavigator"))
         let router = try source("Alfonso/Navigation/RootRouter.swift")
         #expect(router.contains("verifiedComputerID: route.verifiedComputerID"))

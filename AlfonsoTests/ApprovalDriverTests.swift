@@ -123,9 +123,10 @@ struct ApprovalDriverTests {
             state.withLock { $0.answerGates.isEmpty ? nil : $0.answerGates.removeFirst() }?.resume(returning: end)
         }
 
-        func sign(_ bytes: Data, saying words: ApprovalWords.Prompt, on computer: String) async -> (end: Rules.SignEnd, at: Int64) {
+        func sign(_ bytes: Data, saying words: ApprovalWords.Prompt, for about: Rules.SignsFor) async -> (end: Rules.SignEnd, at: Int64) {
             (.cancelled, now().steady)
         }
+        func bringToAVault(_ yes: SignedYes, handed: @escaping @Sendable (Rules.Handed) -> Void) { handed(.notSent) }
         func signByTap(_ bytes: Data, with key: Data) async -> Rules.SignEnd { .cancelled }
         func introduce(_ key: Data, statement: Data, signature: Data, to computer: String?) async -> Bool { false }
         func seal(to publicKey: Data, info: Data, maxBytes: Int) async -> Rules.Sealed? {

@@ -48,7 +48,9 @@ enum AccountDeletionVectors {
         let host = EnrollFlowStub.newHost()
         let url = URL(string: "https://\(host)")!
         EnrollFlowStub.script(host, cases)
-        return (AccountClient(accountBaseURL: url, rendezvousBaseURL: url, session: EnrollFlowStub.session(), deletionGate: gate), host)
+        var client = AccountClient(accountBaseURL: url, rendezvousBaseURL: url, session: EnrollFlowStub.session(), deletionGate: gate)
+        client.keyProof = .testing(client.preferences)
+        return (client, host)
     }
 
     static func gate() throws -> AccountDeletionGate {
@@ -188,7 +190,7 @@ struct AccountDeletionTests {
         }
     }
 
-    /// Such a phone reaches neither the bell nor Settings.
+    /// Such a phone has no bell.
     @Test func thePairingPageOfAPhoneWithoutAComputerSaysItAndCancels() async throws {
         let gate = try AccountDeletionVectors.gate()
         let (client, _) = AccountDeletionVectors.client(gate: gate, cases: [

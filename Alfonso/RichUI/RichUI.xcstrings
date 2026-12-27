@@ -151,7 +151,7 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "more lines not shown"
+                      "value": "more line not shown"
                     }
                   },
                   "other": {
@@ -389,7 +389,7 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "more lines"
+                      "value": "more line"
                     }
                   },
                   "other": {
@@ -695,7 +695,7 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "points"
+                      "value": "point"
                     }
                   },
                   "other": {
@@ -745,7 +745,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "[%(count)lld images: %(caption)@]"
+                  "value": "[%(count)lld image: %(caption)@]"
                 }
               },
               "other": {

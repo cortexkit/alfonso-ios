@@ -6,18 +6,12 @@ import UIKit
 /// The card shows only what the statement says: the statement is what the
 /// vault stored and what the envelope's hash binds, while the record's title,
 /// prompt and facts are Cingulate's own words around it.
-struct SecretUseCardItem: Equatable, Sendable, Identifiable {
-    /// The item's place on the card, from zero.
-    let index: Int
-    /// The request id as the card served it, when it served one.
-    let requestID: String?
-    /// The statement and the request to sign, or nil when the item can't be
-    /// read. An unreadable item is shown, and can't be allowed.
+struct SecretUseCardItem: Equatable, Sendable {
+    /// Keep a place for unreadable items so the bell can count them without naming them.
     let readable: Readable?
 
     struct Readable: Equatable, Sendable {
         let statement: SecretUseStatement
-        let request: SecretUseRequest
         /// The computer whose vault serves the grant, by its index into the
         /// paired computers: the one `member_id` names. For a local
         /// statement it is the card's own computer; for a forwarded one,
@@ -25,7 +19,6 @@ struct SecretUseCardItem: Equatable, Sendable, Identifiable {
         let vaultComputer: Int
     }
 
-    var id: Int { index }
     var statement: SecretUseStatement? { readable?.statement }
 }
 
@@ -117,10 +110,8 @@ enum SecretUseCard {
     static func items(_ record: ElicitationRecord, members: SecretVaultMembers) -> [SecretUseCardItem] {
         var seen = Set<String>()
         let wires = record.secretUseItems ?? []
-        let items = wires.enumerated().map { index, wire in
-            SecretUseCardItem(
-                index: index, requestID: wire.requestID,
-                readable: read(wire, seen: &seen, members: members, cardComputer: record.computer))
+        let items = wires.map { wire in
+            SecretUseCardItem(readable: read(wire, seen: &seen, members: members, cardComputer: record.computer))
         }
         let statements = wires.compactMap { wire in
             wire.statementB64URL.flatMap(Base64URL.decode).flatMap { try? SecretUseStatement(bytes: $0) }
@@ -128,7 +119,7 @@ enum SecretUseCard {
         let askers = Set(statements.map(\.askingMemberID))
         guard askers.count <= 1, Set(statements.map(\.isFleet)).count <= 1,
               Set(items.compactMap(\.readable?.vaultComputer)).count <= 1 else {
-            return items.map { SecretUseCardItem(index: $0.index, requestID: $0.requestID, readable: nil) }
+            return items.map { _ in SecretUseCardItem(readable: nil) }
         }
         return items
     }
@@ -147,35 +138,7 @@ enum SecretUseCard {
                   memberID: statement.memberID, askingMemberID: statement.askingMemberID, cardComputer: cardComputer),
               seen.insert(requestID).inserted
         else { return nil }
-        return SecretUseCardItem.Readable(
-            statement: statement,
-            request: SecretUseRequest(
-                requestID: requestID, statement: bytes, expiresAtMillis: statement.requestExpiresAtMillis),
-            vaultComputer: vaultComputer)
-    }
-
-    /// The computer whose vault the approval of `items` goes to, or nil when
-    /// none of them is readable. `items(_:members:)` leaves readable only
-    /// items that agree on it.
-    static func vaultComputer(_ items: [SecretUseCardItem]) -> Int? {
-        items.lazy.compactMap(\.readable?.vaultComputer).first
-    }
-
-    /// The line naming the computer a forwarded request came from, which is
-    /// the computer that filed the card, such as "Asked from Studio". Nil for
-    /// a local statement, whose card stays as it was.
-    static func askedFromLine(_ statement: SecretUseStatement, computer: String?) -> String? {
-        guard statement.askingMemberID != nil else { return nil }
-        return String(localized: .Elicitations.askedFrom(computer: computer))
-    }
-
-    /// Why the card as a whole can't be allowed, or nil when it can be read:
-    /// it must carry between one and sixteen items.
-    static func bodyProblem(_ record: ElicitationRecord) -> String? {
-        guard let items = record.secretUseItems, (1...maximumItems).contains(items.count) else {
-            return String(localized: .Elicitations.noUnreadable)
-        }
-        return nil
+        return SecretUseCardItem.Readable(statement: statement, vaultComputer: vaultComputer)
     }
 
     /// When the card stops accepting an answer: the earliest request expiry
@@ -196,58 +159,7 @@ enum SecretUseCard {
         }
     }
 
-    /// The durations every one of `items` offers, narrowest first by the
-    /// contract's order. Cingulate accepts an allow only for a duration every
-    /// listed statement offers, and so does the vault.
-    static func offeredDurations(_ items: [SecretUseCardItem]) -> [SecretModule.Duration] {
-        let statements = items.compactMap(\.statement)
-        guard let first = statements.first else { return [] }
-        return first.durations
-            .filter { duration in statements.allSatisfy { $0.durations.contains(duration) } }
-            .sorted { ($0.safetyRank ?? .max) < ($1.safetyRank ?? .max) }
-    }
-
     // MARK: Who asked
-
-    /// Names the statement's agent from `lookup`, this phone's agent list, and
-    /// warns when Cingulate's subject names someone else.
-    ///
-    /// The subject names an agent two ways: by id (`agentId`, and
-    /// `headAgentId` for a worker's card) and by its label. When it names
-    /// ids and none of them is the statement's, the card warns, naming the
-    /// subject's agent as this phone knows it, else by the subject's own
-    /// label. When the ids agree or are absent, the label is checked against
-    /// the name this phone knows for the statement's agent: a label naming
-    /// another agent is warned about too. The label is skipped when this
-    /// phone doesn't know the statement's agent (a worker's own id is not in
-    /// the agent list) and when it is just one of the ids. A worker's card
-    /// carries its head agent's name as its label, which is the name the
-    /// list gives the head, so a worker's request whose statement names its
-    /// head is not warned about. For a named agent, neither a warning nor
-    /// an unknown id hides Allow: the statement is what is signed.
-    static func agent(
-        for statement: SecretUseStatement, subject: ElicitationRecord.Subject,
-        lookup: (String) -> AgentCreatureDirectory.Entry?
-    ) -> SecretUseAgent {
-        if statement.agentID == nil, isLocalWorker(statement), ElicitationCardPresentation.workerLine(subject) != nil {
-            // The vault names a worker scope, not the agent shown in the card header.
-            return SecretUseAgent(identity: .workerWithoutAgent, isWorker: true, creature: nil, tint: .neutral,
-                                  mismatchWarning: nil)
-        }
-        let subjectIDs = [subject.agentID, subject.headAgentID].compactMap { $0 }.filter { !$0.isEmpty }
-        let signed = statement.agentID.flatMap(lookup)
-        var warning: String?
-        if !subjectIDs.isEmpty, !subjectIDs.contains(where: { $0 == statement.agentID }) {
-            let claimed = subjectIDs.compactMap { lookup($0)?.name }.first ?? subject.label
-            warning = String(localized: .Elicitations.requestNamesItself(name: claimed))
-        } else if let signed, labelNamesSomeoneElse(subject.label, signed: signed, ids: subjectIDs) {
-            warning = String(localized: .Elicitations.requestNamesItself(
-                name: subject.label.trimmingCharacters(in: .whitespacesAndNewlines)))
-        }
-        return agent(
-            agentID: statement.agentID, isWorker: statement.scope.kind == "worker",
-            mismatchWarning: warning, lookup: { _ in signed })
-    }
 
     /// Resolves a vault-named agent using the same phone directory for grants
     /// and approval cards. Scope refs identify execution scopes, not agents.
@@ -267,19 +179,6 @@ enum SecretUseCard {
         return SecretUseAgent(
             identity: .known(name: entry.name), isWorker: isWorker, creature: entry.creature, tint: entry.tint,
             mismatchWarning: warning)
-    }
-
-    /// Whether the subject's label names an agent other than `signed`, the
-    /// statement's agent as this phone knows it. A blank label, or one that
-    /// is only the statement's or the subject's id, names no one else.
-    /// Letter case and surrounding spaces are ignored.
-    private static func labelNamesSomeoneElse(
-        _ label: String, signed: AgentCreatureDirectory.Entry, ids: [String]
-    ) -> Bool {
-        let label = label.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !label.isEmpty else { return false }
-        let same: (String) -> Bool = { $0.caseInsensitiveCompare(label) == .orderedSame }
-        return !same(signed.name) && !same(signed.agentID) && !ids.contains(where: same)
     }
 
     /// The face and title for the approval page's top bar: the agent every
@@ -341,190 +240,5 @@ enum SecretUseCard {
         }
         guard items.count == 1, let use = items.first?.statement?.localUse else { return heading(itemCount: items.count) }
         return use.title(computer: computer)
-    }
-
-    /// Under the heading: what allowing does and doesn't do.
-    /// A login is typed into a page, which is something else than a key that goes along with a request.
-    /// `signingIn` counts the logins whose yes also covers pressing the
-    /// website's sign-in button.
-    static func explanation(logins: Int, signingIn: Int, others: Int) -> String {
-        if logins == 0 { return String(localized: .Elicitations.secretNeverSeen) }
-        guard others == 0 else { return String(localized: .Elicitations.secretSeveralNeverSeen) }
-        return String(localized: signingIn == logins ? .Elicitations.passwordTypedAndSent : .Elicitations.passwordTyped)
-    }
-
-    static func explanation(_ items: [SecretUseCardItem]) -> String {
-        let logins = items.filter { $0.statement?.use.loginOrigins != nil }.count
-        return explanation(logins: logins, signingIn: signingIn(items), others: items.count - logins)
-    }
-
-    /// The line on a request whose yes also covers the sign-in button, for a
-    /// card where the explanation can't say it because it isn't true of all.
-    static let alsoSignsIn = SecretScopeDetail.location(String(localized: .Elicitations.alsoSignsIn))
-
-    static func signingIn(_ items: [SecretUseCardItem]) -> Int { items.filter { $0.statement?.signsIn == true }.count }
-
-    /// The secret's name and kind, as the Secrets page labels the kind.
-    static func secretLine(_ statement: SecretUseStatement) -> (name: String, kind: String) {
-        (statement.secret.name, SecretPresentation.kindLabel(statement.secret.kind))
-    }
-
-    /// Where the secret will be used, in the Secrets page's words. An empty
-    /// path prefix covers every path.
-    static func useLines(_ statement: SecretUseStatement) -> [String] {
-        switch statement.use {
-        case let .apiKey(host, pathPrefix, location):
-            SecretPresentation.useLines(
-                .apiKey(host: host, pathPrefix: pathPrefix.isEmpty ? nil : pathPrefix, location: location), forApproval: true)
-        case let .siteLogin(origin):
-            SecretPresentation.useLines(.siteLogin(origin: origin))
-        case let .extended(scope):
-            SecretPresentation.useLines(.extended(scope), forApproval: true)
-        case let .localProgram(use):
-            use.factLines + use.agentLines
-        }
-    }
-
-    static func useDetails(_ statement: SecretUseStatement) -> [SecretScopeDetail] {
-        switch statement.use {
-        case let .apiKey(host, pathPrefix, location):
-            SecretPresentation.useDetails(
-                .apiKey(host: host, pathPrefix: pathPrefix.isEmpty ? nil : pathPrefix, location: location), forApproval: true)
-        case let .siteLogin(origin):
-            SecretPresentation.useDetails(.siteLogin(origin: origin))
-        case let .extended(scope):
-            SecretPresentation.useDetails(.extended(scope), forApproval: true)
-        case let .localProgram(use):
-            (use.factLines + use.agentLines).map { .destination($0, explanation: nil) }
-        }
-    }
-
-    /// Who the approval covers, in plain words.
-    static func coverageLine(_ statement: SecretUseStatement) -> String {
-        if statement.coverage == SecretUseStatement.agentAndWorkers { return coverageLine(workers: true) }
-        switch statement.scope.kind {
-        case "head": return coverageLine(workers: false)
-        case "worker": return String(localized: .Elicitations.coversWorker)
-        default: return String(localized: .Elicitations.coversWhatAsked)
-        }
-    }
-
-    static func coverageLine(workers: Bool) -> String {
-        String(localized: workers ? .Elicitations.coversWorkers : .Elicitations.coversFonso)
-    }
-
-    /// The duration's label on the card's chooser.
-    static func durationLabel(_ duration: SecretModule.Duration) -> String {
-        duration == .permanent ? String(localized: .Elicitations.lastsRevoked) : SecretPresentation.durationLabel(duration.rawValue)
-    }
-
-    /// The line for one item after the vault answered.
-    static func resultLine(_ outcome: SecretItemResult.Outcome, duration: SecretModule.Duration, computer: String? = nil) -> String {
-        switch outcome {
-        case .granted:
-            switch duration {
-            case .once: String(localized: .Elicitations.allowedOnce)
-            case .hour: String(localized: .Elicitations.allowedHour)
-            case .session: String(localized: .Elicitations.allowedDay)
-            case .permanent: String(localized: .Elicitations.allowedUntilRevoked)
-            // No such card offers these two.
-            case .version, .none: String(localized: .Elicitations.flowAllowed)
-            }
-        case let .refused(_, refusal):
-            String(localized: .Elicitations.notAllowed(why: refusal?.sentence(computer: computer)))
-        case .unknownOutcome:
-            String(localized: .Elicitations.answerNotUnderstood)
-        }
-    }
-
-    static let leftOutLine = String(localized: .Elicitations.thingLeftOut)
-    static let unreadableLine = String(localized: .Elicitations.noUnreadable)
-
-    /// The sentence for a refusal Cingulate gave the card's answer, read by
-    /// its code alone. Nil for a code this card has no sentence for.
-    static func cardRefusalSentence(code: String?) -> String? {
-        switch code {
-        case "elicitation_secret_use_approval_required":
-            String(localized: .Elicitations.onlySecretPhone)
-        case "elicitation_expired":
-            String(localized: .Elicitations.codeExpired)
-        case "invalid_params":
-            String(localized: .Elicitations.answerVersionMismatch)
-        case "elicitation_invalid_request":
-            String(localized: .Elicitations.answerDetailsRefused)
-        default:
-            nil
-        }
-    }
-
-    /// The vault's refusal of a whole envelope.
-    static func vaultRefusalLine(_ refusal: SecretRefusal, computer: String? = nil) -> String {
-        String(localized: .Elicitations.nothingAllowed(why: refusal.sentence(computer: computer)))
-    }
-
-    static let unconfirmedTitle = String(localized: .Elicitations.approvalUnconfirmed)
-    static let unconfirmedDetail = String(localized: .Elicitations.approvalUnconfirmedDetail)
-    /// The card answer failed in a way this app has no sentence for. Fixed,
-    /// because the failure's own wording can carry text from the network or
-    /// the computer.
-    static let noneGrantedLine =
-        String(localized: .Elicitations.secretsNoneAllowed)
-    static let cancelledLine = String(localized: .Elicitations.lineNothingSent) + " " + VerificationWords.incomplete
-    /// An approval whose answer was lost turned out never to have reached
-    /// the computer.
-    static let notSentAfterAllLine =
-        String(localized: .Elicitations.approvalNeverArrived)
-
-    /// The one action while an approval is unconfirmed: the computer's
-    /// Secrets page, where the person can see its grants and revoke them.
-    static func openSecretsLabel(computer: String?) -> String {
-        String(localized: .Elicitations.openSecretsOn(computer: computer))
-    }
-
-    /// The sentences of the Secrets area write "Unnamed computer" where they
-    /// get no name. The cards have always handed them these words instead.
-    static let unnamedComputer = String(localized: .Elicitations.theComputer)
-
-    // MARK: Permanent access
-
-    static let permanentTitle = String(localized: .Elicitations.farTitle)
-    static let permanentFooter = String(localized: .Elicitations.farFooter)
-    static let permanentChoice = String(localized: .Elicitations.actAllowRevoked)
-
-    /// What allowing permanently lets each chosen item's agent do, one line
-    /// per item, such as "ALF can use key until you revoke it." or "ALF and
-    /// its workers can use key until you revoke it."
-    static func permanentLines(
-        _ items: [SecretUseCardItem], subject: ElicitationRecord.Subject,
-        lookup: (String) -> AgentCreatureDirectory.Entry?
-    ) -> [String] {
-        items.compactMap(\.statement).map { statement in
-            permanentLine(agent(for: statement, subject: subject, lookup: lookup),
-                          workers: statement.coverage == SecretUseStatement.agentAndWorkers, secret: statement.secret.name)
-        }
-    }
-
-    static func permanentLine(_ agent: SecretUseAgent, workers: Bool, secret: String) -> String {
-        let line: LocalizedStringResource = switch agent.identity {
-        case let .known(name):
-            workers ? .Elicitations.canUseFarWithWorkers(name: name, secret: secret) : .Elicitations.canUseFar(name: name, secret: secret)
-        case let .unknown(id):
-            workers ? .Elicitations.canUseFarWithWorkersUnknownFonso(id: id, secret: secret) : .Elicitations.canUseFarUnknownFonso(id: id, secret: secret)
-        case .unnamed:
-            workers ? .Elicitations.canUseFarWithWorkersUnnamed(secret: secret) : .Elicitations.canUseFarUnnamed(secret: secret)
-        case .workerWithoutAgent:
-            workers ? .Elicitations.canUseFarWithWorkersAWorker(secret: secret) : .Elicitations.canUseFarAWorker(secret: secret)
-        }
-        return String(localized: line)
-    }
-
-    /// The line when nothing could be sent to the computer.
-    static func notSentLine(_ failure: SecretCallFailure, computer: String?) -> String {
-        switch failure {
-        case .transport, .unreadable:
-            String(localized: .Elicitations.notReachedNothingSent(computer: computer))
-        case .refused, .local:
-            failure.sentence(computer: computer ?? unnamedComputer)
-        }
     }
 }

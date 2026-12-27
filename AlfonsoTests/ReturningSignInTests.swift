@@ -430,7 +430,7 @@ import UIKit
             let store = fixture.store
             let login = LoginModel(client: fixture.client, pendingStorage: store.storage, pushSealingKey: store.keys,
                                    publicationExclusion: fixture.publicationExclusion,
-                                   protectedDataAvailable: { !store.snapshot.locked }, approvalTrust: { .firstEnrollment },
+                                   protectedDataAvailable: { !store.snapshot.locked }, approvalTrust: { .proof(.testing(.current)) },
                                    readAPNsToken: { fixture.apns }, readDeviceToken: { store.snapshot.credential },
                                    availability: available)
             login.now = { clock.now }

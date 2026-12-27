@@ -155,8 +155,8 @@ struct FlowBrowserTests {
         let review = FlowTrigger.Event(module: "magic-context", name: "memory_keeper_list")
         #expect(words(cron: "0 8 * * *") == "Daily at 08:00 (UTC)")
         #expect(words(interval: "5m") == "Every 5 minutes")
-        #expect(words(event: proposal) == "New proposal from Magic Context")
-        #expect(words(event: review) == "When Magic Context’s memory review has items")
+        #expect(words(event: proposal) == "New proposal from Context and Memory Manager")
+        #expect(words(event: review) == "When Context and Memory Manager’s memory review has items")
         #expect(words(interval: "1h5m") == "Full description")
         #expect(words(cron: "*/10 8 * * *") == "Full description")
         #expect(words(cron: "0 8 * * *", zone: "Unknown/Zone") == "Full description")
@@ -237,14 +237,14 @@ struct FlowBrowserTests {
             "Workshop": FlowBrowserFixture(.offline), "Attic": FlowBrowserFixture(.noBasal), "Desk": desk,
         ])
         defer { host.close() }
-        #expect(host.labels.contains("Workshop didn't answer. Its flows aren't in this list."))
-        #expect(host.labels.contains("Attic doesn't share its flows with this phone."))
+        #expect(host.labels.contains("Workshop didn't answer. Its automations aren't in this list."))
+        #expect(host.labels.contains("Attic doesn't share its automations with this phone."))
         #expect(!host.labels.contains { $0.hasPrefix("Desk didn't") || $0.hasPrefix("Studio didn't") })
 
         await desk.disconnect()
         await host.page.model.refresh()
         let read = Date(timeInterval: -180, since: FlowBrowserFixture.now)
-        let line = "Desk didn't answer. Its flows are from \(PermissionsPresentation.clock(read))."
+        let line = "Desk didn't answer. Its automations are from \(PermissionsPresentation.clock(read))."
         #expect(await WatchTestSupport.eventually { host.labels.contains(line) }, "\(host.labels.filter { $0.contains("Desk") })")
     }
 
@@ -253,14 +253,14 @@ struct FlowBrowserTests {
             let fixture = try await TestPage(client: FlowBrowserFixture(variant, removedCount: 0))
             defer { fixture.close() }
             if variant == .noBasal {
-                #expect(fixture.labels.contains("Studio doesn't share its flows with this phone."))
+                #expect(fixture.labels.contains("Studio doesn't share its automations with this phone."))
             } else {
                 #expect(fixture.labels.contains(where: { $0.hasPrefix("remind-at,") }))
             }
             #expect(!fixture.labels.contains("Templates aren't available on Studio."))
             try fixture.tap("Templates")
             #expect(fixture.labels.contains("Templates aren't available on Studio.") == (variant != .noBasal))
-            #expect(fixture.labels.contains("Studio doesn't share its flows with this phone.") == (variant == .noBasal))
+            #expect(fixture.labels.contains("Studio doesn't share its automations with this phone.") == (variant == .noBasal))
             #expect(!fixture.labels.contains(where: { $0.contains("Internal test refusal") || $0.contains("not_permitted") }))
         }
     }
@@ -279,7 +279,7 @@ struct FlowBrowserTests {
         try host.tap("Tidy AFT's board,", prefix: true)
         try await host.wait { host.sheet != nil && host.labels.contains("Came from, Comes with the Alfonso persona") }
         #expect(!host.labels.contains { $0.contains("Turn it off") })
-        try host.tap("Open AFT’s flow settings")
+        try host.tap("Open AFT’s automation settings")
         let sheet = try #require(host.sheet)
         let nav = try #require(sheet.presentedViewController as? UINavigationController)
         let page = try #require(nav.topViewController as? ConfigurationPage)
@@ -316,7 +316,7 @@ struct FlowBrowserTests {
         try await host.wait { host.top is FlowGroupPage && host.labels.contains { $0.contains("Turned off for AFT") } }
         try host.tap("Tidy AFT's board,", prefix: true)
         try await host.wait { host.sheet != nil && host.labels.contains("Came from, Comes with the Alfonso persona") }
-        try host.tap("Open AFT’s flow settings")
+        try host.tap("Open AFT’s automation settings")
         let sheet = try #require(host.sheet)
         let nav = try #require(sheet.presentedViewController as? UINavigationController)
         let page = try #require(nav.topViewController as? ConfigurationPage)
@@ -346,7 +346,7 @@ struct FlowBrowserTests {
     @Test func realButtonsOpenAndCloseTheGroupTemplateFlowSheetAndRemovedPages() async throws {
         let host = try await TestPage(client: FlowBrowserFixture(removedCount: 51))
         defer { host.close() }
-        let filter = try host.button("Filter: All flows")
+        let filter = try host.button("Filter: All automations")
         try host.checkHit(filter)
         #expect(filter.showsMenuAsPrimaryAction)
         let menus = try #require(filter.menu?.children as? [UIMenu])
@@ -383,7 +383,7 @@ struct FlowBrowserTests {
         try await host.wait { host.top is FlowGroupPage && host.labels.contains(where: { $0.contains("Turned off for AFT") }) }
         #expect(host.labels.contains("Alfonso persona"))
         try host.tap("Tidy AFT's board,", prefix: true)
-        try await host.wait { host.sheet != nil && host.labels.contains("Agent Coordination puts this flow back if it's removed.") }
+        try await host.wait { host.sheet != nil && host.labels.contains("Agent Coordination puts this automation back if it's removed.") }
         #expect(host.labels.contains("Came from, Comes with the Alfonso persona"))
         #expect(!host.labels.contains("Uninstall"))
         let personaSheet = try #require(host.sheet)
@@ -398,15 +398,15 @@ struct FlowBrowserTests {
         let maker = "Every Fonso with the Alfonso persona may make one"
         #expect(try host.button("Reminders,", prefix: true).accessibilityLabel?.contains(maker) == true)
         try host.tap("Reminders,", prefix: true)
-        try await host.wait { host.top is FlowTemplatePage && host.labels.contains("Show its flows") }
-        #expect(host.labels.contains("Who may make one, \(maker)"))
-        try host.tap("Show its flows")
+        try await host.wait { host.top is FlowTemplatePage && host.labels.contains("Show its automations") }
+        #expect(host.labels.contains("Who may use it, \(maker)"))
+        try host.tap("Show its automations")
         try await host.wait { host.top is FlowGroupPage }
         try host.tap("Back")
         try await host.wait { host.top is FlowTemplatePage }
         try host.tap("Back")
         try await host.wait { host.top === host.page }
-        try host.tap("Flows")
+        try host.tap("Automations")
 
         #expect(await host.client.reads.filter(\.includesRemoved).isEmpty)
         host.scrollToEnd()
@@ -505,7 +505,7 @@ final class TestPage {
         window.frame = CGRect(origin: .zero, size: size ?? scene.effectiveGeometry.coordinateSpace.bounds.size)
         window.overrideUserInterfaceStyle = style
         window.traitOverrides.preferredContentSizeCategory = category
-        page.setBar("Flows")
+        page.setBar("Automations")
         previous = scene.keyWindow
         do { try await AppearanceProbe().show(navigation, in: window) }
         catch { close(); throw error }

@@ -1,6 +1,7 @@
 import Foundation
 import CryptoKit
 import Network
+import SignedKit
 import SubcFed
 import Testing
 @testable import Alfonso
@@ -79,8 +80,6 @@ struct StoreBusyTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         #expect(SavedResetOutcome(failure: refused) == .refused(code: "store_error"))
         #expect(FlowUninstallOutcome(failure: unknown) == .refused(code: "store_busy"))
         #expect(FlowUninstallOutcome(failure: refused) == .refused(code: "store_error"))
-        #expect(SecretSettledApproval(failure: unknown) == .refused(SecretRefusal(code: "store_busy")))
-        #expect(SecretSettledApproval(failure: refused) == .refused(SecretRefusal(code: "store_error")))
         if case .notSent = SettledMutation(failure: busy) {} else { Issue.record("Busy was not settled as never run") }
         if case .refused = SettledMutation(failure: refused) {} else { Issue.record("Store error lost its refusal") }
         #expect(AskPageFailure.status(for: busy, while: .check) == nil)
@@ -593,13 +592,18 @@ extension StoreBusyTests {
     @Test(arguments: ["store_busy", "store_error"])
     func signedSecretApprovalsReportTheRefusalWithoutResendingTheEnvelope(code: String) async throws {
         let client = BusyMutationClient(code: code, reply: Data(#"{"results":[{"request_id":"request","outcome":"granted"}]}"#.utf8))
-        do {
-            _ = try await client.approveSecretUse(envelope: Data([1, 2]), signature: Data([3, 4]), cardRef: "card")
-            Issue.record("The refused secret approval was resent")
-        } catch {
-            #expect(error.failure == .refused(SecretRefusal(code: code)))
-            #expect(!error.provedNotSent)
+        let payload = #"{"envelope_b64url":"AQI","signature_b64url":"AwQ","card_ref":"card"}"#
+        let wire = ["computer": "vault", "service": SecretModule.moduleID,
+                    "operation": FedOperation.secretApprove.rawValue, "params": payload]
+        let call = try JSONDecoder().decode(ApprovalMachine.Call.self, from: JSONEncoder().encode(wire))
+        let calls = ApprovalCalls(client: { _ in client }, clock: { _ in nil },
+                                  now: { .init(steady: 0, real: 0) }, clockAhead: { nil })
+        let outcome = await calls.send(call, within: 1_000)
+        guard case let .ran(answer: .refused(actual, _, _)) = outcome else {
+            Issue.record("The vault call did not return its refusal: \(outcome)")
+            return
         }
+        #expect(actual == code)
         let params = try await onlyRequest(client)
         #expect(params["envelope_b64url"] as? String == "AQI")
         #expect(params["signature_b64url"] as? String == "AwQ")

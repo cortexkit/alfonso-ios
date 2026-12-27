@@ -408,7 +408,7 @@ struct UserCommandRunTests {
             return
         }
         #expect(card.body == .unavailable(
-            "The queued drops are all in the Fonso's recent work, so nothing can be flushed yet."))
+            "Everything marked to be dropped is from the Fonso's latest work, so nothing can be taken out yet."))
     }
 
     @Test func aReadCommandsPreviewIsTheAnswer() async throws {

@@ -587,7 +587,7 @@ struct ConfigurationModelTests {
         let page = ConfigurationPage(model: model, startRead: false)
         page.loadViewIfNeeded()
         // Open Flows by its tab, and the flow's kind under Available, as a person would.
-        try Self.tapTab("Flows", in: page)
+        try Self.tapTab("Automations", in: page)
         try #require(descendants(page.view).compactMap { $0 as? UIControl }
             .first { $0.accessibilityIdentifier == "flow-group" && $0.accessibilityLabel?.hasPrefix("On demand,") == true })
             .sendActions(for: .touchUpInside)
@@ -610,11 +610,11 @@ struct ConfigurationModelTests {
     }
 
     @Test(arguments: [
-        ("flow_change_pending", "This flow is already waiting for setup."),
-        ("flow_change_must_be_alone", "Save this flow separately from other changes."),
-        ("flow_not_installed", "Install this flow in the Catalog first."),
-        ("flow_unavailable", "This flow isn’t available right now."),
-        ("flow_change_refused", "Automations refused to turn on this flow."),
+        ("flow_change_pending", "This automation is already waiting for setup."),
+        ("flow_change_must_be_alone", "Save this automation separately from other changes."),
+        ("flow_not_installed", "Install this automation in the Catalog first."),
+        ("flow_unavailable", "This automation isn’t available right now."),
+        ("flow_change_refused", "The Automations service refused to turn this on."),
     ])
     func flowTurnOnRefusalsShowPhoneCopy(_ sample: String, _ line: String) async throws {
         let (host, model, flow, expected) = try await stageFlowTurnOn([sample])
@@ -640,7 +640,7 @@ struct ConfigurationModelTests {
         let (host, model, flow, expected) = try await stageFlowTurnOn(["flow_change_unconfirmed", "flow_change_applied"])
         let page = ConfigurationPage(model: model, startRead: false)
         page.loadViewIfNeeded()
-        let waiting = "Turning this flow on is still waiting for setup. Press Save again to check."
+        let waiting = "Turning this automation on is still waiting for setup. Press Save again to check."
 
         await model.save()
         #expect(model.status == waiting)
@@ -656,7 +656,7 @@ struct ConfigurationModelTests {
         #expect(model.canSave)
         #expect(descendants(page.view).compactMap { $0 as? UILabel }.contains { $0.text == waiting })
         // The waiting flow sits under Automatic on the Flows tab, whose kinds start folded.
-        try Self.tapTab("Flows", in: page)
+        try Self.tapTab("Automations", in: page)
         try #require(descendants(page.view).compactMap { $0 as? UIControl }
             .first { $0.accessibilityIdentifier == "flow-group" && $0.accessibilityLabel?.hasPrefix("Automatic,") == true })
             .sendActions(for: .touchUpInside)
@@ -805,7 +805,7 @@ struct ConfigurationModelTests {
         await model.save()
         #expect(await host.configureRequests.count == 2)
         #expect(model.draft.items[birds]?.checked == true && model.draft.items[tides] == nil)
-        #expect(model.status == "This flow isn’t available right now.")
+        #expect(model.status == "This automation isn’t available right now.")
     }
 
     /// Somebody else has saved in between: what is still marked waits for

@@ -130,7 +130,7 @@ struct FlowsScreensTests {
             try #require(await WatchTestSupport.eventually {
                 controller.view.layoutIfNeeded()
                 return ConfigurationModelTests.descendants(controller.view).contains { $0.accessibilityLabel == "Manifest" }
-            }, "The flow sheet did not finish loading its details")
+            }, "The automation sheet did not finish loading its details")
         }
         window.layoutIfNeeded()
         try write(window, name: "held-flow-\(name)")
@@ -159,7 +159,7 @@ struct FlowsScreensTests {
         let preferences = AgentHistoryPreferences(defaults: defaults)
         #expect(preferences.tab == .work)
         #expect(AgentHistoryTab(rawValue: "flows") == nil)
-        #expect(!AgentHistoryTab.allCases.map(\.title).contains("Flows"))
+        #expect(!AgentHistoryTab.allCases.map(\.title).contains("Automations"))
         defaults.set("no-such-tab", forKey: "agentDetails.tab")
         #expect(AgentHistoryPreferences(defaults: defaults).tab == .work)
     }

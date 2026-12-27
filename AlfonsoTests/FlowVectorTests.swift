@@ -100,7 +100,7 @@ struct FlowVectorTests {
         }
     }
 
-    /// The flow operations go to basal, the module that runs flows. Sent to
+    /// The automation operations go to basal, the module that runs flows. Sent to
     /// the executive module, the catalog lookup fails on the phone and the
     /// screens read as if no computer offered flows.
     @Test func theFlowOperationsGoToBasal() {
@@ -277,7 +277,7 @@ struct FlowVectorTests {
         let unknown = FlowInstallHold(reason: "new_reason")
         #expect(FlowPresentation.holdLine(unknown, computerName: "Studio") == "Not running for now")
         #expect(FlowPresentation.holdDetail(unknown, computerName: nil)
-                == "Not running for now. Nothing runs until then.")
+                == "Not running for now, for a reason that this app doesn’t know.")
     }
 
     @Test func templateAndCopySamplesUseTheLiveDecoders() throws {
@@ -482,25 +482,25 @@ struct FlowVectorTests {
             ("refusal-details-invalid-params.json", .flowDetails, "invalid_params",
              "The computer didn't accept the request. This version of Alfonso may not match the computer's version."),
             ("refusal-details-not-found.json", .flowDetails, "not_found",
-             "The computer no longer has this flow."),
+             "The computer no longer has this automation."),
             ("refusal-details-not-permitted.json", .flowDetails, "not_permitted",
-             "The computer lets only its owner manage flows, and didn't accept this request as theirs."),
+             "The computer lets only its owner manage automations, and didn't accept this request as theirs."),
             ("refusal-details-operator-carrier-required.json", .flowDetails, "operator_carrier_required",
              "The computer couldn't confirm this request came from your paired phone, so it refused it."),
             // flow.enable's refusal of an uninstalled flow. The page of a paused
             // flow has its own sentence for it. This is the one for uninstalling.
             ("refusal-enable-flow-removed.json", .flowUninstall, "flow_removed",
-             "This flow was uninstalled, so it can't be turned back on."),
+             "This automation was uninstalled, so it can't be turned back on."),
             ("refusal-overview-not-permitted.json", .flowOverview, "not_permitted",
-             "The computer lets only its owner manage flows, and didn't accept this request as theirs."),
+             "The computer lets only its owner manage automations, and didn't accept this request as theirs."),
             ("refusal-overview-operator-carrier-required.json", .flowOverview, "operator_carrier_required",
              "The computer couldn't confirm this request came from your paired phone, so it refused it."),
             ("refusal-uninstall-managed-by-core.json", .flowUninstall, "managed_by_core",
-             "Agent Coordination manages this flow as part of a Fonso's persona or a package, so it can't be uninstalled here. Change that configuration on the computer instead."),
+             "Agent Coordination manages this automation as part of a Fonso's persona or a package, so it can't be uninstalled here. Change that configuration on the computer instead."),
             ("refusal-uninstall-not-found.json", .flowUninstall, "not_found",
-             "The computer no longer has this flow."),
+             "The computer no longer has this automation."),
             ("refusal-uninstall-not-permitted.json", .flowUninstall, "not_permitted",
-             "The computer lets only its owner manage flows, and didn't accept this request as theirs."),
+             "The computer lets only its owner manage automations, and didn't accept this request as theirs."),
             ("refusal-uninstall-operator-carrier-required.json", .flowUninstall, "operator_carrier_required",
              "The computer couldn't confirm this request came from your paired phone, so it refused it."),
         ]

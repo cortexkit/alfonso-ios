@@ -9,8 +9,7 @@ import Testing
 struct SecretPhoneFlowTests {
     // MARK: Request bodies
 
-    /// Each of the seven operations, built by the phone, equals the contract's
-    /// golden request byte for byte as a key set and value set.
+    /// Each request that the phone builds itself has exactly the keys and values of the contract's golden one.
     @Test func everyOperationsBodyIsTheContractsGoldenExample() throws {
         let register = SecretRequest.phoneKeysRegister(
             depositPublicKey: try SecretVectors.bytes(
@@ -35,10 +34,6 @@ struct SecretPhoneFlowTests {
         #expect(login == (try SecretGolden.object(SecretGolden.depositLoginRequest)))
 
         let cases = try SecretVectors.cases()
-        let approval = SecretRequest.approve(
-            envelope: cases[0].envelope, signature: cases[0].signature, cardRef: "card-1")
-        #expect(approval == (try SecretGolden.object(SecretGolden.approveRequest)))
-
         #expect(SecretRequest.deleteRequest(name: "key") == ["name": "key"])
         let signedDelete = SecretRequest.deleteCommit(envelope: cases[1].envelope, signature: cases[1].signature)
         #expect(signedDelete == (try SecretGolden.object(SecretGolden.deleteSignedRequest)))

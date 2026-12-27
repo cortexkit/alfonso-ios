@@ -1,0 +1,342 @@
+{
+  "card_finished": {
+    "ok": {
+      "actions": [
+        {
+          "card_heard": {
+            "computer": "ddeeff"
+          }
+        },
+        {
+          "card_finished": {
+            "line": {
+              "card": {
+                "computer": "ddeeff",
+                "id": "card:fiction",
+                "round": 2
+              },
+              "content": "{\"version\":1,\"line\":{\"card\":{\"computer\":\"ddeeff\",\"id\":\"card:fiction\",\"round\":2},\"key\":71,\"answer\":\"{  \\\"choiceId\\\":\\\"allow\\\", \\\"elicitationId\\\":\\\"card:fiction\\\", \\\"text\\\":\\\"\\\\/\\\\n\\\", \\\"n\\\":18446744073709551616123 }\",\"until\":10900000,\"since\":10000004,\"left_out\":[]}}"
+            },
+            "end": {
+              "done": {}
+            }
+          }
+        },
+        {
+          "vault": {
+            "card": {
+              "computer": "ddeeff",
+              "id": "card:fiction",
+              "round": 2
+            },
+            "stage": {
+              "allowed": {
+                "left_out": [],
+                "heard": true
+              }
+            },
+            "said": null
+          }
+        }
+      ],
+      "wake_at": 60004
+    }
+  },
+  "card_heard": {
+    "ok": {
+      "actions": [
+        {
+          "card_heard": {
+            "computer": "ddeeff"
+          }
+        },
+        {
+          "card_finished": {
+            "line": {
+              "card": {
+                "computer": "ddeeff",
+                "id": "card:fiction",
+                "round": 2
+              },
+              "content": "{\"version\":1,\"line\":{\"card\":{\"computer\":\"ddeeff\",\"id\":\"card:fiction\",\"round\":2},\"key\":71,\"answer\":\"{  \\\"choiceId\\\":\\\"allow\\\", \\\"elicitationId\\\":\\\"card:fiction\\\", \\\"text\\\":\\\"\\\\/\\\\n\\\", \\\"n\\\":18446744073709551616123 }\",\"until\":10900000,\"since\":10000004,\"left_out\":[]}}"
+            },
+            "end": {
+              "done": {}
+            }
+          }
+        },
+        {
+          "vault": {
+            "card": {
+              "computer": "ddeeff",
+              "id": "card:fiction",
+              "round": 2
+            },
+            "stage": {
+              "allowed": {
+                "left_out": [],
+                "heard": true
+              }
+            },
+            "said": null
+          }
+        }
+      ],
+      "wake_at": 60004
+    }
+  },
+  "delete": {
+    "ok": {
+      "actions": [
+        {
+          "store": {
+            "key": {
+              "card": {
+                "card": {
+                  "computer": "ddeeff",
+                  "id": "card:fiction",
+                  "round": 2
+                }
+              }
+            },
+            "line": {
+              "card": {
+                "line": {
+                  "card": {
+                    "computer": "ddeeff",
+                    "id": "card:fiction",
+                    "round": 2
+                  },
+                  "content": "{\"version\":1,\"line\":{\"card\":{\"computer\":\"ddeeff\",\"id\":\"card:fiction\",\"round\":2},\"key\":71,\"answer\":\"{  \\\"choiceId\\\":\\\"allow\\\", \\\"elicitationId\\\":\\\"card:fiction\\\", \\\"text\\\":\\\"\\\\/\\\\n\\\", \\\"n\\\":18446744073709551616123 }\",\"until\":10900000,\"since\":10000004,\"left_out\":[]}}"
+                }
+              }
+            }
+          }
+        },
+        {
+          "vault": {
+            "card": {
+              "computer": "ddeeff",
+              "id": "card:fiction",
+              "round": 2
+            },
+            "stage": {
+              "telling": {}
+            },
+            "said": null
+          }
+        },
+        {
+          "delete": {
+            "key": {
+              "vault": {
+                "card": {
+                  "computer": "ddeeff",
+                  "id": "card:fiction",
+                  "round": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "send": {
+            "change": 9223372036854775810,
+            "call": {
+              "computer": "ddeeff",
+              "service": "cingulate",
+              "operation": "consent.answer",
+              "params": "{  \"choiceId\":\"allow\", \"elicitationId\":\"card:fiction\", \"text\":\"\\/\\n\", \"n\":18446744073709551616123 }"
+            },
+            "time": 30000
+          }
+        }
+      ],
+      "wake_at": 60004
+    }
+  },
+  "not_mine": {
+    "ok": {
+      "actions": [
+        {
+          "not_mine": {
+            "change": 9223372036854775808,
+            "outcome": {
+              "ran": {
+                "answer": {
+                  "refused": {
+                    "code": "example",
+                    "detail": "e30=",
+                    "message": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "wake_at": 60004
+    }
+  },
+  "receipt": {
+    "ok": {
+      "actions": [
+        {
+          "vault": {
+            "card": {
+              "computer": "ddeeff",
+              "id": "card:fiction",
+              "round": 2
+            },
+            "stage": {
+              "asking": {}
+            },
+            "said": null
+          }
+        },
+        {
+          "receipt": {
+            "key": 71,
+            "receipt": {
+              "kept": {}
+            }
+          }
+        },
+        {
+          "send": {
+            "change": 9223372036854775808,
+            "call": {
+              "computer": "aabbcc",
+              "service": "claustrum",
+              "operation": "secret.approve",
+              "params": " \n{\t\"large\" : 18446744073709551616123,\n \"signed\": \"\\u0041\\\"\\\\\", \"word\": \"é\"}\t"
+            },
+            "time": 20000
+          }
+        }
+      ],
+      "wake_at": 100000
+    }
+  },
+  "register": {
+    "ok": {
+      "actions": [
+        {
+          "register": {
+            "computer": "aabbcc"
+          }
+        }
+      ],
+      "wake_at": 30002
+    }
+  },
+  "send": {
+    "ok": {
+      "actions": [
+        {
+          "vault": {
+            "card": {
+              "computer": "ddeeff",
+              "id": "card:fiction",
+              "round": 2
+            },
+            "stage": {
+              "asking": {}
+            },
+            "said": null
+          }
+        },
+        {
+          "receipt": {
+            "key": 71,
+            "receipt": {
+              "kept": {}
+            }
+          }
+        },
+        {
+          "send": {
+            "change": 9223372036854775808,
+            "call": {
+              "computer": "aabbcc",
+              "service": "claustrum",
+              "operation": "secret.approve",
+              "params": " \n{\t\"large\" : 18446744073709551616123,\n \"signed\": \"\\u0041\\\"\\\\\", \"word\": \"é\"}\t"
+            },
+            "time": 20000
+          }
+        }
+      ],
+      "wake_at": 100000
+    }
+  },
+  "store": {
+    "ok": {
+      "actions": [
+        {
+          "store": {
+            "key": {
+              "yes": {
+                "key": 71
+              }
+            },
+            "line": {
+              "yes": {
+                "line": {
+                  "card": {
+                    "computer": "ddeeff",
+                    "id": "card:fiction",
+                    "round": 2
+                  },
+                  "vault": "aabbcc",
+                  "content": "{\"version\":1,\"line\":{\"card\":{\"computer\":\"ddeeff\",\"id\":\"card:fiction\",\"round\":2},\"vault\":\"aabbcc\",\"key\":71,\"content\":\"{\\\"call\\\":\\\"Secret\\\",\\\"params\\\":\\\" \\\\n{\\\\t\\\\\\\"large\\\\\\\" : 18446744073709551616123,\\\\n \\\\\\\"signed\\\\\\\": \\\\\\\"\\\\\\\\u0041\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\", \\\\\\\"word\\\\\\\": \\\\\\\"é\\\\\\\"}\\\\t\\\",\\\"requests\\\":[\\\"r1\\\"],\\\"all_or_nothing\\\":false,\\\"answer\\\":\\\"{  \\\\\\\"choiceId\\\\\\\":\\\\\\\"allow\\\\\\\", \\\\\\\"elicitationId\\\\\\\":\\\\\\\"card:fiction\\\\\\\", \\\\\\\"text\\\\\\\":\\\\\\\"\\\\\\\\/\\\\\\\\n\\\\\\\", \\\\\\\"n\\\\\\\":18446744073709551616123 }\\\",\\\"until\\\":10900000,\\\"since\\\":10000000}\"}}"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "wake_at": 60000
+    }
+  },
+  "vault": {
+    "ok": {
+      "actions": [
+        {
+          "vault": {
+            "card": {
+              "computer": "ddeeff",
+              "id": "card:fiction",
+              "round": 2
+            },
+            "stage": {
+              "asking": {}
+            },
+            "said": null
+          }
+        },
+        {
+          "receipt": {
+            "key": 71,
+            "receipt": {
+              "kept": {}
+            }
+          }
+        },
+        {
+          "send": {
+            "change": 9223372036854775808,
+            "call": {
+              "computer": "aabbcc",
+              "service": "claustrum",
+              "operation": "secret.approve",
+              "params": " \n{\t\"large\" : 18446744073709551616123,\n \"signed\": \"\\u0041\\\"\\\\\", \"word\": \"é\"}\t"
+            },
+            "time": 20000
+          }
+        }
+      ],
+      "wake_at": 100000
+    }
+  }
+}

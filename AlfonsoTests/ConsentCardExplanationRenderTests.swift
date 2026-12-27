@@ -69,19 +69,13 @@ struct ConsentCardExplanationRenderTests {
 
     private func render(_ name: String, object: [String: Any]) async throws {
         let record = try ElicitationRecord(wire: object)
-        let fixture = SecretSessionFixture()
-        let store = ElicitationStore(clients: [fixture.vault], makeSecretSession: { _ in fixture.session() })
         for style in [UIUserInterfaceStyle.light, .dark] {
             let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
             let window = UIWindow(windowScene: scene)
             window.frame = CGRect(x: 0, y: 0, width: 393, height: 1_600)
             window.overrideUserInterfaceStyle = style
-            let card: UIView = if record.isFlowInstallSecrets {
-                FlowSecretsCardView(store: store, record: record, computerName: "Studio")
-            } else {
-                try #require(ApprovalPageTests.Phone(record).view)
-            }
-            let host = ApprovalCardTestHost(card)
+            let phone = try ApprovalPageTests.Phone(#require(record.served?.json), vault: SignedSample.home(object))
+            let host = ApprovalCardTestHost(phone.view)
             window.rootViewController = host
             window.makeKeyAndVisible()
             defer { window.isHidden = true }

@@ -117,7 +117,7 @@ struct AgentNameCreatureTests {
             case .flowCards: [("Installed by Birch", ["Birch"]), ("Paused by Birch · Version 1 · Reaches Cedar", ["Birch", "Cedar"]),
                               ("Paused by Birch · Version 2 · Reaches Cedar", ["Birch"]),
                               ("Paused by Cedar · Version 3 · Reaches Cedar", [])]
-            case .configurationFlows: [("Paused by Birch", ["Birch"]), ("Custom flow by Birch", ["Birch"]), ("Custom flow by CKIOS", [])]
+            case .configurationFlows: [("Paused by Birch", ["Birch"]), ("Custom automation by Birch", ["Birch"]), ("Custom automation by CKIOS", [])]
             case .catalogReview: []
             case .connectionHistory: [("Cedar · ", ["Cedar"])]
             case .budgetCheck: [("CMO · Video", ["CMO"]), ("spring-launch · All generated media", [])]
@@ -195,7 +195,7 @@ struct AgentNameCreatureTests {
             let navigation = UINavigationController(rootViewController: page)
             navigation.setNavigationBarHidden(true, animated: false)
             return Page(controller: navigation, begin: { await page.flows?.refresh() },
-                        ready: { find("Custom flow by CKIOS", in: page.view) != nil }, close: { AgentCreatureDirectory.shared.update([]) })
+                        ready: { find("Custom automation by CKIOS", in: page.view) != nil }, close: { AgentCreatureDirectory.shared.update([]) })
         case .catalogReview:
             let package = "@example/flow-board-tidy"
             let uses = names.keys.sorted().reversed().map {

@@ -127,7 +127,7 @@ struct ApprovalMachineTests {
         let pairing = String(repeating: "1", count: 32)
         let session = SignedCard.Yes.Session(computer: String(repeating: "a", count: 64), pairing: pairing, pairingID: "pairing-1")
         func signsFor(_ vault: String) throws -> Machine.SignsFor {
-            try JSONDecoder().decode(Machine.SignsFor.self, from: Data(#"{"computer": "garden-computer", "vault": \#(vault), "cardChecksToo": true}"#.utf8))
+            try JSONDecoder().decode(Machine.SignsFor.self, from: Data(#"{"computer": "garden-computer", "vault": \#(vault), "cardChecksToo": true, "namesThePairing": false}"#.utf8))
         }
         let nowhere: [Machine.NotHere] = [.preparing, .noScreenLock, .notAccepted, .notAcceptedAtTheVault, .vaultTakesNoPhones,
                                           .vaultRefusesThisPhone, .vaultWantsAWord(phone: "Robin's phone"), .vaultIsElsewhere, .vaultIsAway]

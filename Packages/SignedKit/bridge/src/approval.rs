@@ -118,13 +118,13 @@ thread_local! {
     static PRIVATE_TURN: Cell<bool> = const { Cell::new(false) };
 }
 
-fn private_turn<T>(run: impl FnOnce() -> T) -> std::thread::Result<T> {
+pub(super) fn private_turn<T>(run: impl FnOnce() -> T) -> std::thread::Result<T> {
     static INSTALL: Once = Once::new();
     let before = PRIVATE_TURN.replace(true);
     let result = panic::catch_unwind(AssertUnwindSafe(|| {
         INSTALL.call_once(|| {
-            // The panic hook runs before catch_unwind. Don't print payloads or backtraces from the approval bridge.
-            // On other threads or outside an approval call, the previous hook still reports panics normally.
+            // The panic hook runs before catch_unwind. Don't print payloads or backtraces from private bridge calls.
+            // On other threads or outside a private turn, the previous hook still reports panics normally.
             let previous = panic::take_hook();
             panic::set_hook(Box::new(move |info| {
                 if !PRIVATE_TURN.try_with(Cell::get).unwrap_or(false) {

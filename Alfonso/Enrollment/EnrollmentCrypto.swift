@@ -149,6 +149,10 @@ enum EnrollmentError: Error, Equatable {
     case accountSettingsUnreadable
     case accountPinMalformed
     case accountChanged
+    /// Nothing shows that the account's signing key comes from CortexKit.
+    case accountKeyUnproven
+    /// CortexKit vouches for the account's signing key, but this phone has recorded another one for the same account.
+    case accountKeyChanged
     /// The service refused the request and named why with a code. Kept as its own
     /// case so a caller that must act on a particular refusal compares the code
     /// rather than parsing the sentence, which the service may reword.

@@ -63,61 +63,6 @@ extension ManagementClient {
             throw .unreadable(Self.replySentence(error))
         }
     }
-
-    /// `secret.approve {envelope_b64url, signature_b64url, card_ref?}`: the
-    /// signed approval of a use request. Answers one result per envelope item,
-    /// in envelope order.
-    ///
-    /// Sent as a tracked call, so that when its answer is lost the failure
-    /// carries the transport's effect id, and the vault's recorded answer can
-    /// be read later (`settledSecretApproval`) without sending it again.
-    func approveSecretUse(
-        envelope: Data, signature: Data, cardRef: String?, dispatchAllowed: (@Sendable () -> Bool)? = nil
-    ) async throws(SecretTrackedFailure) -> [SecretItemResult] {
-        try await approveSecretUse(SecretRequest.approve(envelope: envelope, signature: signature, cardRef: cardRef),
-                                   dispatchAllowed: dispatchAllowed)
-    }
-
-    /// The same call with a body already built (`SecretRequest.approve`).
-    func approveSecretUse(
-        _ body: [String: any Sendable], dispatchAllowed: (@Sendable () -> Bool)?
-    ) async throws(SecretTrackedFailure) -> [SecretItemResult] {
-        let reply: ManagementTrackedReply
-        do {
-            reply = try await callTracked(method: FedOperation.secretApprove.rawValue, params: body, dispatchAllowed: dispatchAllowed)
-        } catch {
-            let tracked = error as? ManagementTrackedCallError
-            let underlying = tracked?.underlying ?? error
-            throw SecretTrackedFailure(
-                failure: .reading(underlying), effect: tracked?.effect, provedNotSent: underlying.provedNotSent)
-        }
-        if let refusal = SecretRefusal(reply: reply.body) {
-            throw SecretTrackedFailure(failure: .refused(refusal), effect: reply.effect, provedNotSent: false)
-        }
-        do {
-            return try SecretReply.results(from: reply.body)
-        } catch {
-            throw SecretTrackedFailure(
-                failure: .unreadable(Self.replySentence(error)), effect: reply.effect, provedNotSent: false)
-        }
-    }
-
-    /// What the vault recorded for a `secret.approve` whose answer was lost,
-    /// read from this phone's transport store by the call's effect id. Sends
-    /// nothing to the vault.
-    func settledSecretApproval(effect: String, timeout: Duration) async -> SecretSettledApproval {
-        let data: Data
-        do {
-            data = try await settledOutcome(
-                ofEffect: effect, method: FedOperation.secretApprove.rawValue, timeout: timeout)
-        } catch {
-            return SecretSettledApproval(failure: error)
-        }
-        if let refusal = SecretRefusal(reply: data) { return .refused(refusal) }
-        guard let results = try? SecretReply.results(from: data) else { return .unknown }
-        return .results(results)
-    }
-
     /// The signed `secret.delete {envelope_b64url, signature_b64url}`: the
     /// approval of a delete statement. Answers one result per item.
     func deleteSecret(
@@ -213,52 +158,6 @@ extension ManagementClient {
         return data
     }
 }
-
-/// A `secret.approve` that failed.
-struct SecretTrackedFailure: Error, Sendable {
-    let failure: SecretCallFailure
-    /// The transport's effect id for the call, when it was given one: the key
-    /// to the vault's recorded answer after a lost reply.
-    let effect: String?
-    /// The call provably never reached the computer, so nothing landed.
-    let provedNotSent: Bool
-}
-
-/// What the vault recorded for a `secret.approve` whose answer was lost.
-enum SecretSettledApproval: Equatable, Sendable {
-    /// The vault's answer: one result per envelope item.
-    case results([SecretItemResult])
-    /// The vault refused the whole envelope.
-    case refused(SecretRefusal)
-    /// The call never reached the vault, so nothing was granted.
-    case notSent
-    /// Not known: the call may have arrived, or the lookup failed.
-    case unknown
-
-    /// Sorts the error a settled-outcome lookup threw. A recorded refusal is
-    /// read by its code, as a direct refusal is. Only reconciliation's proof
-    /// that the call never reached the computer means nothing landed; every
-    /// other answer, `indeterminateMutation` included, leaves it unknown.
-    init(failure error: any Error) {
-        if let lookup = error as? FedSettledOutcomeError {
-            // A failed lookup decides nothing about the call itself, and nor
-            // would a lookup failure a later SubcFed adds.
-            switch lookup {
-            case .unknownEffect, .resultNotRetained, .storeClosed, .timedOut: self = .unknown
-            @unknown default: self = .unknown
-            }
-            return
-        }
-        if case .mutationNotSent? = error.unwrappingUndispatched as? FedFailure {
-            self = .notSent
-        } else if let code = error.managementCode {
-            self = .refused(SecretRefusal(code: code))
-        } else {
-            self = .unknown
-        }
-    }
-}
-
 extension SecretCallFailure {
     /// Sorts a failed `call` into a refusal (a known or unknown code) or a
     /// transport failure, by the error's type and code — never its wording.

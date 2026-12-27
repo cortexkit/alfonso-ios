@@ -2,13 +2,13 @@
   "sourceLanguage": "en",
   "strings": {
     "action_time_ran_out": {
-      "comment": "Shown after something that the person approved, such as a change of permissions, got no answer from the computer. “It” is the request. Privileged: allowed only after the check of who holds the phone.",
+      "comment": "Shown after something that the person approved, such as a change of permissions, got no answer from the computer. “It” is the request.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The privileged action did not finish within 30 seconds. It may have arrived; check the computer before acting again."
+            "value": "What you approved didn’t finish within 30 seconds. It may have arrived: check the computer before you do it again."
           }
         }
       }
@@ -203,7 +203,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(count)lld mentions"
+                  "value": "%(count)lld mention"
                 }
               },
               "other": {
@@ -242,13 +242,13 @@
       }
     },
     "flows_empty_sign": {
-      "comment": "VoiceOver label of a large sign on the empty page “Flows”: boxes joined by arrows. A flow is an automation.",
+      "comment": "VoiceOver label of a large sign on the empty page “Automations”: boxes joined by arrows. An automation is an automation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Workflow"
+            "value": "Automation"
           }
         }
       }
@@ -344,7 +344,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ closed the connection without answering. This device's key may not be provisioned as a peer — check the Connection screen."
+            "value": "%(computer)@ closed the connection without answering. It may not know this device any more. Check the Connection screen."
           }
         }
       }
@@ -356,7 +356,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer closed the connection without answering. This device's key may not be provisioned as a peer — check the Connection screen."
+            "value": "The computer closed the connection without answering. It may not know this device any more. Check the Connection screen."
           }
         }
       }
@@ -392,7 +392,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This device may not open the connection; %(computer)@ opens it."
+            "value": "Only %(computer)@ can open this connection, not this device."
           }
         }
       }
@@ -404,7 +404,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This device may not open the connection; the computer opens it."
+            "value": "Only the computer can open this connection, not this device."
           }
         }
       }
@@ -434,25 +434,25 @@
       }
     },
     "link_key_refused": {
-      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The key by which this phone is recognised; “it” is the phone, which the computer may not know as a partner. computer: the computer's name, such as Studio.",
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The key by which this phone is recognised; “it” is the computer, which may not know the phone as a partner any more. computer: the computer's name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ refused this device's key. It may not be provisioned as a peer — check the Connection screen."
+            "value": "%(computer)@ refused this device's key. It may not know this device any more. Check the Connection screen."
           }
         }
       }
     },
     "link_key_refused__the_computer": {
-      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The key by which this phone is recognised; “it” is the phone, which the computer may not know as a partner. Use this form when the computer's name is unknown.",
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The key by which this phone is recognised; “it” is the computer, which may not know the phone as a partner any more. Use this form when the computer's name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer refused this device's key. It may not be provisioned as a peer — check the Connection screen."
+            "value": "The computer refused this device's key. It may not know this device any more. Check the Connection screen."
           }
         }
       }

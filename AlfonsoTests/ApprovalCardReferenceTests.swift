@@ -33,6 +33,15 @@ struct ApprovalCardReferenceTests {
     }
 
     /// The rules answer from another task, so a page that they draw is there a moment after its screen.
+    /// What stands beside the answer changes while the phone reads its keys and the request, each at a time of its own.
+    private func waitForWords(of name: String, in window: UIWindow) async {
+        let recorded = (try? UIKitComparison.readAccessibility(from: Self.fixtures, named: name))?.compactMap(\.label) ?? []
+        _ = await WatchTestSupport.eventually {
+            let shown = Set(UIKitComparison.accessibility(in: window).compactMap(\.label))
+            return recorded.allSatisfy(shown.contains)
+        }
+    }
+
     private func waitForPage(on screen: ElicitationScreen) async throws {
         guard let page = descendants(of: screen.view, type: ApprovalPageView.self).first else { return }
         try #require(await WatchTestSupport.eventually { descendants(of: page, type: UILabel.self).contains { $0.window != nil } })
@@ -195,6 +204,7 @@ struct ApprovalCardReferenceTests {
                 try #require(await WatchTestSupport.eventually { screen.screenReconfigurations > 1 })
             }
             try await waitForPage(on: screen)
+            await waitForWords(of: name, in: window)
             let capture = try UIKitComparison.capture(window)
             try #require(capture.accessibility.contains { $0.label == "Close" }, "\(name) was not laid out with application accessibility enabled")
             let folder = Self.before.deletingLastPathComponent()
@@ -205,38 +215,8 @@ struct ApprovalCardReferenceTests {
             }
             assertVisibleControlsHit(in: screen.view, window: window, name: name)
             let review = UIKitComparison.ReviewArtifacts(folder: folder.appendingPathComponent("diff", isDirectory: true), referencePNGFolder: Self.before)
-            let differences = try UIKitComparison.compare(window, referenceIn: Self.fixtures, named: name, review: review,
-                capture: capture, adjustReference: { reference in self.identifierWidths(in: reference, fixture: name) })
+            let differences = try UIKitComparison.compare(window, referenceIn: Self.fixtures, named: name, review: review, capture: capture)
             #expect(differences.isEmpty, "\(name): \(differences.joined(separator: "; "))")
-        }
-    }
-
-    private func identifierWidths(in recorded: [UIKitComparison.Element], fixture: String) -> [UIKitComparison.Element] {
-        let label: String
-        let recordedWidth: CGFloat
-        let secureWidth: CGFloat
-        switch fixture {
-        case "approval-settings-402x874-light-axl", "approval-settings-402x874-dark-axl":
-            // Exact identifiers no longer hyphenate; the setting wraps by character instead.
-            label = "settings.enabled"
-            recordedWidth = 282
-            secureWidth = 329
-        case "approval-settingsDeclineOnly-402x874-light", "approval-settingsDeclineOnly-402x874-dark":
-            // Exact identifiers no longer hyphenate; the program code wraps by character instead.
-            label = "Example module, from Project setting\nbin/tool: not set → bin/tool --safe"
-            recordedWidth = 287
-            secureWidth = 336 + 1.0 / 3
-        default:
-            return recorded
-        }
-        #expect(recorded.filter { $0.label == label }.count == 1)
-        return recorded.map { element in
-            guard element.label == label, var frame = element.frame else { return element }
-            #expect(abs(frame.width - recordedWidth) <= 1, "Keep the original width in the reference file")
-            frame.size.width = secureWidth
-            var adjusted = element
-            adjusted.frame = frame
-            return adjusted
         }
     }
 
@@ -268,9 +248,11 @@ struct ApprovalCardReferenceTests {
         let (window, previous) = try approvalWindow()
         defer { window.isHidden = true; previous?.makeKey() }
         try await AppearanceProbe().show(page, in: window)
-        let card = try #require(descendants(of: page.view, type: ApprovalCardBody.self).first)
-        let count = card.viewsReconfigured
-        #expect(count > 0)
+        try await waitForPage(on: page)
+        let card = try #require(descendants(of: page.view, type: ApprovalPageView.self).first)
+        let buttons = descendants(of: card, type: AskPageButton.self)
+        try #require(!buttons.isEmpty)
+        let count = page.screenReconfigurations
         // A subscript write invalidates observers synchronously, even if UIKit
         // doesn't get its turn to rebuild the card until after this test ends.
         withObservationTracking {
@@ -283,11 +265,10 @@ struct ApprovalCardReferenceTests {
             Issue.record("The original request was not returned")
             return
         }
-        #expect(fresh == card.record)
+        #expect(fresh == record)
         page.refreshContent()
-        card.secondDidChange()
-        #expect(page.screenReconfigurations == 1)
-        #expect(card.viewsReconfigured == count)
+        #expect(page.screenReconfigurations == count)
+        #expect(descendants(of: card, type: AskPageButton.self).map(ObjectIdentifier.init) == buttons.map(ObjectIdentifier.init))
     }
 
     @Test func disappearanceWipesTypedInputWhileStillAttached() async throws {
@@ -320,14 +301,17 @@ struct ApprovalCardReferenceTests {
         window.traitOverrides.preferredContentSizeCategory = .large
         defer { window.isHidden = true; previous?.makeKey() }
         try await AppearanceProbe().show(page, in: window)
-        let card = try #require(descendants(of: page.view, type: ApprovalCardBody.self).first)
+        try await waitForPage(on: page)
+        let card = try #require(descendants(of: page.view, type: ApprovalPageView.self).first)
+        let words = try #require(store.desk.showing.words?.signed?.question.title)
+        let heading = ApprovalText(now: store.desk.now()).plain(words)
         func title() -> UILabel? {
-            descendants(of: page.view, type: UILabel.self).first { $0.text == SecretUseCard.heading(itemCount: 2) }
+            descendants(of: card, type: UILabel.self).first { $0.text == heading }
         }
         let initial = try #require(title()).font.pointSize
         window.traitOverrides.preferredContentSizeCategory = .accessibilityExtraLarge
         #expect(await WatchTestSupport.eventually { (title()?.font.pointSize ?? 0) > initial })
-        #expect(descendants(of: page.view, type: ApprovalCardBody.self).first === card)
+        #expect(descendants(of: page.view, type: ApprovalPageView.self).first === card)
     }
 
     @Test func longApprovalListsReachTheBottomAndTheirActionsTakeTaps() async throws {
@@ -338,8 +322,7 @@ struct ApprovalCardReferenceTests {
             defer { window.isHidden = true; previous?.makeKey() }
             try await AppearanceProbe().show(page, in: window)
             try await waitForPage(on: page)
-            let body: UIScrollView = try #require(descendants(of: page.view, type: ApprovalCardBody.self).first
-                ?? descendants(of: page.view, type: ApprovalPageView.self).first)
+            let body = try #require(descendants(of: page.view, type: ApprovalPageView.self).first)
             #expect(abs(body.convert(body.bounds, to: window).maxY - window.bounds.maxY) <= 1)
             #expect(body.contentInset.bottom == page.view.safeAreaInsets.bottom)
             let offset = max(0, body.contentSize.height + body.contentInset.bottom - body.bounds.height)
@@ -449,7 +432,6 @@ struct ApprovalCardReferenceTests {
             // whether the page had already checked this client's session.
             let (registry, _) = try ConfigConsentKeyTests.registry()
             store = ElicitationStore(clients: [client], now: { clock }, configConsent: registry)
-            try #require(store.configPlanRegistration(record) == nil)
         default:
             store = ElicitationStore(clients: [client], now: { clock })
         }

@@ -185,7 +185,7 @@ struct UnconfirmedComputerTests {
 
     @Test func theCardSaysThatEverythingIsMissing() async throws {
         let everything = "Until then, this phone gets nothing from it: no Fonsos, no chats, no questions. Open Alfonso on studio and choose Computers, then Check this phone again. Scan the code it shows."
-        let some = "Some approvals only count from a confirmed Alfonso app, such as running a command outside its sandbox. Open Alfonso on studio and choose Computers, then Check this phone again. Scan the code it shows."
+        let some = "Some approvals, such as running a command outside its sandbox, only count from a confirmed Alfonso app. Open Alfonso on studio and choose Computers, then Check this phone again. Scan the code it shows."
         let missing = OwnProofAnswer(state: "none", sessionProven: false)
         let unproven = OwnProofAnswer(state: "accepted", sessionProven: false)
         for (state, answer, body) in [
@@ -291,8 +291,8 @@ struct UnconfirmedComputerTests {
             Issue.record("an approval that isn't offered for another reason changed its words")
             return
         }
-        #expect(RecordOpenProblem.unconfirmedDetail(.ask) == "This ask opens as soon as it has.")
-        #expect(RecordOpenProblem.unconfirmedDetail(.approval) == "This approval opens as soon as it has.")
+        #expect(RecordOpenProblem.unconfirmedDetail(.ask) == "This ask opens once the computer has confirmed this app.")
+        #expect(RecordOpenProblem.unconfirmedDetail(.approval) == "This approval opens once the computer has confirmed this app.")
     }
 
     @Test func roomsSayItForOneAndForEveryComputer() async {

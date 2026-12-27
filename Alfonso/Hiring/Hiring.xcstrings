@@ -152,7 +152,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ exists."
+            "value": "%(name)@ was created."
           }
         }
       }
@@ -608,7 +608,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The project's folders changed while it was hired. Try again."
+            "value": "The project's folders changed during the hire. Try again."
           }
         }
       }
@@ -716,7 +716,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The proposal is no longer open, so this hire can't answer it."
+            "value": "The proposal is no longer open, so nobody was hired for it."
           }
         }
       }

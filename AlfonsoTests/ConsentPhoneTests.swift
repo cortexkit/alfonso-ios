@@ -671,23 +671,17 @@ struct ConsentPhoneVectorTests {
         let client = PhoneConsentClient()
         await client.enqueue(.consentListPending, consentPage([], revision: "read"))
         _ = try await client.pendingConsents()
-        for _ in 0..<5 {
+        for _ in 0..<2 {
             await client.enqueue(.consentAnswer, .bytes(try ConsentPhoneCorpus.bytes("answer-not-found")))
         }
 
         _ = try await client.answerElicitation(id: "el_1", choiceID: "deny")
         _ = try await client.answerElicitation(id: "el_1", choiceID: "deny", features: ["transient-preview"])
-        _ = try await client.answerGrant(id: "el_1", answer: .decline, dispatchAllowed: { true })
-        _ = try await client.answerFlowInstallGrants(id: "el_1", answer: .init(choiceID: "allow", signature: nil, connections: []),
-                                                   dispatchAllowed: { true })
 
         let calls = await client.calls
         let read = try #require(calls.first?.params["clientFeatures"] as? [String])
         let answers = calls.filter { $0.method == FedOperation.consentAnswer.rawValue }
-        let extras = [[], ["transient-preview"],
-                      ["grant-card", "grant-card-groups", "grant-card-secrets", "grant-card-batch", "grant-card-alternatives",
-                       "secret-hour", "secret-sign-in"],
-                      ["secret-use-approval", "flow-install-grants"]]
+        let extras = [[], ["transient-preview"]]
         try #require(answers.count == extras.count)
         for (answer, additional) in zip(answers, extras) {
             let features = try #require(answer.params["clientFeatures"] as? [String])
@@ -1347,7 +1341,7 @@ private enum EscalatedPermissionCorpus {
 struct EscalatedPermissionCardTests {
     @Test func escalatedSamplesMatchTheirManifestLines() throws {
         let manifest = try Data(contentsOf: EscalatedPermissionCorpus.directory.appendingPathComponent("SHA256SUMS"))
-        #expect(ConsentPhoneCorpus.digest(manifest) == "adc2079d721c962ed0554a8d6cc29203a9a2ecf48e52192a3556d1c05c576085")
+        #expect(ConsentPhoneCorpus.digest(manifest) == "a5d1332d4679c2878dfec3c057bddef707c87d22a702e28b3723eecbc473093c")
         var listed: [String: String] = [:]
         for row in try #require(String(data: manifest, encoding: .utf8)).split(whereSeparator: \.isNewline) {
             let parts = row.split(separator: " ", omittingEmptySubsequences: true)
@@ -1363,8 +1357,8 @@ struct EscalatedPermissionCardTests {
     }
 
     /// An escalated request is a readable card, shown under the lead agent that
-    /// `subject.headAgentId` names, with the user's three choices (Allow once,
-    /// Allow for this task, Don't allow) and the note the lead agent added when
+    /// `subject.headAgentId` names, with the user's three choices (once, until
+    /// the worker ends, or not at all) and the note the lead agent added when
     /// passing it up.
     @Test func anEscalatedRequestIsAReadableCardUnderItsLeadAgent() async throws {
         let client = PhoneConsentClient()
@@ -1380,7 +1374,7 @@ struct EscalatedPermissionCardTests {
             #expect(card.isPending)
             #expect(card.subject.headAgentID == "agent")
             #expect(card.title == "Worker permission")
-            #expect(card.prompt == "A Fonso wants to read 1 path: /x/y")
+            #expect(card.prompt == "A Fonso wants to read /x/y")
             #expect(card.subject.viaWorker)
             #expect(AskAsker.title(for: card, in: AgentCreatureDirectory()) == "One of agent's workers asks")
             let phone = try ApprovalPageTests.Phone(card)
@@ -1388,7 +1382,7 @@ struct EscalatedPermissionCardTests {
             view.frame = .init(x: 0, y: 0, width: 402, height: 874)
             view.layoutIfNeeded()
             #expect(UIKitComparison.visibleTexts(in: view).contains("From Agent Foundational Toolkit"))
-            #expect(card.options.map(\.label) == ["Allow once", "Allow for this task", "Don't allow"])
+            #expect(card.options.map(\.label) == ["Allow once", "Until this worker ends, allow reading y", "Don't allow"])
             #expect(card.options.map(\.effect) == [.grant, .grant, .decline])
             #expect(ElicitationCardPresentation.defaultLine(card) == "If you don't answer: Don't allow")
             #expect(card.facts.contains { $0.label == "Fonso's note" && $0.value == "Please approve this read" })
@@ -1422,13 +1416,13 @@ struct EscalatedPermissionCardTests {
         #expect(head.title == "Fonso permission")
         #expect(AskAsker.title(for: head, in: AgentCreatureDirectory()) == "Navigator ‹\(try #require(head.subject.headAgentID))› asks")
         let headPage = try #require(try ApprovalPageTests.Phone(head).page)
-        #expect(headPage.options.filter { !$0.isDangerous }.map(\.label.text) == ["Allow once", "Allow for this task", "Don't allow"])
+        #expect(headPage.options.filter { !$0.isDangerous }.map(\.label.text) == ["Allow once", "Always allow reading notes", "Don't allow"])
         #expect(worker.facts.contains { $0.label == "Fonso's note" && $0.value == "Please decide" })
         #expect(try #require(try ApprovalPageTests.Phone(informational).page).options.isEmpty)
         let response = try FedManagementClient.decodeReply(body: samples.bytes("phone-settled-reply"), method: "consent.answer")
         let settled = try #require(ElicitationReplyParser.answerOutcome(data: response).record)
         #expect(settled.elicitationID == worker.elicitationID)
-        #expect(ElicitationCardPresentation.outcomeLine(settled, local: .none) == "Answered on another device: Allow for this task")
+        #expect(ElicitationCardPresentation.outcomeLine(settled, local: .none) == "Answered on another device: Until this worker ends, allow reading file")
     }
 
     /// A store holding the pending escalated card, read from the list sample.

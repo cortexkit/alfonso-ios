@@ -1,5 +1,6 @@
 import Foundation
 import OSLog
+import SubcFed
 
 /// IDs are local to a computer. A notice never loses its return address when
 /// several computers' pages are merged on the phone.
@@ -67,8 +68,10 @@ struct UserNotice: Codable, Equatable, Sendable, Identifiable {
     let subjectAgentId: String?
     let key: String?
     var prefixLabel: String?
-    let title: String
-    let body: String?
+    var title: String
+    var body: String?
+    /// ``title`` and ``body`` as sentences with their values, from which they can be said in another language.
+    var words: FedJSONValue?
     let attachments: [Attachment]?
     let requestedSeverity: String
     let severity: String
@@ -83,7 +86,7 @@ struct UserNotice: Codable, Equatable, Sendable, Identifiable {
     private(set) var hasMessage = false
 
     private enum CodingKeys: String, CodingKey {
-        case id, senderKind, senderId, senderName, subjectAgentId, key, prefixLabel, title, body, attachments
+        case id, senderKind, senderId, senderName, subjectAgentId, key, prefixLabel, title, body, words, attachments
         case requestedSeverity, severity, rateLimited, state, resolution, muted, createdAt, updatedAt, readAt, resolvedAt
     }
 
@@ -118,6 +121,8 @@ extension UserNotice {
         prefixLabel = try fields.decodeIfPresent(String.self, forKey: .prefixLabel)
         title = try fields.decode(String.self, forKey: .title)
         body = try fields.decodeIfPresent(String.self, forKey: .body)
+        // Without them the notice stays in the English that it came with.
+        words = try? fields.decodeIfPresent(FedJSONValue.self, forKey: .words)
         attachments = try fields.decodeIfPresent([NoticeEntry<Attachment>].self, forKey: .attachments)?.compactMap(\.value)
         requestedSeverity = try fields.decode(String.self, forKey: .requestedSeverity)
         severity = try fields.decode(String.self, forKey: .severity)
@@ -129,6 +134,19 @@ extension UserNotice {
         updatedAt = try fields.decode(Int64.self, forKey: .updatedAt)
         readAt = try fields.decodeIfPresent(Int64.self, forKey: .readAt)
         resolvedAt = try fields.decodeIfPresent(Int64.self, forKey: .resolvedAt)
+    }
+}
+
+extension UserNotice {
+    /// The notice in the app's language, with this phone's name for the computer that sent it (``NoticeText``).
+    func said(by computer: String?, languages: [String] = Bundle.main.preferredLocalizations) -> UserNotice {
+        struct Filed: Encodable { let title: String, body: String?, words: FedJSONValue }
+        guard let words, let filed = try? JSONEncoder().encode(Filed(title: title, body: body, words: words)),
+              let text = NoticeText(filed, senderKind: senderKind, senderID: senderId, computer: computer, languages: languages) else { return self }
+        var copy = self
+        copy.title = text.title ?? title
+        copy.body = text.body ?? body
+        return copy
     }
 }
 

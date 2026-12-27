@@ -54,11 +54,21 @@ void rules_approval_may_leave(const RulesApproval *approval, const uint8_t *requ
 void rules_approval_client_features(SignedKitReply *reply);
 void rules_approval_free(RulesApproval *approval);
 
+/* One handle for signed answers. Serialize all access to it. Use signed_kit_free_reply on every reply. */
+typedef struct RulesAnswers RulesAnswers;
+/* Returns NULL on refusal. Even then, reply describes the result. */
+RulesAnswers *answers_start(const uint8_t *request, size_t len, SignedKitReply *reply);
+void answers_handle(RulesAnswers *answers, const uint8_t *request, size_t len, SignedKitReply *reply);
+void answers_free(RulesAnswers *answers);
+
 // Whether a link's words name another site than the one it leads to. `request` is {words, address}.
 void rules_link_misled(const uint8_t *request, size_t len, SignedKitReply *reply);
 
 // What went wrong in a part of CortexKit, in the person's language. The module `causes` has the forms.
 void rules_causes(const uint8_t *request, size_t len, SignedKitReply *reply);
+
+// A notice of the bell in the app's language, naming the computer that sent it. The module `notices` has the forms.
+void rules_notice(const uint8_t *request, size_t len, SignedKitReply *reply);
 
 // How the rows of a list to tick stand, after a tap on one of them if there was one. The module `ticks` has the forms.
 void rules_ticks(const uint8_t *request, size_t len, SignedKitReply *reply);

@@ -60,11 +60,11 @@
     "frame" : [
       [
         18,
-        120
+        120.00000000000001
       ],
       [
         59,
-        31.666666666666657
+        31.66666666666667
       ]
     ],
     "label" : "Page",
@@ -78,11 +78,11 @@
     "frame" : [
       [
         85,
-        120
+        120.00000000000001
       ],
       [
         72,
-        31.666666666666657
+        31.66666666666667
       ]
     ],
     "label" : "Source",
@@ -96,11 +96,11 @@
     "frame" : [
       [
         18,
-        752.6666666666667
+        752.71875
       ],
       [
         304,
-        28.66666666666663
+        28.640625
       ]
     ],
     "label" : "Your phone is in Lockdown Mode, so 3D graphics and WebAssembly are off.",
@@ -114,14 +114,14 @@
     "frame" : [
       [
         18,
-        801.3333333333334
+        801.359375
       ],
       [
         366,
-        28.66666666666663
+        28.640625
       ]
     ],
-    "label" : "2 files were left out: ../secret.txt (not a file in the page's folder), x (left out).",
+    "label" : "2 files were left out: ../secret.txt (not a file in the page's folder), x (reason unknown).",
     "readingOrder" : 6,
     "traits" : 64
   }

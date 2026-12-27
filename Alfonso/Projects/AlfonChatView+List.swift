@@ -582,7 +582,7 @@ extension AlfonChatViewController {
         if readsHaveMoved { return SendProblem.moved(agentName: agentLabel, to: movedReadDestination) }
         let problem = (list.drawing.refused ?? list.drawing.trouble).map { ChatLoadProblem($0) }
             ?? (troubleLasts.isVisible ? seenState?.trouble : nil)
-        return problem?.sentence(computerName: computerName)
+        return problem?.sentence(computerName: computerName, hasMessages: !list.drawing.entries.isEmpty)
     }
 
     /// The computer's own reason for ``readProblem``, or nil where the app's sentence stands.

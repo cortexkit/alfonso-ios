@@ -43,12 +43,12 @@ final class OpenApprovalForTest {
 }
 
 @MainActor
-func expectSpecializedApprovalScreen<Body: UIView>(_ card: ElicitationRecord, in store: ElicitationStore, body: Body.Type) {
+func expectSharedApprovalScreen(_ card: ElicitationRecord, in store: ElicitationStore) {
     store.apply(page: .init(records: [card], unreadable: []))
     let screen = ElicitationScreen(elicitationID: card.id, store: store)
     screen.loadViewIfNeeded()
-    #expect(screen.view.subviews.contains { $0 is Body })
-    #expect(!screen.view.subviews.contains { $0 is ApprovalPageView })
+    #expect(screen.view.subviews.contains { $0 is ApprovalPageView })
+    #expect(!screen.view.subviews.contains { $0 is RecoveryPasskeyPhoneCardView })
     #expect(store.desk.open == nil)
 }
 
@@ -76,18 +76,20 @@ struct ApprovalPageTests {
 
         init(_ card: Data, computer: String = "Studio", at nowMs: Int64? = nil, factsExpanded: Bool = false,
              fonsos: [String: String] = [:], projects: [String: String] = [:],
-              ownerCheck: DeviceOwnerCheck = .faceID, directory: AgentCreatureDirectory = .shared, ownDevice: String? = nil,
+             languages: [String] = ["en"], ownerCheck: DeviceOwnerCheck = .faceID, directory: AgentCreatureDirectory = .shared, ownDevice: String? = nil, vault: String? = nil,
              openText: @escaping (Rules.Call) -> Rules.TextEnd? = { _ in .failed }) throws {
             let wire = try #require(try JSONSerialization.jsonObject(with: card) as? [String: Any])
             (self.card, id) = (card, wire["elicitationId"] as? String ?? "")
             openedAt = nowMs ?? ((wire["createdAtMs"] as? NSNumber)?.int64Value ?? 0) + 1_000
             self.openText = openText
             machine = try Rules(now: .init(steady: steady, real: openedAt))
-            _ = try machine.know(.init(device: .iphone, check: .faceID, computers: ["studio": computer], fonsos: fonsos, projects: projects))
+            _ = try machine.know(.init(languages: languages, device: .iphone, check: ownerCheck.inWords, computers: ["studio": computer], fonsos: fonsos,
+                                       projects: projects))
             view = ApprovalPageView(actions: .init(tell: { [weak self] in self?.tell($0) }), now: { [weak self, instant = now] in self?.now ?? instant }, directory: directory,
                                     ownerCheck: ownerCheck, factsExpanded: factsExpanded)
             view.isInSight = { [weak self] in self?.isInSight == true }
-            let names = Rules.Names(computer: computer, vaults: [], computers: .init(thisComputer: .notKnown, thisVault: nil, ownNames: [],
+            let names = Rules.Names(computer: computer, vaults: vault.map { [.init(id: $0, name: computer)] } ?? [],
+                                    computers: .init(thisComputer: .notKnown, thisVault: vault, ownNames: [],
                 ownFonsos: fonsos.map { .init(agentID: $0.key, name: $0.value) }))
             tell(.appProof(computer: "studio", proof: .proven))
             tell(.open(.init(computer: "studio", id: id, card: .init(computer: "studio", card: card, age: age), names: names, ownDevice: ownDevice)))
@@ -565,7 +567,7 @@ struct ApprovalPageTests {
     }
 }
 
-private extension ApprovalPageView {
+extension ApprovalPageView {
     /// How high the whole page is at a width, for a window that shows all of it.
     func sizeThatFitsWidth(_ width: CGFloat, category: UIContentSizeCategory) -> CGFloat {
         traitOverrides.preferredContentSizeCategory = category

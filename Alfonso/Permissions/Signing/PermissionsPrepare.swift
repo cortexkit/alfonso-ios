@@ -6,9 +6,8 @@ import SignedKit
 enum PermissionsPrepare {
     /// Declared on every read of the Permissions page, and only by a build that can sign.
     static let feature = "permissions-sign"
-    /// The most rows that one call takes. Newer computers take more than this, but nothing says beforehand which ones do, and the others
-    /// refuse the whole call.
-    static let maximumRows = 32
+    /// The most rows that one call takes. A computer with Approvals older than 0.82 takes 32 and refuses the whole call.
+    static let maximumRows = 64
     /// Refusals of a computer. The first: so many permissions don't fit into one call. The second: it has another record under this id.
     static let tooLarge = "elicitation_request_too_large"
     static let conflict = "elicitation_request_conflict"

@@ -35,13 +35,11 @@ private enum RoundSamples {
         return try ElicitationRecord(wire: card)
     }
 
-    /// The approve sample's statement and signature, which Cingulate carries
-    /// without reading.
-    static func signed() throws -> ConfigConsentSignedAnswer {
-        let params = try #require(object("approve")["params"] as? [String: Any])
-        return ConfigConsentSignedAnswer(
-            statement: try ConfigConsentSamples.bytes(params["statement"]),
-            signature: try ConfigConsentSamples.bytes(params["signature_b64url"]))
+    /// The card as a read of it says after that answer. A list never has an answered card.
+    static func answered(_ name: String) throws -> Data {
+        let reply = try #require(object(name)["reply"] as? [String: Any])
+        let result = try #require(reply["result"] as? [String: Any])
+        return ConsentFixture.data(["result": try #require(result["elicitation"])])
     }
 }
 
@@ -49,21 +47,10 @@ private actor RoundClient: ManagementClient {
     nonisolated let computerID: String? = "round-computer"
     private var replies: [String: [Data]] = [:]
     private(set) var answers = 0
-    private var answerRefusal: String?
-    private var answerGate: SecretTestGate?
-
-    func refuseAnswer(_ code: String) { answerRefusal = code }
-    func holdAnswer(on gate: SecretTestGate) { answerGate = gate }
 
     func enqueue(_ method: String, _ data: Data) { replies[method, default: []].append(data) }
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
-        if method == "consent.answer" {
-            answers += 1
-            if let answerGate { await answerGate.wait() }
-        }
-        if method == "consent.answer", let code = answerRefusal {
-            throw FedFailure.moduleError(code: code, message: "arbitrary network wording")
-        }
+        if method == "consent.answer" { answers += 1 }
         guard replies[method]?.isEmpty == false else { throw URLError(.notConnectedToInternet) }
         return try FedManagementClient.decodeReply(body: replies[method]!.removeFirst(), method: method)
     }
@@ -107,16 +94,14 @@ struct ApprovalRoundTests {
         #expect(!CingulateClientFeatures.declared.contains("config-plan"))
     }
 
-    @Test func aHigherRoundSupersedesTerminalAndClearsTheLocalOutcome() async throws {
+    @Test func aHigherRoundSupersedesATerminalCard() async throws {
         let client = RoundClient()
         let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 10) })
         let initial = try RoundSamples.record("phone-get")
         let reopened = try RoundSamples.record("phone-reopened")
         store.apply(page: ElicitationListPage(records: [initial], unreadable: []))
-        await client.enqueue("consent.answer", try RoundSamples.reply("approve"))
-        // A settings-change approval is sent only with its signed statement.
-        await store.answerConfigPlan(initial, signed: try RoundSamples.signed())
-        #expect(store.localState(id: initial.id) == .answeredHere)
+        await client.enqueue("consent.get", try RoundSamples.answered("approve"))
+        #expect(await store.loadRecord(id: initial.id)?.isPending == false)
         store.apply(page: ElicitationListPage(records: [initial], unreadable: []))
         #expect(store.pending.isEmpty)
         store.apply(page: ElicitationListPage(records: [reopened], unreadable: []))
@@ -127,8 +112,8 @@ struct ApprovalRoundTests {
         #expect(!store.canAnswer(initial))
         await client.enqueue("consent.get", try RoundSamples.reply("phone-get"))
         #expect(await store.loadRecord(id: initial.id)?.round == 1)
-        await client.enqueue("consent.answer", try RoundSamples.reply("second-answer"))
-        await store.answerConfigPlan(reopened, signed: try RoundSamples.signed())
+        await client.enqueue("consent.get", try RoundSamples.answered("second-answer"))
+        #expect(await store.loadRecord(id: initial.id)?.isPending == false)
         store.apply(page: ElicitationListPage(records: [reopened, initial], unreadable: []))
         #expect(store.record(id: initial.id)?.isPending == false)
         #expect(store.pending.isEmpty)
@@ -146,20 +131,6 @@ struct ApprovalRoundTests {
         #expect(store.canAnswer(reopened))
     }
 
-    @Test func aRefusedAnswerReloadsTheReopenedCardWithoutResending() async throws {
-        let client = RoundClient()
-        let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 10) })
-        let initial = try RoundSamples.record("phone-get")
-        store.apply(page: ElicitationListPage(records: [initial], unreadable: []))
-        await client.refuseAnswer("elicitation_already_settled")
-        await client.enqueue("consent.get", try RoundSamples.reply("phone-reopened"))
-        await store.answerConfigPlan(initial, signed: try RoundSamples.signed())
-        #expect(await client.answers == 1)
-        #expect(store.record(id: initial.id)?.round == 1)
-        #expect(store.localState(id: initial.id) == .none)
-        #expect(store.pending.first?.isPending == true)
-    }
-
     @Test func aGenericApproveTapOnASettingsChangeSendsNothing() async throws {
         let client = RoundClient()
         let store = ElicitationStore(client: client)
@@ -167,28 +138,9 @@ struct ApprovalRoundTests {
         store.apply(page: ElicitationListPage(records: [card], unreadable: []))
         await client.enqueue("consent.answer", try RoundSamples.reply("approve"))
         try #require(card.option(id: "approve") != nil)
-        expectSpecializedApprovalScreen(card, in: store, body: ConfigPlanCardView.self)
+        expectSharedApprovalScreen(card, in: store)
         #expect(await client.answers == 0)
         #expect(store.canAnswer(card))
-    }
-
-    @Test func anOlderInFlightAnswerCannotSettleTheReopenedCard() async throws {
-        let client = RoundClient(), gate = SecretTestGate()
-        let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 10) })
-        let initial = try RoundSamples.record("phone-get")
-        let reopened = try RoundSamples.record("phone-reopened")
-        store.apply(page: ElicitationListPage(records: [initial], unreadable: []))
-        await client.enqueue("consent.answer", try RoundSamples.reply("approve"))
-        await client.holdAnswer(on: gate)
-        let signed = try RoundSamples.signed()
-        let answer = Task { await store.answerConfigPlan(initial, signed: signed) }
-        await gate.waitUntilEntered()
-        store.apply(page: ElicitationListPage(records: [reopened], unreadable: []))
-        await gate.release()
-        await answer.value
-        #expect(store.record(id: initial.id) == reopened)
-        #expect(store.localState(id: initial.id) == .none)
-        #expect(store.pending == [reopened])
     }
 
     @Test func invalidPresentRoundsAreNotReadAsTheInitialRound() throws {
@@ -198,38 +150,6 @@ struct ApprovalRoundTests {
             #expect(throws: ElicitationDecodeError.self) { try ElicitationRecord(wire: fields) }
             let plaintext = ConsentFixture.data(["elicitationId": "el_1", "round": value])
             #expect(PushPayloadReader.subject(inPlaintext: plaintext) == nil)
-        }
-    }
-
-    @Test func aColdLaunchDiscardsAnOlderSecretApprovalButRestoresTheSameRound() async throws {
-        for round in [UInt64(0), UInt64(1)] {
-            let fixture = SecretSessionFixture()
-            defer { try? FileManager.default.removeItem(at: fixture.journalFolder) }
-            let before = ElicitationStore(clients: [fixture.vault], makeSecretSession: { _ in fixture.session() })
-            var initial = try SecretUseSamples.record("single-phone-get.json")
-            initial.round = round
-            before.apply(page: ElicitationListPage(records: [initial], unreadable: []))
-            await fixture.vault.setTracksEffects(true)
-            await fixture.vault.script(.secretApprove, .lost)
-            let model = before.secretUseModel(for: initial)
-            model.chosenDuration = .hour
-            await model.allow(initial, store: before, computer: "Studio", now: SecretSessionFixture.issuedAt)
-            #expect(model.stage == .unconfirmed)
-            #expect(fixture.journal.entries().count == 1)
-            #expect((fixture.journal.entries().first?.round ?? 0) == round)
-            var reopened = initial
-            reopened.round = 1
-            let relaunched = ElicitationStore(clients: [fixture.vault], makeSecretSession: { _ in fixture.session() })
-            var object = try SecretUseSamples.singleObject()
-            object["round"] = 1
-            await fixture.vault.script(.consentGet, .body(String(decoding: ConsentFixture.data(object), as: UTF8.self)))
-            await relaunched.resolveJournaledSecretApprovals()
-            #expect(relaunched.record(id: reopened.id)?.round == 1)
-            let restored = relaunched.secretUseModel(for: reopened)
-            #expect(restored.stage == (round == 0 ? .choosing : .unconfirmed))
-            #expect(fixture.journal.entries().count == (round == 0 ? 0 : 1))
-            #expect(await fixture.vault.calls(.consentAnswer).isEmpty)
-            #expect(await fixture.vault.calls(.secretApprove).count == 1)
         }
     }
 

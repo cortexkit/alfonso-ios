@@ -260,7 +260,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A copy kept on %(computer)@"
+            "value": "A copy. The original is on %(computer)@."
           }
         }
       }
@@ -272,7 +272,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A copy kept on another computer"
+            "value": "A copy. The original is on another computer."
           }
         }
       }

@@ -283,7 +283,7 @@ struct FlowVersionPageTests {
         let page = FlowsPage(model: model, agents: [.init(id: client.cedarID, name: "Cedar", computerID: "studio")],
                              sceneState: .foregroundInactive, catalog: catalog,
                              clock: .init(now: { Self.now }, sleep: { _ in try await Task.sleep(for: .seconds(600)) }))
-        page.setBar("Flows")
+        page.setBar("Automations")
         let navigation = UINavigationController(rootViewController: page)
         navigation.setNavigationBarHidden(true, animated: false)
         return navigation

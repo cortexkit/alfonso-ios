@@ -2,10 +2,10 @@ import Foundation
 import Observation
 import SignedKit
 
-/// This phone's two keys, as the shared rules of an approval need them: whether they count on the request's computer, and their signatures.
+/// This phone's keys, as the shared rules of an approval need them: whether they count on the request's computer, and their signatures.
 ///
 /// The first one asks the person each time. The second one asks nobody and signs only single everyday permissions; the first one has to
-/// have introduced it.
+/// have introduced it. A third one is for the vaults that know this phone by its pairing. It asks the person, too.
 @MainActor
 final class ApprovalKeys {
     typealias Rules = ApprovalMachine
@@ -15,12 +15,28 @@ final class ApprovalKeys {
     private let clock: (_ computer: String) -> ServedClock?
     private let now: @Sendable () -> Rules.Now
     private let hasPasscode: () -> Bool
+    private let vaults: Vaults
+
+    /// The vaults of this phone's computers.
+    @MainActor struct Vaults {
+        /// The computer whose vault goes by that id. Nil if this phone isn't paired with it.
+        let computer: (_ vault: String) -> String?
+        let session: (_ computer: String) -> SecretVaultSession?
+
+        static let none = Self(computer: { _ in nil }, session: { _ in nil })
+    }
 
     init(registry: ConfigConsentKeyRegistry, client: @escaping (String) -> (any ManagementClient)?, clock: @escaping (String) -> ServedClock?,
-         now: @escaping @Sendable () -> Rules.Now, hasPasscode: @escaping () -> Bool = DeviceOwnerCheck.passcodeIsSet) {
+         now: @escaping @Sendable () -> Rules.Now, vaults: Vaults = .none, hasPasscode: @escaping () -> Bool = DeviceOwnerCheck.passcodeIsSet) {
         (self.registry, self.client, self.clock) = (registry, client, clock)
-        (self.now, self.hasPasscode) = (now, hasPasscode)
+        (self.now, self.vaults, self.hasPasscode) = (now, vaults, hasPasscode)
     }
+
+    /// The computer that checks a signature first: the one of the vault if a vault hears it first, and else the one of the request.
+    func checker(of about: Rules.SignsFor) -> String? { checker(vault: about.vault?.vault, computer: about.computer) }
+
+    /// A vault that doesn't know its own id is the one of the request's computer.
+    func checker(vault: String?, computer: String) -> String? { vault.map(vaults.computer) ?? computer }
 
     // MARK: Whether this phone may sign
 
@@ -30,33 +46,78 @@ final class ApprovalKeys {
     }
 
     func follow(_ about: Rules.SignsFor, couldTakeATap: Bool, tell: @escaping @MainActor (Rules.Signing) -> Void) async {
-        let registry = registry, computer = about.computer
+        let registry = registry, computer = checker(of: about) ?? about.computer
         let changes = Observations { @MainActor in
             Standing(first: registry.registration(computerID: computer), second: registry.tapKeys?.registration(computerID: computer),
                      isStopped: registry.stopped.contains(computer))
         }
         for await _ in changes {
-            if Task.isCancelled { return }
-            tell(await signing(about, couldTakeATap: couldTakeATap))
+            while !Task.isCancelled {
+                let signing = await signing(about, couldTakeATap: couldTakeATap)
+                if Task.isCancelled { return }
+                tell(signing)
+                // Nothing here changes when that computer comes back, so it's asked again.
+                guard case .not(.vaultIsAway) = signing.here else { break }
+                try? await Task.sleep(for: .seconds(5))
+            }
         }
     }
 
     private func signing(_ about: Rules.SignsFor, couldTakeATap: Bool) async -> Rules.Signing {
-        let now = now(), clock = clock(about.computer)?.nowMillis().map { $0 - now.steady }
-        func not(_ why: Rules.NotHere) -> Rules.Signing { .init(about: about, here: .not(why: why), clock: clock, second: .not) }
-        // Requests that go to a vault first have pages of their own.
-        guard about.vault == nil, registry.isEnabled else { return not(.notAccepted) }
-        guard hasPasscode() else { return not(.noScreenLock) }
-        guard let client = client(about.computer), let registration = await registry.current(computerID: about.computer, client: client),
-              let key = try? registry.signer(for: registration)?.publicKeyX963() else {
-            return not(registry.stopped.contains(about.computer) ? .notAccepted : .preparing)
+        let now = now(), checker = checker(of: about)
+        let clock = checker.flatMap(self.clock)?.nowMillis().map { $0 - now.steady }
+        func says(_ here: Rules.SigningHere, second: Rules.SecondKey = .not) -> Rules.Signing { .init(about: about, here: here, clock: clock, second: second) }
+        guard let checker else { return says(.not(why: .vaultIsElsewhere)) }
+        guard hasPasscode() else { return says(.not(why: .noScreenLock)) }
+        if about.vault != nil, about.namesThePairing { return says(await atAVault(checker, cardChecksToo: about.cardChecksToo)) }
+
+        let isElsewhere = checker != about.computer
+        func not(_ computer: String) -> Rules.Signing {
+            guard registry.isEnabled, !registry.stopped.contains(computer) else {
+                return says(.not(why: isElsewhere && computer == checker ? .notAcceptedAtTheVault : .notAccepted))
+            }
+            return says(.not(why: .preparing))
         }
-        let facts = registration.facts
+        guard let client = client(checker), let (key, facts) = await approvalKey(on: checker) else { return not(checker) }
+        if isElsewhere, about.cardChecksToo {
+            // One signature for two computers, so both have to know the key that makes it.
+            guard let there = await approvalKey(on: about.computer) else { return not(about.computer) }
+            guard there.key == key else { return says(.not(why: .notAcceptedAtTheVault)) }
+        }
         let signer = Rules.Signer(key: key, pairing: facts.deviceFingerprint, session: .init(
             computer: facts.computer, pairing: facts.deviceFingerprint, pairingID: facts.pairingID))
-        return .init(about: about, here: .ready(signer: signer), clock: clock,
-                     second: await second(on: about.computer, client: client, couldTakeATap: couldTakeATap))
+        return says(.ready(signer: signer),
+                    second: about.vault == nil ? await second(on: checker, client: client, couldTakeATap: couldTakeATap) : .not)
     }
+
+    private func approvalKey(on computer: String) async -> (key: Data, facts: ConfigConsentComputerFacts)? {
+        guard registry.isEnabled, let client = client(computer), let registration = await registry.current(computerID: computer, client: client),
+              let key = try? registry.signer(for: registration)?.publicKeyX963() else { return nil }
+        return (key, registration.facts)
+    }
+
+    /// Whether a vault takes the key by which it knows this phone's pairing. The vault gets the key first if it doesn't have it.
+    private func atAVault(_ computer: String, cardChecksToo: Bool) async -> Rules.SigningHere {
+        // The request's computer knows this phone by its other key, and there's only one signature for both.
+        guard !cardChecksToo, let session = vaults.session(computer) else { return .not(why: .vaultRefusesThisPhone) }
+        switch await session.prepare() {
+        case .ready:
+            guard let identity = await session.approvalIdentity() else { return .not(why: .preparing) }
+            return .ready(signer: .init(key: identity.key, pairing: identity.pairing, session: nil))
+        case .keyConflict, .cannotHoldKeys: return .not(why: .vaultRefusesThisPhone)
+        case let .notRegistered(.refused(refusal)):
+            if session.remotePairingHold(for: refusal) != nil {
+                return .not(why: await session.approvalIdentity().map { .vaultWantsAWord(phone: $0.pairing) } ?? .vaultRefusesThisPhone)
+            }
+            if refusal.known?.isRetryable == true { return .not(why: .vaultIsAway) }
+            let takesNoPhones = ["not_found", "phone_access_off", "unknown_method"].contains(refusal.code)
+            return .not(why: takesNoPhones ? .vaultTakesNoPhones : .vaultRefusesThisPhone)
+        case .notRegistered: return .not(why: .vaultIsAway)
+        }
+    }
+
+    /// The vault has said that it doesn't know this phone's key.
+    func registerAgain(on computer: String) async { await vaults.session(computer)?.registerAgain() }
 
     private func second(on computer: String, client: any ManagementClient, couldTakeATap: Bool) async -> Rules.SecondKey {
         guard let tapKeys = registry.tapKeys else { return .not }
@@ -69,14 +130,22 @@ final class ApprovalKeys {
 
     // MARK: Signatures
 
-    /// One signature with the first key. `computer` is the one of the request.
-    func sign(_ bytes: Data, reason: String, on computer: String) async -> (end: Rules.SignEnd, at: Int64) {
+    /// One signature with the key that the checking computer knows.
+    func sign(_ bytes: Data, reason: String, for about: Rules.SignsFor) async -> (end: Rules.SignEnd, at: Int64) {
         guard hasPasscode() else { return (.notPossible(why: .noScreenLock), now().steady) }
-        guard let registration = registry.registration(computerID: computer), let signer = registry.signer(for: registration) else {
-            return (.keyGone, now().steady)
+        guard let checker = checker(of: about) else { return (.keyGone, now().steady) }
+        let sign: @Sendable () async throws(SecretFault) -> Data
+        if about.vault != nil, about.namesThePairing {
+            guard let session = vaults.session(checker) else { return (.keyGone, now().steady) }
+            sign = { () async throws(SecretFault) in try await session.signApproval(bytes, reason: reason) }
+        } else {
+            guard let registration = registry.registration(computerID: checker), let signer = registry.signer(for: registration) else {
+                return (.keyGone, now().steady)
+            }
+            sign = { () async throws(SecretFault) in try await signer.sign(bytes, reason: reason) }
         }
         do {
-            let (signature, at) = try await Self.signed(bytes, by: signer, reason: reason, now: now)
+            let (signature, at) = try await Self.timed(sign, now: now)
             return (.signature(bytes: signature), at)
         } catch {
             let end: Rules.SignEnd = switch error {
@@ -90,9 +159,9 @@ final class ApprovalKeys {
     }
 
     /// Reads the clock where the signature arrives. On the way to the main thread the app can be stopped, and then an old one would look new.
-    private nonisolated static func signed(_ bytes: Data, by signer: any SecretApprovalSigner, reason: String,
-                                           now: @Sendable () -> Rules.Now) async throws(SecretFault) -> (Data, Int64) {
-        let signature = try await signer.sign(bytes, reason: reason)
+    private nonisolated static func timed(_ sign: @Sendable () async throws(SecretFault) -> Data,
+                                          now: @Sendable () -> Rules.Now) async throws(SecretFault) -> (Data, Int64) {
+        let signature = try await sign()
         return (signature, now().steady)
     }
 

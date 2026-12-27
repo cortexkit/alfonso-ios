@@ -59,7 +59,8 @@ struct LoginAttemptTests {
         }) { true }
         #expect(rig.sent.count == (failure == .refused ? 2 : 1))
         #expect(rig.login.step == .methods)
-        #expect(try rig.notice().sentence(accountRecovery: .gear).contains(method.name))
+        #expect(try rig.notice().sentence(accountRecovery: .gear).contains(
+            method != .passkey ? method.name : failure == .expired ? "Passkey sign-in expired" : "with your passkey"))
         #expect(rig.login.canChooseMethod)
         #expect(rig.store.snapshot.events.isEmpty)
     }
@@ -496,7 +497,7 @@ private final class AttemptFixture {
         let login = LoginModel(client: client, pendingStorage: store.storage, pushSealingKey: store.keys,
                                publicationExclusion: PushRoutePublicationExclusion(),
                                protectedDataAvailable: { [store] in !store.snapshot.locked },
-                               approvalTrust: { .firstEnrollment }, availability: availability)
+                               approvalTrust: { .proof(.testing(.current)) }, availability: availability)
         login.now = { [clock] in clock.now }
         login.sleep = { _ in throw CancellationError() }
         login.deviceName = device.name

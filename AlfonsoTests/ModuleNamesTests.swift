@@ -91,7 +91,8 @@ struct ModuleNameRenderTests {
         let store = ElicitationStore(clients: [ConfigConsentClient()])
         let record = try ElicitationRecord(wire: wire)
         store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-        try await ModuleNameRender.checkScreen("04-settings", label: { $0 == "Context and Memory Manager" }) {
+        // It's the heading over the changes, which is drawn in capitals.
+        try await ModuleNameRender.checkScreen("04-settings", label: { $0.caseInsensitiveCompare("Context and Memory Manager") == .orderedSame }) {
             ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"], clock: { now })
         }
     }
@@ -158,6 +159,9 @@ enum ModuleNameRender {
                               label matches: (String) -> Bool, also additionalLabels: Set<String> = []) throws {
         window.layoutIfNeeded()
         let visibleLabels = labels(in: window)
+        if !visibleLabels.contains(where: { $0.text.map(matches) == true }), let folder = try TestRenders.folder("light") {
+            try UIKitComparison.ReviewArtifacts(folder: folder).writeReferencePNG(try UIKitComparison.capture(window).png, named: name + "-missing")
+        }
         let primary = try #require(visibleLabels.first { $0.text.map(matches) == true }, "Missing label in \(name)")
         let required = try additionalLabels.map { text in
             try #require(visibleLabels.first { $0.text == text }, "Missing \(text) in \(name)")

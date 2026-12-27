@@ -623,7 +623,7 @@ final class PermissionsViewModel {
             return nil
         }
         guard !readInFull.isEmpty else { return nil }
-        return String(localized: .Permissions.permNoneStanding(modules: Self.phrase(readInFull, joinedBy: "or"), computer: presentedComputerName))
+        return String(localized: .Permissions.permNoneStanding(modules: readInFull.formatted(.list(type: .or).locale(SentenceValues().numbers)), computer: presentedComputerName))
     }
 
     /// A last line under the listed grants naming the modules they were read
@@ -639,13 +639,6 @@ final class PermissionsViewModel {
         }
         guard !answered.isEmpty else { return nil }
         return String(localized: .Permissions.permCheckedModules(computer: presentedComputerName, modules: answered.joined(separator: ", ")))
-    }
-
-    /// Names in a sentence: "a", "a or b", "a, b or c".
-    nonisolated static func phrase(_ names: [String], joinedBy word: String) -> String {
-        guard let last = names.last else { return "" }
-        guard names.count > 1 else { return last }
-        return names.dropLast().joined(separator: ", ") + " \(word) " + last
     }
 
     /// The section a grant belongs in.

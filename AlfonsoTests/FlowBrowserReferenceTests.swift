@@ -77,7 +77,7 @@ struct FlowBrowserReferenceTests {
             try await capture("template-page")
             try host.tap("Back")
             try await host.wait { host.top === host.page }
-            try host.tap("Flows")
+            try host.tap("Automations")
 
             let field = try #require(host.visibleViews.compactMap { $0 as? UITextField }.first { !$0.isHidden })
             field.text = "gate"

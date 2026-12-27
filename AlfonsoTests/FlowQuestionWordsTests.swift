@@ -35,14 +35,14 @@ struct FlowQuestionWordsTests {
     }
 
     /// For whom an automation works, whom it writes to and why the person is asked.
-    @Test(arguments: ["works-for-agent", "works-for-workspace", "works-for-everyone", "operator-recipient", "moved"])
+    @Test(arguments: ["works-for-agent", "works-for-workspace", "works-for-everyone", "operator-recipient", "moved", "removed"])
     func aNewAutomationSaysForWhomItWorks(_ name: String) async throws {
-        let asks = try #require(try Self.asks("basal-flow-install-cards-v1.14-pretag2/\(name).json")["params"] as? [String: Any])
+        let asks = try #require(try Self.asks("basal-flow-install-cards-v1.16-pretag/\(name).json")["params"] as? [String: Any])
         let record = try ElicitationRecord(wire: FiledRequest.card(asks, module: "basal", name: "Automations"))
         #expect(!record.inputsUnreadable && !record.optionsIncomplete)
         let (window, texts) = try await Self.drawn(record, height: 3_000, picture: name)
         defer { window.isHidden = true }
-        let facts = try #require(asks["facts"] as? [[String: String]]).filter { !["Code hash", "Flow", "Version"].contains($0["label"]) }
+        let facts = try #require(asks["facts"] as? [[String: String]]).filter { !["Code hash", "Automation", "Version"].contains($0["label"]) }
         #expect(facts.count >= 2)
         for text in facts.flatMap({ [$0["label"], $0["value"]] }) {
             let text = try #require(text)
@@ -50,6 +50,23 @@ struct FlowQuestionWordsTests {
         }
         let enabled = Self.enabled(in: window)
         #expect(enabled.contains { $0.hasPrefix("Approve") } && enabled.contains("Decline"))
+    }
+
+    /// A question that was asked before its computer was updated keeps the earlier label, and both can be answered.
+    @Test(arguments: ["Re-enable the automation", "Re-enable the flow"])
+    func anAutomationThatRanTooOftenCanBeStartedAgain(_ label: String) async throws {
+        var asks = try Self.asks("flow-decision-phone-v1.7-pretag/decision-reenable-request.json")
+        var options = try #require(asks["options"] as? [[String: Any]])
+        let index = try #require(options.firstIndex { $0["id"] as? String == "reenable" })
+        #expect(options[index]["label"] as? String == "Re-enable the automation")
+        options[index]["label"] = label
+        asks["options"] = options
+        let record = try ElicitationRecord(wire: FiledRequest.card(asks, module: "basal", name: "Automations"))
+        #expect(!record.inputsUnreadable && !record.optionsIncomplete)
+        let (window, _) = try await Self.drawn(record, height: 2_000, picture: label)
+        defer { window.isHidden = true }
+        let enabled = Self.enabled(in: window)
+        for option in options { #expect(enabled.contains { $0.hasPrefix(option["label"] as? String ?? "-") }, "\(option)") }
     }
 
     /// Whether a Fonso may start an automation again that the person has removed. It's a decision like the one about an automation that

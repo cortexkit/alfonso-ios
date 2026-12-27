@@ -113,7 +113,7 @@ struct HarnessMoveSealedTests {
         let stuck = try HarnessMoveSamples.record("status-stuck-step-refused", in: folder)
         #expect(stuck.state == "stuck")
         #expect(HarnessMoveWords.stoppedReason(stuck, name: "Lark")
-            == "It stopped while moving its memory. Magic Context refused that step.")
+            == "It stopped while moving its memory. Context and Memory Manager refused that step.")
     }
 
     @Test func theStartSaysThatTheNoticeWasShown() async throws {

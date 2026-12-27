@@ -31,11 +31,11 @@ struct ApprovalHandsTests {
         await client.script(.consentGet, Self.reply)
         await client.script(.consentGet, .refusal("elicitation_not_found"))
         let calls = calls(client, clock: clock)
-        guard case let .answered(body, age) = await calls.read(try Self.call("consent.get")) else { return #expect(Bool(false), "no card") }
+        guard case let .answered(body, age) = await calls.read(try Self.call("consent.get")) else { Issue.record("no card"); return }
         #expect(body == Self.served && age.asked == 700)
         #expect(try #require(clock.nowMillis()) >= 1_800_000_005_000)
-        guard case .refused("elicitation_not_found", _) = await calls.read(try Self.call("consent.get")) else { return #expect(Bool(false), "no refusal") }
-        guard case .failed = await calls.read(try Self.call("consent.get")) else { return #expect(Bool(false), "a lost read has a code") }
+        guard case .refused("elicitation_not_found", _) = await calls.read(try Self.call("consent.get")) else { Issue.record("no refusal"); return }
+        guard case .failed = await calls.read(try Self.call("consent.get")) else { Issue.record("a lost read has a code"); return }
     }
 
     @Test func anAnswerHasItsReplyOrItsRefusal() async throws {
@@ -83,7 +83,7 @@ struct ApprovalHandsTests {
 
     private static func about(vault: Bool = false) throws -> Rules.SignsFor {
         let vault = vault ? #"{"vault": "vault-1"}"# : "null"
-        return try JSONDecoder().decode(Rules.SignsFor.self, from: Data(#"{"computer": "\#(computer)", "vault": \#(vault), "cardChecksToo": false}"#.utf8))
+        return try JSONDecoder().decode(Rules.SignsFor.self, from: Data(#"{"computer": "\#(computer)", "vault": \#(vault), "cardChecksToo": false, "namesThePairing": false}"#.utf8))
     }
 
     /// The first thing that is said.
@@ -107,21 +107,21 @@ struct ApprovalHandsTests {
         #expect(try signer.key == phone.approvalSigner().publicKeyX963() && signer.pairing == facts.deviceFingerprint)
         #expect(signer.session?.pairingID == facts.pairingID && signer.session?.computer == Self.computer)
 
-        guard case let .signature(bytes) = await keys.sign(Data("a permission".utf8), reason: "Test", on: Self.computer).end else { return #expect(Bool(false)) }
+        guard case let .signature(bytes) = await keys.sign(Data("a permission".utf8), reason: "Test", for: try Self.about()).end else { return #expect(Bool(false)) }
         #expect(SecretSignature.isValid(bytes, for: Data("a permission".utf8), publicKey: signer.key))
         phone.approvalMaker.signingRefusal = .authenticationRefused
-        guard case .cancelled = await keys.sign(Data("a permission".utf8), reason: "Test", on: Self.computer).end else { return #expect(Bool(false)) }
+        guard case .cancelled = await keys.sign(Data("a permission".utf8), reason: "Test", for: try Self.about()).end else { return #expect(Bool(false)) }
     }
 
     @Test func aPhoneThatMayNotSignSaysWhy() async throws {
         let phone = try TapPhone(), client = ConfigConsentClient()
-        guard case .not(.preparing) = try await signing(keys(phone, client)).here else { return #expect(Bool(false), "no session yet") }
+        guard case .not(.preparing) = try await signing(keys(phone, client)).here else { Issue.record("no session yet"); return }
         guard case .not(.noScreenLock) = try await signing(keys(phone, client, hasPasscode: false)).here else { return #expect(Bool(false)) }
         await client.setOffersConsentKeys(false)
         await phone.follow(client)
-        guard case .not(.notAccepted) = try await signing(keys(phone, client)).here else { return #expect(Bool(false), "the computer takes no key") }
+        guard case .not(.notAccepted) = try await signing(keys(phone, client)).here else { Issue.record("the computer takes no key"); return }
         let elsewhere = try await signing(keys(phone, client), about: Self.about(vault: true))
-        guard case .not(.notAccepted) = elsewhere.here else { return #expect(Bool(false), "a vault's request has its own page") }
+        guard case .not(.vaultIsElsewhere) = elsewhere.here else { Issue.record("no computer of this phone has the vault"); return }
     }
 
     /// One finger for both: the first key introduces the second one, which then signs without asking.
@@ -130,14 +130,14 @@ struct ApprovalHandsTests {
         await client.script(.consentKeyStatus, try ConfigConsentKeyTests.reply("status_registered"))
         await phone.follow(client)
         let keys = keys(phone, client)
-        guard case .not = try await signing(keys).second else { return #expect(Bool(false), "nothing needs a second key") }
+        guard case .not = try await signing(keys).second else { Issue.record("nothing needs a second key"); return }
         #expect(phone.tapMaker.keysMade == 0)
         guard case let .new(key) = try await signing(keys, couldTakeATap: true).second else { return #expect(Bool(false)) }
         #expect(phone.storedItem == nil, "a key that nobody has introduced isn't kept")
         guard case .notPossible = await keys.signByTap(Data("a tap".utf8), with: key) else { return #expect(Bool(false)) }
 
         let statement = Data(TapKeySamples.statement.utf8)
-        guard case let .signature(signature) = await keys.sign(statement, reason: "Test", on: Self.computer).end else { return #expect(Bool(false)) }
+        guard case let .signature(signature) = await keys.sign(statement, reason: "Test", for: try Self.about()).end else { return #expect(Bool(false)) }
         #expect(await keys.introduce(key, statement: statement, signature: Data(signature.dropLast()), to: Self.computer) == false)
         #expect(phone.storedItem == nil)
         await client.script(.tapKeyStatus, try TapKeySamples.reply("none"))

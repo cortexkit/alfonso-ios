@@ -210,7 +210,7 @@ struct AppleSignInComparisonTests {
             rig.model.runConfirmed(anchor: rig.window) { .foregroundActive }
             let first = try tapComparison(on: page)
             #expect(first.title == "Check Apple sign-in?")
-            #expect(first.message == "CortexKit will count a sign-in. It may update your email or create an account if it doesn’t recognize your Apple account. This phone will stay signed in as it is.")
+            #expect(first.message == "CortexKit will count a sign-in. If it doesn’t recognize your Apple account, it may create an account. It may also update your email. This phone will stay signed in as it is.")
             #expect(first.actions.map(\.title) == ["Cancel", "Run check"])
             #expect(first.actions.map(\.style) == [.cancel, .default])
             #expect(first.preferredAction === first.actions.first)

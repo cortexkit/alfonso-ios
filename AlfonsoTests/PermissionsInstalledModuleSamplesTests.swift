@@ -114,7 +114,7 @@ struct PermissionsInstalledModuleSamplesTests {
                 }
             }
             #expect(model.revokeConfirmationMessage(for: allowed)
-                == "Revoke on Studio. key-guard, a module you installed, will have to ask again. From now on, your Fonsos see your messages and results without it.")
+                == "This revokes it on Studio. key-guard, a module you installed, will have to ask again. From now on, your Fonsos see your messages and results without it.")
             #expect(!model.revokeConfirmationMessage(for: refused).contains("From now on"))
         }
     }

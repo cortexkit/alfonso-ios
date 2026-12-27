@@ -45,11 +45,11 @@ public enum CauseWords {
         public let group: String
         /// Whether the words are for this very code. If not, they're the general ones of its group, and the code belongs beside them.
         public let isKnown: Bool
-        public let says: Sentence
+        public let says: SharedSentence
         /// The same for a small place.
-        public let short: Sentence?
+        public let short: SharedSentence?
         /// What the person can do.
-        public let help: Sentence?
+        public let help: SharedSentence?
         /// What somebody types to do that, below ``help``. It's the same in every language.
         public let command: Command?
         /// A web page that helps, below the sentence. Its address is the shared words' own for this code and never came with the cause.
@@ -66,20 +66,20 @@ public enum CauseWords {
         /// Whether the same request can go out again without any harm.
         public let canTryAgain: Bool
         /// That it may have happened all the same.
-        public let doubt: Sentence?
+        public let doubt: SharedSentence?
         /// Everything about it for whoever repairs it, in English, to be copied. It isn't for the page.
         public let details: String
     }
 
     public struct Command: Decodable, Equatable, Sendable {
         /// On which computer it's typed. It stands above it.
-        public let title: Sentence
+        public let title: SharedSentence
         public let text: String
     }
 
     public struct Link: Decodable, Equatable, Sendable {
         /// What stands on its button.
-        public let title: Sentence
+        public let title: SharedSentence
         /// The address, which the person's browser opens.
         public let text: String
     }
@@ -124,39 +124,6 @@ public enum CauseWords {
         case repairRoom = "repair_room"
         /// The page with the person's automations, where a restore has left some of them paused.
         case openAutomations = "open_automations"
-    }
-
-    /// A sentence in the pieces that an app draws one behind the other, with nothing added between.
-    public struct Sentence: Decodable, Equatable, Sendable {
-        /// It isn't always the one that was asked for, so VoiceOver's voice and the form of numbers and times go by this.
-        public let language: String
-        public let pieces: [Piece]
-    }
-
-    public enum Piece: Decodable, Equatable, Sendable {
-        /// The app's own words, with their spaces and marks.
-        case words(text: String)
-        /// `id` is as it came, to look something up, and never shown.
-        case name(text: String, of: Whose, id: String?)
-        /// Words from outside. The marks around them stand in the words beside them.
-        case quote(text: String, from: String?)
-        case count(count: UInt64)
-        case size(bytes: UInt64)
-        /// Billionths of the unit of a currency such as `USD`.
-        case money(nanos: UInt64, currency: String)
-        /// Milliseconds since 1970.
-        case time(at: Int64, form: TimeForm)
-        case duration(milliseconds: Int64)
-    }
-
-    public enum Whose: String, Decodable, Sendable { case fonso, computer, project, provider, program, module, model, other }
-
-    public enum TimeForm: String, Decodable, Sendable {
-        /// The time of day, with the day if it isn't today.
-        case moment
-        case day
-        /// How long it is from now until then. The app counts it down.
-        case left
     }
 
     private struct Told: Decodable { let told: [Line] }

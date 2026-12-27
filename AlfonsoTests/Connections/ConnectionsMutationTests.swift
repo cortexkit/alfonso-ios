@@ -30,7 +30,7 @@ struct ConnectionsMutationTests {
             #expect(model.chooseAction("send_message", in: draft) == .invalid)
             #expect(model.chooseAction("*", in: draft) == .selected)
             let expected = effect == .allow ? "Any Fonso may use every action on Mail except sending email."
-                : "No Fonso may use every action on Mail."
+                : "No Fonso may use any action on Mail."
             #expect(model.rulePreview(for: draft) == expected)
         }
         #expect(await client.dispatchAttempts == 0)
@@ -53,7 +53,7 @@ struct ConnectionsMutationTests {
         model.chooseRuleEffect(.allow, in: draft)
         #expect(model.rulePreview(for: draft) == "Any Fonso may use every action on Mail except sending email.")
         model.chooseRuleEffect(.deny, in: draft)
-        #expect(model.rulePreview(for: draft) == "No Fonso may use every action on Mail.")
+        #expect(model.rulePreview(for: draft) == "No Fonso may use any action on Mail.")
         #expect(await client.writes.isEmpty)
     }
 
@@ -231,7 +231,7 @@ struct ConnectionsMutationTests {
         #expect(model.ruleDecision(in: draft) == nil)
         #expect(await client.writes.isEmpty)
         model.updateRuleInput("", in: draft)
-        #expect(model.rulePreview(for: draft) == "No Fonso may use every action on Mail.")
+        #expect(model.rulePreview(for: draft) == "No Fonso may use any action on Mail.")
         #expect(await client.writes.isEmpty)
         await client.respond(.rulesAdd, .body(fixture.data(["outcome": "added", "rule_id": "rule"])))
         #expect(model.submit(try #require(model.ruleDecision(in: draft))))
@@ -269,7 +269,7 @@ struct ConnectionsMutationTests {
         #expect(await client.writes.isEmpty)
         #expect(model.chooseAction("send", in: draft) == .selected)
         #expect(model.draft?.kind == nil)
-        #expect(model.rulePreview(for: draft) == "No Fonso may use “Send mail” every time.")
+        #expect(model.rulePreview(for: draft) == "No Fonso may ever use “Send mail”.")
         guard let decision = model.ruleDecision(in: draft) else {
             Issue.record("Reselecting the action should enable a whole-action rule after deliberate clearing")
             model.close()

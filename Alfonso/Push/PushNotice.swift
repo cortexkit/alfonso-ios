@@ -25,8 +25,8 @@ struct PushNotice: Decodable, Equatable {
     let machineId: String?
     let sender: Sender
     let severity: String
-    let title: String
-    let body: String?
+    var title: String
+    var body: String?
 
     var notificationTitle: String? {
         PushPayloadReader.displayText(title, limit: Int.max)

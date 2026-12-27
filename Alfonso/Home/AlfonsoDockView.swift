@@ -18,6 +18,12 @@ struct DockItem: Equatable {
 
     var needsAttention: Bool { waitingCount > 0 }
     var spokenName: String { chatStartLine.map { "\(displayName), \($0)" } ?? displayName }
+    /// What VoiceOver reads for this agent, on the strip and in the list: the name, and what waits on the reader.
+    var spokenWaiting: String {
+        !needsAttention ? spokenName
+            : isBlocking ? String(localized: .Home.dockWaitingBlocking(name: spokenName, count: waitingCount))
+            : String(localized: .Home.dockWaiting(name: spokenName, count: waitingCount))
+    }
 }
 
 @MainActor
@@ -36,6 +42,8 @@ protocol AlfonsoDockViewDelegate: AnyObject {
     func dockWillBeginDragging(_ dock: AlfonsoDockView)
     /// Double-tap anywhere on the strip: jump home to the main Alfonso.
     func dockDidRequestMainAlfonso(_ dock: AlfonsoDockView)
+    /// The strip was pulled up far enough to let go of the glass: every agent goes to its row in the list.
+    func dockDidPullOpen(_ dock: AlfonsoDockView)
 }
 
 /// The fleet strip at the bottom of the home surface.
@@ -74,6 +82,10 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
     private let glass = UIVisualEffectView(effect: UIGlassContainerEffect())
     private let glassBand = UIVisualEffectView(effect: UIGlassEffect())
     private let glassLens = UIVisualEffectView(effect: UIGlassEffect())
+    /// The band while a pull bends it. Glass takes only rounded rectangles for a shape, so the bent band is a row of short capsules,
+    /// each turned along the curve. Drawn as one surface, they have the outline of one bent capsule. They stand in for the band only
+    /// while it's bent.
+    private let glassLinks = (0..<14).map { _ in UIVisualEffectView(effect: UIGlassEffect()) }
     /// Clips the avatars to the glass's outline, so creatures cannot spill
     /// past the band's ends onto the display corners, and fades them out over
     /// the band's last stretch at each end (`edgeFadeStops`), finishing before
@@ -85,10 +97,11 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        for piece in [glassBand, glassLens] {
+        for piece in [glassBand] + glassLinks + [glassLens] {
             piece.cornerConfiguration = .capsule()
             glass.contentView.addSubview(piece)
         }
+        for link in glassLinks { link.isHidden = true }
         addSubview(glass)
         // A little see-through, so the page shows faintly behind the strip.
         // Regular glass over a light page lets almost none of it through, and
@@ -115,6 +128,12 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
         let doubleTap = UITapGestureRecognizer(target: self, action: #selector(didDoubleTap))
         doubleTap.numberOfTapsRequired = 2
         addGestureRecognizer(doubleTap)
+
+        pull.addTarget(self, action: #selector(pulled(_:)))
+        pull.delegate = self
+        addGestureRecognizer(pull)
+        // Whether a drag goes up is known as soon as it moves, so the strip waits for nothing it would feel.
+        scrollView.panGestureRecognizer.require(toFail: pull)
     }
 
     required init?(coder: NSCoder) { fatalError("not used") }
@@ -130,7 +149,7 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
     /// survives the update. The caller re-arranges at quiet moments only; this
     /// view never reorders on its own.
     func setItems(_ newItems: [DockItem], focusedID: String?) {
-        if scrollView.isTracking || scrollView.isDragging || scrollView.isDecelerating {
+        if scrollView.isTracking || scrollView.isDragging || scrollView.isDecelerating || lift > 0 {
             pendingItems = (newItems, focusedID)
             return
         }
@@ -163,6 +182,10 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
         itemViews = newItems.enumerated().map { index, item in
             let view = DockItemView(item: item)
             view.tapHandler = { [weak self] in self?.focus(index: index, animated: true, notify: true) }
+            view.listHandler = { [weak self] in
+                guard let self else { return }
+                self.delegate?.dockDidPullOpen(self)
+            }
             scrollView.addSubview(view)
             return view
         }
@@ -200,13 +223,9 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        glass.frame = bounds
-        glassBand.frame = Self.bandFrame(in: bounds)
-        glassLens.frame = Self.lensFrame(in: bounds)
+        layoutGlass()
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        contentOutline.frame = CGRect(origin: .zero, size: bounds.size)
-        contentOutline.path = Self.stripOutline(in: bounds).cgPath
         if bounds.width > 0 {
             contentMask.locations = Self.edgeFadeStops(in: bounds)
                 .map { NSNumber(value: Double($0 / bounds.width)) }
@@ -274,7 +293,7 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
         // The scroll view's layer coordinates ride its content offset;
         // re-anchoring the mask to the visible bounds keeps the clip
         // stationary on screen while the creatures move beneath it.
-        contentMask.frame = scrollView.bounds
+        contentMask.frame = CGRect(x: scrollView.bounds.minX, y: -headroom, width: bounds.width, height: bounds.height + headroom)
         CATransaction.commit()
         for (index, view) in itemViews.enumerated() {
             let slotCenter = CGFloat(index) * Self.itemWidth + Self.itemWidth / 2
@@ -284,13 +303,146 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
                 atDistance: distance, itemWidth: Self.itemWidth)
             view.bounds = CGRect(
                 x: 0, y: 0, width: Self.itemWidth, height: bounds.height)
-            view.center = CGPoint(x: displaced, y: bounds.height / 2)
+            view.center = CGPoint(x: displaced, y: bounds.height / 2
+                - Self.rise(lift: lift, at: displaced - scrollView.contentOffset.x, finger: liftX))
             view.transform = CGAffineTransform(scaleX: scale, y: scale)
             view.placeBadge(
                 offset: Self.badgeOffset(scale: scale, badgeSize: view.badgeSize),
                 itemScale: scale)
         }
     }
+
+    // MARK: pulling up
+
+    /// Pulls the strip up. It begins only for a drag that goes more up than sideways.
+    let pull = UIPanGestureRecognizer()
+    /// Where the finger of the pull touched the strip.
+    private var pullStart = CGPoint.zero
+    /// How far the glass is drawn up at the finger, and where along the strip the finger is.
+    private(set) var lift: CGFloat = 0
+    private var liftX: CGFloat = 0
+    /// Room above the strip for what a pull draws up. There is none at rest, where the glass and the mask end with the strip.
+    private var headroom: CGFloat = 0
+    private static let pullHeadroom: CGFloat = 90
+
+    /// How far a finger goes up until the glass lets go.
+    static let pullToOpen: CGFloat = 84
+    /// The release speed, in points a second, that counts as a flick up, once the finger went `flickToOpen`.
+    private static let flickUpVelocity: CGFloat = 700
+    private static let flickToOpen: CGFloat = 28
+
+    /// The glass follows the finger less and less, as something elastic does.
+    static func lift(forPull pull: CGFloat) -> CGFloat {
+        guard pull > 0 else { return 0 }
+        let reach: CGFloat = 104
+        return reach * (1 - 1 / (pull * 0.6 / reach + 1))
+    }
+
+    /// How far the strip is up at `x`: most under the finger, and a little everywhere, because the whole band gives.
+    static func rise(lift: CGFloat, at x: CGFloat, finger: CGFloat) -> CGFloat {
+        let distance = (x - finger) / 88
+        return lift * (0.16 + 0.84 * exp(-distance * distance))
+    }
+
+    private func setLift(_ lift: CGFloat, at x: CGFloat) {
+        self.lift = lift
+        liftX = x
+        layoutGlass()
+        applyLens()
+    }
+
+    private func layoutGlass() {
+        glass.frame = CGRect(x: 0, y: -headroom, width: bounds.width, height: bounds.height + headroom)
+        let band = Self.bandFrame(in: bounds).offsetBy(dx: 0, dy: headroom)
+        let lens = Self.lensFrame(in: bounds)
+            .offsetBy(dx: 0, dy: headroom - Self.rise(lift: lift, at: bounds.midX, finger: liftX))
+        glassBand.frame = band
+        glassLens.frame = lens
+        if headroom > 0 {
+            let radius = band.height / 2, length = (band.width - band.height) / CGFloat(glassLinks.count)
+            func joint(_ index: Int) -> CGPoint {
+                let x = band.minX + radius + CGFloat(index) * length
+                return CGPoint(x: x, y: band.midY - Self.rise(lift: lift, at: x, finger: liftX))
+            }
+            for (index, link) in glassLinks.enumerated() {
+                let from = joint(index), to = joint(index + 1)
+                link.bounds = CGRect(x: 0, y: 0, width: hypot(to.x - from.x, to.y - from.y) + band.height, height: band.height)
+                link.center = CGPoint(x: (from.x + to.x) / 2, y: (from.y + to.y) / 2)
+                link.transform = CGAffineTransform(rotationAngle: atan2(to.y - from.y, to.x - from.x))
+            }
+        }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        contentOutline.frame = CGRect(x: 0, y: 0, width: bounds.width, height: bounds.height + headroom)
+        // While the glass bends, the avatars are cut only at the band's ends and below it.
+        contentOutline.path = (headroom == 0 ? Self.stripOutline(in: bounds) : UIBezierPath(
+            roundedRect: CGRect(x: band.minX, y: 0, width: band.width, height: Self.lensFrame(in: bounds).maxY + headroom),
+            cornerRadius: band.height / 2)).cgPath
+        CATransaction.commit()
+    }
+
+    /// A pull has the glass bend under the finger, and lets go of it once it goes far or fast enough.
+    @objc func pulled(_ pan: UIPanGestureRecognizer) {
+        let up = -pan.translation(in: self).y
+        // The recognizer counts from where it began. A quick flick has gone most of its way by then, so its way counts from the touch.
+        let way = pullStart.y - pan.location(in: self).y
+        switch pan.state {
+        case .began, .changed:
+            if pan.state == .began {
+                headroom = Self.pullHeadroom
+                showBent(true)
+                delegate?.dockWillBeginDragging(self)
+            }
+            setLift(Self.lift(forPull: up), at: pan.location(in: self).x)
+            if way >= Self.pullToOpen { letGo() }
+        case .ended:
+            if way >= Self.flickToOpen, -pan.velocity(in: self).y >= Self.flickUpVelocity { letGo() } else { springBack() }
+        default:
+            springBack()
+        }
+    }
+
+    private func showBent(_ bent: Bool) {
+        glassBand.isHidden = bent
+        for link in glassLinks { link.isHidden = !bent }
+    }
+
+    private func letGo() {
+        Haptics.play(.rigid)
+        delegate?.dockDidPullOpen(self)
+        // Ends this drag. The strip goes back to rest behind the avatars that have left it.
+        pull.isEnabled = false
+        pull.isEnabled = true
+    }
+
+    private func springBack() {
+        guard headroom > 0 else { return }
+        UIView.animate(springDuration: 0.5, bounce: 0.45, options: [.allowUserInteraction, .beginFromCurrentState]) {
+            self.setLift(0, at: self.liftX)
+        } completion: { _ in
+            guard self.lift == 0, self.pull.state != .began, self.pull.state != .changed else { return }
+            self.headroom = 0
+            self.showBent(false)
+            self.layoutGlass()
+            self.applyLens()
+            self.flushPendingItems()
+            self.delegate?.dockDidSettle(self)
+        }
+    }
+
+    // MARK: handing the avatars to the list
+
+    /// Where every agent's face is now, in the coordinate space of `target`, also of those past the strip's ends.
+    func faceFrames(in target: UIView) -> [String: CGRect] {
+        Dictionary(zip(items, itemViews).map { ($0.agentID, $1.convert($1.faceFrame, to: target)) }, uniquingKeysWith: { first, _ in first })
+    }
+
+    /// Where the lens is, in the coordinate space of `target`.
+    func lensFrame(in target: UIView) -> CGRect { convert(Self.lensFrame(in: bounds), to: target) }
+
+    /// The avatars and the glass come and go separately: the avatars are somewhere else while the glass is still fading.
+    func setAvatarsShown(_ shown: Bool) { scrollView.alpha = shown ? 1 : 0 }
+    func setGlassShown(_ shown: Bool) { glass.alpha = shown ? Self.stripOpacity : 0 }
 
     // MARK: focus and snapping
 
@@ -482,6 +634,8 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
 /// blocks the agent.
 private final class DockItemView: UIView {
     var tapHandler: (() -> Void)?
+    /// Opens the list of all agents, for somebody who can't pull the strip up.
+    var listHandler: (() -> Void)?
 
     private let face: CreatureImageView
     private let badge = UILabel()
@@ -514,6 +668,10 @@ private final class DockItemView: UIView {
         addSubview(badge)
 
         isAccessibilityElement = true
+        accessibilityCustomActions = [UIAccessibilityCustomAction(name: String(localized: .Home.fonsoListShow)) { [weak self] _ in
+            self?.listHandler?()
+            return true
+        }]
         applyBadge(item)
 
         let tap = UITapGestureRecognizer(target: self, action: #selector(didTap))
@@ -538,9 +696,7 @@ private final class DockItemView: UIView {
             ? AgentPagePalette.UIColors.brick : AgentPagePalette.UIColors.amber
         badge.isHidden = !item.needsAttention
         accessibilityValue = item.quietMark?.name
-        accessibilityLabel = !item.needsAttention ? item.spokenName
-            : item.isBlocking ? String(localized: .Home.dockWaitingBlocking(name: item.spokenName, count: item.waitingCount))
-            : String(localized: .Home.dockWaiting(name: item.spokenName, count: item.waitingCount))
+        accessibilityLabel = item.spokenWaiting
     }
 
     required init?(coder: NSCoder) { fatalError("not used") }
@@ -575,6 +731,19 @@ private final class DockItemView: UIView {
     }
 
     @objc private func didTap() { tapHandler?() }
+}
+
+extension AlfonsoDockView: UIGestureRecognizerDelegate {
+    func gestureRecognizer(_ gesture: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        if gesture === pull { pullStart = touch.location(in: self) }
+        return true
+    }
+
+    override func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
+        guard gesture === pull else { return super.gestureRecognizerShouldBegin(gesture) }
+        let velocity = pull.velocity(in: self)
+        return !items.isEmpty && velocity.y < 0 && -velocity.y > abs(velocity.x)
+    }
 }
 
 private extension Int {

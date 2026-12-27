@@ -559,7 +559,7 @@ enum HeadModelSamples {
         #expect(summary.total == SessionDiagnosticsPresentation.tokens(597_917))
         #expect(summary.trailing == "of \(SessionDiagnosticsPresentation.tokens(872_000)) usable tokens")
         #expect(summary.percent == SessionDiagnosticsPresentation.percent(597_917.0 / 872_000.0))
-        #expect(summary.notes.contains("≈ marks Magic Context's estimates"))
+        #expect(summary.notes.contains("≈ marks Context and Memory Manager's estimates"))
         #expect(summary.notes.contains("As of \(SessionDiagnosticsPresentation.time(ms: 1_794_677_676_708))"))
         #expect(summary.segments.filter { $0.tokens > 0 }.count == 11, "ten counted parts and the unattributed share")
 

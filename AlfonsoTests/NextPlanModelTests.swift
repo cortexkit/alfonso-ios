@@ -249,7 +249,7 @@ final class NextPlanFakeClient: ManagementClient, @unchecked Sendable {
         try #require(client.flushes.count == 1)
         let waiting = try Self.shown(model)
         #expect(waiting.pending && waiting.generation == 2 && waiting.appliedGeneration == 0)
-        #expect(model.content().intro == "Applies with ALF’s next message.")
+        #expect(model.content().intro == "Applies with the next message to ALF.")
         #expect(model.content().actions.isEmpty)
         #expect(model.rowValue == nil, "the sheet read can arrive before the fleet notice")
         await model.apply(.now, seen: first)
@@ -488,7 +488,7 @@ final class NextPlanFakeClient: ManagementClient, @unchecked Sendable {
         model.sheetClosed()
         model.sheetOpened()
         #expect(await NextPlanModelTests.eventually { model.write == .idle })
-        #expect(model.content().intro == "Applies with ALF’s next message.")
+        #expect(model.content().intro == "Applies with the next message to ALF.")
         #expect(client.flushes.count == 1, "never sent again")
     }
 
@@ -503,7 +503,7 @@ final class NextPlanFakeClient: ManagementClient, @unchecked Sendable {
         client.settled = .failure(FedSettledOutcomeError.unknownEffect)
         await model.apply(.now, seen: try Self.shown(model))
         #expect(model.write == .idle)
-        #expect(model.content().intro == "Applies with ALF’s next message.")
+        #expect(model.content().intro == "Applies with the next message to ALF.")
         #expect(client.flushes.count == 1)
     }
 
@@ -916,7 +916,7 @@ final class NextPlanFakeClient: ManagementClient, @unchecked Sendable {
         #expect(fallback.intro == "This runner can’t wait for a context reduction. ALF will use the new plan with the next message.")
         #expect(fallback.actions.isEmpty)
         let now = NextPlanPresentation.content(Self.input(try Self.changes("pending-next-view", ["apply_mode": "now"])))
-        #expect(now.intro == "Applies with ALF’s next message.")
+        #expect(now.intro == "Applies with the next message to ALF.")
         #expect(now.actions.isEmpty && now.timing.isEmpty)
     }
 

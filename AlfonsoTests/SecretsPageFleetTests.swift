@@ -286,11 +286,11 @@ struct SecretsPageFleetTests {
 
     @Test func stateLinesUseTheDesignsWords() {
         #expect(SecretFleetPresentation.ownStateLine(.held)?.0 == "Not active yet")
-        #expect(SecretFleetPresentation.ownStateLine(.removed)?.0 == "Removing…")
+        #expect(SecretFleetPresentation.ownStateLine(.removed)?.0 == "Revoking…")
         #expect(SecretFleetPresentation.ownStateLine(.live) == nil)
         #expect(SecretFleetPresentation.copyStateLine(.live, computer: "Studio")?.0 == "Allowed on Studio")
         #expect(SecretFleetPresentation.copyStateLine(.held, computer: "Studio")?.0 == "Not active yet on Studio")
-        #expect(SecretFleetPresentation.copyStateLine(.removed, computer: "Studio")?.0 == "Removed on Studio")
+        #expect(SecretFleetPresentation.copyStateLine(.removed, computer: "Studio")?.0 == "Revoked on Studio")
         #expect(SecretFleetPresentation.copyStateLine(.unconfirmed, computer: "Studio")?.0 == "Not confirmed by Studio")
         #expect(SecretFleetPresentation.copyStateLine(.held, computer: nil)?.0
             == "Not active yet on a computer that isn't paired here")
@@ -406,7 +406,7 @@ struct SecretsPageFleetTests {
             page.view.layoutIfNeeded()
             return Self.labels(in: page.view).contains { $0.text == line }
         }
-        let still = "Removing… It still counts on a computer that isn't paired here until that computer has heard of it."
+        let still = "Revoking… It still counts on a computer that isn't paired here until the change is confirmed there."
         await model.reload()
         #expect(shows("Allowed on a computer that isn't paired here") && shows("Revoke") && !shows(still))
 
@@ -418,7 +418,7 @@ struct SecretsPageFleetTests {
 
         await fixture.vault.always(.secretList, .body(try Samples.text(try Samples.result("copy_removed"))))
         await model.reload()
-        #expect(shows("Removed on a computer that isn't paired here") && !shows("Revoke") && !shows(still))
+        #expect(shows("Revoked on a computer that isn't paired here") && !shows("Revoke") && !shows(still))
         #expect(model.revokedElsewhere.isEmpty)
     }
 
@@ -434,7 +434,7 @@ struct SecretsPageFleetTests {
         await model.reload()
         page.view.layoutIfNeeded()
         let texts = Self.labels(in: page.view).compactMap(\.text)
-        #expect(texts.contains("Removing… It still counts on a computer that isn't paired here until that computer has heard of it."))
+        #expect(texts.contains("Revoking… It still counts on a computer that isn't paired here until the change is confirmed there."))
         #expect(!texts.contains("Revoke") && model.revokedElsewhere.isEmpty)
     }
 
@@ -513,6 +513,6 @@ struct SecretsPageFleetTests {
         let row = try Self.copyRow(category, width: 370, state: .removed, directory: SecretUseSamples.directory())
         #expect(!row.subviews.contains { $0 is SecretActionButton })
         #expect(try Self.words(row).frame.width == 370 - 32 - 42)
-        #expect(Self.lines(try Self.words(row)).last == "Removed on Studio")
+        #expect(Self.lines(try Self.words(row)).last == "Revoked on Studio")
     }
 }

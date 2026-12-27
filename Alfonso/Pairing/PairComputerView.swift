@@ -116,8 +116,8 @@ final class PairComputerController: PairingPaperPage {
         readDeletion()
     }
 
-    /// A phone without a computer reaches neither the bell nor Settings, so
-    /// this page is where it says that the account is waiting to be deleted.
+    /// A phone without a computer has no bell, so this page is where it says
+    /// that the account is waiting to be deleted.
     private func readDeletion() {
         #if DEBUG
         guard !list.isFixture else { return }
@@ -164,8 +164,7 @@ final class PairComputerController: PairingPaperPage {
 
     override func readingGroup(for element: UIView) -> Int {
         guard let label = firstPairingLabel(in: element) else { return 0 }
-        if label.hasPrefix("On the computer you're adding, run ") || [String(localized: .Pairing.accountConfirm), String(localized: .Pairing.onYourAccount)].contains(label) { return 1 }
-        return 0
+        return [String(localized: .Pairing.accountConfirm), String(localized: .Pairing.onYourAccount)].contains(label) ? 1 : 0
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {

@@ -25,7 +25,7 @@ enum QuotaGlanceStrip {
             if let unmetered = QuotasPresentation.unmeteredHeadline(group) { return "\(name), \(unmetered.lowercased())" }
             return String(localized: .Quotas.quotaTileCredit(provider: name))
         }
-        return String(localized: .Quotas.quotaTileLeft(provider: name, percent: Int((headline.leftFraction * 100).rounded()), limit: headline.name))
+        return String(localized: .Quotas.quotaTileLeft(provider: name, percent: Int((headline.leftFraction * 100).rounded()), limit: headline.leftName))
     }
 
     private static func tile(_ group: QuotasPresentation.ProviderGroup) -> MenuBox {
@@ -35,7 +35,7 @@ enum QuotaGlanceStrip {
         // the page shows when no quota readings are shared stands in for one.
         let emptySymbol = unmetered == nil ? "creditcard" : "gauge.with.dots.needle.33percent"
         let amount = headline.map {
-            MenuBox.text("\(Int(($0.leftFraction * 100).rounded()))%",
+            MenuBox.text(SentenceValues().percent($0.leftFraction * 100),
                          PaperText.font(15, weight: .semibold, design: .rounded, monoDigits: true),
                          $0.tone == .plenty ? PaperPalette.ink : $0.tone.text, width: 54, lines: 1)
         } ?? .icon(emptySymbol, size: 15, weight: .medium, color: PaperPalette.inkSoft)
@@ -48,7 +48,7 @@ enum QuotaGlanceStrip {
             return view
         }
         let name = fittedText(QuotasPresentation.providerName(group.provider), size: 13, weight: .semibold, color: PaperPalette.ink)
-        let detail = fittedText(headline.map { String(localized: .Quotas.quotaLeft(limit: $0.name)) } ?? unmetered ?? String(localized: .Quotas.quotaCredit), size: 11, weight: .medium, color: PaperPalette.inkFaint)
+        let detail = fittedText(headline.map { $0.leftName } ?? unmetered ?? String(localized: .Quotas.quotaCredit), size: 11, weight: .medium, color: PaperPalette.inkFaint)
         return MenuBox.column([ring, .column([name, detail], gap: 2, centered: true, width: 108)],
             gap: 10, centered: true, width: 108).inset(top: 14, bottom: 14).card(.warm(radius: 18))
     }
@@ -277,7 +277,7 @@ enum QuotaWindowRow {
     static func row(_ window: QuotaWindow, now: Date, width: CGFloat) -> QuotaRow {
         let tone = QuotasPresentation.tone(usedPercent: window.usedPercent)
         let name = QuotasPresentation.windowName(window)
-        let amount = tone == .usedUp ? String(localized: .Quotas.quotaUsedUp) : SentenceValues().number(window.usedPercent, decimals: 0...1) + "%"
+        let amount = tone == .usedUp ? String(localized: .Quotas.quotaUsedUp) : String(localized: .Quotas.quotaUsed(percent: SentenceValues().percent(window.usedPercent, decimals: 0...1)))
         let amountFont = PaperText.font(13, weight: .semibold, design: .rounded, monoDigits: true)
         let value = MenuBox.text(amount, amountFont, tone == .plenty ? PaperPalette.ink : tone.text, width: width, lines: 1)
         let figures: MenuBox

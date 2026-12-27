@@ -40,7 +40,7 @@ enum AskPageBundleSamples {
         ("refused-index-out-of-range", "artifact_not_on_ask", "This attachment isn't part of this question."),
         ("refused-invalid-request", "invalid_request", "The computer didn't understand the phone's request for this page."),
         ("refused-non-operator", "operator_carrier_required", "The computer only prepares pages for the phone paired with it."),
-        ("refused-session-unknown", "session_unknown", "The computer doesn't know this Fonso's session anymore."),
+        ("refused-session-unknown", "session_unknown", "The computer doesn't know this Fonso's chat anymore."),
     ]
 }
 

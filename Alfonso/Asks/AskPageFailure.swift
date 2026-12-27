@@ -106,8 +106,9 @@ enum AskPageFailure {
             case .notEnqueued: return String(localized: .Asks.notDoneQuestionUnreachable)
             case .unknown: return String(localized: .Asks.settlingQuestion)
             }
-        case .parking:
-            return error.managementCode == "ask_not_open" ? askClosed : String(localized: .Asks.notDonePark)
+        case let .parking(change):
+            if error.managementCode == "ask_not_open" { return askClosed }
+            return if case .unpark = change { String(localized: .Asks.notDoneUnpark) } else { String(localized: .Asks.notDonePark) }
         }
     }
 }

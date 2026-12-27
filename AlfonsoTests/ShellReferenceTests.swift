@@ -88,6 +88,7 @@ struct ShellReferenceTests {
         // Give the home board's first layout and fixture read a chance to settle.
         try await Task.sleep(for: .milliseconds(250))
         native.open(page)
+        let checkLabel = page == .ask ? models.ask.question : page.checkLabel
         if page == .room {
             try await wait("room transcript") { models.rooms.events.count == 3 }
         }
@@ -102,13 +103,18 @@ struct ShellReferenceTests {
                     && labels.contains("Prepare the review notes, 1 open")
             }
         } else {
+            // A slow machine needs longer until the page has read what it shows. Without it the check below names the labels.
+            let deadline = ContinuousClock.now + .seconds(15)
+            while ContinuousClock.now < deadline, !UIKitComparison.accessibility(in: window)
+                .contains(where: { $0.label?.localizedCaseInsensitiveContains(checkLabel) == true }) {
+                try await Task.sleep(for: .milliseconds(50))
+            }
             try await Task.sleep(for: .milliseconds(650))
         }
         try #require(window.bounds.size == device.size, "Wrong window size for \(device): \(window.bounds.size)")
         let snapshot = try UIKitComparison.capture(window)
         let stem = name(page.rawValue, device, style)
         let labels = snapshot.accessibility.compactMap(\.label)
-        let checkLabel = page == .ask ? models.ask.question : page.checkLabel
         try #require(labels.contains(where: { $0.localizedCaseInsensitiveContains(checkLabel) }),
                      "Wrong or unready \(stem) screen: \(labels.prefix(14)); key=\(window.isKeyWindow), AX hidden=\(window.accessibilityElementsHidden)")
         let artifacts = UIKitComparison.ReviewArtifacts(area: "s02e-furniture-client")

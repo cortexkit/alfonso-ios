@@ -31,7 +31,7 @@
               "value": "Reads files"
             },
             {
-              "label": "Paths",
+              "label": "Files and folders",
               "value": "/example/orchard/inventory.txt"
             },
             {
@@ -50,7 +50,7 @@
             {
               "effect": "grant",
               "id": "allow_scope",
-              "label": "Allow for this task"
+              "label": "Always allow reading inventory.txt"
             },
             {
               "effect": "decline",
@@ -63,7 +63,7 @@
             "/example/orchard/inventory.txt"
           ],
           "pattern": "/example/orchard/inventory.txt",
-          "prompt": "ALF wants to read 1 path: /example/orchard/inventory.txt",
+          "prompt": "ALF wants to read /example/orchard/inventory.txt",
           "reason": "Read the garden inventory.",
           "requesterLabel": "reserved:aft",
           "requesterName": "Agent Foundational Toolkit",
@@ -114,7 +114,7 @@
               "value": "Reads files"
             },
             {
-              "label": "Paths",
+              "label": "Files and folders",
               "value": "/example/orchard/inventory.txt"
             },
             {
@@ -133,7 +133,7 @@
             {
               "effect": "grant",
               "id": "allow_scope",
-              "label": "Allow for this task"
+              "label": "Always allow reading inventory.txt"
             },
             {
               "effect": "decline",
@@ -146,7 +146,7 @@
             "/example/orchard/inventory.txt"
           ],
           "pattern": "/example/orchard/inventory.txt",
-          "prompt": "ALF wants to read 1 path: /example/orchard/inventory.txt",
+          "prompt": "ALF wants to read /example/orchard/inventory.txt",
           "reason": "Read the garden inventory.",
           "requesterLabel": "reserved:aft",
           "requesterName": "Agent Foundational Toolkit",
@@ -212,7 +212,7 @@
             "value": "Reads files"
           },
           {
-            "label": "Paths",
+            "label": "Files and folders",
             "value": "/example/orchard/inventory.txt"
           },
           {
@@ -231,7 +231,7 @@
           {
             "effect": "grant",
             "id": "allow_scope",
-            "label": "Allow for this task"
+            "label": "Always allow reading inventory.txt"
           },
           {
             "effect": "decline",
@@ -243,7 +243,7 @@
           "/example/orchard/inventory.txt"
         ],
         "pattern": "/example/orchard/inventory.txt",
-        "prompt": "ALF wants to read 1 path: /example/orchard/inventory.txt",
+        "prompt": "ALF wants to read /example/orchard/inventory.txt",
         "reason": "Read the garden inventory.",
         "requesterLabel": "reserved:aft",
         "requesterName": "Agent Foundational Toolkit",
@@ -283,7 +283,7 @@
             "value": "Reads files"
           },
           {
-            "label": "Paths",
+            "label": "Files and folders",
             "value": "/example/orchard/inventory.txt"
           },
           {
@@ -302,7 +302,7 @@
           {
             "effect": "grant",
             "id": "allow_scope",
-            "label": "Allow for this task"
+            "label": "Always allow reading inventory.txt"
           },
           {
             "effect": "decline",
@@ -314,7 +314,7 @@
           "/example/orchard/inventory.txt"
         ],
         "pattern": "/example/orchard/inventory.txt",
-        "prompt": "ALF wants to read 1 path: /example/orchard/inventory.txt",
+        "prompt": "ALF wants to read /example/orchard/inventory.txt",
         "reason": "Read the garden inventory.",
         "requesterLabel": "reserved:aft",
         "requesterName": "Agent Foundational Toolkit",
@@ -357,7 +357,7 @@
                 "value": "Reads files"
               },
               {
-                "label": "Paths",
+                "label": "Files and folders",
                 "value": "/example/orchard/inventory.txt"
               },
               {
@@ -376,7 +376,7 @@
               {
                 "effect": "grant",
                 "id": "allow_scope",
-                "label": "Allow for this task"
+                "label": "Always allow reading inventory.txt"
               },
               {
                 "effect": "decline",
@@ -388,7 +388,7 @@
               "/example/orchard/inventory.txt"
             ],
             "pattern": "/example/orchard/inventory.txt",
-            "prompt": "ALF wants to read 1 path: /example/orchard/inventory.txt",
+            "prompt": "ALF wants to read /example/orchard/inventory.txt",
             "reason": "Read the garden inventory.",
             "requesterLabel": "reserved:aft",
             "requesterName": "Agent Foundational Toolkit",
@@ -403,7 +403,7 @@
             "tool": "read"
           }
         ],
-        "revision": "pending-v1:1:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a:served-time"
+        "revision": "pending-v1:1:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a:ask-names:871287805c8b0182ac08cc125259df5b8085db7a30ed436f35308b9d09d9453e:served-time"
       }
     },
     "route": "phone"
@@ -517,7 +517,7 @@
           "value": "Reads files"
         },
         {
-          "label": "Paths",
+          "label": "Files and folders",
           "value": "/example/orchard/inventory.txt"
         },
         {
@@ -536,7 +536,7 @@
         {
           "effect": "grant",
           "id": "allow_scope",
-          "label": "Allow for this task"
+          "label": "Always allow reading inventory.txt"
         },
         {
           "effect": "decline",
@@ -548,7 +548,7 @@
         "/example/orchard/inventory.txt"
       ],
       "pattern": "/example/orchard/inventory.txt",
-      "prompt": "ALF wants to read 1 path: /example/orchard/inventory.txt",
+      "prompt": "ALF wants to read /example/orchard/inventory.txt",
       "reason": "Read the garden inventory.",
       "requesterLabel": "reserved:aft",
       "requesterName": "Agent Foundational Toolkit",

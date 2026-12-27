@@ -434,7 +434,7 @@ extension CatalogKeyClientTests {
         #expect(CatalogKeyClient.Refusal.connectionHasKey.sentence(computerName: "Studio") ==
                 "This connection already has its key. Nothing was saved.")
         #expect(CatalogKeyClient.Refusal.conflict.sentence(computerName: "Studio") ==
-                "The computer refused this save. Nothing was replaced.")
+                "The computer didn’t save this key. Nothing was replaced.")
         for refusal in [CatalogKeyClient.Refusal.setupOnComputer, .notReady] {
             #expect(refusal.sentence(computerName: "Studio") == "Finish setting up this key on Studio.")
         }

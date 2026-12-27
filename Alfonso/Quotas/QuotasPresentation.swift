@@ -168,6 +168,27 @@ enum QuotasPresentation {
         }
     }
 
+    /// What of a limit the ring counts. A length alone would read as the time that is left.
+    static func leftName(_ window: QuotaWindow) -> String {
+        if let title = window.title?.trimmingCharacters(in: .whitespacesAndNewlines), !title.isEmpty { return String(localized: .Quotas.quotaLeftNamed(name: title)) }
+        let minutes = switch window.windowKind {
+        case "five_hour": 300
+        case "daily": 1_440
+        case "weekly": 10_080
+        case "monthly": 0
+        default: window.windowMinutes ?? -1
+        }
+        return switch minutes {
+        case 0 where window.windowKind == "monthly": String(localized: .Quotas.quotaLeftMonth)
+        case ...0: String(localized: .Quotas.quotaLeftUnknown)
+        case 1_440: String(localized: .Quotas.quotaLeftDay)
+        case 10_080: String(localized: .Quotas.quotaLeftWeek)
+        case _ where minutes % 1_440 == 0: String(localized: .Quotas.quotaLeftDays(days: minutes / 1_440))
+        case _ where minutes % 60 == 0: String(localized: .Quotas.quotaLeftHours(hours: minutes / 60))
+        default: String(localized: .Quotas.quotaLeftMinutes(minutes: minutes))
+        }
+    }
+
     /// The worst tone among an account's limits, as `ck quota` colours its
     /// dot. An account with no limit reading, including a credit-only one, is
     /// unknown.
@@ -193,6 +214,8 @@ enum QuotasPresentation {
     /// capacity line does: "Week · 2.2 of 5 left".
     struct Pooled: Equatable, Identifiable {
         let name: String
+        /// The words for what is left of it, below a ring.
+        let leftName: String
         /// How many accounts carry this limit.
         let accounts: Int
         /// The accounts' used fractions added up, each capped at one.
@@ -220,7 +243,7 @@ enum QuotasPresentation {
     /// its last good reading, as there. Keys without an account are left out, because two of them can share one limit.
     static func pooled(_ group: ProviderGroup) -> [Pooled] {
         var order: [String] = []
-        var names: [String: String] = [:]
+        var names: [String: (name: String, left: String)] = [:]
         var fractions: [String: [Double]] = [:]
         for entry in group.entries where !entry.isWithoutAccount {
             var mine: [String: Double] = [:]
@@ -235,7 +258,7 @@ enum QuotasPresentation {
                     mineOrder.append(key)
                 }
                 if names[key] == nil {
-                    names[key] = windowName(window)
+                    names[key] = (windowName(window), leftName(window))
                     order.append(key)
                 }
             }
@@ -243,7 +266,7 @@ enum QuotasPresentation {
         }
         return order.compactMap { key in
             guard let values = fractions[key], values.count >= 2 else { return nil }
-            return Pooled(name: names[key] ?? key, accounts: values.count, used: values.reduce(0, +),
+            return Pooled(name: names[key]?.name ?? key, leftName: names[key]?.left ?? key, accounts: values.count, used: values.reduce(0, +),
                           segments: values.sorted(by: >))
         }
     }
@@ -258,7 +281,7 @@ enum QuotasPresentation {
         let single = group.entries.flatMap(\.windows).max(by: { $0.usedPercent < $1.usedPercent })
         return single.map {
             let used = min(1, max(0, $0.usedPercent / 100))
-            return Pooled(name: windowName($0), accounts: 1, used: used, segments: [used])
+            return Pooled(name: windowName($0), leftName: leftName($0), accounts: 1, used: used, segments: [used])
         }
     }
 

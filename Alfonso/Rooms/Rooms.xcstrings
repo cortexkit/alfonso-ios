@@ -236,7 +236,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Creating “this room” isn't confirmed yet. Tap Try again in New room to check."
+            "value": "The new room isn't confirmed yet. Tap Try again in New room to check."
           }
         }
       }
@@ -1166,7 +1166,7 @@
       }
     },
     "members_none": {
-      "comment": "Heading on the page with the members of a room before the app has read them.",
+      "comment": "Heading on the page with the members of a room. Usually the app just hasn't read them yet.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1190,7 +1190,7 @@
       }
     },
     "mentions_count": {
-      "comment": "VoiceOver reads this for the badge of a room in the list; count: messages that name the reader and that they have not read. Also read when it is 1.",
+      "comment": "VoiceOver reads this for the badge of a room in the list; count: messages that name the reader and that they have not read.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1199,7 +1199,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%(count)lld mentions"
+                  "value": "%(count)lld mention"
                 }
               },
               "other": {
@@ -1760,7 +1760,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reply to You"
+            "value": "Reply to your message"
           }
         }
       }
@@ -1952,7 +1952,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can't agree in this room."
+            "value": "You can't use Agree in this room."
           }
         }
       }
@@ -2114,7 +2114,7 @@
       }
     },
     "room_gave_floor": {
-      "comment": "Line between the messages of a room: somebody let another member speak next in a meeting, and it is not known who. To have the floor means to have the right to speak. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
+      "comment": "Line between the messages of a room: somebody let another member speak next in a meeting, and it is not known to whom. To have the floor means to have the right to speak. who: one name or a list of names, such as “Ada, Cedar and 6 others”.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2462,13 +2462,13 @@
       }
     },
     "room_needs_members": {
-      "comment": "Why the computer or the hub refused what the reader did in a room: the meeting needs them, so they cannot leave it; that means their leaving.",
+      "comment": "Why the computer or the hub refused what the reader did in a room: they wanted to leave it, or to remove somebody, and the meeting needs that member.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That would leave the meeting unable to continue."
+            "value": "The meeting can't go on without this member."
           }
         }
       }
@@ -2660,7 +2660,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You removed Someone"
+            "value": "You removed someone"
           }
         }
       }
@@ -2702,7 +2702,7 @@
       }
     },
     "room_show_ended": {
-      "comment": "VoiceOver label of the heading “ENDED” while the rooms below it are folded away; tapping it shows them. Also read when count is 1.",
+      "comment": "VoiceOver label of the heading “ENDED” while the rooms below it are folded away; tapping it shows them.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2711,7 +2711,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Show %(count)lld ended rooms"
+                  "value": "Show %(count)lld ended room"
                 }
               },
               "other": {
@@ -2906,7 +2906,7 @@
       }
     },
     "room_you_gave_floor": {
-      "comment": "Line between the messages of a room: somebody let another member speak next in a meeting, and it is not known who. To have the floor means to have the right to speak. You is the reader.",
+      "comment": "Line between the messages of a room: somebody let another member speak next in a meeting, and it is not known to whom. To have the floor means to have the right to speak. You is the reader.",
       "extractionState": "manual",
       "localizations": {
         "en": {

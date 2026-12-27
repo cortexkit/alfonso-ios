@@ -212,7 +212,10 @@ final class EnrollFlowStub: URLProtocol, @unchecked Sendable {
         guard let next else {
             return reply(status: 599, headers: ["content-type": "application/json"], body: Data(#"{"error":"unscripted"}"#.utf8))
         }
-        let deliver = { [self] in reply(status: next.status, headers: next.headers, body: next.body) }
+        // Like the service, which adds the certificate only when it's asked for.
+        let isProof = request.value(forHTTPHeaderField: FedAccountKeyCheck.requestHeaderField) == FedAccountKeyCheck.requestHeaderValue
+        let body = isProof ? AccountKeyProof.TestKeys.certified(next.body, authorization: sent.authorization) : next.body
+        let deliver = { [self] in reply(status: next.status, headers: next.headers, body: body) }
         let held = Self.lock.withLock {
             guard Self.holdPathByHost[host] == path else { return false }
             Self.holdPathByHost.removeValue(forKey: host)
@@ -396,6 +399,7 @@ enum EnrollFlowHarness {
         client.accountBaseURL = URL(string: "https://\(host)")!
         client.rendezvousBaseURL = URL(string: "https://\(host)")!
         client.session = EnrollFlowStub.session()
+        client.keyProof = .testing(client.preferences)
         client.deviceKeyStore = try device.keyStore()
         return client
     }
@@ -447,6 +451,7 @@ enum EnrollFlowHarness {
             record: record, storage: storage, calls: calls, now: { clock.now },
             preferences: client.preferences,
             checkIdentity: { try client.checkEnrollmentIdentity(baseline, protectedDataAvailable: true) },
+            trust: { client.collectTrust() },
             complete: { body in
                 _ = try AccountClient.completeCollected(body, identity: requirement, preferences: client.preferences,
                                                          protectedDataAvailable: true, persistToken: { captured.store($0) })

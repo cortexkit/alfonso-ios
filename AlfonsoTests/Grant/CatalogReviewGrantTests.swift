@@ -376,7 +376,7 @@ struct CatalogReviewGrantTests: AsyncPredicateTestWaits {
 
     @Test func moreThanEveryComputerTakesAtOnceIsSaidBeforeThePress() async throws {
         let most = ChoiceGrants.mostPicked
-        #expect(most == 32) // The library takes 64, but older modules refuse such a signature.
+        #expect(most == 64)
         let phone = try ReviewPhone()
         try await phone.open(S.review(fonsos: most + 1))
         let picks = try #require(phone.ready?.review.picks)

@@ -52,6 +52,8 @@ final class JoiningApprovalModel {
     enum Notice: Equatable {
         /// A poll got no usable answer.
         case checkFailed
+        /// Nothing shows that the account's signing key comes from CortexKit.
+        case accountKeyUnproven
         /// The account service no longer understands this version of the app.
         case appTooOld
         /// The account answered that it's changing its approval settings.
@@ -74,7 +76,7 @@ final class JoiningApprovalModel {
     private let storage: PendingEnrollmentStorage
     private let calls: JoiningEnrollmentCalls
     private let now: () -> Date
-    private let trust: () -> DeviceApprovalCollectTrust
+    private let trust: () -> AccountKeyTrust
     private let complete: (Data) async throws -> Void
     private let isOwner: () -> Bool
     private let preferences: SharedPreferences
@@ -103,7 +105,7 @@ final class JoiningApprovalModel {
         isOwner: @escaping () -> Bool = { true },
         preferences: SharedPreferences = .current,
         checkIdentity: @escaping () throws -> Void = {},
-        trust: (() -> DeviceApprovalCollectTrust)? = nil,
+        trust: (() -> AccountKeyTrust)? = nil,
         complete: @escaping (Data) async throws -> Void
     ) throws {
         self.record = record
@@ -117,7 +119,7 @@ final class JoiningApprovalModel {
         self.isOwner = isOwner
         self.preferences = preferences
         self.checkIdentity = checkIdentity
-        self.trust = trust ?? { AccountClient.collectTrust(preferences: preferences) }
+        self.trust = trust ?? { AccountClient(preferences: preferences).collectTrust() }
         self.complete = complete
         switch view.state {
         case "active": phase = .approved
@@ -268,7 +270,7 @@ final class JoiningApprovalModel {
         }
         let body: Data
         do {
-            body = try await calls.collect(proof, token: token, trust: trust())
+            body = try await calls.collect(proof, token: token, account: view.account.rawValue, trust: trust())
         } catch {
             guard ownsSavedRequest(), identityAllowsPolling(at: start) else { return }
             return handle(Self.failure(error), at: start)
@@ -379,6 +381,12 @@ final class JoiningApprovalModel {
             heldCollect = nil
             phase = .keyMismatch
             save()
+        case .accountKeyUnproven:
+            // Nothing of the reply was kept. A newer version of the app or a
+            // later reply can bring the proof, so the request stays open.
+            heldCollect = nil
+            notice = .accountKeyUnproven
+            schedule(at: start)
         case .appTooOld:
             // The request stays saved for the updated app. No next poll is
             // scheduled, which ends this presentation's polling: asking
@@ -477,7 +485,7 @@ final class JoiningApprovalModel {
     }
 
     /// Forgets the account signing key this phone recorded, so the next
-    /// collect trusts the key its reply carries, and resumes polling.
+    /// collect takes the key that CortexKit certifies, and resumes polling.
     func forgetRecordedAccountKey() {
         guard phase == .keyMismatch, ownsSavedRequest() else { return }
         AccountClient.forgetSigningKeyPin(preferences: preferences)

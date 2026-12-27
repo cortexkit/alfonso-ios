@@ -62,13 +62,13 @@
       }
     },
     "document_show": {
-      "comment": "VoiceOver label of the two buttons Page and Source above a document: what the reader sees.",
+      "comment": "VoiceOver label of the two buttons Page and Source above a document, which choose what the reader sees. A noun.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show"
+            "value": "View"
           }
         }
       }
@@ -206,13 +206,13 @@
       }
     },
     "left_other": {
-      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name. Shown when the reason is unknown.",
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "left out"
+            "value": "reason unknown"
           }
         }
       }
@@ -554,49 +554,49 @@
       }
     },
     "page_session_unclear": {
-      "comment": "Line under the notice that a web page made by a Fonso can't be shown. A session is one run of the Fonso's program; it has several. computer: the name of the paired computer that holds the page.",
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. computer: the name of the paired computer that holds the page.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ couldn't tell which of this Fonso's sessions should read the page."
+            "value": "%(computer)@ couldn't tell which of this Fonso's chats should read the page."
           }
         }
       }
     },
     "page_session_unclear__the_computer": {
-      "comment": "Line under the notice that a web page made by a Fonso can't be shown. A session is one run of the Fonso's program; it has several. Use this form when the computer's name is unknown.",
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. Use this form when the computer's name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer couldn't tell which of this Fonso's sessions should read the page."
+            "value": "The computer couldn't tell which of this Fonso's chats should read the page."
           }
         }
       }
     },
     "page_session_unknown": {
-      "comment": "Line under the notice that a web page made by a Fonso can't be shown. A session is one run of the Fonso's program. computer: the name of the paired computer that holds the page.",
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. computer: the name of the paired computer that holds the page.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ doesn't know this Fonso's session anymore."
+            "value": "%(computer)@ doesn't know this Fonso's chat anymore."
           }
         }
       }
     },
     "page_session_unknown__the_computer": {
-      "comment": "Line under the notice that a web page made by a Fonso can't be shown. A session is one run of the Fonso's program. Use this form when the computer's name is unknown.",
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. Use this form when the computer's name is unknown.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer doesn't know this Fonso's session anymore."
+            "value": "The computer doesn't know this Fonso's chat anymore."
           }
         }
       }

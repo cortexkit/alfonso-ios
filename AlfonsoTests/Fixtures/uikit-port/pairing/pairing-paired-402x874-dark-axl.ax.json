@@ -5,12 +5,12 @@
     ],
     "frame" : [
       [
-        136.6666717529297,
-        269
+        143,
+        374.3333333333333
       ],
       [
-        128.6666717529297,
-        175.16665649414062
+        116,
+        49
       ]
     ],
     "label" : "Paired",
@@ -23,15 +23,15 @@
     ],
     "frame" : [
       [
-        24.666666666666686,
-        447.16666666666663
+        24.5,
+        433.3333333333333
       ],
       [
-        352.66666666666663,
-        172
+        353,
+        155.33333333333331
       ]
     ],
-    "label" : "This phone and Studio now trust each other. Your asks are on the way.",
+    "label" : "This phone and Studio now trust each other. The questions for you are on the way.",
     "readingOrder" : 1,
     "traits" : 64
   }

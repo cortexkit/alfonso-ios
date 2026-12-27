@@ -45,7 +45,7 @@ struct ConnectionsRemovalTests {
             return
         }
         #expect(review.title == "Remove this refusal?")
-        #expect(review.message == "Removing this refusal on Home may allow this action. Other settings and rules will apply.")
+        #expect(review.message == "Removing this refusal on Home may allow this action. The other settings and rules still apply.")
         #expect(review.button == "Remove")
         #expect(review.grant.grantedAtMs == 1_000_000)
         let readback = ConnectionLatch()

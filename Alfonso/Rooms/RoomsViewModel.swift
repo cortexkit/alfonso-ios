@@ -792,7 +792,7 @@ final class RoomsViewModel {
             return shown.isEmpty ? nil : shown
         }
         let computers = named.count == 1 ? named[0]
-            : named.map { $0 ?? String(localized: .Rooms.theComputer) }.joined(separator: " or ")
+            : named.map { $0 ?? String(localized: .Rooms.theComputer) }.formatted(.list(type: .or).locale(SentenceValues().numbers))
         return UnreachableNote(
             title: String(localized: .Rooms.cantReach(computer: computers)),
             detail: named.count == 1

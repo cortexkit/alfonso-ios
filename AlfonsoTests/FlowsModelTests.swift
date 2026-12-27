@@ -185,7 +185,7 @@ struct FlowsModelTests: TwentyYieldTestScheduling {
         #expect(model.lists.isEmpty, "a list read before the filter changed showed under the new one")
     }
 
-    /// The flows the agent filter read lack those reaching the agent through
+    /// The automations the agent filter read lack those reaching the agent through
     /// its workspace when basal couldn't read its membership, and the page
     /// can say so.
     @Test func theMenuPageExposesTheMembershipHint() async throws {

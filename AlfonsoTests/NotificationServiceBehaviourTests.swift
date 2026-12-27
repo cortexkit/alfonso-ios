@@ -262,7 +262,7 @@ struct NotificationServiceBehaviourTests {
 
     @Test @MainActor func cardBannersDeriveEveryKindAndNeverUseAnUnsealedSubject() async throws {
         for (kind, heading) in [
-            ("secret_use", "Approve secret use"), ("flow_install", "Approve a flow install"),
+            ("secret_use", "Approve secret use"), ("flow_install", "Approve an automation install"),
             ("consent", "Approve on this phone"), ("rich_ui", "Approve a view"),
             ("future_kind", "Approval needed"),
         ] {
@@ -323,7 +323,7 @@ struct NotificationServiceBehaviourTests {
     }
 
     @Test @MainActor func cardApprovalLinesKeepTheirAgentInLightPreviews() async throws {
-        for (kind, heading) in [("secret_use", "Approve secret use"), ("flow_install", "Approve a flow install")] {
+        for (kind, heading) in [("secret_use", "Approve secret use"), ("flow_install", "Approve an automation install")] {
             var fields = try #require(JSONSerialization.jsonObject(
                 with: PushPlaintextVectorCorpus.bytes("card-consent-delivery.jcs")) as? [String: Any])
             fields["cardKind"] = kind

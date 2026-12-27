@@ -19,7 +19,7 @@ struct CatalogPackagePageTests {
         }
         let date = Date(timeIntervalSince1970: 1_792_054_800)
         #expect(Policy.manual(reason: "too_new", afterMs: 1_792_054_800_000).explanation ==
-                "Eligible after \(date.formatted(date: .abbreviated, time: .shortened))")
+                "Can update automatically after \(date.formatted(date: .abbreviated, time: .shortened))")
     }
 
     @Test func anAutomaticUpdateIsNotApprovalOnThisComputer() throws {

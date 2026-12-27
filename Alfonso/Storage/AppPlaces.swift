@@ -54,7 +54,7 @@ struct AppPlaces: Sendable {
     var accountDeletionView: URL { own.appendingPathComponent("account-deletion-view") }
     var localNetworkWarmed: URL { support.appendingPathComponent("Alfonso/local-network-warmed") }
     var voiceRecordings: URL { support.appendingPathComponent("VoiceRecordings", isDirectory: true) }
-    var secretApprovals: URL { support.appendingPathComponent("SecretApprovalJournal", isDirectory: true) }
+    var vaultAnswers: URL { support.appendingPathComponent("Alfonso/VaultAnswers", isDirectory: true) }
     var roomActions: URL { support.appendingPathComponent("RoomActions/pending.json") }
     var reviewDrafts: URL { support.appendingPathComponent("reviews/drafts.json") }
     var reviewReads: URL { support.appendingPathComponent("reviews/reads.json") }
@@ -75,7 +75,7 @@ struct AppPlaces: Sendable {
         [unsentDrafts, outbox, chatUploads, roomPostOutbox, toolDesigns, conversations, sentMessages, sentPhotos,
          sessionRoutes.deletingLastPathComponent(), agentFleet, formerFleet, modelPicker, askDrafts, unknownRoomShares,
          pendingEnrollment.deletingLastPathComponent(), accountDeletionNotice, accountDeletionView, voiceRecordings,
-         secretApprovals, roomActions.deletingLastPathComponent(),
+         vaultAnswers, roomActions.deletingLastPathComponent(),
          reviewDrafts.deletingLastPathComponent(), reviewReads,
          thumbnails, boards, rooms, transcriptVideos, formerSentPhotos, avatarGenomes, catalogLogos, catalogPluginFaces,
          siteIcons, permissions]

@@ -71,7 +71,7 @@ public final class ApprovalMachine: CustomStringConvertible, CustomDebugStringCo
         return try decode(Data(bytes: bytes, count: reply.len))
     }
 
-    private static func decode<T: Decodable>(_ data: Data) throws(Failure) -> T {
+    static func decode<T: Decodable>(_ data: Data) throws(Failure) -> T {
         let envelope: Envelope<T>
         do { envelope = try Bridge.decoder().decode(Envelope<T>.self, from: data) }
         catch { throw .unreadableReply }
@@ -81,7 +81,7 @@ public final class ApprovalMachine: CustomStringConvertible, CustomDebugStringCo
         }
     }
 
-    private static func encode(_ request: some Encodable) throws(Failure) -> Data {
+    static func encode(_ request: some Encodable) throws(Failure) -> Data {
         do { return try Bridge.encode(request) }
         catch { throw .badRequest(part: "encoding") }
     }
@@ -172,7 +172,7 @@ private struct ApprovalKey: CodingKey {
 }
 
 /// Uses `encode` rather than `encodeIfPresent`: a nullable field is still a required key in a request.
-private struct ApprovalFields: Encodable {
+struct ApprovalFields: Encodable {
     let members: [(String, any Encodable)]
 
     init(_ members: (String, any Encodable)...) { self.members = members }
@@ -461,10 +461,13 @@ extension ApprovalMachine {
         public let computer: String
         public let vault: SignedCard.VaultFirst?
         public let cardChecksToo: Bool
+        /// What is signed names the pairing with the vault's computer. This phone has a key of its own for that; the approval key signs the rest.
+        public let namesThePairing: Bool
 
         public func encode(to encoder: Encoder) throws {
             let vault = vault.map { ApprovalFields(("vault", $0.vault)) }
-            try ApprovalFields(("computer", computer), ("vault", vault), ("card_checks_too", cardChecksToo)).encode(to: encoder)
+            try ApprovalFields(("computer", computer), ("vault", vault), ("card_checks_too", cardChecksToo),
+                               ("names_the_pairing", namesThePairing)).encode(to: encoder)
         }
     }
 
@@ -558,7 +561,7 @@ extension ApprovalMachine {
         }
     }
 
-    public enum VaultStage: Encodable, ApprovalPayload {
+    public enum VaultStage: Codable, ApprovalPayload {
         case asking
         case unsure
         case telling
@@ -1092,6 +1095,7 @@ extension ApprovalMachine {
         public let onlyNo: [SignedCard.OnlyNo]
         public let saysItself: SaysItself?
         public let changes: [ChangeRow]
+        public let noDoes: NoDoes
         public let things: [Switch]
         public let lengths: [SignedCard.Choice]
         public let length: String?
@@ -1118,6 +1122,8 @@ extension ApprovalMachine {
         public let isOn: Bool
         public let staysOff: StaysOff?
         public let leftOut: String?
+        /// A box belongs beside it. Without this, an empty box would say that a yes could still follow.
+        public let canChange: Bool
     }
 
     public enum StaysOff: Decodable, ApprovalPayload {
@@ -1152,6 +1158,28 @@ extension ApprovalMachine {
         public let change: UInt
         public let loosens: Bool
         public let words: ChangeWords?
+        public let changedBy: ChangedBy?
+    }
+
+    /// Who changed a setting, as far as its computer knows. Nobody signed it.
+    public struct ChangedBy: Decodable, ApprovalPayload {
+        public let authors: [Author]
+        /// Somebody else had a part in it, too, or nobody knows who it was.
+        public let others: Bool
+    }
+
+    public struct Author: Decodable, ApprovalPayload {
+        public let who: Who
+        /// The file changed while a command of theirs ran, and nobody knows more than that.
+        public let byCommand: Bool
+        public let wrote: CardText?
+    }
+
+    /// What a no does to the settings file.
+    public enum NoDoes: String, Decodable, ApprovalPayload {
+        case putsBack = "puts_back"
+        case leavesTheFile = "leaves_the_file"
+        case notKnown = "not_known"
     }
 
     public struct ChangeWords: Decodable, ApprovalPayload {

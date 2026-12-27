@@ -171,11 +171,11 @@
         388.3333333333333
       ],
       [
-        234,
+        280,
         17
       ]
     ],
-    "label" : "The flow's details could not be read.",
+    "label" : "The automation's details could not be read.",
     "readingOrder" : 9,
     "traits" : 64
   },

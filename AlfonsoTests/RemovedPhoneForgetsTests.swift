@@ -37,7 +37,7 @@ struct RemovedPhoneForgetsTests {
         "accountDeletionView": (\.accountDeletionView, .goes),
         "localNetworkWarmed": (\.localNetworkWarmed, .stays),
         "voiceRecordings": (\.voiceRecordings, .goes),
-        "secretApprovals": (\.secretApprovals, .goes),
+        "vaultAnswers": (\.vaultAnswers, .goes),
         "roomActions": (\.roomActions, .goes),
         "reviewDrafts": (\.reviewDrafts, .goes),
         "reviewReads": (\.reviewReads, .goes),
@@ -242,6 +242,7 @@ struct RemovedPhoneForgetsTests {
             stores.settings.set(["computer": 1], forKey: "fed.batch-pairing.labels.account")
             stores.settings.set("later", forKey: "a.setting.of.a.later.version")
             stores.settings.set(true, forKey: "tapKeyDeletionOwed")
+            stores.settings.set(Data("newest".utf8), forKey: AccountKeyProof.savedListKey)
             stores.accountDeletionGate.reportRemoved(.removedHere)
             stores.accountDeletionGate.keepLosses(AccountLossCounts(messages: 1))
 
@@ -249,7 +250,7 @@ struct RemovedPhoneForgetsTests {
 
             let left = Set(stores.settings.dictionaryRepresentation().keys)
             #expect(left == [
-                "agentDetails.tab", "chat.sendEffect.isOn", "avatar.robotsOnAgentPages", "tapKeyDeletionOwed",
+                "agentDetails.tab", "chat.sendEffect.isOn", "avatar.robotsOnAgentPages", "tapKeyDeletionOwed", AccountKeyProof.savedListKey,
                 "account-deletion.terminal", "account-deletion.deleted-ids", "account-deletion.last-latched-at",
                 "account-removal.reason", "account-removal.losses",
             ])

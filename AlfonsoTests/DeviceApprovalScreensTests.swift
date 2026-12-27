@@ -182,7 +182,7 @@ struct DeviceApprovalCardPresentationTests {
 
     @Test func aRemovalShowsItsDeadlineAndBothChoices() throws {
         let shown = S.present(try S.removal())
-        #expect(shown.title == "A computer is being removed from your account")
+        #expect(shown.title == "A computer will be removed from your account")
         #expect(shown.deviceName == "\u{201C}Office computer\u{201D}")
         #expect(shown.code?.wholeMatch(of: /\d{4}-\d{4}-\d{4}/) != nil)
         #expect(shown.deadline == "Removes its access on Saturday at 00:00 unless cancelled")
@@ -193,7 +193,7 @@ struct DeviceApprovalCardPresentationTests {
 
     @Test func aMachineRemovalIsAComputer() throws {
         let shown = S.present(try S.removal(7))
-        #expect(shown.title == "A computer is being removed from your account")
+        #expect(shown.title == "A computer will be removed from your account")
         #expect(shown.buttons == [.cancelRemoval, .authorizeRemoval])
     }
 
@@ -207,7 +207,7 @@ struct DeviceApprovalCardPresentationTests {
 
     @Test func aRotationSaysItReplacesTheToken() throws {
         let shown = S.present(try S.removal { $0["kind"] = "rotate-token" })
-        #expect(shown.title == "A computer's access token is being replaced")
+        #expect(shown.title == "A computer's access token will be replaced")
         #expect(shown.deadline == "Replaces its access token on Saturday at 00:00 unless cancelled")
         #expect(shown.actions.map(\.title) == ["Cancel", "Replace now"])
         #expect(shown.actions.filter(\.isDestructive).map(\.button) == [.authorizeRemoval])

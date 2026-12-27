@@ -44,7 +44,7 @@ The review of an installation has the names of a card, so it's read like one. A 
 
 ## How many at once
 
-`ChoiceGrants.mostPicked` is the limit for permissions that the person has put together, by ticks or for "Confirm…". The library takes 64, but it stays at 32 as long as a computer can run a module that refuses longer lists (`cortexkit-fleet-records` older than 0.2.5). The Permissions page also asks a computer about at most `PermissionsPrepare.maximumRows` rows at once.
+`ChoiceGrants.mostPicked` is the limit for permissions that the person has put together, by ticks or for "Confirm…". It is the library's own, 64. Every module checks the signature itself with its own copy of `cortexkit-fleet-records`, and one older than 0.2.5 refuses more than 32. So before a version of the crate with a higher limit comes here, every module on every computer has to take it. The Permissions page also asks a computer about at most `PermissionsPrepare.maximumRows` rows at once.
 
 ## Taking a new version of the crate
 

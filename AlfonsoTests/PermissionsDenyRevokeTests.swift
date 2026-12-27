@@ -57,7 +57,7 @@ enum DenyRevokeCorpus {
     static func unconfirmedCases() throws -> [String: [String: Any]] {
         let data = try Data(contentsOf: directory.deletingLastPathComponent()
             .appendingPathComponent("permissions-save-unconfirmed-v1/cases.json"))
-        guard digest(data) == "d590c7c0c2375e784549fe4afe322179ba0d6f88a9cbd5de2c9c2e26ac9c0cb1",
+        guard digest(data) == "b1d5c15f1221011b19dab1565fd30c32672ba442135b59493ea15d8d1991f14b",
               let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let cases = root["cases"] as? [String: [String: Any]] else { throw CorpusError(what: "unconfirmed cases.json") }
         return cases
@@ -182,7 +182,7 @@ struct PermissionsDenyRevokeTests {
     @Test func vendoredSamplesMatchThePinnedManifest() throws {
         let manifest = try Data(contentsOf: DenyRevokeCorpus.directory.appendingPathComponent("SHA256SUMS"))
         #expect(DenyRevokeCorpus.digest(manifest)
-            == "b8f761710788308d3eed23d57ee3f5bfb532a53e055ed17cd3887ed15077589f")
+            == "05eb1d773831864b23a34a4e124f545f3e707c3e54bc0b5b818478f9cb46c08e")
         var files = Set<String>()
         for row in try #require(String(data: manifest, encoding: .utf8)).split(whereSeparator: \.isNewline) {
             let parts = row.split(separator: " ", omittingEmptySubsequences: true)

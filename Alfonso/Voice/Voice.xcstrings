@@ -38,7 +38,7 @@
       }
     },
     "voice_language_unknown": {
-      "comment": "Short reason in the message bar why a recording wasn't turned into text. language: the English name of a language, such as Turkish.",
+      "comment": "Short reason in the message bar why a recording wasn't turned into text. language: a language’s name in the app’s language, such as Turkish.",
       "extractionState": "manual",
       "localizations": {
         "en": {

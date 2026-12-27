@@ -446,6 +446,12 @@ final class AppEnvironment {
             at: support.appendingPathComponent("ManifestBindingJournal", isDirectory: true))
     }
 
+    /// Old approval pages kept their interrupted answers here. New answers are in `VaultAnswerStore`.
+    static func removeLeftoverSecretApprovalJournal(in support: URL) {
+        try? FileManager.default.removeItem(
+            at: support.appendingPathComponent("SecretApprovalJournal", isDirectory: true))
+    }
+
     /// Chooses the transport at launch: a live client for every saved
     /// computer, or fixtures when none is saved. A first computer is paired
     /// in the first-run flow; more can be paired from the Computers page.
@@ -460,6 +466,7 @@ final class AppEnvironment {
         let places = AppStores.current.places
         try? FileManager.default.removeItem(at: places.formerFleet)
         Self.removeLeftoverManifestBindingJournal(in: places.support)
+        Self.removeLeftoverSecretApprovalJournal(in: places.support)
         LegacyChatKeySweep.removeShared(from: AppGroup.defaults)
         Task.detached(priority: .utility) { BackupExclusion.applyAtLaunch(places: places) }
         // The first chat is drawn with it, on the main thread.

@@ -102,59 +102,7 @@ extension SecretLocalUseTests {
     }
 }
 
-private final class SecretReviewClock: @unchecked Sendable {
-    private let lock = NSLock()
-    private var value = SecretSessionFixture.issuedAt
-    func now() -> Date { lock.withLock { value } }
-    func expire() { lock.withLock { value = SecretSessionFixture.issuedAt.addingTimeInterval(600) } }
-}
-
 extension SecretLocalUseTests {
-    @MainActor @Test func reviewApprovalExpiryAndDurationAreCheckedAtDispatch() async throws {
-        let object = try SecretLocalVectors.statement(0)
-        let bytes = try SecretLocalVectors.canonical(object)
-        let parsed = try SecretUseStatement(bytes: bytes)
-        let request = SecretUseRequest(requestID: parsed.requestID, statement: bytes, expiresAtMillis: parsed.requestExpiresAtMillis)
-        for afterFaceID in [true, false] {
-            let fixture = SecretSessionFixture(), clock = SecretReviewClock()
-            let session = SecretVaultSession(client: fixture.vault, keyStore: fixture.keyStore,
-                deviceFingerprint: { SecretSessionFixture.phoneFingerprint }, journal: fixture.journal,
-                clock: { clock.now() })
-            if afterFaceID { fixture.maker.onSignature = { clock.expire() } }
-            else { await fixture.vault.setBeforeTrackedWrite { clock.expire() } }
-            let store = ElicitationStore(clients: [fixture.vault], makeSecretSession: { _ in session })
-            let record = try SecretLocalVectors.record(bytes: bytes, requestID: parsed.requestID)
-            store.apply(page: .init(records: [record], unreadable: []))
-            let model = store.secretUseModel(for: record)
-            await model.allow(record, store: store, computer: "Studio", now: SecretSessionFixture.issuedAt)
-            #expect(await fixture.vault.calls(.secretApprove).isEmpty, "Expired after \(afterFaceID ? "Face ID" : "connection setup")")
-            #expect(await fixture.vault.calls(.consentAnswer).isEmpty)
-            #expect(model.stage == .choosing)
-            #expect(model.notice == "This request has expired. The Fonso has to ask again.")
-        }
-        let fixture = SecretSessionFixture()
-        let outcome = await fixture.session().approveUse([request], duration: .hour, cardRef: "el-review", cardComputerKey: nil)
-        #expect(await fixture.vault.calls(.secretApprove).isEmpty)
-        guard case .notSent = outcome else { Issue.record("The statement never offered an hour"); return }
-    }
-}
-
-extension SecretLocalUseTests {
-    @Test func dispatchCheckRetainsLegacyAndFlowOffers() throws {
-        let legacyBytes = try SecretUseSamples.statement()
-        let legacy = try SecretUseStatement(bytes: legacyBytes)
-        let legacyRequest = SecretUseRequest(requestID: legacy.requestID, statement: legacyBytes,
-            expiresAtMillis: legacy.requestExpiresAtMillis)
-        let flowBytes = try FlowSecretsSamples.statement()
-        let flow = try SecretFlowStatement(bytes: flowBytes)
-        let flowRequest = SecretUseRequest(requestID: flow.requestID, statement: flowBytes,
-            expiresAtMillis: flow.requestExpiresAtMillis)
-        let clock: @Sendable () -> Date = { SecretSessionFixture.issuedAt }
-        #expect(SecretApprovalDispatchCheck(requests: [legacyRequest], duration: .hour, clock: clock).currentFault == nil)
-        #expect(SecretApprovalDispatchCheck(requests: [flowRequest], duration: .version, clock: clock).currentFault == nil)
-        #expect(SecretApprovalDispatchCheck(requests: [flowRequest], duration: .hour, clock: clock).currentFault == .envelopeNotUnderstood)
-    }
-
     @Test func credentialIDByteBoundaryAndUnreadableNoticeArePlain() throws {
         let id = "signing:" + String(repeating: "é", count: 124)
         #expect(id.utf8.count == 256)

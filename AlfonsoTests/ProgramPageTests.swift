@@ -23,7 +23,7 @@ import Testing
         #expect(page.kind == .asks && page.title == "Install Claude Code on studio?")
         #expect(page.paragraphs == [
             "Your Claude subscription works only through Claude Code, Anthropic’s own program. It isn’t on studio yet.",
-            "studio downloads a version that CortexKit has tested, 231 MB, and keeps it for itself.",
+            "studio downloads a version that CortexKit has tested, 231 MB. Only CortexKit uses it.",
         ])
         #expect(page.terms?.name == "Anthropic’s terms")
         #expect(page.terms?.url.absoluteString == "https://code.claude.com/docs/en/legal-and-compliance")
@@ -33,13 +33,13 @@ import Testing
         let google = try self.page("status-not-installed", .antigravity)
         #expect(google.paragraphs == [
             "Your Google sign-in works only through Antigravity, Google’s own program. It isn’t on studio yet.",
-            "studio downloads a version that CortexKit has tested and keeps it for itself.",
+            "studio downloads a version that CortexKit has tested. Only CortexKit uses it.",
         ], "without a size the sentence leaves it out")
         #expect(google.terms?.url.absoluteString == "https://antigravity.google/terms")
 
         let openCode = try self.page("opencode-before", .openCode)
         #expect(openCode.paragraphs.first == "Some chats run only in OpenCode 2. It isn’t on studio yet.")
-        #expect(openCode.paragraphs.last?.contains(", 145 MB,") == true && openCode.terms == nil)
+        #expect(openCode.paragraphs.last?.contains("tested, 145 MB. ") == true && openCode.terms == nil)
     }
 
     @Test func aCopyThatDoesntWorkIsNamedAndLeftAlone() throws {
@@ -71,7 +71,7 @@ import Testing
         let page = ProgramPage(program, on: "studio", .init(row: found))
         #expect(page.title == "Set up your \(name) on studio for CortexKit?")
         #expect(page.paragraphs == ["\(theirs) is on studio, and CortexKit doesn’t use it yet.",
-                                    "studio downloads what CortexKit adds, 16 MB, and keeps it for itself. Your \(name) stays as it is."])
+                                    "studio downloads what CortexKit adds, 16 MB. Only CortexKit uses it. Your \(name) stays as it is."])
         #expect(page.buttons.map(\.title) == ["Set up", "Not now"] && page.terms == nil)
         let needs = try #require(line(found))
         #expect(needs.words == "Needs \(name), and yours on studio isn’t set up for CortexKit yet." && needs.button == "Set up…")
@@ -89,7 +89,7 @@ import Testing
         let own = HarnessInstallSamples.own
         let missing = ProgramPage(.pi, on: "studio", .init(row: try own.row("opencode-own-found", .pi)))
         #expect(missing.title == "Pi isn’t on studio" && missing.buttons.map(\.title) == ["Close"])
-        #expect(missing.paragraphs == ["Some chats run only in Pi. It isn’t on studio yet.", "CortexKit uses the Pi that you install on studio."])
+        #expect(missing.paragraphs == ["Some chats run only in Pi. It isn’t on studio yet.", "CortexKit uses the Pi that you install on studio yourself."])
         let old = ProgramPage(.pi, on: "studio", .init(row: try own.row("pi-too-old", .pi)))
         #expect(old.paragraphs == ["Your Pi 1.5.2 doesn’t work with CortexKit: Pi 1.5.2 is too old for CortexKit. It needs Pi 1.6.0 or newer.",
                                    "Update Pi on studio first."])

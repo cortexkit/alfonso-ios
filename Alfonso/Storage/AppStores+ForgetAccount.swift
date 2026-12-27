@@ -38,7 +38,7 @@ extension AppStores {
         // Records of what was sent, approved or refused.
         await sentMessages.forgetAll()
         await sentPhotos.clear()
-        secretApprovals.forgetAll()
+        vaultAnswers.forgetAll()
         accountDeletion.forgetDeletedAccount()
         await attachmentRefusals.forgetAll()
         await pushWakes.forgetAll()

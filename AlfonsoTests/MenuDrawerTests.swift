@@ -15,7 +15,7 @@ import UIKit
         drawer.loadViewIfNeeded()
         let (titles, opened) = selectEveryRow(of: drawer)
 
-        #expect(titles == ["Fonsos", "Rooms", "Flows", "Catalog", "Computers", "Sign-ins & keys", "Quotas", "Budgets", "Permissions"])
+        #expect(titles == ["Fonsos", "Rooms", "Automations", "Catalog", "Computers", "Sign-ins & keys", "Quotas", "Budgets", "Permissions"])
         #expect(
             opened == [.alfonsos, .rooms, .flows, .catalog, .computers, .signIns, .quotas, .budgets, .permissions],
             "a row opened the wrong section: \(opened)")

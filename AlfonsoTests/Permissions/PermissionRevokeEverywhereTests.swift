@@ -77,7 +77,7 @@ struct PermissionRevokeEverywhereTests {
         #expect(PermissionRevokeWords.keeps(["Home", "Mini"]) == "Home and Mini keep this permission.")
         #expect(PermissionRevokeWords.keeps(["Home", "Mini", "Attic", "Office"]) == "Home and 3 others keep this permission.")
         #expect(PermissionRevokeWords.unconfirmed(["Home", "Mini", "Attic", "Office"])
-            == "Home and 3 others haven't confirmed the removal. They may still have access.")
+            == "Home and 3 others haven’t confirmed this yet. They may still have access.")
     }
 
     /// Both recorded requests go to Studio, with what stood on the screen. What became of it elsewhere only the next list says.
@@ -94,8 +94,8 @@ struct PermissionRevokeEverywhereTests {
         #expect(try sameJSON(sent[0], Self.object(recorded["request"])))
         #expect(await phone.revokes(phone.home).isEmpty)
         let row = try phone.page.rowPresentation(phone.row(), now: Date())
-        #expect(row.details.last == (choice == 0 ? "Removed on Studio" : "Removed on Studio."))
-        #expect(row.warnings == (choice == 0 ? ["Home hasn't confirmed the removal. It may still have access."] : []))
+        #expect(row.details.last == (choice == 0 ? "Revoked on Studio" : "Revoked on Studio."))
+        #expect(row.warnings == (choice == 0 ? ["Home hasn’t confirmed this yet. It may still have access."] : []))
         #expect(!row.canRevoke && phone.page.revokeNotices.isEmpty)
         // Home hasn't said anything, so its own row stands as it was.
         #expect(try phone.page.canRevoke(phone.row(on: "home")))
@@ -212,7 +212,7 @@ struct PermissionRevokeEverywhereTests {
         var chosen: [PermissionRevokeQuestion.Choice] = []
         let host = try PermissionSigningPageTests.Host(PermissionRevokeSheet(question) { chosen.append($0) })
         defer { host.close() }
-        let offline = "An offline computer may still have access until it reconnects. The removal never expires."
+        let offline = "An offline computer may still have access until it reconnects. It’s revoked there then, however long that takes."
         #expect(host.texts.contains("Revoke this permission?") && host.texts.contains(offline))
         #expect(host.control("On all computers")?.accessibilityTraits.contains(.selected) == true)
         #expect(host.control("Revoke on all computers") != nil)

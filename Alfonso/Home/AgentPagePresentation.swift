@@ -198,8 +198,7 @@ enum AgentPagePresentation {
 
     /// An age without its "ago": "now", "25m", "3h", "2d".
     static func compactAge(_ epochMs: Int64, now: Date) -> String {
-        let relative = BoardTime.relative(epochMs, now: now)
-        return relative.hasSuffix(" ago") ? String(relative.dropLast(4)) : relative
+        BoardTime.age(epochMs, now: now)
     }
 
     /// A wall-clock point in the shortest form that is still unambiguous: the

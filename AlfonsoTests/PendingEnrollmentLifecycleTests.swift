@@ -417,7 +417,7 @@ struct PendingEnrollmentLifecycleTests {
         await login.runApprovalWait()
         #expect(EnrollFlowStub.sent(fixture.host).map(\.path) == [active.path, challenge.path, collected.path])
         #expect(EnrollFlowStub.sent(fixture.host).allSatisfy { $0.authorization == "Bearer \(fixture.reply.enrollmentToken)" })
-        #expect(completions == [collected.body])
+        #expect(completions.map(AccountKeyProof.TestKeys.withoutCertificate) == [AccountKeyProof.TestKeys.withoutCertificate(collected.body)])
         #expect(joined.phase == .completed)
         #expect(script.mutations == [.writeFile, .removeFile, .removeToken])
     }
@@ -501,9 +501,9 @@ struct PendingEnrollmentLifecycleTests {
         let challenge = try Samples.case("joining: after approval: collect challenge")
         let collected = try Samples.case("joining: collect retried after installation")
         let signingKey = try Curve25519.Signing.PrivateKey(rawRepresentation: fixture.device.ed25519Seed)
-        let trust: DeviceApprovalCollectTrust = outcome == .keyMismatch
-            ? .pinned(RdvAccountSigningKeyPin(keyId: "0000000000000000", ed25519PublicKey: signingKey.publicKey))
-            : .firstEnrollment
+        let trust: AccountKeyTrust = outcome == .keyMismatch
+            ? .recorded(RdvAccountSigningKeyPin(keyId: "0000000000000000", ed25519PublicKey: signingKey.publicKey))
+            : .proof(.testing(.current))
         var completions: [Data] = []
         let login = try fixture.login(script.storage, trust: { trust }, complete: { body in
             completions.append(body)
@@ -524,7 +524,7 @@ struct PendingEnrollmentLifecycleTests {
         EnrollFlowStub.script(fixture.host, [active, challenge, reply])
         await login.runApprovalWait()
         #expect(EnrollFlowStub.sent(fixture.host).map(\.path) == [active.path, challenge.path, collected.path])
-        #expect(completions == (outcome == .completionFailure ? [collected.body] : []))
+        #expect(completions.map(AccountKeyProof.TestKeys.withoutCertificate) == (outcome == .completionFailure ? [AccountKeyProof.TestKeys.withoutCertificate(collected.body)] : []))
         switch outcome {
         case .missing, .inactive, .cancelled:
             #expect(joining.phase == .ended(outcome == .cancelled ? .cancelled : .unavailable))
@@ -748,13 +748,13 @@ struct PendingEnrollmentLifecycleTests {
                                            keyStore: try fixture.device.keyStore())
         var completions: [Data] = []
         let model = try JoiningApprovalModel(record: record, storage: script.storage, calls: calls,
-                                             now: { record.nextPollAt }, trust: { .firstEnrollment },
+                                             now: { record.nextPollAt }, trust: { .proof(.testing(.current)) },
                                              complete: { completions.append($0) })
         await model.poll()
         let sent = EnrollFlowStub.sent(host)
         #expect(sent.map(\.path) == [active.path, challenge.path, collected.path])
         #expect(sent.allSatisfy { $0.authorization == "Bearer \(fixture.reply.enrollmentToken)" })
-        #expect(completions == [collected.body])
+        #expect(completions.map(AccountKeyProof.TestKeys.withoutCertificate) == [AccountKeyProof.TestKeys.withoutCertificate(collected.body)])
         #expect(model.phase == .completed)
         #expect(script.mutations == [.writeFile, .removeFile, .removeToken])
     }
@@ -798,7 +798,7 @@ private struct Fixture {
     @MainActor
     func login(_ storage: PendingEnrollmentStorage, host: String? = nil,
                protectedData: ProtectedData = ProtectedData(available: true),
-               trust: @escaping () -> DeviceApprovalCollectTrust = { .firstEnrollment },
+               trust: @escaping () -> AccountKeyTrust = { .proof(.testing(.current)) },
                complete: @escaping (Data) async throws -> Void = { _ in Issue.record("unexpected approval collection") }) throws -> LoginModel {
         let login = LoginModel(client: try client(host: host ?? self.host), pendingStorage: storage,
                                 protectedDataAvailable: { protectedData.available && protectedData.storageIsAvailable() },

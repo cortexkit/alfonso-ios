@@ -5,13 +5,13 @@ import Testing
 /// Shared v18 replies and v1.1 rows for decoder, store and rendering checks.
 enum CacheWhyViewVectors {
     static let words: [(cause: String, sentence: String)] = [
-        ("over_limit", "Magic Context built the history because the context was full."),
-        ("explicit_flush", "Magic Context built the history because a flush was requested."),
-        ("cache_lost", "Magic Context built the history because the prompt cache was lost."),
-        ("history_changed", "Magic Context built the history because the conversation history changed."),
-        ("history_refresh", "Magic Context built the history to refresh it."),
-        ("execute", "Magic Context built the history to apply its changes."),
-        ("some_future_cause", "Magic Context built the history for another reason."),
+        ("over_limit", "Context and Memory Manager built the history because the context was full."),
+        ("explicit_flush", "Context and Memory Manager built the history because a flush was requested."),
+        ("cache_lost", "Context and Memory Manager built the history because the prompt cache was lost."),
+        ("history_changed", "Context and Memory Manager built the history because the conversation history changed."),
+        ("history_refresh", "Context and Memory Manager built the history to refresh it."),
+        ("execute", "Context and Memory Manager built the history to apply its changes."),
+        ("some_future_cause", "Context and Memory Manager built the history for another reason."),
     ]
 
     static func response() throws -> [String: Any] {
@@ -60,7 +60,7 @@ extension MagicContextReadVectorTests {
             #expect(text.contains("The rebuilt history was refused.") == (decision.status == "refused"))
             #expect(text.contains("The rebuilt history wasn’t delivered.") == (decision.status == "undelivered"))
         }
-        #expect(SessionDiagnosticsPresentation.viewReason("publication") == "Magic Context built the history for another reason")
+        #expect(SessionDiagnosticsPresentation.viewReason("publication") == "Context and Memory Manager built the history for another reason")
     }
 
     @Test func viewReasonKeepsChangesDropsEmergencyAndOpenValues() throws {
@@ -79,7 +79,7 @@ extension MagicContextReadVectorTests {
         #expect(decision.inputTokens == 83_000)
         #expect(decision.materialized == true)
         #expect(SessionDiagnosticsPresentation.reason(decision) == """
-            Magic Context built the history because the context was full, in an emergency pass. \
+            Context and Memory Manager built the history because the context was full, in an emergency pass. \
             Changed: model model/a → model/b, system prompt, tools. Dropped 4 messages (12k tokens).
             """)
     }
@@ -122,7 +122,7 @@ extension UsageCacheCausesVectorTests {
         let decisions = try MagicContextReads.cacheWhy(MagicContextV10Samples.reply("cache-why-views.json", method: .contextCacheWhy)).decisions
         let joined = try #require(decisions.first { $0.viewVersion == changed.viewVersion })
         #expect(joined.cause == "explicit_flush")
-        #expect(SessionDiagnosticsPresentation.reason(joined) == "Magic Context built the history because a flush was requested.")
+        #expect(SessionDiagnosticsPresentation.reason(joined) == "Context and Memory Manager built the history because a flush was requested.")
         #expect(rows.first { $0.stepRef == "expired-evidence" }?.viewVersion == nil)
         let olderRows = try UsageCacheCausesVectors.rows(feed: feed)
         if feed {

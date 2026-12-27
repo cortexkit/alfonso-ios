@@ -14,7 +14,7 @@ import LocalAuthentication
 /// key is this app's own, stored under its own keychain item, and never the
 /// transport identity or any other key that authenticates this phone
 /// elsewhere. A fleet-mode vault is answered with the Connected Devices
-/// consent key instead (`SecretFleetApprovalKey`).
+/// consent key instead.
 protocol SecretApprovalSigner: Sendable {
     /// The 65-byte uncompressed SEC1 P-256 public key the vault registers.
     func publicKeyX963() throws(SecretFault) -> Data

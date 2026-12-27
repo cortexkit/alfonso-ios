@@ -27,11 +27,11 @@
         617
       ],
       [
-        332,
+        336,
         191
       ]
     ],
-    "label" : "Studio is already paired with it, and stays paired. Only the check that this is the official app can't be done here.",
+    "label" : "This device stays paired with Studio. Only the check that this is the official app can't be done here.",
     "readingOrder" : 1,
     "traits" : 64
   },

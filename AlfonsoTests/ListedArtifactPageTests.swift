@@ -114,7 +114,7 @@ struct ListedArtifactPageTests {
          "style.css was left out: the page's original file has changed since it was saved."),
         ("source_unavailable", .sourceUnavailable,
          "style.css was left out: the Fonso's files can't be read right now."),
-        ("source_moved_elsewhere", .other("source_moved_elsewhere"), "style.css was left out: left out."),
+        ("source_moved_elsewhere", .other("source_moved_elsewhere"), "style.css was left out: reason unknown."),
     ])
     func eachSourceReasonHasItsOwnLine(code: String, reason: PageOmission.Reason, line: String) throws {
         let omission = try #require(PageOmission(json: ["path": "style.css", "reason": code]))

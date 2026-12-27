@@ -300,20 +300,20 @@ extension PermissionsFleetViewModel {
         func lines<State>(_ computers: [PermissionKeptRemoval.Computer<State>], status: (State) -> String) -> [String] {
             computers.map { "\(name($0)): \(status($0.state))" }
         }
+        let words = KeptRemovalWords(isRefusal: row.grant.effect == "deny")
         switch row.grant.keptRemoval {
         case .notKept: return ([], [])
-        case .local: return ([String(localized: .Permissions.permRemovedFrom(computer: source))], [])
+        case .local: return ([words.from(source)], [])
         case let .awaitingRecord(computers), let .inProgress(computers):
             // The row is kept here because it's removed here. Of the others only their own word counts.
             let others = computers.filter { !$0.isThis }
             let waiting = others.filter { $0.state != .applied }.map(name)
-            return ([PermissionRevokeWords.removed(on: [source] + others.filter { $0.state == .applied }.map(name))],
-                    waiting.isEmpty ? [] : [PermissionRevokeWords.unconfirmed(waiting)])
+            return ([words.on([source] + others.filter { $0.state == .applied }.map(name))],
+                    waiting.isEmpty ? [] : [words.unconfirmed(waiting)])
         case let .complete(computers):
-            return ([String(localized: .Permissions.permRemovedAll)] + lines(computers, status: Self.removalStateLabel), [])
+            return ([words.everywhere] + lines(computers, status: words.state), [])
         case let .failed(computers):
-            return ([String(localized: .Permissions.permRemovedFailed(computer: source))]
-                + lines(computers, status: Self.grantStateLabel), [])
+            return ([words.failed(source)] + lines(computers) { $0 == .removed ? words.removed : Self.grantStateLabel($0) }, [])
         case .unreadable:
             return ([String(localized: .Permissions.permRemovalUnknown)], [])
         }
@@ -332,9 +332,37 @@ extension PermissionsFleetViewModel {
         }
     }
 
-    private static func removalStateLabel(_ state: PermissionKeptRemoval.RemovalState) -> String {
+}
+
+/// What became of a permission or of a refusal that somebody took away. A permission is revoked. A refusal is removed: "Revoked" below a
+/// "Don't allow" would say the opposite of what happened.
+private struct KeptRemovalWords {
+    let isRefusal: Bool
+
+    var everywhere: String { String(localized: isRefusal ? .Permissions.permRefusalRemovedAll : .Permissions.permRemovedAll) }
+    var removed: String { String(localized: isRefusal ? .Permissions.permRefusalStateRemoved : .Permissions.permStateRemoved) }
+
+    func from(_ computer: String) -> String {
+        String(localized: isRefusal ? .Permissions.permRefusalRemovedFrom(computer: computer) : .Permissions.permRemovedFrom(computer: computer))
+    }
+
+    func on(_ computers: [String]) -> String {
+        isRefusal ? String(localized: .Permissions.permRefusalRemovedOn(computers: PermissionSigningWords.list(computers)))
+            : PermissionRevokeWords.removed(on: computers)
+    }
+
+    func unconfirmed(_ computers: [String]) -> String {
+        isRefusal ? String(localized: .Permissions.permRefusalUnconfirmed(computers: PermissionSigningWords.list(computers)))
+            : PermissionRevokeWords.unconfirmed(computers)
+    }
+
+    func failed(_ computer: String) -> String {
+        String(localized: isRefusal ? .Permissions.permRefusalRemovedFailed(computer: computer) : .Permissions.permRemovedFailed(computer: computer))
+    }
+
+    func state(_ state: PermissionKeptRemoval.RemovalState) -> String {
         switch state {
-        case .applied: String(localized: .Permissions.permStateRemoved)
+        case .applied: removed
         case .queued: String(localized: .Permissions.permStateWaiting)
         case .pending: String(localized: .Permissions.permStateSent)
         case .unconfirmed: String(localized: .Permissions.permStateNotConfirmed)

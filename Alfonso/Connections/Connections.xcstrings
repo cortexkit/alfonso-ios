@@ -1254,7 +1254,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may use every action on %(connection)@."
+            "value": "This Fonso may use every action on %(connection)@."
           }
         }
       }
@@ -1266,7 +1266,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ may not use every action on %(connection)@."
+            "value": "%(name)@ may not use any action on %(connection)@."
           }
         }
       }
@@ -1278,7 +1278,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may not use every action on %(connection)@."
+            "value": "This Fonso may not use any action on %(connection)@."
           }
         }
       }
@@ -1290,7 +1290,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Fonso may use every action on %(connection)@."
+            "value": "No Fonso may use any action on %(connection)@."
           }
         }
       }
@@ -1338,7 +1338,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may use every action on %(connection)@ except sending email."
+            "value": "This Fonso may use every action on %(connection)@ except sending email."
           }
         }
       }
@@ -1386,7 +1386,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may %(does)@ anyone at %(domain)@."
+            "value": "This Fonso may %(does)@ anyone at %(domain)@."
           }
         }
       }
@@ -1410,7 +1410,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may not %(does)@ anyone at %(domain)@."
+            "value": "This Fonso may not %(does)@ anyone at %(domain)@."
           }
         }
       }
@@ -1446,7 +1446,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may %(does)@ %(target)@."
+            "value": "This Fonso may %(does)@ %(target)@."
           }
         }
       }
@@ -1470,7 +1470,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may not %(does)@ %(target)@."
+            "value": "This Fonso may not %(does)@ %(target)@."
           }
         }
       }
@@ -1518,7 +1518,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may %(does)@ %(site)@ and its subdomains."
+            "value": "This Fonso may %(does)@ %(site)@ and its subdomains."
           }
         }
       }
@@ -1542,7 +1542,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may not %(does)@ %(site)@ and its subdomains."
+            "value": "This Fonso may not %(does)@ %(site)@ and its subdomains."
           }
         }
       }
@@ -1590,7 +1590,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may use “%(action)@” every time."
+            "value": "This Fonso may use “%(action)@” every time."
           }
         }
       }
@@ -1602,7 +1602,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ may not use “%(action)@” every time."
+            "value": "%(name)@ may never use “%(action)@”."
           }
         }
       }
@@ -1614,7 +1614,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may not use “%(action)@” every time."
+            "value": "This Fonso may never use “%(action)@”."
           }
         }
       }
@@ -1626,7 +1626,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Fonso may use “%(action)@” every time."
+            "value": "No Fonso may ever use “%(action)@”."
           }
         }
       }
@@ -1710,7 +1710,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may use “%(action)@” for anyone at %(domain)@."
+            "value": "This Fonso may use “%(action)@” for anyone at %(domain)@."
           }
         }
       }
@@ -1734,7 +1734,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may not use “%(action)@” for anyone at %(domain)@."
+            "value": "This Fonso may not use “%(action)@” for anyone at %(domain)@."
           }
         }
       }
@@ -1770,7 +1770,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may use “%(action)@” for %(target)@."
+            "value": "This Fonso may use “%(action)@” for %(target)@."
           }
         }
       }
@@ -1794,7 +1794,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may not use “%(action)@” for %(target)@."
+            "value": "This Fonso may not use “%(action)@” for %(target)@."
           }
         }
       }
@@ -1842,7 +1842,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may use “%(action)@” for %(site)@ and its subdomains."
+            "value": "This Fonso may use “%(action)@” for %(site)@ and its subdomains."
           }
         }
       }
@@ -1866,7 +1866,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Fonso may not use “%(action)@” for %(site)@ and its subdomains."
+            "value": "This Fonso may not use “%(action)@” for %(site)@ and its subdomains."
           }
         }
       }

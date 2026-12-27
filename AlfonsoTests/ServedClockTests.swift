@@ -130,112 +130,111 @@ struct ServedTimeSamplesTests {
 struct ComputerTimeStoreTests {
     /// The computer's time when it served the first card.
     private static let filed: Int64 = 1_800_000_000_000
-    private static let approve = "Verify it’s you to approve"
-
     private struct Bench {
-        let client: ConfigConsentClient
+        let client: ScriptedConsentClient
         let store: ElicitationStore
-        let phone: ConfigConsentClock
+        let phone: WallClock
         let steady: SteadyClock
     }
 
-    /// One computer holding a settings card, read by a phone whose clock is
-    /// `phoneOffBy` seconds away from the computer's.
-    private static func bench(phoneOffBy seconds: Double) async throws -> Bench {
-        let harness = try await ConfigPlanCardTests.harness()
-        let phone = harness.clock
-        phone.date = Date(timeIntervalSince1970: Double(filed) / 1_000 + seconds)
-        let steady = SteadyClock()
-        let store = ElicitationStore(clients: [harness.client], now: { phone.date }, dispatchNow: { steady.now },
-                                     configConsent: harness.store.configConsent)
-        return Bench(client: harness.client, store: store, phone: phone, steady: steady)
+    private final class WallClock: Sendable {
+        private let value: Synchronization.Mutex<Date>
+        init(_ date: Date) { value = Synchronization.Mutex(date) }
+        var date: Date { value.withLock { $0 } }
+        func setAhead(seconds: Double) { value.withLock { $0 += seconds } }
     }
 
-    /// Serves the settings card to the next read, ending `expiresIn` after it
-    /// was filed.
-    private static func serve(expiresIn: Int64, servedAtMs: Int64, to client: ConfigConsentClient) async throws {
-        await client.script(.consentGet, try ConfigPlanCardTests.served {
+    private static func bench(phoneOffBy seconds: Double) -> Bench {
+        let client = ScriptedConsentClient(), steady = SteadyClock()
+        let phone = WallClock(Date(timeIntervalSince1970: Double(filed) / 1_000 + seconds))
+        let store = ElicitationStore(clients: [client], now: { phone.date }, dispatchNow: { steady.now })
+        return Bench(client: client, store: store, phone: phone, steady: steady)
+    }
+
+    private static func read(expiresIn: Int64, servedAtMs: Int64, in bench: Bench) async throws -> ElicitationRecord {
+        let wire = try ConfigConsentSamples.typedCard {
             $0["createdAtMs"] = filed
             $0["expiresAtMs"] = filed + expiresIn
+            $0["expiresInMs"] = max(0, filed + expiresIn - servedAtMs)
             $0["servedAtMs"] = servedAtMs
-        })
+        }
+        await bench.client.setGet(ConsentFixture.data(wire))
+        let id = try #require(wire["elicitationId"] as? String)
+        return try #require(await bench.store.loadRecord(id: id))
     }
 
-    private static func load(_ store: ElicitationStore) async throws -> ElicitationRecord {
-        let record = try #require(await store.loadRecord(id: "el_1"))
-        store.configPlanModel(for: record).ownerCheck = .faceID
-        return record
-    }
-
-    /// The card's page, opened as the app opens it, without a clock.
-    private static func page(_ record: ElicitationRecord, _ store: ElicitationStore) throws -> (ElicitationScreen, ConfigPlanCardView) {
-        let screen = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"])
-        screen.loadViewIfNeeded()
-        let card = try #require(screen.view.subviews.compactMap { $0 as? ConfigPlanCardView }.first)
-        card.refreshContent()
-        return (screen, card)
+    private static func page(_ record: ElicitationRecord, in bench: Bench) throws -> ApprovalPageTests.Phone {
+        let wallTime = Int64(bench.phone.date.timeIntervalSince1970 * 1_000)
+        return try ApprovalSignedPageTests.open(#require(record.served?.json), at: wallTime,
+                                              servedAt: Int64(bench.store.nowMillis(for: record.computer)))
     }
 
     @Test func aFreshCardIsOpenOnAPhoneTenMinutesAhead() async throws {
-        let bench = try await Self.bench(phoneOffBy: 600)
-        try await Self.serve(expiresIn: 300_000, servedAtMs: Self.filed, to: bench.client)
-        let record = try await Self.load(bench.store)
-        let (screen, card) = try Self.page(record, bench.store)
-        defer { withExtendedLifetime(screen) {} }
-        let labels = SecretUseSamples.accessibilityLabels(in: card)
-        #expect(labels.contains("Expires in 5 min"))
-        #expect(labels.contains(Self.approve))
-        #expect(bench.store.configPlanModel(for: record).offersApprove(record, store: bench.store))
+        let bench = Self.bench(phoneOffBy: 600)
+        let record = try await Self.read(expiresIn: 300_000, servedAtMs: Self.filed, in: bench)
+        let phone = try Self.page(record, in: bench)
+        let page = try #require(phone.page)
+        guard case let .at(steady) = page.end else { Issue.record("No served deadline"); return }
+        #expect(steady - phone.steady == 300_000)
+        #expect(page.signed?.yes?.choice.id == "approve")
+        #expect(UIKitComparison.visibleTexts(in: phone.view).contains { $0.contains("Expires in 5 min") })
     }
 
     @Test func aCardThatEndedOffersNothingOnAPhoneTenMinutesBehind() async throws {
-        let bench = try await Self.bench(phoneOffBy: -600)
-        try await Self.serve(expiresIn: -60_000, servedAtMs: Self.filed, to: bench.client)
-        let record = try await Self.load(bench.store)
-        let (screen, card) = try Self.page(record, bench.store)
-        defer { withExtendedLifetime(screen) {} }
-        let labels = SecretUseSamples.accessibilityLabels(in: card)
-        #expect(labels.contains("Expired"))
-        #expect(!labels.contains(Self.approve))
-        #expect(!labels.contains("Decline"))
-        #expect(!bench.store.configPlanModel(for: record).offersApprove(record, store: bench.store))
+        let bench = Self.bench(phoneOffBy: -600)
+        let record = try await Self.read(expiresIn: -60_000, servedAtMs: Self.filed, in: bench)
+        let phone = try Self.page(record, in: bench)
+        let page = try #require(phone.page)
+        guard case .over = page.state else { Issue.record("The page did not expire: \(page.state)"); return }
+        #expect(page.signed?.yes == nil)
+        #expect(!page.options.contains { $0.isReady })
     }
 
-    /// Setting the phone's clock while the card is open doesn't move its
-    /// countdown; time that really passes does.
     @Test func settingThePhonesClockLeavesAnOpenCardAlone() async throws {
-        let bench = try await Self.bench(phoneOffBy: 0)
-        try await Self.serve(expiresIn: 300_000, servedAtMs: Self.filed, to: bench.client)
-        let record = try await Self.load(bench.store)
-        let (screen, card) = try Self.page(record, bench.store)
-        defer { withExtendedLifetime(screen) {} }
-        bench.phone.date += 3_600
+        let bench = Self.bench(phoneOffBy: 0)
+        let record = try await Self.read(expiresIn: 300_000, servedAtMs: Self.filed, in: bench)
+        let phone = try Self.page(record, in: bench)
+        bench.phone.setAhead(seconds: 3_600)
         bench.steady.advance(seconds: 60)
-        card.secondDidChange()
-        #expect(SecretUseSamples.accessibilityLabels(in: card).contains("Expires in 4 min"))
+        phone.advance(60_000)
+        #expect(bench.store.nowMillis(for: record.computer) == UInt64(Self.filed + 60_000))
+        let page = try #require(phone.page)
+        guard case let .at(steady) = page.end else { Issue.record("No served deadline"); return }
+        #expect(steady - phone.steady == 240_000)
+        // At its end the card is read once more, and by then the computer's clock has gone on, too.
+        let served = try #require(record.served?.json)
+        var later = try #require(JSONSerialization.jsonObject(with: served) as? [String: Any])
+        later["servedAtMs"] = Self.filed + 300_000
+        let ended = ConsentFixture.data(later)
+        phone.readCard = { [unowned phone] _ in .answered(body: ended, age: phone.age) }
         bench.steady.advance(seconds: 240)
-        card.secondDidChange()
-        let labels = SecretUseSamples.accessibilityLabels(in: card)
-        #expect(labels.contains("Expired"))
-        #expect(!labels.contains(Self.approve))
+        phone.advance(240_000)
+        #expect(bench.store.nowMillis(for: record.computer) == UInt64(Self.filed + 300_000))
+        guard case .over? = phone.page?.state else { Issue.record("The steady clock did not end the card"); return }
+        #expect(phone.page?.signed?.yes == nil)
     }
 
-    /// The computer refuses an approval stamped outside its window, so the
-    /// signed time is the computer's: here the one its last reply before
-    /// signing carried.
     @Test func aSettingsApprovalIsSignedWithTheComputersTime() async throws {
-        let bench = try await Self.bench(phoneOffBy: 600)
-        for servedAfter in [0, 7_000, 9_000] as [Int64] {
-            try await Self.serve(expiresIn: 300_000, servedAtMs: Self.filed + servedAfter, to: bench.client)
+        let bench = Self.bench(phoneOffBy: 600)
+        _ = try await Self.read(expiresIn: 300_000, servedAtMs: Self.filed, in: bench)
+        let record = try await Self.read(expiresIn: 300_000, servedAtMs: Self.filed + 7_000, in: bench)
+        let phone = try Self.page(record, in: bench)
+        phone.advance(1_000)
+        let page = try #require(phone.page), yes = try #require(page.signed?.yes)
+        phone.tell(.allow(version: page.version, length: yes.choice.id, things: yes.things))
+        let expected: String
+        if let confirmation = phone.page, let armed = confirmation.signed?.yes, armed.isArmed {
+            phone.advance(1_000)
+            phone.tell(.allow(version: confirmation.version, length: armed.choice.id, things: armed.things))
+            expected = "1800000009000"
+        } else {
+            expected = "1800000008000"
         }
-        await bench.client.script(.consentAnswer, try ConfigPlanCardTests.reply("approve"))
-        let record = try await Self.load(bench.store)
-        await bench.store.configPlanModel(for: record).approve(record, store: bench.store)
-        let answers = await bench.client.calls(.consentAnswer)
-        try #require(answers.count == 1)
-        let statement = try ConfigPlanCardTests.sentStatement(answers[0]).bytes
+        guard case let .sign(_, _, statement)? = phone.asked.last(where: { if case .sign = $0 { true } else { false } }) else {
+            Issue.record("No settings approval was prepared"); return
+        }
         let members = try #require(JSONSerialization.jsonObject(with: statement) as? [String: String])
-        #expect(members["issued_at_ms"] == "1800000007000")
+        #expect(members["issued_at_ms"] == expected)
     }
 
     /// Two computers whose clocks differ, and one whose Approvals is too old

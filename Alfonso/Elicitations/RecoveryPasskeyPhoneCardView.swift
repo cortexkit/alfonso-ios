@@ -173,7 +173,7 @@ final class RecoveryPasskeyPhoneCardView: ApprovalCardBody {
         }
         switch readyFailure {
         case .seal: rows += failure()
-        case .decline: rows.append(warning(ElicitationFailure.notAnsweredLine))
+        case .decline: rows.append(warning(String(localized: .Elicitations.lineNotAnswered)))
         case .passkeyLeft: rows.append(warning(Self.passkeyLeft))
         case nil:
             if !approval { rows += failure() }

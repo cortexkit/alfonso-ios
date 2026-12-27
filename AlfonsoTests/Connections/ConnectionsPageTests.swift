@@ -573,7 +573,7 @@ struct ConnectionsPageTests {
             page.presentedViewController?.viewIfLoaded?.window != nil && page.presentedViewController?.transitionCoordinator == nil
         }
         #expect(host.texts().contains("Remove this refusal?"))
-        #expect(host.texts().contains { $0.contains("Removing this refusal on Home may allow this action. Other settings and rules will apply.") })
+        #expect(host.texts().contains { $0.contains("Removing this refusal on Home may allow this action. The other settings and rules still apply.") })
         try host.hit(try #require(host.view(label: "Remove") as? UIControl))
         try host.tap(label: "Cancel")
         try await readTestProgress { page.presentedViewController == nil }

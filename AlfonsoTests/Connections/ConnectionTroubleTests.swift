@@ -87,7 +87,7 @@ struct ConnectionTroubleTests {
         ("rules-add-disk-full", "store_failure", nil),
     ] as [(String, String, String?)])
     func aRecordedRefusalSaysWhy(_ file: String, code: String, sentence: String?) throws {
-        let body = try #require((try CausesBesideTests.object("reasons-v1.1-pretag/\(file).json")["reply"] as? [String: Any])?["body"] as? [String: Any])
+        let body = try #require((try CausesBesideTests.object("reasons-v1.1/\(file).json")["reply"] as? [String: Any])?["body"] as? [String: Any])
         let refusal = body["error"] as? [String: Any] ?? body
         #expect(refusal["code"] as? String == code)
         let causes = try #require(Trouble.Causes(in: refusal["detail"] as? [String: Any]))
@@ -97,7 +97,7 @@ struct ConnectionTroubleTests {
     }
 
     @Test func aConnectionWithoutATrustedCertificateSaysSo() throws {
-        let rows = try #require(try CausesBesideTests.object("reasons-v1.1-pretag/overview-certificate.json")["connections"] as? [[String: Any]])
+        let rows = try #require(try CausesBesideTests.object("reasons-v1.1/overview-certificate.json")["connections"] as? [[String: Any]])
         let broken = try Self.connections(rows).filter { $0.problem != nil }
         #expect(broken.map { $0.problemNote(on: "Home")?.reasonSaid }
             == [Self.proxy, "The certificate of this service isn’t trusted, so there’s no connection."])

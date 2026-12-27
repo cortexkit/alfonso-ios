@@ -221,7 +221,7 @@ struct UserFacingCopyTests {
         (path: "Alfonso/Permissions/Signing/PermissionSigningWords.swift", text: "This “no” goes away on all your computers."),
         (path: "Alfonso/Home/ComputerMoveWords.swift", text: "Reading your computers…"),
         (path: "Alfonso/Home/ComputerMoveWords.swift", text: "%(computer)@ isn’t one of your computers any more."),
-        (path: "Alfonso/Home/ComputerMoveWords.swift", text: "another computer isn’t one of your computers any more."),
+        (path: "Alfonso/Home/ComputerMoveWords.swift", text: "The other computer isn’t one of your computers any more."),
         (path: "Alfonso/Home/ComputerMoveWords.swift",
          text: "Your computers aren’t connected to each other yet. Try again in a moment."),
         (path: "Alfonso/Home/ComputerMoveWords.swift", text: "Sharing between your computers is off, so %(name)@ can’t move."),

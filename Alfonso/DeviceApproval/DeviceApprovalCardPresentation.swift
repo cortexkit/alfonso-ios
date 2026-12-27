@@ -359,7 +359,7 @@ struct DeviceApprovalCardPresentation: Equatable {
     /// Device names are chosen by whoever enrolled the device, so they are
     /// quoted and never read as the app's own label. Hidden characters that
     /// break lines or change reading order show as visible codes.
-    static func quoted(_ name: String) -> String { "\u{201C}\(VisibleCodes.display(name))\u{201D}" }
+    static func quoted(_ name: String) -> String { String(localized: .DeviceApproval.quotedName(name: VisibleCodes.display(name))) }
 
     /// The name of a device that wants to join, or nil when it holds as many
     /// digits as a code. A device knows its own code and chooses its own name,

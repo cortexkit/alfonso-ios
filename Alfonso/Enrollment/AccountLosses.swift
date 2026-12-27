@@ -66,7 +66,7 @@ enum ThingOnTheWay: Hashable, Sendable {
     init?(_ operation: FedOperation) {
         guard operation.isMutation else { return nil }
         switch operation {
-        case .consentAnswer, .presenceAnswer, .secretApprove, .accessApprove, .recoveryPasskeySealPhone,
+        case .consentAnswer, .presenceAnswer, .recoveryPasskeySealPhone,
              .projectApproveRootConfirmed, .workspaceApproveRootConfirmed: self = .approval
         case .askPersistAnswer: self = .answer
         case .askRequestClarification: self = .question
@@ -85,10 +85,11 @@ enum ThingOnTheWay: Hashable, Sendable {
         case .agentSwitchHarness: self = .harnessMove
         case .agentSwitchHarnessCancel: self = .stoppingHarnessMove
 
-        // The stores of messages, posts, notes, room actions, moves and saved
-        // resets know their own, also after a restart of the app.
+        // The stores of messages, posts, notes, room actions, moves, saved
+        // resets and vault answers know their own, also after a restart of the app.
         case .sessionEnqueueUserMessage, .roomsPost, .reviewCreate, .reviewRound,
-             .roomsCreate, .roomsInvite, .roomsLeave, .roomsAdjourn, .agentMove, .usageUseSavedReset: return nil
+             .roomsCreate, .roomsInvite, .roomsLeave, .roomsAdjourn, .agentMove, .usageUseSavedReset,
+             .secretApprove, .accessApprove: return nil
 
         // The app sends these by itself, or as one step of something that is
         // already counted.

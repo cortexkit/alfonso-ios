@@ -16,6 +16,8 @@ final class ApprovalDesk {
         let id: String
         let client: any ManagementClient
         let clock: ServedClock
+        /// Its vault, for what a vault has to allow first.
+        var vault: (@MainActor () -> SecretVaultSession?)? = nil
     }
 
     /// What this phone calls the things that a request can name.
@@ -63,6 +65,9 @@ final class ApprovalDesk {
     @ObservationIgnored private var proofs: [String: Rules.AppProof] = [:]
     /// The computers whose last reading failed, so that a page that waits for one is read again when it answers.
     @ObservationIgnored private var away = Set<String>()
+    /// The computers whose last reading succeeded. What waits to go to a vault goes when its computer answers again.
+    @ObservationIgnored private var here = Set<String>()
+    @ObservationIgnored private let answers: VaultAnswers?
     @ObservationIgnored private let running = Running()
 
     /// Ends the tasks with the desk.
@@ -77,20 +82,22 @@ final class ApprovalDesk {
 
     /// `date` is the phone's time of day.
     convenience init(computers: [Computer], registry: ConfigConsentKeyRegistry, names: @escaping () -> Names, date: @escaping @Sendable () -> Date,
-                     fingerprint: @escaping @Sendable () async -> String?) {
+                     kept: VaultAnswerStore = AppStores.current.vaultAnswers, fingerprint: @escaping @Sendable () async -> String?) {
         let byID = Dictionary(computers.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let field = ApprovalField(), now: @Sendable () -> Rules.Now = { AppApprovalHands.moment(date()) }
         let calls = ApprovalCalls(client: { @MainActor in byID[$0]?.client }, clock: { @MainActor in byID[$0]?.clock },
                                   now: now, clockAhead: { PhoneClockCheck.shared.aheadOfPhone() })
-        let keys = ApprovalKeys(registry: registry, client: { byID[$0]?.client }, clock: { byID[$0]?.clock }, now: now)
-        self.init(computers: computers, hands: AppApprovalHands(calls: calls, keys: keys, field: field, now: now), field: field, names: names,
-                  now: now, fingerprint: fingerprint)
+        let vaults = ApprovalKeys.Vaults(computer: { vault in computers.first { $0.client.vaultMemberID == vault }?.id }, session: { byID[$0]?.vault.flatMap { $0() } })
+        let keys = ApprovalKeys(registry: registry, client: { byID[$0]?.client }, clock: { byID[$0]?.clock }, now: now, vaults: vaults)
+        let answers = VaultAnswers(hands: AppVaultAnswerHands(calls: calls, keys: keys, moment: now), store: kept, computers: Set(byID.keys))
+        self.init(computers: computers, hands: AppApprovalHands(calls: calls, keys: keys, field: field, answers: answers, now: now), field: field,
+                  answers: answers, names: names, now: now, fingerprint: fingerprint)
     }
 
-    init(computers: [Computer], hands: any ApprovalHands, field: ApprovalField = ApprovalField(), names: @escaping () -> Names,
+    init(computers: [Computer], hands: any ApprovalHands, field: ApprovalField = ApprovalField(), answers: VaultAnswers? = nil, names: @escaping () -> Names,
          now: @escaping @Sendable () -> Rules.Now = { AppApprovalHands.moment() }, fingerprint: @escaping @Sendable () async -> String?) {
         (self.computers, self.names, self.fingerprint, self.field) = (computers, names, fingerprint, field)
-        self.now = now
+        (self.now, self.answers) = (now, answers)
         driver = ApprovalDriver(hands: hands)
         running.tasks = [
             Task { [driver] in await driver.run() },
@@ -105,6 +112,12 @@ final class ApprovalDesk {
                 }
             },
         ]
+        if let answers {
+            running.tasks += [
+                Task { await answers.run() },
+                Task { [driver] in for await news in answers.news { driver.tell(.vault(news)) } },
+            ]
+        }
         // The check of the person makes the app inactive for a moment, which doesn't count as leaving it. Both are told while the notification
         // is posted: a task for each could run after the app was asleep, and then in the wrong order.
         running.observers = [(UIApplication.didEnterBackgroundNotification, false), (UIApplication.willEnterForegroundNotification, true)].map { name, isInFront in
@@ -171,8 +184,10 @@ final class ApprovalDesk {
     private func take(_ showing: ApprovalDriver.Showing) {
         // What was still on its way when the page was closed, or when another request was opened.
         guard let open, let asked, showing.opened == .init(computer: asked.computer, id: asked.id) else { return }
+        let before = self.showing.page
         self.showing = showing
         guard let page = showing.page else { return }
+        if let before, before.id == page.id, let pattern = Self.feedback(from: before.state, to: page.state) { Haptics.play(pattern) }
         let request = Request(computer: open.computer, id: page.id)
         if request != open { self.open = request }
         let unnamed = Unnamed(project: page.what?.spending?.projectID ?? page.what?.media?.projectID, saved: page.what?.spending?.credentialID)
@@ -181,6 +196,24 @@ final class ApprovalDesk {
             onUnnamed?(unnamed)
         }
         if case .settled = page.state, settled.insert(request).inserted { onSettled?(request) }
+    }
+
+    /// What the phone plays when the open request changes. Only an answer that was given on this page is felt: one that is opened when it's over,
+    /// or that another device answers, stays still.
+    static func feedback(from old: Rules.State, to new: Rules.State) -> Haptics.Pattern? {
+        let isLate: Bool
+        switch old {
+        case .sending, .atTheVault: isLate = false
+        // The answer had left, and only now it's known what became of it.
+        case .unsure, .notKnown: isLate = true
+        default: return nil
+        }
+        switch new {
+        case let .settled(settled): return settled.by == .thisPhone ? .success : .warning
+        // The computer has refused it, or the request says something else now.
+        case .open where !isLate: return .warning
+        default: return nil
+        }
     }
 
     // MARK: What the lists bring
@@ -203,6 +236,7 @@ final class ApprovalDesk {
         guard computers.indices.contains(index) else { return nil }
         let computer = computers[index]
         sayProof(of: computer)
+        if here.insert(computer.id).inserted { answers?.tell(computer.id, isHere: true) }
         if away.remove(computer.id) != nil, open?.computer == computer.id { driver.tell(.lookAgain) }
         return computer
     }
@@ -210,6 +244,7 @@ final class ApprovalDesk {
     func didNotAnswer(_ index: Int) {
         guard computers.indices.contains(index) else { return }
         let id = computers[index].id
+        if here.remove(id) != nil { answers?.tell(id, isHere: false) }
         if away.insert(id).inserted, open?.computer == id { driver.tell(.connectionEnded) }
     }
 
@@ -237,12 +272,8 @@ final class ApprovalDesk {
             guard let name = names.computers[computer.id] else { continue }
             for id in [names.machineIDs[computer.id], computer.client.vaultMemberID].compactMap({ $0 }) { computers[id] = name }
         }
-        let check: Rules.App.Check = switch DeviceOwnerCheck.current() {
-        case .faceID: .faceID
-        case .touchID: .touchID
-        case .passcode: .screenLock
-        }
-        driver.tell(Rules.App(device: UIDevice.current.userInterfaceIdiom == .pad ? .ipad : .iphone, check: check, computers: computers,
+        driver.tell(Rules.App(languages: Bundle.main.preferredLocalizations,
+                              device: UIDevice.current.userInterfaceIdiom == .pad ? .ipad : .iphone, check: DeviceOwnerCheck.current().inWords, computers: computers,
                               fonsos: names.fonsos, projects: names.projects, workspaces: names.workspaces, providers: ProviderNames.byID,
                               saved: names.saved))
         if let open { driver.tell(.names(ruleNames(for: open.computer))) }
@@ -278,4 +309,15 @@ struct ServedCard: Equatable, Sendable {
     /// Each reading carries the time at which it was served, so two readings of one unchanged card always differ. Whether a card has changed is
     /// said by what is read from it.
     static func == (_: Self, _: Self) -> Bool { true }
+}
+
+extension DeviceOwnerCheck {
+    /// Its name in the sentences of the shared rules.
+    var inWords: ApprovalMachine.App.Check {
+        switch self {
+        case .faceID: .faceID
+        case .touchID: .touchID
+        case .passcode: .screenLock
+        }
+    }
 }

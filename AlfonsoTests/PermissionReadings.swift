@@ -71,13 +71,6 @@ enum PermissionReading {
         ]
     }
 
-    /// A yes signed with the test's key, as the app sends it.
-    static func approval(of card: SignedCard, choice: String, nowMs: Int64) throws -> GrantAnswer.Approval? {
-        let toSign = try card.prepare(.init(choice: choice, nowMs: nowMs, clock: .computer, key: SignedPhone.fingerprint))
-        return try GrantAnswer.Approval(choice, toSign, madeAtMs: nowMs, signer: SignedPhone.fingerprint,
-                                        signature: SignedPhone.signatures(over: toSign.bytes).small, publicKey: SignedPhone.publicKey)
-    }
-
     /// One text for each reading, so that two can be compared.
     static func text(_ reading: Object) throws -> String {
         String(decoding: try JSONSerialization.data(withJSONObject: reading, options: [.sortedKeys, .prettyPrinted,

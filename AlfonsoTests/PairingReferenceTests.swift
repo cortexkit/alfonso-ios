@@ -438,7 +438,7 @@ struct PairingNativeControllerTests {
                 try await PairingReferenceTests.wait { UIKitComparison.accessibility(in: window).contains { $0.label == spoken } }
                 let labels = UIKitComparison.accessibility(in: window).compactMap(\.label)
                 #expect(labels.contains("On your account") == isAlone)
-                #expect(labels.contains("Or confirm on another computer") == !isAlone)
+                #expect(labels.contains("Or pair without a code") == !isAlone)
                 #expect(PairingReferenceTests.controls(in: page.view).contains { $0.accessibilityLabel == spoken } == !isAlone)
             }
         }
@@ -467,7 +467,7 @@ struct PairingNativeControllerTests {
                 }
                 let labels = UIKitComparison.accessibility(in: window).compactMap(\.label)
                 #expect(labels.contains(scanLabel))
-                #expect(!labels.contains("Or confirm on another computer"))
+                #expect(!labels.contains("Or pair without a code"))
                 #expect(!labels.contains("On your account"))
                 #expect(!labels.contains { $0.hasPrefix("Studio,") || $0.hasPrefix("Workshop,") })
                 #expect(!labels.contains { $0.hasPrefix("Couldn't check your account") })

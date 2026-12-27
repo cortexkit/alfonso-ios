@@ -189,11 +189,11 @@
         534.7463463930349
       ],
       [
-        326.4676616915423,
+        339.5903814262023,
         123.75314832089555
       ]
     ],
-    "label" : "Revoke on Studio. Cedar will have to ask again.",
+    "label" : "This revokes it on Studio. Cedar will have to ask again.",
     "readingOrder" : 10,
     "traits" : 64
   },

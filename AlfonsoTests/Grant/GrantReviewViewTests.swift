@@ -196,7 +196,7 @@ import UIKit
         host.layout()
         let words = host.text(in: host.view)
         #expect(words.contains("2 permissions") && !words.contains("Until revoked"))
-        for (row, expected) in [("1/2", date), ("2/2", "Revoked")] {
+        for (row, expected) in [("1/2", date), ("2/2", "You revoke it")] {
             let facts = host.text(in: try host.permissionRow(row))
             let position = try #require(facts.firstIndex(of: "Lasts until"))
             #expect(facts[position + 1] == expected)

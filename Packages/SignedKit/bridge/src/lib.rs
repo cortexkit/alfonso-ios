@@ -58,17 +58,21 @@ use serde_json::{Value, json, value::RawValue};
 
 use crate::{bytes::Bytes, fonsos::Fonsos, say::Say};
 
+mod answers;
 mod approval;
 mod bytes;
 mod causes;
 mod fonsos;
 mod links;
+mod notices;
 mod records;
 mod review;
 mod say;
+mod sentence;
 mod ticks;
 mod worker;
 
+pub use answers::RulesAnswers;
 pub use approval::RulesApproval;
 pub use worker::RulesWorker;
 

@@ -189,11 +189,11 @@
         350.33333333333337
       ],
       [
-        329,
+        334,
         33.666666666666686
       ]
     ],
-    "label" : "Magic Context doesn't manage this chat, so this is the provider's total alone.",
+    "label" : "Context and Memory Manager doesn't manage this chat, so this is the provider's total alone.",
     "readingOrder" : 10,
     "traits" : 64
   },

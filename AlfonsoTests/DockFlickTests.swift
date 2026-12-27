@@ -577,6 +577,7 @@ struct DockScrubFocusTests {
         func dockDidSettle(_ dock: AlfonsoDockView) { settles += 1 }
         func dockWillBeginDragging(_ dock: AlfonsoDockView) {}
         func dockDidRequestMainAlfonso(_ dock: AlfonsoDockView) {}
+        func dockDidPullOpen(_ dock: AlfonsoDockView) {}
     }
 
     /// Whether a focus rule goes ahead under a tracking, dragging finger and

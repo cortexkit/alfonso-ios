@@ -327,9 +327,9 @@ extension PermissionsHolderTests {
         #expect(model.rowPresentation(allowed, now: now).details == ["Juniper · everything on it", "read your mail"])
         #expect(model.rowPresentation(denied, now: now).details == ["Not allowed", "Juniper · Sage", "never read your mail"])
         #expect(model.revokeConfirmationMessage(for: denied)
-            == "Remove this refusal on Studio. Juniper · Sage can then do again what you allowed before, unless another refusal covers it.")
+            == "This removes the refusal on Studio. Juniper · Sage can then do again what you allowed before, unless another refusal covers it.")
         #expect(model.revokeConfirmationMessage(for: allowed)
-            == "Revoke on Studio. Juniper · everything on it will have to ask again.")
+            == "This revokes it on Studio. Juniper · everything on it will have to ask again.")
         for row in [allowed, denied] {
             #expect(model.canRevoke(row))
             await model.revoke(row)
@@ -466,7 +466,7 @@ extension PermissionsHolderTests {
             PermissionsScreen(model: model, route: .holder(.modules), sceneState: .foregroundInactive)
         }
         try await ModuleNameRender.checkScreen("09-permissions-holder-revoke", label: {
-            $0 == "Revoke on Studio. Context and Memory Manager will have to ask again."
+            $0 == "This revokes it on Studio. Context and Memory Manager will have to ask again."
         }) {
             PermissionsScreen(model: model, route: .holder(.modules), pendingRevoke: row, sceneState: .foregroundInactive)
         }
@@ -653,9 +653,9 @@ extension PermissionsHolderTests {
         let rows = model.sections.flatMap(\.grants)
         let allow = try #require(rows.first { $0.grant.id == "allow" }), deny = try #require(rows.first { $0.grant.id == "deny" })
         #expect(model.revokeConfirmationMessage(for: allow)
-            == "Revoke on Studio. key-guard, a module you installed, will have to ask again.")
+            == "This revokes it on Studio. key-guard, a module you installed, will have to ask again.")
         #expect(model.revokeConfirmationMessage(for: deny)
-            == "Remove this refusal on Studio. Key Guard (key-guard), a module you installed, can then do again what you allowed before, unless another refusal covers it.")
+            == "This removes the refusal on Studio. Key Guard (key-guard), a module you installed, can then do again what you allowed before, unless another refusal covers it.")
         #expect(model.revokeConfirmButtonTitle(for: allow) == "Revoke" && model.revokeConfirmButtonTitle(for: deny) == "Remove")
         // Under its heading a row needs no name of its own.
         #expect(model.rowPresentation(deny, now: .distantPast).details == ["Not allowed", "Can stop tool calls"])

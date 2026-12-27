@@ -135,13 +135,13 @@ struct QuotaUnmeteredRowTests {
         try #require(rows.count == 2)
         #expect(rows[0].accessibilityLabel
                 == "member@example.com, Gemini Models, Quota unknown, Third-Party Models, Pay as you go")
-        #expect(rows[1].accessibilityLabel == "personal@example.com, Gemini Models weekly, 42% · in 4d")
+        #expect(rows[1].accessibilityLabel == "personal@example.com, Gemini Models weekly, 42% used · in 4d")
         let unmeteredText = texts(in: rows[0])
         for text in ["Gemini Models", "Quota unknown", "Third-Party Models", "Pay as you go"] {
             #expect(unmeteredText.contains(text), "the row didn't draw \(text): \(unmeteredText)")
         }
         #expect(!unmeteredText.contains { $0.hasSuffix("%") }, "an unmetered pool drew a percentage")
-        #expect(texts(in: rows[1]).contains("42%"))
+        #expect(texts(in: rows[1]).contains("42% used"))
     }
 
     @Test func anUnknownChargeRowReadsPayAsYouGo() async throws {
@@ -165,7 +165,7 @@ struct QuotaUnmeteredRowTests {
     @Test func theGlanceTilesNeverReadCreditForUnmeteredProviders() async throws {
         let mixed = try await UnmeteredSamples.reading("usage-get-unmetered.json")
         let mixedTile = try tile(QuotasPresentation.groups(mixed.entries))
-        #expect(mixedTile.accessibilityLabel == "Antigravity, 58 percent of Gemini Models weekly left")
+        #expect(mixedTile.accessibilityLabel == "Antigravity, 58 percent, “Gemini Models weekly” left")
         #expect(texts(in: mixedTile).contains("58%"))
 
         let unmetered = try tile(QuotasPresentation.groups(mixed.entries.filter(\.windows.isEmpty)))

@@ -85,105 +85,23 @@ struct BasalFlowCardTests {
         #expect(notes.allSatisfy { $0.byline == "Automations asks" })
     }
 
-    @Test func flowSecretsBindsBothStatementsAndStopsAllowAtTheServedDeadline() async throws {
-        let get = try await Card.flowSecrets.record()
+    @Test func theBellNamesTheInstallAndKeepsItsSignedDeadline() async throws {
+        let opened = try await Card.flowSecrets.record()
         let page = try await BasalFlowCardSamples.list()
         let listed = try #require(page.records.first { $0.elicitationID == Card.flowSecrets.id })
-        let deadline = BasalFlowCardSamples.deadline
-        let before = Date(timeIntervalSince1970: Double(deadline - 1_000) / 1_000)
-        let after = Date(timeIntervalSince1970: Double(deadline + 1_000) / 1_000)
-        let fixture = SecretSessionFixture()
-        let store = ElicitationStore(clients: [fixture.vault], now: { after }, makeSecretSession: { _ in fixture.session() })
-        let identity = try SecretFlowIdentity(object: [
-            "flow_id": "sample-vault", "version": 1, "install_id": "00000000000000000000000000000003",
-            "code_hash": "fca19eeb4995791a2520e2e818982c0e9e696871a67dba1e698293ec781f75bf",
-        ] as [String: Any])
-        for record in [get, listed] {
-            #expect(record.isFlowInstallSecrets)
-            #expect(record.flowSecrets?.identity == identity)
-            let body = try #require(FlowSecretsCard.body(record, members: .oneFakeVault))
-            #expect(body.flow == identity)
-            #expect(body.items.map(\.requestID) == ["01HF7YAT000000000000000001", "01HF7YAT000000000000000002"])
-            #expect(body.items.map(\.statement.entry.name) == ["inventory-token", "status-token"])
-            #expect(body.items.map(\.statement.flow) == [identity, identity])
-            #expect(body.memberID == SecretFakeVault.memberID)
-            #expect(body.askingMemberID == nil)
-            #expect(body.items.map(\.statement.use) == [
-                .apiKey(host: "service.test", pathPrefix: "/inventory", location: "header:X-Api-Key", methods: ["GET"]),
-                .apiKey(host: "service.test", pathPrefix: "/status", location: "header:X-Api-Key", methods: ["GET"]),
-            ])
-            #expect(record.expiresAtMs == deadline)
-            #expect(FlowSecretsCard.earliestExpiry(body) == deadline)
-            let model = FlowSecretsCardModel()
-            #expect(model.allowBlocker(record, members: .oneFakeVault,
-                nowMillis: Int64(before.timeIntervalSince1970 * 1_000)) == nil)
-            #expect(model.allowBlocker(record, members: .oneFakeVault, nowMillis: deadline) == FlowSecretsCard.expiredLine)
+        for record in [opened, listed] {
+            let summary = ElicitationScreen.attentionSummary(record, directory: AgentCreatureDirectory(),
+                members: .oneFakeVault, computerNames: ["Studio"])
+            #expect(summary.title == "Install sample-vault")
+            #expect(summary.expiresAtMs == BasalFlowCardSamples.deadline)
+            let entries = try #require(record.flowSecrets?.entries)
+            #expect(entries.map(\.requestID) == ["01HF7YAT000000000000000001", "01HF7YAT000000000000000002"])
+            let statements = try entries.map { entry in
+                try SecretFlowStatement(bytes: #require(entry.statementB64URL.flatMap(Base64URL.decode)))
+            }
+            #expect(statements.map(\.entry.name) == ["inventory-token", "status-token"])
+            #expect(statements.allSatisfy { $0.flow == record.flowSecrets?.identity && $0.askingMemberID == nil })
         }
-        store.apply(page: ElicitationListPage(records: [get], unreadable: []))
-        await store.flowSecretsModel(for: get).allow(get, store: store, computer: "Studio", now: after)
-        #expect(fixture.maker.signatures == 0)
-        #expect(await fixture.vault.calls.isEmpty)
-    }
-
-    @Test func noOptionsShouldOfferNoAllow() async throws {
-        try await expectNoSignedAllow(.noOptions)
-    }
-
-    @Test func unknownGrantGroupShouldOfferNoAllow() async throws {
-        try await expectNoSignedAllow(.unknownGroup)
-    }
-
-    @Test(arguments: [SignedAllowOptionVariant.danger, .multipleOrdinaryGrants])
-    func otherOptionsShouldOfferNoAllow(_ variant: SignedAllowOptionVariant) async throws {
-        try await expectNoSignedAllow(variant)
-    }
-
-    private func expectNoSignedAllow(_ variant: SignedAllowOptionVariant) async throws {
-        let card = Card.flowSecrets
-        let original = try await card.record()
-        let nowMillis = BasalFlowCardSamples.deadline - 1_000
-        let now = Date(timeIntervalSince1970: Double(nowMillis) / 1_000)
-        try #require(FlowSecretsCardModel().allowBlocker(original, members: .oneFakeVault, nowMillis: nowMillis) == nil)
-        var envelope = try #require(JSONSerialization.jsonObject(with: card.envelope()) as? [String: Any])
-        var result = try #require(envelope["result"] as? [String: Any])
-        try variant.apply(to: &result)
-        envelope["result"] = result
-        let record = try await card.record(envelope: JSONSerialization.data(withJSONObject: envelope))
-
-        let fixture = SecretSessionFixture()
-        await fixture.vault.script(.secretApprove, .body("""
-            {"results":[{"request_id":"01HF7YAT000000000000000001","outcome":"granted"},
-                        {"request_id":"01HF7YAT000000000000000002","outcome":"granted"}]}
-            """))
-        let store = ElicitationStore(clients: [fixture.vault], now: { now }, makeSecretSession: { _ in fixture.session() })
-        store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-        let model = store.flowSecretsModel(for: record)
-        try #require(store.canAnswer(record))
-        #expect(model.allowBlocker(record, members: .oneFakeVault, nowMillis: nowMillis) == FlowSecretsCard.unreadableLine)
-        await model.allow(record, store: store, computer: "Studio", now: now)
-        #expect(model.stage == .choosing)
-        await fixture.expectSignedAllowRefused(record, in: store)
-    }
-
-    @Test func signedAnswerUsesBasalsOrdinaryGrantInsteadOfAnEarlierGroupedGrant() async throws {
-        let card = Card.flowSecrets
-        var envelope = try #require(JSONSerialization.jsonObject(with: card.envelope()) as? [String: Any])
-        var result = try #require(envelope["result"] as? [String: Any])
-        var options = try #require(result["options"] as? [[String: Any]])
-        options.insert(["id": "broader", "effect": "grant", "label": "Broader", "group": "danger"], at: 0)
-        result["options"] = options
-        envelope["result"] = result
-        let record = try await card.record(envelope: JSONSerialization.data(withJSONObject: envelope))
-        let fixture = SecretSessionFixture()
-        await fixture.vault.script(.consentAnswer, .body(try SecretUseSamples.answerReply(choice: "approve", object: result)))
-        let before = Date(timeIntervalSince1970: Double(BasalFlowCardSamples.deadline - 1_000) / 1_000)
-        let store = ElicitationStore(clients: [fixture.vault], now: { before })
-        store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-
-        let settled = await store.answerSecretUse(record, envelope: Data("kept envelope".utf8))
-        #expect(settled)
-        let answers = await fixture.vault.calls(.consentAnswer)
-        #expect(answers.map { $0.params["choiceId"] } == ["approve"])
     }
 
     @Test func updateKeepsTheChangesAndItsVersionOneComparison() async throws {
@@ -242,27 +160,6 @@ struct BasalFlowCardTests {
             let explanation = try #require(record.explanation)
             #expect(explanation.text.count == 1_500)
             #expect(explanation.text == BasalFlowCardSamples.explanation)
-        }
-    }
-
-    @Test(arguments: Card.allCases.filter { $0 != .flowSecrets }, [nil, "future-group"] as [String?])
-    func genericCardsOfferNoGrantWithoutAKnownOption(_ card: Card, group: String?) async throws {
-        var envelope = try #require(JSONSerialization.jsonObject(with: card.envelope()) as? [String: Any])
-        var result = try #require(envelope["result"] as? [String: Any])
-        var options = try #require(result["options"] as? [[String: Any]])
-        let grant = try #require(options.firstIndex { $0["effect"] as? String == "grant" })
-        // An absent group on an option is valid. Probe an empty option list and
-        // explicit group values separately so the wire distinction is exercised.
-        if let group { options[grant]["group"] = group } else { options = [] }
-        result["options"] = options
-        envelope["result"] = result
-        let record = try await card.record(envelope: JSONSerialization.data(withJSONObject: envelope))
-        let phone = try ApprovalPageTests.Phone(record)
-        let offered = try #require(phone.page).options
-        if group == nil {
-            #expect(!offered.contains { $0.allows })
-        } else {
-            #expect(offered.allSatisfy { !$0.allows || $0.isDangerous })
         }
     }
 

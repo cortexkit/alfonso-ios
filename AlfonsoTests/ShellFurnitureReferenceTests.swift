@@ -64,7 +64,7 @@ struct ShellFurnitureReferenceTests: AsyncPredicateTestWaits {
                                       label: "New ask waiting.")
                 } else {
                     try #require(await eventually { root.pairingModel != nil })
-                    try await capture(window, named: "transport-status", size: size, style: style)
+                    try await capture(window, named: "setup-gear", size: size, style: style, label: "Settings")
                     if style == .light { try await checkPairingControls(in: window, root: root) }
                 }
             }
@@ -72,38 +72,28 @@ struct ShellFurnitureReferenceTests: AsyncPredicateTestWaits {
     }
 
     private func checkPairingControls(in window: UIWindow, root: RootViewController) async throws {
-        let bar = try #require(root.view.subviews.compactMap { $0 as? TransportStatusBar }.first)
+        let gear = try #require(root.view.subviews.compactMap { $0 as? SetupGear }.first)
         let elements = WindowAccessibilityTree.elements(in: window)
         let controls = elements.filter { $0.accessibilityTraits.contains(.button) || $0.accessibilityLabel == "How it works" }
-        #expect(Set(["Connection settings", "Get started", "How it works"]).isSubset(of: Set(controls.compactMap(\.accessibilityLabel))))
+        #expect(Set(["Settings", "Get started", "How it works"]).isSubset(of: Set(controls.compactMap(\.accessibilityLabel))))
         for control in controls {
             let frame = window.screen.coordinateSpace.convert(control.accessibilityFrame, to: window)
             let hit = try #require(window.hitTest(CGPoint(x: frame.midX, y: frame.midY), with: nil))
-            if control.accessibilityLabel == "Connection settings" {
-                #expect(hit === bar.settingsButton || hit.isDescendant(of: bar.settingsButton))
+            if control.accessibilityLabel == "Settings" {
+                #expect(hit === gear || hit.isDescendant(of: gear))
             } else {
-                #expect(!hit.isDescendant(of: bar))
+                #expect(!hit.isDescendant(of: gear))
                 #expect(root.children.contains { hit.isDescendant(of: $0.view) })
             }
         }
-        bar.settingsButton.sendActions(for: .touchUpInside)
+        gear.sendActions(for: .touchUpInside)
         try #require(await eventually { root.coverage.connectionSettings })
         root.router.revealHomeForCall()
         try #require(await eventually { root.currentCover == nil })
-        let height = bar.bounds.height
-        window.traitOverrides.preferredContentSizeCategory = .accessibilityExtraLarge
-        defer { window.traitOverrides.preferredContentSizeCategory = .large }
-        try #require(await eventually {
-            window.layoutIfNeeded()
-            return bar.bounds.height > height && root.children.contains { $0.additionalSafeAreaInsets.bottom == bar.contentHeight }
-        })
-        let gearPoint = bar.settingsButton.convert(CGPoint(x: bar.settingsButton.bounds.midX,
-            y: bar.settingsButton.bounds.midY), to: window)
-        #expect(window.hitTest(gearPoint, with: nil)?.isDescendant(of: bar.settingsButton) == true)
     }
 
     private func capture(_ window: UIWindow, named name: String, size: CGSize, style: UIUserInterfaceStyle,
-                         label: String = "fixtures") async throws {
+                         label: String) async throws {
         try await Task.sleep(for: .milliseconds(650))
         let geometryAndStyle = "\(Int(size.width))x\(Int(size.height))-\(style == .light ? "light" : "dark")"
         let stem = "\(name)-\(geometryAndStyle)"
@@ -121,9 +111,9 @@ struct ShellFurnitureReferenceTests: AsyncPredicateTestWaits {
         // The original phone toast ends the question at its second line.
         let originalCuts: Set<String> = name == "toast-ask" && size.width == 402
             ? ["Should I ship the new release with the compact layout and the revised settings?"] : []
-        // The welcome restyle moves the welcome accessibility elements, not the transport overlay.
+        // The welcome page has references of its own. Here only the gear above it counts.
         let restyledWelcomeLabels: Set<String>
-        if name == "transport-status" {
+        if name == "setup-gear" {
             let pairing = folder.deletingLastPathComponent().appendingPathComponent("pairing", isDirectory: true)
             restyledWelcomeLabels = Set(try UIKitComparison.readAccessibility(
                 from: pairing, named: "pairing-welcome-\(geometryAndStyle)").compactMap(\.label))

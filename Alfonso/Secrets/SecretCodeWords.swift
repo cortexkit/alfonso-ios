@@ -138,13 +138,4 @@ extension SecretVaultSession {
     /// The fixed sentence the Face ID prompt shows for a delete. App text, never
     /// text a computer sent.
     static let deleteReason = String(localized: .Secrets.secretDeleteReason)
-
-    /// The fixed sentence the Face ID prompt shows when allowing an agent to
-    /// use a secret.
-    static let approveReason = String(localized: .Secrets.secretUseReason)
-
-    /// The fixed sentence the Face ID prompt shows when allowing a flow being
-    /// installed to use secrets. App text, never the flow's name or anything
-    /// else a computer sent.
-    static let flowApproveReason = String(localized: .Secrets.secretFlowReason)
 }

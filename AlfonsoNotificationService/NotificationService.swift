@@ -31,6 +31,8 @@ final class NotificationService: UNNotificationServiceExtension {
     /// the app replaces them whenever it reads a computer's keys again.
     private let senderComputers: () throws -> [PushSenderComputer]
     private let tapKey: () throws -> SymmetricKey
+    /// What this phone calls the paired computer with this ID.
+    private let computerName: (String) -> String?
 
     /// The replay marks shared with the app, or nil when the App Group
     /// container is unavailable, which refuses every version 2 push.
@@ -52,6 +54,7 @@ final class NotificationService: UNNotificationServiceExtension {
         sealingKeys = { try PushSealingKey.shared.privateKeys() }
         senderComputers = { try PairedComputerList.pushSenderRows() }
         tapKey = { try PushTapKeyStore.shared.key() }
+        computerName = { id in PairedComputerList.load().first { $0.id == id }?.name }
         replayMarks = { PushReplayMarks.shared() }
         pictureDataForAgent = Self.readPicture
         failureHistory = { PushFailureHistory.shared() }
@@ -70,11 +73,13 @@ final class NotificationService: UNNotificationServiceExtension {
         pictureDataForAgent: ((String) -> Data?)? = nil,
         failureHistory: @escaping () -> PushFailureHistory? = { nil },
         deliveredNotifications: @escaping DeliveredNotifications = { $0([]) },
-        tapKey: @escaping () throws -> SymmetricKey = { throw PushSealingKey.Failure.corruptStoredKey }
+        tapKey: @escaping () throws -> SymmetricKey = { throw PushSealingKey.Failure.corruptStoredKey },
+        computerName: @escaping (String) -> String? = { _ in nil }
     ) {
         self.sealingKeys = sealingKeys
         self.senderComputers = senderComputers
         self.tapKey = tapKey
+        self.computerName = computerName
         self.replayMarks = replayMarks
         self.pictureDataForAgent = pictureDataForAgent ?? Self.readPicture
         self.failureHistory = failureHistory
@@ -379,7 +384,12 @@ final class NotificationService: UNNotificationServiceExtension {
             contentHandler(withSenderPicture(mutable, attribution: attribution))
             return
         }
-        if let notice = PushPayloadReader.notice(inPlaintext: plaintext) {
+        if var notice = PushPayloadReader.notice(inPlaintext: plaintext) {
+            if let text = NoticeText(plaintext, senderKind: notice.sender.kind, senderID: notice.sender.id,
+                                     computer: verifiedComputerID.flatMap(computerName), languages: Bundle.main.preferredLocalizations) {
+                notice.title = text.title ?? notice.title
+                notice.body = text.body ?? notice.body
+            }
             var info = mutable.userInfo
             info[PushPayloadKeys.noticeID] = notice.noticeId
             info[PushPayloadKeys.machineID] = notice.machineId

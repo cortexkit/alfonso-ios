@@ -93,8 +93,8 @@ enum ChatLoadProblem: Equatable, Sendable {
         }
     }
 
-
-    func sentence(computerName: String?) -> String {
+    /// `hasMessages`: the chat shows what the phone still has, so only what is new can't be read.
+    func sentence(computerName: String?, hasMessages: Bool = false) -> String {
         switch self {
         case .agentMoved:
             return SendProblem.moved(agentName: nil)
@@ -103,7 +103,7 @@ enum ChatLoadProblem: Equatable, Sendable {
         case .unlockingAfterRestart:
             return String(localized: .Chat.chatUnlocking)
         case .notReachable:
-            return String(localized: .Chat.chatUnreachable(computer: computerName))
+            return String(localized: hasMessages ? .Chat.chatUnreachableKept(computer: computerName) : .Chat.chatUnreachable(computer: computerName))
         case .programAway(let runner):
             return String(localized: .Chat.chatProgramOff(program: runner.flatMap(ModuleNames.knownName)))
         case .restoring(let restoring):

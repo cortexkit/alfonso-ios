@@ -274,7 +274,7 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
     private var callSlotWidth: CGFloat { callButton.isHidden ? 0 : 44 }
 
     private func updateCallButton() {
-        let offered = section == .alfonsos && focusedAgentID.map { agentID in
+        let offered = section == .alfonsos && !fonsoList.isOpen && focusedAgentID.map { agentID in
             #if DEBUG
             if showsFixtureCall { return mountedChatAgentID == agentID }
             #endif
@@ -325,6 +325,13 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
     private weak var pageProvider: HomePageProviding?
     private var fleet: [DockItem] = []
     private var mainAgentID: String?
+    /// Turns the dock into the list of all agents when it's pulled up. Not private, so tests can open and close it.
+    private(set) lazy var fonsoList: FonsoListPresenter = {
+        let presenter = FonsoListPresenter(card: card, pages: pager, titleRow: titleRow, dock: dock)
+        presenter.onPick = { [weak self] in self?.pickFromList($0) }
+        presenter.onChange = { [weak self] in self?.listChanged() }
+        return presenter
+    }()
     private var boardPage: UIViewController?
     private var chatPage: UIViewController?
     private var detailsPage: UIViewController?
@@ -627,6 +634,9 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
         if wasEmpty != items.isEmpty, emptyState != nil, isViewLoaded { updateAgentVisibility() }
         self.mainAgentID = mainAgentID
         dock.setItems(items, focusedID: focusedID)
+        if fonsoList.isOpen {
+            if items.isEmpty { fonsoList.close(animated: false) } else { fonsoList.list?.update(items) }
+        }
         // Pages remount only when focus actually moved: tearing down the board
         // and chat children on every poll cycle resets their scroll state and
         // flashes the pane.
@@ -693,6 +703,36 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
     func dockDidRequestMainAlfonso(_ dock: AlfonsoDockView) {
         guard let mainAgentID else { return }
         openBoard(mainAgentID)
+    }
+
+    // MARK: the list of all agents
+
+    func dockDidPullOpen(_ dock: AlfonsoDockView) {
+        guard section == .alfonsos, !fleet.isEmpty else { return }
+        fonsoList.open(fleet, topInset: view.safeAreaInsets.top + Self.titleRowHeight + 10,
+                       bottomInset: Self.dockHeight + view.safeAreaInsets.bottom)
+    }
+
+    /// Goes to the board of the agent in the tapped row. The strip rests on it first, so its creature lands under the lens.
+    private func pickFromList(_ agentID: String) {
+        Haptics.play(.selection)
+        if let index = fleet.firstIndex(where: { $0.agentID == agentID }) {
+            dock.focus(index: index, animated: false, notify: false)
+            pager.setContentOffset(.zero, animated: false)
+            mountBoard(for: agentID)
+            scheduleSidePageMount(for: agentID)
+            scheduleBoardPreparation(around: agentID)
+            view.layoutIfNeeded()
+        }
+        fonsoList.close()
+    }
+
+    private func listChanged() {
+        aimTitleRowEdge()
+        refreshAgentRobot()
+        UIView.transition(with: titleRow, duration: 0.2, options: [.transitionCrossDissolve, .allowUserInteraction]) {
+            self.updateTitle()
+        }
     }
 
     // MARK: pages
@@ -1017,6 +1057,7 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
     /// page it rested on before. An agent the dock doesn't hold is left alone.
     func openBoard(_ agentID: String) {
         guard let index = fleet.firstIndex(where: { $0.agentID == agentID }) else { return }
+        fonsoList.close(animated: false)
         show(.alfonsos)
         // `focus`, not `setItems`: the dock already holds these agents, and
         // `setItems` leaves an unchanged strip, and its focus, alone.
@@ -1074,6 +1115,7 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
     /// immediate and finds each where it was left.
     func show(_ next: HomeSection) {
         guard next != section else { return }
+        fonsoList.close(animated: false)
         // The new section is recorded, and the old page forgotten, before any
         // UIKit call: removing the old page's view can start layout, which
         // reads both `section` and `sectionPage`.
@@ -1222,8 +1264,8 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
     private func updateTitle() {
         updateCallButton()
         let name = fleet.first { $0.agentID == focusedAgentID }?.displayName
-        let showsAgent = section == .alfonsos && focusedAgentID != nil
-        let text = section.title ?? name
+        let showsAgent = section == .alfonsos && focusedAgentID != nil && !fonsoList.isOpen
+        let text = section.title ?? (fonsoList.isOpen ? String(localized: .Home.menuFonsos) : name)
         let previous = titleLabel.text
         // There is nothing to animate before the first title has been drawn.
         let animates = showsAgent && !agentTitleButton.isHidden && previous != nil && previous != text && view.window != nil
@@ -1316,6 +1358,13 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
     /// for another page, or once the last one has left its window. Only pages
     /// without a known list need the size search and its delayed retries.
     private func aimTitleRowEdge() {
+        if let list = fonsoList.list {
+            titleRowEdgePage = nil
+            list.table.topEdgeEffect.style = .soft
+            titleRowEdge.scrollView = list.table
+            dockEdge.scrollView = nil
+            return
+        }
         let page = sectionPage
             ?? (chatProgress >= 0.5 ? chatPage : detailsProgress >= 0.5 ? detailsPage : boardPage)
         if page === titleRowEdgePage, titleRowEdge.scrollView?.window != nil { return }
@@ -1465,6 +1514,7 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
             sectionPage.view.frame = view.bounds
             sectionPage.additionalSafeAreaInsets.top = Self.titleRowHeight
         }
+        fonsoList.list?.frame = view.bounds
         aimTitleRowEdge()
         refreshAgentRobot()
     }
@@ -1657,7 +1707,7 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
             pageRobot.release()
             return
         }
-        guard robotHomeVisible, !isCovered, section == .alfonsos, !pager.isHidden,
+        guard robotHomeVisible, !isCovered, section == .alfonsos, !pager.isHidden, !fonsoList.isOpen,
               let agentID = focusedAgentID, let input = pageProvider?.agentPageRobotInput(for: agentID), input.supported else {
             pageRobot.detach()
             return

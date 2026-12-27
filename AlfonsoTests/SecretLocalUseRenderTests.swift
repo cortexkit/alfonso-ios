@@ -5,18 +5,6 @@ import UIKit
 @MainActor
 @Suite(.serialized)
 struct SecretLocalUseRenderTests {
-    @Test func sudoCard() async throws { try await card(index: 0, name: "sudo") }
-    @Test func forwardedSudoCard() async throws { try await card(index: 1, name: "sudo-forwarded") }
-    @Test func sshCard() async throws { try await card(index: 2, name: "ssh") }
-    @Test func gitOverSSHCard() async throws {
-        try await card(index: 3, name: "git-over-ssh") { object in
-            object["command"] = "ssh -p 22 alice@127.0.0.1 'git-upload-pack '\\''/srv/git/project.git'\\'''"
-        }
-    }
-    @Test func unreadableCardIsDeclineOnly() async throws {
-        try await card(index: 0, name: "unreadable", readable: false) { object in object["unknown"] = "hidden" }
-    }
-
     @Test func secretsAndGrants() async throws {
         var listing = try SecretLocalVectors.object(SecretLocalVectors.object(SecretLocalVectors.pack()["list"])["json"])
         let offset = Int64(Date().timeIntervalSince1970 * 1000) - 1_700_000_000_000
@@ -49,41 +37,6 @@ struct SecretLocalUseRenderTests {
             let model = SecretEntryModel(session: fixture.session(), computerName: "Studio")
             model.kind = .sudoPassword; model.name = "sudo"
             try await draw(SecretEntryScreen(model: model, shield: .never), name: "deposit", style: style)
-        }
-    }
-
-    private func card(index: Int, name: String, readable: Bool = true,
-                      edit: (inout [String: Any]) -> Void = { _ in }) async throws {
-        var object = try SecretLocalVectors.statement(index)
-        let expiry = Int64(Date().timeIntervalSince1970 * 1000) + 540_000
-        object["request_expires_at_ms"] = expiry
-        edit(&object)
-        let bytes = try SecretLocalVectors.canonical(object)
-        let id = try #require(object["request_id"] as? String)
-        let subject: [String: Any] = (object["agent_id"] as? String).map {
-            ["agentId": $0, "headAgentId": $0, "label": $0]
-        } ?? ["label": "A Fonso"]
-        var wire = try SecretUseSamples.recordObject(items: [(id, bytes)], subject: subject)
-        wire["expiresAtMs"] = expiry
-        wire["title"] = "Untrusted card title must not be displayed"
-        for style in [UIUserInterfaceStyle.light, .dark] {
-            let fixture = SecretSessionFixture()
-            let clients = [SecretFakeVault(computerID: "home", memberID: SecretLocalVectors.members.memberIDs[0]),
-                           SecretFakeVault(computerID: "asking", memberID: SecretLocalVectors.members.memberIDs[1])]
-            let store = ElicitationStore(clients: clients, makeSecretSession: { client in
-                fixture.session(over: client as? SecretFakeVault)
-            })
-            var record = try ElicitationRecord(wire: wire)
-            record.computer = index % 2
-            store.apply(page: .init(records: [record], unreadable: []))
-            let items = SecretUseCard.items(record, members: store.secretVaultMembers)
-            #expect((items.first?.readable != nil) == readable)
-            let model = store.secretUseModel(for: record)
-            #expect((model.allowBlocker(record, items: items, nowMillis: expiry - 1) == nil) == readable)
-            if index < 2 && readable { #expect(model.offeredDurations(items) == [.once]) }
-            if name == "git-over-ssh" { #expect(items.first?.statement?.localUse?.isGitOverSSH == true) }
-            try await draw(ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio", "Travel"],
-                sleep: { _ in try? await Task.sleep(for: .seconds(60)) }), name: name, style: style)
         }
     }
 

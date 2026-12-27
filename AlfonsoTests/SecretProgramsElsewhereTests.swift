@@ -45,7 +45,7 @@ struct SecretProgramsElsewhereTests {
         let screen = rig.screen()
         let texts = DrawnPage.texts(screen)
         #expect(texts.contains("Only on other computers") && texts.contains("Only on Laptop"))
-        #expect(texts.contains("Only on a computer that isn't paired here"))
+        #expect(texts.contains("Only on an unpaired computer"))
         #expect(texts.contains { $0.contains("For sudo as root") })
         #expect(DrawnPage.titles(screen).filter { $0 == "Delete sudo" }.count == 1, "only Studio's own password can be deleted")
         #expect(!DrawnPage.titles(screen).contains { $0.hasPrefix("Keep") || $0.hasPrefix("Share") })

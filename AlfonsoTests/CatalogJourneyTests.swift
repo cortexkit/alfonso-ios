@@ -37,7 +37,7 @@ import UIKit
                 let plugins = ["@cortexkit/plugin-files", "@outside/Plugin-BOARD"] + fillerNames
                 let filters: [(String, Set<String>)] = [
                     ("Plugins", Set(plugins)), ("Skills", ["@cortexkit/skill-Read"]),
-                    ("Flows", ["@cortexkit/flow-standup"]), ("Personas", ["@cortexkit/persona-lead"]),
+                    ("Automations", ["@cortexkit/flow-standup"]), ("Personas", ["@cortexkit/persona-lead"]),
                     ("Memory packs", ["@cortexkit/memory-base", "@cortexkit/memory-agent", "@cortexkit/memory-project", "@cortexkit/memory-untyped"]),
                     ("Abilities", ["@cortexkit/ability-calendar"]),
                     ("All", Set(plugins + ["@cortexkit/skill-Read", "@cortexkit/flow-standup", "@cortexkit/persona-lead",
@@ -466,7 +466,7 @@ private enum CatalogViewport: String, Sendable {
         table.setContentOffset(startingOffset, animated: false)
         let index = try #require(titles.firstIndex(of: "Catalog"))
         try #require(index > 0)
-        #expect(titles[index - 1] == "Flows")
+        #expect(titles[index - 1] == "Automations")
         let computers = try #require(titles.firstIndex(of: "Computers"))
         let signIns = try #require(titles.firstIndex(of: "Sign-ins & keys"))
         #expect(signIns == computers + 1)

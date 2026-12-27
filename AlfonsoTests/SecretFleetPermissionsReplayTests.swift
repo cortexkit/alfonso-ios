@@ -521,12 +521,12 @@ struct SecretFleetPermissionsReplayTests {
     /// fleet or the inventory's own lookup supplied it.
     @Test func aFonsosKeysForItsWorkersSitRightBeforeItsOwn() async throws {
         let (page, _) = try await Self.page(list: S.frame("list-all.json"), fleet: Self.fleet(["agent_example_a": "CKDESK"]))
-        #expect(page.sections.map(\.title) == ["CKDESK and its workers", "CKDESK", "Flows"])
+        #expect(page.sections.map(\.title) == ["CKDESK and its workers", "CKDESK", "Automations"])
         #expect(page.sections.map(\.holder) == [.agentAndWorkers("agent_example_a"), .agent("agent_example_a"), .flows])
         let (resolved, _) = try await Self.page(list: S.frame("list-all.json"), names: ["agent_example_a": "CKDESK"])
-        #expect(resolved.sections.map(\.title) == ["CKDESK and its workers", "CKDESK", "Flows"])
+        #expect(resolved.sections.map(\.title) == ["CKDESK and its workers", "CKDESK", "Automations"])
         let (unnamed, _) = try await Self.page(list: S.frame("list-all.json"))
-        #expect(unnamed.sections.map(\.title) == ["Unknown Fonso and its workers", "Unknown Fonso", "Flows"])
+        #expect(unnamed.sections.map(\.title) == ["Unknown Fonso and its workers", "Unknown Fonso", "Automations"])
     }
 
     /// A Fonso whose only rows are for it and its workers has no section of
@@ -540,7 +540,7 @@ struct SecretFleetPermissionsReplayTests {
         let names = ["agent_example_a": "CKDESK", "agent_b": "Birch", "agent_d": "Dogwood"]
         let (page, _) = try await Self.page(list: Self.list(rows), fleet: Self.fleet(names))
         #expect(page.unreadableModules.isEmpty)
-        #expect(page.sections.map(\.title) == ["Birch", "CKDESK and its workers", "Dogwood", "Flows"])
+        #expect(page.sections.map(\.title) == ["Birch", "CKDESK and its workers", "Dogwood", "Automations"])
         #expect(page.sections.map(\.holder) == [.agent("agent_b"), .agentAndWorkers("agent_example_a"), .agent("agent_d"), .flows])
         #expect(page.sections[1].grants.map(\.grant.id) == [S.teamID])
     }
@@ -574,14 +574,14 @@ struct SecretFleetPermissionsReplayTests {
         }
         let (page, _) = try await Self.page(list: S.frame("list-all.json"), fleet: Self.fleet(["agent_example_a": "CKDESK"]))
         let named = try rows(page)
-        #expect(page.revokeConfirmationMessage(for: named.team) == "Revoke on Study computer. CKDESK and its workers will have to ask again.")
-        #expect(page.revokeConfirmationMessage(for: named.alone) == "Revoke on Study computer. CKDESK will have to ask again.")
+        #expect(page.revokeConfirmationMessage(for: named.team) == "This revokes it on Study computer. CKDESK and its workers will have to ask again.")
+        #expect(page.revokeConfirmationMessage(for: named.alone) == "This revokes it on Study computer. CKDESK will have to ask again.")
         let (resolved, _) = try await Self.page(list: S.frame("list-all.json"), names: ["agent_example_a": "CKDESK"])
         #expect(resolved.revokeConfirmationMessage(for: try rows(resolved).team)
-            == "Revoke on Study computer. CKDESK and its workers will have to ask again.")
+            == "This revokes it on Study computer. CKDESK and its workers will have to ask again.")
         let (unnamed, _) = try await Self.page(list: S.frame("list-all.json"))
         #expect(unnamed.revokeConfirmationMessage(for: try rows(unnamed).team)
-            == "Revoke on Study computer. The Fonso and its workers will have to ask again.")
+            == "This revokes it on Study computer. The Fonso and its workers will have to ask again.")
     }
 
     /// The refusal and email-rule confirmations name the holder the same way.
@@ -596,7 +596,7 @@ struct SecretFleetPermissionsReplayTests {
         let refusalRow = try #require(refusals.sections.first?.grants.first)
         #expect(refusals.sections.map(\.title) == ["CKDESK and its workers"])
         #expect(refusals.revokeConfirmationMessage(for: refusalRow)
-            == "Remove this refusal on Study computer. CKDESK and its workers can then do again what you allowed before, unless another refusal covers it.")
+            == "This removes the refusal on Study computer. CKDESK and its workers can then do again what you allowed before, unless another refusal covers it.")
 
         var email = try Self.recordedRow(S.teamID)
         email["module"] = "cerebellum"

@@ -73,7 +73,7 @@ struct RecoveryPasskeyPhoneConsentTests {
         let device = ["option-group", "served-time", "secret-use-approval", "config-plan", "config-plan-files",
                       "flow-install-grants",
                       "secret-use-envelope",
-                      "sandbox-escape-approval", "sandbox-escape-always", "vault-access-approval", "vault-recovery-passkey",
+                      "sandbox-escape-approval", "sandbox-escape-always", "sandbox-escape-always-label", "vault-access-approval", "vault-recovery-passkey",
                       "flow-install-entry-statements", "flow-install-fleet-statements",
                       "grant-card", "grant-card-groups", "grant-card-secrets", "grant-card-batch", "grant-card-alternatives",
                       "secret-hour", "secret-sign-in",

@@ -503,17 +503,11 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
         let statementB64URL: String?
     }
 
-    /// The envelope of the signed answer Cingulate recorded for a
-    /// `secret_use` card (`secretUseAnswer.envelope_b64url`), decoded. Nil on
-    /// a card with no recorded signed answer, or one that can't be decoded.
-    var secretUseAnswerEnvelope: Data? = nil
-
     var isSecretUse: Bool { kind == ElicitationWireKeys.kindSecretUse }
 
     var isVaultAccess: Bool { kind == VaultAccessCard.kind }
     /// Nil preserves a card that can be declined but not approved.
     var vaultAccess: VaultAccessStatement? = nil
-    var vaultAccessBytes: Data? = nil
 
     var isRecoveryPasskeyPhone: Bool { kind == RecoveryPasskeyPhoneCard.kind }
     var recoveryPasskeyPhone: RecoveryPasskeyPhoneStatement? = nil
@@ -521,25 +515,13 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
     /// A settings change the computer asks the person to approve, approved
     /// only with this phone's consent key (`ConfigPlanCard`).
     var isConfigPlan: Bool { kind == ConfigPlanCard.kind }
-    /// A `config_plan` card's body, read strictly. Nil leaves the card
-    /// unreadable, which can only be declined.
-    var configPlan: ConfigPlanCard.Plan? = nil
-    /// The plan's changes in words, when the computer sent words that fit it.
-    var configPlanTexts: ConfigPlanTexts? = nil
-
     var isGrantCard: Bool { kind == "grant" }
     /// What a permission card asks for, one permission or several. Nil when
     /// it can only be declined here, and `inputsUnreadable` then holds, too.
     private(set) var permissionCard: PermissionCard? = nil
 
-    /// Whether everything on the card's computer takes one signature over a
-    /// list, which a card with several signed things needs for its Allow. A
-    /// computer that doesn't say so with a plain `true` doesn't take one. Part
-    /// of the card's terms: it decides whether Allow is on the page.
-    private(set) var signatureList = false
-
-    /// The card inside the reply to an answer never says whether a list is taken. What the last read said still holds then.
-    mutating func keepSignatureList(of read: ElicitationRecord) { signatureList = signatureList || read.signatureList }
+    /// Keep a newer signed payload even if its bell row hasn't changed. The rule engine reads these details from `served`.
+    private var signedDetails: Data? = nil
 
     var isSandboxEscape: Bool { kind == SandboxEscapeCard.kind }
 
@@ -660,31 +642,12 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
         /// The served entries, or nil when `secrets` isn't a list. An entry
         /// missing a field keeps nil there.
         let entries: [FlowSecretsWireEntry]?
-
-        /// Whether any entry carries a vault grant, readable or not. Allow
-        /// requires a signature for each prepared grant.
-        var carriesGrants: Bool {
-            entries?.contains { $0.members.contains(ElicitationWireKeys.flowInstallGrant) } == true
-        }
-
-        var carriesFleetStatements: Bool {
-            entries?.contains {
-                guard let text = $0.statementB64URL, let bytes = Base64URL.decode(text),
-                      let statement = try? SecretFlowStatement(bytes: bytes) else { return false }
-                return statement.isFleetEntry
-            } == true
-        }
-
-        var requiresVaultFlowAnswer: Bool { carriesGrants || carriesFleetStatements }
     }
 
     /// One `flowInstall.secrets` entry as served, before it is read.
     struct FlowSecretsWireEntry: Equatable, Sendable {
         let requestID: String?
         let statementB64URL: String?
-        /// The permission the entry asks for, as SignedKit reads it on this
-        /// card. Nil for a statement, and on a card SignedKit offers no yes to.
-        let permission: SignedPermission?
         /// Every member name the entry carries, so a reader can refuse an
         /// entry with a member it doesn't know, or with both a statement and
         /// a grant.
@@ -694,12 +657,6 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
     /// A `flow_install` card that asks for secrets, approved with this
     /// phone's signature before the card is answered.
     var isFlowInstallSecrets: Bool { kind == ElicitationWireKeys.kindFlowInstall && flowSecrets != nil }
-
-    /// Whether answering the card allow needs the vault's approval first,
-    /// signed on this phone: a `secret_use` card, or a flow install that asks
-    /// for secrets. Such a card is never answered allow through the generic
-    /// option path.
-    var isSecretApproval: Bool { isSecretUse || isFlowInstallSecrets }
 
     struct Package: Equatable, Sendable {
         let name: String
@@ -1023,9 +980,9 @@ extension ElicitationRecord {
         execution = Wire.string(object, K.execution)
         executionReason = Wire.string(object, K.executionReason)
         withdrawnReason = Wire.string(object, K.withdrawnReason)
-        if let flag = object["signatureList"] as? NSNumber, CFGetTypeID(flag) == CFBooleanGetTypeID() {
-            signatureList = flag.boolValue
-        }
+        let detailKeys = ["signatureList", "secretUseAnswer", "configPlan", "fieldTexts", "fieldDirections", "vaultAccess", K.flowInstall]
+        let details = detailKeys.reduce(into: [String: Any]()) { $0[$1] = object[$1] }
+        if !details.isEmpty { signedDetails = ServedCard(details, asked: asked)?.json }
         if let body = object["package"] as? [String: Any],
            let name = Wire.string(body, "package"),
            let version = Wire.int64(body, "version"),
@@ -1044,15 +1001,7 @@ extension ElicitationRecord {
                     statementB64URL: Wire.string(item, K.secretUseStatement))
             }
         }
-        if isSecretUse, let answer = object["secretUseAnswer"] as? [String: Any] {
-            secretUseAnswerEnvelope = Wire.string(answer, K.paramEnvelope).flatMap(Base64URL.decode)
-        }
-        if isConfigPlan {
-            configPlan = ConfigPlanCard.plan(wire: object["configPlan"])
-            configPlanTexts = ConfigPlanTexts(texts: object["fieldTexts"], directions: object["fieldDirections"], plan: configPlan)
-        }
         if isVaultAccess {
-            vaultAccessBytes = VaultAccessCard.statementBytes(from: object)
             vaultAccess = try? VaultAccessCard.read(object)
         }
         if isRecoveryPasskeyPhone {
@@ -1063,14 +1012,9 @@ extension ElicitationRecord {
         // than drawn as an install that asks for nothing.
         if let body = object[K.flowInstall] as? [String: Any], body.keys.contains(K.flowInstallSecrets) {
             let served = (body[K.flowInstallSecrets] as? [Any])?.map { $0 as? [String: Any] ?? [:] }
-            let asksForPermissions = served?.contains { $0.keys.contains(K.flowInstallGrant) } == true
-            let permissions = asksForPermissions ? FlowSecretsCard.permissions(object, vault: vault) : [:]
             let entries = served?.map { entry in
-                let requestID = Wire.string(entry, K.secretUseRequestID)
-                let served = SignedPermission.Served(entry[K.flowInstallGrant])
-                return FlowSecretsWireEntry(
-                    requestID: requestID, statementB64URL: Wire.string(entry, K.secretUseStatement),
-                    permission: requestID.flatMap { permissions[$0] }.flatMap { SignedPermission($0, served: served) },
+                FlowSecretsWireEntry(
+                    requestID: Wire.string(entry, K.secretUseRequestID), statementB64URL: Wire.string(entry, K.secretUseStatement),
                     members: Set(entry.keys))
             }
             flowSecrets = FlowSecretsWire(
@@ -1102,25 +1046,6 @@ extension ElicitationRecord {
         if signedParts.contains(where: { kind != $0.value && !(object[$0.key] is NSNull?) }) { inputsUnreadable = true }
     }
 
-    /// Names can resolve between reads, even within a round. The computer
-    /// identifies a decision by the exact record and payload, not their labels.
-    func sameGrantStatement(as other: Self) -> Bool {
-        guard isGrantCard, other.isGrantCard, elicitationID.utf8.elementsEqual(other.elicitationID.utf8),
-              round == other.round else { return false }
-        if let permissionCard, let fresh = other.permissionCard {
-            // Several permissions with another end are another decision.
-            return permissionCard.asksTheSame(as: fresh) && (permissionCard.permissions.count < 2 || expiresAtMs == other.expiresAtMs)
-        }
-        // An unreadable card can acknowledge a decline, never an approval.
-        return permissionCard == nil && (other.answeredChoiceID == "decline" || other == self)
-    }
-
-    func keepsGrantReviewOpen(with other: Self) -> Bool {
-        permissionCard != nil && other.permissionCard != nil && sameGrantStatement(as: other)
-            && signatureList == other.signatureList
-            && isPending && other.isPending && computer == other.computer
-            && expiresAtMs == other.expiresAtMs
-    }
 }
 
 private extension ElicitationRecord.SignIn {

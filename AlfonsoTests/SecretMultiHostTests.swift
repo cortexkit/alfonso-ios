@@ -152,8 +152,6 @@ struct SecretMultiHostTests {
             guard case let .extended(scope) = statement.use else { Issue.record("Expected extended scope"); continue }
             try SecretMultiHostVectors.assertScope(scope, equals: use)
             #expect(statement.askingMemberID == object["asking_member_id"] as? String)
-            #expect(SecretUseCard.useLines(statement) == scope.useLines)
-            #expect(SecretUseCard.useDetails(statement) == SecretPresentation.useDetails(.extended(scope)))
         }
         #expect(count == 11)
     }
@@ -172,9 +170,6 @@ struct SecretMultiHostTests {
             try SecretMultiHostVectors.assertScope(scope, equals: use)
             #expect(methods == (use["methods"] as? [String] ?? []))
             #expect(statement.askingMemberID == object["asking_member_id"] as? String)
-            for line in scope.useLines { #expect(FlowSecretsCard.useLines(statement).contains(line)) }
-            #expect(FlowSecretsCard.useDetails(statement) == SecretPresentation.useDetails(.extended(scope))
-                + (methods.isEmpty ? [] : [.methods(FlowSecretsCard.methodsLine(methods))]))
         }
         #expect(count == 11)
     }
@@ -305,15 +300,6 @@ struct SecretMultiHostTests {
             .destination("https://c.test", explanation: nil), .destination("https://d.test", explanation: nil),
         ])
 
-        let legacyUse = try SecretUseStatement(bytes: SecretUseSamples.statement())
-        let legacyDetails = SecretUseCard.useDetails(legacyUse)
-        #expect(legacyDetails.map(\.systemImage) == ["network", nil])
-        let legacyFlow = try SecretFlowStatement(bytes: FlowSecretsSamples.statement { object in
-            object["use"] = ["host": "api.openai.com", "path_prefix": "",
-                             "location": "authorization_bearer", "methods": ["GET", "POST"]]
-        })
-        #expect(FlowSecretsCard.useDetails(legacyFlow).last == .methods("Only GET and POST requests"))
-        #expect(FlowSecretsCard.useDetails(legacyFlow).last?.systemImage == "network")
     }
 
     @Test func scopeOrderIsBytewiseAndWildcardsAreExplainedWithoutMatching() throws {
@@ -539,77 +525,6 @@ extension SecretMultiHostDepositTests {
 }
 
 extension SecretMultiHostTests {
-    @Test func cardRoutingRefusesTheSamplesWithAnAddedMissingOrDifferentAsker() throws {
-        for file in ["secret-approval-v3", "secret-flow-approval-v3"] {
-            for sample in try SecretMultiHostVectors.cases(file) {
-                guard let object = sample["statement"] as? [String: Any] else { continue }
-                let setup = try #require(sample["setup"] as? [String: Any])
-                let pendingAsker = try #require(setup["pending_asking_member_id"] as? String)
-                let home = try #require(object["member_id"] as? String)
-                let members = SecretVaultMembers(memberIDs: pendingAsker.isEmpty ?
-                    [home, "fed-computer:11111111111111111111111111111111"] : [pendingAsker, home])
-                let expected = try #require(sample["expect"] as? [String: Any])
-                let readable = expected["status"] as? String == "approval_required"
-                let bytes = try SecretMultiHostVectors.bytes(sample["statement_jcs_hex"])
-                let requestID = try #require(object["request_id"] as? String)
-                if file == "secret-approval-v3" {
-                    let record = try ElicitationRecord(wire: SecretUseSamples.recordObject(items: [(requestID, bytes)]))
-                    let item = try #require(SecretUseCard.items(record, members: members).first)
-                    #expect((item.readable != nil) == readable)
-                } else {
-                    let record = try FlowSecretsSamples.record { body in
-                        body["flow_identity"] = object["flow"]
-                        body["secrets"] = FlowSecretsSamples.entries([(requestID, bytes)])
-                    }
-                    #expect((FlowSecretsCard.body(record, members: members) != nil) == readable)
-                }
-            }
-        }
-    }
-}
-
-extension SecretMultiHostTests {
-    @Test @MainActor func unknownLocationsMakeEveryStatementVersionUnreadableToApprovalCards() throws {
-        for flow in [false, true] {
-            for version in 1...3 {
-                var object = try flow ? FlowSecretsSamples.statementObject() : SecretUseSamples.statementObject()
-                object["v"] = "ck-secret-\(flow ? "flow" : "use")-statement/v\(version)"
-                let member = try #require(object["member_id"] as? String)
-                let asker = "fed-computer:11111111111111111111111111111111"
-                if version == 2 { object["asking_member_id"] = asker }
-                let members = SecretVaultMembers(memberIDs: version == 2 ? [asker, member] : [member])
-                let requestID = try #require(object["request_id"] as? String)
-                for location in ["authorization_bearer", "future:target", "header:", "query:bad!", "json_pointer:bad"] {
-                    var use: [String: Any] = version == 3
-                        ? ["rules": [["host": "*.x.test", "path_prefix": ""]], "location": location]
-                        : ["host": "x.test", "path_prefix": "", "location": location]
-                    if flow { use["methods"] = ["GET"] }
-                    object["use"] = use
-                    let bytes = try SecretMultiHostVectors.canonical(object)
-                    let readable = location == "authorization_bearer"
-                    if flow {
-                        let record = try FlowSecretsSamples.record { body in
-                            body["flow_identity"] = object["flow"]
-                            body["secrets"] = FlowSecretsSamples.entries([(requestID, bytes)])
-                        }
-                        #expect((FlowSecretsCard.body(record, members: members) != nil) == readable)
-                        #expect((FlowSecretsCardModel().allowBlocker(record, members: members, nowMillis: 0) == nil) == readable)
-                    } else {
-                        let record = try SecretUseSamples.record(items: [(requestID, bytes)])
-                        let items = SecretUseCard.items(record, members: members)
-                        #expect((items.first?.readable != nil) == readable)
-                        #expect((SecretUseCardModel().allowBlocker(record, items: items, nowMillis: 0) == nil) == readable)
-                    }
-                }
-            }
-        }
-        let entries = try SecretReply.list(from: SecretMultiHostVectors.canonical(["secrets": [[
-            "name": "key", "kind": "agent_api_key", "incarnation": "inc", "state": "active", "grants": [],
-            "host": "x.test", "location": "future:target",
-        ]]]))
-        #expect(SecretPresentation.useLines(try #require(entries.first)).last == "Key goes in a place this app doesn't know.")
-    }
-
     @Test func legacyStatementsAndListRowsRefuseEveryWildcardByte() throws {
         for flow in [false, true] {
             for version in 1...2 {

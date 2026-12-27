@@ -115,7 +115,7 @@ struct CatalogReviewWireTests {
             review.packages.compactMap { review.flowFact(of: $0.package)?.fields.update?.access }.flatMap(\.growth)
         }
         #expect(growth.map { $0.map(\.text) } == [["Calendar: List calendar events."], [nil]])
-        #expect(growth[0].first?.line() == "Can use a new operation of Calendar: List calendar events.")
+        #expect(growth[0].first?.line() == "Can use a new operation (Calendar: List calendar events)")
         #expect(reviews[0].identity.digest == reviews[1].identity.digest)
     }
 
@@ -934,7 +934,7 @@ extension CatalogReviewWireTests {
         #expect(fields.map(\.canRead) == [["api.openai.com (GET)"], ["api.github.com (GET)", "api.openai.com (GET)"]])
         let needs = try #require(compact["needs"] as? [[String: String]])
         try #require(needs.count == 3)
-        // The flow titles match and Automations lists the flows in the opposite
+        // The automation titles match and Automations lists the flows in the opposite
         // order. Compare each need with the package and version Catalog served.
         let review = try Self.recording("phone-key-provider.json", "phone-prepare-persona-keyed-flows").review()
         try #require(review.complete && review.origin == .direct && review.subject.kind == .persona)

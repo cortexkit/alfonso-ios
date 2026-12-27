@@ -24,7 +24,7 @@ If the review offers **Add key**, check **Save on** and **Requested by** first. 
 
 Saving a key doesn't install the package or grant new access. Flows that already have approval to use the key can start using it. Cancelling installation doesn't remove the key.
 
-If the reply is lost, tap **Check status**. This checks the original save without sending the key again. If you're back on the review, tap **View key save** to see the result. If the phone still can't confirm it, check **Sign-ins & keys** on the named computer before trying to add another key.
+If the reply is lost, tap **Check status**. This checks the original save without sending the key again. If you're back on the review, tap **See whether the key was saved** to see the result. If the phone still can't confirm it, check **Sign-ins & keys** on the named computer before trying to add another key.
 
 ## Open MCP directory
 

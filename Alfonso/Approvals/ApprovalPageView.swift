@@ -23,11 +23,11 @@ final class ApprovalPageView: UIScrollView {
     enum Part: Equatable { case request, rows(option: String) }
 
     private let part: Part
-    private let actions: Actions
+    let actions: Actions
     private let now: () -> Rules.Now
-    private let directory: AgentCreatureDirectory
+    let directory: AgentCreatureDirectory
     private let fieldEntry: SealedTextEntry
-    private let ownerCheck: DeviceOwnerCheck
+    let ownerCheck: DeviceOwnerCheck
 
     private let column = AskPageColumn(padding: .init(top: 6, left: 18, bottom: 48, right: 18))
     private var showing = ApprovalDriver.Showing()
@@ -35,7 +35,7 @@ final class ApprovalPageView: UIScrollView {
     /// The lines with a countdown, each with what it says at a moment.
     private var clockLines: [(line: ApprovalClockLine, text: (ApprovalText) -> String)] = []
     private var ticking: Task<Void, Never>?
-    private var expanded: Set<String> = []
+    var expanded: Set<String> = []
     /// The field, the views that stay around it as long as it's the same one, and what they stand in.
     private var field: (version: UInt64, view: SealedTextSecureField, head: [UIView], box: AskPageColumn, question: AskPageColumn, card: UIView)?
     /// The ends that have to be on the screen before a yes counts, and those that have been.
@@ -87,6 +87,8 @@ final class ApprovalPageView: UIScrollView {
         if let shown = self.showing.page?.id, showing.page?.id != shown { (kept, expanded, seen) = ([:], [], []) }
         let before = self.showing.page
         self.showing = showing
+        // All of the page is in one language, and not always in the iPhone's.
+        accessibilityLanguage = showing.words?.head.place.language
         refresh()
         // Changed terms can't stay out of sight above the buttons. The rules say so in this line, and a new reading of the same card isn't one.
         if let before, let page = showing.page, before.version != page.version, before.state.isOpen, page.state.isOpen, page.line?.isAboutNewTerms == true {
@@ -116,7 +118,7 @@ final class ApprovalPageView: UIScrollView {
         noticeEnds()
     }
 
-    private func remeasure(around view: UIView) {
+    func remeasure(around view: UIView) {
         var above = view.superview
         while let one = above, one !== self {
             (one as? AskPageColumn)?.invalidateMeasurements()
@@ -160,14 +162,14 @@ final class ApprovalPageView: UIScrollView {
 
     // MARK: The blocks
 
-    private struct Block {
+    struct Block {
         let id: String
         /// Everything that the block draws and what its buttons say to the rules. While it's the same, the view stays.
         let says: [String]
         let make: () -> UIView
     }
 
-    private func refresh() {
+    func refresh() {
         // A request that ends takes its field along, and what stood in it must not outlive that.
         if let old = field, showing.page?.what?.field == nil {
             old.view.valueDidChange = nil
@@ -190,7 +192,7 @@ final class ApprovalPageView: UIScrollView {
 
     private func blocks(_ page: Rules.Page, _ words: ApprovalWords.Page) -> [Block] {
         if case let .rows(option) = part { return rowBlocks(page, words, option: option) }
-        var blocks = [placeBlock(words)]
+        var blocks = [placeBlock(page, words)]
         if let state = stateBlock(page, words) { blocks.append(state) }
         blocks += [questionBlock(page, words)]
         if let line = words.line { blocks.append(noteBlock("news", line, color: Palette.amber)) }
@@ -199,17 +201,19 @@ final class ApprovalPageView: UIScrollView {
         if let programs = programsBlock(page, words) { blocks.append(programs) }
         blocks += zip(page.sections, words.sections).map { sectionBlock($0, $1, page: page) }
         if let ticks = ticksBlock(page, words) { blocks.append(ticks) }
-        blocks += answerBlocks(page, words)
+        blocks += signedBlocks(page, words)
+        // What a signature allows stands on the page, so its answers are plain buttons.
+        blocks += page.signed.map { signedAnswers(page, $0, words) } ?? answerBlocks(page, words)
         return blocks
     }
 
-    private func plain(_ sentence: ApprovalWords.Sentence) -> String { ApprovalText(now: now()).plain(sentence) }
+    func plain(_ sentence: SharedSentence) -> String { ApprovalText(now: now()).plain(sentence) }
 
-    private func text(_ sentence: ApprovalWords.Sentence, _ font: UIFont = AskPageFonts.body, _ color: UIColor = Palette.ink) -> UIView {
+    private func text(_ sentence: SharedSentence, _ font: UIFont = AskPageFonts.body, _ color: UIColor = Palette.ink) -> UIView {
         ApprovalUI.text(plain(sentence), font, color)
     }
 
-    private func noteBlock(_ id: String, _ sentence: ApprovalWords.Sentence, color: UIColor) -> Block {
+    private func noteBlock(_ id: String, _ sentence: SharedSentence, color: UIColor) -> Block {
         let says = plain(sentence)
         return Block(id: id, says: [says]) {
             ApprovalUI.padded(AskPageUI.caption(says, symbol: "exclamationmark.triangle", font: AskPageFonts.body, color: color), horizontally: 4)
@@ -217,12 +221,17 @@ final class ApprovalPageView: UIScrollView {
     }
 
     /// Where the answer counts, what a worker works on, and what the request calls itself.
-    private func placeBlock(_ words: ApprovalWords.Page) -> Block {
+    private func placeBlock(_ page: Rules.Page, _ words: ApprovalWords.Page) -> Block {
+        // Beside a name that this phone doesn't know, or that two Fonsos have, only the id says who it is.
+        let id: String? = switch page.who {
+        case let .fonso(fonso), let .worker(fonso, _): fonso.needsID ? fonso.id : nil
+        case .quickSession, .program, .notNamed, nil: nil
+        }
         let head = words.head
         let lines = [head.place, head.askedOn, head.work].compactMap { $0.map(plain) }
         let itself = head.callsItself.map(plain)
-        return Block(id: "place", says: lines + [itself ?? ""]) {
-            ApprovalUI.column(lines.map { ApprovalUI.text($0, AskPageFonts.meta, Palette.inkSoft) }
+        return Block(id: "place", says: lines + [itself ?? "", id ?? ""]) { [unowned self] in
+            ApprovalUI.column((id.map { [exact($0)] } ?? []) + lines.map { ApprovalUI.text($0, AskPageFonts.meta, Palette.inkSoft) }
                 + (itself.map { [ApprovalUI.text($0, AskPageFonts.meta, Palette.amber)] } ?? []), gap: 4)
         }
     }
@@ -271,9 +280,9 @@ final class ApprovalPageView: UIScrollView {
     /// The question, what it's about, what is odd about it, the field, and how long there is.
     private func questionBlock(_ page: Rules.Page, _ words: ApprovalWords.Page) -> Block {
         let what = page.what
-        let own = words.question.map { (plain($0.title), $0.line.map(plain), $0.spoken.map(plain)) }
+        let own = (words.question ?? words.signed?.question).map { (plain($0.title), $0.line.map(plain), $0.spoken.map(plain)) }
         let title = what?.title?.text, prompt = what?.prompt?.text
-        let warnings = what?.warnings.map(\.text) ?? []
+        let warnings = (what?.warnings.map(\.text) ?? []) + [words.signed?.askerNote].compactMap { $0.map(plain) }
         let isOpen = page.state.isOpen
         let ends = isOpen ? [words.continueUntil.map { ($0, "pause.circle.fill") }, words.end.map { ($0, "clock") }].compactMap { $0 } : []
         let still = ends.filter { !ApprovalText.counts($0.0) }.map { plain($0.0) }
@@ -308,7 +317,7 @@ final class ApprovalPageView: UIScrollView {
         }
     }
 
-    private func clockLine(_ sentence: ApprovalWords.Sentence, symbol: String) -> UIView {
+    private func clockLine(_ sentence: SharedSentence, symbol: String) -> UIView {
         let color = symbol == "clock" ? Palette.amber : Palette.brick
         let line = ApprovalClockLine(plain(sentence)) { AskPageUI.caption($0, symbol: symbol, font: AskPageFonts.action, color: color) }
         if ApprovalText.counts(sentence) { clockLines.append((line, { $0.plain(sentence) })) }
@@ -364,12 +373,7 @@ final class ApprovalPageView: UIScrollView {
         }
         if let preview = what.preview { blocks.append(labeledBlock("preview", preview)) }
         if let trial = what.dryRun { blocks.append(trialBlock(trial, title: words.details.trial.map(plain))) }
-        if let source = what.source {
-            let title = words.details.source.map(plain) ?? source.language
-            let body = { ApprovalHorizontalSource(source.text.text) }
-            blocks.append(isOver ? foldedBlock("source", title, says: [source.text.text], body: body)
-                : Block(id: "source", says: [title, source.text.text]) { ApprovalUI.block(title, [body()]) })
-        }
+        if let source = what.source { blocks.append(sourceBlock(source, title: words.details.source, isFolded: isOver)) }
         if let leftOut = leftOutBlock(what, title: words.details.inTheirWords.map(plain)) { blocks.append(leftOut) }
         if !what.facts.isEmpty {
             blocks.append(isOver ? foldedFacts(what.facts) : factsBlock("facts", String(localized: .Approvals.details), what.facts))
@@ -399,15 +403,15 @@ final class ApprovalPageView: UIScrollView {
         }
     }
 
-    private func labeledBlock(_ id: String, _ one: Rules.Labeled) -> Block {
+    func labeledBlock(_ id: String, _ one: Rules.Labeled) -> Block {
         Block(id: id, says: [one.label.text, one.text.text]) { ApprovalUI.block(one.label.text, [ApprovalUI.selectable(one.text.text)]) }
     }
 
-    private func factRow(_ label: String, _ value: String) -> UIView {
+    func factRow(_ label: String, _ value: String) -> UIView {
         ApprovalUI.column([ApprovalUI.text(label, noteFont, Palette.inkSoft), ApprovalUI.selectable(value, valueFont)], gap: 2)
     }
 
-    private func factsBlock(_ id: String, _ title: String?, _ facts: [Rules.Fact]) -> Block {
+    func factsBlock(_ id: String, _ title: String?, _ facts: [Rules.Fact]) -> Block {
         let rows = facts.map { ($0.label.text, $0.value.text) }
         return Block(id: id, says: [title ?? ""] + rows.flatMap { [$0, $1] }) { [unowned self] in ApprovalUI.block(title, rows.map(factRow)) }
     }
@@ -417,16 +421,16 @@ final class ApprovalPageView: UIScrollView {
         return foldedBlock("facts", String(localized: .Approvals.details), says: rows.flatMap { [$0, $1] }) { [unowned self] in ApprovalUI.column(rows.map(factRow)) }
     }
 
-    private func foldedBlock(_ id: String, _ title: String, says: [String], body: @escaping () -> UIView) -> Block {
+    func foldedBlock(_ id: String, _ title: String, says: [String], body: @escaping () -> UIView) -> Block {
         Block(id: id, says: [title] + says) { [unowned self] in
             ApprovalUI.block(nil, [ApprovalUI.disclosure(title, expanded: expanded.contains(id), gap: 8, makeBody: { $0 ? body() : nil },
                 didToggle: { [weak self] in self?.keep(id, open: $0) }, relayout: { [weak self] in self?.remeasure(around: $0) })])
         }
     }
 
-    private func keep(_ id: String, open: Bool) { if open { expanded.insert(id) } else { expanded.remove(id) } }
+    func keep(_ id: String, open: Bool) { if open { expanded.insert(id) } else { expanded.remove(id) } }
 
-    private func comparisonBlock(_ comparison: Rules.Comparison, _ words: ApprovalWords.Comparison) -> Block {
+    func comparisonBlock(_ comparison: Rules.Comparison, _ words: ApprovalWords.Comparison) -> Block {
         let title = plain(words.title), rest = plain(words.rest), spoken = words.rows.map { $0.map(plain) }, drawn = comparison.rows.map(\.drawn)
         return Block(id: "comparison", says: [title, rest, comparison.note?.text ?? ""] + drawn.map { "\($0)" }) {
             var rows: [UIView] = comparison.note.map { [ApprovalUI.selectable($0.text)] } ?? []
@@ -436,7 +440,13 @@ final class ApprovalPageView: UIScrollView {
         }
     }
 
-    private func trialBlock(_ trial: Rules.DryRun, title: String?) -> Block {
+    func sourceBlock(_ source: Rules.Source, title: SharedSentence?, isFolded: Bool) -> Block {
+        let title = title.map(plain) ?? source.language, body = { ApprovalHorizontalSource(source.text.text) }
+        return isFolded ? foldedBlock("source", title, says: [source.text.text], body: body)
+            : Block(id: "source", says: [title, source.text.text]) { ApprovalUI.block(title, [body()]) }
+    }
+
+    func trialBlock(_ trial: Rules.DryRun, title: String?) -> Block {
         let (would, problems) = (trial.would.map(\.text), trial.problems.map(\.text))
         return Block(id: "trial", says: [title ?? "", trial.summary.text] + would + ["!"] + problems) {
             var rows: [UIView] = [ApprovalUI.text(trial.summary.text)]
@@ -620,7 +630,7 @@ final class ApprovalPageView: UIScrollView {
         return ApprovalIconRow(ticks, content: rest, width: max(44, side), gap: 0, iconHeight: 44)
     }
 
-    private func tickRow(_ label: String, isOn: Bool, isRound: Bool, enabled: Bool, tap: @escaping () -> Void) -> UIView {
+    func tickRow(_ label: String, isOn: Bool, isRound: Bool, enabled: Bool, tap: @escaping () -> Void) -> UIView {
         let font = UIFontMetrics(forTextStyle: .body).scaledFont(for: AskPageFonts.body, compatibleWith: traitCollection)
         let symbol = isRound ? (isOn ? "largecircle.fill.circle" : "circle") : (isOn ? "checkmark.square.fill" : "square")
         let mark = AskPageUI.symbol(symbol, font: font, color: isOn ? Palette.ink : Palette.inkFaint)
@@ -754,14 +764,14 @@ final class ApprovalPageView: UIScrollView {
 
     // MARK: Looks
 
-    private var valueFont: UIFont { UIFontMetrics(forTextStyle: .subheadline).scaledFont(for: AskPageFonts.body, compatibleWith: traitCollection) }
-    private var noteFont: UIFont { UIFontMetrics(forTextStyle: .caption1).scaledFont(for: AskPageFonts.meta, compatibleWith: traitCollection) }
+    var valueFont: UIFont { UIFontMetrics(forTextStyle: .subheadline).scaledFont(for: AskPageFonts.body, compatibleWith: traitCollection) }
+    var noteFont: UIFont { UIFontMetrics(forTextStyle: .caption1).scaledFont(for: AskPageFonts.meta, compatibleWith: traitCollection) }
 
     private func spender(of line: ApprovalWords.SpendsFor) -> SpendingCardScope.Line.Mark {
         switch line.covers {
         case let .fonso(id): return .creature(directory.entry(agentID: id)?.creature)
         case .signIn:
-            for case let .name(_, .service(id)) in line.title.parts { return .provider(id) }
+            for case let .name(_, .provider, id?) in line.title.pieces { return .provider(id) }
             return .folder
         default: return .folder
         }
@@ -789,7 +799,7 @@ private extension ApprovalMachine.Line {
     }
 }
 
-private extension ApprovalMachine.State {
+extension ApprovalMachine.State {
     var isOpen: Bool { if case .open = self { true } else { false } }
     var isSettled: Bool { if case .settled = self { true } else { false } }
 

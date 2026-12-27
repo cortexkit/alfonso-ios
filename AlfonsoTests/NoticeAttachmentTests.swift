@@ -116,7 +116,7 @@ enum NoticeAttachmentTestData {
         #expect(await client.count(.artifactGet) == 1)
         #expect(presentation.title == "Attachment")
         #expect(presentation.accessibilityTitle == "Attachment")
-        #expect(presentation.openFailure == "Attachment couldn't be opened. It may have moved, or the computer isn't answering.")
+        #expect(presentation.openFailure == "The attachment couldn't be opened. It may have moved, or the computer isn't answering.")
     }
 
     @Test func descriptionWithoutATitleNeverLabelsTheChipWithTheArtifactID() async throws {

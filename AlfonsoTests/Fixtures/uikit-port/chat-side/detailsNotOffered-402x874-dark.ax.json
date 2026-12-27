@@ -135,11 +135,11 @@
         282
       ],
       [
-        264.3333333333333,
-        17
+        307,
+        33.666666666666686
       ]
     ],
-    "label" : "Magic Context doesn't manage this chat.",
+    "label" : "Context and Memory Manager doesn't manage this chat.",
     "readingOrder" : 7,
     "traits" : 64
   },
@@ -150,7 +150,7 @@
     "frame" : [
       [
         41.16666666666666,
-        377
+        393.66666666666663
       ],
       [
         319.66666666666674,

@@ -800,7 +800,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This phone's access token is being replaced"
+            "value": "This phone's access token will be replaced"
           }
         }
       }
@@ -1297,6 +1297,18 @@
         }
       }
     },
+    "quoted_name": {
+      "comment": "A device’s name in quotation marks, as it stands inside sentences such as “Calls itself …”. Use your language’s marks. name: such as Robin’s phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(name)@”"
+          }
+        }
+      }
+    },
     "reason_approve": {
       "comment": "In the system’s own window that asks for a face, a fingerprint or a passcode: what the person is about to do.",
       "extractionState": "manual",
@@ -1388,7 +1400,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stop the account merge"
+            "value": "Stop linking the accounts"
           }
         }
       }
@@ -1496,7 +1508,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A computer is being removed from your account"
+            "value": "A computer will be removed from your account"
           }
         }
       }
@@ -1508,7 +1520,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A device is being removed from your account"
+            "value": "A device will be removed from your account"
           }
         }
       }
@@ -1760,7 +1772,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A computer's access token is being replaced"
+            "value": "A computer's access token will be replaced"
           }
         }
       }
@@ -1772,7 +1784,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A device's access token is being replaced"
+            "value": "A device's access token will be replaced"
           }
         }
       }

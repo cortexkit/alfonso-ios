@@ -134,6 +134,11 @@ final class PaperPageTopBar: UIView {
 
     static func height(category _: UIContentSizeCategory) -> CGFloat { top + buttonSide + bottom }
 
+    /// Where a bar at the top of this area has its action. No title gets there, whether the bar has an action or not.
+    static func actionFrame(in area: CGRect, rightToLeft: Bool) -> CGRect {
+        CGRect(x: rightToLeft ? area.minX + side : area.maxX - side - buttonSide, y: area.minY + top, width: buttonSide, height: buttonSide)
+    }
+
     override var intrinsicContentSize: CGSize {
         CGSize(width: UIView.noIntrinsicMetric, height: Self.height(category: traitCollection.preferredContentSizeCategory))
     }

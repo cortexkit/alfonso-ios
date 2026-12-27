@@ -76,6 +76,35 @@ struct HarnessStatusReasonsTests {
         #expect(try ProgramLine(samples.row("status-ready"), isSending: false, on: "Studio", namesComputer: true) == nil)
     }
 
+    /// Third-Party Harnesses says the exact cause beside its codes and sentences. These pages go by the codes, so they read the same with it.
+    @Test(arguments: ["download-damaged", "download-failed", "program-has-fault", "program-missing"])
+    func theCauseBesideAProgramChangesNothing(_ name: String) throws {
+        let causes = HarnessInstallSamples("thalamus-causes-health-v1-pretag")
+        var recorded = try #require(JSONSerialization.jsonObject(with: causes.data("\(name).row.json")) as? [String: Any])
+        func page() throws -> ProgramPage {
+            let reply = try FedManagementClient.decodeReply(body: JSONSerialization.data(withJSONObject: ["result": ["harnesses": [recorded]]]),
+                                                            method: FedOperation.harnessStatus.rawValue)
+            return ProgramPage(.claudeCode, on: "Studio", .init(row: try #require(try HarnessInstallReplies.status(reply)[.claudeCode])))
+        }
+        let with = try page()
+        #expect(recorded.removeValue(forKey: "causes") != nil)
+        #expect(try page() == with && [.failed, .asks, .cantStart].contains(with.kind) && !with.paragraphs.isEmpty, "\(with)")
+    }
+
+    /// Of a refusal, the page takes only the code and the computer's sentence, whatever comes beside them.
+    @Test(arguments: [("clock-wrong", true), ("version-list-old", true), ("program-in-use", false)])
+    func theCauseBesideARefusalChangesNothing(_ name: String, showsTheComputersSentence: Bool) throws {
+        let refusal = try JSONDecoder().decode(
+            FedJSONValue.self, from: HarnessInstallSamples("thalamus-causes-health-v1-pretag").data("\(name).refusal.json"))
+        guard case .object(let members) = refusal, case .string(let code)? = members["code"], case .string(let message)? = members["message"] else {
+            Issue.record("\(name) isn't a refusal")
+            return
+        }
+        let page = ProgramPage(.claudeCode, on: "Studio", .init(row: try samples.row("status-not-installed"),
+                                                                trouble: .refused(code: code, message: message)))
+        #expect((page.paragraphs == [message]) == showsTheComputersSentence && !page.paragraphs.isEmpty, "\(page)")
+    }
+
     @Test func aMessageToAProgramThatIsSwitchedOffSaysSo() throws {
         func problem(_ detail: [String: FedJSONValue]) -> SendProblem {
             SendProblem.forError(FedFailure.moduleError(code: "runner_refused", message: "words", detail: .object(.init(detail))),

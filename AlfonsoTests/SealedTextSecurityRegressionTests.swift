@@ -70,45 +70,23 @@ struct SealedTextSecurityRegressionTests {
         }
     }
 
-    @Test func unreadableSpecializedDeclinesRejectAdvisoryChoiceIDsAndBlockedModels() async throws {
-        for kind in ["secret_use", "flow_install", "config_plan"] {
-            for blocked in [false, true] {
-                var wire = try SealedTextSamples.card(live: true)
-                wire["kind"] = kind; wire["inputs"] = []
-                if kind == "flow_install" { wire["flowInstall"] = ["secrets": []] }
-                wire["options"] = [
-                    ["id": "decline", "label": "Decline", "effect": "decline"],
-                    ["id": "advisory-decline", "label": "Not the decline", "effect": "decline"],
-                ]
-                let (store, card, client) = try loaded(wire)
-                if blocked {
-                    let approval = SecretUnconfirmedApproval(envelope: Data(), requestIDs: ["test"], duration: .once, effect: "pending")
-                    switch kind {
-                    case "secret_use": store.secretUseModel(for: card).restore(approval, for: card, items: [], sentTo: 0)
-                    case "flow_install":
-                        let model = store.flowSecretsModel(for: card)
-                        model.restore(approval, for: card, sentTo: 0, members: store.secretVaultMembers)
-                        try #require(model.stage == .unconfirmed)
-                    default: continue
-                    }
-                }
-                if blocked {
-                    #expect(store.hasOpenSpecializedAnswer(card))
-                    if kind == "secret_use" {
-                        expectSpecializedApprovalScreen(card, in: store, body: SecretUseCardView.self)
-                        #expect(!store.secretUseModel(for: card).offersDecline)
-                    } else {
-                        expectSpecializedApprovalScreen(card, in: store, body: FlowSecretsCardView.self)
-                        #expect(!store.flowSecretsModel(for: card).offersDecline)
-                    }
-                } else {
-                    let phone = try ApprovalPageTests.Phone(card)
-                    try phone.tap("advisory-decline")
-                    #expect(phone.asked.allSatisfy { if case .answer = $0 { false } else { true } })
-                }
-                #expect(await client.requests.isEmpty, "\(kind) bypassed its decline guards")
-            }
-        }
+    @Test(arguments: ["secret_use", "flow_install", "config_plan"])
+    func unreadableSignedRequestsRejectAdvisoryDeclines(_ kind: String) throws {
+        var wire = try SealedTextSamples.card(live: true)
+        wire["kind"] = kind
+        wire["inputs"] = []
+        if kind == "flow_install" { wire["flowInstall"] = ["secrets": []] }
+        wire["options"] = [
+            ["id": "decline", "label": "Decline", "effect": "decline"],
+            ["id": "advisory-decline", "label": "Not the decline", "effect": "decline"],
+        ]
+        let phone = try ApprovalPageTests.Phone(ConsentFixture.data(wire))
+        let page = try #require(phone.page)
+        #expect(page.options.allSatisfy { $0.id != "advisory-decline" })
+        phone.advance(1_000)
+        let shown = try #require(phone.page)
+        phone.tellObsolete(.tap(.init(version: shown.version, choices: shown.choices, option: "advisory-decline")))
+        #expect(phone.asked.allSatisfy { if case .answer = $0 { false } else { true } })
     }
 
     @Test func nativeEditsReportByteCountSynchronouslyWithoutASecretComparison() {
@@ -163,18 +141,27 @@ struct SealedTextSecurityRegressionTests {
         }
     }
 
-    @Test func specializedGrantExpiredUnderItsVaultFixtureClockSendsNothing() async throws {
+    @Test func aSignedGrantPastTheServedDeadlineRequestsNeitherASignatureNorAnAnswer() throws {
         var wire = try SecretUseSamples.singleObject()
-        wire["expiresAtMs"] = Int64(SecretSessionFixture.issuedAt.timeIntervalSince1970 * 1_000) - 1
-        let client = try SealedSecurityClient(card: ConsentFixture.data(wire))
-        let store = ElicitationStore(clients: [client], now: { SecretSessionFixture.issuedAt })
-        let record = try ElicitationRecord(wire: wire)
-        store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-        let golden = try SecretGolden.object(SecretGolden.approveRequest)
-        let encoded = try #require(golden["envelope_b64url"])
-        let envelope = try #require(Base64URL.decode(encoded))
-        _ = await store.answerSecretUse(record, envelope: envelope)
-        #expect(await client.requests.isEmpty)
+        let now = Int64(SecretSessionFixture.issuedAt.timeIntervalSince1970 * 1_000)
+        let vault = SignedSample.home(wire)
+        let open = try ApprovalSignedPageTests.open(ConsentFixture.data(wire), at: now, vault: vault)
+        open.advance(1_000)
+        let yes = try #require(open.page?.signed?.yes)
+        // By the computer's own clock. Without its time, a request that a new read still has would show that the phone's clock is wrong.
+        wire["expiresAtMs"] = now - 1
+        wire["servedAtMs"] = now
+        let phone = try ApprovalSignedPageTests.open(ConsentFixture.data(wire), at: now, vault: vault)
+        phone.advance(1_000)
+        let shown = try #require(phone.page)
+        #expect(shown.signed?.yes == nil)
+        phone.tellObsolete(.allow(version: shown.version, length: yes.choice.id, things: yes.things))
+        #expect(phone.asked.allSatisfy {
+            switch $0 {
+            case .sign, .signByTap, .answer, .toTheVault: false
+            default: true
+            }
+        })
     }
 
     @Test func cingulateBusyDoesNotResendOrResealTheAnswer() async throws {

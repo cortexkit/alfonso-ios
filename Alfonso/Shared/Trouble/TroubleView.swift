@@ -143,7 +143,7 @@ final class TroubleView: UIView {
             roomBelow = min(room, 12)
         }
 
-        private mutating func add(_ sentence: CauseWords.Sentence, _ style: UIFont.TextStyle, _ weight: UIFont.Weight, _ color: UIColor,
+        private mutating func add(_ sentence: SharedSentence, _ style: UIFont.TextStyle, _ weight: UIFont.Weight, _ color: UIColor,
                                   gap: CGFloat) {
             place(.text(text.string(sentence), PaperText.font(style, category: category, weight: weight), color, width: column,
                         alignment: alignment), gap: gap)

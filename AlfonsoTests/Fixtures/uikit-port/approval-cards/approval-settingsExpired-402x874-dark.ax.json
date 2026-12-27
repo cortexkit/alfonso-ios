@@ -9,11 +9,11 @@
         77.33333333333333
       ],
       [
-        90,
+        126,
         19.33333333333333
       ]
     ],
-    "label" : "From Studio",
+    "label" : "Approval needed",
     "readingOrder" : 0,
     "traits" : 64
   },
@@ -41,15 +41,15 @@
     ],
     "frame" : [
       [
-        36,
-        148
+        18,
+        130
       ],
       [
-        184,
-        26.333333333333314
+        56.33333333333334,
+        14.333333333333343
       ]
     ],
-    "label" : "Settings on Studio",
+    "label" : "On Studio",
     "readingOrder" : 2,
     "traits" : 64
   },
@@ -59,15 +59,15 @@
     ],
     "frame" : [
       [
-        20,
-        214.33333333333331
+        32,
+        180.33333333333334
       ],
       [
-        91.66666666666666,
-        14.333333333333343
+        282.3333333333333,
+        19.333333333333343
       ]
     ],
-    "label" : "THE CHANGE",
+    "label" : "This request ended without an answer",
     "readingOrder" : 3,
     "traits" : 64
   },
@@ -77,15 +77,15 @@
     ],
     "frame" : [
       [
-        32,
-        250.66666666666666
+        33.5,
+        209.66666666666666
       ],
       [
-        122.33333333333331,
-        19.333333333333343
+        309.33333333333337,
+        36
       ]
     ],
-    "label" : "Example module",
+    "label" : "The changes still wait, and a new request comes for them.",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -95,17 +95,17 @@
     ],
     "frame" : [
       [
-        32,
-        274
+        36,
+        299.66666666666663
       ],
       [
-        140,
-        14.333333333333371
+        255,
+        54.333333333333314
       ]
     ],
-    "label" : "Project: example-project",
+    "label" : "A setting was changed in CortexKit’s files",
     "readingOrder" : 5,
-    "traits" : 64
+    "traits" : 65600
   },
   {
     "customActions" : [
@@ -113,15 +113,15 @@
     ],
     "frame" : [
       [
-        32,
-        292.33333333333337
+        20,
+        394
       ],
       [
-        158.33333333333331,
-        19.333333333333314
+        135.33333333333334,
+        14.333333333333314
       ]
     ],
-    "label" : "settings.enabled",
+    "label" : "UNNAMED SERVICE",
     "readingOrder" : 6,
     "traits" : 64
   },
@@ -132,14 +132,14 @@
     "frame" : [
       [
         32,
-        315.6666666666667
+        430.3333333333333
       ],
       [
-        81.66666666666666,
-        18
+        128.66666666666666,
+        15.666666666666686
       ]
     ],
-    "label" : "false → true",
+    "label" : "settings.enabled",
     "readingOrder" : 7,
     "traits" : 64
   },
@@ -150,14 +150,14 @@
     "frame" : [
       [
         32,
-        337.6666666666667
+        452
       ],
       [
-        141.33333333333331,
-        14.333333333333314
+        57.66666666666666,
+        18
       ]
     ],
-    "label" : "Default → Project setting",
+    "label" : "off → on",
     "readingOrder" : 8,
     "traits" : 64
   },
@@ -168,14 +168,14 @@
     "frame" : [
       [
         32,
-        356
+        476
       ],
       [
-        104.66666666666666,
-        14.333333333333371
+        141.33333333333334,
+        14.333333333333314
       ]
     ],
-    "label" : "Applies right away",
+    "label" : "Default → Project setting",
     "readingOrder" : 9,
     "traits" : 64
   },
@@ -185,16 +185,34 @@
     ],
     "frame" : [
       [
-        18,
-        406.3333333333333
+        32,
+        496.3333333333333
       ],
       [
-        172.33333333333331,
-        18
+        104.66666666666669,
+        14.333333333333314
       ]
     ],
-    "label" : "This request has expired.",
+    "label" : "Applies right away",
     "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        33.5,
+        516.6666666666666
+      ],
+      [
+        115.66666666666666,
+        14.333333333333371
+      ]
+    ],
+    "label" : "example-project",
+    "readingOrder" : 11,
     "traits" : 64
   }
 ]

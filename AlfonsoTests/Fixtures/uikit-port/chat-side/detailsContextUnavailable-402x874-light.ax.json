@@ -153,11 +153,11 @@
         300.33333333333337
       ],
       [
-        296,
+        302.6666666666667,
         33.666666666666686
       ]
     ],
-    "label" : "Magic Context can't break this chat's context down here.",
+    "label" : "Context and Memory Manager can't break this chat's context down here.",
     "readingOrder" : 8,
     "traits" : 64
   },

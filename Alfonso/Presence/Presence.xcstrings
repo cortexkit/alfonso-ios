@@ -56,7 +56,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't check this confirmation."
+            "value": "Couldn't check whether this request still waits."
           }
         }
       }

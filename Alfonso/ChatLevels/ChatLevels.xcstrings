@@ -62,13 +62,13 @@
       }
     },
     "arrival_flow": {
-      "comment": "Name of what came in, on a row of a chat and for VoiceOver. News from a flow, a small program that runs on a schedule.",
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. News from an automation, a small program that runs on a schedule.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flow"
+            "value": "Automation"
           }
         }
       }
@@ -192,7 +192,7 @@
       }
     },
     "arrival_reminder": {
-      "comment": "Name of what came in, on a row of a chat and for VoiceOver. News from a flow, a small program that runs on a schedule, such as a reminder.",
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. News from an automation, a small program that runs on a schedule, such as a reminder.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -348,13 +348,13 @@
       }
     },
     "arrival_your_ask": {
-      "comment": "Name of what came in, on a row of a chat and for VoiceOver. The answer to a question that the Fonso had put to somebody. “Your” means the Fonso. A Fonso is one of the person’s AI partners.",
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver: the answer to a question that the Fonso had put to somebody. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your ask"
+            "value": "Answer to an ask"
           }
         }
       }
@@ -636,7 +636,7 @@
       }
     },
     "detail_advanced": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Heading that opens and closes the finer switches. A Fonso is one of the person’s AI partners.",
+      "comment": "Heading that opens and closes the finer switches.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -648,7 +648,7 @@
       }
     },
     "detail_advanced_about": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Above the finer switches. level: the name of the chosen level, such as Conversation. A Fonso is one of the person’s AI partners.",
+      "comment": "Above the finer switches. level: the name of the chosen level, such as Conversation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -660,7 +660,7 @@
       }
     },
     "detail_bubbles": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Name of a switch: messages stand in rounded boxes. A Fonso is one of the person’s AI partners.",
+      "comment": "Name of a switch: messages stand in rounded boxes.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -672,7 +672,7 @@
       }
     },
     "detail_changed": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Follows the name of the chosen level and a colon, instead of the level’s description: the person changed its switches. A Fonso is one of the person’s AI partners.",
+      "comment": "Follows the name of the chosen level and a colon, instead of the level’s description: the person changed its switches.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -684,7 +684,7 @@
       }
     },
     "detail_collapse": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver label of a switch, before the kind of step: steps of this kind are kept to one line. A command. A Fonso is one of the person’s AI partners.",
+      "comment": "VoiceOver label of a switch, before the kind of step: steps of this kind are kept to one line. A command.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -696,7 +696,7 @@
       }
     },
     "detail_collapse_title": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Heading over a column of switches: steps of one kind are kept to one line. A Fonso is one of the person’s AI partners.",
+      "comment": "Heading over a column of switches: steps of one kind are kept to one line.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -708,7 +708,7 @@
       }
     },
     "detail_collapsed": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver value of the heading “Advanced”: its switches are hidden. A Fonso is one of the person’s AI partners.",
+      "comment": "VoiceOver value of the heading “Advanced”: its switches are hidden.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -720,7 +720,7 @@
       }
     },
     "detail_expanded": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver value of the heading “Advanced”: its switches show. A Fonso is one of the person’s AI partners.",
+      "comment": "VoiceOver value of the heading “Advanced”: its switches show.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -732,7 +732,7 @@
       }
     },
     "detail_group": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver label of a switch, before the kind of step: neighbouring steps of this kind stand together. A command. A Fonso is one of the person’s AI partners.",
+      "comment": "VoiceOver label of a switch, before the kind of step: neighbouring steps of this kind stand together. A command.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -744,7 +744,7 @@
       }
     },
     "detail_group_title": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Heading over a column of switches: neighbouring steps of one kind stand together. A Fonso is one of the person’s AI partners.",
+      "comment": "Heading over a column of switches: neighbouring steps of one kind stand together.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -756,7 +756,7 @@
       }
     },
     "detail_hidden": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver value of the eye beside a kind of step: the chat hides it. A Fonso is one of the person’s AI partners.",
+      "comment": "VoiceOver value of the eye beside a kind of step: the chat hides it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -768,7 +768,7 @@
       }
     },
     "detail_lines": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Name of a switch: thin lines between the steps (calls) of a Fonso’s work. A Fonso is one of the person’s AI partners.",
+      "comment": "Name of a switch: thin lines between the steps (calls) of a Fonso’s work.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -780,7 +780,7 @@
       }
     },
     "detail_reset": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Button that takes back the person’s own changes to a level. A command. A Fonso is one of the person’s AI partners.",
+      "comment": "Button that takes back the person’s own changes to a level. A command.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -792,7 +792,7 @@
       }
     },
     "detail_seal": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Name of a switch: a small stamp on results that the AI model will soon no longer read. A Fonso is one of the person’s AI partners.",
+      "comment": "Name of a switch: a small stamp on results that the AI model will soon no longer read.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -804,7 +804,7 @@
       }
     },
     "detail_shown": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver value of the eye beside a kind of step: the chat shows it. A Fonso is one of the person’s AI partners.",
+      "comment": "VoiceOver value of the eye beside a kind of step: the chat shows it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -816,7 +816,7 @@
       }
     },
     "detail_stretches": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Heading over the choices for a stretch of work: all the steps between two messages. A Fonso is one of the person’s AI partners.",
+      "comment": "Heading over the choices for a stretch of work: all the steps between two messages.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -828,7 +828,7 @@
       }
     },
     "detail_time": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Name of a switch. A call is one step of a Fonso’s work. A Fonso is one of the person’s AI partners.",
+      "comment": "Name of a switch. A call is one step of a Fonso’s work.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -840,7 +840,7 @@
       }
     },
     "detail_tokens": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Name of a switch. Tokens are the pieces in which AI models count text. A Fonso is one of the person’s AI partners.",
+      "comment": "Name of a switch. Tokens are the pieces in which AI models count text.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -852,7 +852,7 @@
       }
     },
     "detail_width": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T Heading over the choices of how wide the text of a chat runs on an iPad. A Fonso is one of the person’s AI partners.",
+      "comment": "Heading over the choices of how wide the text of a chat runs on an iPad.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -864,7 +864,7 @@
       }
     },
     "detail_width_points": {
-      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver value of a choice: how wide the text runs. pt is short for points, the unit of the screen. points: such as 720. A Fonso is one of the person’s AI partners.",
+      "comment": "VoiceOver value of a choice: how wide the text runs. pt is short for points, the unit of the screen. points: such as 720.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1128,13 +1128,13 @@
       }
     },
     "doing_flows_manage": {
-      "comment": "One line under a chat while the Fonso works: what it does right now. A flow is a small program that runs on a schedule. A Fonso is one of the person’s AI partners.",
+      "comment": "One line under a chat while the Fonso works: what it does right now. An automation is a small program that runs on a schedule. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Managing flows"
+            "value": "Managing automations"
           }
         }
       }
@@ -1872,13 +1872,13 @@
       }
     },
     "sender_another_session": {
-      "comment": "Instead of the name of who sent a message to a Fonso: another session, that is another chat with an AI model. A Fonso is one of the person’s AI partners.",
+      "comment": "Instead of the name of who sent a message to a Fonso: another chat with an AI model. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Another session"
+            "value": "Another chat"
           }
         }
       }
@@ -2316,7 +2316,7 @@
       }
     },
     "tally_read_channels": {
-      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A channel is a room, a chat with several members. A Fonso is one of the person’s AI partners.",
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2325,13 +2325,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Read %(count)lld channel"
+                  "value": "Read %(count)lld room"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Read %(count)lld channels"
+                  "value": "Read %(count)lld rooms"
                 }
               }
             }
@@ -2748,7 +2748,7 @@
       }
     },
     "tally_wrote_to_channels": {
-      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A channel is a room, a chat with several members. A Fonso is one of the person’s AI partners.",
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2757,13 +2757,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Wrote to %(count)lld channel"
+                  "value": "Wrote to %(count)lld room"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Wrote to %(count)lld channels"
+                  "value": "Wrote to %(count)lld rooms"
                 }
               }
             }
@@ -3120,13 +3120,13 @@
       }
     },
     "tool_flow": {
-      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A flow is a small program that runs on a schedule. action: what it did with one, in English from the computer, such as install. A Fonso is one of the person’s AI partners.",
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. An automation is a small program that runs on a schedule. action: what it did with one, in English from the computer, such as install. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flow: %(action)@"
+            "value": "Automation: %(action)@"
           }
         }
       }

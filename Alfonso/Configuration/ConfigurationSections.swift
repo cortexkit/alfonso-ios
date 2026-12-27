@@ -164,7 +164,7 @@ extension ConfigurationPage {
             if model.isOnlyToSend(item.package) {
                 lines.append(W.pluginOnlyToSend)
             } else if model.draft.plugins[item.package] == true {
-                lines.append(String(localized: .Configuration.makeupPluginVerify(computer: computer, plugin: title)))
+                lines.append(String(localized: .Configuration.makeupPluginVerify(plugin: title, computer: computer)))
             }
             if !known { lines.append(W.pluginState(item.state)) }
             let state = model.pluginRemovals[item.package]?.line ?? model.pluginErrors[item.package]

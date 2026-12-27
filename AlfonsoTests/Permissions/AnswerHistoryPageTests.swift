@@ -467,9 +467,8 @@ struct AnswerHistoryPageTests: AsyncPredicateTestWaits {
         #expect(answerColor(refused) == PaperPalette.brick)
         #expect(PaperPalette.ink != PaperPalette.inkSoft && PaperPalette.brick != PaperPalette.inkSoft)
 
-        for row in rows {
-            #expect(row.title == row.located.entry.summary && row.answer == "Removed" && row.tone == .neutral)
-        }
+        #expect(rows.map(\.answer) == ["Removed", "Revoked", "Revoked"])
+        #expect(rows.allSatisfy { $0.title == $0.located.entry.summary && $0.tone == .neutral })
         #expect(rows[1].creature != nil, "a removal about Cedar can still show Cedar")
         let firstEntry = try #require(rows.first?.located.entry)
         #expect(rows.first?.creature == nil, "a removal naming only a served label has no Fonso picture")

@@ -133,14 +133,14 @@ struct FlowCardStructureTests {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let card = try String(contentsOf: root.appendingPathComponent("Alfonso/Approvals/ApprovalPageView.swift"), encoding: .utf8)
         let blocks = try #require(card.range(of: "private func whatBlocks")?.lowerBound)
-        let end = try #require(card.range(of: "private func labeledBlock")?.lowerBound)
+        let end = try #require(card.range(of: "func labeledBlock")?.lowerBound)
         let details = String(card[blocks..<end])
         let markers = ["if let changes = what.changes", "if let explanation = what.explanation",
                        "if let preview = what.preview", "if let trial = what.dryRun", "if let source = what.source", "foldedFacts(what.facts)"]
         let positions = try markers.map { try #require(details.range(of: $0)?.lowerBound) }
         #expect(positions == positions.sorted())
         let safety = try #require(card.range(of: "blocks += whatBlocks(what, words, isOver:")?.lowerBound)
-        let answers = try #require(card.range(of: "blocks += answerBlocks(page, words)")?.lowerBound)
+        let answers = try #require(card.range(of: "?? answerBlocks(page, words)")?.lowerBound)
         #expect(safety < answers)
         #expect(card.contains("facts.map { ($0.label.text, $0.value.text) }"))
         #expect(card.contains("if let target = what?.target"))

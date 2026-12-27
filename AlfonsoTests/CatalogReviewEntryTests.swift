@@ -164,7 +164,7 @@ import UIKit
             #expect(await fixture.a.reviewEvents.map(\.method) == [.catalogReviewPrepare, .catalogReviewApplyChecked])
             try second.tap(try await second.button("Check status", in: ambiguous))
             try await readTestProgress("The original request's status did not settle") {
-                second.text(in: ambiguous).contains("The installation was saved.")
+                second.text(in: ambiguous).contains("Your yes was saved. The computer installs the package by itself.")
             }
             try await second.close(ambiguous)
             #expect(fixture.store.links(accountID: Self.account).isEmpty)
@@ -209,7 +209,7 @@ import UIKit
             second.backToList()
             _ = try await second.openPackage(fixture.title)
             let notice = try await second.sheet(showing: "Close")
-            let text = refused ? "This request was refused." : "The installation was saved."
+            let text = refused ? "This request was refused." : "Your yes was saved. The computer installs the package by itself."
             try await readTestProgress("The detached notice was not shown and consumed") {
                 second.text(in: notice).contains(text) && fixture.store.links(accountID: Self.account).isEmpty
             }

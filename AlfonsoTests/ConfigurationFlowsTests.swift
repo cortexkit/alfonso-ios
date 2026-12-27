@@ -423,7 +423,7 @@ struct ConfigurationFlowsTests {
         try await Task.sleep(for: .milliseconds(250))
         #expect(await computer.count(.flowOverview) == 0, "the Tools tab read flows")
 
-        try hosted.tap("Flows")
+        try hosted.tap("Automations")
         try await Self.until { await computer.count(.flowOverview) >= 3 }
         try hosted.tap("Tools")
         try await Task.sleep(for: .milliseconds(120))
@@ -431,7 +431,7 @@ struct ConfigurationFlowsTests {
         try await Task.sleep(for: .milliseconds(300))
         #expect(await computer.count(.flowOverview) == away, "flows kept being read on another tab")
 
-        try hosted.tap("Flows")
+        try hosted.tap("Automations")
         try await Self.until { await computer.count(.flowOverview) > away }
         hosted.navigation.setViewControllers([UIViewController()], animated: false)
         try await Task.sleep(for: .milliseconds(120))
@@ -450,9 +450,9 @@ struct ConfigurationFlowsTests {
         #expect(page.flows == nil, "a hire preview has flows to read")
         let hosted = try await Hosted(page: page)
         defer { hosted.close() }
-        try hosted.tap("Flows")
+        try hosted.tap("Automations")
         #expect(hosted.flowSections == ["Ready to add, 1", "Available to CKIOS, 10"])
-        #expect(!hosted.visibleLabels.contains("Reading flows…"))
+        #expect(!hosted.visibleLabels.contains("Reading automations…"))
         #expect(hosted.check("Fixture flow")?.isEnabled == false, "a preview row can be checked")
     }
 
@@ -469,18 +469,18 @@ struct ConfigurationFlowsTests {
         let hosted = try await Hosted(page: page)
         defer { hosted.close() }
         await flows.refresh()
-        try await Self.until { hosted.visibleLabels.contains("The flows could not be read yet.") }
+        try await Self.until { hosted.visibleLabels.contains("The automations could not be read yet.") }
         #expect(hosted.flowSections.first == "Active for CKIOS", "an unread list showed a count")
 
         await computer.serveOverview(Self.overview([Self.copy("r1", template: "phone-template")]))
         try #require(hosted.button("Try again")).sendActions(for: .primaryActionTriggered)
         try await Self.until { hosted.flowSections.first == "Active for CKIOS, 1" }
         try hosted.openFlowGroup("On demand")
-        #expect(hosted.flowGroups.contains("On demand, 1, CKIOS can use the same flow more than once., 1 active"))
+        #expect(hosted.flowGroups.contains("On demand, 1, CKIOS can use the same automation more than once., 1 active"))
 
         await computer.failOverview()
         await flows.refresh()
-        try await Self.until { hosted.visibleLabels.contains("Showing the last flows read. The latest refresh failed.") }
+        try await Self.until { hosted.visibleLabels.contains("Showing the last automations read. The latest refresh failed.") }
         #expect(hosted.flowSections.first == "Active for CKIOS, 1", "a failed refresh dropped the list it had")
         #expect(hosted.flowGroups.contains { $0.hasSuffix("1 active") }, "the older list lost its count")
         #expect(hosted.button("Try again") != nil)
@@ -498,7 +498,7 @@ struct ConfigurationFlowsTests {
         let unavailable = try await Hosted(page: other)
         defer { unavailable.close() }
         await other.flows?.refresh()
-        try await Self.until { unavailable.visibleLabels.contains("Studio doesn't share its flows with this phone.") }
+        try await Self.until { unavailable.visibleLabels.contains("Studio doesn't share its automations with this phone.") }
         #expect(unavailable.flowSections.first == "Active for CKIOS")
         #expect(await refused.count(.flowOverview) == 0, "a computer without the read was called")
     }
@@ -572,7 +572,7 @@ struct ConfigurationFlowsTests {
         #expect(await computer.writes.isEmpty)
     }
 
-    /// Flow details opens the menu's flow sheet without a link back to these settings, and Uninstall hides while
+    /// Automation details opens the menu's flow sheet without a link back to these settings, and Uninstall hides while
     /// a change to the copy's own template waits, but not for an unrelated change.
     @Test func flowDetailsOpenTheSameSheetAndHideUninstallWhileItsTemplateChanges() async throws {
         let computer = try MadeOfComputer(overview: Self.overview([Self.copy("r1", template: "phone-template"),
@@ -592,10 +592,10 @@ struct ConfigurationFlowsTests {
         #expect(!page.flowChangePending(installed), "an unrelated change hid Uninstall")
 
         try #require(hosted.foldControl("Installed flow")).sendActions(for: .touchUpInside)
-        #expect(try await hosted.sheetOffersUninstall(page, from: "Flow details") == true)
+        #expect(try await hosted.sheetOffersUninstall(page, from: "Automation details") == true)
         try #require(hosted.foldControl("Installed flow")).sendActions(for: .touchUpInside)
         try #require(hosted.foldControl("Fixture template")).sendActions(for: .touchUpInside)
-        #expect(try await hosted.sheetOffersUninstall(page, from: "Flow details") == false)
+        #expect(try await hosted.sheetOffersUninstall(page, from: "Automation details") == false)
         #expect(await computer.writes.isEmpty)
     }
 
@@ -621,7 +621,7 @@ struct ConfigurationFlowsTests {
         #expect(hosted.foldControl(purpose)?.accessibilityValue == "Expanded")
         #expect(hosted.visibleLabels.filter { $0 == purpose }.count == 1)
         #expect(!hosted.visible.contains { $0.accessibilityLabel == "What it does, \(purpose)" })
-        #expect(hosted.button("Flow details") == nil)
+        #expect(hosted.button("Automation details") == nil)
         #expect(!flows.offersUninstall(flow))
         page.presentFlowDetails(flow)
         #expect(page.presentedViewController == nil)
@@ -793,7 +793,7 @@ extension Hosted {
     var flowSections: [String] { controls("flow-section").compactMap(\.accessibilityLabel) }
     /// The kinds of flow setting under Available.
     var flowGroups: [String] { controls("flow-group").compactMap(\.accessibilityLabel) }
-    /// The flow copies shown.
+    /// The automation copies shown.
     var flowCopies: [String] { controls("flow-copy").compactMap(\.accessibilityLabel) }
 
     /// A shown folding control whose spoken label starts with `prefix`.

@@ -105,7 +105,7 @@ struct SecretEnvelopeVectorTests {
     @Test func theSeedKeyReproducesARecordedSignature() async throws {
         let seed = try SecretVectors.approvalSeed()
         let signer = try SecretSoftwareSigner(seed: seed)
-        let approvalCase = try #require(try SecretVectors.cases().first)
+        let approvalCase = try #require(try SecretVectors.cases().first { try decodedEnvelope($0).decision == .delete })
         let approval = try decodedEnvelope(approvalCase)
         let signedAt = Date(timeIntervalSince1970: Double(approval.issuedAtMillis) / 1000)
         let signing = SecretApproval(
@@ -116,8 +116,7 @@ struct SecretEnvelopeVectorTests {
             requestID: approval.items[0].requestID,
             statement: approvalCase.statementBytes[0],
             expiresAtMillis: approval.grantExpiresAtMillis)
-        let signed = try await signing.approve(
-            [request], duration: approval.duration, cardRef: nil, reason: "Use key on x.test")
+        let signed = try await signing.delete([request], reason: "Delete key")
 
         #expect(signed.envelope == approvalCase.envelope)
         // P-256 signatures are randomized, so the bytes differ from the recorded

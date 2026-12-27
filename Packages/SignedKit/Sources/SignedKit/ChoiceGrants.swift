@@ -10,10 +10,10 @@ import SignedCore
 public final class ChoiceGrants: Sendable {
     /// The most permissions that one signature can be over when the person has put them together, by ticks or for "Confirm…".
     ///
-    /// The library takes more, but every module checks such a signature itself, and one that was built with
-    /// `cortexkit-fleet-records` older than 0.2.5 refuses a list of more than 32 for good. The person would have signed
-    /// permissions that don't work there. So this can only rise when no computer runs such a module any more.
-    public static let mostPicked = min(32, Int(signed_kit_max_picked()))
+    /// Every module checks such a signature itself, and refuses a list that is longer than its own limit for good. So a
+    /// library that takes more may only come here when no computer runs a module with the lower limit any more. 64 needs
+    /// `cortexkit-fleet-records` 0.2.5, which every module of the first public release has.
+    public static let mostPicked = Int(signed_kit_max_picked())
 
     /// What stands behind one option, or one of the permissions behind a section.
     public struct Behind: Decodable, Sendable, Equatable {

@@ -20,6 +20,7 @@ enum KeptSettings {
         "agentPage.tab": "The Fonso page's open tab is one of a few fixed words.",
         "rich-ui-treats-unstamped-as-rich": "A developer's switch for drawing replies.",
         "tapKeyDeletionOwed": "Says that a key still has to be deleted. Forgetting it would keep the key.",
+        "account.cortexkit-key-list": "CortexKit's public keys, the same for every account. An older list could bring back a key that was taken away.",
         "account-deletion.terminal": "Holds the app back until it has left the account.",
         "account-deletion.deleted-ids": "Accounts that no longer exist are never accepted again. The one left now isn't added.",
         "account-deletion.last-latched-at": "What was shared before this moment isn't sent under the next account.",

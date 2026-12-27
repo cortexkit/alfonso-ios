@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import SignedKit
 import Testing
 @testable import Alfonso
 
@@ -183,48 +184,13 @@ struct FlowRequestFleetReplayTests {
         #expect(use["methods"] as? [String] == request["methods"] as? [String])
     }
 
-    @Test func aMixedBatchReadsItsGrantAndItsStatementAndThePhoneApprovesTheStatement() async throws {
-        // The tagged vault still serves v1 here; the fleet v2.1 mixed cards are replayed in FleetConnectVaultTests.
+    @Test func aMixedBatchReadsItsGrantAndItsConnectionStatement() throws {
         let calls = try Samples.calls("mixed-flow-and-connection-batch", mode: "fleet", folder: Samples.folder)
         try #require(calls.count == 3)
-
-        // The saved-key item: a signed fleet grant row.
         try Samples.checkGrantRecord(calls[0], "mixed saved key")
         let binding = try Samples.object(try Samples.object(calls[0]["reply"], "reply")["binding"], "binding")
-
-        // The connection item: today's connect statement, for the same install.
-        let (statement, bytes) = try Samples.connectStatement(calls[1], "mixed connection")
+        let (statement, _) = try Samples.connectStatement(calls[1], "mixed connection")
         try Samples.expect(statement.flow, equals: binding["holder"], "mixed holder")
-
-        // The phone's approval of that statement, for the installed version.
-        #expect(calls[2]["method"] as? String == "secret.approve")
-        let approveRequest = try Samples.object(calls[2]["request"], "approve request")
-        let recorded = try Samples.base64URL(approveRequest["envelope_b64url"])
-        let recordedObject = try SecretStatementReader.object(recorded)
-        let issuedAt = try #require(Samples.integer(recordedObject["issued_at_ms"]))
-        let fingerprint = try #require(recordedObject["device_fingerprint"] as? String)
-        let clock: @Sendable () -> Date = { Date(timeIntervalSince1970: Double(issuedAt) / 1000) }
-        let request = SecretUseRequest(
-            requestID: statement.requestID, statement: bytes, expiresAtMillis: statement.requestExpiresAtMillis)
-        #expect(request.statementSHA256 == Hex.lowercase(Data(SHA256.hash(data: bytes))))
-        #expect(SecretApprovalDispatchCheck(requests: [request], duration: .version, clock: clock).currentFault == nil)
-
-        // The recorded issue time and device fingerprint are injected, so every
-        // other member must come out byte for byte as the vault recorded it.
-        let signed = try await SecretApproval(
-            signer: SecretSoftwareSigner(seed: Data(repeating: 7, count: 32)),
-            deviceFingerprint: fingerprint, clock: clock
-        ).approve([request], duration: .version, cardRef: nil, reason: "Approve")
-        #expect(signed.envelope == recorded)
-        let items = try #require(recordedObject["items"] as? [[String: Any]])
-        #expect(items.count == 1)
-        #expect(items.first?["request_id"] as? String == statement.requestID)
-        #expect(items.first?["statement_sha256"] as? String == request.statementSHA256)
-
-        // The vault's answer to that approval.
-        let reply = try JSONSerialization.data(withJSONObject: try Samples.object(calls[2]["reply"], "approve reply"))
-        let results = try SecretReply.results(from: reply)
-        #expect(results == [SecretItemResult(requestID: statement.requestID, outcome: .granted)])
     }
 
     @Test func automationsDeclaredGrantReadsAndItsUndeclaredRequestIsRefused() throws {

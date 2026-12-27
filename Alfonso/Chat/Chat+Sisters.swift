@@ -72,6 +72,11 @@ nonisolated extension LocalizedStringResource.Chat {
         return chatUnreachable(computer: computer)
     }
 
+    static func chatUnreachableKept(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return chatUnreachableKeptTheComputer }
+        return chatUnreachableKept(computer: computer)
+    }
+
     static func docNotOffered(computer: String?) -> LocalizedStringResource {
         guard let computer else { return docNotOfferedTheComputer }
         return docNotOffered(computer: computer)

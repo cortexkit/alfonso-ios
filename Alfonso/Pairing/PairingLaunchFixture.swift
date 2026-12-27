@@ -26,7 +26,7 @@ final class PairingLaunchFixture: UIViewController {
             case .scan: "This device has no camera Alfonso can use. Copy and paste the code instead."
             case .compare: "Compare the codes"
             case .addComputer: "On your account"
-            case .paired: "This phone and Studio now trust each other. Your asks are on the way."
+            case .paired: "This phone and Studio now trust each other. The questions for you are on the way."
             case .revoked: PairingFlowModel.revokedMessage
             default: nil
             }

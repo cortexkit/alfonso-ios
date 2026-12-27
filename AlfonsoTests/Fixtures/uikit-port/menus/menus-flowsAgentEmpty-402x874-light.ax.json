@@ -13,7 +13,7 @@
         36
       ]
     ],
-    "label" : "Flows",
+    "label" : "Automations",
     "readingOrder" : 0,
     "traits" : 9
   },
@@ -51,7 +51,7 @@
     ],
     "readingOrder" : 2,
     "traits" : 0,
-    "value" : "Search flows"
+    "value" : "Search automations"
   },
   {
     "customActions" : [
@@ -81,11 +81,11 @@
         174
       ],
       [
-        145,
+        183.66666666666666,
         14.333333333333343
       ]
     ],
-    "label" : "No flows reach this Fonso.",
+    "label" : "No automations reach this Fonso.",
     "readingOrder" : 4,
     "traits" : 64
   }

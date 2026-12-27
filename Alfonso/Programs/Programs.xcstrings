@@ -68,7 +68,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ downloads what CortexKit adds and keeps it for itself."
+            "value": "%(computer)@ downloads what CortexKit adds. Only CortexKit uses it."
           }
         }
       }
@@ -80,7 +80,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ downloads what CortexKit adds, %(size)@ MB, and keeps it for itself."
+            "value": "%(computer)@ downloads what CortexKit adds, %(size)@ MB. Only CortexKit uses it."
           }
         }
       }
@@ -236,7 +236,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ downloads a version that CortexKit has tested and keeps it for itself."
+            "value": "%(computer)@ downloads a version that CortexKit has tested. Only CortexKit uses it."
           }
         }
       }
@@ -248,7 +248,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ downloads a version that CortexKit has tested, %(size)@ MB, and keeps it for itself."
+            "value": "%(computer)@ downloads a version that CortexKit has tested, %(size)@ MB. Only CortexKit uses it."
           }
         }
       }
@@ -800,7 +800,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "CortexKit uses the Pi that you install on %(computer)@."
+            "value": "CortexKit uses the Pi that you install on %(computer)@ yourself."
           }
         }
       }

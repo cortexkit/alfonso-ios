@@ -154,7 +154,7 @@ import UIKit
         try await present(programs, openURL: { opened.append($0) }) { sheet, _ in
             try await readTestProgress { sheet.page?.kind == .asks }
             let text = try #require(Self.tree(sheet.view).compactMap { $0 as? UITextView }.first)
-            #expect(text.text.hasSuffix("keeps it for itself. Anthropic’s terms apply."))
+            #expect(text.text.hasSuffix("Only CortexKit uses it. Anthropic’s terms apply."))
             let range = (text.text as NSString).range(of: "Anthropic’s terms")
             let link = text.attributedText.attribute(.link, at: range.location, effectiveRange: nil) as? URL
             #expect(link == ProgramWords.terms(.claudeCode)?.url)

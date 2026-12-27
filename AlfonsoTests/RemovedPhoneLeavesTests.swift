@@ -323,13 +323,23 @@ struct RemovedPhoneLeavesTests {
         }
     }
 
-    /// The journal of approvals outlives the app, and the same lost reply is
-    /// not counted twice while it runs.
-    @Test func anApprovalIsCountedOnce() async throws {
+    /// The stored vault answer outlives the app and counts once, even while its call is on the way.
+    @Test(arguments: [FedOperation.secretApprove, .accessApprove])
+    func anApprovalIsCountedOnce(_ operation: FedOperation) async throws {
         try await withStores { stores in
-            try stores.secretApprovals.save(.init(effect: "effect", computerKey: "computer", cardID: "card", envelope: Data()))
-            stores.callsUnderWay.ended(stores.callsUnderWay.began("secret.approve", params: [:]), lostReplyEffect: "effect")
+            try stores.vaultAnswers.write(.yes(line: .init(
+                card: .init(computer: "computer", id: "card", round: 1), vault: "vault", content: "answer")))
+            let vaultCall = try #require(stores.callsUnderWay.began(operation.rawValue, params: [:]))
             #expect(await AccountLosses.read(from: stores, roomPosts: []).onTheWay == [.approval])
+            stores.callsUnderWay.ended(vaultCall, lostReplyEffect: "vault-effect")
+            #expect(await AccountLosses.read(from: stores, roomPosts: []).onTheWay == [.approval])
+
+            let ordinaryCall = try #require(stores.callsUnderWay.began(FedOperation.consentAnswer.rawValue, params: [:]))
+            #expect(await AccountLosses.read(from: stores, roomPosts: []).onTheWay == [.approval, .approval])
+            stores.callsUnderWay.ended(ordinaryCall)
+            try stores.vaultAnswers.write(.yes(line: .init(
+                card: .init(computer: "computer", id: "card", round: 2), vault: "vault", content: "answer")))
+            #expect(await AccountLosses.read(from: AppStores(relaunching: stores), roomPosts: []).onTheWay == [.approval])
         }
     }
 

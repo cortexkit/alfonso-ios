@@ -542,7 +542,7 @@ import UIKit
         try host.tap("connection-rule-remove-0")
         try await readTestProgress { self.isPresented(page.presentedViewController) }
         #expect(host.texts().contains("Remove this refusal?"))
-        #expect(host.texts().contains { $0.contains("Removing this refusal on Studio may allow this action. Other settings and rules will apply.") })
+        #expect(host.texts().contains { $0.contains("Removing this refusal on Studio may allow this action. The other settings and rules still apply.") })
         let held = ConnectionLatch()
         defer { Task { await held.release() } }
         await selected.holdReply(held)

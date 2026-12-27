@@ -13,7 +13,7 @@
         36
       ]
     ],
-    "label" : "Flows",
+    "label" : "Automations",
     "readingOrder" : 0,
     "traits" : 9
   },
@@ -41,17 +41,17 @@
     ],
     "frame" : [
       [
-        57.33000000000001,
+        57.33,
         131
       ],
       [
-        183.67000000000002,
+        139.67000000000002,
         22
       ]
     ],
     "readingOrder" : 2,
     "traits" : 0,
-    "value" : "Search flows"
+    "value" : "Search automations"
   },
   {
     "customActions" : [
@@ -59,15 +59,15 @@
     ],
     "frame" : [
       [
-        263,
+        219,
         120
       ],
       [
-        121,
+        165,
         44
       ]
     ],
-    "label" : "Filter: All flows",
+    "label" : "Filter: All automations",
     "readingOrder" : 3,
     "traits" : 1
   },
@@ -77,15 +77,15 @@
     ],
     "frame" : [
       [
-        103.66666666666667,
+        79.33333333333333,
         282
       ],
       [
-        194.66666666666663,
+        243.33333333333337,
         18
       ]
     ],
-    "label" : "The flows could not be read.",
+    "label" : "The automations could not be read.",
     "readingOrder" : 4,
     "traits" : 64
   },

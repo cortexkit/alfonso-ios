@@ -281,7 +281,7 @@ struct PermissionsRuleRemovalTests {
         #expect(!coordinator.isPending(computerID: home.id, ruleID: reviewed.id))
         if markPending {
             let current = try #require(reopened.sections.flatMap(\.grants).first { $0.id == pending.id })
-            #expect(reopened.rowPresentation(current, now: Date()).rulePendingLine == "Removal pending. Access may still be allowed.")
+            #expect(reopened.rowPresentation(current, now: Date()).rulePendingLine == "Revoke pending. Access may still be allowed.")
             #expect(!reopened.canRevoke(current))
             await reopened.revoke(current)
         } else {
@@ -508,7 +508,7 @@ struct PermissionsRuleRemovalTests {
         await client.enqueue(try fixture.list([], status: "unreachable"))
         await client.respond(.pending)
         await model.revoke(reviewed)
-        #expect(model.revokeNotices == ["Removal pending. Access may still be allowed."])
+        #expect(model.revokeNotices == ["Revoke pending. Access may still be allowed."])
         #expect(await client.writes == [reviewed.grant.id])
 
         await client.enqueue(list)
@@ -537,7 +537,7 @@ struct PermissionsRuleRemovalTests {
         await preflight.waitForArrival()
         let presentation = model.rowPresentation(reviewed, now: Date())
         #expect(!presentation.canRevoke)
-        #expect(presentation.rulePendingLine != "Removal pending. Access may still be allowed.")
+        #expect(presentation.rulePendingLine != "Revoke pending. Access may still be allowed.")
         #expect(await client.writes.isEmpty)
         await preflight.resume()
         await removal.value

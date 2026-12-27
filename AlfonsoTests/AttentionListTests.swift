@@ -22,14 +22,14 @@ struct AttentionListTests {
         let items = AgentPagePresentation.attentionApprovals(
             consents: [try ElicitationRecord(wire: basal), try ElicitationRecord(wire: blocking)],
             unreadable: [
-                UnreadableElicitationRow(elicitationID: nil, headAgentID: nil, prompt: "Install a flow?", reason: "bad"),
+                UnreadableElicitationRow(elicitationID: nil, headAgentID: nil, prompt: "Install an automation?", reason: "bad"),
             ],
             directory: AgentCreatureDirectory())
         #expect(items.map(\.id) == [
             "consent:" + Self.cardKey("eli_blocking"), "consent:" + Self.cardKey("eli_basal"), "unreadable:consent:#0",
         ])
         #expect(items.map(\.opens) == [true, true, false])
-        #expect(items.last?.question == "Install a flow?")
+        #expect(items.last?.question == "Install an automation?")
         #expect(AgentPagePresentation.attentionApprovals(
             consents: [], unreadable: [], directory: AgentCreatureDirectory()).isEmpty)
     }

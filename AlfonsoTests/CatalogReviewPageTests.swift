@@ -45,9 +45,9 @@ import UIKit
 
     private static let flowAccessDirectory = CatalogReviewFixtureInventory.fixturesDirectory
         .appendingPathComponent("catalog-flow-asks-v1.1", isDirectory: true)
-    private static let dataLoss = "This flow will erase its saved data the first time it runs after the update."
+    private static let dataLoss = "This automation will erase its saved data the first time it runs after the update."
     private static let unchecked = "We couldn’t check what access changes in this version."
-    private static let unknownGrowth = "This flow requests additional access that Alfonso can’t describe."
+    private static let unknownGrowth = "This automation requests additional access that Alfonso can’t describe."
 
     private static func flowAccessRecording(_ name: String) throws -> Recording {
         let file = name.hasSuffix("-asks") ? "update-empty.json" : "access.json"
@@ -284,7 +284,7 @@ import UIKit
             with: ["wider": true, "growth": [["kind": "future_kind", "item": "example"]], "clears_values": false])
         let growth = [
             "New access",
-            "Requests a claim for task for the Fonso running this flow. Agent Coordination does not act on this claim.",
+            "Requests a claim for task for the Fonso running this automation. Agent Coordination does not act on this claim.",
             "Can wake a Fonso to deliver a summary.", "Can access an additional folder: ~/Work/Reports",
             "Can now use POST on api.example.com",
         ]
@@ -374,7 +374,7 @@ import UIKit
             try CatalogReview.decode(CatalogReviewFixtureBody.replacingFlowAccess(in: Self.flowAccessRecording("unchanged").reviewBody(),
                 with: ["wider": true, "growth": [growth], "clears_values": false]))
         }
-        let lines = ["op_added": "Can use a new operation of \(says)", "op_mutate": "Can now change data with \(says)",
+        let lines = ["op_added": "Can use a new operation (\(says.dropLast()))", "op_mutate": "Can now change data with \(says)",
                      "op_model_spend": "Can spend money on model calls with \(says)", "delegate_added": "Can use this on behalf of another Fonso: \(says)"]
         for (kind, line) in lines {
             let review = try review(["kind": kind, "item": "plexus.github_read", "text": says])
@@ -1023,7 +1023,7 @@ import UIKit
             try KeyUI.control("Back to review", in: child).sendActions(for: .touchUpInside)
             try await readTestProgress("Back did not restore the checked row's retained outcome") {
                 guard sheet.topViewController === parent, sheet.transitionCoordinator == nil,
-                      KeyUI.mountedControl("View key save", in: parent) != nil else { return false }
+                      KeyUI.mountedControl("See whether the key was saved", in: parent) != nil else { return false }
                 let statuses = KeyUI.text(in: parent)
                 return statuses.contains("Couldn’t check what’s connected.") && !statuses.contains("Needs a key")
             }
@@ -1034,7 +1034,7 @@ import UIKit
             oldInstall.sendActions(for: .touchUpInside)
             #expect(await fixture.client.count(.install) == 0)
 
-            try KeyUI.control("View key save", in: parent).sendActions(for: .touchUpInside)
+            try KeyUI.control("See whether the key was saved", in: parent).sendActions(for: .touchUpInside)
             let retained = try await KeyUI.child(in: sheet)
             #expect(retained !== child)
             #expect(KeyUI.mountedControl("Verify it’s you to save", in: retained) == nil)
@@ -1084,7 +1084,7 @@ import UIKit
             try KeyUI.control("Back to review", in: first).sendActions(for: .touchUpInside)
             try await readTestProgress("The unsettled save did not return to a read-only action") {
                 sheet.topViewController === parent && sheet.transitionCoordinator == nil &&
-                    KeyUI.mountedControl("View key save", in: parent) != nil
+                    KeyUI.mountedControl("See whether the key was saved", in: parent) != nil
             }
             #expect(KeyUI.mountedControl("Add key", in: parent) == nil)
             #expect(!KeyUI.text(in: parent).contains("The key wasn’t sent."))
@@ -1095,7 +1095,7 @@ import UIKit
                     KeyUI.text(in: parent).contains("Couldn’t check what’s connected.")
                 }
                 #expect(KeyUI.mountedControl("Add key", in: parent) == nil)
-                try KeyUI.control("View key save", in: parent).sendActions(for: .touchUpInside)
+                try KeyUI.control("See whether the key was saved", in: parent).sendActions(for: .touchUpInside)
                 let result = try await KeyUI.child(in: sheet)
                 try await readTestProgress("The read-only result did not show that the key was never sent") {
                     KeyUI.text(in: result).contains("The key wasn’t sent")
@@ -1110,7 +1110,7 @@ import UIKit
             try await readTestProgress("The review did not offer Add key for the proven-unsent request") {
                 KeyUI.text(in: parent).contains("The key wasn’t sent.") && KeyUI.mountedControl("Add key", in: parent) != nil
             }
-            #expect(KeyUI.mountedControl("View key save", in: parent) == nil)
+            #expect(KeyUI.mountedControl("See whether the key was saved", in: parent) == nil)
             initialAdd.sendActions(for: .touchUpInside)
             initialSave.sendActions(for: .touchUpInside)
             initialInstall.sendActions(for: .touchUpInside)
@@ -1754,7 +1754,7 @@ import UIKit
         let notice = try #require(fixture.store.notice(for: package, accountID: model.accountID))
         #expect(model.state == .outcome(notice))
         let unconsumed = labels()
-        #expect(unconsumed.contains("The review was applied."))
+        #expect(unconsumed.contains("The decision was carried out."))
         #expect(unconsumed.contains(sharedTitle) && unconsumed.contains("Version 2.0.0"))
         try #require(model.showNotice())
         #expect(fixture.store.notice(for: package, accountID: model.accountID) == nil)

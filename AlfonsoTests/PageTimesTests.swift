@@ -17,6 +17,15 @@ struct PageTimesTests {
 
     // MARK: The helper
 
+    /// A half goes up, as the spoken number beside it does, and the sign stands where the language has it.
+    @Test func aPercentageIsWrittenAsTheLanguageDoes() {
+        func written(_ value: Double, _ locale: String, _ decimals: ClosedRange<Int> = 0...0) -> String {
+            SentenceValues(locale: Locale(identifier: locale)).percent(value, decimals: decimals)
+        }
+        #expect(written(62.5, "en_US") == "63%" && written(63.5, "en_US") == "64%" && written(37.5, "en_DE", 0...1) == "37.5%" && written(10, "en_US", 0...1) == "10%")
+        #expect(written(62.5, "tr_TR") == "%63" && written(37.5, "de_DE", 0...1) == "37,5\u{A0}%")
+    }
+
     @Test(arguments: [
         ("en_US", "1:05 AM", "1:33 PM", "1:33:09 PM", "8:00 AM", "Dec 27"),
         ("en_GB", "01:05", "13:33", "13:33:09", "08:00", "27 Dec"),
@@ -194,7 +203,6 @@ struct FixedTimePatternScanTests {
         "Alfonso/SignIns/SignInsWords.swift": (2, "Reads and writes amounts, not dates."),
         "Alfonso/Elicitations/RecoveryPasskeyPhoneCard.swift": (2, "Another page replaces the pages of this folder."),
         "Alfonso/Elicitations/SpendingMediaCard.swift": (1, "Another page replaces the pages of this folder."),
-        "Alfonso/Elicitations/VaultAccessCardPresentation.swift": (2, "Another page replaces the pages of this folder."),
         "Alfonso/Elicitations/Grant/ChoicePermissionViews.swift": (1, "Another page replaces the pages of this folder."),
         "Alfonso/Elicitations/Grant/GrantReviewBody.swift": (1, "Another page replaces the pages of this folder."),
         "Alfonso/Elicitations/Grant/GrantReviewView.swift": (1, "Another page replaces the pages of this folder."),
