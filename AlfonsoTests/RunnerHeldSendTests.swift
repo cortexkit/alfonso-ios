@@ -141,6 +141,7 @@ struct RunnerHeldSendTests: AsyncPredicateTestWaits {
         ("model_unknown", nil, "This Fonso's model isn't available any more. Choose another model, then send again."),
         ("account_selection_final", "spending_placement_changed",
          "The spending check was for a different key or cost. Send it again to check the current cost."),
+        ("pre_user_unavailable", nil, "A part of CortexKit couldn't check your message."),
         ("session_restoring", "needs_owner",
          "You can read this chat, but it takes no messages: nobody on Studio answers for its account yet."),
     ] as [(String, String?, String)])

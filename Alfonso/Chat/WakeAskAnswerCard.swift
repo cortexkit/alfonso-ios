@@ -82,7 +82,7 @@ final class WakeAskAnswerCard: TwoLineWakeCard {
         mark.contentMode = .center
         mark.tintColor = person ? .systemGreen : .systemGray
         super.init(mark: mark, title: answer.headline, detail: answer.question,
-                   identifier: "transcript-wake-ask-answer", hint: "Opens the ask.")
+                   identifier: "transcript-wake-ask-answer", hint: String(localized: .Chat.wakeOpensAsk))
     }
 
     @available(*, unavailable)
@@ -98,20 +98,21 @@ final class WakeNoticeCard: TwoLineWakeCard {
         switch notice.content {
         case let .room(_, _, count):
             if let roomTitle, !roomTitle.isEmpty {
-                title = count == 1 ? "In \(roomTitle)" : "In \(roomTitle) · \(count) posts"
+                title = count == 1 ? String(localized: .Chat.wakeRoom(room: roomTitle))
+                    : "\(String(localized: .Chat.wakeRoom(room: roomTitle))) · \(String(localized: .Chat.wakePosts(number: String(count), count: Int(clamping: count))))"
             } else {
-                title = "In a room …"
+                title = String(localized: .Chat.wakeARoom)
             }
             symbol = "bubble.left.and.bubble.right"
-            destinationHint = "Opens the room."
+            destinationHint = String(localized: .Chat.wakeOpensRoom)
         case .workerQuestion:
-            (title, symbol, destinationHint) = ("A worker asks", "person.crop.circle.badge.questionmark", nil)
+            (title, symbol, destinationHint) = (String(localized: .Chat.wakeWorkerAsks), "person.crop.circle.badge.questionmark", nil)
         case .workResult:
-            (title, symbol, destinationHint) = ("A worker finished", "checklist", "Opens the work item.")
+            (title, symbol, destinationHint) = (String(localized: .Chat.wakeWorkerFinished), "checklist", String(localized: .Chat.wakeOpensWork))
         case .sidekickAnswer:
-            (title, symbol, destinationHint) = ("Sidekick answered", "magnifyingglass", nil)
+            (title, symbol, destinationHint) = (String(localized: .Chat.wakeSidekick), "magnifyingglass", nil)
         case .approvalCard:
-            (title, symbol, destinationHint) = ("Approval card", "checkmark.shield", nil)
+            (title, symbol, destinationHint) = (String(localized: .Chat.wakeApproval), "checkmark.shield", nil)
         case let .notice(titleText):
             (title, symbol, destinationHint) = (titleText, "bell", nil)
         }

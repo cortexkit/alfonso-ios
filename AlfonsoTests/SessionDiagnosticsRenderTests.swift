@@ -478,8 +478,7 @@ extension SessionDiagnosticsRenderTests {
             let text = Self.accessibleText(in: window)
             #expect(text.contains(note) == isOver)
             if usableWindow != nil {
-                let separator = Locale.current.decimalSeparator ?? "."
-                #expect(text.contains("of 131\(separator)1k usable tokens"))
+                #expect(text.contains("of 131.1k usable tokens"))
             } else {
                 #expect(!text.contains("usable tokens"))
             }

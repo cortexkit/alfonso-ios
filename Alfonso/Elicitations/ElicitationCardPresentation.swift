@@ -1,93 +1,24 @@
 import Foundation
 
-/// The words and styles a consent card shows, derived from the record alone so
-/// every rule on the card can be tested without rendering it.
+/// The words still used by the approval lists and dedicated card pages.
 enum ElicitationCardPresentation {
-    /// How an option button is drawn. Only a known grant is drawn as one.
-    enum OptionStyle: Equatable {
-        case grant
-        case decline
-        case neutral
-    }
-
-    /// The folded code section's title: "Source (TypeScript)", or "Source"
-    /// when the card names no language. Common language ids get their usual
-    /// spelling; any other id is shown as served.
-    static func sourceTitle(_ code: ElicitationRecord.SourceCode) -> String {
-        guard let language = code.language else { return "Source" }
-        let names = ["typescript": "TypeScript", "javascript": "JavaScript",
-                     "python": "Python", "rust": "Rust", "swift": "Swift", "shell": "Shell"]
-        return "Source (\(names[language.lowercased()] ?? language))"
-    }
-
-    /// Which module raised the card, as "From Cerebellum", for the card's own
-    /// page. The page's top bar already names the agent the card is for, and
-    /// whether one of its workers asked, so this line carries only the module.
-    /// Nil for a card no agent owns, whose top bar names the module itself, and
-    /// nil when the module isn't known: the page then says nothing rather than
-    /// guessing a name from the module's raw identifier.
-    static func moduleLine(_ record: ElicitationRecord) -> String? {
-        guard record.subject.headAgentID != nil || record.askingSession != nil, let name = record.requesterName else { return nil }
-        return "From \(name)"
-    }
-
     /// Only a subject stamped as a worker for a named agent provides this byline.
     static func workerLine(_ subject: ElicitationRecord.Subject) -> String? {
         guard subject.viaWorker, subject.agentID?.isEmpty == false else { return nil }
         guard let title = subject.workerTitle, !title.isEmpty, SecretLocalUse.isSingleLineText(title) else {
-            return "A worker asked."
+            return String(localized: .Elicitations.workerAsked)
         }
-        return "A worker asked: ‹\(title)›."
+        return String(localized: .Elicitations.approvalWorkerTitle(title: title))
     }
 
     /// An older computer can restrict an answer to its own console. The phone
     /// cannot satisfy that condition or promise where the card will work.
-    static let answerUnavailable = "This request doesn’t accept an answer from this device."
-
-    static func consoleNotice(_ record: ElicitationRecord) -> String? {
-        record.isPending && record.atConsole != nil ? answerUnavailable : nil
-    }
-
     /// The prompt may name the computer asking, not the one that would act.
     /// Name the latter separately unless the module byline already names it.
     static func targetComputer(_ record: ElicitationRecord, names: [String], includesModuleByline: Bool) -> String? {
         guard !record.changesEveryComputer else { return nil }
         if includesModuleByline, names.count > 1, AskAsker.moduleTitle(for: record, computerNames: names) != nil { return nil }
         return RecordOpenProblem.name(record.computer, in: names)
-    }
-
-    /// Where to find the button that opens a service's sign-in, which only the
-    /// computer holding the card can do.
-    static func signInPlace(computer: String?) -> String { "Sign in on \(computer ?? "the computer")" }
-    static let signInButtonNote = "This card has the button there, in Alfonso."
-
-    /// A card's options as the card shows them: the ordinary choices, then
-    /// the danger options, which are drawn apart in a folded danger zone. An
-    /// option with an unknown or unreadable group is shown in neither:
-    /// Cingulate guarantees every card keeps an ordinary grant and a decline.
-    static func optionGroups(
-        _ record: ElicitationRecord
-    ) -> (regular: [ElicitationRecord.Option], danger: [ElicitationRecord.Option]) {
-        (record.options.filter(\.isOrdinary), record.options.filter(\.isDanger))
-    }
-
-    static let dangerZoneTitle = "Danger zone"
-    static let dangerZoneFooter = "These allow much more than this request asks for."
-
-    static func optionStyle(_ effect: ElicitationEffect) -> OptionStyle {
-        switch effect {
-        case .grant: return .grant
-        case .decline: return .decline
-        case .other: return .neutral
-        }
-    }
-
-    /// The line under an armed option, saying what the next tap does. Worded as
-    /// a grant only for a known grant; an unfamiliar effect is not described as
-    /// permission being given. A danger grant says once more how broad it is.
-    static func armedHint(_ option: ElicitationRecord.Option) -> String {
-        guard option.effect.isGrant else { return "Tap again to choose this" }
-        return option.isDanger ? "Tap again to allow this much broader access" : "Tap again to allow"
     }
 
     /// "If you don't answer: Don't allow" — the default option's label, never
@@ -113,9 +44,9 @@ enum ElicitationCardPresentation {
         case .settling:
             // The provider may already show the record answered while the reply
             // is on its way; that is this device's own answer, not news.
-            return "Sending your answer…"
+            return String(localized: .Elicitations.approvalSending)
         case .gone:
-            return "This request is unavailable."
+            return String(localized: .Elicitations.requestUnavailable)
         case .none, .answeredHere, .alreadySettled:
             break
         }
@@ -123,33 +54,21 @@ enum ElicitationCardPresentation {
         case K.statePending:
             return nil
         case K.stateAnswered:
-            let label = (record.isSandboxEscape
-                ? record.answeredChoiceID.flatMap { SandboxEscapeCard.Choice(rawValue: $0)?.label }
-                : record.answeredOption.map(record.shownLabel)) ?? "a choice this app cannot name"
+            let label = record.answeredOption.map(record.shownLabel) ?? String(localized: .Elicitations.choiceUnnamed)
             switch local {
             case .answeredHere:
-                if let allowed = alwaysAllowedLine(record) { return allowed }
-                return "You chose: \(label)"
-            case .alreadySettled: return "Already answered: \(label)"
-            default: return "Answered on another device: \(label)"
+                return String(localized: .Elicitations.choiceHere(choice: label))
+            case .alreadySettled: return String(localized: .Elicitations.choiceAlready(choice: label))
+            default: return String(localized: .Elicitations.choiceElsewhere(choice: label))
             }
         case K.stateExpired:
-            return "Expired without an answer"
+            return String(localized: .Elicitations.approvalExpiredUnanswered)
         case K.stateWithdrawn:
             return record.withdrawnReason == K.withdrawnReasonAccessAdded
-                ? "Access added" : "Withdrawn before you answered"
+                ? String(localized: .Elicitations.accessAdded) : String(localized: .Elicitations.approvalWithdrawn)
         default:
-            return "Closed"
+            return String(localized: .Elicitations.requestClosed)
         }
-    }
-
-    /// "Always allowed: emails to anna@example.com", after a signed yes to
-    /// "Always allow emails to anna@example.com". It names no computer: each
-    /// of them says for itself whether the permission counts there.
-    private static func alwaysAllowedLine(_ record: ElicitationRecord) -> String? {
-        let start = "Always allow "
-        guard let option = record.answeredOption, option.carriesPermission, option.label.hasPrefix(start) else { return nil }
-        return "Always allowed: \(option.label.dropFirst(start.count))"
     }
 
     /// The outcomes this build can name. Anything else the agent reports is
@@ -165,9 +84,9 @@ enum ElicitationCardPresentation {
     /// stops re-reading (`awaitsExecution`), and `notRunLine` adds the reason
     /// when there is one.
     private static let knownExecutionLines: [String: String] = [
-        ElicitationWireKeys.executionExecuted: "Done",
-        ElicitationWireKeys.executionApprovedNotExecuted: "Approved, but it didn't run.",
-        ElicitationWireKeys.executionOutcomeUnknown: "Approved; the result is unknown",
+        ElicitationWireKeys.executionExecuted: String(localized: .Elicitations.outcomeDone),
+        ElicitationWireKeys.executionApprovedNotExecuted: String(localized: .Elicitations.outcomeNotDone),
+        ElicitationWireKeys.executionOutcomeUnknown: String(localized: .Elicitations.outcomeUnknown),
     ]
 
     /// Shown for an outcome a newer daemon reports that this build cannot name,
@@ -175,7 +94,7 @@ enum ElicitationCardPresentation {
     /// read as success, and must not read as still waiting either: the agent
     /// has reported something, and claiming it has not would be the one wrong
     /// answer a reader could act on.
-    static let unrecognizedExecutionLine = "Approved. Update the app to see what happened next."
+    static let unrecognizedExecutionLine = String(localized: .Elicitations.outcomeNewer)
 
     /// What became of an approved request, once the agent reports it. Nil until
     /// it reports anything.
@@ -197,15 +116,15 @@ enum ElicitationCardPresentation {
     static func notRunLine(reason: String) -> String {
         switch reason {
         case ElicitationWireKeys.executionReasonSessionEnded:
-            return "Approved, but it didn't run: the Fonso's session ended first."
+            return String(localized: .Elicitations.outcomeSessionEnded)
         case ElicitationWireKeys.executionReasonTargetGone:
-            return "Approved, but it didn't run: what it was for is no longer there."
+            return String(localized: .Elicitations.outcomeTargetGone)
         case ElicitationWireKeys.executionReasonGrantStoreUnavailable:
-            return "Approved, but it didn't run: the computer couldn't record the permission."
+            return String(localized: .Elicitations.outcomeNotRecorded)
         case ElicitationWireKeys.executionReasonRefusedAtDispatch:
-            return "Approved, but it didn't run: it was refused when it was about to run."
+            return String(localized: .Elicitations.outcomeRefused)
         default:
-            return "Approved, but it didn't run."
+            return String(localized: .Elicitations.outcomeNotDone)
         }
     }
 
@@ -244,17 +163,9 @@ enum ElicitationCardPresentation {
     static func expiryLine(expiresAtMs: Int64?, nowMs: Int64, showsSeconds: Bool = true) -> String? {
         guard let expiresAtMs else { return nil }
         let remaining = expiresAtMs - nowMs
-        guard remaining > 0 else { return "Expired" }
-        return "Expires in \(countdown(remainingMs: showsSeconds ? remaining : max(60_000, remaining)))"
-    }
-
-    /// "Answer within 40 s to continue now", shown only while the asking call is
-    /// still blocking and its window has not passed.
-    static func blockLine(blockUntilMs: Int64?, nowMs: Int64) -> String? {
-        guard let blockUntilMs else { return nil }
-        let remaining = blockUntilMs - nowMs
-        guard remaining > 0 else { return nil }
-        return "Answer within \(countdown(remainingMs: remaining)) to continue now"
+        guard remaining > 0 else { return String(localized: .Elicitations.approvalExpired) }
+        let time = countdown(remainingMs: showsSeconds ? remaining : max(60_000, remaining))
+        return String(localized: .Elicitations.approvalExpiresIn(time: time))
     }
 
     /// A short remaining-time phrase: seconds under a minute, whole minutes
@@ -262,12 +173,13 @@ enum ElicitationCardPresentation {
     /// reads as shorter than it is.
     static func countdown(remainingMs: Int64) -> String {
         let seconds = max(1, (remainingMs + 999) / 1_000)
-        if seconds < 60 { return "\(seconds) s" }
+        if seconds < 60 { return String(localized: .Elicitations.countdownSeconds(count: Int(seconds))) }
         let minutes = (seconds + 59) / 60
-        if minutes < 60 { return "\(minutes) min" }
+        if minutes < 60 { return String(localized: .Elicitations.countdownMinutes(count: Int(minutes))) }
         let hours = minutes / 60
         let rest = minutes % 60
-        return rest == 0 ? "\(hours) h" : "\(hours) h \(rest) min"
+        return String(localized: rest == 0 ? .Elicitations.countdownHours(hours: String(hours))
+            : .Elicitations.countdownHoursMinutes(hours: String(hours), minutes: Int(rest)))
     }
 
     /// The icon for a target, by its kind. An unknown kind gets a generic mark;

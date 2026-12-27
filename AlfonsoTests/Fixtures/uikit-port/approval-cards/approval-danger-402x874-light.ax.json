@@ -41,7 +41,7 @@
     ],
     "frame" : [
       [
-        18.000000000000004,
+        18,
         130
       ],
       [
@@ -99,47 +99,47 @@
         255.28000000000003
       ],
       [
+        330,
+        18
+      ]
+    ],
+    "label" : "Answer within 1 min to continue now",
+    "readingOrder" : 5,
+    "traits" : 576
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        279.28000000000003
+      ],
+      [
+        330,
+        18
+      ]
+    ],
+    "label" : "Expires in 10 min",
+    "readingOrder" : 6,
+    "traits" : 576
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18.000000000000007,
+        337.28
+      ],
+      [
         96.66666666666669,
         14.333333333333314
       ]
     ],
     "label" : "From Cerebellum",
-    "readingOrder" : 5,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        37.5,
-        281.61333333333334
-      ],
-      [
-        279,
-        18
-      ]
-    ],
-    "label" : "Answer within 1 min to continue now",
-    "readingOrder" : 6,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        36.93333333333333,
-        306.05333333333334
-      ],
-      [
-        118.66666666666666,
-        14.333333333333314
-      ]
-    ],
-    "label" : "Expires in 10 min",
     "readingOrder" : 7,
     "traits" : 64
   },
@@ -149,17 +149,17 @@
     ],
     "frame" : [
       [
-        20,
-        360.3866666666667
+        18,
+        373.61333333333334
       ],
       [
-        103.66666666666667,
-        14.333333333333314
+        366,
+        47.333333333333314
       ]
     ],
-    "label" : "YOUR ANSWER",
+    "label" : "Use TextEdit for 30 minutes",
     "readingOrder" : 8,
-    "traits" : 64
+    "traits" : 1
   },
   {
     "customActions" : [
@@ -168,14 +168,14 @@
     "frame" : [
       [
         18,
-        382.72
+        428.94666666666666
       ],
       [
         366,
         47.333333333333314
       ]
     ],
-    "label" : "Use TextEdit for 30 minutes",
+    "label" : "Always allow TextEdit",
     "readingOrder" : 9,
     "traits" : 1
   },
@@ -186,14 +186,14 @@
     "frame" : [
       [
         18,
-        438.0533333333334
+        484.28
       ],
       [
         366,
-        47.333333333333314
+        47.33333333333337
       ]
     ],
-    "label" : "Always allow TextEdit",
+    "label" : "Don't allow",
     "readingOrder" : 10,
     "traits" : 1
   },
@@ -203,34 +203,16 @@
     ],
     "frame" : [
       [
-        18,
-        493.3866666666667
-      ],
-      [
-        366,
-        47.333333333333314
-      ]
-    ],
-    "label" : "Don't allow",
-    "readingOrder" : 11,
-    "traits" : 1
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
         22,
-        548.72
+        539.6133333333333
       ],
       [
-        176.66666666666666,
+        189.66666666666666,
         14.333333333333371
       ]
     ],
-    "label" : "If you don't answer: Don't allow",
-    "readingOrder" : 12,
+    "label" : "If you don’t answer: “Don't allow”",
+    "readingOrder" : 11,
     "traits" : 64
   },
   {
@@ -239,16 +221,16 @@
     ],
     "frame" : [
       [
-        22,
-        585.0533333333333
+        18,
+        575.9466666666667
       ],
       [
-        358,
+        366,
         26
       ]
     ],
     "label" : "Danger zone",
-    "readingOrder" : 13,
+    "readingOrder" : 12,
     "traits" : 1
   },
   {
@@ -257,8 +239,8 @@
     ],
     "frame" : [
       [
-        22,
-        619.0533333333333
+        18,
+        609.9466666666667
       ],
       [
         282.6666666666667,
@@ -266,7 +248,7 @@
       ]
     ],
     "label" : "These allow much more than this request asks for.",
-    "readingOrder" : 14,
+    "readingOrder" : 13,
     "traits" : 64
   }
 ]

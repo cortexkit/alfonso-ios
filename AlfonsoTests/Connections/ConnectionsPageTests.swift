@@ -196,8 +196,7 @@ struct ConnectionsPageTests {
         try await readTestProgress { model.rows.count == 6 }
         let problems = Dictionary(uniqueKeysWithValues: model.rows.compactMap { row in row.connection.problem.map { (row.id.connectionID, $0) } })
         #expect(problems.keys.sorted() == ["plugin-ck__linear", "plugin-ck__mcp"])
-        let words = try #require(problems["plugin-ck__linear"])
-        #expect(words.hasPrefix("The proxy that this computer is set to use doesn't answer."))
+        #expect(problems["plugin-ck__linear"]?.hasPrefix("The proxy that this computer is set to use doesn't answer.") == true)
 
         let host = try await navigationHost(showing: ConnectionPage(
             model: model, key: .init(computerID: client.id, connectionID: "plugin-ck__linear"),
@@ -205,7 +204,10 @@ struct ConnectionsPageTests {
         defer { host.close() }
         try await readTestProgress { model.presentation != nil }
         let texts = host.texts()
-        #expect(texts.contains("Not working right now") && texts.contains(words))
+        #expect(texts.contains("Not working right now"))
+        // The page says it in the words that every part of CortexKit has for it, with the computer's name.
+        #expect(texts.contains("Your network’s proxy doesn’t answer, so there’s no connection."), "\(texts)")
+        #expect(texts.contains("Check its address in the network settings of Home, or ask whoever runs your network."))
     }
 
     @Test func aLocalServerNobodyAddedDoesNotMakeTheOverviewLookUnreadable() async throws {

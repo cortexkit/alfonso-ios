@@ -121,6 +121,9 @@ private actor SignInComputer: ManagementClient {
         window.traitOverrides.preferredContentSizeCategory = .large
         window.rootViewController = screen
         window.makeKeyAndVisible()
+        let view = screen, title = try #require(record.title)
+        let isDrawn = await WatchTestSupport.eventually { UIKitComparison.visibleTexts(in: view.view).contains(title) }
+        try #require(isDrawn)
         window.layoutIfNeeded()
     }
 
@@ -225,7 +228,8 @@ struct SignInCardTests {
             #expect(card.signIn == nil, "\(name)")
             let texts = try texts(of: card, names: ["studio"])
             #expect(texts.contains(Self.prompt), "\(name)")
-            #expect(!texts.contains { $0.contains("Sign in on") } && !texts.contains(Self.note), "\(name)")
+            // The place comes from the app and names nothing of the card, so a damaged part doesn't hide it. Without any sign-in it isn't there.
+            #expect(texts.contains { $0.contains("Sign in on") } == (value is [String: Any]), "\(name)")
             for option in card.options { #expect(texts.contains(option.label), "\(name): \(option.label)") }
         }
 
@@ -296,9 +300,9 @@ struct SignInCardTests {
     }
 
     private func texts(of card: ElicitationRecord, names: [String]) throws -> [String] {
-        let computer = try SignInComputer(card: Samples.pendingCard(), list: Samples.pendingList())
-        let view = ElicitationCardView(store: ElicitationStore(clients: [computer, computer]), record: card, computerNames: names)
-        view.refreshContent()
+        let name = names.indices.contains(card.computer) ? names[card.computer].trimmingCharacters(in: .whitespacesAndNewlines) : ""
+        let phone = try ApprovalPageTests.Phone(card, computer: name)
+        let view = phone.view!
         view.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
         view.layoutIfNeeded()
         return UIKitComparison.visibleTexts(in: view)
@@ -319,10 +323,8 @@ struct SignInCardTests {
         let watching = Task { await page.store.runWatches() }
         defer { watching.cancel() }
 
-        let details = try #require(page.button("Details"))
-        UIView.performWithoutAnimation { #expect(details.accessibilityActivate()) }
         #expect(page.texts.contains(Self.missing))
-        let body = try #require(signInViews(ElicitationCardView.self, in: page.screen.view).first)
+        let body = try #require(signInViews(ApprovalPageView.self, in: page.screen.view).first)
         let offset: CGFloat = 120
         try #require(body.contentSize.height - body.bounds.height > offset + 40)
         body.contentOffset.y = offset
@@ -330,7 +332,7 @@ struct SignInCardTests {
 
         func expectInPlace(_ step: Comment) {
             page.window.layoutIfNeeded()
-            #expect(signInViews(ElicitationCardView.self, in: page.screen.view).first === body, step)
+            #expect(signInViews(ApprovalPageView.self, in: page.screen.view).first === body, step)
             #expect(page.screen.screenReconfigurations == installed, step)
             #expect(abs(body.contentOffset.y - offset) < 1, step)
             #expect(page.texts.contains(Self.place) && page.texts.contains(Self.note), step)
@@ -388,18 +390,6 @@ struct SignInCardTests {
         #expect(page.store.pending.isEmpty)
     }
 
-    /// The phone can learn from the list that a card ended before it reads how.
-    @Test func theBlockLeavesAsSoonAsTheListDropsTheCard() async throws {
-        let computer = try SignInComputer(card: Samples.pendingCard(), list: Samples.pendingList())
-        let page = try await SignInPage(computer)
-        defer { page.close() }
-        #expect(await WatchTestSupport.eventually { await computer.cardReads == 1 })
-        await computer.serve(card: try Samples.pendingCard(), list: try Samples.list())
-        await page.store.refresh()
-        #expect(await WatchTestSupport.eventually { !page.texts.contains(Self.place) })
-        #expect(page.button("Not now") == nil)
-    }
-
     @Test func aReasonThisBuildDoesNotKnowReadsLikeNone() throws {
         var wire = try Samples.parsed(Samples.served("closed-access-added", ["apps_get", "phone"], .consentGet))
         let others: [Any] = ["later_reason", "", 7, NSNull(), ["access_added"]]
@@ -422,8 +412,11 @@ struct SignInCardTests {
         let button = try #require(page.button(label))
         #expect(button.isEnabled)
         #expect(button.accessibilityLabel?.localizedCaseInsensitiveContains("verify") == false)
+        // A tap counts only once the page has been there for a moment.
+        try await Task.sleep(for: .milliseconds(800))
         #expect(button.accessibilityActivate())
-        #expect(await page.shows("You chose: \(label)"))
+        // The recorded reply names the phone that it was recorded with, which isn't this one.
+        #expect(await page.shows("Answered on another device: “\(label)”"), "\(page.texts)")
 
         // The recorded answer names the card and the choice. The phone adds
         // only the features it can show, and no word of an owner check.
@@ -464,10 +457,10 @@ struct SignInCardTests {
         window.overrideUserInterfaceStyle = picture.style
         window.traitOverrides.preferredContentSizeCategory = picture.category
         defer { window.isHidden = true; window.rootViewController = nil; previous?.makeKey() }
-        let view = ElicitationCardView(store: store, record: card, factsExpanded: true, computerNames: ["studio"])
+        let phone = try ApprovalPageTests.Phone(card, computer: "studio", factsExpanded: true)
+        let view = phone.view!
         window.rootViewController = ApprovalCardTestHost(view, asker: AskAsker.resolve(card, in: AgentCreatureDirectory()))
         window.makeKeyAndVisible()
-        view.refreshContent()
         window.layoutIfNeeded()
 
         let output = try TestRenders.folder("sign-in-card")
@@ -478,7 +471,7 @@ struct SignInCardTests {
             try capture.writeAccessibility(to: output, named: name)
         }
         try save(picture.name)
-        let block = try #require(signInViews(ApprovalAXGroup.self, in: view).first)
+        let block = try #require(signInViews(ApprovalAXGroup.self, in: view).first { $0.accessibilityLabel?.hasPrefix(Self.place) == true })
         let lowest = view.contentSize.height - view.bounds.height
         if lowest > 0 {
             let top = block.convert(block.bounds, to: view).minY - 40

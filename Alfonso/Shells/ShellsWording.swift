@@ -84,7 +84,7 @@ enum ShellsWording {
     static func ending(_ row: ShellRow) -> String {
         if row.stoppedBy == "person" {
             guard let ended = row.endedAtMs else { return String(localized: .Shells.shellsStoppedByReader) }
-            return String(localized: .Shells.shellsStoppedByReader) + " · \(date(ended).formatted(date: .omitted, time: .shortened))"
+            return String(localized: .Shells.shellsStoppedByReader) + " · \(SentenceValues().time(date(ended)))"
         }
         var parts: [String]
         switch row.endReason {

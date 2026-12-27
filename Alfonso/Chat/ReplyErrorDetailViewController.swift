@@ -46,7 +46,7 @@ final class ReplyErrorDetailViewController: UIViewController {
 
         let done = UIButton(type: .system)
         var configuration = UIButton.Configuration.filled()
-        configuration.title = "Done"
+        configuration.title = String(localized: .Chat.replyErrorDone)
         configuration.baseBackgroundColor = AgentPagePalette.UIColors.ink
         configuration.baseForegroundColor = AgentPagePalette.UIColors.paper
         configuration.cornerStyle = .capsule
@@ -73,7 +73,7 @@ final class ReplyErrorDetailViewController: UIViewController {
 
         if let statusCode {
             let status = UILabel()
-            status.text = "Status: \(statusCode)"
+            status.text = String(localized: .Chat.replyErrorStatus(code: String(statusCode)))
             status.font = .preferredFont(forTextStyle: .subheadline)
             status.adjustsFontForContentSizeCategory = true
             status.textColor = AgentPagePalette.UIColors.inkSoft

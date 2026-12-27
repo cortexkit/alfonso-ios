@@ -193,7 +193,9 @@ final class FlowsPage: MenuScrollPage {
         }
         for computer in model.computersInScope {
             guard let served = model.served[computer.id] else { continue }
-            if let gap = FlowPresentation.gap(served, computerName: computer.name, now: now) { rows.append(layout.note(gap)) }
+            if let gap = FlowPresentation.gap(served, computerName: computer.name, showComputer: model.computers.count > 1, now: now) {
+                rows.append(layout.note(gap.text).speaking(gap.text, reason: gap.reason, text: CauseText(now: now)))
+            }
         }
         if !narrowed {
             let counts = model.unfilteredOverviews.compactMapValues(\.removedCount)
@@ -264,7 +266,27 @@ final class FlowsPage: MenuScrollPage {
         refresh()
     }
 
+    /// Why no computer's list could be read, or nothing if none of them has said it.
+    private func unreadReasons(width: CGFloat) -> [MenuBox] {
+        let failed = model.computersInScope.filter { model.served[$0.id]?.lastReadFailed == true }
+        let text = CauseText(now: now)
+        let reasons = failed.map { Trouble(automations: model.served[$0.id]?.causes, on: $0.name) }
+        guard reasons.contains(where: { $0 != nil }) else { return [] }
+        if model.computers.count == 1, let reason = reasons.first.flatMap({ $0 }) {
+            // The texts here keep their size at every text size.
+            return [TroubleView.box(reason, look: .line(.subheadline, PaperPalette.inkSoft), width: width, category: .large, text: text,
+                                    open: openPlace)]
+        }
+        return zip(failed, reasons).map { computer, reason in
+            let line = reason.map { TroubleLine($0, after: computer.name, text: text).text }
+                ?? String(localized: .Flows.flowNoteNoAnswer(computer: computer.name))
+            return MenuBox.text(line, PaperText.font(15), PaperPalette.inkSoft, width: width)
+                .speaking(line, reason: reason?.short, text: text)
+        }
+    }
+
     private func placeholderBox(_ placeholder: Placeholder, width: CGFloat) -> MenuBox {
+        let reasons = placeholder == .failed ? unreadReasons(width: width) : []
         let content: [MenuBox] = switch placeholder {
         case .reading:
             [.spinner(), .text(String(localized: .Flows.flowsReading), FlowRow.meta, PaperPalette.inkSoft, width: width)]
@@ -272,17 +294,22 @@ final class FlowsPage: MenuScrollPage {
             [.workflowIcon(),
              .text(message, PaperText.font(15), PaperPalette.inkSoft, width: width, alignment: .center)]
         case .failed:
-            [.text(String(localized: .Flows.flowsUnread), PaperText.font(15), PaperPalette.inkSoft, width: width),
-             .text(String(localized: .Flows.tryAgain), PaperText.font(15, weight: .semibold, design: .rounded), PaperPalette.ink, width: width)
-                .action(String(localized: .Flows.tryAgain)) { [model] in Task { await model.refresh() } }]
+            (reasons.isEmpty
+                ? [MenuBox.text(String(localized: .Flows.flowsUnread), PaperText.font(15), PaperPalette.inkSoft, width: width)] : reasons)
+                + [MenuBox.text(String(localized: .Flows.tryAgain), PaperText.font(15, weight: .semibold, design: .rounded),
+                                PaperPalette.ink, width: width)
+                    .action(String(localized: .Flows.tryAgain)) { [model] in Task { await model.refresh() } }]
         }
-        return .column(content, gap: 12, centered: true, width: width)
+        return .column(content, gap: 12, centered: reasons.isEmpty, width: width)
     }
 
     private var browser: FlowBrowserData {
         FlowBrowserData(model: model, catalog: catalog, zoneID: zoneID, agentName: agentName,
-                        personaName: personaName, avatar: avatar, configurationTarget: configurationTarget)
+                        personaName: personaName, avatar: avatar, configurationTarget: configurationTarget, openPlace: openPlace)
     }
+
+    /// Opens the place of a button beside a reason. Without it there are no such buttons.
+    var openPlace: ((TroublePlace) -> Void)?
 
     var configurationTarget: ((String, String) -> (ConfigurationClient, ConfigurationModel.Agent)?)?
 

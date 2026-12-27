@@ -13,9 +13,14 @@ enum ChatToolKinds {
             let plural: String
         }
 
+        /// The verb and the noun are the English names by which the shared library
+        /// and this app know the same kind of call. What a chat shows for them
+        /// is in `Counted.words`.
         let verb: String
         var noun: Noun? = nil
         var once = false
+        /// The tool's own name, for a call of a tool that has no words here.
+        var tool: String? = nil
         /// The things the call acted on, so a stretch counts each once.
         /// Empty counts the call once.
         var things: [String] = []
@@ -40,10 +45,6 @@ enum ChatToolKinds {
         var symbol = "wrench.adjustable"
         /// Words under the row's line: a room post's text.
         var body: String? = nil
-        /// What the Alfonso is doing while the call runs, where the title is a
-        /// sentence rather than a name: the verb of the call's count and a
-        /// sentence title read wrongly together (\"Starting Start a worker\").
-        var doing: String? = nil
     }
 
     static func kind(of call: AgentToolCall, using rules: ChatLevelsTable.ToolKinds) -> String {
@@ -73,55 +74,51 @@ enum ChatToolKinds {
     }
 
     static func tally(tool: String, input: [String: Any]) -> Tally {
-        func named(_ verb: String, _ one: String, _ many: String, _ thing: String = "") -> Tally {
-            Tally(verb: verb, noun: .init(singular: one, plural: many), things: thing.isEmpty ? [] : [thing])
-        }
-        func action(_ verb: String, once: Bool = false) -> Tally {
-            Tally(verb: verb, once: once)
+        func counted(_ counted: Counted, _ thing: String = "") -> Tally {
+            var tally = counted.tally
+            if !thing.isEmpty { tally.things = [thing] }
+            return tally
         }
         let verb = word(input, "action")
         switch tool {
-        case "read", "outline", "aft_outline", "zoom", "aft_zoom":
-            return named("Read", "file", "files", path(input))
-        case "edit", "patch", "apply_patch": return named("Edited", "file", "files", path(input))
-        case "write": return named("Wrote", "file", "files", path(input))
-        case "bash": return named("Ran", "command", "commands")
+        case "read", "outline", "aft_outline", "zoom", "aft_zoom": return counted(.readFiles, path(input))
+        case "edit", "patch", "apply_patch": return counted(.editedFiles, path(input))
+        case "write": return counted(.wroteFiles, path(input))
+        case "bash": return counted(.ranCommands)
         case "grep", "glob", "search", "aft_search", "github_code_search", "code_search", "ctx_search":
-            return named("Searched", "time", "times")
-        case "web_search": return action("Searched the web")
-        case "computer_use": return action("Used the computer")
-        case "browser_use": return action("Used the browser")
-        case "board" where word(input, "verb") == "show": return action("Read the board")
-        case "board": return action("Updated the board")
-        case "room" where verb == "post": return named("Wrote to", "channel", "channels", word(input, "room_id"))
-        case "room": return action("Managed rooms", once: true)
-        case "room_wait": return named("Read", "channel", "channels", word(input, "room_id"))
-        case "ask" where verb.isEmpty || verb == "create": return named("Asked", "question", "questions")
-        case "ask": return named("Updated", "ask", "asks", word(input, "id"))
-        case "work" where verb == "run": return named("Started", "worker", "workers")
-        case "work": return action("Managed workers", once: true)
-        case "sidekick": return action("Asked sidekick")
-        case "ctx_reduce": return action("Stamped old outputs", once: true)
+            return counted(.searched)
+        case "web_search": return counted(.searchedWeb)
+        case "computer_use": return counted(.usedComputer)
+        case "browser_use": return counted(.usedBrowser)
+        case "board" where word(input, "verb") == "show": return counted(.readBoard)
+        case "board": return counted(.updatedBoard)
+        case "room" where verb == "post": return counted(.wroteToChannels, word(input, "room_id"))
+        case "room": return counted(.managedRooms)
+        case "room_wait": return counted(.readChannels, word(input, "room_id"))
+        case "ask" where verb.isEmpty || verb == "create": return counted(.askedQuestions)
+        case "ask": return counted(.updatedAsks, word(input, "id"))
+        case "work" where verb == "run": return counted(.startedWorkers)
+        case "work": return counted(.managedWorkers)
+        case "sidekick": return counted(.askedSidekick)
+        case "ctx_reduce": return counted(.stampedOutputs)
         // Only `write` saves a memory, and each action counts on its own, so
         // the one line that sums up a run of calls never says it saved what it
         // archived or left unchanged. A merge or a look-up can take several
         // memories in one call, so those aren't counted.
-        case "ctx_memory" where verb == "write": return named("Saved", "memory", "memories")
-        case "ctx_memory" where verb == "update": return named("Updated", "memory", "memories")
-        case "ctx_memory" where verb == "archive": return named("Archived", "memory", "memories")
-        case "ctx_memory" where verb == "accept":
-            return named("Accepted", "memory change", "memory changes")
-        case "ctx_memory" where verb == "keep":
-            return named("Kept", "memory unchanged", "memories unchanged")
-        case "ctx_memory" where verb == "merge": return action("Merged memories", once: true)
-        case "ctx_memory" where verb == "get": return action("Looked up memories", once: true)
-        case "ctx_memory": return action("Managed memories", once: true)
-        case "bash_watch", "bash_status": return named("Waited on", "command", "commands", word(input, "taskId"))
-        case "bash_kill": return named("Stopped", "command", "commands", word(input, "taskId"))
-        case "codemode": return named("Ran", "program", "programs")
-        case "flow": return named("Set", "timer", "timers")
-        case "notify": return named("Sent", "notice", "notices")
-        default: return action("Called \(tool)")
+        case "ctx_memory" where verb == "write": return counted(.savedMemories)
+        case "ctx_memory" where verb == "update": return counted(.updatedMemories)
+        case "ctx_memory" where verb == "archive": return counted(.archivedMemories)
+        case "ctx_memory" where verb == "accept": return counted(.acceptedMemoryChanges)
+        case "ctx_memory" where verb == "keep": return counted(.keptMemories)
+        case "ctx_memory" where verb == "merge": return counted(.mergedMemories)
+        case "ctx_memory" where verb == "get": return counted(.lookedUpMemories)
+        case "ctx_memory": return counted(.managedMemories)
+        case "bash_watch", "bash_status": return counted(.waitedOnCommands, word(input, "taskId"))
+        case "bash_kill": return counted(.stoppedCommands, word(input, "taskId"))
+        case "codemode": return counted(.ranPrograms)
+        case "flow": return counted(.setTimers)
+        case "notify": return counted(.sentNotices)
+        default: return Tally(verb: "Called \(tool)", tool: tool)
         }
     }
 
@@ -143,38 +140,114 @@ enum ChatToolKinds {
         return name.isEmpty ? nil : (task, name)
     }
 
-    static func doing(tool: String, row: RowText, tally: Tally) -> String {
-        if tool == "bash" { return row.title }
-        if let doing = row.doing { return doing }
-        // A row titled with a sentence that starts with what was done (an
-        // ask's "Asked you", "Read a room") reads in the present by itself:
-        // "Asking you", never "Asking Asked you".
-        let titleWords = row.title.split(separator: " ", maxSplits: 1)
-        if titleWords.count == 2, let now = present(String(titleWords[0])) {
-            return "\(now) \(titleWords[1])"
+    /// What a call does while it runs, as the line under a working chat says it.
+    static func doing(tool: String, input: [String: Any]) -> String {
+        let action = word(input, "action")
+        var title: String { rowText(tool: tool, input: input).title }
+        func searching() -> String { String(localized: .ChatLevels.doingSearch(what: title)) }
+        let words: LocalizedStringResource
+        switch tool {
+        // A command, or a program that describes itself, says what it does.
+        case "bash": return title
+        case "codemode":
+            let described = word(input, "description")
+            guard described.isEmpty else { return described }
+            words = .ChatLevels.doingRunProgram
+        case "read", "outline", "aft_outline": words = .ChatLevels.doingRead(file: title)
+        case "zoom", "aft_zoom": words = .ChatLevels.doingReadSymbol
+        case "edit": words = .ChatLevels.doingEdit(file: title)
+        case "patch", "apply_patch":
+            let files = patchedFiles(input)
+            words = switch files.count {
+            case 0: .ChatLevels.doingEditPatch
+            case 1: .ChatLevels.doingEdit(file: title)
+            default: .ChatLevels.doingEditFiles(count: files.count)
+            }
+        case "write": words = .ChatLevels.doingWrite(file: title)
+        case "grep", "glob", "search", "aft_search", "github_code_search", "code_search", "ctx_search": return searching()
+        case "web_search": words = .ChatLevels.doingSearchWeb
+        case "computer_use":
+            words = action == "read_state" ? .ChatLevels.doingReadApp : .ChatLevels.doingUseComputer
+        case "browser_use": words = .ChatLevels.doingUseBrowser
+        case "sidekick": words = .ChatLevels.doingAskSidekick
+        case "work":
+            words = switch action {
+            case "run": .ChatLevels.doingWorkRun
+            case "settle": .ChatLevels.doingWorkAccept
+            case "reject": .ChatLevels.doingWorkReject
+            case "show": .ChatLevels.doingWorkRead
+            case "prompt": .ChatLevels.doingWorkAnswer
+            case "wait": .ChatLevels.doingWorkWait
+            case "cancel": .ChatLevels.doingWorkStop
+            case "list": .ChatLevels.doingWorkList
+            default: .ChatLevels.doingWorkManage
+            }
+        case "board":
+            words = word(input, "verb") == "show" ? .ChatLevels.doingReadBoard : .ChatLevels.doingUpdateBoard
+        case "ctx_reduce": words = .ChatLevels.doingStampOutputs
+        case "ctx_memory":
+            words = switch action {
+            case "write": .ChatLevels.doingMemorySave
+            case "update": .ChatLevels.doingMemoryUpdate
+            case "archive": .ChatLevels.doingMemoryArchive
+            case "merge": .ChatLevels.doingMemoryMerge
+            case "get": .ChatLevels.doingMemoryLookUp
+            case "accept": .ChatLevels.doingMemoryAccept
+            case "keep": .ChatLevels.doingMemoryKeep
+            default: .ChatLevels.doingMemoryManage
+            }
+        case "ctx_expand": words = .ChatLevels.doingReadHistory
+        case "ctx_note":
+            words = switch action {
+            case "read": .ChatLevels.doingNotesRead
+            case "update": .ChatLevels.doingNoteUpdate
+            case "dismiss": .ChatLevels.doingNotesDismiss
+            default: .ChatLevels.doingNoteWrite
+            }
+        case "bash_status": words = .ChatLevels.doingCommandCheck
+        case "bash_watch": words = .ChatLevels.doingCommandWait
+        case "bash_kill": words = .ChatLevels.doingCommandStop
+        case "room":
+            words = switch action {
+            case "post": .ChatLevels.doingRoomPost
+            case "create": .ChatLevels.doingRoomOpen
+            case "invite": .ChatLevels.doingRoomInvite
+            case "join": .ChatLevels.doingRoomJoin
+            case "leave": .ChatLevels.doingRoomsManage
+            case "adjourn": .ChatLevels.doingRoomClose
+            case "mute": .ChatLevels.doingRoomMute
+            case "unmute": .ChatLevels.doingRoomUnmute
+            default: .ChatLevels.doingRoomsList
+            }
+        case "room_wait": words = .ChatLevels.doingRoomRead
+        case "ask":
+            words = switch action {
+            case "update": .ChatLevels.doingAskUpdate
+            case "append": .ChatLevels.doingAskWrite
+            case "dismiss": .ChatLevels.doingAskClose
+            case "list": .ChatLevels.doingAsksList
+            case "read": .ChatLevels.doingAskRead
+            default: .ChatLevels.doingAskYou
+            }
+        case "flow":
+            words = word(input, "template") == "remind-at" ? .ChatLevels.doingSetReminder : .ChatLevels.doingFlowsManage
+        case "notify": words = .ChatLevels.doingSendNotice
+        case "knowhow": words = .ChatLevels.doingLookUpHowTo
+        case "peer_inbox":
+            words = action == "discard" ? .ChatLevels.doingMessageDiscard : .ChatLevels.doingMessagesRead
+        case "peer_list": words = .ChatLevels.doingListFonsos
+        case "athena":
+            words = switch action {
+            case "list": .ChatLevels.doingConsultsList
+            case "show": .ChatLevels.doingConsultRead
+            case "pause": .ChatLevels.doingConsultPause
+            case "resume": .ChatLevels.doingConsultResume
+            case "cancel": .ChatLevels.doingConsultStop
+            default: .ChatLevels.doingAskPanel
+            }
+        default: words = .ChatLevels.doingCall(tool: tool)
         }
-        let words = tally.verb.split(separator: " ", maxSplits: 1)
-        let first = words.first.map(String.init) ?? ""
-        return ([present(first) ?? first] + words.dropFirst().map(String.init)
-                + (tally.noun == nil || row.title.isEmpty ? [] : [row.title]))
-            .joined(separator: " ")
-    }
-
-    /// A verb that says what was done, in the present: "Ran" is "Running",
-    /// "Closed" is "Closing". Nothing for a word that isn't one, such as a
-    /// file's name.
-    private static func present(_ done: String) -> String? {
-        switch done {
-        case "Ran": return "Running"
-        case "Read": return "Reading"
-        case "Wrote": return "Writing"
-        case "Sent": return "Sending"
-        case "Set": return "Setting"
-        default: break
-        }
-        guard done.hasSuffix("ed"), done.first?.isUppercase == true else { return nil }
-        let stem = done.dropLast(2)
-        return stem.allSatisfy(\.isLetter) ? stem + "ing" : nil
+        return String(localized: words)
     }
 }
 
@@ -182,7 +255,7 @@ enum ChatToolKinds {
 /// approval, not to an earlier transcript row. Only its own record can say
 /// what ran, including any substitutions the provider made for display.
 struct ResumedSearch: Equatable, Sendable {
-    static let fallback = "Web search"
+    static let fallback = String(localized: .ChatLevels.toolWebSearch)
     let terms: String?
     var title: String { terms ?? Self.fallback }
 
@@ -220,7 +293,7 @@ extension ChatToolKinds {
             RowText(title: title, subtitle: subtitle, monospaced: monospaced,
                     note: note.isEmpty ? nil : .muted(note), symbol: symbol)
         }
-        func count(_ n: Int, _ one: String, _ many: String) -> String { "\(n) \(n == 1 ? one : many)" }
+        func named(files count: Int) -> String { String(localized: .ChatLevels.toolFiles(count: count)) }
         let action = word(input, "action")
         var made: RowText
         switch tool {
@@ -232,11 +305,11 @@ extension ChatToolKinds {
         case "patch", "apply_patch":
             let files = patchedFiles(input)
             if files.isEmpty {
-                made = row("pencil", "Patch")
+                made = row("pencil", String(localized: .ChatLevels.toolPatch))
             } else if files.count == 1 {
                 made = fileRow("pencil", files[0])
             } else if case let paths = files.map({ ComputerPath($0, beside: files) }), paths.contains(where: \.isWindows) {
-                made = row("pencil", count(files.count, "file", "files"),
+                made = row("pencil", named(files: files.count),
                            subtitle: ComputerPath.sharedWindowsFolder(of: paths) ?? "")
                 made.cutsMiddle = true
             } else {
@@ -245,14 +318,15 @@ extension ChatToolKinds {
                     shared = zip(shared, fileRow("", file).subtitle.components(separatedBy: "/"))
                         .prefix(while: { $0 == $1 }).map(\.0)
                 }
-                made = row("pencil", count(files.count, "file", "files"), subtitle: shared.joined(separator: "/"))
+                made = row("pencil", named(files: files.count), subtitle: shared.joined(separator: "/"))
                 made.cutsMiddle = true
             }
         case "read":
             made = fileRow("doc.text", path(input))
             if let start = input["startLine"] as? UInt64 {
-                let end = (input["endLine"] as? UInt64).map(String.init) ?? ""
-                made.note = .muted("lines \(start)–\(end)")
+                made.note = .muted((input["endLine"] as? UInt64).map {
+                    String(localized: .ChatLevels.toolLines(first: String(start), last: String($0)))
+                } ?? String(localized: .ChatLevels.toolLinesFrom(first: String(start))))
             }
         case "grep":
             let include = word(input, "include")
@@ -265,125 +339,108 @@ extension ChatToolKinds {
                 : row("magnifyingglass", query)
         case "outline", "aft_outline":
             made = fileRow("list.bullet.indent", (input["target"] as? [Any])?.first as? String ?? word(input, "target"))
-        case "zoom", "aft_zoom": made = row("list.bullet.indent", "Read a symbol")
+        case "zoom", "aft_zoom": made = row("list.bullet.indent", String(localized: .ChatLevels.toolReadSymbol))
         case "github_code_search", "code_search":
             made = row("magnifyingglass", word(input, "query"), subtitle: word(input, "repo"), monospaced: true)
         case "web_search":
             made = row("globe", ResumedSearch.matches(input) ? ResumedSearch.fallback : word(input, "query"))
         case "sidekick":
             let title = word(input, "title")
-            made = row("binoculars", title.isEmpty ? "Research" : title,
-                       note: count((input["tasks"] as? [Any])?.count ?? 0, "task", "tasks"))
+            made = row("binoculars", title.isEmpty ? String(localized: .ChatLevels.toolResearch) : title,
+                       note: String(localized: .ChatLevels.toolTasks(count: (input["tasks"] as? [Any])?.count ?? 0)))
         case "work":
-            let title: String = switch action {
-            case "run": "Start a worker"
-            case "settle": "Accept a worker's delivery"
-            case "reject": "Reject a worker's delivery"
-            case "show": "Read a worker's delivery"
-            case "prompt": "Answer a worker"
-            case "wait": "Wait for a worker"
-            case "cancel": "Stop a worker"
-            case "list": "List delegated work"
-            default: "Work: \(action)"
+            let title: LocalizedStringResource = switch action {
+            case "run": .ChatLevels.toolWorkRun
+            case "settle": .ChatLevels.toolWorkAccept
+            case "reject": .ChatLevels.toolWorkReject
+            case "show": .ChatLevels.toolWorkRead
+            case "prompt": .ChatLevels.toolWorkAnswer
+            case "wait": .ChatLevels.toolWorkWait
+            case "cancel": .ChatLevels.toolWorkStop
+            case "list": .ChatLevels.toolWorkList
+            default: .ChatLevels.toolWorkOther(action: action)
             }
             let named = word(input, "title")
-            made = row("hammer", title, subtitle: named.isEmpty ? word(input, "id") : named)
-            made.doing = switch action {
-            case "run": "Starting a worker"
-            case "settle": "Accepting a worker's delivery"
-            case "reject": "Rejecting a worker's delivery"
-            case "show": "Reading a worker's delivery"
-            case "prompt": "Answering a worker"
-            case "wait": "Waiting for a worker"
-            case "cancel": "Stopping a worker"
-            case "list": "Listing delegated work"
-            default: "Managing workers"
-            }
+            made = row("hammer", String(localized: title), subtitle: named.isEmpty ? word(input, "id") : named)
         case "board":
-            let changes = (input["ops"] as? [Any]).map { count($0.count, "change", "changes") } ?? ""
-            made = row("rectangle.split.3x1", word(input, "verb") == "show" ? "Read the board" : "Update the board",
+            let changes = (input["ops"] as? [Any]).map { String(localized: .ChatLevels.toolChanges(count: $0.count)) } ?? ""
+            made = row("rectangle.split.3x1", word(input, "verb") == "show"
+                       ? String(localized: .ChatLevels.toolReadBoard) : String(localized: .ChatLevels.toolUpdateBoard),
                        note: changes)
         case "ctx_reduce":
             let n = namedOutputCount(word(input, "drop"))
-            made = row("seal", "Stamp old outputs", note: "\(n) \(n == 1 ? "output" : "outputs")")
+            made = row("seal", String(localized: .ChatLevels.toolStampOutputs),
+                       note: String(localized: .ChatLevels.toolOutputs(number: String(n), count: Int(clamping: n))))
         case "ctx_memory":
             // `accept` and `keep` answer a proposed change to one memory:
             // `accept` applies the proposed text, `keep` declines it and leaves
             // the memory as it is.
-            let (title, doing): (String, String) = switch action {
-            case "write": ("Save a memory", "Saving a memory")
-            case "update": ("Update a memory", "Updating a memory")
-            case "archive": ("Archive a memory", "Archiving a memory")
-            case "merge": ("Merge memories", "Merging memories")
-            case "get": ("Look up memories", "Looking up memories")
-            case "accept": ("Accept a proposed memory change", "Accepting a proposed memory change")
-            case "keep": ("Keep a memory unchanged", "Keeping a memory unchanged")
-            default: ("Manage memories", "Managing memories")
+            let title: LocalizedStringResource = switch action {
+            case "write": .ChatLevels.toolMemorySave
+            case "update": .ChatLevels.toolMemoryUpdate
+            case "archive": .ChatLevels.toolMemoryArchive
+            case "merge": .ChatLevels.toolMemoryMerge
+            case "get": .ChatLevels.toolMemoryLookUp
+            case "accept": .ChatLevels.toolMemoryAccept
+            case "keep": .ChatLevels.toolMemoryKeep
+            default: .ChatLevels.toolMemoryManage
             }
-            made = row("bookmark", title, subtitle: firstLine(word(input, "content")))
-            made.doing = doing
+            made = row("bookmark", String(localized: title), subtitle: firstLine(word(input, "content")))
         case "ctx_search": made = row("doc.text.magnifyingglass", word(input, "query"))
-        case "ctx_expand": made = row("doc.text.magnifyingglass", "Read older history")
+        case "ctx_expand": made = row("doc.text.magnifyingglass", String(localized: .ChatLevels.toolReadHistory))
         case "ctx_note":
             // One tool reads, writes, changes and dismisses notes.
-            let (title, doing): (String, String) = switch action {
-            case "read": ("Read notes", "Reading notes")
-            case "update": ("Update a note", "Updating a note")
-            case "dismiss": ("Dismiss notes", "Dismissing notes")
-            default: ("Note", "Writing a note")
+            let title: LocalizedStringResource = switch action {
+            case "read": .ChatLevels.toolNotesRead
+            case "update": .ChatLevels.toolNoteUpdate
+            case "dismiss": .ChatLevels.toolNotesDismiss
+            default: .ChatLevels.toolNote
             }
-            made = row("bookmark", title, subtitle: firstLine(word(input, "content")))
-            made.doing = doing
+            made = row("bookmark", String(localized: title), subtitle: firstLine(word(input, "content")))
         case "bash_status":
-            made = row("terminal", "Check a background command", subtitle: word(input, "taskId"))
-            made.doing = "Checking a background command"
+            made = row("terminal", String(localized: .ChatLevels.toolCommandCheck), subtitle: word(input, "taskId"))
         case "bash_watch":
-            made = row("terminal", "Wait for a background command", subtitle: word(input, "taskId"))
-            made.doing = "Waiting for a background command"
+            made = row("terminal", String(localized: .ChatLevels.toolCommandWait), subtitle: word(input, "taskId"))
         case "bash_kill":
-            made = row("terminal", "Stop a background command", subtitle: word(input, "taskId"))
-            made.doing = "Stopping a background command"
+            made = row("terminal", String(localized: .ChatLevels.toolCommandStop), subtitle: word(input, "taskId"))
         case "room":
-            let title: String = switch action {
-            case "post" where input["urgent"] as? Bool == true: "Room post · urgent"
-            case "post": "Room post"
-            case "create": "Opened a room"
-            case "invite": "Invited to a room"
-            case "join": "Joined a room"
-            case "leave": "Left a room"
-            case "adjourn": "Closed a room"
-            case "mute": "Muted a room"
-            case "unmute": "Unmuted a room"
-            default: "Listed rooms"
+            let title: LocalizedStringResource = switch action {
+            case "post" where input["urgent"] as? Bool == true: .ChatLevels.toolRoomPostUrgent
+            case "post": .ChatLevels.toolRoomPost
+            case "create": .ChatLevels.toolRoomOpened
+            case "invite": .ChatLevels.toolRoomInvited
+            case "join": .ChatLevels.toolRoomJoined
+            case "leave": .ChatLevels.toolRoomLeft
+            case "adjourn": .ChatLevels.toolRoomClosed
+            case "mute": .ChatLevels.toolRoomMuted
+            case "unmute": .ChatLevels.toolRoomUnmuted
+            default: .ChatLevels.toolRoomsListed
             }
-            made = row("bubble.left.and.bubble.right", title, subtitle: action == "create" ? word(input, "title") : "")
-            if action == "post" {
-                made.body = word(input, "text")
-                made.doing = "Posting in a room"
-            }
-        case "room_wait": made = row("bubble.left.and.bubble.right", "Read a room")
+            made = row("bubble.left.and.bubble.right", String(localized: title), subtitle: action == "create" ? word(input, "title") : "")
+            if action == "post" { made.body = word(input, "text") }
+        case "room_wait": made = row("bubble.left.and.bubble.right", String(localized: .ChatLevels.toolRoomRead))
         case "ask":
-            let title: String = switch action {
-            case "update": "Updated the ask"
-            case "append": "Wrote on an ask"
-            case "dismiss": "Closed the ask"
-            case "list": "Listed asks"
-            case "read": "Read an ask"
-            default: "Asked you"
+            let title: LocalizedStringResource = switch action {
+            case "update": .ChatLevels.toolAskUpdated
+            case "append": .ChatLevels.toolAskWrote
+            case "dismiss": .ChatLevels.toolAskClosed
+            case "list": .ChatLevels.toolAsksListed
+            case "read": .ChatLevels.toolAskRead
+            default: .ChatLevels.toolAskedYou
             }
-            made = row("questionmark.circle", title)
+            made = row("questionmark.circle", String(localized: title))
         case "computer_use":
             let (symbol, title): (String, String) = switch action {
-            case "read_state": ("app", "Read app")
-            case "press_element", "press_point": ("cursorarrow.click", "Press")
-            case "write_text", "type": ("keyboard", "Type")
-            case "keys": ("keyboard", "Press keys")
-            case "takeover_move": ("cursorarrow.click", "Move pointer")
-            case "takeover_drag": ("cursorarrow.click", "Drag")
-            case "takeover_scroll": ("cursorarrow.click", "Scroll")
-            case "wait": ("timer", "Wait")
-            case "list_apps": ("app", "List apps")
-            case "open_app": ("app", "Open app")
+            case "read_state": ("app", String(localized: .ChatLevels.toolAppRead))
+            case "press_element", "press_point": ("cursorarrow.click", String(localized: .ChatLevels.toolAppPress))
+            case "write_text", "type": ("keyboard", String(localized: .ChatLevels.toolAppType))
+            case "keys": ("keyboard", String(localized: .ChatLevels.toolAppKeys))
+            case "takeover_move": ("cursorarrow.click", String(localized: .ChatLevels.toolAppPointer))
+            case "takeover_drag": ("cursorarrow.click", String(localized: .ChatLevels.toolAppDrag))
+            case "takeover_scroll": ("cursorarrow.click", String(localized: .ChatLevels.toolAppScroll))
+            case "wait": ("timer", String(localized: .ChatLevels.toolAppWait))
+            case "list_apps": ("app", String(localized: .ChatLevels.toolAppsList))
+            case "open_app": ("app", String(localized: .ChatLevels.toolAppOpen))
             default: ("display", action.replacingOccurrences(of: "_", with: " "))
             }
             let target = word(input, "target").isEmpty ? word(input, "app") : word(input, "target")
@@ -393,40 +450,34 @@ extension ChatToolKinds {
             made = row(symbol, title, subtitle: app)
         case "codemode":
             let described = word(input, "description")
-            made = row("curlybraces", described.isEmpty ? "Run a program" : described)
-            // Like a command, a described program says what it does itself.
-            made.doing = described.isEmpty ? "Running a program" : described
+            made = row("curlybraces", described.isEmpty ? String(localized: .ChatLevels.toolRunProgram) : described)
         case "flow":
             let at = (input["params"] as? [String: Any])?["at"] as? String
             let about = [at ?? "", word(input, "flow_id"), word(input, "template")].first { !$0.isEmpty } ?? ""
-            made = row("timer", word(input, "template") == "remind-at" ? "Set a reminder" : "Flow: \(action)",
+            made = row("timer", word(input, "template") == "remind-at"
+                       ? String(localized: .ChatLevels.toolSetReminder) : String(localized: .ChatLevels.toolFlow(action: action)),
                        subtitle: about)
-            made.doing = word(input, "template") == "remind-at" ? "Setting a reminder" : "Managing flows"
         case "notify":
-            made = row("bell", "Notify", subtitle: word(input, "title"))
-            made.doing = "Sending a notice"
+            made = row("bell", String(localized: .ChatLevels.toolNotify), subtitle: word(input, "title"))
         case "knowhow":
             let query = word(input, "query")
-            made = row("book", "Look up a how-to", subtitle: query.isEmpty ? word(input, "id") : query)
-            made.doing = "Looking up a how-to"
+            made = row("book", String(localized: .ChatLevels.toolLookUpHowTo), subtitle: query.isEmpty ? word(input, "id") : query)
         case "peer_inbox":
-            made = row("bubble.left.and.bubble.right", action == "discard" ? "Discard a message" : "Read messages")
-            if action == "discard" { made.doing = "Discarding a message" }
+            made = row("bubble.left.and.bubble.right", action == "discard"
+                       ? String(localized: .ChatLevels.toolMessageDiscard) : String(localized: .ChatLevels.toolMessagesRead))
         case "peer_list":
-            made = row("person.2", "List Fonsos")
-            made.doing = "Listing Fonsos"
+            made = row("person.2", String(localized: .ChatLevels.toolListFonsos))
         case "athena":
             // It starts a consult and also manages the running ones.
-            let (title, doing): (String, String) = switch action {
-            case "list": ("List consults", "Listing consults")
-            case "show": ("Read a consult", "Reading a consult")
-            case "pause": ("Pause a consult", "Pausing a consult")
-            case "resume": ("Resume a consult", "Resuming a consult")
-            case "cancel": ("Stop a consult", "Stopping a consult")
-            default: ("Ask the panel", "Asking the panel")
+            let title: LocalizedStringResource = switch action {
+            case "list": .ChatLevels.toolConsultsList
+            case "show": .ChatLevels.toolConsultRead
+            case "pause": .ChatLevels.toolConsultPause
+            case "resume": .ChatLevels.toolConsultResume
+            case "cancel": .ChatLevels.toolConsultStop
+            default: .ChatLevels.toolAskPanel
             }
-            made = row("person.2", title, subtitle: firstLine(word(input, "prompt")))
-            made.doing = doing
+            made = row("person.2", String(localized: title), subtitle: firstLine(word(input, "prompt")))
         default:
             // A tool with no words here: its name, and the first thing it was
             // given that is words.

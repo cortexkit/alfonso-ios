@@ -321,7 +321,7 @@ struct SecretPresentationTests {
         let failing = SecretsViewModel(home: .fixed(
             session: offline.session(), memberID: offline.vault.vaultMemberID ?? "", computerName: "Studio"))
         await failing.reload()
-        #expect(failing.phase == .failed("Couldn't reach Studio. Pull down to try again."))
+        #expect(failing.phase == .failed(TroubleNote("Couldn't reach Studio. Pull down to try again.")))
     }
 }
 

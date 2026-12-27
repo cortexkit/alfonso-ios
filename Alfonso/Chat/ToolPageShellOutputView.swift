@@ -91,7 +91,7 @@ final class ToolPageShellOutputView: UIStackView {
                 lineLabels[line.id] = label
                 log.addArrangedSubview(label)
             }
-            let text = line.withheld ? "Output withheld" : line.text
+            let text = line.withheld ? String(localized: .Chat.textWithheld) : line.text
             let display = text.isEmpty ? " " : text
             if label.text != display { label.text = display }
             if label.font != font { label.font = font }

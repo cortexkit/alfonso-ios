@@ -54,10 +54,12 @@ struct PlanPrices: Equatable, Sendable {
         let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
         let refusal = object?["error"] as? [String: Any] ?? object
         if refusal?["code"] as? String == withdrawnCode {
-            throw ManagementCallError(message: "Model Catalog's list was withdrawn.", code: withdrawnCode)
+            throw ManagementCallError(message: "Model Catalog's list was withdrawn.", code: withdrawnCode,
+                                      detail: ManagementCallError.decodeDetail(refusal?["detail"]))
         }
         if let code = refusal?["code"] as? String, object?["prices"] == nil {
-            throw ManagementCallError(message: "Model Catalog refused to list its plans.", code: code)
+            throw ManagementCallError(message: "Model Catalog refused to list its plans.", code: code,
+                                      detail: ManagementCallError.decodeDetail(refusal?["detail"]))
         }
         guard let object, let rows = object["prices"] as? [Any] else {
             throw ManagementCallError(message: "Model Catalog's plans had no prices.", malformedReply: true)
@@ -87,15 +89,6 @@ struct PlanPrices: Equatable, Sendable {
     /// offered by its name. A row with neither names no plan and is left out.
     func choices(for providerID: String) -> [Plan] {
         plans.filter { $0.providerID == providerID && (!$0.unpriced || $0.name != nil) }
-    }
-
-    /// The name of a priced plan Model Catalog keeps no vendor name for, such
-    /// as OpenAI's `pro_100`, in Desktop's words: "OpenAI, $100 a month".
-    /// A row whose price doesn't read as an amount for a period is named by
-    /// its tier id; no vendor name is guessed from the tier.
-    static func unnamedPlan(_ plan: Plan) -> String {
-        guard let price = plan.price, let period = price.period, !period.isEmpty else { return plan.tier }
-        return "\(plan.providerName ?? plan.providerID), \(amount(price)) a \(period)"
     }
 
     /// "$100" for a whole amount in US dollars, "$12.50" otherwise; any

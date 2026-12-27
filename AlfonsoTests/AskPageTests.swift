@@ -126,20 +126,26 @@ struct AskPageTests {
             if let module { wire[K.requesterName] = module }
             return try ElicitationRecord(wire: wire)
         }
+        func lines(_ record: ElicitationRecord) throws -> [String] {
+            let phone = try ApprovalPageTests.Phone(try #require(record.served?.json), fonsos: ["agt_alf": "ALF"])
+            let view = try #require(phone.view)
+            view.frame = .init(x: 0, y: 0, width: 402, height: 874)
+            view.layoutIfNeeded()
+            return UIKitComparison.visibleTexts(in: view)
+        }
         let alf = try card([K.subjectHeadAgentID: "agt_alf", K.subjectLabel: "ALF"], module: "Cerebellum")
         #expect(AskAsker.resolve(alf, in: directory).title == "ALF asks")
-        #expect(ElicitationCardPresentation.moduleLine(alf) == "From Cerebellum")
+        #expect(try lines(alf).contains("From Cerebellum"))
 
         let worker = try card(
             [K.subjectHeadAgentID: "agt_alf", K.subjectLabel: "ALF", K.subjectViaWorker: true], module: "Cerebellum")
         #expect(AskAsker.resolve(worker, in: directory).title == "One of ALF's workers asks")
-        #expect(ElicitationCardPresentation.moduleLine(worker) == "From Cerebellum",
-                "the page's own line repeats the worker the bar already names")
+        #expect(try lines(worker).contains("From Cerebellum"), "the worker's tool is distinct from the requester named in the header")
 
         let unlisted = try card([K.subjectHeadAgentID: "agt_plex", K.subjectLabel: "PLEX"], module: nil)
         #expect(AskAsker.resolve(unlisted, in: directory).title == "PLEX ‹agt_plex› asks")
         #expect(AskAsker.resolve(unlisted, in: directory).tint == .neutral)
-        #expect(ElicitationCardPresentation.moduleLine(unlisted) == nil)
+        #expect(try !lines(unlisted).contains { $0.hasPrefix("From ") })
 
         // A computer can call its own agent like another one, or another one differently.
         let borrowed = try card([K.subjectHeadAgentID: "agt_other", K.subjectLabel: "ALF"], module: nil)
@@ -149,8 +155,7 @@ struct AskPageTests {
 
         let byModule = try card([K.subjectLabel: "operator"], module: "Basal")
         #expect(AskAsker.resolve(byModule, in: directory).title == "Basal asks")
-        #expect(ElicitationCardPresentation.moduleLine(byModule) == nil,
-                "a card no agent owns says \"From Basal\" under a bar that already says it")
+        #expect(try !lines(byModule).contains("From Basal"), "the module is already named in the header")
         let unnamed = try card([K.subjectLabel: "operator"], module: nil)
         #expect(AskAsker.resolve(unnamed, in: directory).title == "Approval needed")
     }

@@ -18,9 +18,9 @@ final class SecretEntryModel {
         var id: Self { self }
         var label: String {
             switch self {
-            case .apiKey: "API key"
-            case .siteLogin: "Site login"
-            case .sudoPassword: "Password for sudo"
+            case .apiKey: String(localized: .Secrets.secretKindKey)
+            case .siteLogin: String(localized: .Secrets.secretKindLogin)
+            case .sudoPassword: String(localized: .Secrets.secretKindSudo)
             }
         }
     }
@@ -36,21 +36,21 @@ final class SecretEntryModel {
         var id: Self { self }
         var label: String {
             switch self {
-            case .bearer: "Authorization: Bearer"
-            case .basic: "Sign in with this token"
-            case .header: "A named header"
-            case .query: "A query parameter"
-            case .jsonPointer: "A field in a JSON body"
+            case .bearer: String(localized: .Secrets.secretPlaceBearer)
+            case .basic: String(localized: .Secrets.secretPlaceSignIn)
+            case .header: String(localized: .Secrets.secretPlaceHeader)
+            case .query: String(localized: .Secrets.secretPlaceQuery)
+            case .jsonPointer: String(localized: .Secrets.secretPlaceJson)
             }
         }
         /// The user, name or pointer placeholder; nil for Bearer.
         var valuePrompt: String? {
             switch self {
             case .bearer: nil
-            case .basic: "User, such as git"
-            case .header: "Header name, such as X-Api-Key"
-            case .query: "Parameter name, such as api_key"
-            case .jsonPointer: "Pointer, such as /auth/token"
+            case .basic: String(localized: .Secrets.secretUserPrompt)
+            case .header: String(localized: .Secrets.secretHeaderPrompt)
+            case .query: String(localized: .Secrets.secretQueryPrompt)
+            case .jsonPointer: String(localized: .Secrets.secretJsonPrompt)
             }
         }
     }
@@ -66,7 +66,7 @@ final class SecretEntryModel {
         case stored
         /// Not stored. `canRetry` means the sealed secret is kept and can be
         /// sent again without typing it again.
-        case failed(String, canRetry: Bool)
+        case failed(TroubleNote, canRetry: Bool)
     }
 
     var kind: Kind = .apiKey
@@ -152,9 +152,9 @@ final class SecretEntryModel {
         guard kind == .apiKey, !takesRulePorts else { return nil }
         let addresses = ([host] + additionalHosts.map(\.host)).compactMap { SecretTypedAddress($0) }
         let computer = SecretsViewModel.capitalized(computerLabel)
-        if addresses.contains(where: { $0.port != nil }) { return "\(computer) can't keep a key for a port yet." }
+        if addresses.contains(where: { $0.port != nil }) { return String(localized: .Secrets.secretPortUnsupported(computer: computer)) }
         if addresses.contains(where: { SecretAddress($0.host) != nil }) {
-            return "\(computer) can't keep a key for an IP address yet."
+            return String(localized: .Secrets.secretAddressUnsupported(computer: computer))
         }
         return nil
     }
@@ -214,7 +214,7 @@ final class SecretEntryModel {
         }
         check(.name) { () throws(SecretFault) in try SecretRules.validateName(name) }
         if errors[.name] == nil, existingNames.contains(name) {
-            errors[.name] = "\(SecretsViewModel.capitalized(computerLabel)) already has a secret called \(name). Choose another name."
+            errors[.name] = String(localized: .Secrets.secretNameTakenOn(computer: SecretsViewModel.capitalized(computerLabel), name: name))
         }
 
         let draft: SecretDraft?
@@ -309,7 +309,9 @@ final class SecretEntryModel {
         } catch {
             // Nothing was sealed; the fields stay so the person can fix them.
             if case let .refused(refusal) = error { vaultHold = session.remotePairingHold(for: refusal) }
-            phase = .failed(vaultHold?.text ?? Self.failureLine(error, computer: computerLabel), canRetry: false)
+            let line = Self.failureLine(error, computer: computerLabel)
+            let note = error.refusal?.note(line, changes: false, on: computerName) ?? TroubleNote(line)
+            phase = .failed(vaultHold.map { TroubleNote($0.text) } ?? note, canRetry: false)
             return false
         }
         // Sealed: the secret is no longer needed here, except where the
@@ -338,24 +340,28 @@ final class SecretEntryModel {
             defer { sealedKey = nil }
             if refusal.known == .secretPortUnsupported, let sealedKey {
                 apiKey = sealedKey
-                phase = .failed(refusal.sentence(computer: computerName), canRetry: false)
+                phase = .failed(refusal.note(refusal.sentence(computer: computerName), changes: true, on: computerName), canRetry: false)
                 return false
             }
             if let hold = session.remotePairingHold(for: refusal) {
                 vaultHold = hold
-                phase = .failed(hold.text, canRetry: false)
+                phase = .failed(TroubleNote(hold.text), canRetry: false)
                 return false
             }
             let line = refusal.known == .nameExists
-                ? "\(SecretsViewModel.capitalized(computerLabel)) already has a secret called \(pending.name). Choose another name."
+                ? String(localized: .Secrets.secretNameTakenOn(computer: SecretsViewModel.capitalized(computerLabel), name: pending.name))
                 : Self.depositRefusalLine(refusal, kind: kind, computer: computerName)
-            if refusal.known == .nameExists { errors[.name] = line }
-            phase = .failed(
-                line + " The secret was cleared from this screen, so type it again to store it.",
-                canRetry: false)
+            // The vault never got to keep what was typed, and it's gone from here, too. No reason of the vault knows that.
+            let typeAgain = String(localized: .Secrets.secretTypeAgain)
+            if refusal.known == .nameExists {
+                errors[.name] = line
+                phase = .failed(TroubleNote(line + " " + typeAgain), canRetry: false)
+            } else {
+                phase = .failed(refusal.note(line, before: typeAgain, changes: true, on: computerName), canRetry: false)
+            }
             return false
         case let .unanswered(failure, _):
-            phase = .failed(Self.failureLine(failure, computer: computerLabel), canRetry: true)
+            phase = .failed(TroubleNote(Self.failureLine(failure, computer: computerLabel)), canRetry: true)
             return false
         }
     }
@@ -371,7 +377,7 @@ final class SecretEntryModel {
     static func failureLine(_ failure: SecretCallFailure, computer: String) -> String {
         switch failure {
         case .transport, .unreadable:
-            "\(SecretsViewModel.capitalized(computer)) didn't answer. Try again."
+            String(localized: .Secrets.secretWhyNoAnswerAgain(computer: SecretsViewModel.capitalized(computer)))
         case .refused, .local:
             failure.sentence(computer: computer)
         }
@@ -380,12 +386,12 @@ final class SecretEntryModel {
     static func depositRefusalLine(_ refusal: SecretRefusal, kind: Kind, computer: String? = nil) -> String {
         switch refusal.known {
         case .invalidParams:
-            "The vault didn't accept one of these hosts or fields. A wildcard can't cover a public domain such as *.github.io."
+            String(localized: .Secrets.secretWhyRefusedKey)
         case .limitExceeded:
-            "Too many hosts or sites, or a field is too long."
+            String(localized: .Secrets.secretWhyTooLong)
         case .secretMultiHostDisabled:
-            kind == .apiKey ? "The vault can't save a key for several hosts yet." :
-                "The vault can't save a login for several sites yet."
+            kind == .apiKey ? String(localized: .Secrets.secretWhyNoSeveral) :
+                String(localized: .Secrets.secretWhyNoSeveralSites)
         default: refusal.sentence(computer: computer)
         }
     }

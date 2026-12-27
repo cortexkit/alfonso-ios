@@ -53,7 +53,8 @@ extension ConnectionsModel {
                 if let refusal = ConnectionWire.Refusal(cause) {
                     guard accessChanges[key]?.id == change.id else { return }
                     if refusal.code == "unknown_connection" { connectionWasRefused(key) }
-                    else { accessChanges[key]?.feedback = .failed(code: refusal.code, field: refusal.field) }
+                    else { accessChanges[key]?.feedback = .failed(code: refusal.code, field: refusal.field,
+                                                                               causes: Trouble.Causes(refusal: cause)) }
                 } else if cause.provedNotSent {
                     guard accessChanges[key]?.id == change.id else { return }
                     accessChanges[key]?.feedback = .failed(code: nil, field: nil)

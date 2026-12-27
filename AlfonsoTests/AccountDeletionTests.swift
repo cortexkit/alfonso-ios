@@ -71,9 +71,12 @@ struct AccountDeletionTests {
         await center.refresh()
         let view = try #require(center.pending)
         let copy = try #require(AccountDeletionPresentation(view, isCancelling: false, failureSentence: nil,
-                                                            timeZone: TimeZone(secondsFromGMT: 0)!))
+                                                            timeZone: TimeZone(secondsFromGMT: 0)!, locale: Locale(identifier: "en_GB")))
         #expect(copy.starts == "Deletion starts Sun 17 Jan at 08:00 at the earliest.")
         #expect(copy.asked == "Fri 15 Jan at 08:00")
+        let american = try #require(AccountDeletionPresentation(view, isCancelling: false, failureSentence: nil,
+                                                                timeZone: TimeZone(secondsFromGMT: 0)!, locale: Locale(identifier: "en_US")))
+        #expect(american.asked.replacingOccurrences(of: "\u{202F}", with: " ") == "Fri, Jan 15 at 8:00 AM")
         #expect(copy.method == "Email code")
         let bell = copy.approvalCard(width: 350, cancel: {}).make()
         #expect(labels(in: bell).contains("\(copy.starts) Any device can cancel it."))

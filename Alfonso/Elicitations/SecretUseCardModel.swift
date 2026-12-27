@@ -166,13 +166,13 @@ final class SecretUseCardModel {
         let chosen = chosen(items)
         if chosen.isEmpty {
             return items.contains { $0.readable != nil }
-                ? "Switch on at least one request to allow it." : SecretUseCard.unreadableLine
+                ? String(localized: .Elicitations.onNone) : SecretUseCard.unreadableLine
         }
         if let expiry = SecretUseCard.earliestExpiry(chosen), nowMillis >= expiry {
-            return "This request has expired. The Fonso has to ask again."
+            return String(localized: .Elicitations.codeExpired)
         }
         if duration(items) == nil {
-            return "The requests switched on don't share a duration. Switch one off to allow the rest."
+            return String(localized: .Elicitations.onNoLength)
         }
         return nil
     }
@@ -186,7 +186,7 @@ final class SecretUseCardModel {
     /// (`isConfirmingPermanent`); the call made from the confirmation goes on
     /// to Face ID.
     func allow(
-        _ record: ElicitationRecord, store: ElicitationStore, computer: String, now: Date = Date()
+        _ record: ElicitationRecord, store: ElicitationStore, computer: String?, now: Date = Date()
     ) async {
         guard stage == .choosing, store.canAnswer(record) else { return }
         let items = SecretUseCard.items(record, members: store.secretVaultMembers)
@@ -255,7 +255,7 @@ final class SecretUseCardModel {
     /// Nothing is sent to the vault, which reads the answer from the card.
     private func allowFleet(
         _ requests: [SecretUseRequest], duration: SecretModule.Duration, record: ElicitationRecord,
-        store: ElicitationStore, session: SecretVaultSession, vaultComputer: Int, computer: String
+        store: ElicitationStore, session: SecretVaultSession, vaultComputer: Int, computer: String?
     ) async {
         let signing = await session.signFleetApproval(
             requests, duration: duration, cardRef: record.elicitationID,
@@ -424,9 +424,9 @@ final class SecretUseCardModel {
         store.secretSession(forComputer: approvalComputer).forget(approval)
     }
 
-    private func reset(refusal: SecretRefusal, vault: SecretVaultSession, computer: String) {
+    private func reset(refusal: SecretRefusal, vault: SecretVaultSession, computer: String?) {
         let hold = vault.remotePairingHold(for: refusal)
-        reset(notice: hold?.text ?? SecretUseCard.vaultRefusalLine(refusal, computer: computer), vaultHold: hold)
+        reset(notice: hold?.text ?? SecretUseCard.vaultRefusalLine(refusal, computer: computer ?? SecretUseCard.unnamedComputer), vaultHold: hold)
     }
 
     private func reset(notice: String?, vaultHold: RemotePairingVaultHold? = nil) {

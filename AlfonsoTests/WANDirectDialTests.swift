@@ -188,15 +188,6 @@ struct WANDirectDialTests {
         #expect(await harness.client.lastDialPaced == false)
     }
 
-    @Test @MainActor func theTransportBarNamesADirectWANRoute() {
-        #expect(AppEnvironment.liveTransportDescription(
-            path: .wanDirect, connectedAddress: Self.publicV4, lanPathUnavailable: false)
-            == "fed direct over the internet → \(Self.publicV4)")
-        #expect(AppEnvironment.liveTransportDescription(
-            path: .wanDirect, connectedAddress: nil, lanPathUnavailable: false)
-            == "fed direct over the internet")
-    }
-
     /// The route is named from the winning candidate's SubcFed class
     /// (LAN-direct, public-direct or relay), not from its ID.
     @Test func theWANRungIsNamedApartFromLANAndRelay() throws {

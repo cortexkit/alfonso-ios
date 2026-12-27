@@ -151,8 +151,7 @@ struct ChatWorkRowsTests {
                                     ("ctx_note", #"{"action": "dismiss"}"#, "Dismissing notes"),
                                     ("athena", #"{"action": "cancel"}"#, "Stopping a consult")] {
             let input = ChatToolKinds.input(for: ChatFoldFixtures.source(tool, json))
-            let row = ChatToolKinds.rowText(tool: tool, input: input)
-            #expect(ChatToolKinds.doing(tool: tool, row: row, tally: ChatToolKinds.tally(tool: tool, input: input)) == doing)
+            #expect(ChatToolKinds.doing(tool: tool, input: input) == doing)
         }
     }
 
@@ -457,6 +456,16 @@ struct ChatWorkRowsTests {
         let words = try #require(view.subviews.compactMap { $0 as? UILabel }.first { !$0.isHidden && $0.text?.isEmpty == false })
         #expect(words.frame.minX == ChatCallLineView.wordsX)
         #expect(words.frame.maxX == width - ChatCallLineView.inset)
+    }
+
+    /// While a title is being written, its closing marks are still to come.
+    @Test(arguments: [
+        ("**Checking duplicate", "**Checking duplicate**"), ("**Checking ", "**Checking**"), ("**Checking*", "**Checking**"),
+        ("**Done**\n\nFirst the page.\n\n**Next", "**Done**\n\nFirst the page.\n\n**Next**"), ("**", "…"), ("*", "…"),
+        ("**Done**", "**Done**"), ("**Done** and more", "**Done** and more"), ("* one\n* two", "* one\n* two"), ("*soft*", "*soft*"), ("2**3", "2**3"),
+    ])
+    func aTitleBeingWrittenShowsNoMarks(written: String, shown: String) {
+        #expect(ChatFoldApplier.reasoningLine(id: "thought", text: written, short: false, whole: false).title == shown)
     }
 
     /// A model titles its thinking `**like this**`. Kept short, the row reads

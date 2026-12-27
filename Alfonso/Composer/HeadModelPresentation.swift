@@ -27,6 +27,18 @@ struct HeadModelPick: Equatable, Sendable {
     }
 }
 
+/// A speed's name on its chip. One that this build doesn't know shows as the computer names it.
+extension HeadServiceTier {
+    var title: String {
+        switch self {
+        case .standard: String(localized: .Composer.speedStandard)
+        case .fast: String(localized: .Composer.panelFast)
+        case .ultrafast: String(localized: .Composer.speedUltrafast)
+        case let .other(wire): wire.prefix(1).uppercased() + wire.dropFirst()
+        }
+    }
+}
+
 /// The words and choices the creature panel and its model picker show,
 /// kept apart from the views so they can be tested without drawing.
 enum HeadModelPresentation {
@@ -35,7 +47,7 @@ enum HeadModelPresentation {
 
     /// Shown under the model line while a picked model waits for the next
     /// message.
-    static let pendingLine = "Applies from the next message"
+    static let pendingLine = String(localized: .Composer.panelFromNext)
 
     /// The model's display name: the model catalog's name when `display.model_names`
     /// answered with one, the exact id when the catalog answered but can't name
@@ -159,7 +171,7 @@ enum HeadModelPresentation {
         return parts.isEmpty ? nil : parts.joined(separator: separator)
     }
 
-    static let payPerToken = "Pay per token"
+    static let payPerToken = String(localized: .Composer.panelPerToken)
 
     /// A provider as a caption names it: the model catalog's name for it
     /// when `display.model_names` gave one, else models.dev's name bundled

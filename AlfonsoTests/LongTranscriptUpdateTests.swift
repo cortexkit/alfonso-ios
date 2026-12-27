@@ -269,7 +269,12 @@ struct LongTranscriptUpdateTests {
         list.sticksToBottom = false
         list.contentOffset.y -= list.bounds.height / 2
         list.layoutIfNeeded()
-        try await Task.sleep(for: .milliseconds(200))
+        // The list may still be on its way to the new row. Only when it stands still does a move of the reader's row mean something.
+        var before: CGFloat?
+        try #require(await Support.eventually {
+            defer { before = list.contentOffset.y }
+            return before == list.contentOffset.y
+        })
         let reader = try #require(topRow(chat))
         made = []
         computer.put(.passage("Row 202. Nobody at this place sees it.", message: 202))

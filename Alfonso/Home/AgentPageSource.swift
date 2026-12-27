@@ -256,6 +256,9 @@ final class AgentPageSource {
         AgentPagePresentation.stateLine(for: row, now: now, reach: reach, holderName: holderName)
     }
 
+    /// The names on the card of a piece of the agent's work.
+    var workerNames: WorkerControlWords.Names { .init(fonso: row.displayName, computer: computerName ?? holderName) }
+
     var emptyBoardText: String {
         AgentPagePresentation.emptyBoardText(for: row, holderName: holderName)
     }

@@ -120,7 +120,7 @@ struct SecretMultiHostRenderTests {
             if disabled {
                 #expect(await model.store() == false)
                 guard case let .failed(line, canRetry) = model.phase else { Issue.record("Expected refusal"); continue }
-                #expect(line.contains("The vault can't save a key for several hosts yet."))
+                #expect(line.text.contains("The vault can't save a key for several hosts yet."))
                 #expect(!canRetry)
             }
             try await draw(SecretEntryScreen(model: model, shield: .never), name: name, style: style, height: 1_700)

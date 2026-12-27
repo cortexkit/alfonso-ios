@@ -206,6 +206,10 @@ final class AlfonChatViewController: UIViewController {
     var showsStop: Bool { composerSlot == .holdToStop }
     var hasComposerControl: Bool { composerSlot != .none }
     var stopHoldHint: String?
+    /// Why the recording in the message bar couldn't be turned into text. It comes and goes with the strip that says so.
+    var voiceReason: RefusalReason? {
+        didSet { if voiceReason != oldValue { updateComposerBanner() } }
+    }
     var stopHoldHintTask: Task<Void, Never>?
 
     // MARK: Voice messages
@@ -567,6 +571,10 @@ final class AlfonChatViewController: UIViewController {
     var collectionView: TranscriptCollectionView!
     var collectionController: TranscriptCollectionController!
     let emptyStateView = TranscriptEmptyStateView()
+    /// Opens a place of the app that a reason names, such as the sign-ins. Home sets it.
+    var openPlace: ((TroublePlace) -> Void)? {
+        didSet { emptyStateView.openPlace = openPlace }
+    }
     var emptyStateBottomConstraint: NSLayoutConstraint?
     /// The line across the top while the conversation can't be read. Made
     /// the first time it shows, as most chats never show it.
@@ -920,6 +928,8 @@ final class AlfonChatViewController: UIViewController {
             topInset: bannerHeight + TranscriptCollectionMetrics.edgePadding + view.safeAreaInsets.top,
             bottomInset: transcriptBottomInset)
         updateEmptyStateClearance()
+        // How tall the card with the reason may be depends on the room above the keyboard.
+        if voiceReason != nil { updateComposerBanner() }
     }
 
     /// Keyed on the scene phase rather than the view's lifetime: the view stays

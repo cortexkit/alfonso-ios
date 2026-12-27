@@ -228,7 +228,7 @@ extension SecretBasicAuthTests {
         await fixture.vault.script(.secretDeposit, .body(String(decoding: try SecretBasicVectors.bytes(off["deposit_reply"]), as: UTF8.self)))
         #expect(!(await model.store()))
         guard case let .failed(line, canRetry) = model.phase else { Issue.record("Disabled deposit must show a refusal"); return }
-        #expect(line.hasPrefix("Studio doesn't accept sign-in tokens yet.") && !canRetry)
+        #expect(line.text.hasPrefix("Studio doesn't accept sign-in tokens yet.") && !canRetry)
         let calls = await fixture.vault.calls(.secretDeposit)
         #expect(calls.count == 1 && calls.first?.params["location"] == "authorization_basic:git")
         #expect(model.apiKey.isEmpty && model.pending == nil)

@@ -319,7 +319,9 @@ extension AlfonChatViewController {
     func updateComposerBanner() {
         let previousClearance = composerBannerClearance
         composerBanner.configure(sendError: sendError ?? sessionStop.message ?? stopHoldHint, width: view.bounds.width,
-                                 tone: sendError == nil ? .neutral : .problem)
+                                 tone: sendError == nil ? .neutral : .problem,
+                                 reason: voiceReason?.voiceTrouble.map { .init(trouble: $0, tallest: tallestReason, open: openPlace) })
+        composerContainer.voiceStripIfLoaded?.isReasonShownElsewhere = composerBanner.showsReason
         updateComposerOverlayHeight()
         // Quiet notices can arrive without a transcript refresh. Apply their
         // clearance through the same bottom anchor used for a growing draft.
@@ -330,6 +332,12 @@ extension AlfonChatViewController {
             updateEmptyStateClearance()
         }
         updateEdgeScrimTop()
+    }
+
+    /// A reason in the largest text size could fill the chat. The card takes less than half of the room above the message bar and
+    /// scrolls, so the last message can always be brought above it.
+    private var tallestReason: CGFloat {
+        max(88, (view.bounds.height - view.safeAreaInsets.top - composerOverlap) * 0.45)
     }
 
     private func showStopHoldHint() {

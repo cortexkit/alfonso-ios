@@ -31,12 +31,12 @@ enum SessionDiagnosticsPresentation {
 
         var label: String {
             switch self {
-            case .coldStart: "Cold start"
-            case .stable: "Stable"
-            case .warning: "Warning"
-            case .bust: "Bust"
-            case .fullBust: "Full bust"
-            case .unknown: "Unknown"
+            case .coldStart: String(localized: .SessionDiagnostics.contextColdStart)
+            case .stable: String(localized: .SessionDiagnostics.contextStable)
+            case .warning: String(localized: .SessionDiagnostics.contextWarning)
+            case .bust: String(localized: .SessionDiagnostics.contextBust)
+            case .fullBust: String(localized: .SessionDiagnostics.contextFullBust)
+            case .unknown: String(localized: .SessionDiagnostics.contextUnknown)
             case let .other(raw): raw
             }
         }
@@ -59,16 +59,18 @@ enum SessionDiagnosticsPresentation {
     /// A token count in a narrow column: "594", "18.2k", "644.9k", "1.24M".
     static func tokens(_ value: Int64) -> String {
         let magnitude = abs(Double(value))
-        if magnitude < 1_000 { return value.formatted() }
+        if magnitude < 1_000 { return SentenceValues().count(value) }
         if magnitude < 1_000_000 {
-            return (Double(value) / 1_000).formatted(.number.precision(.fractionLength(0...1))) + "k"
+            return String(localized: .SessionDiagnostics.tokensThousands(
+                count: SentenceValues().number(Double(value) / 1_000, decimals: 0...1)))
         }
-        return (Double(value) / 1_000_000).formatted(.number.precision(.fractionLength(0...2))) + "M"
+        return String(localized: .SessionDiagnostics.tokensMillions(
+            count: SentenceValues().number(Double(value) / 1_000_000, decimals: 0...2)))
     }
 
     /// A share as a percentage with at most one decimal: "99.9%", "74%".
     static func percent(_ fraction: Double) -> String {
-        (fraction * 100).formatted(.number.precision(.fractionLength(0...1))) + "%"
+        String(localized: .SessionDiagnostics.percent(percent: SentenceValues().number(fraction * 100, decimals: 0...1)))
     }
 
     /// The share of prompt tokens read from the cache, over the steps that
@@ -116,7 +118,7 @@ enum SessionDiagnosticsPresentation {
 
     static func cacheWindow(count: Int, hasEarlierSteps: Bool) -> String? {
         guard hasEarlierSteps else { return nil }
-        return "in the last \(count.formatted()) \(count == 1 ? "step" : "steps")"
+        return String(localized: .SessionDiagnostics.contextCacheWindow(count: count))
     }
 
     /// The steps as the page lists them: newest first, steps of the same
@@ -130,61 +132,65 @@ enum SessionDiagnosticsPresentation {
     /// The figures line under a step: what it read from the cache, wrote to
     /// it, sent new and got back. A figure the computer didn't report is
     /// left out, never shown as zero.
-    static func figures(_ step: CacheStepRow) -> String {
+    /// VoiceOver reads "about" where the page shows the sign "≈".
+    static func figures(_ step: CacheStepRow, spoken: Bool = false) -> String {
+        typealias Words = (String) -> LocalizedStringResource
         var parts: [String] = []
-        func append(_ label: String, _ count: Int64?, counter: String) {
+        func append(_ words: Words, about: Words, _ count: Int64?, counter: String) {
             guard let count else { return }
-            let prefix = step.estimated.contains(counter) ? "≈" : ""
-            parts.append("\(label) \(prefix)\(tokens(count))")
+            let estimate = step.estimated.contains(counter)
+            parts.append(String(localized: estimate && spoken ? about(tokens(count)) : words(tokens(count, estimate: estimate))))
         }
-        append("Read", step.cacheRead, counter: "cache_read")
-        append("Wrote", step.cacheWrite, counter: "cache_write")
-        append("New", step.input, counter: "input")
-        append("Out", step.output, counter: "output")
+        append({ .SessionDiagnostics.contextRead(count: $0) }, about: { .SessionDiagnostics.contextReadAbout(count: $0) },
+               step.cacheRead, counter: "cache_read")
+        append({ .SessionDiagnostics.contextWrote(count: $0) }, about: { .SessionDiagnostics.contextWroteAbout(count: $0) },
+               step.cacheWrite, counter: "cache_write")
+        append({ .SessionDiagnostics.contextNew(count: $0) }, about: { .SessionDiagnostics.contextNewAbout(count: $0) },
+               step.input, counter: "input")
+        append({ .SessionDiagnostics.contextOut(count: $0) }, about: { .SessionDiagnostics.contextOutAbout(count: $0) },
+               step.output, counter: "output")
         return parts.joined(separator: " · ")
     }
 
     static func estimateNotes(_ step: CacheStepRow) -> [String] {
         var lines: [String] = []
         if step.estimated.contains(where: CacheStepRow.streamedEstimateCounters.contains) {
-            lines.append("Estimated from what streamed before the reply stopped.")
+            lines.append(String(localized: .SessionDiagnostics.contextFromAnswer))
         }
         if step.estimated.contains(where: CacheStepRow.requestEstimateCounters.contains) {
-            lines.append("Estimated from the request that was sent.")
+            lines.append(String(localized: .SessionDiagnostics.contextFromRequest))
         }
         return lines
     }
 
     /// A time on its own today, with the day and month before it otherwise.
     static func time(
-        ms: Int64, now: Date = Date(), calendar: Calendar = .current, precision: Date.FormatStyle.TimeStyle = .standard
+        ms: Int64, now: Date = Date(), calendar: Calendar = .current, withSeconds: Bool = true
     ) -> String {
         let date = Date(timeIntervalSince1970: Double(ms) / 1_000)
-        let locale = calendar.locale ?? .autoupdatingCurrent
-        let clock = date.formatted(Date.FormatStyle(date: .omitted, time: precision, locale: locale,
-                                                    calendar: calendar, timeZone: calendar.timeZone))
+        let values = SentenceValues(now: now, locale: calendar.locale ?? .current, calendar: calendar)
+        let clock = withSeconds ? values.timeWithSeconds(date) : values.time(date)
         if calendar.isDate(date, inSameDayAs: now) { return clock }
-        let day = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
-            .day().month(.abbreviated)
-        return date.formatted(day) + " " + clock
+        return values.day(date, month: .abbreviated, year: .never) + " " + clock
     }
 
     /// What one part of the context is called on the page. A part this build
     /// doesn't know is shown by its own name, made readable.
     static func partName(_ part: String) -> String {
         switch part {
-        case "system_prompt": "System prompt"
-        case "tool_definitions": "Tool definitions"
-        case "memory": "Memory"
-        case "project_docs": "Project docs"
-        case "user_profile": "User profile"
-        case "history_summaries": "History summaries"
-        case "reasoning": "Reasoning"
-        case "history_raw": "Recent messages"
-        case "tool_calls_results": "Tool calls and results"
-        case "last_user_message": "Your last message"
-        case "notes": "Runner notes"
-        case "user_messages": "Your messages"
+        case "system_prompt": String(localized: .SessionDiagnostics.contextSystemPrompt)
+        case "tool_definitions": String(localized: .SessionDiagnostics.contextToolDefinitions)
+        case "memory": String(localized: .SessionDiagnostics.contextMemory)
+        case "project_docs": String(localized: .SessionDiagnostics.contextProjectDocs)
+        case "user_profile": String(localized: .SessionDiagnostics.contextUserProfile)
+        case "history_summaries": String(localized: .SessionDiagnostics.contextSummaries)
+        case "reasoning": String(localized: .SessionDiagnostics.contextReasoning)
+        case "history_raw": String(localized: .SessionDiagnostics.contextRecent)
+        case "tool_calls_results": String(localized: .SessionDiagnostics.contextToolCalls)
+        case "last_user_message": String(localized: .SessionDiagnostics.contextLastMessage)
+        case "notes": String(localized: .SessionDiagnostics.contextRunnerNotes)
+        case "user_messages": String(localized: .SessionDiagnostics.contextYourMessages)
+        case "notices": String(localized: .SessionDiagnostics.contextNotices)
         default: readable(part)
         }
     }
@@ -210,8 +216,8 @@ enum SessionDiagnosticsPresentation {
     static func windowSource(_ source: String?) -> String? {
         switch source {
         case nil, "usage": nil
-        case "overflow": "a lower limit learned from a refused request"
-        case let other?: "reported as \(readable(other).lowercased())"
+        case "overflow": String(localized: .SessionDiagnostics.contextWindowLowerLimit)
+        case let other?: String(localized: .SessionDiagnostics.contextWindowReported(source: readable(other).lowercased()))
         }
     }
 
@@ -243,54 +249,59 @@ enum SessionDiagnosticsPresentation {
         let verdict = Verdict(step.verdict)
         guard verdict.isRewritten, let cause = step.cause else { return nil }
         switch cause {
-        case "account_or_model_changed": return "The account or model changed."
-        case "cache_expired": return "The cache expired after a pause."
-        case "tools_or_system_changed": return "The tools or system prompt changed."
-        case "view_changed": return "Magic Context rebuilt the history."
-        case "signed_floor_moved": return "The model’s saved reasoning from earlier turns had to be rebuilt."
-        case "unexplained": return "The reason isn’t known."
-        default: return "Other reason."
+        case "account_or_model_changed": return String(localized: .SessionDiagnostics.contextWhyModel)
+        case "cache_expired": return String(localized: .SessionDiagnostics.contextWhyExpired)
+        case "tools_or_system_changed": return String(localized: .SessionDiagnostics.contextWhyTools)
+        case "view_changed": return String(localized: .SessionDiagnostics.contextWhyRebuilt)
+        case "signed_floor_moved": return String(localized: .SessionDiagnostics.contextWhyReasoning)
+        case "unexplained": return String(localized: .SessionDiagnostics.contextWhyUnknown)
+        default: return String(localized: .SessionDiagnostics.contextWhyOther)
         }
     }
 
     /// Why Magic Context built a history view. Unknown codes are never shown.
     static func viewReason(_ cause: String) -> String {
         switch cause {
-        case "over_limit": "Magic Context built the history because the context was full"
-        case "cache_lost": "Magic Context built the history because the prompt cache was lost"
-        case "history_changed": "Magic Context built the history because the conversation history changed"
-        case "history_refresh": "Magic Context built the history to refresh it"
-        case "execute": "Magic Context built the history to apply its changes"
-        case "explicit_flush": "Magic Context built the history because a flush was requested"
-        default: "Magic Context built the history for another reason"
+        case "over_limit": String(localized: .SessionDiagnostics.contextBuiltFull)
+        case "cache_lost": String(localized: .SessionDiagnostics.contextBuiltCache)
+        case "history_changed": String(localized: .SessionDiagnostics.contextBuiltChanged)
+        case "history_refresh": String(localized: .SessionDiagnostics.contextBuiltRefresh)
+        case "execute": String(localized: .SessionDiagnostics.contextBuiltOwn)
+        case "explicit_flush": String(localized: .SessionDiagnostics.contextBuiltFlush)
+        default: String(localized: .SessionDiagnostics.contextBuiltOther)
         }
     }
 
     /// Why the history view was built, its delivery status, then what changed.
     static func reason(_ decision: CacheWhyDecision) -> String {
-        var sentence = viewReason(decision.cause)
-        if decision.emergency == true { sentence += ", in an emergency pass" }
-        var lines = [sentence + "."]
+        let sentence = viewReason(decision.cause)
+        var lines = [decision.emergency == true
+            ? String(localized: .SessionDiagnostics.contextBuiltEmergency(sentence: sentence))
+            : String(localized: .SessionDiagnostics.contextBuilt(sentence: sentence))]
         switch decision.status {
-        case "refused": lines.append("The rebuilt history was refused.")
-        case "undelivered": lines.append("The rebuilt history wasn’t delivered.")
+        case "refused": lines.append(String(localized: .SessionDiagnostics.contextRebuiltRefused))
+        case "undelivered": lines.append(String(localized: .SessionDiagnostics.contextRebuiltUndelivered))
         default: break
         }
         var changed: [String] = []
         if let model = decision.changes?.model {
             switch (model.prev, model.new) {
-            case let (prev?, new?): changed.append("model \(prev) → \(new)")
-            case let (nil, new?): changed.append("model → \(new)")
-            default: changed.append("model")
+            case let (prev?, new?): changed.append(String(localized: .SessionDiagnostics.contextChangedModelBetween(before: prev, after: new)))
+            case let (nil, new?): changed.append(String(localized: .SessionDiagnostics.contextChangedModelNew(after: new)))
+            default: changed.append(String(localized: .SessionDiagnostics.contextChangedModel))
             }
         }
-        if decision.changes?.systemPrompt == true { changed.append("system prompt") }
-        if decision.changes?.toolSet == true { changed.append("tools") }
-        if !changed.isEmpty { lines.append("Changed: " + changed.joined(separator: ", ") + ".") }
+        if decision.changes?.systemPrompt == true { changed.append(String(localized: .SessionDiagnostics.contextChangedPrompt)) }
+        if decision.changes?.toolSet == true { changed.append(String(localized: .SessionDiagnostics.contextChangedTools)) }
+        if !changed.isEmpty { lines.append(String(localized: .SessionDiagnostics.contextChanged(list: changed.joined(separator: ", ")))) }
         if let count = decision.droppedCount, count > 0 {
-            var dropped = "Dropped \(count) \(count == 1 ? "message" : "messages")"
-            if let tokens = decision.droppedTokens, tokens > 0 { dropped += " (\(Self.tokens(tokens)) tokens)" }
-            lines.append(dropped + ".")
+            let shown = String(count), messages = Int(count)
+            if let tokens = decision.droppedTokens, tokens > 0 {
+                lines.append(String(localized: .SessionDiagnostics.contextDroppedTokens(
+                    count: shown, tokens: Self.tokens(tokens), messages: messages)))
+            } else {
+                lines.append(String(localized: .SessionDiagnostics.contextDropped(count: shown, messages: messages)))
+            }
         }
         return lines.joined(separator: " ")
     }

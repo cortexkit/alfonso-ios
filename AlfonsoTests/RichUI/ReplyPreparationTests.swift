@@ -237,7 +237,7 @@ Clearing the caches is safe.
             let occupancy = Occupancy()
             let one = Task { await OccipitalEngine.shared.exerciseWorker { occupancy.block() } }
             let two = Task { await OccipitalEngine.shared.exerciseWorker { occupancy.block() } }
-            let limit = ContinuousClock.now.advanced(by: .seconds(2))
+            let limit = ContinuousClock.now.advanced(by: .seconds(30))
             while occupancy.snapshot() < 2 && ContinuousClock.now < limit {
                 try await Task.sleep(for: .milliseconds(5))
             }

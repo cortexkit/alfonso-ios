@@ -16,9 +16,9 @@ struct SignInCardWithoutAddressSamplesTests {
 
     @Test func theSamplesAreTheRecordedOnes() throws { try Self.samples.checkManifest() }
 
-    private static func texts(of card: ElicitationRecord, in store: ElicitationStore) -> [String] {
-        let view = ElicitationCardView(store: store, record: card, factsExpanded: true, computerNames: ["studio"])
-        view.refreshContent()
+    private static func texts(of card: ElicitationRecord) throws -> [String] {
+        let phone = try ApprovalPageTests.Phone(card, computer: "studio", factsExpanded: true)
+        let view = try #require(phone.view)
         view.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
         view.layoutIfNeeded()
         return UIKitComparison.visibleTexts(in: view)
@@ -38,8 +38,8 @@ struct SignInCardWithoutAddressSamplesTests {
         let store = ElicitationStore(clients: [ServedCardComputer(list: list)])
         await store.refresh()
         #expect(store.pending == [card])
-        let texts = Self.texts(of: card, in: store)
-        for text in [title, card.prompt, Self.place, ElicitationCardPresentation.signInButtonNote, "Not now", "Don't ask again"] {
+        let texts = try Self.texts(of: card)
+        for text in [title, card.prompt, Self.place, "This card has the button there, in Alfonso.", "Not now", "Don't ask again"] {
             #expect(texts.contains(text), "missing \(text)")
         }
         // The provider, the id and the scopes are for the computer only.
@@ -60,7 +60,7 @@ struct SignInCardWithoutAddressSamplesTests {
         await store.refresh()
         #expect(store.pending == [after] && after.id == first.id && !after.hasSameTerms(as: first))
         #expect(after.signIn?.scopes == [Self.modify, "https://www.googleapis.com/auth/gmail.labels"])
-        #expect(Self.texts(of: after, in: store).contains("gmail.modify, gmail.labels"))
+        #expect(try Self.texts(of: after).contains("gmail.modify, gmail.labels"))
     }
 
     @Test func theCardEndsWhenThePermissionIsThere() async throws {
@@ -73,7 +73,7 @@ struct SignInCardWithoutAddressSamplesTests {
         await computer.serve(card: try Samples.bytes(get))
         let ended = try #require(await store.loadRecord(id: open.id))
         #expect(store.pending.isEmpty)
-        let texts = Self.texts(of: ended, in: store)
+        let texts = try Self.texts(of: ended)
         #expect(texts.contains("Access added") && !texts.contains(Self.place) && !texts.contains("Not now"))
     }
 }

@@ -33,7 +33,7 @@ final class ToolCallContextTab: UIScrollView {
     }
 
     private let read: Read
-    private let computer: String
+    private let computer: String?
     private let stack = UIStackView()
     private var callID: CallID
     private var name: String
@@ -47,7 +47,7 @@ final class ToolCallContextTab: UIScrollView {
 
     init(call: AgentToolCall, computerName: String?, read: @escaping Read) {
         self.read = read
-        computer = computerName ?? HiringWords.unnamedComputer
+        computer = computerName
         callID = CallID(call)
         name = call.name
         super.init(frame: .zero)
@@ -153,15 +153,15 @@ private extension ToolCallContextTab {
             if let tool = plan.tools.first(where: { $0.name == name }) {
                 drawTool(tool)
             } else {
-                status("This tool isn't in the chat's tools now.")
+                status(String(localized: .Chat.toolNotThere))
             }
-        case .reply(.noPlan): status("This chat has no tool list yet.")
-        case .reply(.contextNotReady): status("This chat's tools aren't ready yet.")
-        case .reply(.unsupported): status("This Fonso doesn't show its tools.")
-        case .reply(.tooLarge): status("The tool list is too large to show.")
-        case .reply(.missingOperation): status("\(computer) doesn't show the current tools.")
-        case .failed: status("Couldn't read the current tools.")
-        case nil: status("Reading the tools for this chat…")
+        case .reply(.noPlan): status(String(localized: .Chat.toolNoList))
+        case .reply(.contextNotReady): status(String(localized: .Chat.toolListNotReady))
+        case .reply(.unsupported): status(String(localized: .Chat.toolListUnsupported))
+        case .reply(.tooLarge): status(String(localized: .Chat.toolListTooLarge))
+        case .reply(.missingOperation): status(String(localized: .Chat.toolListMissing(computer: computer)))
+        case .failed: status(String(localized: .Chat.toolListFailed))
+        case nil: status(String(localized: .Chat.toolListReading))
         }
     }
 
@@ -174,16 +174,19 @@ private extension ToolCallContextTab {
     func drawTool(_ tool: RequestContextReply.Tool) {
         let count = ChatFold.thousands(UInt64(max(tool.tokens.count, 0)))
         let estimate = tool.tokens.exact ? "" : "~"
-        stack.addArrangedSubview(label("from \(tool.provider) · \(estimate)\(count) tokens in every request",
+        stack.addArrangedSubview(label([
+            String(localized: .Chat.toolFrom(provider: tool.provider)),
+            String(localized: .Chat.toolTokensEach(number: "\(estimate)\(count)", count: Int(clamping: tool.tokens.count))),
+        ].joined(separator: " · "),
                                        style: .footnote, muted: true))
-        stack.addArrangedSubview(label("This is the tool as it is now. It may not be the tool as it was when the call ran.",
+        stack.addArrangedSubview(label(String(localized: .Chat.toolNow),
                                        style: .footnote, muted: true))
-        addSection("What the Fonso is told")
-        stack.addArrangedSubview(label(tool.description.isEmpty ? "Not reported" : tool.description, style: .body))
+        addSection(String(localized: .Chat.toolTold))
+        stack.addArrangedSubview(label(tool.description.isEmpty ? String(localized: .Chat.notReported) : tool.description, style: .body))
 
         let parameters = tool.parameters
         guard !parameters.isEmpty else { return }
-        addSection("Parameters")
+        addSection(String(localized: .Chat.toolParameters))
         let card = UIStackView()
         card.axis = .vertical
         card.spacing = 6
@@ -193,7 +196,7 @@ private extension ToolCallContextTab {
         card.isLayoutMarginsRelativeArrangement = true
         card.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12)
         for parameter in parameters {
-            let words = [parameter.name, parameter.type, parameter.required ? "Required" : nil]
+            let words = [parameter.name, parameter.type, parameter.required ? String(localized: .Chat.toolRequired) : nil]
                 .compactMap { $0 }.joined(separator: " · ")
             let term = label(words, style: .subheadline, code: true)
             card.addArrangedSubview(term)

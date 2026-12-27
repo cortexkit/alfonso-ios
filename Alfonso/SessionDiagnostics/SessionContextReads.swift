@@ -40,6 +40,8 @@ final class SessionContextReads {
     }
 
     private(set) var breakdown: Breakdown = .loading
+    /// Magic Context's own reason for a ``breakdown`` that isn't there. It only says why; the reads go by the refusal's code.
+    private(set) var reason: RefusalReason?
     /// Magic Context's decision for each history view it explained.
     private(set) var reasons: [UInt64: CacheWhyDecision] = [:]
     /// Whether a lasting refusal stopped further reason reads.
@@ -173,6 +175,7 @@ final class SessionContextReads {
             version = reply.version
             guard let row = reply.row else { return }
             breakdown = row.isManaged ? .managed(row) : .unmanaged
+            reason = nil
         } catch {
             if Task.isCancelled || error.isCancellation { return }
             hasRead = true
@@ -186,6 +189,7 @@ final class SessionContextReads {
             } else {
                 breakdown = .failed
             }
+            if case .managed = breakdown { reason = nil } else { reason = RefusalReason(error, from: MagicContextReads.moduleID) }
         }
     }
 

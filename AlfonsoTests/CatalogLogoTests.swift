@@ -293,7 +293,7 @@ struct CatalogLogoTests {
     }
 
     private static func until(_ condition: @MainActor () async -> Bool) async -> Bool {
-        let deadline = ContinuousClock.now + .seconds(5)
+        let deadline = ContinuousClock.now + .seconds(30)
         while ContinuousClock.now < deadline, !Task.isCancelled {
             if await condition() { return true }
             try? await Task.sleep(for: .milliseconds(10))

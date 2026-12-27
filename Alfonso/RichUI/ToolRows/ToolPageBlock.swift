@@ -13,7 +13,8 @@ struct ToolPageBlock: Equatable, Sendable {
         case showAll(path: String, expanded: Bool)
         case source(ToolPageSource)
         case diff(ToolDiff)
-        case copy(String, what: String)
+        /// The words a button copies, and what VoiceOver calls the button.
+        case copy(String, label: String)
         case card
         case open(id: String, label: String)
         case picture(ToolResultFile)
@@ -88,7 +89,7 @@ struct ToolPageBlock: Equatable, Sendable {
                 if let bytes = file.bytes { facts.append(AgentTranscriptDecoder.byteLabel(bytes)) }
                 plan.line(facts.joined(separator: " · "), style: .subheadline, color: RichPalette.inkSoft)
             } else {
-                plan.line("No picture is available for this call.", style: .subheadline, color: RichPalette.inkSoft)
+                plan.line(String(localized: .RichUI.cardNoPicture), style: .subheadline, color: RichPalette.inkSoft)
             }
         case .fileLines, .sparseLines:
             if let props { plan.file(props, sparse: kind == .sparseLines) }
@@ -271,16 +272,16 @@ final class ToolPageBlockView: ToolMeasuredView {
                 button.setTitle(label, for: .normal)
                 button.addAction(UIAction { _ in open() }, for: .primaryActionTriggered)
                 view = button
-            case let .copy(words, what):
+            case let .copy(words, label):
                 let button = UIButton(type: .system)
                 button.setImage(UIImage(systemName: "doc.on.doc"), for: .normal)
                 button.setPreferredSymbolConfiguration(.init(pointSize: 14), forImageIn: .normal)
                 button.tintColor = AgentPagePalette.UIColors.inkSoft
-                button.accessibilityLabel = "Copy \(what.lowercased())"
+                button.accessibilityLabel = label
                 button.addAction(UIAction { [weak button] _ in
                     context.copyText(words)
                     button?.setImage(UIImage(systemName: "checkmark"), for: .normal)
-                    button?.accessibilityLabel = "Copied"
+                    button?.accessibilityLabel = String(localized: .RichUI.copiedSaid)
                 }, for: .primaryActionTriggered)
                 view = button
             case .text(let spec):
@@ -303,7 +304,7 @@ final class ToolPageBlockView: ToolMeasuredView {
             case let .showAll(path, expanded):
                 let button = UIButton(type: .system)
                 button.contentHorizontalAlignment = .leading
-                button.setTitle(expanded ? "Show less" : "Show all", for: .normal)
+                button.setTitle(expanded ? String(localized: .RichUI.showLess) : String(localized: .RichUI.showAll), for: .normal)
                 button.addAction(UIAction { _ in context.setExpanded(path, !expanded) }, for: .primaryActionTriggered)
                 view = button
             case let .disclosure(id, label):
@@ -354,7 +355,7 @@ final class ToolPagePictureView: UIView {
         addSubview(spinner)
         isAccessibilityElement = true
         accessibilityTraits = .image
-        accessibilityLabel = "Picture"
+        accessibilityLabel = String(localized: .RichUI.picture)
         addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped)))
     }
 
@@ -394,7 +395,7 @@ final class ToolPagePictureView: UIView {
                 preview.contentMode = .center
                 preview.tintColor = .secondaryLabel
                 preview.image = UIImage(systemName: "photo.badge.exclamationmark")
-                accessibilityLabel = "Picture unavailable"
+                accessibilityLabel = String(localized: .RichUI.pictureUnavailable)
                 return
             }
             self.thumbnail = thumbnail

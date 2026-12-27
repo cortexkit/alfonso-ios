@@ -80,7 +80,7 @@ final class SecretsOnOneComputer {
     /// The change waiting for the vault's answer, which may wait for the person.
     private(set) var sending: Target?
     /// What became of the last change, when it needs words.
-    private(set) var notice: String?
+    private(set) var notice: TroubleNote?
     /// Changes whose answer was lost. The list decides whether each was made,
     /// so it's read before the same request goes out again: while the vault's
     /// question may still be open, a second one would ask the person twice.
@@ -273,7 +273,7 @@ final class SecretsOnOneComputer {
             guard entries.first(where: { $0.name == target.name })?.sharing.isKeptOnOneComputer == change.only else { continue }
             unanswered[target] = nil
             settle(change, on: key)
-            if notice == SignInsWords.unconfirmedChange { notice = nil }
+            if notice?.text == SignInsWords.unconfirmedChange { notice = nil }
         }
     }
 
@@ -401,7 +401,7 @@ final class SecretsOnOneComputer {
         // The card shows the page's own row; the request needs that computer's.
         await read(place.key)
         guard let row = keepableRow(on: place.key, for: entry), answers(place.key) else {
-            notice = SignInsWords.changedMeanwhile
+            notice = TroubleNote(SignInsWords.changedMeanwhile)
             return
         }
         await change(row, on: place.key, only: true)
@@ -423,7 +423,7 @@ final class SecretsOnOneComputer {
         defer { sending = nil }
         if unanswered[target] != nil {
             guard await readList(key) else {
-                notice = SignInsWords.unconfirmedChange
+                notice = TroubleNote(SignInsWords.unconfirmedChange)
                 return
             }
             if unanswered[target] == nil { return }
@@ -431,7 +431,7 @@ final class SecretsOnOneComputer {
         guard reach[key] == .offers, model(key)?.canChange == true,
               let row = entries(on: key).first(where: { $0.name == entry.name }), row.keptCopy == entry.keptCopy,
               let change = row.changeComputers, change.only == only, !isOldCopy(row, on: key) else {
-            notice = SignInsWords.changedMeanwhile
+            notice = TroubleNote(SignInsWords.changedMeanwhile)
             return
         }
         let result = await SignInsClient(client: computer.client).send(change)
@@ -443,20 +443,21 @@ final class SecretsOnOneComputer {
             confirmed[key] = (entry.name, only)
         case let .refused(refusal):
             Haptics.play(.error)
-            notice = SignInsWords.oneComputerRefusal(refusal, name: entry.name, computer: place(key).name)
+            notice = refusal.note(SignInsWords.oneComputerRefusal(refusal, name: entry.name, computer: place(key).name),
+                                  isChange: true, on: place(key).name)
         case .stale:
-            notice = SignInsWords.changedMeanwhile
+            notice = TroubleNote(SignInsWords.changedMeanwhile)
         case let .notSent(problem):
             Haptics.play(.error)
-            notice = SignInsWords.problem(problem) + "."
+            notice = TroubleNote(SignInsWords.problem(problem))
         case .failed:
             Haptics.play(.error)
             unanswered[target] = change
-            notice = SignInsWords.unconfirmedChange
+            notice = TroubleNote(SignInsWords.unconfirmedChange)
         }
         async let came = readList(key)
         if let homeKey, key != homeKey { _ = await readList(homeKey) }
-        if await !came, result == .done { notice = SignInsWords.savedChange }
+        if await !came, result == .done { notice = TroubleNote(SignInsWords.savedChange) }
     }
 
     private func settle(_ change: SecretSharingChange, on key: String) {
@@ -554,7 +555,7 @@ extension SecretsOnOneComputer {
         let work: [String: Work]
         let keptNames: [String: Set<String>]
         let programs: [ProgramCard]
-        let notices: [String]
+        let notices: [TroubleNote]
         let sending: Target?
     }
 
@@ -573,7 +574,7 @@ extension SecretsOnOneComputer {
     }
 
     /// What became of the last changes here and on the other computers' cards.
-    var notices: [String] {
+    var notices: [TroubleNote] {
         guard home != nil else { return [] }
         return others.sorted { $0.key < $1.key }.compactMap(\.value.notice) + [notice].compactMap { $0 }
     }

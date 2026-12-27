@@ -1,0 +1,78 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "mention_member": {
+      "comment": "Below a name in the list of names to mention with @ while writing in a room, a chat with several members.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Member of this room"
+          }
+        }
+      }
+    },
+    "mention_outsider": {
+      "comment": "Below the name of a Fonso in the list of names to mention with @, under the heading “Not in this room”: the message (post) will not reach it, so it doesn’t begin to work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not woken by this post"
+          }
+        }
+      }
+    },
+    "mention_outsiders_title": {
+      "comment": "Heading in the list of names to mention with @ while writing in a room, a chat with several members. Below it stand Fonsos that aren’t members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in this room"
+          }
+        }
+      }
+    },
+    "writing_everybody": {
+      "comment": "Below “all” in the list of names to mention with @ while writing in a room, a chat with several members: a mention of “all” reaches all of them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyone in this room"
+          }
+        }
+      }
+    },
+    "writing_mention": {
+      "comment": "VoiceOver label of a row in the list of names to mention with @. A command. name: a Fonso or a person, such as Cedar. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mention %(name)@"
+          }
+        }
+      }
+    },
+    "writing_mention_everybody": {
+      "comment": "VoiceOver label of the row “all” in the list of names to mention with @ in a room, a chat with several members. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mention everyone in this room"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

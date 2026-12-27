@@ -20,22 +20,15 @@ enum ElicitationLocalState: Equatable, Sendable {
 /// A failure to show on one card, scoped to the card it belongs to so it never
 /// paints onto another consent request.
 struct ElicitationFailure: Equatable {
-    static let notAnsweredLine = "The request wasn't answered. Try again."
-    static let presenceRequiredLine = "Nothing was approved. \(VerificationWords.incomplete)"
-    /// The card asked for no "Verify it's you", and by the time of the answer the computer wanted one.
-    static let nowNeedsConfirmationLine = "Nothing was approved. This request now needs your confirmation."
+    static let notAnsweredLine = String(localized: .Elicitations.lineNotAnswered)
 
     /// The card's key (`ElicitationRecord.id`).
     let cardKey: String
     let text: String
-    var requiresProductionPhone = false
-    var pickSection: String? = nil
-    var picksChanged = false
 }
 
-/// The consent-card engine: pending records, the choice armed by the first tap
-/// of a two-tap confirmation, and the answer path. One instance is shared by
-/// every card surface, so an answer takes it out of every list and count.
+/// Keeps the fleet's consent lists and records, and answers cards with their own pages.
+/// Ordinary approvals are answered by the shared rules through ApprovalDesk.
 /// The Projects tab's poll and the home screen's poll call `refresh()`; this
 /// store does not start its own polling loop.
 @MainActor
@@ -54,30 +47,9 @@ final class ElicitationStore {
     /// so a card opened after its record settled shows how it ended. Keyed by
     /// `ElicitationRecord.id`, as are every set and map below.
     private(set) var records: [String: ElicitationRecord] = [:]
-    /// The armed choice awaiting its confirming tap, if any.
-    private(set) var armed: ArmedChoice?
     /// The record whose answer is on the wire, if any. One at a time, as asks.
     private(set) var submittingID: String?
-    private(set) var checkingPresenceID: String?
     private(set) var signingGrantID: String?
-    /// The computers, as indexes into `clients`, that take this phone's tap
-    /// key (`readTapKeyOffer`).
-    private(set) var tapKeyOffers = Set<Int>()
-    /// By card key, the signature of a yes to an ordinary card that may or may
-    /// not have arrived. The computer accepts the same signature again, but
-    /// refuses a second one for the same yes. So the next press of that yes
-    /// sends this one once more, and the person isn't asked twice.
-    @ObservationIgnored private var choiceApprovals: [String: ChoiceApproval] = [:]
-    /// By card key, the cards for which the computer has turned stricter while
-    /// they were open: a tap was enough to approve the ticked permissions, and
-    /// isn't any more. The card itself doesn't change with that.
-    private var cardsPastATap = Set<String>()
-    /// Whether this phone can ask the person to verify it's them at all.
-    @ObservationIgnored var hasPasscode: () -> Bool = DeviceOwnerCheck.passcodeIsSet
-    private let consentAuthenticator: any OperatorAuthenticating
-    private let supportsSandboxEscapeAlways: Bool
-    private(set) var unlockingSandboxEscapeID: String?
-    @ObservationIgnored private var sandboxReview: ElicitationDispatchCheck?
     /// Continuations waiting for the answer in flight (`submittingID`) to finish, resumed by `releaseAnswerSlot`.
     @ObservationIgnored private var answerSlotWaiters: [CheckedContinuation<Void, Never>] = []
     private(set) var failure: ElicitationFailure?
@@ -87,7 +59,6 @@ final class ElicitationStore {
     /// Their computer withdrew them before it opened the newer card, so a copy
     /// that still says pending is old, however late it arrives.
     @ObservationIgnored private var replacedIDs = Set<String>()
-    @ObservationIgnored private var sealedTextEntries: [String: WeakSealedTextEntry] = [:]
     @ObservationIgnored private var dispatchChecks: [String: ElicitationDispatchCheck] = [:]
     @ObservationIgnored private var answeringGrantIDs = Set<String>()
     @ObservationIgnored private var recoveryReplayFences: [String: (record: ElicitationRecord, fence: RecoveryPasskeyReplayFence)] = [:]
@@ -96,17 +67,6 @@ final class ElicitationStore {
     #if DEBUG
     @ObservationIgnored var onVaultAccessApprovalForTesting: (() -> Void)?
     #endif
-
-    struct ArmedChoice: Equatable {
-        struct SandboxAlways: Equatable {
-            let includeWorktrees: Bool?
-            let armedAt: Date
-        }
-
-        let cardKey: String
-        let choiceID: String
-        var sandboxAlways: SandboxAlways? = nil
-    }
 
     /// Answers whose reply is still on its way back. The provider records the
     /// settle and announces it — by push and by the next list read — while the
@@ -183,23 +143,6 @@ final class ElicitationStore {
     var budgetNames: BudgetNames?
     @ObservationIgnored var budgetVault: (() -> SecretsHomeModel?)?
 
-    func readSpendingNames(_ scope: SpendingCardScope) async {
-        guard let budgetNames else { return }
-        if scope.limit == "project", let id = scope.projectID, budgetNames.projects[id] == nil {
-            await budgetNames.readProjects(from: clients)
-        }
-        if scope.limit == "sign_in", scope.credentialID != nil, let home = budgetVault?() {
-            await budgetNames.readSignIns(home: home)
-        }
-    }
-
-    /// A media card names its project; the same project read as a project
-    /// limit card's fills in a name Budgets doesn't know yet.
-    func readSpendingNames(_ media: SpendingMediaCard) async {
-        guard let budgetNames, let id = media.projectID, budgetNames.projects[id] == nil else { return }
-        await budgetNames.readProjects(from: clients)
-    }
-
     let recoveryPasskeyAttempts = RecoveryPasskeyPhoneAttempts()
     /// For each card id a tapped notification named, the index into `clients`
     /// of the computer that sent the notification (`notePushOrigin`).
@@ -248,10 +191,6 @@ final class ElicitationStore {
     /// Whether the journal of lost approvals has been read since this store
     /// was made (`resolveJournaledSecretApprovals`).
     @ObservationIgnored private var resolvedJournal = false
-    /// The temporary preview this device has open, in memory only. See
-    /// `openTransientPreview(_:)`.
-    let transientPreview: TransientPreviewSession
-
     /// The app's vault session: this phone's keychain and Secure Enclave, its
     /// own pairing fingerprint, and the journal of approvals whose answer was
     /// lost.
@@ -262,8 +201,8 @@ final class ElicitationStore {
             journal: .device)
     }
 
-    convenience init(client: any ManagementClient) {
-        self.init(clients: [client])
+    convenience init(client: any ManagementClient, now: @escaping @Sendable () -> Date = { Date() }) {
+        self.init(clients: [client], now: now)
     }
 
     /// `clients` holds every paired computer's client, and at least one.
@@ -278,16 +217,10 @@ final class ElicitationStore {
          makeSecretSession: @escaping @MainActor (any ManagementClient) -> SecretVaultSession
              = ElicitationStore.deviceSecretSession,
          configConsent: ConfigConsentKeyRegistry = .shared,
-         consentAuthenticator: any OperatorAuthenticating = DeviceOwnerOperatorAuthenticator(),
-         supportsSandboxEscapeAlways: Bool = CingulateClientFeatures.declared.contains(SandboxEscapeCard.alwaysProgramsFeature),
-         machineIDs: @escaping @MainActor () -> [String: String] = { ComputerMachineIDs.load() },
-         notifications: NotificationCenter = .default) {
+         machineIDs: @escaping @MainActor () -> [String: String] = { ComputerMachineIDs.load() }) {
         precondition(!clients.isEmpty, "the card store needs a computer to read")
-        transientPreview = TransientPreviewSession(notifications: notifications)
         self.configConsent = configConsent
         self.machineIDs = machineIDs
-        self.consentAuthenticator = consentAuthenticator
-        self.supportsSandboxEscapeAlways = supportsSandboxEscapeAlways
         noticeReads = NoticeReadPacer(gap: noticeReadGap)
         self.clients = clients
         self.now = now
@@ -295,6 +228,66 @@ final class ElicitationStore {
         servedClocks = clients.map { _ in ServedClock(steadyNow: dispatchNow) }
         self.makeSecretSession = makeSecretSession
         listReads = ComputerReadBatch(count: clients.count, now: now, sleep: readSleep)
+    }
+
+    // MARK: The open request
+
+    @ObservationIgnored private var openedDesk: ApprovalDesk?
+    /// The names of the computers where no pairing gives them, as in a fixture.
+    @ObservationIgnored var fixtureComputerNames: [String] = []
+    @ObservationIgnored var creatures: AgentCreatureDirectory?
+
+    /// The page of a request that no vault has to allow first. Its rules are shared with the other apps (`ApprovalDriver`), and this store only
+    /// tells it what the lists bring.
+    var desk: ApprovalDesk {
+        if let openedDesk { return openedDesk }
+        let computers = clients.indices.map { ApprovalDesk.Computer(id: deskComputer($0), client: clients[$0], clock: servedClocks[$0]) }
+        let desk = ApprovalDesk(computers: computers, registry: configConsent, names: { [weak self] in self?.deskNames() ?? .init() }, date: now,
+                                fingerprint: { await SecretVaultSession.thisPhoneFingerprint() })
+        desk.onSettled = { [weak self] in self?.settledOnPage($0) }
+        desk.onUnnamed = { [weak self] in self?.readNames(of: $0) }
+        openedDesk = desk
+        return desk
+    }
+
+    /// The key of the computer, or its place for one without a key.
+    private func deskComputer(_ index: Int) -> String { clients[index].computerID ?? "computer-\(index)" }
+
+    func deskRequest(for record: ElicitationRecord) -> ApprovalDesk.Request { .init(computer: deskComputer(record.computer), id: record.elicitationID) }
+
+    private func deskNames() -> ApprovalDesk.Names {
+        let shown = displayComputerNames(fixtureNames: fixtureComputerNames), machines = machineIDs()
+        var names = ApprovalDesk.Names(fonsos: (creatures ?? .shared).namesByAgentID)
+        for index in clients.indices {
+            let id = deskComputer(index)
+            if shown.indices.contains(index), !shown[index].isEmpty { names.computers[id] = shown[index] }
+            names.machineIDs[id] = machines[id]
+        }
+        names.projects = budgetNames?.projects.mapValues(\.name) ?? [:]
+        names.workspaces = budgetNames?.workspaces ?? [:]
+        names.saved = budgetNames?.signIns.compactMapValues(\.label) ?? [:]
+        return names
+    }
+
+    /// A spending card names a project or a saved key that Budgets may not know yet.
+    private func readNames(of unnamed: ApprovalDesk.Unnamed) {
+        guard let budgetNames else { return }
+        if let project = unnamed.project, budgetNames.projects[project] == nil {
+            Task { [clients] in await budgetNames.readProjects(from: clients) }
+        }
+        if let saved = unnamed.saved, budgetNames.signIns[saved] == nil, let home = budgetVault?() {
+            Task { await budgetNames.readSignIns(home: home) }
+        }
+    }
+
+    /// The open request is over, so it leaves the list and the bell before their next reading.
+    private func settledOnPage(_ request: ApprovalDesk.Request) {
+        guard let computer = clients.indices.first(where: { deskComputer($0) == request.computer }) else { return }
+        let key = ElicitationRecord.key(request.id, computer: computer)
+        guard pending.contains(where: { $0.id == key }) else { return }
+        closeWithdrawnCard(key, since: nextReadSequence())
+        pending.removeAll { $0.id == key }
+        Task { [weak self] in await self?.onSettled?() }
     }
 
     // MARK: The computer's time
@@ -330,6 +323,8 @@ final class ElicitationStore {
         var failed = false
         var notGranted = false
         var consentRevision: String?
+        /// When the reading of the whole list started.
+        var asked = ContinuousClock.now
     }
 
     /// Every completed traversal publishes immediately; a pending computer
@@ -379,6 +374,9 @@ final class ElicitationStore {
                 if let page = read.page {
                     self.computerPages[computer] = page
                     self.consentRevisions[computer] = read.consentRevision
+                    self.openedDesk?.listed(page.served, asked: read.asked, on: computer)
+                } else {
+                    self.openedDesk?.answered(computer)
                 }
                 self.mergePages(loaded: !read.notGranted, completedComputers: read.page == nil ? [] : [computer], began: read.began)
                 // The computer answered, so a watch that closed for want of
@@ -386,9 +384,7 @@ final class ElicitationStore {
                 self.watches.computerAnswered(computer)
             case .failure:
                 self.consecutivePollFailures[computer] = min(3, (self.consecutivePollFailures[computer] ?? 0) + 1)
-                // The computer can't be reached, so a preview opened on it
-                // is dropped and opened again once it can.
-                self.transientPreview.drop(computer: computer)
+                self.openedDesk?.didNotAnswer(computer)
             }
         })
     }
@@ -431,6 +427,7 @@ final class ElicitationStore {
             }
             if let card = (try? JSONSerialization.jsonObject(with: body) as? [String: Any])?["card"] {
                 clock.set(from: [card], at: arrived)
+                if let card = ServedCard(card, asked: .now) { self?.openedDesk?.came(card, on: index) }
             }
             self?.noticeReads.noticed(index) { [weak self] in
                 self?.startReads(fresh: true, computers: [index])
@@ -473,6 +470,7 @@ final class ElicitationStore {
             let poll = try await collectConsents(from: client, clock: clock, consentRevision: consentRevision, begin: begin)
             read.began = poll.began
             read.page = poll.page?.servedBy(computer: computer)
+            read.asked = poll.asked
             read.consentRevision = poll.revision
         } catch {
             read.failed = true
@@ -488,18 +486,18 @@ final class ElicitationStore {
     private nonisolated static func collectConsents(
         from client: any ManagementClient, clock: ServedClock, consentRevision: String?,
         begin: @MainActor @Sendable () -> UInt64
-    ) async throws -> (page: ElicitationListPage?, revision: String, began: UInt64) {
+    ) async throws -> (page: ElicitationListPage?, revision: String, began: UInt64, asked: ContinuousClock.Instant) {
         // Bound restarts so continuous card changes do not monopolize a poll.
         for _ in 0..<3 {
             // A restart reads a new snapshot, possibly after the person opened
             // a card during the preceding traversal or the grant check.
-            let began = await begin()
+            let began = await begin(), asked = ContinuousClock.now
             let first = try await client.pendingConsents(ifRevision: consentRevision, clock: clock)
             if first.page == nil {
                 guard consentRevision != nil else {
                     throw ManagementCallError(message: "consent unchanged without a completed list")
                 }
-                return (nil, first.revision, began)
+                return (nil, first.revision, began, asked)
             }
             var page = first.page!
             var cursor = first.continuation
@@ -513,9 +511,10 @@ final class ElicitationStore {
                 }
                 page.records += nextPage.records
                 page.unreadable += nextPage.unreadable
+                page.served += nextPage.served
                 cursor = next.continuation
             }
-            if !changed { return (page, first.revision, began) }
+            if !changed { return (page, first.revision, began, asked) }
         }
         throw ManagementCallError(message: "consent list changed during every traversal")
     }
@@ -659,8 +658,8 @@ final class ElicitationStore {
         let reason: Reason
     }
 
-    static let awaitingUpdateLine = "This request couldn't be read. Waiting for an update."
-    private static let noLongerAvailableLine = "This request is no longer available."
+    static let awaitingUpdateLine = String(localized: .Elicitations.awaitingUpdate)
+    private static let noLongerAvailableLine = String(localized: .Elicitations.requestNoLongerThere)
 
     /// Whether one read's copy of a card, started at `began`, may be applied.
     ///
@@ -710,9 +709,7 @@ final class ElicitationStore {
     /// A detail read of a pending card, started at `began`, returned bytes
     /// that can't be read as a card or named another card. Unless a newer
     /// read was already applied, the card stays on show as last read, and
-    /// everything that could still send an answer to it is cancelled: the
-    /// armed choice, typed secret text, the write waiting to leave and any
-    /// device owner check. Its buttons stay off until a read that started
+    /// pending writes and reviews are cancelled. Its buttons stay off until a read that started
     /// later returns it readable. A read that merely fails, offline or timed
     /// out, never comes here.
     @discardableResult
@@ -799,7 +796,7 @@ final class ElicitationStore {
             pending.removeAll { $0.id == key }
             if records[key]?.isPending == true {
                 localOutcomes[key] = .gone
-                failure = ElicitationFailure(cardKey: key, text: "This request is unavailable.")
+                failure = ElicitationFailure(cardKey: key, text: String(localized: .Elicitations.requestUnavailable))
             }
             if let held = records[key] { return .found(held) }
             return .gone(computer: expected)
@@ -887,9 +884,6 @@ final class ElicitationStore {
         } catch where Self.isUnreadableReply(error) {
             holdUnreadableCard(key, began: began)
             throw error
-        } catch {
-            if (latestObservation[key]?.began ?? 0) <= began { transientPreview.drop(cardKey: key) }
-            throw error
         }
         guard var record = served else {
             guard acceptAbsence(key, began: began) else { throw CardReadError.superseded }
@@ -925,9 +919,9 @@ final class ElicitationStore {
         // A local key with no matching row must not match another computer's
         // literal wire id, even if that computer returned the same string.
         guard ElicitationRecord.split(key: id) == nil else { return nil }
+        func waits(_ record: ElicitationRecord) -> Int { record.isPending && !isLocallySettled(record.id) && !isSettledElsewhere(record.id) ? 1 : 0 }
         return records.values.filter { $0.elicitationID == id }.max { lhs, rhs in
-            (lhs.isPending ? 1 : 0, lhs.createdAtMs ?? 0, -lhs.computer)
-                < (rhs.isPending ? 1 : 0, rhs.createdAtMs ?? 0, -rhs.computer)
+            (waits(lhs), lhs.createdAtMs ?? 0, -lhs.computer) < (waits(rhs), rhs.createdAtMs ?? 0, -rhs.computer)
         }
     }
 
@@ -964,6 +958,21 @@ final class ElicitationStore {
         settlingIDs.contains(id) || awaitedAnswers[id] != nil || resolvingAnswers.contains(id)
     }
 
+    /// Keep the page that can finish an existing answer if a newer copy of the request has unreadable inputs.
+    func hasOpenSpecializedAnswer(_ record: ElicitationRecord) -> Bool {
+        let id = record.id
+        if record.isSecretUse, let model = secretUseModels[id] {
+            return [.approving, .answeringCard, .unconfirmed].contains(model.stage) || answerIsInFlight(id)
+        }
+        if record.kind == ElicitationWireKeys.kindFlowInstall, let model = flowSecretsModels[id] {
+            return [.approving, .answeringCard, .unconfirmed].contains(model.stage) || signingGrantID == id || answerIsInFlight(id)
+        }
+        if record.isConfigPlan, let model = configPlanModels[id], model.round == record.round {
+            return model.stage != .choosing || answerIsInFlight(id)
+        }
+        return false
+    }
+
     private func restoreFreshPending(_ id: String) {
         // A merge can hide the row during a send even if its own computer
         // never re-listed it. Restore the current round unless withdrawn.
@@ -983,72 +992,8 @@ final class ElicitationStore {
 
     // MARK: Answering
 
-    func isArmed(choiceID: String, cardKey: String) -> Bool {
-        armed?.cardKey == cardKey && armed?.choiceID == choiceID
-    }
-
-    private func arm(choiceID: String, cardKey: String, sandboxAlways: ArmedChoice.SandboxAlways? = nil) {
-        armed = ArmedChoice(cardKey: cardKey, choiceID: choiceID, sandboxAlways: sandboxAlways)
-        failure = nil
-    }
-
-    /// Asks for a second tap on a dangerous choice that would be signed without a check.
-    func arm(_ choice: ChoiceToSign, on record: ElicitationRecord) {
-        guard canAnswer(record), choice.option.isDanger else { return }
-        arm(choiceID: choice.option.id, cardKey: record.id)
-    }
-
-    /// Discards an armed choice: leaving the card, or changing one's mind.
-    func disarm() {
-        armed = nil
-    }
-
-    func bindSealedText(_ entry: SealedTextEntry, to record: ElicitationRecord) {
-        sealedTextEntries[record.id] = WeakSealedTextEntry(entry)
-        entry.onEdit = { [weak self] in
-            if self?.armed?.cardKey == record.id { self?.disarm() }
-        }
-        if records[record.id]?.hasSameTerms(as: record) == false || settledElsewhereIDs.contains(record.id) {
-            entry.wipe()
-        }
-    }
-
-    func releaseSealedText(_ entry: SealedTextEntry, for id: String) {
-        entry.wipe()
-        entry.onEdit = nil
-        if sealedTextEntries[id]?.value === entry { sealedTextEntries[id] = nil }
-    }
-
-    func offersUnreadableDecline(_ option: ElicitationRecord.Option, on record: ElicitationRecord) -> Bool {
-        guard option.effect.isDecline else { return false }
-        if record.isGrantCard { return false }
-        if record.isConfigPlan {
-            return Self.isConfigPlanDecline(option, on: record) && configPlanModel(for: record).offersDecline
-        }
-        if record.isSecretUse {
-            return option == record.soleOrdinaryOption(effect: .decline) && secretUseModel(for: record).offersDecline
-        }
-        if record.isFlowInstallSecrets {
-            return option == record.soleOrdinaryOption(effect: .decline) && flowSecretsModel(for: record).offersDecline
-        }
-        // A media spending card that can't be read exactly offers only its
-        // own decline, and only when no other choice shares its id.
-        if record.spendingMediaMarked {
-            return option.id == SpendingMediaCard.declineID && option == record.soleOrdinaryOption(effect: .decline)
-        }
-        return true
-    }
-
     private func invalidateCardInput(_ id: String) {
-        choiceApprovals[id] = nil
-        if armed?.cardKey == id { disarm() }
-        sealedTextEntries[id]?.value?.wipe()
         dispatchChecks[id]?.invalidate()
-        if unlockingSandboxEscapeID == id { sandboxReview?.invalidate() }
-        // The card changed, settled, was withdrawn or can't be read: its
-        // temporary preview, or an open still on its way, belongs to the
-        // card as it was.
-        transientPreview.drop(cardKey: id)
     }
 
     func dispatchCheck(for record: ElicitationRecord, additionalExpiry: Int64? = nil,
@@ -1078,210 +1023,16 @@ final class ElicitationStore {
     func canAnswer(_ record: ElicitationRecord) -> Bool {
         let current = records[record.id] ?? record
         guard current.hasSameTerms(as: record), awaitingFresh[record.id] == nil else { return false }
-        if previewExpired(current) { return false }
-        if current.sealedTextInput != nil, let expiry = current.expiresAtMs,
-           expiry <= Int64(clamping: nowMillis(for: record.computer)) { return false }
-        return current.isPending && current.atConsole == nil && submittingID == nil && !isLocallySettled(record.id)
+        return current.isPending && submittingID == nil && !isLocallySettled(record.id)
             && !settledElsewhereIDs.contains(record.id)
-    }
-
-    /// The one entry point for a tapped option.
-    ///
-    /// Declines and one-time choices on an open, complete preview need no
-    /// second tap. If the card requires authentication, the phone still
-    /// verifies the person's identity before sending an approval.
-    ///
-    /// A yes that gives a permission goes through `approveChoice`, which signs
-    /// it. What is ticked can give one, too, and only the computer knows. So a
-    /// yes with such ticks is sent here only if `picked`, the computer's
-    /// answer about them, says that they give none.
-    func tap(_ option: ElicitationRecord.Option, on record: ElicitationRecord,
-             sealedText: SealedTextEntry? = nil, picks: ElicitationPicksAnswer? = nil, picked: PickedGrants? = nil) async {
-        guard signingGrantID != record.id else { return }
-        guard ChoiceToSign.read(option, on: record, picks: picks, picked: picked) == .nothing else { return }
-        if record.isVaultAccess || record.isRecoveryPasskeyPhone || record.isGrantCard { return }
-        if record.isSandboxEscape {
-            // The generic confirmation path must never grant this card.
-            if option.id == SandboxEscapeCard.Choice.decline.rawValue {
-                await answerSandboxEscape(.decline, on: record)
-            }
-            return
-        }
-        if let sealedText { bindSealedText(sealedText, to: record) }
-        guard canAnswer(record) else { return }
-        guard checkingPresenceID == nil, option.effect.isDecline || record.acceptsPicks(picks) else { return }
-        guard record.options.contains(where: { $0 == option && $0.id.utf8.elementsEqual(option.id.utf8) }) else { return }
-        // A card with a temporary preview is approved only after this device
-        // opened its text. Its decline needs nothing, even when the open failed.
-        let needsPreview = record.transientPreview != nil && !option.effect.isDecline
-        let displayed = needsPreview ? transientPreview.openedToken(for: record) : nil
-        if needsPreview && displayed == nil { return }
-        // The card can still read as pending until the next poll. Neither decision
-        // is available once the deadline on the displayed request has passed.
-        if record.spendingMediaMarked, let expiry = record.expiresAtMs, expiry <= Int64(clamping: nowMillis(for: record.computer)) {
-            if armed?.cardKey == record.id { disarm() }
-            return
-        }
-        // Allow must carry the signed approval already sent to the secret
-        // vault. A generic option tap can only decline these cards.
-        if record.isSecretApproval {
-            guard option == record.soleOrdinaryOption(effect: .decline) else { return }
-            await declineSecretUse(record)
-            return
-        }
-        if record.inputsUnreadable, !option.effect.isDecline { return }
-        if record.inputsUnreadable {
-            if record.isConfigPlan {
-                guard Self.isConfigPlanDecline(option, on: record) else { return }
-                await declineConfigPlan(record)
-                return
-            }
-            if record.spendingMediaMarked, !offersUnreadableDecline(option, on: record) { return }
-        }
-        if record.sealedTextInput != nil, !option.effect.isDecline {
-            guard option.effect.isGrant, let input = record.sealedTextInput,
-                  let sealedText, input.accepts(sealedText.text),
-                  record.expiresAtMs.map({ $0 > Int64(clamping: nowMillis(for: record.computer)) }) ?? true else { return }
-        }
-        // A settings-change approval must carry this phone's signed
-        // statement, so it goes only through `answerConfigPlan`. The only
-        // option a tap may send is the card's own decline, by its id.
-        if record.isConfigPlan, !Self.isConfigPlanDecline(option, on: record) { return }
-        var presence: ElicitationDispatchCheck?
-        if option.effect.requiresConfirmation {
-            if record.requiresPresence(for: option) {
-                guard let check = await checkPresence(for: record) else { return }
-                presence = check
-            } else if !(option.once && record.transientPreview?.complete == true && displayed != nil),
-                      !isArmed(choiceID: option.id, cardKey: record.id) {
-                arm(choiceID: option.id, cardKey: record.id)
-                return
-            }
-        }
-        defer { if let presence { releaseDispatchCheck(presence, for: record.id) } }
-        if let displayed, displayed != transientPreview.openedToken(for: record) { return }
-        armed = nil
-        var inputs: [SealedTextAnswer]?
-        if record.sealedTextInput != nil, option.effect.isGrant {
-            guard let sealedText else { return }
-            do { inputs = [try sealedText.seal(for: record)] }
-            catch {
-                failure = ElicitationFailure(cardKey: record.id, text: ElicitationFailure.notAnsweredLine)
-                return
-            }
-        }
-        sealedText?.wipe()
-        await send(choiceID: option.id, record: record, inputs: inputs, feedback: true,
-                   review: presence, presenceVerified: presence != nil, picks: picks, choice: picked.map(ChoiceAnswer.nothingToSign))
-    }
-
-    private func checkPresence(for record: ElicitationRecord) async -> ElicitationDispatchCheck? {
-        guard !Task.isCancelled else { return nil }
-        // A live check for this exact card can be invalidated while the system
-        // prompt is open or while the answer request waits to be sent.
-        let check = dispatchCheck(for: record)
-        checkingPresenceID = record.id
-        defer { checkingPresenceID = nil }
-        do {
-            try await consentAuthenticator.authenticate(action: .approveConsent)
-            try Task.checkCancellation()
-            if check.allowsWrite(), canAnswer(record) { return check }
-        } catch {
-            // A failed or cancelled prompt never sends an answer.
-        }
-        releaseDispatchCheck(check, for: record.id)
-        return nil
-    }
-
-    func sandboxEscapeChoices(_ record: ElicitationRecord, nowMs: Int64) -> [SandboxEscapeCard.Choice] {
-        SandboxEscapeCard.choices(record, nowMs: nowMs).filter { $0 != .alwaysPrograms || supportsSandboxEscapeAlways }
-    }
-
-    func armSandboxEscapeAlways(on record: ElicitationRecord, includeWorktrees: Bool?) {
-        guard unlockingSandboxEscapeID == nil, canAnswer(record),
-              (record.sandboxEscape?.alwaysPrograms?.worktrees != nil) == (includeWorktrees != nil),
-              sandboxEscapeChoices(record, nowMs: Int64(clamping: nowMillis(for: record.computer))).contains(.alwaysPrograms) else { return }
-        arm(choiceID: SandboxEscapeCard.Choice.alwaysPrograms.rawValue, cardKey: record.id,
-            sandboxAlways: .init(includeWorktrees: includeWorktrees, armedAt: now()))
-    }
-
-    /// Asks for a second tap on "Run once" where a tap is enough.
-    func armSandboxEscapeRunOnce(on record: ElicitationRecord) {
-        guard record.isTapEnough, unlockingSandboxEscapeID == nil, canAnswer(record),
-              sandboxEscapeChoices(record, nowMs: Int64(clamping: nowMillis(for: record.computer))).contains(.runOnce) else { return }
-        arm(choiceID: SandboxEscapeCard.Choice.runOnce.rawValue, cardKey: record.id)
-    }
-
-    func isSandboxEscapeAlwaysArmed(on record: ElicitationRecord, includeWorktrees: Bool?) -> Bool {
-        guard isArmed(choiceID: SandboxEscapeCard.Choice.alwaysPrograms.rawValue, cardKey: record.id),
-              (record.sandboxEscape?.alwaysPrograms?.worktrees != nil) == (includeWorktrees != nil),
-              let sandboxAlways = armed?.sandboxAlways else { return false }
-        return sandboxAlways.includeWorktrees == includeWorktrees
-    }
-
-    func canConfirmSandboxEscapeAlways(on record: ElicitationRecord, includeWorktrees: Bool?) -> Bool {
-        guard isSandboxEscapeAlwaysArmed(on: record, includeWorktrees: includeWorktrees),
-              let armedAt = armed?.sandboxAlways?.armedAt else { return false }
-        return now().timeIntervalSince(armedAt) >= 0.5
-    }
-
-    func answerSandboxEscape(
-        _ choice: SandboxEscapeCard.Choice, on record: ElicitationRecord, includeWorktrees: Bool? = nil,
-        confirmOwner: (String) async -> Bool = CommandOwnerCheck.confirm(reason:)
-    ) async {
-        func canSend() -> Bool {
-            !Task.isCancelled && canAnswer(record)
-                && sandboxEscapeChoices(record, nowMs: Int64(clamping: nowMillis(for: record.computer))).contains(choice)
-        }
-        guard unlockingSandboxEscapeID != record.id, canSend() else { return }
-        if choice == .alwaysPrograms {
-            // A second presentation may show a different scope, and an accidental
-            // double tap must not advance to the owner check.
-            guard canConfirmSandboxEscapeAlways(on: record, includeWorktrees: includeWorktrees) else { return }
-        }
-        if choice == .runOnce, record.isTapEnough {
-            guard isArmed(choiceID: choice.rawValue, cardKey: record.id) else { return }
-        }
-        if armed?.cardKey == record.id { disarm() }
-        if choice.requiresOwnerCheck, !record.isTapEnough {
-            guard unlockingSandboxEscapeID == nil else { return }
-            let review = ElicitationDispatchCheck(expiresAtMs: record.expiresAtMs, nowMs: nowMillis(for: record.computer))
-            unlockingSandboxEscapeID = record.id
-            sandboxReview = review
-            defer {
-                sandboxReview = nil
-                unlockingSandboxEscapeID = nil
-            }
-            failure = nil
-            guard await confirmOwner(choice.ownerCheckReason(includeWorktrees: includeWorktrees)), !Task.isCancelled else { return }
-            let fresh = await readCardAfterReview(record.elicitationID, computer: record.computer)
-            guard !Task.isCancelled else { return }
-            guard fresh?.hasSameTerms(as: record) == true, review.allowsWrite(), canSend() else {
-                let shown = records[record.id] ?? record
-                if shown.isPending, localState(id: record.id) == .none,
-                   !SandboxEscapeCard.isExpired(shown, nowMs: Int64(clamping: nowMillis(for: shown.computer))) {
-                    failure = ElicitationFailure(cardKey: record.id, text: "Nothing was sent. The card changed while you unlocked.")
-                }
-                return
-            }
-            // The check was passed whatever the card asked for. `send` says so to
-            // the computer if the card needs it now.
-            await send(choiceID: choice.rawValue, record: record, feedback: true, review: review, presenceVerified: true,
-                       includeWorktrees: choice == .alwaysPrograms ? includeWorktrees : nil)
-        } else {
-            await send(choiceID: choice.rawValue, record: record, feedback: true,
-                       includeWorktrees: choice == .alwaysPrograms ? includeWorktrees : nil)
-        }
     }
 
     /// Reads a card fresh after a pause in which the person reviewed it (an
     /// owner check, Face ID or signing), before an answer to it is sent.
     ///
-    /// A current copy is stored and returned: changed terms replace
-    /// the shown ones and cancel anything armed or waiting to send against
-    /// them, so the caller compares the returned copy with the one reviewed.
-    /// A card the computer says it no longer has is closed here, with its
-    /// armed choice and pending writes cancelled, and nil is returned. A read
+    /// A current copy is stored and returned. The caller compares the returned
+    /// copy with the one reviewed. A card the computer says it no longer has
+    /// is closed here, with pending writes cancelled, and nil is returned. A read
     /// that fails or times out also returns nil but closes nothing: it isn't
     /// proof the card was withdrawn, and the held copy isn't proof it still
     /// exists.
@@ -1314,11 +1065,9 @@ final class ElicitationStore {
     /// before the write.
     private func send(choiceID: String, record: ElicitationRecord, envelope: Data? = nil,
                       signature: Data? = nil, secretDispatch: SecretApprovalDispatchCheck? = nil,
-                      signed: ConfigConsentSignedAnswer? = nil, inputs: [SealedTextAnswer]? = nil,
+                      signed: ConfigConsentSignedAnswer? = nil,
                       feedback: Bool = false, review: ElicitationDispatchCheck? = nil,
-                      presenceVerified: Bool = false, includeWorktrees: Bool? = nil, picks: ElicitationPicksAnswer? = nil,
-                      grant: GrantAnswer? = nil,
-                      flowGrants: FlowInstallGrantsAnswer? = nil, choice: ChoiceAnswer? = nil) async {
+                      grant: GrantAnswer? = nil, flowGrants: FlowInstallGrantsAnswer? = nil) async {
         let current = records[record.id] ?? record
         if let grant {
             guard flowGrants == nil, grant.choiceID == choiceID, answeringGrantIDs.contains(record.id) else { return }
@@ -1350,40 +1099,14 @@ final class ElicitationStore {
         if current.inputsUnreadable,
            record.option(id: choiceID)?.effect.isDecline != true { return }
         let declining = record.option(id: choiceID)?.effect.isDecline == true
-        // Two options with one id, or a no with a permission behind it: nobody
-        // can say what this answer would mean.
-        if current.options.count(where: { $0.id == choiceID }) > 1 || (declining && current.option(id: choiceID)?.carriesPermission == true) { return }
-        // No answer path may leave out the signature of a permission.
-        var approval: ChoiceApproval?
-        if !declining, let option = current.option(id: choiceID) {
-            var picked: PickedGrants?
-            switch choice {
-            case let .signed(signed): (approval, picked) = (signed, signed.choice.picked)
-            case let .nothingToSign(read): picked = read
-            case nil: break
-            }
-            switch ChoiceToSign.read(option, on: current, picks: picks, picked: picked) {
-            case .nothing: guard approval == nil else { return }
-            case let .signs(wanted): guard let approval, signs(approval, wanted, on: current) else { return }
-            case .ticksNotRead, .unreadable: return
-            }
-        }
-        let needsPresence = current.requirePresence || current.option(id: choiceID)?.requirePresence == true
-        if !declining, !current.acceptsPicks(picks) || (needsPresence && !presenceVerified && approval == nil) { return }
-        // An approve of a card with a temporary preview carries the challenge
-        // from this device's open of the card as it is now. A decline never
-        // carries one.
-        var previewChallenge: String?
-        if current.transientPreview != nil, !declining {
-            guard let challenge = transientPreview.challenge(for: current) else { return }
-            previewChallenge = challenge
-        }
-        // Even a plain two-tap grant can wait for a connection while the
-        // computer withdraws it or changes the owner check. The single-tap
-        // decline also belongs to this copy of a media request, even when
-        // it's the only choice this build understands.
-        let checksDispatch = !declining || record.isVaultAccess || record.isSandboxEscape || record.spendingMediaMarked
-            || record.isGrantCard || record.transientPreview != nil
+        // An ambiguous choice or one with an ordinary permission cannot be
+        // answered by the specialized pages. The shared page owns approvals
+        // that need selected rows, a separate owner check or a preview challenge.
+        guard current.options.count(where: { $0.id == choiceID }) <= 1,
+              current.option(id: choiceID)?.carriesPermission != true else { return }
+        if !declining, current.asksForPicks || current.requirePresence
+            || current.option(id: choiceID)?.requirePresence == true || current.transientPreview != nil { return }
+        let checksDispatch = !declining || record.isVaultAccess || record.isGrantCard
         let check: ElicitationDispatchCheck?
         if let review {
             if dispatchChecks[record.id] !== review { dispatchChecks[record.id]?.invalidate() }
@@ -1392,7 +1115,6 @@ final class ElicitationStore {
         } else {
             check = checksDispatch ? dispatchCheck(for: current) : nil
         }
-        if previewChallenge != nil, let check { transientPreview.bindApproval(check) }
         defer {
             check?.invalidate()
             if let check, dispatchChecks[record.id] === check { dispatchChecks[record.id] = nil }
@@ -1408,47 +1130,30 @@ final class ElicitationStore {
             restoreFreshPending(id)
         }
 
-        if record.isSandboxEscape || record.isGrantCard || flowGrants != nil || approval != nil {
+        if record.isGrantCard || flowGrants != nil {
             // Leaving the card can still veto the write. Once it has been sent,
             // the app keeps waiting for the reply or reads back what happened.
             await withTaskCancellationHandler {
                 await Task {
-                    await sendBound(choiceID: choiceID, record: record, inputs: inputs, feedback: feedback, check: check,
-                                    presenceVerified: record.isSandboxEscape && presenceVerified && needsPresence && !declining,
-                                    includeWorktrees: includeWorktrees, picks: declining ? nil : picks, grant: grant,
-                                    flowGrants: flowGrants, previewChallenge: previewChallenge, approval: approval)
+                    await sendBound(choiceID: choiceID, record: record, feedback: feedback, check: check,
+                                    grant: grant, flowGrants: flowGrants)
                 }.value
             } onCancel: {
                 check?.invalidate()
             }
         } else {
             await sendBound(choiceID: choiceID, record: record, envelope: envelope, signature: signature,
-                            secretDispatch: secretDispatch, signed: signed,
-                            inputs: inputs, feedback: feedback, check: check,
-                            presenceVerified: presenceVerified && needsPresence && !declining,
-                            picks: declining ? nil : picks, previewChallenge: previewChallenge)
+                            secretDispatch: secretDispatch, signed: signed, feedback: feedback, check: check)
         }
     }
 
     private func sendBound(choiceID: String, record: ElicitationRecord, envelope: Data? = nil,
                            signature: Data? = nil, secretDispatch: SecretApprovalDispatchCheck? = nil,
-                           signed: ConfigConsentSignedAnswer? = nil, inputs: [SealedTextAnswer]? = nil,
-                           feedback: Bool, check: ElicitationDispatchCheck?, presenceVerified: Bool = false,
-                           includeWorktrees: Bool? = nil, picks: ElicitationPicksAnswer? = nil,
-                           grant: GrantAnswer? = nil,
-                           flowGrants: FlowInstallGrantsAnswer? = nil, previewChallenge: String? = nil,
-                           approval: ChoiceApproval? = nil) async {
-        let id = record.id
-        // The challenge stays out of the lost-answer record: a lost reply is
-        // settled from the transport's record or by reading the card, never
-        // by sending the answer again.
-        var attempted = AwaitedAnswer(effect: nil, choiceID: choiceID, record: record, includeWorktrees: includeWorktrees,
-                                      picks: picks, signedEnvelope: signature == nil ? nil : envelope)
-        // A decline may finish while the text is still arriving. Ignore any
-        // late preview and discard the challenge even if the answer reply is lost.
-        func spendPreview() {
-            if record.transientPreview != nil { transientPreview.drop(cardKey: id) }
-        }
+                           signed: ConfigConsentSignedAnswer? = nil, feedback: Bool,
+                           check: ElicitationDispatchCheck?, grant: GrantAnswer? = nil,
+                           flowGrants: FlowInstallGrantsAnswer? = nil) async {
+        var attempted = AwaitedAnswer(effect: nil, choiceID: choiceID, record: record,
+                                      signedEnvelope: signature == nil ? nil : envelope)
         let outcome: ElicitationAnswerOutcome
         let clock = servedClocks[record.computer]
         do {
@@ -1467,32 +1172,20 @@ final class ElicitationStore {
                     id: record.elicitationID, choiceID: choiceID, envelope: envelope, signature: signature,
                     signed: signed,
                     // A settings-change answer names the round the person was shown.
-                    expectedRound: record.isConfigPlan || inputs != nil ? record.round : nil,
-                    features: approval != nil
-                        ? [ElicitationWireKeys.featureOptionPresence, ElicitationWireKeys.featureOptionGrant] + (record.previewFeatures ?? [])
-                        : fleet ? CingulateClientFeatures.fleetSecretUseAnswer
+                    expectedRound: record.isConfigPlan ? record.round : nil,
+                    features: fleet ? CingulateClientFeatures.fleetSecretUseAnswer
                         : record.flowSecrets?.requiresVaultFlowAnswer == true ? flowInstallAnswerFeatures(record)
-                        : record.isSandboxEscape ? SandboxEscapeCard.Choice(rawValue: choiceID)?.answerFeatures
                         : record.isVaultAccess ? [VaultAccessCard.feature]
-                        : record.isConfigPlan && configConsent.isEnabled ? [ConfigPlanCard.feature]
-                        : record.previewFeatures,
-                    inputs: inputs, presenceVerified: presenceVerified, includeWorktrees: includeWorktrees, picks: picks,
-                    previewChallenge: previewChallenge, approval: approval, clock: clock,
+                        : record.isConfigPlan && configConsent.isEnabled ? [ConfigPlanCard.feature] : nil,
+                    clock: clock,
                     dispatchAllowed: check.map { check in
                         { @Sendable in check.allowsWrite() && secretDispatch?.currentFault == nil }
                     })
             }
         } catch let tracked as ManagementTrackedCallError {
-            spendPreview()
             let error = tracked.underlying
             let undispatched = error is UndispatchedCallError
-            if inputs != nil, undispatched {
-                failure = ElicitationFailure(cardKey: id, text: "Not sent. Type it again.")
-                return
-            }
-            if record.isSandboxEscape, undispatched {
-                await sandboxAnswerNotSent(record)
-            } else if !undispatched, let effect = tracked.lostReplyEffect {
+            if !undispatched, let effect = tracked.lostReplyEffect {
                 attempted.effect = effect
                 await settleLostAnswer(attempted)
             } else {
@@ -1501,17 +1194,10 @@ final class ElicitationStore {
             }
             return
         } catch {
-            spendPreview()
-            if inputs != nil, error is UndispatchedCallError {
-                failure = ElicitationFailure(cardKey: id, text: "Not sent. Type it again.")
-                return
-            }
             if feedback { playAnswerFailure(error) }
             await answerFailed(error, attempted: attempted)
             return
         }
-        spendPreview()
-        if settleObservedPreview(attempted) { return }
         guard answerMatches(outcome, attempted: attempted) else {
             await readAfterInconsistentAnswer(attempted)
             return
@@ -1526,18 +1212,7 @@ final class ElicitationStore {
             case .conflict, .notFound, .roundChanged, .statementReused, .cardRefused: Haptics.play(.warning)
             }
         }
-        await answerSettled(outcome, record: record, picks: picks)
-    }
-
-    /// A terminal read already tells us the outcome. A delayed answer or
-    /// transport lookup can't undo it, even when both choices still exist.
-    private func settleObservedPreview(_ attempted: AwaitedAnswer) -> Bool {
-        let id = attempted.record.id
-        guard attempted.record.transientPreview != nil, let held = records[id],
-              !held.isPending, held.round == attempted.record.round else { return false }
-        awaitedAnswers[id] = nil
-        localOutcomes[id] = attempted.matchesChoice(in: held) ? .answeredHere : .alreadySettled
-        return true
+        await answerSettled(outcome, record: record)
     }
 
     /// Validate immediate and retained replies identically, before reporting success.
@@ -1545,7 +1220,7 @@ final class ElicitationStore {
         let record = attempted.record
         // A receipt for an old review must not settle a different one. Ask
         // for the current card if a refresh contradicted the original terms.
-        if record.isGrantCard || record.transientPreview != nil,
+        if record.isGrantCard,
            let held = records[record.id], !attempted.sameRequest(held) { return false }
         guard VaultAccessCard.answerMatches(outcome, attempted: record, choiceID: attempted.choiceID) else { return false }
         switch outcome {
@@ -1556,7 +1231,6 @@ final class ElicitationStore {
         case let .cardRefused(_, returned, _):
             // A refusal can describe a new round. It cannot change which
             // request this phone is waiting for.
-            if record.transientPreview != nil { return attempted.sameRequest(returned) }
             return returned.elicitationID == record.elicitationID && returned.round >= record.round
         case .notFound, .roundChanged, .statementReused: return true
         }
@@ -1569,15 +1243,6 @@ final class ElicitationStore {
                                   error: ElicitationDecodeError(reason: "inconsistent consent answer"))
     }
 
-    private func sandboxAnswerNotSent(_ record: ElicitationRecord, choiceID: String? = nil, code: String? = nil) async {
-        let choice = choiceID.flatMap(SandboxEscapeCard.Choice.init(rawValue:))
-        let needsProof = choice?.requiresOwnerCheck == true && code == "peer_build_not_production"
-        failure = ElicitationFailure(
-            cardKey: record.id, text: needsProof ? SandboxEscapeCard.cannotProveApp : ElicitationFailure.notAnsweredLine,
-            requiresProductionPhone: needsProof)
-        await loadRecord(id: record.id)
-    }
-
     private func playAnswerFailure(_ error: any Error) {
         let changed = ["elicitation_expired", "elicitation_not_found", "elicitation_invalid_choice", "elicitation_already_settled"]
         Haptics.play(changed.contains(error.managementCode ?? "") ? .warning : .error)
@@ -1585,18 +1250,15 @@ final class ElicitationStore {
 
     /// Shows how an answer settled, from the provider's reply or from the
     /// reply the transport recorded after the connection lost it.
-    private func answerSettled(_ outcome: ElicitationAnswerOutcome, record: ElicitationRecord,
-                               picks: ElicitationPicksAnswer? = nil) async {
+    private func answerSettled(_ outcome: ElicitationAnswerOutcome, record: ElicitationRecord) async {
         let id = record.id
         guard (records[id]?.round ?? record.round) == record.round else { return }
         switch outcome {
-        case let .cardRefused(refusal, card, pickSection):
+        case let .cardRefused(refusal, card, _):
             guard card.elicitationID == record.elicitationID, card.round >= record.round else { return }
             var returned = card
             returned.computer = record.computer
             returned.keepSignatureList(of: record)
-            // Read this first: storing a returned card with other terms drops the signature that was made for the old one.
-            let signedByTap = choiceApprovals[id]?.byTap == true
             // Reads overlapping a decision can have seen either side of the
             // change. Don't let a delayed refusal undo a removal, or a read
             // from before the decision undo a new owner check.
@@ -1619,36 +1281,15 @@ final class ElicitationStore {
             // decision (or the explicit reconciliation above) has arrived.
             guard acceptObservation(returned, began: nextReadSequence()) else { return }
             store(returned)
-            // The computer has looked at this signature and doesn't take it.
-            choiceApprovals[id] = nil
             switch refusal {
             case .previewRequired:
-                transientPreview.refuse(cardKey: id, .previewRequired)
                 failure = ElicitationFailure(cardKey: id, text: ElicitationFailure.notAnsweredLine)
             case .presenceRequired:
-                let nobodyWasAsked = !record.requirePresence && (returned.requirePresence || record.spendingMediaMarked)
-                    || signedByTap
-                if signedByTap { cardsPastATap.insert(id) }
-                let message = nobodyWasAsked ? ElicitationFailure.nowNeedsConfirmationLine : ElicitationFailure.presenceRequiredLine
+                let message = !record.requirePresence && returned.requirePresence
+                    ? String(localized: .Elicitations.lineConfirmationNowNeeded)
+                    : String(localized: .Elicitations.lineNothingApproved)
                 failure = ElicitationFailure(cardKey: id, text: message)
-            case .changed:
-                if record.transientPreview != nil {
-                    // The challenge was for another card, another device or
-                    // a replaced card. Nothing was recorded; the text must be
-                    // opened again before an approve.
-                    transientPreview.refuse(cardKey: id, .cardChanged)
-                    failure = ElicitationFailure(cardKey: id, text: ElicitationFailure.notAnsweredLine)
-                } else if record.spendingMediaMarked {
-                    failure = ElicitationFailure(cardKey: id, text: "The request changed. Review it again.")
-                } else if let picks {
-                    failure = ElicitationFailure(cardKey: id, text: picks.changeLine(from: record, to: returned), picksChanged: true)
-                }
-            case .pickInvalid:
-                if picks != nil {
-                    let section = returned.supportedPicks?.sections.first { $0.key == pickSection }
-                    failure = ElicitationFailure(cardKey: id, text: section.map { $0.limitLine + "." }
-                        ?? ElicitationFailure.notAnsweredLine, pickSection: section?.key)
-                }
+            case .changed, .pickInvalid: break
             }
             return
         case .roundChanged, .statementReused:
@@ -1683,15 +1324,11 @@ final class ElicitationStore {
             settled.computer = record.computer
             localOutcomes[id] = .alreadySettled
             store(settled)
-            // Expired, withdrawn (as after a computer restart, which loses
-            // the text) or answered another way: no longer pending.
-            if record.transientPreview != nil { transientPreview.refuse(cardKey: id, .noLongerPending) }
         case .notFound:
             localOutcomes[id] = .gone
         case .roundChanged, .statementReused, .cardRefused:
             return
         }
-        choiceApprovals[id] = nil
         pending.removeAll { $0.id == id }
         await onSettled?()
     }
@@ -1699,21 +1336,9 @@ final class ElicitationStore {
     /// Handles an answer the provider refused, or whose failure says nothing
     /// about whether it landed.
     private func answerFailed(_ error: any Error, attempted: AwaitedAnswer) async {
-        let (choiceID, record) = (attempted.choiceID, attempted.record)
+        let record = attempted.record
         let id = record.id
         guard (records[id]?.round ?? record.round) == record.round else { return }
-        // Only while the computer can't check a signature is the same one worth another try.
-        if let code = error.managementCode, code != "consent_unavailable" { choiceApprovals[id] = nil }
-        if record.isSandboxEscape {
-            if error.managementCode != nil || error is UndispatchedCallError {
-                await sandboxAnswerNotSent(record, choiceID: choiceID, code: error.managementCode)
-            } else {
-                // Even without an effect id, a reply we can't read must not
-                // restore the buttons before we can read the card itself.
-                await readAfterLostAnswer(attempted, verdictIsFinal: true, error: error)
-            }
-            return
-        }
         // There is nothing to confirm when the transport never sent the answer.
         if error is UndispatchedCallError {
             showNotAnswered(record, error: error)
@@ -1730,47 +1355,17 @@ final class ElicitationStore {
             await loadRecord(id: id)
             return
         }
-        // A refusal about a card's temporary preview records nothing. The
-        // card is read again, and an approve needs a fresh open.
-        if record.transientPreview != nil, let code = error.managementCode,
-           let refusal = TransientPreviewRefusal(code: code) {
-            failure = ElicitationFailure(cardKey: id, text: ElicitationFailure.notAnsweredLine)
-            await loadRecord(id: id)
-            if transientPreview.cardKey == nil { transientPreview.refuse(cardKey: id, refusal) }
-            return
-        }
         switch error.managementCode {
-        case "user_not_at_console":
-            failure = ElicitationFailure(cardKey: id, text: ElicitationCardPresentation.answerUnavailable)
         case "elicitation_invalid_choice":
-            failure = ElicitationFailure(cardKey: id, text: "This choice is no longer offered. Open the card again.")
+            failure = ElicitationFailure(cardKey: id, text: String(localized: .Elicitations.lineNotOffered))
         case "elicitation_operator_required", "consent_unavailable":
-            failure = ElicitationFailure(cardKey: id, text: "This request is unavailable. Try again later.")
-        case Self.optionGroupRequiredCode:
-            // The answer named a danger option, and the consent module didn't
-            // find the declaration that the caller can display danger options
-            // (`clientFeatures` with `option-group`) on the call it received,
-            // although this app sends it on every answer. The module refused
-            // the answer, so nothing was recorded. The answer is never sent
-            // again by itself: the card is read again, and the reader chooses
-            // from what it shows now.
-            failure = ElicitationFailure(
-                cardKey: id, text: "This choice couldn't be sent. Check the card and choose again.")
-            await loadRecord(id: id)
+            failure = ElicitationFailure(cardKey: id, text: String(localized: .Elicitations.requestUnavailableLater))
         default:
-            // A failure that says nothing about whether the answer landed:
-            // only the card can settle it. It is read back against the whole
-            // attempt, so the same choice with different selections is never
-            // taken as this device's answer.
+            // Only a read of the card can confirm whether the answer landed.
             await readAfterLostAnswer(attempted, verdictIsFinal: true, error: error,
                                       warnsWhenUnread: true)
         }
     }
-
-    /// The error code the consent module (Cingulate) returns when an answer
-    /// names a danger option but the call didn't declare that this app can
-    /// display danger options.
-    static let optionGroupRequiredCode = "elicitation_option_group_required"
 
     // MARK: Secret use
 
@@ -2052,7 +1647,6 @@ final class ElicitationStore {
         guard record.isSecretApproval, !record.inputsUnreadable, canAnswer(record) else { return !isPendingHere(record) }
         guard let allow = record.soleOrdinaryOption(effect: .grant) else { return !isPendingHere(record) }
         rememberIfMissing(record)
-        armed = nil
         await send(choiceID: allow.id, record: record, envelope: envelope, feedback: feedback)
         return !isPendingHere(record)
     }
@@ -2076,7 +1670,6 @@ final class ElicitationStore {
         guard record.isSecretUse, !record.inputsUnreadable, canAnswer(record),
               let allow = record.soleOrdinaryOption(effect: .grant) else { return localState(id: record.id) }
         rememberIfMissing(record)
-        armed = nil
         await send(choiceID: allow.id, record: record, envelope: signed.envelope, signature: signed.signature,
                    secretDispatch: dispatchCheck, feedback: feedback)
         return localState(id: record.id)
@@ -2105,7 +1698,6 @@ final class ElicitationStore {
         guard let decline = record.soleOrdinaryOption(effect: .decline) else { return }
         let choiceID = decline.id
         rememberIfMissing(record)
-        armed = nil
         await send(choiceID: choiceID, record: record, feedback: true)
     }
 
@@ -2138,7 +1730,7 @@ final class ElicitationStore {
     }
 
     private static func unavailableAnswerReadFailure(_ id: String) -> ElicitationFailure {
-        ElicitationFailure(cardKey: id, text: "This request is unavailable. Its answer could not be confirmed. Open it again to check.")
+        ElicitationFailure(cardKey: id, text: String(localized: .Elicitations.answerUnconfirmedReopen))
     }
 
     /// A direct action can arrive before the card list. Never replace a newer
@@ -2154,7 +1746,6 @@ final class ElicitationStore {
         if let held = records[record.id] {
             let termsChanged = !held.hasSameTerms(as: record)
             changed = termsChanged || held.blockUntilMs != record.blockUntilMs || held.replaces != record.replaces
-            if unlockingSandboxEscapeID == record.id, termsChanged { sandboxReview?.invalidate() }
             guard record.round >= held.round else { return }
             if record.round == held.round, !held.isPending, record.isPending { return }
             // The answer receipt predates execution. It can confirm who
@@ -2190,7 +1781,6 @@ final class ElicitationStore {
         localOutcomes[id] = nil
         settlingIDs.remove(id)
         settledElsewhereIDs.remove(id)
-        if armed?.cardKey == id { armed = nil }
         if failure?.cardKey == id { failure = nil }
         secretUseModels[id] = nil
         flowSecretsModels[id] = nil
@@ -2203,66 +1793,6 @@ final class ElicitationStore {
         }
     }
 
-    // MARK: Temporary previews
-
-    func previewExpired(_ record: ElicitationRecord) -> Bool {
-        guard record.transientPreview != nil, let expiry = record.expiresAtMs else { return false }
-        return expiry <= Int64(clamping: nowMillis(for: record.computer))
-    }
-
-    func canShowPreview(_ record: ElicitationRecord) -> Bool {
-        guard record.transientPreview != nil, record.isPending, !previewExpired(record),
-              !isAwaitingFreshCard(record.id), !settledElsewhereIDs.contains(record.id),
-              !isLocallySettled(record.id) else { return false }
-        return records[record.id]?.hasSameTerms(as: record) != false
-    }
-
-    /// Opens the temporary preview of a pending card (`consent.preview_open`)
-    /// and holds its text and challenge in `transientPreview`, in memory only.
-    /// Called when the person opens the card, and again when they come back
-    /// to it from the background, since leaving it drops both.
-    ///
-    /// The reply is used only if nothing ended the open first: the card was
-    /// closed, the app went to the background, the connection was lost,
-    /// another card was opened, or a read changed the card. A read that
-    /// returns the same card lets it through. Its label and size must still
-    /// match the card's marker, and its challenge must be well formed.
-    func openTransientPreview(_ record: ElicitationRecord) async {
-        guard let marker = record.transientPreview, canShowPreview(record) else { return }
-        if armed?.cardKey == record.id { disarm() }
-        let token = transientPreview.begin(cardKey: record.id, marker: marker)
-        do {
-            let reply = try await clients[record.computer].openTransientPreview(id: record.elicitationID, features: record.previewFeatures ?? marker.features)
-            guard transientPreview.isCurrent(token) else { return }
-            guard canShowPreview(record) else {
-                transientPreview.drop(cardKey: record.id)
-                return
-            }
-            transientPreview.complete(token, with: reply)
-        } catch {
-            guard transientPreview.isCurrent(token) else { return }
-            if let code = error.managementCode, let refusal = TransientPreviewRefusal(code: code) {
-                transientPreview.fail(token, .refused(refusal))
-                // The card has settled or been replaced: read what it is now.
-                // Reading a changed card drops the preview, so the refusal is
-                // kept unless another open has started since.
-                if refusal == .noLongerPending || refusal == .cardChanged {
-                    await loadRecord(id: record.id)
-                    if transientPreview.cardKey == nil { transientPreview.refuse(cardKey: record.id, refusal) }
-                }
-            } else if Self.isUnreadableReply(error) {
-                transientPreview.fail(token, .mismatched)
-            } else {
-                transientPreview.fail(token, .unavailable)
-            }
-        }
-    }
-
-    /// Drops the card's temporary preview when the person leaves the card.
-    func closeTransientPreview(_ record: ElicitationRecord) {
-        transientPreview.drop(cardKey: record.id)
-    }
-
     // MARK: Lost answers
 
     /// An answer whose reply could not be read. With an effect id, read its
@@ -2271,8 +1801,6 @@ final class ElicitationStore {
         var effect: String?
         let choiceID: String
         let record: ElicitationRecord
-        var includeWorktrees: Bool? = nil
-        var picks: ElicitationPicksAnswer? = nil
         /// A fleet-mode `secret_use` allow's envelope. Only a card whose
         /// recorded signed answer carries these exact bytes was answered by
         /// this attempt.
@@ -2284,31 +1812,14 @@ final class ElicitationStore {
             guard returned.elicitationID == record.elicitationID, returned.round == record.round,
                   returned.kind == record.kind else { return false }
             if record.isGrantCard { return record.sameGrantStatement(as: returned) }
-            guard record.transientPreview != nil else { return true }
-            guard returned.elicitationID.utf8.elementsEqual(record.elicitationID.utf8),
-                  record.option(id: choiceID)?.id.utf8.elementsEqual(choiceID.utf8) == true else { return false }
-            if !returned.isPending { return record.matchesPreviewReceipt(returned) }
-            var copy = returned
-            copy.computer = record.computer
-            return record.hasSameTerms(as: copy)
+            return true
         }
 
         func matchesChoice(in returned: ElicitationRecord) -> Bool {
             guard sameRequest(returned), returned.state == ElicitationWireKeys.stateAnswered,
                   returned.answeredChoiceID?.utf8.elementsEqual(choiceID.utf8) == true else { return false }
             if let signedEnvelope { return returned.secretUseAnswerEnvelope == signedEnvelope }
-            if record.spendingMediaMarked {
-                // The service replaces a changed quote with a new card. A reply
-                // that contradicts that invariant isn't evidence of our decision.
-                return returned.spendingMediaMarked && returned.elicitationID == record.elicitationID
-                    && returned.round == record.round && returned.state == ElicitationWireKeys.stateAnswered
-                    && returned.spendingMedia == record.spendingMedia && returned.options == record.options
-            }
-            if let picks {
-                return returned.picksDigest == picks.digest && returned.recordedSelections == picks.selections
-            }
-            guard record.isSandboxEscape, choiceID == SandboxEscapeCard.Choice.alwaysPrograms.rawValue else { return true }
-            return returned.includeWorktrees == includeWorktrees || (includeWorktrees == false && returned.includeWorktrees == nil)
+            return true
         }
     }
 
@@ -2356,14 +1867,13 @@ final class ElicitationStore {
         let settled = await clients[awaited.record.computer].settledMutation(
             effect: effect, method: FedOperation.consentAnswer.rawValue)
         guard (records[id]?.round ?? awaited.record.round) == awaited.record.round else { return }
-        if settleObservedPreview(awaited) { return }
         switch settled {
         case let .reply(body):
             awaitedAnswers[id] = nil
             do {
                 let outcome = try ElicitationReplyParser.answerOutcome(data: body, vault: clients[awaited.record.computer].vaultMemberID)
                 if answerMatches(outcome, attempted: awaited) {
-                    await answerSettled(outcome, record: awaited.record, picks: awaited.picks)
+                    await answerSettled(outcome, record: awaited.record)
                 } else {
                     await readAfterInconsistentAnswer(awaited)
                 }
@@ -2375,16 +1885,11 @@ final class ElicitationStore {
         case let .refused(error):
             if preservePendingGrantReplacement(for: awaited, verdictIsFinal: true) { return }
             awaitedAnswers[id] = nil
-            if awaited.record.isSandboxEscape {
-                await sandboxAnswerNotSent(awaited.record, choiceID: awaited.choiceID, code: error.managementCode)
-            } else {
-                await answerFailed(error, attempted: awaited)
-            }
+            await answerFailed(error, attempted: awaited)
         case let .notSent(error):
             if preservePendingGrantReplacement(for: awaited, verdictIsFinal: true) { return }
             awaitedAnswers[id] = nil
-            if awaited.record.isSandboxEscape { await sandboxAnswerNotSent(awaited.record) }
-            else { showNotAnswered(awaited.record, error: error) }
+            showNotAnswered(awaited.record, error: error)
         case let .indeterminate(error):
             await readAfterLostAnswer(awaited, verdictIsFinal: true, error: error)
         case let .unknown(error):
@@ -2422,7 +1927,7 @@ final class ElicitationStore {
     /// read also shows a warning that the answer couldn't be confirmed.
     ///
     /// The whole attempt is kept while the answer stays awaited, so a later
-    /// read credits this device only with the exact choice and picks it sent.
+    /// read credits this device only with the choice and signed envelope it sent.
     private func readAfterLostAnswer(_ awaited: AwaitedAnswer, verdictIsFinal: Bool, error: any Error,
                                      warnsWhenUnread: Bool = false) async {
         let id = awaited.record.id
@@ -2432,7 +1937,6 @@ final class ElicitationStore {
         } catch {
             guard (records[id]?.round ?? awaited.record.round) == awaited.record.round else { return }
             if preservePendingGrantReplacement(for: awaited, verdictIsFinal: verdictIsFinal) { return }
-            if settleObservedPreview(awaited) { return }
             // The warning explains why there is no result; it doesn't make
             // another attempt safe while the original answer is unconfirmed.
             if warnsWhenUnread || awaited.record.isGrantCard { failure = Self.unavailableAnswerReadFailure(id) }
@@ -2447,16 +1951,15 @@ final class ElicitationStore {
                 return
             }
         }
-        if settleObservedPreview(awaited) { return }
         guard let record else {
             awaitedAnswers[id] = nil
             localOutcomes[id] = .gone
-            failure = ElicitationFailure(cardKey: id, text: "This request is unavailable. Its answer could not be confirmed.")
+            failure = ElicitationFailure(cardKey: id, text: String(localized: .Elicitations.answerUnconfirmedGone))
             pending.removeAll { $0.id == id }
             await onSettled?()
             return
         }
-        if record.round < awaited.record.round || (awaited.record.isSandboxEscape && (record.id != id || !record.isSandboxEscape)) {
+        if record.round < awaited.record.round {
             awaitedAnswers[id] = awaited
             return
         }
@@ -2472,21 +1975,21 @@ final class ElicitationStore {
                 store(record)
                 let attemptedWasReadable = awaited.record.permissionCard != nil
                 failure = ElicitationFailure(cardKey: id, text: attemptedWasReadable
-                    ? "Review this request again. The previous answer couldn't be confirmed." : ElicitationFailure.notAnsweredLine)
+                    ? String(localized: .Elicitations.answerUnconfirmedReview) : ElicitationFailure.notAnsweredLine)
                 return
             }
             if !confirmsHeldReplacement {
-                failure = ElicitationFailure(cardKey: id, text: "The request's answer couldn't be confirmed.")
+                failure = ElicitationFailure(cardKey: id, text: String(localized: .Elicitations.answerUnconfirmed))
             }
             awaitedAnswers[id] = awaited
             return
         }
         if awaited.record.isVaultAccess, !VaultAccessCard.sameCard(record, awaited.record) {
-            failure = ElicitationFailure(cardKey: id, text: "The request's answer couldn't be confirmed.")
+            failure = ElicitationFailure(cardKey: id, text: String(localized: .Elicitations.answerUnconfirmed))
             awaitedAnswers[id] = awaited
             return
         }
-        if !awaited.record.isSandboxEscape, awaited.effect == nil, failure == Self.unavailableAnswerReadFailure(id) {
+        if awaited.effect == nil, failure == Self.unavailableAnswerReadFailure(id) {
             failure = nil
         }
         store(record)
@@ -2518,9 +2021,9 @@ final class ElicitationStore {
         if let veto = error as? UndispatchedCallError, veto.underlying is ManagementDispatchVeto {
             let current = records[record.id] ?? record
             if let expiry = current.expiresAtMs, expiry <= Int64(clamping: nowMillis(for: current.computer)) {
-                failure = ElicitationFailure(cardKey: record.id, text: "Nothing was sent. This request expired.")
+                failure = ElicitationFailure(cardKey: record.id, text: String(localized: .Elicitations.nothingSentExpired))
             } else {
-                failure = ElicitationFailure(cardKey: record.id, text: "Nothing was sent. The request changed.")
+                failure = ElicitationFailure(cardKey: record.id, text: String(localized: .Elicitations.nothingSentChanged))
             }
             return
         }
@@ -2543,7 +2046,7 @@ private extension ElicitationListPage {
                 var row = row
                 row.computer = computer
                 return row
-            })
+            }, served: served)
     }
 }
 
@@ -2919,7 +2422,7 @@ extension ElicitationStore {
             if let latest = records[shown.id], !shown.keepsGrantReviewOpen(with: latest) {
                 failed(ConfigPlanCard.changed)
             } else {
-                failed("Couldn't confirm this request. Nothing was sent.")
+                failed(String(localized: .Elicitations.requestUnconfirmed))
             }
         }
 
@@ -2979,222 +2482,6 @@ extension ElicitationStore {
     private func signs(_ approval: GrantAnswer.Approval, _ record: ElicitationRecord) -> Bool {
         grantBytes(of: record, choice: approval.choice, key: approval.signer, madeAtMs: approval.madeAtMs)?.bytes == approval.signed
             && openGrant(record, choice: approval.choice) != nil
-    }
-}
-
-// MARK: Permissions behind an ordinary card's choices
-
-extension ElicitationStore {
-    /// Asks the card's computer what stands behind these ticks. Nothing is
-    /// stored there. If the lists have changed meanwhile, the page gets the card
-    /// as the computer serves it now, like after a refused answer.
-    func readPickedGrants(_ record: ElicitationRecord, picks: ElicitationPicksAnswer) async -> PickedGrantsReading {
-        guard clients.indices.contains(record.computer), let card = record.choices, record.acceptsPicks(picks) else { return .unreadable }
-        let reply: Data
-        do { reply = try await clients[record.computer].pickedGrants(id: record.elicitationID, picks: picks) }
-        catch { return .failed }
-        guard !Task.isCancelled else { return .failed }
-        if let outcome = try? ElicitationReplyParser.answerOutcome(data: reply, vault: clients[record.computer].vaultMemberID), case .cardRefused = outcome {
-            await answerSettled(outcome, record: record, picks: picks)
-            return .failed
-        }
-        guard let object = try? JSONSerialization.jsonObject(with: reply) as? [String: Any], object["ok"] as? Bool != false
-        else { return .failed }
-        do throws(Refusal) { return .read(try PickedGrants(reply: reply, picks: picks, on: card)) } catch { return .unreadable }
-    }
-
-    /// Whether the card's computer takes a key that signs without a check.
-    func readTapKeyOffer(_ record: ElicitationRecord) async {
-        guard clients.indices.contains(record.computer), configConsent.tapKeys?.isEnabled == true else { return }
-        let offers = await clients[record.computer].isOperationAvailable(FedOperation.tapKeyRegister.rawValue)
-        if offers != tapKeyOffers.contains(record.computer) {
-            if offers { tapKeyOffers.insert(record.computer) } else { tapKeyOffers.remove(record.computer) }
-        }
-    }
-
-    /// Registers this phone's keys on the card's computer again, because the
-    /// person asks for it.
-    func registerKeys(for record: ElicitationRecord) async {
-        guard clients.indices.contains(record.computer), let computerID = clients[record.computer].computerID else { return }
-        let client = clients[record.computer]
-        await configConsent.sessionReady(computerID: computerID, client: client)
-        await configConsent.tapKeys?.sessionReady(computerID: computerID, client: client)
-    }
-
-    /// The key that signs this choice. The tap key signs only a single
-    /// permission for which the computer takes it, and only once the computer
-    /// has it. In every other case the person is asked.
-    func choiceKey(_ choice: ChoiceToSign, on record: ElicitationRecord) -> ChoiceKey {
-        guard choice.takesTap, !record.requiresPresence(for: choice.option), !cardsPastATap.contains(record.id),
-              clients.indices.contains(record.computer),
-              let tapKeys = configConsent.tapKeys, tapKeys.isEnabled else { return .check(makesTapKey: false) }
-        if tapKeys.registration(computerID: clients[record.computer].computerID) != nil { return .tap }
-        return .check(makesTapKey: tapKeyOffers.contains(record.computer) && !tapKeys.hasKey)
-    }
-
-    /// Why this choice can't be signed on this phone now, or nil if it can.
-    func choiceBlocker(_ choice: ChoiceToSign, on record: ElicitationRecord, hasPasscode: Bool) -> ChoiceBlocker? {
-        guard !choice.signsList || record.signatureList else { return .computerTooOld }
-        guard let state = choice.timeState(nowMs: Int64(clamping: nowMillis(for: record.computer))) else { return .unreadable }
-        guard state == .open else { return .time(state) }
-        // Without a passcode there's no key that a computer could know.
-        if case .check = choiceKey(choice, on: record), !hasPasscode { return .noPasscode }
-        return configPlanRegistration(record) == nil ? .keyNotKnown : nil
-    }
-
-    /// Gives a yes to an ordinary card with a permission behind it, with one
-    /// signature over everything that the page has shown for it.
-    ///
-    /// The way is that of a permission card (`answerGrant`): the bytes are
-    /// made before the person is asked, and the card is read again before and
-    /// after and has to say exactly the same. The signature takes the place of
-    /// the check that `require_presence` asks for, so nobody is asked twice.
-    ///
-    /// Typed text is sealed at the press. Whatever is typed later isn't what
-    /// the person said yes to, and the field is emptied anyway when the check
-    /// covers the app.
-    func approveChoice(_ press: ChoicePress, on tapped: ElicitationRecord, sealedText: SealedTextEntry? = nil) async {
-        let choice = press.choice
-        guard !Task.isCancelled, press.counts, signingGrantID == nil, checkingPresenceID == nil, tapped.kind == "consent",
-              canAnswer(tapped), clients.indices.contains(tapped.computer) else { return }
-        let shown = records[tapped.id] ?? tapped
-        let id = shown.id
-        let client = clients[shown.computer]
-        // Text behind a preview is approved only while it's open on this phone.
-        let preview = shown.transientPreview == nil ? nil : transientPreview.openedToken(for: shown)
-        var inputs: [SealedTextAnswer]?
-        func stillAsks(_ latest: ElicitationRecord) -> Bool {
-            latest.options.contains(choice.option) && latest.acceptsPicks(choice.picks) && !latest.inputsUnreadable
-                && latest.sealedTextInput == shown.sealedTextInput
-                && ChoiceToSign.read(choice.option, on: latest, picks: choice.picks, picked: choice.picked) == .signs(choice)
-                && (latest.transientPreview == nil || (preview != nil && transientPreview.openedToken(for: latest) == preview))
-        }
-        let key = choiceKey(choice, on: shown)
-        guard stillAsks(shown), shown.sealedTextInput.map({ input in sealedText.map { input.accepts($0.text) } == true }) != false,
-              choiceBlocker(choice, on: shown, hasPasscode: key == .tap || hasPasscode()) == nil,
-              let computerID = client.computerID, let registration = configPlanRegistration(shown),
-              let validity = configConsent.validity(for: registration, computerID: computerID),
-              let snapshot = client as? any GrantBatchSessionSnapshot,
-              snapshot.presenceSessionSerial() == registration.session else { return }
-        let authorization: @Sendable () -> Bool = { snapshot.presenceSessionSerial() == registration.session && validity.isValid }
-
-        signingGrantID = id
-        if armed?.cardKey == id { disarm() }
-        failure = nil
-        let check = dispatchCheck(for: shown, additionalExpiry: choice.cutoffMs, authorization: authorization)
-        defer {
-            signingGrantID = nil
-            releaseDispatchCheck(check, for: id)
-        }
-
-        func now() -> Int64 { Int64(clamping: nowMillis(for: shown.computer)) }
-        func current() -> ElicitationRecord? {
-            guard !Task.isCancelled, check.allowsWrite(), let latest = records[id], latest.hasSameTerms(as: shown),
-                  canAnswer(latest), stillAsks(latest), choice.timeState(nowMs: now()) == .open else { return nil }
-            return latest
-        }
-        func registrationIsCurrent() async -> Bool {
-            guard current() != nil, await currentConfigPlanRegistration(shown, refreshing: false) == registration else { return false }
-            return current() != nil
-        }
-        func reread() async -> Bool {
-            guard current() != nil, let fresh = await readCardAfterReview(shown.elicitationID, computer: shown.computer),
-                  fresh.hasSameTerms(as: shown) else { return false }
-            return await registrationIsCurrent()
-        }
-        func bytes(for fingerprint: String) -> ToSign? {
-            choice.prepare(key: fingerprint, nowMs: now(), clock: servesTime(shown.computer) ? .computer : .phone)
-        }
-        func failed(_ text: String) {
-            guard !Task.isCancelled, records[id]?.round == shown.round else { return }
-            failure = ElicitationFailure(cardKey: id, text: text)
-        }
-        func reviewFailed() {
-            let changed = records[id].map { !$0.hasSameTerms(as: shown) } ?? true
-            failed(changed ? ConfigPlanCard.changed : "Couldn't confirm this request. Nothing was sent.")
-        }
-
-        if shown.sealedTextInput != nil {
-            guard let sealed = try? sealedText?.seal(for: shown) else { return failed(ElicitationFailure.notAnsweredLine) }
-            inputs = [sealed]
-        }
-        guard await registrationIsCurrent(), await reread() else { return reviewFailed() }
-        let approval: ChoiceApproval
-        var madeTapKey = false
-        // With a text, the earlier signature stands for a yes to an earlier text.
-        if inputs == nil, let given = choiceApprovals[id], given.choice == choice, bytes(for: given.signer)?.bytes == given.signed,
-           [registration.keyFingerprint, configConsent.tapKeys?.registration(computerID: computerID)?.keyFingerprint].contains(given.signer) {
-            // The same yes once more. Nobody knows whether it has arrived.
-            approval = given
-        } else {
-            choiceApprovals[id] = nil
-            let signed: ChoiceApproval?
-            switch key {
-            case .tap:
-                guard let tapKeys = configConsent.tapKeys,
-                      let tapRegistration = await tapKeys.current(computerID: computerID, client: client),
-                      let signer = tapKeys.signer(for: tapRegistration), current() != nil else { return reviewFailed() }
-                // The person can have switched to being asked always since the ticks were read, and nothing on the card would say so.
-                if let picked = choice.picked, let latest = current() {
-                    guard case let .read(again) = await readPickedGrants(latest, picks: picked.picks), current() != nil else { return reviewFailed() }
-                    guard again.tapIsEnough else {
-                        cardsPastATap.insert(id)
-                        return failed(ElicitationFailure.nowNeedsConfirmationLine)
-                    }
-                    guard again == picked else { return reviewFailed() }
-                }
-                guard choice.takesTap, let toSign = bytes(for: tapRegistration.keyFingerprint) else { return failed(ConfigPlanCard.keyFailed) }
-                // Nothing may come between this line and the signature: from here on nobody is asked.
-                guard press.spend() else { return }
-                guard let signature = try? await signer.signWithoutCheck(toSign.bytes) else { return failed(ConfigPlanCard.keyFailed) }
-                signed = ChoiceApproval(choice, toSign, signer: tapRegistration.keyFingerprint, byTap: true, signature: signature,
-                                        publicKey: signer.publicKey)
-            case let .check(makesTapKey):
-                // Made before the person is asked, from what is on the screen.
-                guard let toSign = bytes(for: registration.keyFingerprint) else { return failed(ConfigPlanCard.keyFailed) }
-                guard press.spend() else { return }
-                let ownerCheck = CardOwnerCheck(reason: GrantCheckReason.choice(choice.option))
-                defer { ownerCheck.end() }
-                let signature: Data
-                checkingPresenceID = id
-                do {
-                    defer { checkingPresenceID = nil }
-                    signature = try await signCard(toSign.bytes, registration: registration,
-                                                   reason: GrantCheckReason.choice(choice.option), under: ownerCheck)
-                } catch { return current() == nil ? reviewFailed() : failed(error.text) }
-                let approvalKey = configConsent.signer(for: registration)
-                if makesTapKey, let approvalKey, current() != nil {
-                    // Without the new key this yes is as good, and the next one asks again.
-                    madeTapKey = (try? await configConsent.tapKeys?.make(approvalKey: approvalKey, under: ownerCheck)) != nil
-                }
-                signed = (try? approvalKey?.publicKeyX963()).flatMap {
-                    ChoiceApproval(choice, toSign, signer: registration.keyFingerprint, signature: signature, publicKey: $0)
-                }
-            }
-            guard let signed else { return failed(ConfigPlanCard.keyFailed) }
-            guard await registrationIsCurrent(), await reread() else { return reviewFailed() }
-            approval = signed
-        }
-        guard let latest = current(), bytes(for: approval.signer)?.bytes == approval.signed else { return reviewFailed() }
-        choiceApprovals[id] = approval
-        await send(choiceID: choice.option.id, record: latest, inputs: inputs, feedback: true, review: check,
-                   picks: choice.picks, choice: .signed(approval))
-        if madeTapKey { Task { await self.registerTapKey() } }
-    }
-
-    /// Whether this signature is one over exactly what `wanted` signs now.
-    private func signs(_ approval: ChoiceApproval, _ wanted: ChoiceToSign, on record: ElicitationRecord) -> Bool {
-        approval.choice == wanted && wanted.prepare(
-            key: approval.signer, nowMs: Int64(clamping: nowMillis(for: record.computer)),
-            clock: servesTime(record.computer) ? .computer : .phone)?.bytes == approval.signed
-    }
-
-    /// Brings a new tap key to every computer that is connected. The others get it with their next session.
-    private func registerTapKey() async {
-        guard let tapKeys = configConsent.tapKeys else { return }
-        for client in clients {
-            if let computerID = client.computerID { await tapKeys.sessionReady(computerID: computerID, client: client) }
-        }
     }
 }
 
@@ -3297,7 +2584,7 @@ extension ElicitationStore {
             } else if grantedConnection {
                 failed(FlowSecretsCard.unconfirmedAnswerLine)
             } else {
-                failed("Couldn't confirm this request. Nothing was sent.")
+                failed(String(localized: .Elicitations.requestUnconfirmed))
             }
         }
 
@@ -3429,7 +2716,7 @@ extension ElicitationStore {
     /// its computer takes one signature for them all.
     private func flowGrantsStillShown(_ shown: ElicitationRecord, as latest: ElicitationRecord,
                                       body: FlowGrantsCardBody) -> Bool {
-        latest.isPending && latest.atConsole == nil && latest.computer == shown.computer
+        latest.isPending && latest.computer == shown.computer
             && latest.round == shown.round && latest.expiresAtMs == shown.expiresAtMs
             && latest.soleOrdinaryOption(effect: .grant) == shown.soleOrdinaryOption(effect: .grant)
             && latest.signatureList == shown.signatureList && flowInstallGrants(latest) == body
@@ -3510,7 +2797,6 @@ extension ElicitationStore {
         guard record.isConfigPlan, !record.inputsUnreadable, canAnswer(record), record.option(id: ConfigPlanCard.approveChoice) != nil
         else { return }
         rememberIfMissing(record)
-        armed = nil
         await send(choiceID: ConfigPlanCard.approveChoice, record: record, signed: signed, feedback: true)
     }
 
@@ -3521,7 +2807,6 @@ extension ElicitationStore {
               let decline = record.option(id: ConfigPlanCard.declineChoice), Self.isConfigPlanDecline(decline, on: record)
         else { return }
         rememberIfMissing(record)
-        armed = nil
         await send(choiceID: decline.id, record: record, feedback: true)
     }
 }

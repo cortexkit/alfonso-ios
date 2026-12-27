@@ -37,7 +37,7 @@ enum PhoneOperationsCopy {
     static func answerStatus(failed: Bool, checkedAt: Date?, computer: String?) -> String? {
         guard failed else { return nil }
         guard let checkedAt else { return String(localized: .DeviceAccess.bellComputerSilent(computer: computer)) }
-        return String(localized: .DeviceAccess.permNotSince(time: checkedAt.formatted(date: .omitted, time: .shortened)))
+        return String(localized: .DeviceAccess.permNotSince(time: SentenceValues().time(checkedAt)))
     }
 
     static func module(_ module: PhoneOperations.Module) -> Row {

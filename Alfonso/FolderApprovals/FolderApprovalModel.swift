@@ -31,10 +31,10 @@ final class FolderApprovalModel {
         case unreadable
     }
 
-    static let unavailableMessage = "Approval isn’t available."
-    static let unreadableMessage = "Couldn’t read the folders."
-    static let emptyMessage = "No folders."
-    static let waitingMessage = "Waiting for confirmation…"
+    static let unavailableMessage = String(localized: .FolderApprovals.foldersApprovalUnavailable)
+    static let unreadableMessage = String(localized: .FolderApprovals.projectFoldersNotRead)
+    static let emptyMessage = String(localized: .FolderApprovals.foldersNone)
+    static let waitingMessage = String(localized: .FolderApprovals.foldersWaiting)
 
     @ObservationIgnored private let client: any ManagementClient
     @ObservationIgnored private let offerCheck: OfferCheck

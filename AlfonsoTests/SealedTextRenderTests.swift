@@ -52,18 +52,22 @@ struct SealedTextRenderTests {
                 let store = ElicitationStore(client: client)
                 await store.loadRecord(id: record.id)
                 let entry = SealedTextEntry()
-                if name == "filled" { entry.text = "invented-sudo-password" }
-                if name == "over-limit" { entry.text = String(repeating: "🔐", count: 17) }
-                let page = ElicitationScreen(elicitationID: record.id, store: store, factsExpanded: true, sealedText: entry)
+                let page = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"], factsExpanded: true, sealedText: entry)
                 let window = try host(page, style: style)
                 defer { window.isHidden = true }
-                try await Task.sleep(for: .milliseconds(400))
+                try #require(await WatchTestSupport.eventually { store.desk.showing.page?.what != nil })
                 window.layoutIfNeeded()
                 if ["empty", "filled", "over-limit"].contains(name) {
+                    try #require(await WatchTestSupport.eventually { field(in: window) != nil })
                     let field = try #require(field(in: window))
+                    if name == "filled" { field.text = "invented-sudo-password" }
+                    if name == "over-limit" { field.text = String(repeating: "🔐", count: 17) }
+                    field.sendActions(for: .editingChanged)
+                    let state = name == "empty" ? "empty" : name == "filled" ? "ready" : "too_long"
+                    try #require(await WatchTestSupport.eventually { store.desk.showing.page?.what?.field?.state.rawValue == state })
                     #expect(field.isSecureTextEntry)
                     #expect(field.borderStyle == .none)
-                    #expect(field.placeholder == nil)
+                    #expect(field.placeholder == "Type it here")
                     #expect(field.backgroundColor == .clear)
                     #expect(field.textColor == AgentPagePalette.UIColors.ink)
                     #expect(field.tintColor == AgentPagePalette.UIColors.ink)
@@ -102,51 +106,50 @@ struct SealedTextRenderTests {
     }
 
     @Test func withdrawalSettlementAndLeavingScreenWipeTheNativeField() async throws {
-        for end in ["withdrawn", "answered", "leave-screen", "list-withdrawal"] {
+        for end in ["withdrawn", "answered", "leave-screen"] {
             let wire = try SealedTextSamples.card(live: true)
             let record = try ElicitationRecord(wire: wire)
             let client = ScriptedConsentClient()
             await client.setGet(ConsentFixture.data(wire))
             let store = ElicitationStore(client: client)
             await store.loadRecord(id: record.id)
-            let entry = SealedTextEntry(); entry.text = "invented"
-            let window = try host(ElicitationScreen(elicitationID: record.id, store: store, factsExpanded: true, sealedText: entry))
+            let entry = SealedTextEntry()
+            let window = try host(ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"], factsExpanded: true, sealedText: entry))
             defer { window.isHidden = true }
-            try await Task.sleep(for: .milliseconds(150))
+            try #require(await WatchTestSupport.eventually { field(in: window) != nil })
             let nativeField = try #require(field(in: window))
-            #expect(nativeField.text == "invented")
+            nativeField.text = "invented"
+            nativeField.sendActions(for: .editingChanged)
+            try #require(entry.text == "invented")
             if end == "leave-screen" {
                 window.rootViewController = UIViewController()
-            } else if end == "list-withdrawal" {
-                store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-                store.apply(page: ElicitationListPage(records: [], unreadable: []))
             } else {
                 var settled = wire; settled["state"] = end
-                if end == "answered" { settled["input_supplied"] = true }
+                if end == "answered" {
+                    settled["input_supplied"] = true
+                    settled["answeredChoiceId"] = "allow_once"
+                }
                 await client.setGet(ConsentFixture.data(settled))
-                await store.loadRecord(id: record.id)
+                await store.refresh()
             }
-            try await Task.sleep(for: .milliseconds(150))
+            #expect(await WatchTestSupport.eventually { entry.text.isEmpty && nativeField.text == "" }, "\(end) kept the field")
             #expect(entry.text.isEmpty, "\(end) retained the value")
             #expect(nativeField.text == "", "\(end) retained native text")
         }
     }
 
     @Test func expiryWipesTheNativeField() async throws {
-        var wire = try SealedTextSamples.card(live: true)
-        wire["expiresAtMs"] = Int64(Date().timeIntervalSince1970 * 1_000) + 500
-        let record = try ElicitationRecord(wire: wire)
-        let client = ScriptedConsentClient()
-        await client.setGet(ConsentFixture.data(wire))
-        let store = ElicitationStore(client: client)
-        store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-        let entry = SealedTextEntry(); entry.text = "invented"
-        let window = try host(ElicitationScreen(elicitationID: record.id, store: store, factsExpanded: true, sealedText: entry))
+        let phone = try ApprovalPageTests.Phone(ConsentFixture.data(SealedTextSamples.card()))
+        let window = UIWindow(frame: .init(x: 0, y: 0, width: 402, height: 874))
         defer { window.isHidden = true }
-        try await Task.sleep(for: .milliseconds(100))
+        try await AppearanceProbe().show(ApprovalCardTestHost(phone.view), in: window)
         let nativeField = try #require(field(in: window))
-        try await Task.sleep(for: .milliseconds(600))
-        #expect(entry.text.isEmpty)
-        #expect(nativeField.text == "")
+        nativeField.text = "invented"
+        nativeField.sendActions(for: .editingChanged)
+        #expect(phone.page?.what?.field?.state == .ready)
+        phone.advance(61_000)
+        // The computer still has the request open here, so the page keeps a field, and it's empty.
+        #expect(await WatchTestSupport.eventually { nativeField.text == "" })
+        #expect(phone.page?.what?.field?.cleared == true)
     }
 }

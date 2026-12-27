@@ -68,13 +68,7 @@ enum BoardLanePresentation {
     static func laterDateLabel(
         _ date: Date, now: Date, calendar: Calendar = .current, locale: Locale = .current
     ) -> String {
-        let formatter = DateFormatter()
-        formatter.calendar = calendar
-        formatter.timeZone = calendar.timeZone
-        formatter.locale = locale
-        formatter.dateFormat = calendar.component(.year, from: date) == calendar.component(.year, from: now)
-            ? "d MMM" : "d MMM yyyy"
-        return formatter.string(from: date)
+        SentenceValues(now: now, locale: locale, calendar: calendar).day(date, month: .abbreviated)
     }
 
     /// Whether any item in this lane still waits on the person reading it.

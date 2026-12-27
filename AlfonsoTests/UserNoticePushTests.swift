@@ -266,6 +266,34 @@ struct UserNoticePushTests {
         #expect(opened == 6)
     }
 
+    /// A notice can carry `words`, its text as codes for a translation. The English text beside them stays what the app shows.
+    @Test @MainActor func noticesWithCodesForTheirTextKeepTheirEnglish() throws {
+        let folder = Self.folder.deletingLastPathComponent().appendingPathComponent("notice-words-v1-pretag")
+        func cases(_ file: String) throws -> [[String: Any]] {
+            try #require(JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent(file))) as? [[String: Any]])
+        }
+        func page(_ rows: [[String: Any]]) throws -> NoticePage {
+            try JSONDecoder().decode(NoticePage.self, from: JSONSerialization.data(withJSONObject: ["notices": rows, "mutes": [Any]()]))
+        }
+        let rows = try cases("app.json").map { try #require($0["row"] as? [String: Any]) }
+        let shown = try page(rows)
+        #expect(rows.count == 30 && rows.count { $0["words"] != nil } == 29)
+        #expect(shown.notices.map(\.title) == rows.map { $0["title"] as? String })
+        #expect(shown.notices.map(\.body) == rows.map { $0["body"] as? String })
+        #expect(try page(rows.map { $0.filter { $0.key != "words" } }) == shown)
+
+        let pushes = try cases("push.json")
+        #expect(pushes.count == 2)
+        for push in pushes {
+            let fields = try #require(push["plaintext"] as? [String: Any])
+            let params = try #require((push["submit"] as? [String: Any])?["params"] as? [String: Any])
+            let delivered = try deliver(fields, collapseID: try #require(params["collapse_id"] as? String))
+            #expect(delivered.userInfo[PushPayloadKeys.extensionStage] as? String == PushExtensionStage.openedNotice)
+            let title = try #require(fields["title"] as? String), body = try #require(fields["body"] as? String)
+            #expect(delivered.title == "Alfonso" && delivered.body == "\(title)\n\(body)")
+        }
+    }
+
     @Test @MainActor func urgentAgentSampleShowsItsSenderAndWords() throws {
         let sample = try #require(try samples().first { $0["tag"] as? String == "urgent_agent_notice" })
         let fields = try #require(sample["plaintext"] as? [String: Any])

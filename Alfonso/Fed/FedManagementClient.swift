@@ -2680,7 +2680,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
             let direct = Self.dialFailureSummary(firstFailure, relayNote: nil, computerName: computer.name)
             let viaRelay = Self.dialFailureSummary(error, relayNote: nil, computerName: computer.name)
             throw ManagementCallError(
-                message: "Could not reach \(computer.name). Direct: \(direct) Relay: \(viaRelay)")
+                message: ConnectionWords.bothWaysFailed(computer.name, direct: direct, relay: viaRelay))
         }
     }
 
@@ -3560,7 +3560,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         let gate = link.deletionGate
         let generation = try gate.activeGeneration()
         guard let token = DeviceTokenStore(in: link.stores).load() else {
-            throw ManagementCallError(message: "This phone isn't signed in to your account yet.")
+            throw ManagementCallError(message: ConnectionWords.notSignedIn)
         }
         let claims = try WanMaterial.claims(fromDeviceToken: token)
         let x25519 = try await DeviceKeys.x25519PrivateKey(in: link.stores.keychain)
@@ -3703,7 +3703,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
             // this app". Deliberately free of failure words: this is a healthy
             // wait, and it is the phase during which retrying destroys the
             // pending meeting rather than helping.
-            return "waiting for \(computerName ?? "the computer") to answer"
+            return ConnectionWords.waiting(computerName)
         case .ready, .disconnected, .idle, .dormant:
             return ""
         default:
@@ -3748,17 +3748,20 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
     /// was not yet able to answer, or nil to keep the refusal's own wording.
     ///
     /// The host names why in a closed hint on `fed_target_unavailable`. Only the
-    /// two states that pass on their own get their own sentence: a module still
-    /// starting, or one being restarted. Unavailable and timed-out modules are
+    /// states that pass on their own get their own sentence: a module still
+    /// starting, one being restarted, or a computer that is being brought back
+    /// from a backup. Unavailable and timed-out modules are otherwise
     /// what the existing "cannot reach" wording already describes, so they keep
     /// it rather than gain a second phrasing of the same fact.
     static func hostRefusalSentence(_ hint: FedHostRefusalHint, computerName: String? = nil) -> String? {
         switch hint.hostRefusal {
         case .moduleWarming:
-            return "\(computerName ?? "The computer") is still starting up."
+            return ConnectionWords.startingUp(computerName)
         case .moduleReloading:
-            return "\(computerName ?? "The computer") is restarting a service."
-        case .targetUnavailable, .moduleTimeout:
+            return ConnectionWords.restartingService(computerName)
+        case .targetUnavailable:
+            return hint.hostReason == .restoring ? ConnectionWords.comingBack(computerName) : nil
+        case .moduleTimeout:
             return nil
         }
     }
@@ -3773,15 +3776,16 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         guard case let FedFailure.moduleError(code, _, hint?, detail) = error,
               let sentence = hostRefusalSentence(hint, computerName: computerName)
         else { return nil }
-        return ManagementCallError(message: sentence, isPermanent: false, code: code, detail: detail)
+        return ManagementCallError(message: sentence, isPermanent: false, code: code, detail: detail,
+                                   computerIsComingBack: hint.hostReason == .restoring)
     }
 
     static func dialFailureSummary(_ error: Error, relayNote: String?, computerName: String? = nil) -> String {
-        let base = remedy(for: error, computerName: computerName) ?? "Could not reach \(computerName ?? "the computer")."
+        let base = remedy(for: error, computerName: computerName) ?? ConnectionWords.notReached(computerName)
         guard let relayNote, relayNote.isEmpty == false else { return base }
         // Named only when the relay rung was never built: otherwise an off-WiFi
         // failure reads as a purely local problem.
-        return "\(base) (relay unavailable: \(relayNote))"
+        return ConnectionWords.relayMissing(base, reason: relayNote)
     }
 
     /// The remedy for a dial failure, matched on the failure VALUE.
@@ -3806,21 +3810,19 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         case let .noEligibleCandidates(failures):
             return remedyForCandidates(failures, computerName: computerName)
         case .relayAuthenticationFailed:
-            return "Could not reach \(computerName ?? "the computer") through the relay. It may be asleep or offline."
+            return ConnectionWords.notReachedByRelay(computerName)
         case .responderKeyMismatch, .accountKeyMismatch:
-            return "\(computerName ?? "The computer") presented a different key than this device expects."
-                + " Re-pair from the Connection screen."
+            return ConnectionWords.anotherKey(computerName)
         case .noiseAuthenticationFailed:
-            return "\(computerName ?? "The computer") refused this device's key. It may not be provisioned as a"
-                + " peer — check the Connection screen."
+            return ConnectionWords.keyRefused(computerName)
         case .notDialOwner:
-            return "This device may not open the connection; \(computerName ?? "the computer") opens it."
+            return ConnectionWords.computerOpens(computerName)
         case .noCommonVersion(older: .us):
-            return "Update the app to use \(computerName ?? "this computer")."
+            return ConnectionWords.appTooOld(computerName)
         case .noCommonVersion(older: .them):
-            return "Update CortexKit on \(computerName ?? "the computer") to use it from this phone."
+            return ConnectionWords.computerTooOld(computerName)
         case .noCommonVersion(older: .unknown):
-            return "Update the app, or CortexKit on \(computerName ?? "the computer"). One of them is too old for the other."
+            return ConnectionWords.oneTooOld(computerName)
         case .protocolViolation:
             // Two of these codes are AUTHORITY terminals rather than protocol
             // faults, and one of them means this device's access was revoked —
@@ -3860,17 +3862,15 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         for failure in failures {
             switch failure.reason {
             case .transport(.eof):
-                return "\(computerName ?? "The computer") closed the connection without answering. This device's key"
-                    + " may not be provisioned as a peer — check the Connection screen."
+                return ConnectionWords.closedUnanswered(computerName)
             case .rejected(.outsideObservedPrivateSubnet):
-                return "\(computerName ?? "The computer") is not on this network, and there is no relay route available."
+                return ConnectionWords.notOnThisNetwork(computerName)
             case .timedOut(.carrierConnect), .transport(.networkUnreachable):
-                return "Could not reach \(computerName ?? "the computer"). On WiFi, check that Local Network access is"
-                    + " allowed for Alfonso in iOS Settings."
+                return ConnectionWords.localNetworkOff(computerName)
             case .relayAuthenticationFailed:
-                return "Could not reach \(computerName ?? "the computer") through the relay. It may be asleep or offline."
+                return ConnectionWords.notReachedByRelay(computerName)
             case .timedOut:
-                return "Timed out reaching \(computerName ?? "the computer")."
+                return ConnectionWords.timedOut(computerName)
             default:
                 continue
             }

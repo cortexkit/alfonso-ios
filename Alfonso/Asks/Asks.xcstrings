@@ -49,6 +49,30 @@
         }
       }
     },
+    "answer_elsewhere": {
+      "comment": "Detail under a heading that says an ask or approval can't be shown here. computer: the name of the paired computer that has it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer it on %(computer)@ instead."
+          }
+        }
+      }
+    },
+    "answer_elsewhere__the_computer": {
+      "comment": "Detail under a heading that says an ask or approval can't be shown here. The computer that has it has no name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer it on the computer instead."
+          }
+        }
+      }
+    },
     "answer_empty": {
       "comment": "Recorded form answer when the text field was submitted empty; this differs from a question that has no recorded answer.",
       "extractionState": "manual",
@@ -165,6 +189,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Approval needed"
+          }
+        }
+      }
+    },
+    "approval_not_shown": {
+      "comment": "Heading of a page whose approval this version of the app can't show.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This approval can't be shown here"
           }
         }
       }
@@ -901,6 +937,18 @@
         }
       }
     },
+    "ask_not_shown": {
+      "comment": "Heading of a page whose ask this version of the app can't show.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ask can't be shown here"
+          }
+        }
+      }
+    },
     "ask_note": {
       "comment": "Label above a note left with a closed ask, in place of the Answer label when the request was not answered.",
       "extractionState": "manual",
@@ -957,6 +1005,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opening ask"
+          }
+        }
+      }
+    },
+    "ask_option_removed": {
+      "comment": "Notice on the page of a Fonso's question after the person picked an answer that the Fonso has taken away in the meantime.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso changed this question. Pick from the current options."
           }
         }
       }

@@ -39,12 +39,20 @@ public final class ApprovalMachine: CustomStringConvertible, CustomDebugStringCo
         }
     }
 
-    /// Ask just before dispatching a queued sealed answer, in addition to checking its original deadline.
+    /// Takes over what the app knows now, and gives the words of the open page anew with it. Nil while no page is open.
+    public func know(_ app: App) throws(Failure) -> ApprovalWords.Page? {
+        let app = try Self.encode(app)
+        return try Self.call { reply in
+            Bridge.withBytes(app) { rules_approval_know(core, $0, $1, reply) }
+        }
+    }
+
+    /// Ask right before the bytes of any answer go out, beside its deadline: the request may ask something else by now.
     /// A false answer, or a thrown failure, must not result in a send.
-    public func sealedMayLeave(answer: UInt64) throws(Failure) -> Bool {
+    public func mayLeave(answer: UInt64) throws(Failure) -> Bool {
         let request = try Self.encode(["answer": answer])
         return try Self.call { reply in
-            Bridge.withBytes(request) { rules_approval_sealed_may_leave(core, $0, $1, reply) }
+            Bridge.withBytes(request) { rules_approval_may_leave(core, $0, $1, reply) }
         }
     }
 
@@ -135,6 +143,8 @@ public final class ApprovalMachine: CustomStringConvertible, CustomDebugStringCo
     public struct Reply: Decodable, ApprovalPayload {
         public let actions: [Action]
         public let page: Page?
+        /// The app's words for this page. Nil exactly when `page` is.
+        public let words: ApprovalWords.Page?
         /// If true, keep the page from the previous reply. Otherwise a nil page means there is no open page.
         public let isSamePage: Bool
         public let wakeAt: Int64?
@@ -189,6 +199,8 @@ extension ApprovalMachine {
         case open(Opening)
         case close
         case tap(Tap)
+        /// The options that allow much more were folded away.
+        case folded
         case fieldChanged(version: UInt64, bytes: UInt)
         case send(Tap)
         case sealed(version: UInt64, sealed: Sealed?)
@@ -209,7 +221,7 @@ extension ApprovalMachine {
         case names(Names)
         case appProof(computer: String, proof: AppProof)
         case signing(Signing)
-        case signed(id: UInt64, end: SignEnd)
+        case signed(id: UInt64, end: SignEnd, at: Int64)
         case introduced(id: UInt64, end: Introduced)
         case handed(number: UInt64, end: Handed)
         case vault(VaultNews)
@@ -221,6 +233,7 @@ extension ApprovalMachine {
             switch self {
             case .open(let value): try ApprovalFields.tagged("open", value, to: encoder)
             case .close: try ApprovalFields().tagged("close", to: encoder)
+            case .folded: try ApprovalFields().tagged("folded", to: encoder)
             case .tap(let value): try ApprovalFields.tagged("tap", value, to: encoder)
             case .fieldChanged(let version, let bytes):
                 try ApprovalFields(("version", version), ("bytes", bytes)).tagged("field_changed", to: encoder)
@@ -252,7 +265,7 @@ extension ApprovalMachine {
             case .appProof(let computer, let proof):
                 try ApprovalFields(("computer", computer), ("proof", proof)).tagged("app_proof", to: encoder)
             case .signing(let value): try ApprovalFields.tagged("signing", value, to: encoder)
-            case .signed(let id, let end): try ApprovalFields(("id", id), ("end", end)).tagged("signed", to: encoder)
+            case .signed(let id, let end, let at): try ApprovalFields(("id", id), ("end", end), ("at", at)).tagged("signed", to: encoder)
             case .introduced(let id, let end): try ApprovalFields(("id", id), ("end", end)).tagged("introduced", to: encoder)
             case .handed(let number, let end): try ApprovalFields(("number", number), ("end", end)).tagged("handed", to: encoder)
             case .vault(let value): try ApprovalFields.tagged("vault", value, to: encoder)
@@ -573,9 +586,9 @@ extension ApprovalMachine {
         case read(number: UInt64, call: Call)
         case openText(number: UInt64, call: Call)
         case showText(number: UInt64, paragraphs: [Paragraph])
-        case check(number: UInt64, question: CardText, who: Who, place: Place, option: CardText, about: CheckAbout)
+        case check(number: UInt64, words: ApprovalWords.Prompt)
         case endCheck(number: UInt64)
-        case sign(id: UInt64, words: SignWords, bytes: Data)
+        case sign(id: UInt64, words: ApprovalWords.Prompt, bytes: Data)
         case signByTap(id: UInt64, key: Data, bytes: Data)
         case introduce(id: UInt64, key: Data, statement: Data, signature: Data)
         case endSign(id: UInt64)
@@ -591,19 +604,6 @@ extension ApprovalMachine {
         public let operation: String
         /// Exact JSON text to send. Do not decode and re-encode it.
         public let params: String
-    }
-
-    public enum CheckAbout: Decodable, ApprovalPayload {
-        case theCard
-        case programs(withWorktrees: Bool)
-    }
-
-    public struct SignWords: Decodable, ApprovalPayload {
-        public let facts: SignedCard.Facts?
-        public let who: Who?
-        public let place: Place
-        public let vault: VaultPlace?
-        public let choice: SignedCard.Choice
     }
 
     public enum Note: Decodable, ApprovalPayload {
@@ -750,7 +750,23 @@ extension ApprovalMachine {
     public struct Choosing: Decodable, ApprovalPayload {
         public let section: Section
         public let chosen: [String]
+        /// How each thing of the section stands, in the same order. The ticks are drawn from here, because what is allowed only through the
+        /// thing that it lies in isn't among `chosen`.
+        public let rows: [Ticked]
         public let fits: Bool
+    }
+
+    public struct Ticked: Decodable, Equatable, ApprovalPayload {
+        public let mark: Mark
+        public let canChange: Bool
+        public let noLongerFollows: Bool
+    }
+
+    public enum Mark: String, Decodable, ApprovalPayload {
+        case off, partly, on, through
+
+        /// Whether it's allowed as it stands. A tap then takes it out.
+        public var isOn: Bool { self == .on || self == .through }
     }
 
     public struct Section: Decodable, ApprovalPayload {
@@ -765,7 +781,15 @@ extension ApprovalMachine {
 
     public struct Thing: Decodable, ApprovalPayload {
         public let id: String
+        /// What it's called where it stands alone.
         public let label: CardText
+        /// What its row says.
+        public let title: CardText
+        public let detail: CardText?
+        /// The thing that it lies in, such as a mailbox's account.
+        public let within: String?
+        public let staysOut: Bool
+        public let more: UInt64?
     }
 
     public struct Offer: Decodable, ApprovalPayload {
@@ -834,6 +858,14 @@ extension ApprovalMachine {
         /// What a request to spend on generated media is about. The card's own title, prompt, facts and labels are empty then, so the page
         /// says it in the app's words.
         public let media: Media?
+        /// Whose limit an ordinary card of the Spending Tracker is about. The ids only find names.
+        public let spending: SpendingFor?
+    }
+
+    public struct SpendingFor: Decodable, Equatable, ApprovalPayload {
+        public let agentID: String?
+        public let projectID: String?
+        public let credentialID: String?
     }
 
     public struct Media: Decodable, ApprovalPayload {
@@ -904,7 +936,7 @@ extension ApprovalMachine {
     }
 
     public enum Kind: Decodable, ApprovalPayload {
-        case consent, toolPermission, macosPermission, sandboxEscape, install, permission, settings, secretUse
+        case consent, toolPermission, macosPermission, sandboxEscape, install, flowDecision, permission, settings, secretUse
         case vaultAccess, recoveryFile
         case other(word: String)
     }

@@ -288,7 +288,7 @@ private final class RoomRowBuilder {
             border: Ink.hairline, radius: 16)
         card.isPostCard = post.seq != nil
         let footer: String? = if let pending = post.pending, pending.problem == nil { pending.statusLine }
-            else { post.time?.formatted(.dateTime.hour().minute()) }
+            else { post.time.map { SentenceValues().time($0) } }
         let time = footer.map { label($0, font: Self.meta, color: Ink.inkFaint, width: bodyWidth) }
         let lane = width - side
         if post.mine {

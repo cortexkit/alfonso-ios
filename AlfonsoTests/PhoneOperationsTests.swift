@@ -224,7 +224,7 @@ struct PhoneOperationsTests {
         #expect(visit.answer?.modules.isEmpty == true)
         #expect(visit.checkedAt == checked)
         #expect(PhoneOperationsCopy.answerStatus(failed: visit.failed, checkedAt: visit.checkedAt, computer: visit.computerName)
-            == "Not checked since \(checked.formatted(date: .omitted, time: .shortened))")
+            == "Not checked since \(SentenceValues().time(checked))")
         #expect(PhoneOperationsCopy.answerStatus(failed: true, checkedAt: nil, computer: "home-mac") == "home-mac isn't answering")
         visit.disappear(modulesPage)
         try #require(await WatchTestSupport.eventually { client.feed.readerStopped })

@@ -392,7 +392,6 @@ extension VaultAccessApprovalTests {
     @Test func onlyDeviceListsExposeVaultAccessAndGenericTapsCannotAnswerIt() async throws {
         let record = try F.record()
         let client = F.client()
-        let store = F.store([client])
         await client.vault.script(.consentListPending, .body(try F.bodyText("phone-list-reply", method: .consentListPending)))
         await client.vault.script(.consentGet, .body(try F.bodyText("grant-with-computer-get-reply", method: .consentGet)))
         let page = try #require(try await client.pendingConsents().page)
@@ -408,9 +407,8 @@ extension VaultAccessApprovalTests {
         #else
         #expect(malformed.page?.unreadable.count == 1)
         #endif
-        let choice = try #require(record.option(id: "allow"))
-        await store.tap(choice, on: record)
-        await store.tap(choice, on: record)
+        try #require(record.option(id: "allow") != nil)
+        expectSpecializedApprovalScreen(record, in: F.store([client]), body: VaultAccessCardView.self)
         let lists = await client.bodies(.consentListPending)
         let gets = await client.bodies(.consentGet)
         for body in lists + gets {

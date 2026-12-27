@@ -45,18 +45,3 @@ struct ComputerAbsenceEvidence: Sendable {
         closesInARow = isClosed ? closesInARow + 1 : 0
     }
 }
-
-/// The words for a computer that can't be reached, where "Not answering" alone wouldn't help.
-enum ComputerAbsenceWords {
-    /// In place of the computer's connection state.
-    static let notInAccount = "Isn't in your account any more"
-
-    static func explanation(_ absence: ComputerAbsence, computer: String) -> String? {
-        switch absence {
-        case .silent: nil
-        case .notInAccount: "If you don't use it any more, remove it below."
-        case .accountUnreachable: "Couldn't ask for the way to \(computer). Your account can't be reached right now."
-        case .closesUnanswered: "This phone may have been unpaired there."
-        }
-    }
-}

@@ -127,14 +127,15 @@ final class DocumentReaderPage: DocumentPageController {
         }
     }
 
-    private let noun: String
+    /// Whether the notices call the document a file. One that a Fonso made or shared without a path is a document.
+    private let isFile: Bool
     private let read: () -> Input
     private let load: () async -> Void
     private var input: Input?
     private var readTask: Task<Void, Never>?
 
     init(model: ChatDocumentReaderModel, close: @escaping () -> Void) {
-        noun = model.noun
+        isFile = model.isFile
         read = { Input(reading: model.reading, review: model.review, page: model.page, mode: model.page?.mode) }
         load = { await model.load() }
         super.init(title: model.document.title, mime: model.mime, digest: model.digest, close: close)
@@ -144,7 +145,7 @@ final class DocumentReaderPage: DocumentPageController {
     init(title: String, mime: String, digest: String, noun: String, reading: DocumentReading,
          load: @escaping () async -> Void = {}, close: @escaping () -> Void = {},
          review: ReviewReaderModel? = nil, page: PageViewModel? = nil) {
-        self.noun = noun
+        isFile = noun == "file"
         read = { Input(reading: reading, review: review, page: page, mode: page?.mode) }
         self.load = load
         super.init(title: title, mime: mime, digest: digest, close: close)
@@ -217,18 +218,21 @@ final class DocumentReaderPage: DocumentPageController {
         case .pdf(let data): show(PDFReaderSurface(data: data))
         case .undecodablePDF: show(PDFReaderSurface.unreadableNotice())
         case .undecodableText:
-            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: "Warning",
-                                      title: "This text \(noun) could not be decoded."))
+            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: String(localized: .Pages.symbolWarning),
+                title: isFile ? String(localized: .Pages.fileTextUndecodable) : String(localized: .Pages.documentTextUndecodable)))
         case .undecodableImage:
-            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: "Warning",
-                                      title: "This image \(noun) could not be decoded."))
+            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: String(localized: .Pages.symbolWarning),
+                title: isFile ? String(localized: .Pages.fileImageUndecodable) : String(localized: .Pages.documentImageUndecodable)))
         case .unknown(let digest):
-            show(AskAttachmentMessage(symbol: "doc", symbolLabel: "Document", title: "This kind of file can't be shown here.", detail: digest))
+            show(AskAttachmentMessage(symbol: "doc", symbolLabel: String(localized: .Pages.symbolDocument),
+                title: String(localized: .Pages.fileKindNotShown), detail: digest))
         case .refused(let message):
-            show(AskAttachmentMessage(symbol: "nosign", symbolLabel: "Stop", title: "This \(noun) can't be opened here.", detail: message))
+            show(AskAttachmentMessage(symbol: "nosign", symbolLabel: String(localized: .Pages.symbolStop),
+                title: isFile ? String(localized: .Pages.fileCannotOpen) : String(localized: .Pages.documentCannotOpen), detail: message))
         case .failed(let message):
-            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: "Warning",
-                title: "Couldn't fetch this \(noun).", detail: message, retry: { [weak self] in self?.startRead() }))
+            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: String(localized: .Pages.symbolWarning),
+                title: isFile ? String(localized: .Pages.fileNotFetched) : String(localized: .Pages.documentNotFetched),
+                detail: message, retry: { [weak self] in self?.startRead() }))
         }
     }
 

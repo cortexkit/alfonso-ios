@@ -41,7 +41,7 @@
     ],
     "frame" : [
       [
-        18.000000000000004,
+        18,
         130
       ],
       [
@@ -59,15 +59,15 @@
     ],
     "frame" : [
       [
-        36,
-        184.33333333333334
+        32,
+        180.33333333333334
       ],
       [
-        133,
-        27.666666666666657
+        198,
+        19.333333333333343
       ]
     ],
-    "label" : "Copy a login",
+    "label" : "Already answered: “Allow”",
     "readingOrder" : 3,
     "traits" : 64
   },
@@ -77,15 +77,15 @@
     ],
     "frame" : [
       [
-        36,
-        224
+        33.5,
+        209.66666666666666
       ],
       [
-        328,
-        36
+        207.66666666666666,
+        18
       ]
     ],
-    "label" : "PLEX wants to copy your github.com login from a browser on this computer",
+    "label" : "Approved, but it didn’t run.",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -95,15 +95,15 @@
     ],
     "frame" : [
       [
-        37.5,
-        272
+        36,
+        281.66666666666663
       ],
       [
-        210.66666666666666,
-        18
+        133,
+        27.666666666666686
       ]
     ],
-    "label" : "github.com, api.github.com",
+    "label" : "Copy a login",
     "readingOrder" : 5,
     "traits" : 64
   },
@@ -113,15 +113,15 @@
     ],
     "frame" : [
       [
-        20,
-        330.00000000000006
+        36,
+        321.3333333333333
       ],
       [
-        70.66666666666667,
-        14.333333333333314
+        328,
+        36
       ]
     ],
-    "label" : "OUTCOME",
+    "label" : "PLEX wants to copy your github.com login from a browser on this computer",
     "readingOrder" : 6,
     "traits" : 64
   },
@@ -131,15 +131,15 @@
     ],
     "frame" : [
       [
-        32,
-        366.33333333333337
+        37.5,
+        369.3333333333333
       ],
       [
-        260.6666666666667,
-        19.333333333333314
+        210.66666666666666,
+        18
       ]
     ],
-    "label" : "Answered on another device: Allow",
+    "label" : "github.com, api.github.com",
     "readingOrder" : 7,
     "traits" : 64
   },
@@ -149,15 +149,15 @@
     ],
     "frame" : [
       [
-        33.5,
-        395.66666666666674
+        20,
+        427.33333333333337
       ],
       [
-        207.66666666666666,
-        18
+        144,
+        14.333333333333314
       ]
     ],
-    "label" : "Approved, but it didn't run.",
+    "label" : "WHAT PLEX WILL DO",
     "readingOrder" : 8,
     "traits" : 64
   },
@@ -167,15 +167,15 @@
     ],
     "frame" : [
       [
-        20,
-        449.6666666666667
+        32,
+        463.6666666666667
       ],
       [
-        144,
-        14.333333333333314
+        338,
+        54.00000000000006
       ]
     ],
-    "label" : "WHAT PLEX WILL DO",
+    "label" : "Copy the github.com session cookie from Chrome into the Fonso's own browser, then open the pull request it was asked to review.",
     "readingOrder" : 9,
     "traits" : 64
   },
@@ -186,25 +186,7 @@
     "frame" : [
       [
         32,
-        486
-      ],
-      [
-        338,
-        54
-      ]
-    ],
-    "label" : "Copy the github.com session cookie from Chrome into the Fonso's own browser, then open the pull request it was asked to review.",
-    "readingOrder" : 10,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        32,
-        590
+        567.6666666666667
       ],
       [
         338,
@@ -212,7 +194,7 @@
       ]
     ],
     "label" : "Details",
-    "readingOrder" : 11,
+    "readingOrder" : 10,
     "traits" : 1
   }
 ]

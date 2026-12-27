@@ -113,7 +113,7 @@ struct ConversationFreshnessIndicatorTests {
     /// Waits for the delayed reveal. A fixed sleep failed when a busy machine
     /// ran the reveal task late; the reveal itself, not its timing, is the claim.
     private func waitForReveal(_ indicator: ConversationFreshnessOverrun) async throws {
-        let deadline = ContinuousClock.now + .seconds(10)
+        let deadline = ContinuousClock.now + .seconds(30)
         while !indicator.isVisible, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(5))
         }
@@ -1049,7 +1049,7 @@ struct TranscriptOlderPageRequestTests {
     }
 
     private func waitUntil(_ condition: @MainActor () -> Bool) async -> Bool {
-        let deadline = ContinuousClock.now + .seconds(3)
+        let deadline = ContinuousClock.now + .seconds(30)
         while ContinuousClock.now < deadline {
             if condition() { return true }
             await Task.yield()

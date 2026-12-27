@@ -47,7 +47,7 @@ struct PermissionsLastReadTests {
         let page = page(client)
         await page.reload()
         #expect(await client.calls(.permissionsListAll).first?.clientFeatures?.contains("last-read-permissions") == true)
-        #expect(page.lastReadNotes == [Self.note] && page.unreadableModules.isEmpty)
+        #expect(page.lastReadNotes == [TroubleNote(Self.note)] && page.unreadableModules.isEmpty)
         #expect(Set(rows(page).map(\.grant.id)) == ["mail-allow", "mail-deny", "mail-pending", "mail-shared"])
         let old = PermissionsPresentation.notChecked(Self.readAt, now: Self.now)
         for row in rows(page) {
@@ -55,7 +55,7 @@ struct PermissionsLastReadTests {
             #expect(shown.stale == old)
             #expect(shown.canRevoke == (row.grant.id != "mail-pending") && shown.revokePending == (row.grant.id == "mail-pending"))
         }
-        #expect(page.lastReadNotes(for: [try row("mail-allow", on: page)]) == [Self.note])
+        #expect(page.lastReadNotes(for: [try row("mail-allow", on: page)]) == [TroubleNote(Self.note)])
         #expect(page.lastReadNotes(for: []).isEmpty)
     }
 
@@ -71,7 +71,7 @@ struct PermissionsLastReadTests {
             let page = page(client)
             await page.reload()
             #expect(rows(page).isEmpty, "\(file)")
-            #expect(page.unreadableModules == [line].compactMap { $0 } && page.lastReadNotes == [note].compactMap { $0 }, "\(file)")
+            #expect(page.unreadableModules.map(\.text) == [line].compactMap { $0 } && page.lastReadNotes.map(\.text) == [note].compactMap { $0 }, "\(file)")
         }
     }
 

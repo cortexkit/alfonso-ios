@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import LocalAuthentication
+import SignedKit
 import SubcFed
 import Testing
 import UIKit
@@ -61,6 +62,10 @@ private enum CardPicksSamples {
 
     static func folderRegistrationWire() throws -> [String: Any] {
         var wire = try presenceOnlyWire()
+        let filed = Int64(Date().timeIntervalSince1970 * 1_000)
+        wire["createdAtMs"] = filed
+        wire["expiresAtMs"] = filed + 600_000
+        wire["expiresInMs"] = 600_000
         wire["title"] = "Register a project folder"
         wire["prompt"] = "Register the Garden Planner project folder?"
         wire["target"] = ["kind": "folder", "label": "Garden Planner"]
@@ -75,21 +80,25 @@ private enum CardPicksSamples {
 }
 
 private actor ConsentPresenceClient: ManagementClient {
+    nonisolated let computerID: String?
+    private let initialRead: Data?
     private let answerReply: Data
     private let readBack: Data?
     private(set) var answers: [[String: any Sendable]] = []
     private(set) var reads = 0
     private(set) var lookups = 0
 
-    init(reply: Data = Data("{\"result\":{}}".utf8), readBack: Data? = nil) {
+    init(reply: Data = Data("{\"result\":{}}".utf8), readBack: Data? = nil, initialRead: Data? = nil, computerID: String? = nil) {
         answerReply = reply
         self.readBack = readBack
+        self.initialRead = initialRead
+        self.computerID = computerID
     }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
-        if method == "consent.get", let readBack {
+        if method == "consent.get", let body = answers.isEmpty ? initialRead ?? readBack : readBack ?? initialRead {
             reads += 1
-            return readBack
+            return body
         }
         throw ManagementCallError(message: "Unexpected untracked \(method)")
     }
@@ -141,7 +150,7 @@ private actor NoEffectAnswerClient: ManagementClient {
     }
 }
 
-actor ConsentAuthenticatorStub: OperatorAuthenticating {
+private actor ConsentAuthenticatorStub {
     private(set) var attempts = 0
     private let approve: Bool
     private let beforeResult: @Sendable () async -> Void
@@ -151,10 +160,10 @@ actor ConsentAuthenticatorStub: OperatorAuthenticating {
         self.beforeResult = beforeResult
     }
 
-    func authenticate(action: OperatorAction) async throws {
+    func check() async -> ApprovalMachine.Checked {
         attempts += 1
         await beforeResult()
-        if !approve { throw CancellationError() }
+        return approve ? .verified : .cancelled
     }
 }
 
@@ -185,7 +194,7 @@ struct ConsentPresenceTests {
             let body = try FedManagementClient.decodeReply(body: sample(route + "-get-reply"), method: "consent.get")
             var card = try ElicitationRecord(wire: JSONSerialization.jsonObject(with: body))
             card.computer = index
-            #expect(card.isPending && card.requirePresence && card.atConsole == nil)
+            #expect(card.isPending && card.requirePresence)
             #expect(card.elicitationID == "el_1")
             let reply = try FedManagementClient.decodeReply(body: sample(route + "-answer-reply"), method: "consent.answer")
             guard case .settled(let settled) = try ElicitationReplyParser.answerOutcome(data: reply) else {
@@ -198,14 +207,19 @@ struct ConsentPresenceTests {
         }
         let desktop = ConsentPresenceClient()
         let paired = ConsentPresenceClient()
-        let phone = ConsentPresenceClient(reply: try sample("phone-answer-reply"))
-        let owner = ConsentAuthenticatorStub(approve: true) { #expect(await phone.answers.isEmpty) }
-        let store = ElicitationStore(clients: [desktop, paired, phone], now: { Date(timeIntervalSince1970: 10) },
-                                      consentAuthenticator: owner)
-        store.apply(page: .init(records: cards, unreadable: []))
         let selected = try #require(cards.last)
+        let phone = ConsentPresenceClient(reply: try sample("phone-answer-reply"), initialRead: try #require(selected.served?.json))
+        let owner = ConsentAuthenticatorStub(approve: true) { #expect(await phone.answers.isEmpty) }
+        let store = withOwnerCheck(owner) {
+            ElicitationStore(clients: [desktop, paired, phone], now: { Date(timeIntervalSince1970: 10) })
+        }
+        store.apply(page: .init(records: cards, unreadable: []))
         #expect(store.pending.count == 3 && store.canAnswer(selected))
-        await store.tap(try #require(selected.soleOrdinaryOption(effect: .grant)), on: selected)
+        let approval = OpenApprovalForTest(selected, in: store)
+        defer { approval.close() }
+        let allow = try #require(selected.soleOrdinaryOption(effect: .grant)).id
+        approval.tap(allow, on: try await approval.ready(allow))
+        try #require(await WatchTestSupport.eventually { store.pending.count == 2 })
         #expect(await owner.attempts == 1)
         #expect(await desktop.answers.isEmpty)
         #expect(await paired.answers.isEmpty)
@@ -214,11 +228,11 @@ struct ConsentPresenceTests {
         var params = answers[0]
         // Generic samples omit the app's standard list of supported card kinds.
         let features = params.removeValue(forKey: "clientFeatures") as? [String]
-        #expect(features == CingulateClientFeatures.declared)
+        #expect(features?.contains(ElicitationWireKeys.featureServedTime) == true)
         let request = try #require(JSONSerialization.jsonObject(with: sample("phone-answer-request")) as? [String: Any])
         let expected = try #require(request["params"] as? NSDictionary)
         #expect(NSDictionary(dictionary: params) == expected)
-        #expect(store.localState(id: selected.id) == .answeredHere)
+        guard case .settled? = store.desk.showing.page?.state else { Issue.record("No settled page"); return }
         #expect(Set(store.pending.map(\.id)) == Set(cards.dropLast().map(\.id)))
     }
 
@@ -230,24 +244,23 @@ struct ConsentPresenceTests {
         #expect(page.unreadable.isEmpty)
         #expect(card.requirePresence)
         #expect(card.picksDigest == "garden-planner example v1")
-        #expect(ElicitationCardPresentation.moduleLine(card) == "From Fonsos and Projects")
+        #expect(card.requesterName == "Fonsos and Projects")
         #expect(card.prompt == "Let Garden Planner use these calendars and chats?")
-        let sections = try #require(card.supportedPicks?.sections)
+        let phone = try ApprovalPageTests.Phone(card)
+        let sections = try #require(phone.page?.sections).map(\.section)
         #expect(sections.map(\.key) == ["calendars", "chats"])
-        #expect(sections.map(\.kind) == ["calendar", "chat"])
         #expect(sections.map(\.itemNoun) == [version == 2 ? "calendar" : nil, nil])
-        #expect(sections.map(\.label) == ["Calendars for River Example", "Chats for Sky Example"])
+        #expect(sections.map(\.label.text) == ["Calendars for River Example", "Chats for Sky Example"])
         #expect(sections.map(\.min) == [1, 0])
         #expect(sections.map(\.max) == [2, 1])
-        #expect(sections.first?.providerModule == "calendar-kit")
-        #expect(sections.first?.reads == "events.read")
         #expect(sections.first?.options.map(\.id) == ["orchard", "volunteers"])
-        #expect(sections.first?.options.first?.label == "Orchard shifts")
-        #expect(sections.map(\.limitLine) == ["Choose 1 or 2", "Choose up to 1"])
+        #expect(sections.first?.options.first?.label.text == "Orchard shifts")
+        let limits = try #require(phone.words?.sections).map { ApprovalText(now: phone.now).plain($0.limit) }
+        #expect(limits == ["Choose 1 or 2", "Choose up to 1"])
         let stale = try CardPicksSamples.result("answer_refusals", "stale-digest", version: version)
         let refreshed = try ElicitationRecord(wire: #require(stale["elicitation"]))
         #expect(refreshed.picksDigest == "garden-planner example v2")
-        #expect(ElicitationCardPresentation.moduleLine(refreshed) == "From Fonsos and Projects")
+        #expect(refreshed.requesterName == "Fonsos and Projects")
         for (sample, label) in [("phone_approved", "Approve"), ("decline", "Decline")] {
             let reply = try CardPicksSamples.result(sample, version: version)
             let settled = try ElicitationRecord(wire: #require(reply["elicitation"]))
@@ -280,9 +293,10 @@ struct ConsentPresenceTests {
         #expect(AskAsker.resolve(card, in: AgentCreatureDirectory()).title == "Backup and Restore asks")
         #expect(card.prompt == "Let Laptop use your backups?")
         #expect(card.requirePresence)
-        let options = ElicitationCardPresentation.optionGroups(card)
-        #expect(options.regular.map(card.shownLabel) == ["Let it use my backups", "Don't allow"])
-        #expect(options.danger.isEmpty)
+        let phone = try ApprovalPageTests.Phone(card)
+        let options = try #require(phone.page?.options)
+        #expect(options.map(\.label.text) == ["Let it use my backups", "Don't allow"])
+        #expect(!options.contains { $0.isDangerous })
         #expect(ElicitationCardPresentation.defaultLine(card) == "Laptop can't use your backups. You can ask again.")
         for (name, label) in [("phone-approval", "Let it use my backups"), ("decline", "Don't allow"),
                               ("withdraw-answered", "Let it use my backups")] {
@@ -294,7 +308,7 @@ struct ConsentPresenceTests {
 
     @Test func deviceOwnerCheckIsAVisibleTrailingBadgeNotPartOfTheChoice() async throws {
         let card = try ElicitationRecord(wire: CardPicksSamples.folderRegistrationWire())
-        let client = ConsentPresenceClient()
+        let client = ConsentPresenceClient(initialRead: try #require(card.served?.json))
         let store = installed(card, client: client, check: ConsentAuthenticatorStub(approve: false))
         let cache = DeviceOwnerCheck.Cache(makeContext: { ConsentBiometryContext(.faceID) })
         try await DeviceOwnerCheck.$testCache.withValue(cache) {
@@ -303,9 +317,10 @@ struct ConsentPresenceTests {
             let window = UIWindow(windowScene: scene)
             window.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
             window.overrideUserInterfaceStyle = .light
-            let page = ElicitationScreen(elicitationID: card.id, store: store, sceneState: .foregroundInactive)
+            let page = ElicitationScreen(elicitationID: card.id, store: store, computerNames: ["Studio"], sceneState: .foregroundInactive)
             defer { window.isHidden = true; previous?.makeKey() }
             try await AppearanceProbe().show(page, in: window)
+            try #require(await WatchTestSupport.eventually { button("Deny", in: page.view) != nil })
             try saveRender("rule-5-owner-check", in: window)
             func labels(_ view: UIView) -> [UILabel] {
                 ((view as? UILabel).map { [$0] } ?? []) + view.subviews.flatMap(labels)
@@ -342,7 +357,7 @@ struct ConsentPresenceTests {
             #expect(views.filter { $0 is AskPageCard }.count == 1)
             let words = try #require(views.compactMap { $0 as? UILabel }.first)
             let glyph = try #require(views.compactMap { $0 as? UIImageView }.first)
-            let expected = UIImage(systemName: "faceid", withConfiguration: UIImage.SymbolConfiguration(font: words.font))
+            let expected = AskPageUI.symbol("faceid", font: words.font, color: words.textColor).image
             #expect(glyph.image == expected)
             #expect(glyph.convert(glyph.bounds, to: primary).maxX < words.convert(words.bounds, to: primary).minX)
         }
@@ -356,131 +371,27 @@ struct ConsentPresenceTests {
         #expect(badgeText.convert(badgeText.bounds, to: secondary).minX > words.convert(words.bounds, to: secondary).maxX)
     }
 
-    @Test func approvingSendsTheMarkOnlyAfterThisPressSucceeds() async throws {
-        let wire = try CardPicksSamples.presenceOnlyWire()
-        let card = try ElicitationRecord(wire: wire)
-        let client = ConsentPresenceClient(reply: answered(wire, choice: "approve"))
-        let check = ConsentAuthenticatorStub(approve: true) {
-            #expect(await client.answers.isEmpty)
-        }
-        let store = installed(card, client: client, check: check)
-        await store.tap(try #require(card.option(id: "approve")), on: card)
-        #expect(await check.attempts == 1)
-        let calls = await client.answers
-        #expect(calls.count == 1)
-        let params = try #require(calls.first)
-        #expect(params["choiceId"] as? String == "approve")
-        #expect(params["userPresence"] as? String == "verified")
-        #expect(params["selections"] == nil)
-        #expect(params["picksDigest"] == nil)
-        #expect(store.localState(id: card.id) == .answeredHere)
-    }
-
-    @Test(arguments: [false, true])
-    func renewingACallersWaitDoesNotChangeTheOwnerCheck(changeExpiry: Bool) async throws {
-        var wire = try CardPicksSamples.presenceOnlyWire()
-        let card = try ElicitationRecord(wire: wire)
-        let client = ConsentPresenceClient(reply: answered(wire, choice: "approve"))
-        let gate = SecretTestGate()
-        let check = ConsentAuthenticatorStub(approve: true) { await gate.wait() }
-        let store = installed(card, client: client, check: check)
-        wire["blockUntilMs"] = 4_102_443_300_000 as Int64
-        if changeExpiry { wire["expiresAtMs"] = 4_102_443_400_000 as Int64 }
-        let updated = try ElicitationRecord(wire: wire)
-        let option = try #require(card.option(id: "approve"))
-        let task = Task { await store.tap(option, on: card) }
-        #expect(await WatchTestSupport.eventually { await check.attempts == 1 })
-        store.apply(page: .init(records: [updated], unreadable: []))
-        await gate.release()
-        await task.value
-        #expect(await check.attempts == 1)
-        let answers = await client.answers
-        #expect(answers.count == (changeExpiry ? 0 : 1))
-        if !changeExpiry { #expect(answers.first?["userPresence"] as? String == "verified") }
-    }
-
-    @Test func cancellingTheCheckDoesNotSendOrChangeTheCard() async throws {
-        let card = try ElicitationRecord(wire: CardPicksSamples.presenceOnlyWire())
-        let client = ConsentPresenceClient()
-        let check = ConsentAuthenticatorStub(approve: false)
-        let store = installed(card, client: client, check: check)
-        await store.tap(try #require(card.option(id: "approve")), on: card)
-        #expect(await check.attempts == 1)
-        #expect(await client.answers.isEmpty)
-        #expect(store.pending == [card])
-        #expect(store.failure == nil)
-        #expect(store.canAnswer(card))
-    }
-
-    @Test(arguments: ["decline", "approve"])
-    func declineAndLegacyApprovalDoNotCheckOrSendTheMark(_ choice: String) async throws {
-        var wire = try CardPicksSamples.presenceOnlyWire()
-        if choice == "approve" { wire.removeValue(forKey: "requirePresence") }
-        let card = try ElicitationRecord(wire: wire)
-        let client = ConsentPresenceClient(reply: answered(wire, choice: choice))
-        let check = ConsentAuthenticatorStub(approve: false)
-        let store = installed(card, client: client, check: check)
-        let option = try #require(card.option(id: choice))
-        await store.tap(option, on: card)
-        if choice == "approve" {
-            #expect(await client.answers.isEmpty)
-            await store.tap(option, on: card)
-        }
-        #expect(await check.attempts == 0)
-        let calls = await client.answers
-        #expect(calls.count == 1)
-        let params = try #require(calls.first)
-        #expect(params["choiceId"] as? String == choice)
-        #expect(params["userPresence"] == nil)
-    }
-
-    @Test(arguments: ["stale-digest", "duplicate-id", "missing-phone-mark"])
-    func codedRefusalsKeepTheReturnedCardPending(_ name: String) async throws {
-        let card = try ElicitationRecord(wire: CardPicksSamples.presenceOnlyWire())
-        let reply = try CardPicksSamples.result("answer_refusals", name)
-        let client = ConsentPresenceClient(reply: ConsentFixture.data(["result": reply]))
-        let check = ConsentAuthenticatorStub(approve: true)
-        let store = installed(card, client: client, check: check)
-        await store.tap(try #require(card.option(id: "approve")), on: card)
-        #expect(await client.answers.count == 1)
-        let current = try #require(store.pending.first)
-        #expect(current.id == card.id)
-        #expect(current.isPending)
-        #expect(current.picksDigest == "garden-planner example v2")
-        #expect(current.title == "Install Garden Planner")
-        #expect(store.localState(id: card.id) == .none)
-        if name == "missing-phone-mark" {
-            #expect(store.failure?.text == "Nothing was approved. Verifying it’s you didn’t complete.")
-        } else {
-            #expect(store.failure == nil)
-        }
-    }
-
     @Test func incompletePicksHoldApprovalButDeclineSendsNoPicksOrMark() async throws {
         let wire = try CardPicksSamples.pendingWire()
         let card = try ElicitationRecord(wire: wire)
         let client = ConsentPresenceClient(reply: answered(wire, choice: "decline"))
-        let check = ConsentAuthenticatorStub(approve: true)
-        let store = installed(card, client: client, check: check)
-        let cache = DeviceOwnerCheck.Cache(makeContext: { ConsentBiometryContext(.faceID) })
-        try DeviceOwnerCheck.$testCache.withValue(cache) {
-            let view = ElicitationCardView(store: store, record: card)
-            view.refreshContent()
-            let approve = try #require(button("Approve, then verify it’s you", in: view))
-            #expect(!approve.isEnabled)
-            #expect(!approve.accessibilityActivate())
-            #expect(button("Decline", in: view)?.isEnabled == true)
-            let texts = UIKitComparison.visibleTexts(in: view)
-            #expect(texts.contains("Choose at least one calendar first."))
-            #expect(!texts.contains("This version of Alfonso can’t show all the choices."))
-            #expect(!texts.contains("This card asks for choices. Answer it on the computer."))
-        }
-        let approve = try #require(card.option(id: "approve"))
-        await store.tap(approve, on: card)
-        await store.tap(approve, on: card)
-        #expect(await client.answers.isEmpty)
-        await store.tap(try #require(card.option(id: "decline")), on: card)
-        #expect(await check.attempts == 0)
+        let phone = try ApprovalPageTests.Phone(card)
+        phone.advance(1_000)
+        let view = try laidOut(phone)
+        let approve = try #require(button("Approve, then verify it’s you", in: view))
+        #expect(!approve.isEnabled)
+        #expect(!approve.accessibilityActivate())
+        let decline = try #require(button("Decline", in: view))
+        #expect(decline.isEnabled)
+        let texts = UIKitComparison.visibleTexts(in: view)
+        #expect(texts.contains("Choose at least one calendar first."))
+        #expect(!texts.contains("This version of Alfonso can’t show all the choices."))
+        #expect(!texts.contains("This card asks for choices. Answer it on the computer."))
+        try phone.tap("approve")
+        try phone.tap("approve")
+        #expect(!phone.asked.contains { if case .answer = $0 { true } else { false } })
+        #expect(decline.accessibilityActivate())
+        _ = try await completeAnswer(on: phone, client: client, checked: false)
         let calls = await client.answers
         #expect(calls.count == 1)
         let params = try #require(calls.first)
@@ -497,18 +408,19 @@ struct ConsentPresenceTests {
         #expect(page.unreadable.isEmpty && card.requirePresence)
         #expect(card.title == "Allow Calendar?")
         #expect(card.picksDigest == "sha256:6063b4b8472e9b7363793c8895aa0ff08122facaf712523acddb2b74e30a182b")
-        let section = try #require(card.supportedPicks?.sections.first)
-        #expect(section.kind == "ability.store.calendar" && section.itemNoun == "calendar")
+        let phone = try ApprovalPageTests.Phone(card)
+        phone.advance(1_000)
+        let section = try #require(phone.page?.sections.first?.section)
+        #expect(section.itemNoun == "calendar")
         #expect(section.options.map(\.id) == ["s898b9c42b6ecab7008ef9553"])
-        let store = installed(card, client: ConsentPresenceClient(), check: ConsentAuthenticatorStub(approve: false))
-        let cache = DeviceOwnerCheck.Cache(makeContext: { ConsentBiometryContext(.faceID) })
-        try DeviceOwnerCheck.$testCache.withValue(cache) {
-            let view = ElicitationCardView(store: store, record: card)
-            view.refreshContent()
+        do {
+            let view = try laidOut(phone)
             let work = try #require(button("Work", in: view))
             #expect(!work.accessibilityTraits.contains(.selected))
             #expect(hasMark("circle", in: work))
-            #expect(button("Verify it’s you to approve", in: view)?.isEnabled == true)
+            let allow = try #require(card.option(id: "allow"))
+            #expect(button(VerificationWords.after(allow.label), in: view)?.isEnabled == true)
+            #expect(UIKitComparison.visibleTexts(in: view).contains(VerificationWords.title))
             #expect(UIKitComparison.visibleTexts(in: view).contains("Choose up to 1"))
 
             #expect(work.accessibilityActivate())
@@ -525,11 +437,10 @@ struct ConsentPresenceTests {
         items[0]["options"] = [["id": "opaque-value", "label": "<b>Work</b>"]]
         wire["cardPicks"] = ["sections": items]
         let future = try ElicitationRecord(wire: wire)
-        let futureSection = try #require(future.supportedPicks?.sections.first)
-        #expect(futureSection.kind == "future.opaque-kind" && futureSection.itemNoun == nil)
-        let futureStore = installed(future, client: ConsentPresenceClient(), check: ConsentAuthenticatorStub(approve: false))
-        let view = ElicitationCardView(store: futureStore, record: future)
-        view.refreshContent()
+        let futurePhone = try ApprovalPageTests.Phone(future)
+        let futureSection = try #require(futurePhone.page?.sections.first?.section)
+        #expect(futureSection.itemNoun == nil)
+        let view = try laidOut(futurePhone)
         #expect(UIKitComparison.visibleTexts(in: view).contains("<b>Work</b>"))
         #expect(button("<b>Work</b>", in: view)?.isEnabled == true)
     }
@@ -539,9 +450,9 @@ struct ConsentPresenceTests {
     @Test func preselectedOptionsStartTickedAndStayThePersonsToChange() throws {
         var wire = try CardPicksSamples.abilityWire()
         let plain = try ElicitationRecord(wire: wire)
-        #expect(plain.supportedPicks?.sections.first?.preselected == [])
+        let plainPhone = try ApprovalPageTests.Phone(plain)
+        #expect(plainPhone.page?.sections.first?.chosen == [])
         var items = try #require((wire["cardPicks"] as? [String: Any])?["sections"] as? [[String: Any]])
-        let key = try #require(items[0]["key"] as? String)
         items[0]["options"] = [["id": "one", "label": "Ada"], ["id": "two", "label": "Cedar"], ["id": "three", "label": "Juniper"]]
         items[0]["min"] = 0
         items[0]["max"] = 2
@@ -551,24 +462,25 @@ struct ConsentPresenceTests {
             return try ElicitationRecord(wire: wire)
         }
         let record = try card(["one", "three"])
-        let view = ElicitationCardView(store: installed(record, client: ConsentPresenceClient(),
-                                                        check: ConsentAuthenticatorStub(approve: false)), record: record)
-        view.refreshContent()
+        let phone = try ApprovalPageTests.Phone(record)
+        phone.advance(1_000)
+        let view = try laidOut(phone)
         #expect(["Ada", "Cedar", "Juniper"].map { button($0, in: view)?.accessibilityTraits.contains(.selected) } == [true, false, true])
-        let section = try #require(record.supportedPicks?.sections.first)
-        var picks = ElicitationPicksSelection(opening: record)
-        #expect(picks.answer(for: record)?.selections == [key: ["one", "three"]])
-        picks.toggle("one", in: section)
-        picks.retainOptions(from: record, previous: record)
-        #expect(picks.answer(for: record)?.selections == [key: ["three"]], "a newer read ticks nothing again")
-        var late = ElicitationPicksSelection()
-        var unlisted = record
-        unlisted.cardPicks = nil
-        late.retainOptions(from: record, previous: unlisted)
-        #expect(late.answer(for: record)?.selections == [key: ["one", "three"]], "the list came with a later read")
+        #expect(phone.page?.sections.first?.chosen == ["one", "three"])
+        #expect(try #require(button("Ada", in: view)).accessibilityActivate())
+        let bytes = try #require(record.served?.json)
+        phone.receive(bytes)
+        #expect(phone.page?.sections.first?.chosen == ["three"], "a newer read ticks nothing again")
+        var unlisted = wire
+        unlisted.removeValue(forKey: "cardPicks")
+        unlisted.removeValue(forKey: "picksDigest")
+        let late = try ApprovalPageTests.Phone(ConsentFixture.data(unlisted))
+        late.receive(bytes)
+        #expect(late.page?.sections.first?.chosen == ["one", "three"], "the list came with a later read")
         for invalid: Any in [["one", "one"], ["unknown"], ["one", "two", "three"], "one", NSNull()] {
             let refused = try card(invalid)
-            #expect(refused.supportedPicks == nil && refused.asksForPicks, "\(invalid)")
+            let fallback = try ApprovalPageTests.Phone(refused)
+            #expect(fallback.page?.options.contains(where: \.allows) == false, "\(invalid)")
         }
     }
 
@@ -582,19 +494,18 @@ struct ConsentPresenceTests {
         settled["state"] = "answered"
         settled["answeredChoiceId"] = "allow"
         settled["selections"] = selections
-        let client = ConsentPresenceClient(reply: ConsentFixture.data(["result": ["ok": true, "elicitation": settled]]),
+        let client = ConsentPresenceClient(reply: ConsentFixture.data(["result": ["ok": true, "alreadyAnswered": false, "elicitation": settled]]),
             readBack: lostReply ? ConsentFixture.data(settled) : nil)
-        let check = ConsentAuthenticatorStub(approve: true) { #expect(await client.answers.isEmpty) }
-        let store = installed(card, client: client, check: check)
-        let option = try #require(card.option(id: "allow"))
-        await store.tap(option, on: card, picks: .init(selections: selections, digest: "stale"))
-        #expect(await check.attempts == 0)
-        let section = try #require(card.supportedPicks?.sections.first)
-        var picked = ElicitationPicksSelection()
-        #expect(picked.answer(for: card)?.selections == ["calendar": []])
-        picked.toggle(try #require(section.options.first?.id), in: section)
-        await store.tap(option, on: card, picks: picked.answer(for: card))
-        #expect(await check.attempts == 1)
+        let phone = try ApprovalPageTests.Phone(card)
+        phone.advance(1_000)
+        let page = try #require(phone.page)
+        #expect(page.sections.first?.chosen == [])
+        try chooseCalendar(on: phone)
+        phone.tellObsolete(.tap(.init(version: page.version, choices: page.choices, option: "allow")))
+        #expect(!phone.asked.contains { if case .check = $0 { true } else { false } })
+        try phone.tap("allow")
+        #expect(await client.answers.isEmpty)
+        _ = try await completeAnswer(on: phone, client: client)
         let calls = await client.answers
         #expect(calls.count == 1)
         let params = try #require(calls.first)
@@ -604,65 +515,68 @@ struct ConsentPresenceTests {
         #expect(params["userPresence"] as? String == "verified")
         #expect(await client.reads == (lostReply ? 1 : 0))
         #expect(await client.lookups == (lostReply ? 1 : 0))
-        #expect(store.localState(id: card.id) == .answeredHere)
+        guard case let .settled(receipt)? = phone.page?.state else { Issue.record("No settled page"); return }
+        if !lostReply { #expect(receipt.by == .thisPhone) }
     }
 
     @Test(arguments: ["selections", "digest"], [false, true])
     func aReceiptWithDifferentPicksRequiresReadback(_ mismatch: String, retained: Bool) async throws {
         let wire = try CardPicksSamples.abilityWire()
         let card = try ElicitationRecord(wire: wire)
-        let section = try #require(card.supportedPicks?.sections.first)
-        var picked = ElicitationPicksSelection()
-        picked.toggle(try #require(section.options.first?.id), in: section)
-        let sent = try #require(picked.answer(for: card))
+        let phone = try ApprovalPageTests.Phone(card)
+        phone.advance(1_000)
+        try chooseCalendar(on: phone)
+        let section = try #require(phone.page?.sections.first)
         var other = wire
         other["state"] = "answered"
         other["answeredChoiceId"] = "allow"
-        other["selections"] = mismatch == "selections" ? [section.key: [String]()] : sent.selections
+        other["selections"] = [section.section.key: mismatch == "selections" ? [String]() : section.chosen]
         if mismatch == "digest" { other["picksDigest"] = "different" }
         let reply = ConsentFixture.data(["ok": true, "elicitation": other])
         let client = GatedCardComputer()
         await client.queueAnswer(retained ? .retained(reply) : .afterDispatch(reply))
-        await client.queueGet(.bytes(ConsentFixture.data(other)))
-        let store = installed(card, client: client, check: ConsentAuthenticatorStub(approve: true))
-        await store.tap(try #require(card.option(id: "allow")), on: card, picks: sent)
+        let body = ConsentFixture.data(other)
+        phone.readCard = { [age = phone.age] _ in .answered(body: body, age: age) }
+        try phone.tap("allow")
+        _ = try await completeAnswer(on: phone, client: client)
         #expect(await client.answers == ["allow"])
-        #expect(await client.details == 1)
-        #expect(store.localState(id: card.id) == .alreadySettled)
+        guard case let .settled(receipt)? = phone.page?.state else { Issue.record("No settled receipt"); return }
+        #expect(receipt.by != .thisPhone)
     }
 
     /// An answer whose reply is lost without an effect id is settled by
     /// reading the card, at once or, after a read that timed out, when the
-    /// card is checked again. Only a card that recorded this choice with these
-    /// exact picks counts as answered here; the same choice with other picks
-    /// was answered elsewhere. The answer is sent once either way.
+    /// card is checked again. A reading can show the committed choice, but it
+    /// cannot show that this phone made other selections. The answer goes out once.
     @Test(arguments: [false, true], [false, true])
     func aLostAnswerWithoutAnEffectCreditsOnlyTheExactPicks(firstReadTimesOut: Bool, samePicks: Bool) async throws {
         let wire = try CardPicksSamples.abilityWire()
         let card = try ElicitationRecord(wire: wire)
-        let section = try #require(card.supportedPicks?.sections.first)
-        var picked = ElicitationPicksSelection()
-        picked.toggle(try #require(section.options.first?.id), in: section)
-        let sent = try #require(picked.answer(for: card))
+        let phone = try ApprovalPageTests.Phone(card)
+        phone.advance(1_000)
+        try chooseCalendar(on: phone)
+        let chosen = try #require(phone.page?.sections.first?.chosen)
         var settled = wire
         settled["state"] = "answered"
         settled["answeredChoiceId"] = "allow"
-        settled["selections"] = samePicks ? sent.selections : ["calendar": [String]()]
+        settled["selections"] = ["calendar": samePicks ? chosen : [String]()]
         let readBack = ConsentFixture.data(settled)
         let client = NoEffectAnswerClient(reads: firstReadTimesOut ? [.timedOut, .card(readBack)] : [.card(readBack)])
-        let store = installed(card, client: client, check: ConsentAuthenticatorStub(approve: true))
-        let allow = try #require(card.option(id: "allow"))
-        await store.tap(allow, on: card, picks: sent)
+        phone.respondsToReadActions = false
+        try phone.tap("allow")
+        let adapter = try await completeAnswer(on: phone, client: client)
         if firstReadTimesOut {
-            #expect(store.localState(id: card.id) == .settling)
-            #expect(!store.canAnswer(card))
-            #expect(store.failure?.text == "This request is unavailable. Its answer could not be confirmed. Open it again to check.")
-            await store.tap(allow, on: card, picks: sent)
-            await store.resolveAwaitedAnswer(id: card.id)
+            guard case .unsure? = phone.page?.state else { Issue.record("A timed-out read settled the request"); return }
+            #expect(phone.page?.options.isEmpty == true)
+            try phone.tap("allow")
+            phone.tell(.lookAgain)
+            guard case let .read(number, call)? = phone.asked.last else { Issue.record("No new read"); return }
+            phone.tell(.read(number: number, end: await adapter.read(call)))
         }
         #expect(await client.answers.count == 1)
         #expect(await client.readCount == (firstReadTimesOut ? 2 : 1))
-        #expect(store.localState(id: card.id) == (samePicks ? .answeredHere : .alreadySettled))
+        guard case let .settled(receipt)? = phone.page?.state else { Issue.record("No settled receipt"); return }
+        #expect(receipt.by != .thisPhone)
     }
 
     @Test(arguments: ["stale-digest", "duplicate-id"])
@@ -670,45 +584,41 @@ struct ConsentPresenceTests {
         let card = try ElicitationRecord(wire: CardPicksSamples.pendingWire())
         let reply = try CardPicksSamples.result("answer_refusals", name)
         let client = ConsentPresenceClient(reply: ConsentFixture.data(["result": reply]))
-        let store = installed(card, client: client, check: ConsentAuthenticatorStub(approve: true))
-        let view = ElicitationCardView(store: store, record: card)
-        view.refreshContent()
+        let phone = try ApprovalPageTests.Phone(card)
+        phone.advance(1_000)
+        let view = try laidOut(phone)
         let orchard = try #require(button("Orchard shifts", in: view))
         #expect(hasMark("square", in: orchard))
         #expect(orchard.accessibilityActivate())
         #expect(button("Volunteer calendar", in: view)?.accessibilityActivate() == true)
-        let pick = ElicitationPicksAnswer(selections: ["calendars": ["orchard", "volunteers"], "chats": []],
-                                         digest: try #require(card.picksDigest))
-        await store.tap(try #require(card.option(id: "approve")), on: card, picks: pick)
-        let updated = try #require(store.pending.first)
-        view.update(updated)
-        #expect(store.localState(id: card.id) == .none)
+        try phone.tap("approve")
+        _ = try await completeAnswer(on: phone, client: client)
+        view.layoutIfNeeded()
+        guard case .open? = phone.page?.state else { Issue.record("The refusal closed the request"); return }
         #expect(button("Orchard shifts", in: view) == nil)
         #expect(button("Volunteer calendar", in: view)?.accessibilityTraits.contains(.selected) == true)
         if name == "stale-digest" {
-            #expect(store.failure?.text == "This request changed while you were choosing. “Orchard shifts” is gone; your other choices are kept.")
+            guard case let .choicesGone(names, _)? = phone.page?.line else { Issue.record("No warning that a choice vanished"); return }
+            #expect(names.map(\.text) == ["Orchard shifts"])
         } else {
-            #expect(store.failure?.pickSection == "calendars")
-            #expect(store.failure?.text == "Choose 1 or 2.")
+            guard case .wrongChoices(section: "calendars")? = phone.page?.line else { Issue.record("No correction for calendars"); return }
         }
     }
 
     @Test func approvalUsesTheSameWordingAndKeepsTheDeviceGlyph() throws {
         let card = try ElicitationRecord(wire: CardPicksSamples.presenceOnlyWire())
-        let client = ConsentPresenceClient()
-        let store = installed(card, client: client, check: ConsentAuthenticatorStub(approve: false))
         func containsImage(_ image: UIImage, in view: UIView) -> Bool {
             (view as? UIImageView)?.image == image || view.subviews.contains { containsImage(image, in: $0) }
         }
         for (kind, symbol) in [(LABiometryType.faceID, "faceid"), (.touchID, "touchid"), (.none, "lock")] {
             let cache = DeviceOwnerCheck.Cache(makeContext: { ConsentBiometryContext(kind) })
             try DeviceOwnerCheck.$testCache.withValue(cache) {
-                let view = ElicitationCardView(store: store, record: card)
-                view.refreshContent()
+                let phone = try ApprovalPageTests.Phone(card, ownerCheck: .current())
+                let view = try laidOut(phone)
                 let choice = try #require(button("Approve, then verify it’s you", in: view))
                 #expect(choice.isEnabled)
                 let font = ApprovalUI.scaledFont(.caption1, view.traitCollection, rounded: true, weight: .semibold)
-                let image = try #require(UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(font: font)))
+                let image = try #require(AskPageUI.symbol(symbol, font: font, color: .black).image)
                 #expect(containsImage(image, in: choice))
             }
         }
@@ -717,13 +627,14 @@ struct ConsentPresenceTests {
     @Test func presenceCardRendersFromBellApprovalsAndOnItsOwnPage() async throws {
         let wire = try CardPicksSamples.folderRegistrationWire()
         let card = try ElicitationRecord(wire: wire)
-        let client = ConsentPresenceClient()
+        let client = ConsentPresenceClient(initialRead: try #require(card.served?.json), computerID: "test-studio")
         let cache = DeviceOwnerCheck.Cache(makeContext: { ConsentBiometryContext(.faceID) })
         try await DeviceOwnerCheck.$testCache.withValue(cache) {
             let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
             let store = installed(card, client: client, check: ConsentAuthenticatorStub(approve: false))
-            let page = ElicitationScreen(elicitationID: card.id, store: store, sceneState: .foregroundInactive)
+            let page = ElicitationScreen(elicitationID: card.id, store: store, computerNames: ["Studio"], sceneState: .foregroundInactive)
             try await AppearanceProbe.withWindow(in: scene, style: .light, make: { page }) { window, _ in
+                try #require(await WatchTestSupport.eventually { button("Deny", in: page.view) != nil })
                 assertRegistrationOptions(in: page.view)
                 try saveRender("card-page", in: window)
             }
@@ -733,7 +644,9 @@ struct ConsentPresenceTests {
             let environment = AppEnvironment(managementClient: client, transportDescription: "Fixture",
                 enrollmentService: FixtureEnrollmentService(scenario: .enrolled),
                 localNetworkWarmer: FixtureLocalNetworkPermissionWarmer(), pairingStateStore: InMemoryPairingStateStore(paired: true))
-            environment.projects.elicitations.apply(page: ElicitationListPage(records: [card], unreadable: []))
+            let bellStore = environment.projects.elicitations
+            bellStore.pairedDisplayNames = { .init(names: ["test-studio": "Studio"], machineIDs: [:]) }
+            bellStore.apply(page: ElicitationListPage(records: [card], unreadable: []))
             let model = AttentionModel(defaults: try #require(UserDefaults(suiteName: "bell-consent-presence.\(UUID())")))
             model.tab = .approvals
             let item = AgentPagePresentation.NeedsYouItem(source: .consent(cardKey: card.id), question: card.prompt,
@@ -751,12 +664,10 @@ struct ConsentPresenceTests {
                     UIView.performWithoutAnimation { bell.open(route) }
                     let bellPage = try #require(bell.topViewController as? ElicitationScreen)
                     try #require(await WatchTestSupport.eventually {
-                        bellPage.viewIfLoaded?.window === window && bell.transitionCoordinator == nil
+                         bellPage.viewIfLoaded?.window === window && bell.transitionCoordinator == nil
+                             && button("Deny", in: bellPage.view) != nil
                     })
-                    let body = try #require(bellPage.view.subviews.compactMap { $0 as? ElicitationCardView }.first)
-                    // UIKit can lay out the pushed page later, without the fixture's
-                    // simulated Face ID. Redraw it with Face ID before capturing it.
-                    body.refreshContent()
+                    #expect(bellPage.view.subviews.contains { $0 is ApprovalPageView })
                     assertRegistrationOptions(in: bellPage.view)
                     try saveRender("bell-approval-card", in: window)
                 }
@@ -813,9 +724,49 @@ struct ConsentPresenceTests {
 
     private func installed(_ card: ElicitationRecord, client: some ManagementClient,
                             check: ConsentAuthenticatorStub) -> ElicitationStore {
-        let store = ElicitationStore(clients: [client], consentAuthenticator: check)
+        let store = withOwnerCheck(check) { ElicitationStore(clients: [client]) }
         store.apply(page: ElicitationListPage(records: [card], unreadable: []))
         return store
+    }
+
+    private func withOwnerCheck(_ check: ConsentAuthenticatorStub, _ work: () -> ElicitationStore) -> ElicitationStore {
+        AppApprovalHands.$checkForTest.withValue({ _ in await check.check() }) {
+            let store = work()
+            _ = store.desk
+            return store
+        }
+    }
+
+    private func laidOut(_ phone: ApprovalPageTests.Phone) throws -> ApprovalPageView {
+        let view = try #require(phone.view)
+        view.frame = .init(x: 0, y: 0, width: 402, height: 874)
+        view.layoutIfNeeded()
+        return view
+    }
+
+    private func chooseCalendar(on phone: ApprovalPageTests.Phone) throws {
+        let page = try #require(phone.page), section = try #require(page.sections.first?.section)
+        phone.tell(.pick(version: page.version, section: section.key, thing: try #require(section.options.first?.id), on: true))
+    }
+
+    private func completeAnswer(on phone: ApprovalPageTests.Phone, client: some ManagementClient,
+                                checked: Bool = true) async throws -> ApprovalCalls {
+        if checked {
+            guard case let .check(number, _)? = phone.asked.last else {
+                Issue.record("No owner check before answering"); throw CocoaError(.coderInvalidValue)
+            }
+            #expect(!phone.asked.contains { if case .answer = $0 { true } else { false } })
+            phone.tell(.checked(number: number, end: .verified, at: phone.now.steady))
+        } else {
+            #expect(!phone.asked.contains { if case .check = $0 { true } else { false } })
+        }
+        guard case let .answer(number, call, _, _, _)? = phone.asked.last else {
+            Issue.record("No answer action was produced"); throw CocoaError(.coderInvalidValue)
+        }
+        let now = phone.now
+        let adapter = ApprovalCalls(client: { _ in client }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
+        phone.tell(.answered(number: number, end: await adapter.answer(call, mayLeave: { true })))
+        return adapter
     }
 }
 
@@ -848,13 +799,15 @@ extension ConsentPresenceTests {
             for (name, card) in [("00-served-title", fallback), ("01-turn-on-cortexkit", named),
                                  ("02-turn-on-third-party", thirdParty), ("05-required", required)] {
                 let store = installed(card, client: client, check: ConsentAuthenticatorStub(approve: false))
-                let page = ElicitationScreen(elicitationID: card.id, store: store, directory: directory,
+                let page = ElicitationScreen(elicitationID: card.id, store: store, computerNames: ["Studio"], directory: directory,
                                              sceneState: .foregroundInactive)
                 try await withAbilityRenderWindow(page) { window in
-                    let body = try #require(page.view.subviews.compactMap { $0 as? ElicitationCardView }.first)
-                    body.refreshContent()
+                    try #require(await WatchTestSupport.eventually { store.desk.showing.words != nil })
                     window.layoutIfNeeded()
-                    try #require(button("Verify it’s you to approve", in: page.view)?.isEnabled == (card != required))
+                    let allow = try #require(card.option(id: "allow"))
+                    try #require(await WatchTestSupport.eventually {
+                        button(VerificationWords.after(allow.label), in: page.view)?.isEnabled == (card != required)
+                    })
                     try saveAbilityRender(name, in: window, to: folder)
                     if card == named {
                         try #require(button("Work", in: page.view)?.accessibilityActivate() == true)

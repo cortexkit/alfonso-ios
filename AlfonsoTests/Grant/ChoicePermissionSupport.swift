@@ -92,11 +92,6 @@ enum ChoiceSamples {
         return try changing(card("option"), option: "always_exact") { $0["grant"] = signed.merging(["signing": "check"]) { $1 } }
     }
 
-    /// What the approval key would sign for the recorded option.
-    static func signedText(of grants: ChoiceGrants) throws -> Data {
-        try ChoiceGrants.Yes(option: "always_exact", of: grants, ticks: nil).prepare(nowMs: 10_000, clock: .phone, key: SignedPhone.fingerprint).bytes
-    }
-
     /// The computer's own form of an answered card, with the ticks as they were sent.
     static func receipt(_ card: Object, choice: String, selections: [String: [String]]? = nil) throws -> Object {
         var card = card
@@ -120,7 +115,6 @@ final class ChoicePhone {
     let client = ConfigConsentClient()
     let approvalMaker = SoftwareApprovalKeyMaker()
     let registry: ConfigConsentKeyRegistry
-    let owner = ConsentAuthenticatorStub(approve: true)
     let store: ElicitationStore
     private let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
     private let deleteApprovalKey: @Sendable () -> Void
@@ -139,9 +133,7 @@ final class ChoicePhone {
             log: ConnectionLog(process: .app, container: { [root] in root }), computerName: { _ in "Studio" },
             tapKeys: TapKeyRegistry(keys: TapKeyStore(keychain: tap.keychain, maker: SoftwareTapKeyMaker(), approvalKeys: keys,
                                                       deleteStored: tap.deleteStored)))
-        store = ElicitationStore(clients: [client], now: { [clock] in clock.now }, configConsent: registry, consentAuthenticator: owner,
-                                 notifications: NotificationCenter())
-        store.hasPasscode = { true }
+        store = ElicitationStore(clients: [client], now: { [clock] in clock.now }, configConsent: registry)
         // Both computers that the recorded cards name are paired with this phone.
         name(["Studio", "Laptop"])
     }
@@ -201,113 +193,4 @@ final class ChoicePhone {
         try #require(tapKeys.registration(computerID: ConfigConsentClient.sampleComputer) != nil)
     }
 
-    /// Takes over a card as the list brings it, and lets the computer serve it this often again.
-    func show(_ card: ChoiceSamples.Object, reads: Int = 2) async throws -> ElicitationRecord {
-        for _ in 0..<reads { await client.script(.consentGet, try ChoiceSamples.framed(card)) }
-        let record = try ElicitationRecord(wire: card)
-        store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-        return record
-    }
-
-    /// The parameters of every answer that was sent.
-    func answers() async -> [[String: any Sendable]] { await client.calls(.consentAnswer) }
-}
-
-/// The real page of an ordinary card in a window.
-@MainActor
-final class ChoicePage {
-    let page: ElicitationCardView
-    private let window: UIWindow
-    private let store: ElicitationStore
-
-    init(_ phone: ChoicePhone, _ record: ElicitationRecord, height: CGFloat = 1_600, style: UIUserInterfaceStyle = .light,
-         size: UIContentSizeCategory = .large, directory: AgentCreatureDirectory? = nil, ticksPause: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) })
-        throws {
-        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
-        store = phone.store
-        page = ElicitationCardView(store: phone.store, record: record, clock: { [clock = phone.clock] in clock.now }, computerNames: ["Studio"],
-                                   directory: directory ?? ChoicePhone.directory(), notifications: NotificationCenter(), ticksPause: ticksPause)
-        window = UIWindow(windowScene: scene)
-        window.frame = CGRect(x: 0, y: 0, width: 402, height: height)
-        window.overrideUserInterfaceStyle = style
-        window.traitOverrides.preferredContentSizeCategory = size
-        window.rootViewController = UIViewController()
-        window.rootViewController?.view.backgroundColor = AgentPagePalette.UIColors.paper
-        window.isHidden = false
-        page.frame = window.bounds
-        page.setPreviewSceneState(.foregroundActive)
-        window.rootViewController?.view.addSubview(page)
-        page.setPreviewSceneState(.foregroundActive)
-        window.layoutIfNeeded()
-    }
-
-    func close() {
-        page.removeFromSuperview()
-        window.isHidden = true
-    }
-
-    /// The approval screen gives its page each new copy of the card. Here the page gets it before it's looked at.
-    private func takeOver() {
-        if let latest = store.record(id: page.record.id), latest != page.record { page.update(latest) }
-    }
-
-    private func views<T: UIView>(_ type: T.Type, in root: UIView) -> [T] {
-        ((root as? T).map { [$0] } ?? []) + root.subviews.flatMap { views(type, in: $0) }
-    }
-
-    /// Every text on the page, in the order of its views.
-    var texts: [String] {
-        takeOver()
-        return views(UILabel.self, in: page).compactMap { $0.accessibilityLabel ?? $0.text }
-    }
-    /// The sentences about what somebody may do.
-    var sentences: [String] {
-        texts.filter { text in ["Cedar", "Marble", "Birch"].contains { text.hasPrefix("\($0) may ") } }
-    }
-
-    func label(_ text: String) -> UILabel? { views(UILabel.self, in: page).first { $0.accessibilityLabel == text } }
-
-    var buttons: [AskPageButton] {
-        takeOver()
-        return views(AskPageButton.self, in: page)
-    }
-
-    func button(_ start: String) throws -> AskPageButton {
-        try #require(buttons.first { $0.accessibilityLabel?.hasPrefix(start) == true },
-                     "\(start) in \(buttons.compactMap(\.accessibilityLabel))")
-    }
-
-    func isEnabled(_ start: String) throws -> Bool { try button(start).isEnabled }
-
-    /// Whether the button asks for its second tap.
-    func isArmed(_ start: String) -> Bool { (try? button(start).accessibilityLabel?.hasSuffix("Tap again to allow")) == true }
-
-    /// A press as VoiceOver makes it. False if the button takes none.
-    @discardableResult
-    func press(_ start: String) throws -> Bool { try button(start).accessibilityActivate() }
-
-    /// Ticks every option with this name, in every section.
-    func tick(_ label: String) { for button in buttons where button.accessibilityLabel == label { _ = button.accessibilityActivate() } }
-
-    /// Ticks this name in every section of the card. The page draws its rows anew after each tick.
-    func tickInEverySection(_ label: String) {
-        for position in buttons.indices.filter({ buttons[$0].accessibilityLabel == label }) {
-            let now = buttons
-            if now.indices.contains(position), now[position].accessibilityLabel == label { _ = now[position].accessibilityActivate() }
-        }
-    }
-
-    func draw(_ name: String) async throws {
-        try await Task.sleep(for: .milliseconds(100))
-        window.layoutIfNeeded()
-        let image = UIGraphicsImageRenderer(bounds: window.bounds).pngData { _ in
-            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
-        }
-        #expect(image.count > 10_000, "\(name) drew almost nothing")
-        let environment = ProcessInfo.processInfo.environment
-        guard let path = environment["MOCK_RENDER_DIR"] ?? environment["TEST_RUNNER_MOCK_RENDER_DIR"], !path.isEmpty else { return }
-        let folder = URL(fileURLWithPath: path, isDirectory: true)
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        try image.write(to: folder.appendingPathComponent("\(name).png"), options: .atomic)
-    }
 }

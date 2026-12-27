@@ -1,0 +1,618 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "cancel": {
+      "comment": "VoiceOver label of the cross at the top of the page “Send to”: closes the page and shares nothing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "done_command": {
+      "comment": "Button at the top of the page “Send to”, in the place of “Send” once everything is sent: closes the page. A command, not a state.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "room_channel": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Under the name of a room, a group conversation of several Fonsos: what kind of room it is, a lasting one. The computer’s name can follow after a middle dot. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channel"
+          }
+        }
+      }
+    },
+    "share_file_unreadable": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Notice under the message field. The share: what the person picked in the other app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A shared file couldn't be read."
+          }
+        }
+      }
+    },
+    "share_files": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. What is being shared, in “Sending 2 files to Cedar…”, also as the second half of “1 photo and 2 files”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "share_heading_fonsos": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Heading above the Fonsos that can get the share, in capital letters. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FONSOS"
+          }
+        }
+      }
+    },
+    "share_heading_rooms": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Heading above the rooms that can get the share, in capital letters. A room is a group conversation of several Fonsos. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ROOMS"
+          }
+        }
+      }
+    },
+    "share_line_sends_later": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Line under a recipient’s name after “Send”: the computer couldn’t be reached, so the app sends it when it is opened the next time. Alfonso is this app’s name. The share is what sends itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sends when you open Alfonso"
+          }
+        }
+      }
+    },
+    "share_no_fonsos": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. In the place of the list of recipients when it is empty. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonsos to share with yet."
+          }
+        }
+      }
+    },
+    "share_no_match": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. In the place of the list of recipients after a search without a result. query: what the person typed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing matches “%(query)@”."
+          }
+        }
+      }
+    },
+    "share_not_saved": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Message below “Couldn't send”: nothing was sent to anybody. Alfonso is this app’s name. This share: what the person picked in the other app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso couldn't save this share on the phone. Try again."
+          }
+        }
+      }
+    },
+    "share_not_saved_ok": {
+      "comment": "Button that closes the message “Couldn't send”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "share_not_saved_title": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Title of a message: something went wrong on the phone, and nothing was sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't send"
+          }
+        }
+      }
+    },
+    "share_note": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Placeholder in the empty field for a message that goes along with what is shared. VoiceOver reads it, too.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a note"
+          }
+        }
+      }
+    },
+    "share_open_once": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Title in the place of the list of recipients when there is none yet. A command. Alfonso is this app’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Alfonso once"
+          }
+        }
+      }
+    },
+    "share_open_once_why": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Below the title “Open Alfonso once”. Alfonso is this app’s name. A room is a group conversation of several Fonsos. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso lists your Fonsos and rooms here after it connects to the computer."
+          }
+        }
+      }
+    },
+    "share_photo_unreadable": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Notice under the message field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A shared photo couldn't be read."
+          }
+        }
+      }
+    },
+    "share_photos": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. What is being shared: alone as a title, in “Sending 2 photos to Cedar…”, and as the first half of “2 photos and 1 file”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld photo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld photos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "share_photos_and_files": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. What is being shared, in “Sending 2 photos and 1 file to Cedar…”. photos: such as 2 photos. files: such as 1 file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(photos)@ and %(files)@"
+          }
+        }
+      }
+    },
+    "share_saved_destinations": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. The last line before the page closes. Some got the share; for the others the app sends it when it is opened the next time. Destinations: Fonsos and rooms, always 2 or more. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sent or saved for %(count)lld destination"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sent or saved for %(count)lld destinations"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "share_saved_fonsos": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. The last line before the page closes. Some got the share; for the others the app sends it when it is opened the next time. count: always 2 or more. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sent or saved for %(count)lld Fonso"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sent or saved for %(count)lld Fonsos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "share_search": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Placeholder in the field that searches the list of recipients. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "share_search_icon": {
+      "comment": "VoiceOver label of the magnifying glass beside the search field on the page “Send to”; the glass is only an image.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "share_selected": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. VoiceOver value of a recipient in the list: the share will go to this one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected"
+          }
+        }
+      }
+    },
+    "share_send": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Button at its top: sends the share to everybody who is picked. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        }
+      }
+    },
+    "share_sending": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Shown while a text or a link is on its way. name: a Fonso or a room, such as Cedar. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending to %(name)@…"
+          }
+        }
+      }
+    },
+    "share_sending_destinations": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Shown while a text or a link is on its way. Destinations: Fonsos and rooms, always 2 or more. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sending to %(count)lld destination…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sending to %(count)lld destinations…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "share_sending_what": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Shown while photos or files are on their way. what: how many, such as “2 photos” or “2 photos and 1 file”. name: a Fonso, such as Cedar. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending %(what)@ to %(name)@…"
+          }
+        }
+      }
+    },
+    "share_sending_what_destinations": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Shown while photos or files are on their way. what: how many, such as “2 photos” or “2 photos and 1 file”. Destinations: the Fonsos who get them, always 2 or more. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sending %(what)@ to %(count)lld destination…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sending %(what)@ to %(count)lld destinations…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "share_sent": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. The last line before the page closes. name: a Fonso or a room, such as Cedar. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent to %(name)@"
+          }
+        }
+      }
+    },
+    "share_sent_destinations": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. The last line before the page closes. Destinations: Fonsos and rooms, always 2 or more. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sent to %(count)lld destination"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sent to %(count)lld destinations"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "share_sent_fonsos": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. The last line before the page closes. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sent to %(count)lld Fonso"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sent to %(count)lld Fonsos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "share_target_limit": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Below the list of recipients when no more can be picked. count: how many Fonsos and rooms one share can go to, such as 8. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A share goes to at most %(count)lld at once."
+          }
+        }
+      }
+    },
+    "share_text": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Placeholder in the empty field that holds the whole message, after a computer refused it and it can be changed. VoiceOver reads it, too. A noun: the text of the share.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share text"
+          }
+        }
+      }
+    },
+    "share_title": {
+      "comment": "Title of the page that opens when somebody shares something from another app. The list of possible recipients stands below it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send to"
+          }
+        }
+      }
+    },
+    "share_too_long": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Notice under the message field. The note: what the person wrote there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is too long to send. Shorten the note, or share less text."
+          }
+        }
+      }
+    },
+    "share_too_many": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Notice under the message field. Items: photos and files together.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A share can carry up to four items."
+          }
+        }
+      }
+    },
+    "share_too_many_photos": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. Notice under the message field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A share can carry up to four photos."
+          }
+        }
+      }
+    },
+    "share_will_send": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. The last line before the page closes: the computer couldn’t be reached. Alfonso is this app’s name; the last “it” is the app. name: a Fonso or a room, such as Cedar. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso will send it to %(name)@ when you open it"
+          }
+        }
+      }
+    },
+    "share_will_send_destinations": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. The last line before the page closes: the computers couldn’t be reached. Alfonso is this app’s name; the last “it” is the app. Destinations: Fonsos and rooms, always 2 or more. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alfonso will send it to %(count)lld destination when you open it"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alfonso will send it to %(count)lld destinations when you open it"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "share_will_send_fonsos": {
+      "comment": "On the page “Send to”, which opens when somebody shares something from another app. The last line before the page closes: the computers couldn’t be reached. Alfonso is this app’s name; the last “it” is the app. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alfonso will send it to %(count)lld Fonso when you open it"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alfonso will send it to %(count)lld Fonsos when you open it"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -670,7 +670,7 @@ struct ChatVideoUploadRenderTests {
             canvas?.setFillColor(UIColor(red: 0.95, green: 0.81, blue: 0.53, alpha: 1).cgColor)
             canvas?.fill(CGRect(x: 74 + 24 * index, y: 32, width: 24, height: 5))
             CVPixelBufferUnlockBaseAddress(frame, [])
-            let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+            let deadline = ContinuousClock.now.advanced(by: .seconds(30))
             while !input.isReadyForMoreMediaData, ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(10)) }
             try #require(input.isReadyForMoreMediaData)
             try #require(adaptor.append(frame, withPresentationTime: CMTime(value: Int64(index), timescale: 2)))

@@ -45,14 +45,13 @@ struct ModelFallbackRound: Equatable, Sendable {
         let requested: String
         let answered: String
         let refusal: Refusal?
-        var line: String { "\(answered) is answering for now" }
+        var line: String { String(localized: .Chat.fallbackLine(model: answered)) }
         var explanation: String {
-            let reason = switch refusal {
-            case .cyber: " \(requested) refused a request on cybersecurity grounds."
-            case .bio: " \(requested) refused a request."
-            case nil: ""
+            switch refusal {
+            case .cyber: String(localized: .Chat.fallbackExplainedCyber(model: answered, chosen: requested))
+            case .bio: String(localized: .Chat.fallbackExplainedRefused(model: answered, chosen: requested))
+            case nil: String(localized: .Chat.fallbackExplained(model: answered))
             }
-            return "\(line).\(reason) The plan hasn't changed."
         }
     }
 
@@ -75,7 +74,7 @@ struct ModelFallbackRound: Equatable, Sendable {
         didSet {
             isUserInteractionEnabled = openContext != nil
             accessibilityTraits = isUserInteractionEnabled ? .button : .staticText
-            accessibilityHint = isUserInteractionEnabled ? "Opens Context in Details." : nil
+            accessibilityHint = isUserInteractionEnabled ? String(localized: .Chat.fallbackOpens) : nil
         }
     }
     private var category: UIContentSizeCategory?
@@ -92,7 +91,7 @@ struct ModelFallbackRound: Equatable, Sendable {
         layer.borderWidth = 0.75
         name.textColor = PaperPalette.ink
         name.lineBreakMode = .byTruncatingMiddle
-        flag.text = "Fallback"
+        flag.text = String(localized: .Chat.fallbackFlag)
         flag.textAlignment = .center
         flag.textColor = PaperPalette.warning
         flag.backgroundColor = PaperPalette.amberWash
@@ -118,7 +117,7 @@ struct ModelFallbackRound: Equatable, Sendable {
 
     func show(_ words: ModelFallbackRound.Words) {
         name.text = words.answered + " ·"
-        accessibilityLabel = "\(words.answered), Fallback"
+        accessibilityLabel = "\(words.answered), \(String(localized: .Chat.fallbackFlag))"
     }
 
     func place(in bounds: CGRect, top: CGFloat) {
@@ -220,14 +219,15 @@ struct TranscriptModelFallback: Codable, Equatable, Hashable, Sendable {
             guard let answer = names?.answer(for: id), answer.name != nil else { return id }
             return answer.line
         }
-        let request: String
-        switch cause {
-        case "refused_here": request = "this request"
-        case "round": request = "an earlier request"
-        default: return "Answered by \(label(answered)) instead of \(label(requested))."
+        let (model, chosen) = (label(answered), label(requested))
+        let words: LocalizedStringResource = switch (cause, category == "cyber") {
+        case ("refused_here", false): .Chat.fallbackRefusedThis(model: model, chosen: chosen)
+        case ("refused_here", true): .Chat.fallbackRefusedThisCyber(model: model, chosen: chosen)
+        case ("round", false): .Chat.fallbackRefusedEarlier(model: model, chosen: chosen)
+        case ("round", true): .Chat.fallbackRefusedEarlierCyber(model: model, chosen: chosen)
+        default: .Chat.fallbackAnswered(model: model, chosen: chosen)
         }
-        let grounds = category == "cyber" ? " on cybersecurity grounds" : ""
-        return "\(label(answered)) answered after \(label(requested)) refused \(request)\(grounds)."
+        return String(localized: words)
     }
 }
 

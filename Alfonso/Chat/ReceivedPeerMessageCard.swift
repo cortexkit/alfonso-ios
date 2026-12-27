@@ -20,7 +20,7 @@ final class ReceivedPeerMessageCard: UIControl {
             if view.image !== image { view.image = image }
         }
         creature.tintColor = AgentPagePalette.UIColors.inkSoft
-        title.text = "From \(agent?.name ?? message.sender.displayName ?? "another Fonso")"
+        title.text = String(localized: .Chat.messageFrom(name: agent?.name ?? message.sender.displayName))
         title.font = .systemFont(ofSize: 15, weight: .semibold)
         title.textColor = AgentPagePalette.UIColors.ink
         title.lineBreakMode = .byTruncatingTail
@@ -36,7 +36,7 @@ final class ReceivedPeerMessageCard: UIControl {
         accessibilityTraits = .button
         accessibilityIdentifier = "transcript-received-peer-message"
         accessibilityLabel = [title.text, time.text, excerpt.attributedText?.string].compactMap { $0 }.joined(separator: ", ")
-        accessibilityHint = "Opens the conversation."
+        accessibilityHint = String(localized: .Chat.messageOpensThread)
     }
 
     @available(*, unavailable)
@@ -85,6 +85,6 @@ final class ReceivedPeerMessageCard: UIControl {
 
 enum PeerMessageTime {
     static func label(_ milliseconds: Int64) -> String {
-        Date(timeIntervalSince1970: Double(milliseconds) / 1_000).formatted(.dateTime.hour().minute())
+        SentenceValues().time(Date(timeIntervalSince1970: Double(milliseconds) / 1_000))
     }
 }

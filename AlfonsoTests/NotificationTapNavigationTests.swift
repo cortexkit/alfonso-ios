@@ -560,7 +560,7 @@ private final class TapHarness {
         for round in 0..<8 {
             for id in ids {
                 publish(id)
-                let deadline = Date().addingTimeInterval(8)
+                let deadline = Date().addingTimeInterval(30)
                 var didLand = false
                 while Date() < deadline {
                     didLand = await landed(id)

@@ -516,14 +516,14 @@ final class TranscriptImageViewerViewController: UIViewController, UIScrollViewD
 
         imageView.contentMode = .scaleAspectFit
         imageView.isAccessibilityElement = true
-        imageView.accessibilityLabel = "Full-screen image"
+        imageView.accessibilityLabel = String(localized: .Chat.imageFull)
         imageView.accessibilityIdentifier = "transcript-image-viewer-image"
         imageView.isUserInteractionEnabled = true
         scrollView.addSubview(imageView)
 
         configureChrome()
         configureGestures()
-        previewNotice.text = "Showing a preview. The full photo isn't available."
+        previewNotice.text = String(localized: .Chat.imagePreviewOnly)
         previewNotice.textColor = .white
         previewNotice.font = .preferredFont(forTextStyle: .footnote)
         previewNotice.numberOfLines = 0
@@ -669,13 +669,13 @@ final class TranscriptImageViewerViewController: UIViewController, UIScrollViewD
         configureChromeButton(
             closeButton,
             symbol: "xmark",
-            label: "Close image",
+            label: String(localized: .Chat.imageClose),
             diameter: navigationChrome?.leadingFrame.width
                 ?? ConversationNavigationChromeGeometry.leadingDiameter)
         configureChromeButton(
             shareButton,
             symbol: "square.and.arrow.up",
-            label: "Share image",
+            label: String(localized: .Chat.imageShare),
             diameter: navigationChrome?.viewerTrailingFrame.width
                 ?? ConversationNavigationChromeGeometry.leadingDiameter)
         closeButton.accessibilityIdentifier = "transcript-image-viewer-close"
@@ -943,7 +943,7 @@ final class TranscriptImageShareFile {
         // The file's name shows in the sheet and where the picture is saved, so
         // what makes it unique is its folder.
         let own = folder.appendingPathComponent(UUID().uuidString, isDirectory: true)
-        url = own.appendingPathComponent("Image").appendingPathExtension(suffix)
+        url = own.appendingPathComponent(String(localized: .Chat.imageFileName)).appendingPathExtension(suffix)
         do {
             try FileManager.default.createDirectory(at: own, withIntermediateDirectories: true)
             try bytes.write(to: url, options: .completeFileProtectionUntilFirstUserAuthentication)

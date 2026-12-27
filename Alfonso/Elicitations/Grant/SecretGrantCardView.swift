@@ -77,13 +77,10 @@ final class SecretGrantCardView: ApprovalCardBody {
             ApprovalUI.title(card.secretsHeading, traits: traitCollection),
             ApprovalUI.text(card.secretsExplanation, AskPageFonts.body, Palette.inkSoft),
         ]
-        if let notice = ElicitationCardPresentation.consoleNotice(record) {
-            header.append(AskPageUI.caption(notice, symbol: "desktopcomputer", font: AskPageFonts.action, color: Palette.ink))
-        }
         if let expiry = timing.expiry { header.append(ApprovalUI.expiry(expiry)) }
         var rows: [UIView] = [ApprovalUI.header(header)]
         if case let .outcome(text) = timing.state {
-            rows.append(ApprovalUI.block("Outcome", [ApprovalUI.text(text, AskPageFonts.option)]))
+            rows.append(ApprovalUI.block(String(localized: .Elicitations.askOutcome), [ApprovalUI.text(text, AskPageFonts.option)]))
         }
         rows += secrets(card, coverage: choice?.coverageLine)
         if choosing, let choice { rows.append(lengths(open, current: choice)) }
@@ -108,7 +105,7 @@ final class SecretGrantCardView: ApprovalCardBody {
             if let coverage {
                 details.append(AskPageUI.caption(coverage, symbol: "person.2", font: AskPageFonts.body, color: Palette.inkSoft))
             }
-            return ApprovalUI.block(rows.count > 1 ? "Request \(index + 1) of \(rows.count)" : nil, [ApprovalUI.column(details)])
+            return ApprovalUI.block(rows.count > 1 ? String(localized: .Elicitations.requestPosition(number: index + 1, count: rows.count)) : nil, [ApprovalUI.column(details)])
         }
     }
 
@@ -119,7 +116,7 @@ final class SecretGrantCardView: ApprovalCardBody {
             rows.append(Furniture.durations(model.lengths(open), current: length, traits: traitCollection) { model.choose($0) })
         }
         if let workers = model.workersSwitch(open) {
-            rows.append(ApprovalUI.padded(ApprovalToggle("Also for its workers", on: workers) { model.setWorkers($0) }, horizontally: 4))
+            rows.append(ApprovalUI.padded(ApprovalToggle(String(localized: .Elicitations.alsoWorkers), on: workers) { model.setWorkers($0) }, horizontally: 4))
         }
         return ApprovalUI.column(rows, gap: 14)
     }
@@ -128,7 +125,7 @@ final class SecretGrantCardView: ApprovalCardBody {
         switch state {
         case .busy:
             [Furniture.statusProgress(store.signingGrantID == record.id && store.localState(id: record.id) != .settling
-                ? VerificationWords.waiting : "Answering the request…")]
+                ? VerificationWords.waiting : String(localized: .Elicitations.requestAnswering))]
         case let .retry(text), let .error(text): [Furniture.warning(text)]
         case let .declineOnly(text), let .deadlinePassed(text), let .disabled(text):
             [ApprovalUI.padded(ApprovalUI.text(text, AskPageFonts.body, Palette.inkSoft), horizontally: 4)]
@@ -137,7 +134,7 @@ final class SecretGrantCardView: ApprovalCardBody {
     }
 
     private func actions(_ state: GrantReviewView.DisplayState, card: PermissionCard, choice: SignedCard.Choice?) -> [UIView] {
-        let decline = ApprovalUI.capsule("Decline", symbol: "xmark.circle", traits: traitCollection) { [weak self] in
+        let decline = ApprovalUI.capsule(String(localized: .Elicitations.actDecline), symbol: "xmark.circle", traits: traitCollection) { [weak self] in
             self?.answer(nil)
         }
         switch state {
@@ -148,7 +145,7 @@ final class SecretGrantCardView: ApprovalCardBody {
                 if model.allows(choice) { answer(choice.id) }
             }
             guard model.isConfirming(choice) else {
-                return [ApprovalUI.capsule("Allow", ownerCheck: ownerCheck, traits: traitCollection, kind: .primary, action: allow),
+                return [ApprovalUI.capsule(String(localized: .Elicitations.actAllow), ownerCheck: ownerCheck, traits: traitCollection, kind: .primary, action: allow),
                         decline]
             }
             let agent = card.secretAgent { directory.entry(agentID: $0) }

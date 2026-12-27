@@ -6,9 +6,7 @@ final class ConfigPlanCardView: ApprovalCardBody {
     private typealias Palette = AgentPagePalette.UIColors
     private let store: ElicitationStore
     private let fixtureComputerName: String?
-    private var computer: String {
-        store.displayComputerName(at: record.computer, fixtureName: fixtureComputerName) ?? ConfigPlanCard.unnamedComputer
-    }
+    private var computer: String? { store.displayComputerName(at: record.computer, fixtureName: fixtureComputerName) }
     private let directory: AgentCreatureDirectory
     private let clock: (() -> Date)?
     private var registration: Task<Void, Never>?
@@ -78,7 +76,7 @@ final class ConfigPlanCardView: ApprovalCardBody {
         if let text = ConfigPlanCard.status(record, store: store) { rows.append(ApprovalUI.text(text)) }
         switch model.stage {
         case .approving: rows.append(ApprovalUI.progress(VerificationWords.waiting))
-        case .answering: rows.append(ApprovalUI.progress("Sending the approval…"))
+        case .answering: rows.append(ApprovalUI.progress(String(localized: .Elicitations.settingsSending)))
         case .choosing: break
         }
         if let notice = model.notice { rows.append(ApprovalUI.text(notice, AskPageFonts.body, Palette.brick)) }
@@ -91,13 +89,13 @@ final class ConfigPlanCardView: ApprovalCardBody {
             if let blocker {
                 actions.append(ApprovalUI.padded(ApprovalUI.text(blocker, AskPageFonts.meta, Palette.inkSoft), horizontally: 4))
             } else if model.offersApprove(record, store: store) {
-                actions.append(ApprovalUI.capsule("Approve", ownerCheck: model.ownerCheck,
+                actions.append(ApprovalUI.capsule(String(localized: .Elicitations.actApprove), ownerCheck: model.ownerCheck,
                                                   traits: traitCollection, kind: .primary) { [model, record, store, computer] in
                     Task { await model.approve(record, store: store, computer: computer) }
                 })
             }
             if model.offersDecline {
-                actions.append(ApprovalUI.capsule("Decline", symbol: "xmark.circle", traits: traitCollection,
+                actions.append(ApprovalUI.capsule(String(localized: .Elicitations.actDecline), symbol: "xmark.circle", traits: traitCollection,
                                                   kind: blocker == nil ? .secondary : .primary) { [store, record] in
                     Task { await store.declineConfigPlan(record) }
                 })
@@ -110,7 +108,7 @@ final class ConfigPlanCardView: ApprovalCardBody {
     /// The changes in words, each module in a box of its own, with the exact
     /// paths and values behind one tap. Without words they show at once.
     private func changes(_ plan: ConfigPlanCard.Plan) -> [UIView] {
-        let heading = plan.changes.count == 1 ? "The change" : "The changes"
+        let heading = String(localized: .Elicitations.settingsChanges(count: plan.changes.count))
         let texts = record.configPlanTexts, traits = traitCollection
         let loosening = texts?.loosening ?? []
         let exact = { [computer, directory] in
@@ -139,12 +137,13 @@ final class ConfigPlanCardView: ApprovalCardBody {
 
     func view() -> UIView {
         var views: [UIView] = [ApprovalUI.text(row.title, AskPageFonts.option), ApprovalUI.text("\(row.old) → \(row.new)")]
-        var spoken = ["\(row.title): from \(row.old) to \(row.new)"]
+        var spoken = [String(localized: .Elicitations.settingsChangeSpoken(title: row.title, old: row.old, new: row.new))]
         if let project = row.projectID {
             let name = ConfigPlanCard.isPlain(project, limit: ConfigPlanCard.idLimit)
                 ? ConfigPlanCard.projectName(project, directory: directory) : ConfigPlanCard.hiddenText
-            views.append(ApprovalUI.text("Only in \(name)", AskPageFonts.meta, ApprovalUI.Palette.inkSoft))
-            spoken.append("Only in \(name)")
+            let only = String(localized: .Elicitations.settingsOnlyIn(project: name))
+            views.append(ApprovalUI.text(only, AskPageFonts.meta, ApprovalUI.Palette.inkSoft))
+            spoken.append(only)
         }
         if row.loosens {
             views.append(Self.warning())
@@ -162,7 +161,7 @@ final class ConfigPlanCardView: ApprovalCardBody {
 /// be part of the exact computer setting the reader is approving.
 @MainActor struct ConfigPlanChangeRow {
     let change: ConfigPlanCard.Change
-    let computer: String
+    let computer: String?
     /// The plan's "How it applies" facts, which can hold a live setting
     /// until its module restarts.
     var apply: ConfigPlanCard.Apply? = nil
@@ -177,7 +176,7 @@ final class ConfigPlanCardView: ApprovalCardBody {
         if let project = change.projectID {
             let name = ConfigPlanCard.isPlain(project, limit: ConfigPlanCard.idLimit)
                 ? ConfigPlanCard.projectName(project, directory: directory) : ConfigPlanCard.hiddenText
-            rows.append(meta("Project: \(name)"))
+            rows.append(meta(String(localized: .Elicitations.settingsProject(project: name))))
         }
         let path = ConfigPlanCard.isPlain(change.path, limit: ConfigPlanCard.pathLimit) ? change.path : ConfigPlanCard.hiddenText
         let code = ApprovalUI.scaledFont(.callout, traits, monospaced: true)
@@ -203,15 +202,15 @@ final class ConfigPlanCardView: ApprovalCardBody {
 @MainActor private struct ConfigPlanValueBoxes {
     let old: ConfigPlanCard.Value
     let new: ConfigPlanCard.Value
-    private static let oldLabel = "Old value"
-    private static let newLabel = "New value"
+    private static let oldLabel = String(localized: .Elicitations.settingsValueOld)
+    private static let newLabel = String(localized: .Elicitations.settingsValueNew)
 
     func view(code: UIFont) -> UIView {
         ApprovalUI.column([box(Self.oldLabel, value: old, code: code), box(Self.newLabel, value: new, code: code)], gap: 8)
     }
 
     private static func text(_ value: ConfigPlanCard.Value) -> String {
-        value == .shown("not set") ? "Not set" : ConfigPlanCard.words(value)
+        value == ConfigPlanCard.notSet ? String(localized: .Elicitations.settingsValueNone) : ConfigPlanCard.words(value)
     }
 
     static func spoken(old: ConfigPlanCard.Value, new: ConfigPlanCard.Value) -> String {
@@ -220,7 +219,7 @@ final class ConfigPlanCardView: ApprovalCardBody {
 
     private func box(_ title: String, value: ConfigPlanCard.Value, code: UIFont) -> UIView {
         let label = ApprovalUI.text(title, AskPageFonts.meta, ApprovalUI.Palette.inkSoft)
-        let text: UIView = value == .shown("not set") ? ApprovalUI.text(Self.text(value)) :
+        let text: UIView = value == ConfigPlanCard.notSet ? ApprovalUI.text(Self.text(value)) :
             AskPageCard(ApprovalUI.selectable(Self.text(value), code), radius: 10, fill: ApprovalUI.Palette.paper, inset: 10)
         return ApprovalUI.column([label, text], gap: 4)
     }

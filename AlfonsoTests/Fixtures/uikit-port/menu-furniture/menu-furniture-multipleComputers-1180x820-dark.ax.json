@@ -103,7 +103,7 @@
         30
       ]
     ],
-    "label" : "Week, 7,2 of 8 left",
+    "label" : "Week, 7.2 of 8 left",
     "readingOrder" : 5,
     "traits" : 64
   },
@@ -121,7 +121,7 @@
         172.5
       ]
     ],
-    "label" : "quota-01@example.com, Pro, +2 resets, Person not known yet, On Studio, 5 hours, 37,5%, Week, 10%",
+    "label" : "quota-01@example.com, Pro, +2 resets, Person not known yet, On Studio, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 6,
     "traits" : 1
   },
@@ -157,7 +157,7 @@
         172.5
       ]
     ],
-    "label" : "reports-and-financial-operations-with-a-very-long-name@example.com, Pro, Person not known yet, On Studio, 5 hours, 37,5%, Week, 10%",
+    "label" : "reports-and-financial-operations-with-a-very-long-name@example.com, Pro, Person not known yet, On Studio, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 8,
     "traits" : 1
   },
@@ -175,7 +175,7 @@
         172.5
       ]
     ],
-    "label" : "quota-04@example.com, Pro, Person not known yet, On Studio, 5 hours, 37,5%, Week, 10%",
+    "label" : "quota-04@example.com, Pro, Person not known yet, On Studio, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 9,
     "traits" : 1
   },
@@ -193,7 +193,7 @@
         172.5
       ]
     ],
-    "label" : "quota-06@example.com, Pro, +2 resets, Person not known yet, On Studio, 5 hours, 37,5%, Week, 10%",
+    "label" : "quota-06@example.com, Pro, +2 resets, Person not known yet, On Studio, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 10,
     "traits" : 1
   },
@@ -211,7 +211,7 @@
         172.5
       ]
     ],
-    "label" : "quota-01@example.com, Pro, +2 resets, Person not known yet, On Workstation, 5 hours, 37,5%, Week, 10%",
+    "label" : "quota-01@example.com, Pro, +2 resets, Person not known yet, On Workstation, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 11,
     "traits" : 1
   },
@@ -247,7 +247,7 @@
         172.5
       ]
     ],
-    "label" : "reports-and-financial-operations-with-a-very-long-name@example.com, Pro, Person not known yet, On Workstation, 5 hours, 37,5%, Week, 10%",
+    "label" : "reports-and-financial-operations-with-a-very-long-name@example.com, Pro, Person not known yet, On Workstation, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 13,
     "traits" : 1
   },
@@ -265,7 +265,7 @@
         172.5
       ]
     ],
-    "label" : "quota-04@example.com, Pro, Person not known yet, On Workstation, 5 hours, 37,5%, Week, 10%",
+    "label" : "quota-04@example.com, Pro, Person not known yet, On Workstation, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 14,
     "traits" : 1
   },
@@ -283,7 +283,7 @@
         172.5
       ]
     ],
-    "label" : "quota-06@example.com, Pro, +2 resets, Person not known yet, On Workstation, 5 hours, 37,5%, Week, 10%",
+    "label" : "quota-06@example.com, Pro, +2 resets, Person not known yet, On Workstation, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 15,
     "traits" : 1
   },
@@ -319,7 +319,7 @@
         123.5
       ]
     ],
-    "label" : "quota-05@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "label" : "quota-05@example.com, Pro, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 17,
     "traits" : 1
   }

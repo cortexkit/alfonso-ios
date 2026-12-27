@@ -181,7 +181,7 @@ final class PaperConfirmationContent: UIView {
         var message = ""
         let confirmTitle: String
         var confirmSymbol: String? = nil
-        var cancelTitle = "Cancel"
+        var cancelTitle = String(localized: .Shared.cancel)
         var kind: PaperButton.Kind = .danger
         var multilineTextSpacing: CGFloat = 0
     }
@@ -502,7 +502,8 @@ final class PaperConfirmationFormPresentation: UIPresentationController, UIGestu
         if showsGrabber {
             grip.frame = CGRect(x: panel.bounds.midX - 38, y: -5, width: 76, height: 25)
             let fraction = frame.height / max(1, container.bounds.height)
-            grip.accessibilityValue = fraction < 0.3 ? "Collapsed" : fraction < 0.75 ? "Half screen" : "Expanded"
+            grip.accessibilityValue = fraction < 0.3 ? String(localized: .Shared.sheetCollapsed)
+                : fraction < 0.75 ? String(localized: .Shared.sheetHalf) : String(localized: .Shared.sheetExpanded)
         }
     }
 
@@ -595,7 +596,7 @@ private final class PaperConfirmationFormGrip: UIControl {
     init(onEscape: @escaping () -> Bool) {
         self.onEscape = onEscape
         super.init(frame: .zero)
-        accessibilityLabel = "Sheet Grabber"
+        accessibilityLabel = String(localized: .Shared.sheetGrabber)
         accessibilityTraits = .button
         isAccessibilityElement = true
         bar.isUserInteractionEnabled = false

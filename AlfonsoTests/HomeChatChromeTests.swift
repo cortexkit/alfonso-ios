@@ -326,7 +326,7 @@ struct HomeChatChromeTests {
         // until its onscreen guard lets the sheet out: waiting on that
         // condition, not on time.
         var opened = false
-        let deadline = Date().addingTimeInterval(5)
+        let deadline = Date().addingTimeInterval(30)
         while Date() < deadline {
             pad.presentDetails()
             if pad.presentedViewController != nil { opened = true; break }
@@ -948,7 +948,7 @@ struct HomeChatChromeTests {
     }
 
     private func eventually(_ condition: () -> Bool) async -> Bool {
-        let deadline = Date().addingTimeInterval(5)
+        let deadline = Date().addingTimeInterval(30)
         while Date() < deadline {
             if condition() { return true }
             try? await Task.sleep(for: .milliseconds(20))

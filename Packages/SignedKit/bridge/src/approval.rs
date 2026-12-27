@@ -15,11 +15,13 @@ use crate::{Reply, input, say::Say};
 mod ids;
 mod read;
 mod say;
+mod words;
 
 #[cfg(test)]
 mod tests;
 
 use ids::Ids;
+use words::AppSays;
 
 /// A stateful approval machine. A panic discards its state instead of resuming a half-finished turn.
 pub struct RulesApproval(RefCell<Option<Live>>);
@@ -29,6 +31,7 @@ struct Live {
     ids: Ids,
     last_page: Option<Page>,
     computer: Option<String>,
+    app: AppSays,
 }
 
 enum Refusal {
@@ -61,12 +64,12 @@ impl Live {
         // The machine may replace the card on the same computer. Only a new Open can change the computer.
         let end = self.ids.end(&event);
         let actions = self.machine.handle(event, now);
+        let page = self.machine.page();
         let actions = actions
             .iter()
-            .map(|action| self.ids.say(action))
+            .map(|action| self.ids.say(action, page.as_ref(), &self.app))
             .collect::<Vec<_>>();
         self.ids.finish(end);
-        let page = self.machine.page();
         if !matches!(
             page.as_ref()
                 .and_then(|page| page.text.as_ref())
@@ -76,10 +79,10 @@ impl Live {
             self.ids.no_text_opening();
         }
         let is_same_page = page.is_some() && page == self.last_page;
-        let says = if is_same_page {
-            Value::Null
+        let (says, words) = if is_same_page {
+            (Value::Null, Value::Null)
         } else {
-            page.say()
+            (page.say(), self.words(page.as_ref()))
         };
         self.last_page = page;
         let open = self.machine.open_card().map(|(id, round)| {
@@ -88,6 +91,7 @@ impl Live {
         Ok(json!({
             "actions": actions,
             "page": says,
+            "words": words,
             "is_same_page": is_same_page,
             "wake_at": self.machine.wake_at(),
             "open": open,
@@ -96,6 +100,17 @@ impl Live {
             "could_take_a_tap": self.machine.could_take_a_tap(),
             "unknown": self.machine.unknown(),
         }))
+    }
+}
+
+impl Live {
+    fn words(&self, page: Option<&Page>) -> Value {
+        page.map_or(Value::Null, |page| self.app.page(page))
+    }
+
+    fn know(&mut self, app: &[u8]) -> Result<Value> {
+        self.app = serde_json::from_slice(app).map_err(|_| Refusal::BadRequest("app"))?;
+        Ok(self.words(self.last_page.as_ref()))
     }
 }
 
@@ -157,6 +172,7 @@ pub unsafe extern "C" fn rules_approval_new(now: *const u8, len: usize) -> *mut 
             ids: Ids::default(),
             last_page: None,
             computer: None,
+            app: AppSays::default(),
         }))))),
         _ => ptr::null_mut(),
     }
@@ -183,12 +199,33 @@ pub unsafe extern "C" fn rules_approval_handle(
     unsafe { reply.write(says) };
 }
 
-/// Checks whether the queued sealed answer can still leave. A missing answer or ended machine returns false.
+/// Says what the app knows: the device, how it checks the person, and the names of what the person has, by their ids. The reply has the
+/// sentences of the page that's open, put anew with it, or null while none is.
+///
+/// # Safety
+/// The pointers follow the same rules as [`rules_approval_handle`].
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn rules_approval_know(
+    approval: *mut RulesApproval,
+    app: *const u8,
+    len: usize,
+    reply: *mut Reply,
+) {
+    // SAFETY: the caller promises the pointers for this call.
+    let says = match unsafe { approval.as_mut() } {
+        Some(approval) => approval.turn(|live| live.know(unsafe { input(app, len) })),
+        None => Refusal::BadRequest("approval").reply(),
+    };
+    // SAFETY: the caller promises the output pointer.
+    unsafe { reply.write(says) };
+}
+
+/// Checks whether a waiting answer may still leave. A missing answer or an ended machine returns false.
 ///
 /// # Safety
 /// The pointers follow the same rules as [`rules_approval_handle`], except the handle is read-only.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn rules_approval_sealed_may_leave(
+pub unsafe extern "C" fn rules_approval_may_leave(
     approval: *const RulesApproval,
     request: *const u8,
     len: usize,
@@ -205,7 +242,7 @@ pub unsafe extern "C" fn rules_approval_sealed_may_leave(
         Ok(live
             .ids
             .answer(number)
-            .is_some_and(|id| live.machine.sealed_may_leave(id)))
+            .is_some_and(|id| live.machine.may_leave(id)))
     }) {
         Ok(Ok(may_leave)) => success(may_leave.into()),
         Ok(Err(refusal)) => refusal.reply(),

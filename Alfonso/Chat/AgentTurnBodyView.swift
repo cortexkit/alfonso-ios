@@ -763,7 +763,7 @@ final class AgentCodeBlockScrollView: UIView {
         self.code = code
         self.language = language
         let cut = LongReplyBlock.cut(code)
-        more = cut.map { ShowAllButton("Show all \($0.lines.formatted()) lines") }
+        more = cut.map { ShowAllButton(String(localized: .Chat.writtenAllLines(count: $0.lines))) }
         super.init(frame: .zero)
 
         layer.cornerRadius = Self.cornerRadius
@@ -793,7 +793,7 @@ final class AgentCodeBlockScrollView: UIView {
 
         copyButton.setImage(UIImage(systemName: "doc.on.doc"), for: .normal)
         copyButton.tintColor = .secondaryLabel
-        copyButton.accessibilityLabel = "Copy code"
+        copyButton.accessibilityLabel = String(localized: .Chat.codeCopy)
         copyButton.addTarget(self, action: #selector(copyTapped), for: .touchUpInside)
         copyButton.translatesAutoresizingMaskIntoConstraints = false
         // In its own strip above the code, fixed in size, so the block's height
@@ -915,12 +915,12 @@ final class AgentCodeBlockScrollView: UIView {
         copyDestination.copy(code)
         Haptics.play(.light)
         copyButton.setImage(UIImage(systemName: "checkmark"), for: .normal)
-        copyButton.accessibilityLabel = "Copied"
+        copyButton.accessibilityLabel = String(localized: .Chat.codeCopied)
         Task { @MainActor [weak self] in
             try? await Task.sleep(for: .seconds(1.2))
             guard let self else { return }
             self.copyButton.setImage(UIImage(systemName: "doc.on.doc"), for: .normal)
-            self.copyButton.accessibilityLabel = "Copy code"
+            self.copyButton.accessibilityLabel = String(localized: .Chat.codeCopy)
         }
     }
 }
@@ -1007,7 +1007,7 @@ final class AgentTableBlockScrollView: UIView, UIContextMenuInteractionDelegate 
     ) {
         let table = LongTable(header: header, rows: rows, alignments: alignments)
         let isCut = rows.count > LongReplyBlock.shownRows
-        more = isCut ? ShowAllButton("Show all \(rows.count.formatted()) rows") : nil
+        more = isCut ? ShowAllButton(String(localized: .Chat.writtenAllRows(count: rows.count))) : nil
         copiedText = MarkdownTableLayout.copiedText(
             header: header, rows: rows, alignments: alignments)
         let rows = isCut ? Array(rows.prefix(LongReplyBlock.shownRows)) : rows
@@ -1052,9 +1052,9 @@ final class AgentTableBlockScrollView: UIView, UIContextMenuInteractionDelegate 
         }
 
         isAccessibilityElement = true
-        accessibilityLabel = "Markdown table"
+        accessibilityLabel = String(localized: .Chat.tableSaid)
         accessibilityCustomActions = [UIAccessibilityCustomAction(
-            name: "Copy table", target: self,
+            name: String(localized: .Chat.tableCopy), target: self,
             selector: #selector(copyTableForAccessibility))]
         if let more {
             // The table reads as one element, so its button has to be an action of it.
@@ -1191,7 +1191,7 @@ final class AgentTableBlockScrollView: UIView, UIContextMenuInteractionDelegate 
     ) -> UIContextMenuConfiguration? {
         UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in
             UIMenu(children: [UIAction(
-                title: "Copy table", image: UIImage(systemName: "doc.on.doc")
+                title: String(localized: .Chat.tableCopy), image: UIImage(systemName: "doc.on.doc")
             ) { _ in
                 self?.copyTable()
             }])

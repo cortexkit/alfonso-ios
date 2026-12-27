@@ -78,20 +78,20 @@ struct PageOmission: Equatable, Sendable {
         /// says the page can't reach it.
         var phrase: String {
             switch self {
-            case .denied: "the Fonso isn't allowed to read it"
-            case .missing: "not found"
-            case .notInAttachment: "not attached to this question"
-            case .notRelative: "not a file in the page's folder"
-            case .overFileLimit: "too large"
-            case .overTotalLimit: "the page was already too large"
-            case .overCountLimit: "the page already had too many files"
-            case .depthLimit: "linked too deeply"
-            case .deadline: "took too long to read"
-            case .remote: "on the web, which this page can't reach"
-            case .sourceMissing: "the page's original file can't be found"
-            case .sourceChanged: "the page's original file has changed since it was saved"
-            case .sourceUnavailable: "the Fonso's files can't be read right now"
-            case .other: "left out"
+            case .denied: String(localized: .Pages.leftDenied)
+            case .missing: String(localized: .Pages.leftMissing)
+            case .notInAttachment: String(localized: .Pages.leftNotAttached)
+            case .notRelative: String(localized: .Pages.leftNotInFolder)
+            case .overFileLimit: String(localized: .Pages.leftTooLarge)
+            case .overTotalLimit: String(localized: .Pages.leftPageTooLarge)
+            case .overCountLimit: String(localized: .Pages.leftTooMany)
+            case .depthLimit: String(localized: .Pages.leftTooDeep)
+            case .deadline: String(localized: .Pages.leftTooLong)
+            case .remote: String(localized: .Pages.leftRemote)
+            case .sourceMissing: String(localized: .Pages.leftSourceMissing)
+            case .sourceChanged: String(localized: .Pages.leftSourceChanged)
+            case .sourceUnavailable: String(localized: .Pages.leftSourceUnread)
+            case .other: String(localized: .Pages.leftOther)
             }
         }
     }

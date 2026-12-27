@@ -172,7 +172,7 @@ struct CommandArgumentSettings: Equatable {
     let input: CommandArgumentInput?
     let refused: Bool
 
-    var label: String { arg.isEditable ? arg.label : "\(arg.label) can't be set from this app yet" }
+    var label: String { arg.isEditable ? arg.label : String(localized: .Commands.commandSettingUnsupported(label: arg.label)) }
 
     @MainActor
     func layout(innerWidth: CGFloat) -> CommandArgumentLayout {

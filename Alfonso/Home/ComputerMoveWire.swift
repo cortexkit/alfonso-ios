@@ -3,7 +3,7 @@ import SubcFed
 
 /// Moving a Fonso to another of the person's computers: the five operations of Fonsos and Projects (module
 /// `entorhinal`) that start, stop and read such a move. Its own recordings of them are in
-/// `AlfonsoTests/Fixtures/agent-move-v1.4-pretag`.
+/// `AlfonsoTests/Fixtures/agent-move-v1`.
 ///
 /// The module refuses a request with members it doesn't know and tells which phone is asking from the connection. So the
 /// requests go out without the identity fields this app adds to others (`FedManagementClient.identityFreeOperations`),

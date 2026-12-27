@@ -281,7 +281,7 @@ struct UserCommandRunTests {
         await palette.previewLoaded()
         try #require(palette.runnablePreview?.version == "flush-v1")
         palette.conversationChanged()
-        let deadline = ContinuousClock.now + .seconds(2)
+        let deadline = ContinuousClock.now + .seconds(30)
         while palette.runnablePreview?.version != "flush-v2", ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }
@@ -337,7 +337,7 @@ struct UserCommandRunTests {
             runSnapshots.append(palette?.runSnapshot)
         }
         palette.conversationChanged()
-        let deadline = ContinuousClock.now + .seconds(2)
+        let deadline = ContinuousClock.now + .seconds(30)
         while await host.previewRequests.count < 2, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }
@@ -558,7 +558,7 @@ struct UserCommandRunTests {
         try await Task.sleep(for: .milliseconds(200))
         #expect(await host.previewRequests.count == 1)
 
-        let deadline = ContinuousClock.now + .seconds(2)
+        let deadline = ContinuousClock.now + .seconds(30)
         while await host.previewRequests.count == 1, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }

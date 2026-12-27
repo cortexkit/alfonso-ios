@@ -1,3 +1,4 @@
+import Foundation
 import SubcFed
 
 /// Why a chat isn't back from its computer's backup yet. Chat Views names it
@@ -12,17 +13,16 @@ struct ChatRestoring: Equatable, Sendable {
     var path: String? = nil
 
     func sentence(computerName: String?) -> String {
-        let computer = computerName ?? "the computer"
-        return switch reason {
-        case "needs_folder":
-            "This chat comes back once its folder is chosen on \(computer)."
-                + (path.flatMap { PushPayloadReader.displayText($0, limit: 300) }.map { " It was \($0)." } ?? "")
-        case "still_used":
-            "The computer that the backup is from still uses this chat. "
-                + "It comes back on \(computer) a few minutes after CortexKit stops there."
-        case "failing": "This chat couldn't be brought back from the backup yet. CortexKit keeps trying."
-        case "needs_owner": "You can read this chat, but it takes no messages: nobody on \(computer) answers for its account yet."
-        default: "This chat is being brought back from the backup."
+        let words: LocalizedStringResource = switch reason {
+        case "needs_folder": .Chat.restoreFolder(computer: computerName)
+        case "still_used": .Chat.restoreStillUsed(computer: computerName)
+        case "failing": .Chat.restoreFailing
+        case "needs_owner": .Chat.restoreOwner(computer: computerName)
+        default: .Chat.restoreUnderWay
         }
+        guard reason == "needs_folder", let folder = path.flatMap({ PushPayloadReader.displayText($0, limit: 300) }) else {
+            return String(localized: words)
+        }
+        return "\(String(localized: words)) \(String(localized: .Chat.restoreFolderWas(folder: folder)))"
     }
 }

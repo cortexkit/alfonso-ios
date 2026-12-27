@@ -1185,7 +1185,7 @@ final class AppEnvironment {
         }
         // The rendezvous socket authenticated with the old credential.
         await link?.dropRendezvous()
-        transportDescription = "reconnecting with the new credential…"
+        transportDescription = String(localized: .Pairing.lineAgain)
     }
 
     /// Follows the device's network path for as long as the app runs.
@@ -1213,11 +1213,9 @@ final class AppEnvironment {
         if event.isHop {
             for computer in computerClients { await computer.client.networkPathDidChange() }
             await link?.dropRendezvous()
-            transportDescription = event.satisfied
-                ? "reconnecting after network change…"
-                : "offline — no network path"
+            transportDescription = String(localized: event.satisfied ? .Pairing.lineAgain : .Pairing.lineOffline)
         } else if !event.satisfied {
-            transportDescription = "offline — no network path"
+            transportDescription = String(localized: .Pairing.lineOffline)
         }
     }
 
@@ -1234,53 +1232,30 @@ final class AppEnvironment {
             transportDescription = dialStatus
             return
         }
-        let (snapshot, address) = await live.currentConnection()
+        let (snapshot, _) = await live.currentConnection()
         guard let path = snapshot.connectedVia else {
             if snapshot.isReady {
-                transportDescription = "connected"
+                transportDescription = String(localized: .Pairing.lineConnected)
                 return
             }
             // A dial held back for the computer's handshake limit is a short wait with
             // a known end, not a computer that cannot be found.
             transportDescription = await live.lastDialPaced
                 ? HandshakePacingError.readerMessage
-                : "connecting to home…"
+                : String(localized: .Pairing.lineConnecting)
             return
         }
-        transportDescription = Self.liveTransportDescription(
-            path: path,
-            connectedAddress: address,
-            lanPathUnavailable: snapshot.lanPathUnavailable)
+        transportDescription = Self.liveTransportDescription(path: path)
     }
 
-    /// Renders only an endpoint reported by the connected session. Before a winner
-    /// exists, the bar names the path without manufacturing an empty destination.
-    static func liveTransportDescription(
-        path: FedManagementClient.ConnectionPath,
-        connectedAddress: String?,
-        lanPathUnavailable: Bool
-    ) -> String {
-        switch path {
-        case .lanDirect:
-            guard let address = connectedAddress?.trimmingCharacters(in: .whitespaces),
-                  address.isEmpty == false
-            else { return "fed LAN-direct" }
-            return "fed LAN-direct → \(address)"
-        case .wanDirect:
-            // The client reports this path only after the Noise handshake to the
-            // public address completed: a probe answer alone could have come from
-            // another machine.
-            guard let address = connectedAddress?.trimmingCharacters(in: .whitespaces),
-                  address.isEmpty == false
-            else { return "fed direct over the internet" }
-            return "fed direct over the internet → \(address)"
-        case .relay:
-            // The relay can hide a local failure completely, so preserve that fact
-            // without presenting a failed local endpoint as the connected address.
-            return lanPathUnavailable
-                ? "fed via relay — local path unavailable"
-                : "fed via relay → home"
+    /// How the connection runs, for a person. The addresses and the reason why no direct way was found stand in Diagnostics.
+    static func liveTransportDescription(path: FedManagementClient.ConnectionPath) -> String {
+        let words: LocalizedStringResource = switch path {
+        case .lanDirect: .Pairing.lineConnectedHere
+        case .wanDirect: .Pairing.lineConnectedInternet
+        case .relay: .Pairing.lineConnectedRelay
         }
+        return String(localized: words)
     }
 
     /// What the app connects through: the client the screens read, and every
@@ -1321,11 +1296,11 @@ final class AppEnvironment {
             // The link is kept even with no computer, so pairing the next
             // one reuses its store (`linkForPairing()`).
             return Transport(
-                client: FixtureManagementClient(), description: "fixtures (no peer provisioned)",
+                client: FixtureManagementClient(), description: String(localized: .Pairing.lineNoComputer),
                 link: link, computers: [])
         }
         return Transport(
-            client: first.client, description: "fed — discovering home…",
+            client: first.client, description: String(localized: .Pairing.lineConnecting),
             link: link, computers: clients)
     }
 

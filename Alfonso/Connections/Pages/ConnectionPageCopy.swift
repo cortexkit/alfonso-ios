@@ -1,120 +1,150 @@
 import AvatarKit
+import SignedKit
 import UIKit
 
 enum ConnectionPageCopy {
-    static let missing = "This connection is no longer available."
+    static let missing = String(localized: .Connections.connGone)
     static func unpaired(_ computer: String?) -> String {
         let name = computer.flatMap { $0.isEmpty ? nil : $0 } ?? HiringWords.unnamedComputer
-        return "\(name) is no longer paired."
+        return String(localized: .Connections.connUnpaired(computer: name))
     }
-    static let policiesFailed = "Couldn't load the settings and rules."
-    static let historyFailed = "Couldn't load the history."
-    static let historyPartial = "Some entries couldn't be read."
-    static let historyEmpty = "Nothing yet. Each time a Fonso uses this connection, it shows here."
+    static let policiesFailed = String(localized: .Connections.connPoliciesFailed)
+    static let historyFailed = String(localized: .Connections.connHistoryFailed)
+    static let historyPartial = String(localized: .Connections.connHistoryPartial)
+    static let historyEmpty = String(localized: .Connections.connHistoryEmpty)
 
     static func offline(_ computer: String) -> String {
-        "\(computer) isn't answering. Changes are unavailable."
+        String(localized: .Connections.connOfflineChanges(computer: computer))
     }
 
     static func unavailable(_ computer: String, rules: Bool) -> String {
-        "This phone can't change \(rules ? "rules" : "settings") on \(computer)."
+        String(localized: rules ? .Connections.connRefCantRules(computer: computer)
+            : .Connections.connRefCantSettings(computer: computer))
     }
 
     struct Feedback {
-        let line: String
+        let note: TroubleNote
         var underField = false
         var refresh = false
         var spinning = false
+
+        /// The app's own sentence.
+        var line: String { note.text }
+
+        init(note: TroubleNote, underField: Bool = false) { (self.note, self.underField) = (note, underField) }
+
+        init(line: String, refresh: Bool = false, spinning: Bool = false) {
+            (note, self.refresh, self.spinning) = (TroubleNote(line), refresh, spinning)
+        }
     }
 
+    /// - Parameter fonsos: The names of Fonsos by their ids, for a reason that is about one of them.
     static func feedback(_ feedback: ConnectionMutationFeedback, operation: FedOperation?, computer: String,
-                         draft: ConnectionRuleDraft? = nil) -> Feedback? {
+                         draft: ConnectionRuleDraft? = nil, fonsos: [String: String] = [:]) -> Feedback? {
         if operation == .connectionsToolsApprove { return toolFeedback(feedback, computer: computer) }
         let adding = operation == .rulesAdd
-        let notSaved = adding ? "Not added." : "Not changed."
         switch feedback {
-        case .saving: return .init(line: "Saving…", spinning: true)
-        case .checking: return .init(line: "Checking whether the change was saved…", refresh: true, spinning: true)
-        case .unconfirmed: return .init(line: "Couldn't confirm the change. Check the latest list before trying again.", refresh: true)
+        case .saving: return .init(line: String(localized: .Connections.connSaving), spinning: true)
+        case .checking: return .init(line: String(localized: .Connections.connChangeChecking), refresh: true, spinning: true)
+        case .unconfirmed: return .init(line: String(localized: .Connections.connChangeUnconfirmed), refresh: true)
         case .saved: return nil
-        case .savedRefreshUnavailable: return .init(line: "Saved. Couldn't refresh the list.", refresh: true)
-        case .unchanged: return .init(line: "That rule is already there.")
-        case .declined, .checkUnavailable: return .init(line: "\(notSaved) \(VerificationWords.incomplete)")
+        case .savedRefreshUnavailable: return .init(line: String(localized: .Connections.connChangeSavedUnread), refresh: true)
+        case .unchanged: return .init(line: String(localized: .Connections.connChangeWasThere))
+        case .declined, .checkUnavailable:
+            return .init(line: String(localized: adding ? .Connections.connNotAddedVerify : .Connections.connNotChangedVerify))
         case .toolsChanged, .toolsStillWaiting: return toolFeedback(feedback, computer: computer)
         case .removalUnverifiable: return .init(line: PermissionRuleRemovalCopy.unverifiable)
         case .removalChanged: return .init(line: PermissionRuleRemovalCopy.changed)
-        case .removalPending(let grant, let message): return .init(line: message ?? PermissionRuleRemovalCopy.pending(for: grant))
-        case .failed(let code, let field):
+        case .removalPending(let grant, let answer): return .init(note: answer.note(for: grant, on: computer))
+        case .failed(let code, let field, let causes):
+            func note(_ text: String, after lead: String?) -> TroubleNote {
+                TroubleNote(text, causes.map {
+                    // Approvals answers a removal, and Service Connections all other changes.
+                    .init(causes: $0, module: operation == .permissionsRevoke ? PermissionNotes.module : ConnectionWire.moduleID,
+                          computer: computer, changes: true, lead: lead, names: .init(fonsos: fonsos))
+                })
+            }
             if adding, let draft, let kind = draft.kind {
                 if code == "public_mail_domain", kind == .email, draft.domain, !draft.trimmedInput.isEmpty {
-                    return .init(line: "Many people share \(draft.trimmedInput), so only an exact address can be allowed.",
+                    return .init(note: note(String(localized: .Connections.connDomainShared(domain: draft.trimmedInput)), after: nil),
                                  underField: true)
                 }
                 if code == "invalid_target_value" || (code == "invalid_request" && field == .targetValue) {
-                    return .init(line: kind == .email ? "This isn't an address." : "This isn't a site.", underField: true)
+                    return .init(note: note(String(localized: kind == .email ? .Connections.connRefAddr : .Connections.connRefSite), after: nil),
+                                 underField: true)
                 }
             }
             let line: String = switch code {
             case "caller_not_allowed": unavailable(computer, rules: adding || operation == .permissionsRevoke)
-            case "unknown_action": "This action is no longer available."
-            case "action_unavailable": "\(notSaved) This action is unavailable."
+            case "unknown_action": String(localized: .Connections.connRefActionGone)
+            case "action_unavailable": String(localized: adding ? .Connections.connRefOffAdd : .Connections.connRefOffSet)
             case "email_rule_required" where adding || operation == .policiesSet:
-                "\(notSaved) This action needs a rule that names the sending account."
+                String(localized: adding ? .Connections.connRefMailAdd : .Connections.connRefMailSet)
             case "unknown_connection": missing
-            case "invalid_request": adding ? "Check the rule and try again." : "Check the setting and try again."
-            default: "\(notSaved) Try again."
+            case "invalid_request": adding ? String(localized: .Connections.connRefRuleWrong) : String(localized: .Connections.connRefSettingWrong)
+            default: String(localized: adding ? .Connections.connOtherAdd : .Connections.connOtherSet)
             }
-            return .init(line: line)
+            // That nothing was added or changed is what the app knows itself. The reason follows it.
+            let outcome = String(localized: adding ? .Connections.connNotAdded : .Connections.connNotChanged)
+            return .init(note: note(line, after: outcome + " "))
         }
+    }
+}
+
+extension ConnectionsWire.Connection {
+    /// Why the service can't be reached. Nil if the computer hasn't said it in a way that the app can show.
+    func problemNote(on computer: String?) -> TroubleNote? {
+        let note = TroubleNote(problem ?? "", problemCauses.map { .init(causes: $0, module: ConnectionWire.moduleID, computer: computer) })
+        return problem != nil || note.trouble() != nil ? note : nil
     }
 }
 
 extension ConnectionsWire.PolicyEffect {
     var title: String {
         switch self {
-        case .askFirst: "Ask first"
-        case .allow: "Allow"
-        case .block: "Block"
+        case .askFirst: String(localized: .Connections.connEffectAsk)
+        case .allow: String(localized: .Connections.connEffectAllow)
+        case .block: String(localized: .Connections.connEffectBlock)
         }
     }
 }
 
 extension ConnectionsWire.Policy {
-    var displayTitle: String { action == "*" ? "Other actions" : title }
+    var displayTitle: String { action == "*" ? String(localized: .Connections.connOtherActions) : title }
     func addTitle(excludingEmail: Bool) -> String {
         guard action == "*" else { return title }
-        return excludingEmail ? "Every action except sending email" : "Every action"
+        return excludingEmail ? String(localized: .Connections.connEveryExcept) : String(localized: .Connections.connEveryAction)
     }
 
     var settingTitle: String {
-        if !available { return "Change" }
-        guard setting != .unknown else { return "Unknown" }
+        if !available { return String(localized: .Connections.connSettingChange) }
+        guard setting != .unknown else { return String(localized: .Connections.connUnknown) }
         // A broad Allow never authorizes sending mail. Some computers report
         // that inherited setting instead of the check performed at send time.
         if sendsEmail, inForce == .allow { return ConnectionWire.PolicyEffect.askFirst.title }
-        if action != "*" { return inForce?.title ?? "Unknown" }
+        if action != "*" { return inForce?.title ?? String(localized: .Connections.connUnknown) }
         if case .explicit(let effect) = setting { return effect.title }
-        return "Default"
+        return String(localized: .Connections.connDefault)
     }
 }
 
 extension ConnectionsWire.TargetKind {
-    var fieldTitle: String { self == .email ? "Address" : "Site" }
+    var fieldTitle: String { self == .email ? String(localized: .Connections.connFieldAddress) : String(localized: .Connections.connFieldSite) }
 
     var domainTitle: String {
-        self == .email ? "Anyone at this domain" : "This domain and its subdomains"
+        self == .email ? String(localized: .Connections.connDomainAnyone) : String(localized: .Connections.connDomainSub)
     }
 }
 
 extension ConnectionsWire.Rule {
     var subjectTitle: String {
         switch subject {
-        case .wholeAction: action == "*" ? "Every action" : "Every time"
-        case .unavailable: "Target unavailable"
+        case .wholeAction: action == "*" ? String(localized: .Connections.connEveryAction) : String(localized: .Connections.connReachEveryTime)
+        case .unavailable: String(localized: .Connections.connTargetUnavailable)
         case .targeted(let target):
             switch (target.kind, target.scope) {
-            case (.email, .domain): "Anyone at \(target.value)"
-            case (.webHost, .domain): "\(target.value) and its subdomains"
+            case (.email, .domain): String(localized: .Connections.connSubjectAnyoneAt(domain: target.value))
+            case (.webHost, .domain): String(localized: .Connections.connSubjectSiteBelow(site: target.value))
             default: target.value
             }
         }
@@ -123,15 +153,16 @@ extension ConnectionsWire.Rule {
     func subtitle(holder: String, excludingEmail: Bool = false) -> String {
         if action != "*" { return "\(holder) · \(title)" }
         if subject == .wholeAction { return holder }
-        return excludingEmail ? "\(holder) · Every action except sending email" : "\(holder) · Every action"
+        let scope = excludingEmail ? String(localized: .Connections.connEveryExcept) : String(localized: .Connections.connEveryAction)
+        return "\(holder) · \(scope)"
     }
 
     var effectLabel: (String, UIColor) {
-        guard holder != .unknown, subject != .unavailable else { return ("Unknown", PaperPalette.inkSoft) }
+        guard holder != .unknown, subject != .unavailable else { return (String(localized: .Connections.connUnknown), PaperPalette.inkSoft) }
         switch effect {
-        case .allow: return ("Allowed", PaperPalette.moss)
-        case .deny: return ("Not allowed", PaperPalette.brick)
-        case nil: return ("Unknown", PaperPalette.inkSoft)
+        case .allow: return (String(localized: .Connections.connRuleAllowed), PaperPalette.moss)
+        case .deny: return (String(localized: .Connections.connRuleNotAllowed), PaperPalette.brick)
+        case nil: return (String(localized: .Connections.connUnknown), PaperPalette.inkSoft)
         }
     }
 }
@@ -166,16 +197,25 @@ extension ConnectionPageLayout {
         }
     }
 
-    func feedback(_ status: ConnectionPageCopy.Feedback, id: String, refresh: @escaping () -> Void) -> [MenuBox] {
+    /// The quiet text of ``note(_:width:color:)``, with a reason in its place if there is one.
+    func noted(_ note: TroubleNote, width: CGFloat? = nil, color: UIColor = PaperPalette.inkSoft,
+               places: [TroublePlace: () -> Void] = [:]) -> MenuBox {
+        note.box(.footnote, color, width: width ?? self.width, category: category, places: places) {
+            self.note($0, width: width, color: color)
+        }
+    }
+
+    func feedback(_ status: ConnectionPageCopy.Feedback, id: String, places: [TroublePlace: () -> Void] = [:],
+                  refresh: @escaping () -> Void) -> [MenuBox] {
         var boxes: [MenuBox] = []
-        let message = note(status.line)
+        let message = noted(status.note, places: places)
         if status.spinning {
             let busy = MenuBox.spinner(category: category)
             boxes.append(.line([busy, note(status.line, width: max(1, width - busy.size.width - 10))], gap: 10))
         } else {
             boxes.append(message)
         }
-        if status.refresh { boxes.append(link("Refresh", id: "\(id)-refresh", perform: refresh)) }
+        if status.refresh { boxes.append(link(String(localized: .Connections.connRefresh), id: "\(id)-refresh", perform: refresh)) }
         return boxes
     }
 }

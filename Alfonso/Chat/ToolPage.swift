@@ -241,7 +241,7 @@ final class ToolPageViewController: UIViewController {
         view.addSubview(scroll)
         scroll.addSubview(stack)
         stack.addArrangedSubview(content)
-        shellsLink.setAttributedTitle(NSAttributedString(string: "Open in Shells", attributes: [
+        shellsLink.setAttributedTitle(NSAttributedString(string: String(localized: .Chat.stepOpenShells), attributes: [
             .font: UIFont.preferredFont(forTextStyle: .body),
             .foregroundColor: AgentPagePalette.UIColors.ink,
             .underlineStyle: NSUnderlineStyle.single.rawValue,
@@ -756,7 +756,7 @@ final class ToolPageViewController: UIViewController {
 
     private func makeDetailsRow() -> UIButton {
         var look = UIButton.Configuration.plain()
-        look.attributedTitle = AttributedString("Details", attributes: .init([.font: UIFont.preferredFont(forTextStyle: .headline)]))
+        look.attributedTitle = AttributedString(String(localized: .Chat.stepDetails), attributes: .init([.font: UIFont.preferredFont(forTextStyle: .headline)]))
         look.image = UIImage(systemName: "chevron.right", withConfiguration: UIImage.SymbolConfiguration(textStyle: .footnote, scale: .medium))
         look.imagePlacement = .trailing
         look.baseForegroundColor = AgentPagePalette.UIColors.ink

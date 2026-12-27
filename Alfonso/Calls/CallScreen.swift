@@ -13,6 +13,8 @@ struct CallScreenState: Equatable {
     /// Why the agent can't take the call, when the computer said why.
     var unavailableReason: String?
     var serviceCause: VoiceServiceCause?
+    /// The computer's own reason why the call couldn't start, below the line that says that it didn't.
+    var trouble: Trouble?
     /// A Gemini call claims no hand-off: see `statusLine(agent:)`.
     var gemini = false
     /// A live call whose vendor connection takes the camera.
@@ -21,6 +23,9 @@ struct CallScreenState: Equatable {
     var cameraPosition = CallCameraPosition.back
     /// Camera access was refused; the screen says where to allow it.
     var cameraDenied = false
+
+    /// The reason, on the screen that it's about: a call that has run ends without one.
+    var startTrouble: Trouble? { phase == .failed || phase == .unavailable ? trouble : nil }
 
     var finished: Bool { [.ended, .failed, .unavailable, .microphoneDenied].contains(phase) }
 
@@ -31,51 +36,54 @@ struct CallScreenState: Equatable {
     }
 
     func statusLine(agent: String) -> String {
+        // The app says what became of the call, and the reason below it says why.
+        if startTrouble != nil { return String(localized: .Calls.callCantStart) }
         switch phase {
-        case .connecting: return "Connecting…"
+        case .connecting: return String(localized: .Calls.callNoticeConnecting)
         case .failed:
             switch serviceCause {
             case let .spendingLimit(hasApprovalCard):
-                let sentence = "Couldn't start the call: a spending limit was reached."
-                return hasApprovalCard ? sentence + " Approve the card, then call again." : sentence
+                return hasApprovalCard
+                    ? String(localized: .Calls.callStartSpendCard)
+                    : String(localized: .Calls.callStartSpend)
             case .catalogWithdrawn:
-                return "Couldn't start the call: CortexKit no longer trusts its list of AI models."
+                return String(localized: .Calls.callStartModels)
             case .catalogUnchecked:
-                return "Couldn't start the call: CortexKit can't check its list of AI models right now. Try again in a moment."
+                return String(localized: .Calls.callCantStartUnchecked)
             case .localOnly:
-                return "Calls are off here: a setting keeps your voice on your devices."
+                return String(localized: .Calls.callStartStaysHome)
             case nil:
-                return "Couldn't start the call"
+                return String(localized: .Calls.callCantStart)
             }
-        case .microphoneDenied: return "Alfonso needs the microphone for calls. Turn it on in Settings."
+        case .microphoneDenied: return String(localized: .Calls.callMicDenied)
         case .unavailable:
             // `say_unavailable`: the agent has no message tool to answer a
             // call with. `fork_unsupported`: the module that runs the agent's
             // chat can't open a call on it yet, for example on a chat holding
             // media. Neither clears by trying again.
             if unavailableReason == "say_unavailable" || unavailableReason == "fork_unsupported" {
-                return "\(agent) can't take calls yet."
+                return String(localized: .Calls.callCannotYet(agent: agent))
             }
             // `fork_refused`: that module turned the call away for a passing
             // reason, so another try may work.
             if unavailableReason == "fork_refused" {
-                return "\(agent) can't take calls right now. Try again in a moment."
+                return String(localized: .Calls.callNotThisMoment(agent: agent))
             }
-            return "\(agent) can't take calls right now."
+            return String(localized: .Calls.callNotNow(agent: agent))
         case .ended:
             switch serviceCause {
-            case .catalogWithdrawn: return "The call ended: CortexKit no longer trusts its list of AI models."
-            case .spendingLimit: return "The call ended: a spending limit was reached."
-            case .localOnly: return "The call ended: a setting keeps your voice on your devices."
+            case .catalogWithdrawn: return String(localized: .Calls.callEndModels)
+            case .spendingLimit: return String(localized: .Calls.callEndSpend)
+            case .localOnly: return String(localized: .Calls.callEndStaysHome)
             // The computer's replies say nothing about a transcript reaching
             // the agent, so the screen promises none.
-            case .catalogUnchecked, nil: return "Call ended"
+            case .catalogUnchecked, nil: return String(localized: .Calls.callEnded)
             }
         default:
             switch status {
-            case .lookingUp: return "Looking it up"
+            case .lookingUp: return String(localized: .Calls.callLookingUp)
             // A Gemini call never claims a hand-off reached the agent.
-            case .handedOff where !gemini: return "Passed to \(agent)"
+            case .handedOff where !gemini: return String(localized: .Calls.callPassedTo(agent: agent))
             default: return ""
             }
         }
@@ -117,6 +125,10 @@ final class CallScreen: UIViewController {
     private let speakerLabel = UILabel()
     private let captionLabel = UILabel()
     private let statusLabel = UILabel()
+    /// Takes the place of ``statusLabel`` when the computer says why a call couldn't start.
+    private var reasonView: CenteredReasonView?
+    /// Opens a place of the app where the person can do something about the reason, once this screen has gone.
+    var openPlace: ((TroublePlace) -> Void)?
     private let mute = UIButton(type: .system)
     private let speaker = UIButton(type: .system)
     private let hangup = UIButton(type: .system)
@@ -129,7 +141,7 @@ final class CallScreen: UIViewController {
     private let cameraLabel = UILabel()
     private let cameraNotice = UILabel()
     private let selfView = CallSelfView()
-    static let cameraDeniedLine = "To use the camera, allow access in Settings."
+    static let cameraDeniedLine = String(localized: .Calls.callCameraDenied)
     var onMute: (() -> Void)?
     var onSpeaker: (() -> Void)?
     var onHangup: (() -> Void)?
@@ -214,11 +226,11 @@ final class CallScreen: UIViewController {
         view.addSubview(face)
         NotificationCenter.default.addObserver(self, selector: #selector(reduceMotionChanged),
                                                name: UIAccessibility.reduceMotionStatusDidChangeNotification, object: nil)
-        button(mute, symbol: "mic.slash", label: "Mute") { [weak self] in self?.onMute?() }
-        button(speaker, symbol: "speaker.wave.2.fill", label: "Speaker") { [weak self] in self?.onSpeaker?() }
-        button(hangup, symbol: "phone.down.fill", label: "End call") { [weak self] in self?.onHangup?() }
-        button(close, symbol: "xmark", label: "Close") { [weak self] in self?.onClose?() }
-        retry.setTitle("Try again", for: .normal)
+        button(mute, symbol: "mic.slash", label: String(localized: .Calls.callMute)) { [weak self] in self?.onMute?() }
+        button(speaker, symbol: "speaker.wave.2.fill", label: String(localized: .Calls.callSpeaker)) { [weak self] in self?.onSpeaker?() }
+        button(hangup, symbol: "phone.down.fill", label: String(localized: .Calls.callEnd)) { [weak self] in self?.onHangup?() }
+        button(close, symbol: "xmark", label: String(localized: .Calls.callScreenClose)) { [weak self] in self?.onClose?() }
+        retry.setTitle(String(localized: .Calls.callTryAgain), for: .normal)
         retry.setImage(UIImage(systemName: "phone.fill"), for: .normal)
         retry.titleLabel?.font = .preferredFont(forTextStyle: .headline)
         retry.tintColor = AgentPagePalette.UIColors.ink
@@ -348,7 +360,8 @@ final class CallScreen: UIViewController {
 
     private func applyDuration() {
         durationLabel.text = state.phase == .live
-            ? String(format: "Voice call · %02d:%02d", Int(state.elapsed) / 60, Int(state.elapsed) % 60) : "Voice call"
+            ? String(localized: .Calls.callRunningLine(time: String(format: "%02d:%02d", Int(state.elapsed) / 60, Int(state.elapsed) % 60)))
+            : String(localized: .Calls.callVoiceCallLabel)
     }
 
     private func apply() {
@@ -362,10 +375,11 @@ final class CallScreen: UIViewController {
         statusLabel.textColor = finished ? AgentPagePalette.UIColors.ink : tint.accentColor
         let statusFont: UIFont = .preferredFont(forTextStyle: failed && state.serviceCause == nil ? .title2 : .subheadline)
         statusLabel.font = failed ? statusFont.withWeight(.semibold) : statusFont
-        muteLabel.text = state.muted ? "Unmute" : "Mute"
-        routeLabel.text = "Speaker"
-        endLabel.text = "End call"
-        mute.accessibilityLabel = state.muted ? "Unmute" : "Mute"
+        applyReason()
+        muteLabel.text = state.muted ? String(localized: .Calls.callUnmute) : String(localized: .Calls.callMute)
+        routeLabel.text = String(localized: .Calls.callSpeaker)
+        endLabel.text = String(localized: .Calls.callEnd)
+        mute.accessibilityLabel = state.muted ? String(localized: .Calls.callUnmute) : String(localized: .Calls.callMute)
         mute.setImage(UIImage(systemName: state.muted ? "mic.slash.fill" : "mic.slash",
                               withConfiguration: UIImage.SymbolConfiguration(pointSize: 23)), for: .normal)
         // The circle shows the speaker state without UIKit's selected appearance.
@@ -378,6 +392,43 @@ final class CallScreen: UIViewController {
         applyCamera(finished: finished)
         applyCreatureMotion()
         view.setNeedsLayout()
+    }
+
+    private func applyReason() {
+        statusLabel.isHidden = state.startTrouble != nil
+        guard let trouble = state.startTrouble else {
+            reasonView?.isHidden = true
+            return
+        }
+        let shown: CenteredReasonView
+        if let reasonView {
+            shown = reasonView
+        } else {
+            shown = CenteredReasonView()
+            shown.inset = .init(top: 0, leading: 28, bottom: 0, trailing: 28)
+            shown.openPlace = openPlace
+            view.addSubview(shown)
+            reasonView = shown
+        }
+        shown.isHidden = false
+        shown.show(.init(trouble: trouble, title: state.statusLine(agent: agentName), titleStyle: .title2,
+                         titleColor: AgentPagePalette.UIColors.ink, color: AgentPagePalette.UIColors.ink))
+    }
+
+    /// Gives the reason the height its words need, above the buttons. The creature gets smaller for it, down to a small picture, and
+    /// then the words scroll.
+    private func layoutReason(controlsY: CGFloat) {
+        guard let reasonView, !reasonView.isHidden else { return }
+        let gap: CGFloat = 12, smallest: CGFloat = 60
+        let highest = durationLabel.frame.maxY + 8, bottom = controlsY - gap
+        let needed = reasonView.height(width: view.bounds.width)
+        let top = max(min(statusLabel.frame.minY, bottom - needed), highest + smallest + gap)
+        reasonView.frame = CGRect(x: 0, y: top, width: view.bounds.width, height: max(0, bottom - top))
+        guard face.frame.maxY > top - gap else { return }
+        let faceTop = min(face.frame.minY, max(highest, top - gap - face.frame.height))
+        let side = min(face.frame.width, max(smallest, top - gap - faceTop))
+        face.frame = CGRect(x: (view.bounds.width - side) / 2, y: top - gap - side, width: side, height: side)
+        robot?.stageView.frame = face.frame
     }
 
     private func applyCreatureMotion() {
@@ -432,6 +483,7 @@ final class CallScreen: UIViewController {
         for (label, button) in [(muteLabel, mute), (routeLabel, speaker), (endLabel, hangup)] {
             label.frame = CGRect(x: button.frame.minX - 10, y: controlsY + diameter + 7, width: diameter + 20, height: 20)
         }
+        layoutReason(controlsY: controlsY)
         retry.frame = CGRect(x: 44, y: controlsY, width: width - 88, height: 64)
         retry.layer.cornerRadius = 32
         retry.backgroundColor = tint.accentColor.withAlphaComponent(0.8)
@@ -455,8 +507,8 @@ extension CallScreen {
     /// hidden, such as the self-view's Switch camera button, sits in it.
     private func installCameraControls() {
         guard selfView.superview == nil else { return }
-        button(camera, symbol: "video", label: "Camera") { [weak self] in self?.onCamera?() }
-        cameraLabel.text = "Camera"
+        button(camera, symbol: "video", label: String(localized: .Calls.callCamera)) { [weak self] in self?.onCamera?() }
+        cameraLabel.text = String(localized: .Calls.callCamera)
         cameraNotice.text = Self.cameraDeniedLine
         for label in [cameraLabel, cameraNotice] {
             label.textAlignment = .center
@@ -477,7 +529,8 @@ extension CallScreen {
         guard selfView.superview != nil else { return }
         camera.isHidden = !offered
         cameraLabel.isHidden = !offered
-        camera.accessibilityValue = state.cameraOn ? "On" : "Off"
+        camera.accessibilityValue = state.cameraOn
+            ? String(localized: .Calls.callCameraOn) : String(localized: .Calls.callCameraOff)
         camera.accessibilityTraits = state.cameraOn ? [.button, .selected] : [.button]
         camera.setImage(UIImage(systemName: state.cameraOn ? "video.fill" : "video", withConfiguration: cameraSymbol),
                         for: .normal)

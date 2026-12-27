@@ -155,29 +155,31 @@ struct ComputerDisplayNameTests {
     @MainActor @Test func anOpenApprovalFollowsTheSecondComputersFirstConnectionAndRename() async throws {
         // Keep the request and its countdown fixed. Only a change to the
         // paired names can update this already visible card.
-        let store = ElicitationStore(clients: [LabelOnlyClient(computerID: first), LabelOnlyClient(computerID: second)])
+        let wire = ConsentFixture.record()
+        let store = ElicitationStore(clients: [LabelOnlyClient(computerID: first), LabelOnlyClient(computerID: second, card: ConsentFixture.data(wire))])
         let source = ApprovalLabels()
         source.names = [first: "Studio", second: "Studio"]
         source.ids = [first: "01020304aaaa"]
         store.pairedDisplayNames = { .init(names: source.names, machineIDs: source.ids) }
-        var record = try ElicitationRecord(wire: ConsentFixture.record())
+        var record = try ElicitationRecord(wire: wire)
         record.computer = 1
         store.apply(page: ElicitationListPage(records: [record], unreadable: []))
         let page = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio", "Studio"],
             clock: { Date(timeIntervalSince1970: 1_700_000_001) }, sceneState: .foregroundInactive)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         try await AppearanceProbe.withWindow(in: scene, make: { page }) { window, _ in
-            let body = try #require(page.view.subviews.compactMap { $0 as? ElicitationCardView }.first)
+            let body = try #require(page.view.subviews.compactMap { $0 as? ApprovalPageView }.first)
             @MainActor func targets() -> [String] {
                 SecretUseSamples.accessibilityLabels(in: body).filter { $0.hasPrefix("On ") }
             }
-            #expect(targets() == ["On Studio · Key eeff0011"])
+            try await readTestProgress { targets() == ["On Studio · Key eeff0011"] }
             source.ids[second] = "05060708bbbb"
             try await readTestProgress { targets() == ["On Studio · 05060708"] }
             source.names[second] = "Workbench"
             try await readTestProgress { targets() == ["On Workbench"] }
             #expect(body.window === window)
-            #expect(body.record == record)
+            #expect(store.desk.open == store.deskRequest(for: record))
+            #expect(store.record(id: record.id) == record)
             #expect(page.screenReconfigurations == 1)
         }
     }
@@ -190,10 +192,13 @@ struct ComputerDisplayNameTests {
 
 private actor LabelOnlyClient: ManagementClient {
     nonisolated let computerID: String?
+    /// The request that an open page reads again. Without one, nothing is read.
+    private let card: Data?
 
-    init(computerID: String) { self.computerID = computerID }
+    init(computerID: String, card: Data? = nil) { (self.computerID, self.card) = (computerID, card) }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
+        if method == FedOperation.consentGet.rawValue, let card { return card }
         Issue.record("Resolving a display label must not call a computer")
         throw CancellationError()
     }

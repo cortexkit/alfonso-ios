@@ -9,6 +9,7 @@ struct FlowBrowserData {
     let personaName: (String) -> String
     let avatar: (String?) -> UIImage?
     var configurationTarget: ((String, String) -> (ConfigurationClient, ConfigurationModel.Agent)?)? = nil
+    var openPlace: ((TroublePlace) -> Void)? = nil
 
     var showComputers: Bool { model.computers.count > 1 }
 
@@ -49,6 +50,9 @@ struct FlowBrowserData {
         sheet.configurationTarget = { flow in
             guard let id = flow.owner ?? FlowPresentation.agentReached(flow) else { return nil }
             return configurationTarget?(id, copy.computerID)
+        }
+        if let openPlace {
+            sheet.openPlace = { [weak controller] place in controller?.dismiss(animated: true) { openPlace(place) } }
         }
         PaperSheetStyle.apply(to: sheet)
         controller.present(sheet, animated: true)
@@ -261,7 +265,10 @@ final class RemovedFlowsPage: FlowChildPage, UIScrollViewDelegate {
                 append(layout.note(FlowPresentation.unreadable(section.unreadable, computerName: section.name)))
             }
             if section.failed {
-                append(layout.note(String(localized: .Flows.flowsUnread)))
+                append(Trouble(automations: section.causes, on: section.name).map {
+                    TroubleView.box($0, look: .line(.footnote, PaperPalette.inkSoft), width: width, category: category,
+                                    text: CauseText(now: now), open: browser.openPlace)
+                } ?? layout.note(String(localized: .Flows.flowsUnread)))
                 append(.capsule(String(localized: .Flows.tryAgain), font: layout.badgeFont, width: width) { [weak self] in self?.load(section.id) })
             } else if !section.started {
                 append(.spinner(category: category))

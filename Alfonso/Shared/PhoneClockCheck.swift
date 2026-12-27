@@ -34,6 +34,13 @@ final class PhoneClockCheck: Sendable {
         return phoneTime.timeIntervalSince(last.serviceTime) - passed > Self.tolerance
     }
 
+    /// By how many milliseconds the right time is ahead of this phone's, and nil as long as no service has answered.
+    func aheadOfPhone(phoneTime: Date = Date(), at instant: ContinuousClock.Instant = .now) -> Int64? {
+        guard let last = last.withLock({ $0 }) else { return nil }
+        let right = last.serviceTime.addingTimeInterval(last.at.duration(to: instant) / .seconds(1))
+        return Int64((right.timeIntervalSince(phoneTime) * 1_000).rounded())
+    }
+
     /// RFC 9110's date, as in "Thu, 24 Dec 2026 15:10:06 GMT".
     private static let format: DateFormatter = {
         let format = DateFormatter()

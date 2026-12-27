@@ -61,7 +61,7 @@ enum FlowPresentation {
     }
 
     /// Whether a flow that came here with its Fonso from another computer doesn't run and has no approval card that could change it.
-    private static func stayedStoppedAfterMove(_ flow: FlowSummary) -> Bool {
+    static func stayedStoppedAfterMove(_ flow: FlowSummary) -> Bool {
         guard let disabled = flow.disabled, disabled.by == "move" else { return false }
         return !["waits_for_card", "waits_for_key"].contains(disabled.code)
     }
@@ -90,18 +90,27 @@ enum FlowPresentation {
     static func holdDetail(_ hold: FlowInstallHold, computerName: String?) -> String {
         let why = hold.reason == "catalog_status_stale" ? String(localized: .Flows.flowHoldDetail(computer: trimmed(computerName)))
             : String(localized: .Flows.flowHoldOtherDetail)
-        let since = hold.sinceMs.map { Date(timeIntervalSince1970: Double($0) / 1_000).formatted(date: .abbreviated, time: .shortened) }
+        let since = hold.sinceMs.map { SentenceValues().dayAndTime(Date(timeIntervalSince1970: Double($0) / 1_000), year: .always) }
         return [why, since.map { String(localized: .Flows.flowHoldSince(time: $0)) }].compactMap(\.self).joined(separator: " ")
     }
 
     /// What a list of several computers' flows lacks from this one, or nil if it's complete.
-    static func gap(_ served: FlowsModel.Served, computerName: String, now: Date) -> String? {
-        if served.unavailable { return String(localized: .Flows.flowNoteClosed(computer: computerName)) }
+    /// - Parameter showComputer: Whether a reason needs the computer's name before it, because there are several.
+    static func gap(_ served: FlowsModel.Served, computerName: String, showComputer: Bool, now: Date) -> ListNote? {
+        if served.unavailable { return ListNote(text: String(localized: .Flows.flowNoteClosed(computer: computerName))) }
         guard served.lastReadFailed else { return nil }
-        guard let read = served.overview?.asOfMs else { return String(localized: .Flows.flowNoteNoAnswer(computer: computerName)) }
-        let date = Date(timeIntervalSince1970: Double(read) / 1_000)
-        let time = [PermissionsPresentation.otherDay(date, now: now), PermissionsPresentation.clock(date)].compactMap(\.self).joined(separator: ", ")
-        return String(localized: .Flows.flowNoteOld(computer: computerName, time: time))
+        let time = served.overview.map { overview in
+            let date = Date(timeIntervalSince1970: Double(overview.asOfMs) / 1_000)
+            return [PermissionsPresentation.otherDay(date, now: now), PermissionsPresentation.clock(date)].compactMap(\.self).joined(separator: ", ")
+        }
+        // A computer that says why has answered, so the sentences about one that didn't would be wrong.
+        if let trouble = Trouble(automations: served.causes, on: computerName) {
+            let line = TroubleLine(trouble, after: showComputer ? computerName : nil, text: CauseText(now: now))
+            let fact = time.map { String(localized: .Flows.flowListFrom(time: $0)) } ?? String(localized: .Flows.flowListLacks)
+            return ListNote(text: "\(line.text) \(fact)", reason: trouble.short)
+        }
+        guard let time else { return ListNote(text: String(localized: .Flows.flowNoteNoAnswer(computer: computerName))) }
+        return ListNote(text: String(localized: .Flows.flowNoteOld(computer: computerName, time: time)))
     }
 
     /// What stands below a list that lacks rows this build can't read.

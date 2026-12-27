@@ -85,7 +85,7 @@
         30
       ]
     ],
-    "label" : "5 hours, 2,5 of 4 left",
+    "label" : "5 hours, 2.5 of 4 left",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -103,7 +103,7 @@
         30
       ]
     ],
-    "label" : "Week, 3,6 of 4 left",
+    "label" : "Week, 3.6 of 4 left",
     "readingOrder" : 5,
     "traits" : 64
   },
@@ -121,7 +121,7 @@
         123.5
       ]
     ],
-    "label" : "quota-01@example.com, Pro, +2 resets, 5 hours, 37,5%, Week, 10%",
+    "label" : "quota-01@example.com, Pro, +2 resets, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 6,
     "traits" : 1
   },
@@ -157,7 +157,7 @@
         123.5
       ]
     ],
-    "label" : "reports-and-financial-operations-with-a-very-long-name@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "label" : "reports-and-financial-operations-with-a-very-long-name@example.com, Pro, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 8,
     "traits" : 1
   },
@@ -175,7 +175,7 @@
         123.5
       ]
     ],
-    "label" : "quota-04@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "label" : "quota-04@example.com, Pro, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 9,
     "traits" : 1
   },
@@ -193,7 +193,7 @@
         123.5
       ]
     ],
-    "label" : "quota-06@example.com, Pro, +2 resets, 5 hours, 37,5%, Week, 10%",
+    "label" : "quota-06@example.com, Pro, +2 resets, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 10,
     "traits" : 1
   },
@@ -229,7 +229,7 @@
         123.5
       ]
     ],
-    "label" : "quota-05@example.com, Pro, 5 hours, 37,5%, Week, 10%",
+    "label" : "quota-05@example.com, Pro, 5 hours, 37.5%, Week, 10%",
     "readingOrder" : 12,
     "traits" : 1
   },

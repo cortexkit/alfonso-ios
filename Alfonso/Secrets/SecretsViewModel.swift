@@ -25,15 +25,15 @@ final class SecretsViewModel {
         /// says why and what clears it.
         case cannot(String)
         /// The first read failed; nothing to show yet.
-        case failed(String)
+        case failed(TroubleNote)
         /// The home notice explains why the person must start the next read.
         case needsRetry
         /// A list is on screen.
         case loaded([SecretListEntry])
     }
 
-    nonisolated static let staleNotice = "Couldn't refresh. Showing the last list."
-    var emptyLine: String { "No secrets are stored on \(computerLabel) yet." }
+    nonisolated static let staleNotice = String(localized: .Secrets.secretsOld)
+    var emptyLine: String { String(localized: .Secrets.secretsNoneOn(computer: computerLabel)) }
 
     /// Another screen can resolve a different vault while this list or a
     /// confirmation is visible. Its first read is never a refresh of our list.
@@ -70,7 +70,7 @@ final class SecretsViewModel {
     /// True when the latest refresh failed while an older list is on screen.
     private(set) var isShowingStale = false
     /// The result of the latest revoke or delete, when it needs words.
-    private(set) var notice: String?
+    private(set) var notice: TroubleNote?
     /// Grants whose revoke has been sent and whose reload hasn't finished.
     private(set) var revoking: Set<String> = []
     /// The other computers' permissions that were revoked here and that their
@@ -192,7 +192,7 @@ final class SecretsViewModel {
         // delete settles by reading again, and the person is still told what
         // happened to the change they asked for.
         guard let found = home.home, let session = home.session else {
-            phase = .failed(SecretHome.noHomeLine)
+            phase = .failed(TroubleNote(SecretHome.noHomeLine))
             return
         }
         if listOwner !== session { resetList(for: session) }
@@ -257,7 +257,8 @@ final class SecretsViewModel {
         if case .loaded = phase {
             isShowingStale = true
         } else {
-            phase = .failed(Self.readFailureLine(failure, computer: computerLabel))
+            let line = Self.readFailureLine(failure, computer: computerLabel)
+            phase = .failed(failure.refusal?.note(line, changes: false, on: home.homeName) ?? TroubleNote(line))
         }
     }
 
@@ -329,9 +330,9 @@ final class SecretsViewModel {
                 if copies.contains(where: { $0.grantID == grant.grantID }) {
                     revokedElsewhere.insert(grant.grantID) // its row says the rest
                 } else {
-                    notice = "Revoked. The Fonso has to ask again."
+                    notice = TroubleNote(String(localized: .Secrets.secretRevoked))
                 }
-            case .alreadyGone: notice = "That grant had already ended."
+            case .alreadyGone: notice = TroubleNote(String(localized: .Secrets.secretGrantEnded))
             }
         } catch {
             guard self.session === session else { return }
@@ -341,7 +342,7 @@ final class SecretsViewModel {
             // person pulls to refresh to read it. The refused revoke is never
             // sent again.
             if await handleWrongVault(error) { return }
-            notice = Self.changeFailureLine(error, action: "revoke", computer: computerLabel)
+            notice = changeFailureNote(error, action: "revoke", after: String(localized: .Secrets.secretNotRevoked))
         }
         await reload()
     }
@@ -395,16 +396,16 @@ final class SecretsViewModel {
             // found, and leave the retry to the person.
             if await handleWrongVault(error) { return nil }
             if case let .refused(refusal) = error, refusal.code == Self.syncConflictCode {
-                notice = Self.syncConflictLine(name: target.name)
+                notice = TroubleNote(Self.syncConflictLine(name: target.name))
                 return nil
             }
             if case .elsewhere = target, case let .refused(refusal) = error, refusal.known == .notFound {
                 // The vault has other versions than the ones on screen.
-                notice = Self.changedElsewhereLine
+                notice = TroubleNote(Self.changedElsewhereLine)
                 await reload()
                 return nil
             }
-            notice = Self.changeFailureLine(error, action: "delete", computer: computerLabel)
+            notice = changeFailureNote(error, action: "delete", after: notDeleted(target.name))
             return nil
         }
     }
@@ -425,21 +426,41 @@ final class SecretsViewModel {
         let outcome = await session.confirmDelete(review.proposal)
         guard self.session === session else { return }
         if outcome == .deleted { Haptics.play(.success) }
-        notice = Self.deleteLine(outcome, of: review.proposal, computer: computerLabel)
+        let line = Self.deleteLine(outcome, of: review.proposal, computer: computerLabel)
+        if case let .refused(refusal) = outcome, Self.takesReason(refusal) {
+            notice = refusal.note(line, after: notDeleted(target.name), changes: true, on: home.homeName)
+        } else {
+            notice = TroubleNote(line)
+        }
         await reload()
     }
 
     // MARK: Copy
 
+    private func notDeleted(_ name: String) -> String {
+        String(localized: .Secrets.secretDeletionRefused(computer: Self.capitalized(computerLabel), name: name))
+    }
+
+    /// `outcome` says that nothing was changed. It stays before the vault's reason.
+    private func changeFailureNote(_ failure: SecretCallFailure, action: String, after outcome: String) -> TroubleNote {
+        let line = Self.changeFailureLine(failure, action: action, computer: computerLabel)
+        return failure.refusal?.note(line, after: outcome, changes: true, on: home.homeName) ?? TroubleNote(line)
+    }
+
+    /// Whether the vault's reason may follow a deletion that it refused. For these two codes the app's own sentence says what the
+    /// person has to do: another computer has changed the secret since it was shown here.
+    nonisolated private static func takesReason(_ refusal: SecretRefusal) -> Bool {
+        refusal.known != .notFound && refusal.code != statementOutdatedCode
+    }
+
     static func conflictLine(computer: String) -> String {
-        "This phone can't store or approve secrets on \(computer) until it's paired again. "
-            + "The computer holds keys this phone no longer has."
+        String(localized: .Secrets.secretsOtherKeys(computer: computer))
     }
 
     static func readFailureLine(_ failure: SecretCallFailure, computer: String) -> String {
         switch failure {
         case .transport, .unreadable:
-            "Couldn't reach \(computer). Pull down to try again."
+            String(localized: .Secrets.secretsNoAnswer(computer: computer))
         case .refused, .local:
             failure.sentence(computer: computer)
         }
@@ -448,7 +469,7 @@ final class SecretsViewModel {
     static func changeFailureLine(_ failure: SecretCallFailure, action: String, computer: String) -> String {
         switch failure {
         case .transport, .unreadable:
-            "Couldn't reach \(computer), so nothing was sent. Try again."
+            String(localized: .Secrets.secretWhyNotReached(computer: computer))
         case .refused, .local:
             failure.sentence(computer: computer)
         }
@@ -457,20 +478,19 @@ final class SecretsViewModel {
     /// The notice for a delete statement refused because the computers hold
     /// different values of a synced name.
     static func syncConflictLine(name: String) -> String {
-        "Your computers hold different versions of \(name), so nothing was deleted. "
-            + "Choose the one to keep on a computer first."
+        String(localized: .Secrets.secretVersionsDiffer(name: name))
     }
 
     /// The notice for a synced delete refused with `not_found`: another
     /// computer published a new version after the statement was issued, so
     /// the reviewed versions are stale and nothing was deleted.
     static func syncedChangedLine(name: String) -> String {
-        "\(name) changed on another computer, so nothing was deleted. Review it again."
+        String(localized: .Secrets.secretNotDeletedChanged(name: name))
     }
 
     /// The notice for a password of another computer that the vault refused to
     /// delete with `not_found`: its versions are no longer the listed ones.
-    nonisolated static let changedElsewhereLine = "This changed in the meantime, so nothing was deleted."
+    nonisolated static let changedElsewhereLine = String(localized: .Secrets.secretChangedNotDeleted)
 
     static func deleteLine(_ outcome: SecretDeleteOutcome, of proposal: SecretDeleteProposal, computer: String) -> String {
         switch proposal.subject {
@@ -496,9 +516,9 @@ final class SecretsViewModel {
     ) -> String {
         switch outcome {
         case .deleted:
-            "Deleted \(name)."
+            String(localized: .Secrets.secretDeleted(name: name))
         case .cancelled:
-            "Nothing was deleted. \(VerificationWords.incomplete)"
+            String(localized: .Secrets.secretNotVerified)
         case let .cannotSign(state):
             state.sentence
         case let .refused(refusal) where synced && refusal.known == .notFound:
@@ -506,11 +526,11 @@ final class SecretsViewModel {
         case let .refused(refusal) where refusal.code == statementOutdatedCode:
             syncedChangedLine(name: name)
         case let .refused(refusal):
-            "\(capitalized(computer)) didn't delete \(name). \(refusal.sentence(computer: computer))"
+            String(localized: .Secrets.secretNotDeleted(computer: capitalized(computer), name: name, refusal: refusal.sentence(computer: computer)))
         case .stillThere:
-            "\(capitalized(computer)) didn't confirm the delete, and \(name) is still there."
+            String(localized: .Secrets.secretStillThere(computer: capitalized(computer), name: name))
         case .unknown:
-            "Couldn't tell whether \(name) was deleted. Pull down to check."
+            String(localized: .Secrets.secretDeleteUnsure(name: name))
         }
     }
 

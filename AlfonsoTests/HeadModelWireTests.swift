@@ -173,7 +173,7 @@ import UIKit
 
     @Test func refusalsAreWordedByCode() {
         #expect(HeadModelFailure.refusalSentence(code: "operator_required")
-            == "Only the person who runs Unnamed computer can change a Fonso's model.")
+            == "Only the person who runs the computer can change a Fonso's model.")
         #expect(HeadModelFailure.refusalSentence(code: "invalid_params", reason: "unsupported_model")
             == "This Fonso can't run that model, so it keeps its current one.")
         #expect(HeadModelFailure.refusalSentence(code: "invalid_params", reason: "unsupported_tier")

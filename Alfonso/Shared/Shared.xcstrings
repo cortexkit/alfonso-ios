@@ -1,0 +1,1302 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "action_time_ran_out": {
+      "comment": "Shown after something that the person approved, such as a change of permissions, got no answer from the computer. “It” is the request. Privileged: allowed only after the check of who holds the phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The privileged action did not finish within 30 seconds. It may have arrived; check the computer before acting again."
+          }
+        }
+      }
+    },
+    "app_too_old": {
+      "comment": "Shown on a coloured strip at the top or on a page of its own when the app is too old for CortexKit's services. Alfonso is the app's name. The button Update follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version of Alfonso is too old. Please update it."
+          }
+        }
+      }
+    },
+    "app_too_old_stays": {
+      "comment": "Shown on a coloured strip at the top or on a page of its own when the app is too old for CortexKit's services. Small line below the button Update: an update deletes nothing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything on this phone stays as it is."
+          }
+        }
+      }
+    },
+    "app_update": {
+      "comment": "Shown on a coloured strip at the top or on a page of its own when the app is too old for CortexKit's services. Button that opens the app in the App Store.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update"
+          }
+        }
+      }
+    },
+    "approval_verifying": {
+      "comment": "“Verify it’s you” is the app's fixed phrase for the check with Face ID, Touch ID or the passcode; translate it the same way everywhere. Shown while iOS asks for the check.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for you to verify it’s you…"
+          }
+        }
+      }
+    },
+    "authorize_computer": {
+      "comment": "iOS shows it in its own dialog while it asks for Face ID, Touch ID or the passcode: what the person agrees to. Alfonso is the app's name. Something on a computer changes, such as a program that is installed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authorize this computer management action in Alfonso."
+          }
+        }
+      }
+    },
+    "authorize_configuration": {
+      "comment": "iOS shows it in its own dialog while it asks for Face ID, Touch ID or the passcode: what the person agrees to. Alfonso is the app's name. A setting on a computer changes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authorize this configuration change in Alfonso."
+          }
+        }
+      }
+    },
+    "authorize_permissions": {
+      "comment": "iOS shows it in its own dialog while it asks for Face ID, Touch ID or the passcode: what the person agrees to. Alfonso is the app's name. What a Fonso may do changes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authorize this permission change in Alfonso."
+          }
+        }
+      }
+    },
+    "authorize_save_key": {
+      "comment": "iOS shows it in its own dialog while it asks for Face ID, Touch ID or the passcode: what the person agrees to. Alfonso is the app's name. The key is a password for a service; the vault is where the computer keeps such keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm that you want to save this key to the computer’s vault."
+          }
+        }
+      }
+    },
+    "cancel": {
+      "comment": "Button in a question, such as whether to delete something; it closes the question and changes nothing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "check_after_action": {
+      "comment": "“Verify it’s you” is the app's fixed phrase for the check with Face ID, Touch ID or the passcode; translate it the same way everywhere. Title of a button. action: what the button does, in the words of another button, such as “Allow until revoked” or “Use this pack”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(action)@, then verify it’s you"
+          }
+        }
+      }
+    },
+    "check_phone_asks": {
+      "comment": "“Verify it’s you” is the app's fixed phrase for the check with Face ID, Touch ID or the passcode; translate it the same way everywhere. Last sentence of a question before something is deleted: the check follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone asks you to verify it’s you."
+          }
+        }
+      }
+    },
+    "check_title": {
+      "comment": "“Verify it’s you” is the app's fixed phrase for the check with Face ID, Touch ID or the passcode; translate it the same way everywhere. Heading, or a small line beside a button that asks for the check. iOS shows it, too, when it asks for the passcode.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verify it’s you"
+          }
+        }
+      }
+    },
+    "check_to_delete": {
+      "comment": "“Verify it’s you” is the app's fixed phrase for the check with Face ID, Touch ID or the passcode; translate it the same way everywhere. Button that deletes something after the check.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verify it’s you to delete"
+          }
+        }
+      }
+    },
+    "computer_key_mark": {
+      "comment": "Stands after the name of a computer when two have the same name, such as “Studio · Key 4f2a91c0”. key: the first letters and digits of the computer’s code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key %(key)@"
+          }
+        }
+      }
+    },
+    "computer_without_name": {
+      "comment": "In the place of a computer’s name, when it has none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer"
+          }
+        }
+      }
+    },
+    "count_mentions": {
+      "comment": "VoiceOver label of a small number on a row: how often a conversation has mentioned the reader since the last visit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld mentions"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld mentions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count_unread": {
+      "comment": "VoiceOver label of a small number on a row: how many messages the reader hasn't read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld unread"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld unread"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "flows_empty_sign": {
+      "comment": "VoiceOver label of a large sign on the empty page “Flows”: boxes joined by arrows. A flow is an automation.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workflow"
+          }
+        }
+      }
+    },
+    "form_discard_ask": {
+      "comment": "Question when somebody closes a form with words or choices that aren't saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard your changes?"
+          }
+        }
+      }
+    },
+    "hire_back": {
+      "comment": "VoiceOver label of the arrow at the top of a page that leads to the page before.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "link_another_key": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. A key by which the computer is recognised. Re-pair: connect phone and computer anew. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ presented a different key than this device expects. Re-pair from the Connection screen."
+          }
+        }
+      }
+    },
+    "link_another_key__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. A key by which the computer is recognised. Re-pair: connect phone and computer anew. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer presented a different key than this device expects. Re-pair from the Connection screen."
+          }
+        }
+      }
+    },
+    "link_app_too_old": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The app is too old for the computer's programs. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update the app to use %(computer)@."
+          }
+        }
+      }
+    },
+    "link_app_too_old__this_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The app is too old for the computer's programs. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update the app to use this computer."
+          }
+        }
+      }
+    },
+    "link_both_ways_failed": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. computer: the computer's name, such as Studio. direct: a sentence about the way through the home network, such as “Timed out reaching Studio.” relay: a sentence about the way over the relay, a server on the internet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not reach %(computer)@. Direct: %(direct)@ Relay: %(relay)@"
+          }
+        }
+      }
+    },
+    "link_closed_unanswered": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The key by which this phone is recognised; the computer may not know the phone as a partner. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ closed the connection without answering. This device's key may not be provisioned as a peer — check the Connection screen."
+          }
+        }
+      }
+    },
+    "link_closed_unanswered__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The key by which this phone is recognised; the computer may not know the phone as a partner. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer closed the connection without answering. This device's key may not be provisioned as a peer — check the Connection screen."
+          }
+        }
+      }
+    },
+    "link_coming_back": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. Somebody puts a backup back on that computer, which can take hours. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ is being brought back from a backup."
+          }
+        }
+      }
+    },
+    "link_coming_back__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. Somebody puts a backup back on that computer, which can take hours. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer is being brought back from a backup."
+          }
+        }
+      }
+    },
+    "link_computer_opens": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device may not open the connection; %(computer)@ opens it."
+          }
+        }
+      }
+    },
+    "link_computer_opens__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device may not open the connection; the computer opens it."
+          }
+        }
+      }
+    },
+    "link_computer_too_old": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. CortexKit is the program on the computer, and it is too old for this app. “It” is the computer. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update CortexKit on %(computer)@ to use it from this phone."
+          }
+        }
+      }
+    },
+    "link_computer_too_old__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. CortexKit is the program on the computer, and it is too old for this app. “It” is the computer. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update CortexKit on the computer to use it from this phone."
+          }
+        }
+      }
+    },
+    "link_key_refused": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The key by which this phone is recognised; “it” is the phone, which the computer may not know as a partner. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ refused this device's key. It may not be provisioned as a peer — check the Connection screen."
+          }
+        }
+      }
+    },
+    "link_key_refused__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The key by which this phone is recognised; “it” is the phone, which the computer may not know as a partner. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused this device's key. It may not be provisioned as a peer — check the Connection screen."
+          }
+        }
+      }
+    },
+    "link_local_network": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. Local Network is the name of a permission in the iPhone's Settings; use Apple's words in your language. Alfonso is the app's name. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not reach %(computer)@. On WiFi, check that Local Network access is allowed for Alfonso in iOS Settings."
+          }
+        }
+      }
+    },
+    "link_local_network__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. Local Network is the name of a permission in the iPhone's Settings; use Apple's words in your language. Alfonso is the app's name. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not reach the computer. On WiFi, check that Local Network access is allowed for Alfonso in iOS Settings."
+          }
+        }
+      }
+    },
+    "link_not_on_network": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The relay is a server on the internet that passes data on when phone and computer aren't in the same network. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ is not on this network, and there is no relay route available."
+          }
+        }
+      }
+    },
+    "link_not_on_network__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The relay is a server on the internet that passes data on when phone and computer aren't in the same network. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer is not on this network, and there is no relay route available."
+          }
+        }
+      }
+    },
+    "link_not_reached": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not reach %(computer)@."
+          }
+        }
+      }
+    },
+    "link_not_reached__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not reach the computer."
+          }
+        }
+      }
+    },
+    "link_not_reached_relay": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The relay is a server on the internet that passes data on when phone and computer aren't in the same network. “It” is the computer. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not reach %(computer)@ through the relay. It may be asleep or offline."
+          }
+        }
+      }
+    },
+    "link_not_reached_relay__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The relay is a server on the internet that passes data on when phone and computer aren't in the same network. “It” is the computer. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not reach the computer through the relay. It may be asleep or offline."
+          }
+        }
+      }
+    },
+    "link_not_signed_in": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The way over the internet needs an account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone isn't signed in to your account yet."
+          }
+        }
+      }
+    },
+    "link_one_too_old": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. CortexKit is the program on the computer. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update the app, or CortexKit on %(computer)@. One of them is too old for the other."
+          }
+        }
+      }
+    },
+    "link_one_too_old__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. CortexKit is the program on the computer. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update the app, or CortexKit on the computer. One of them is too old for the other."
+          }
+        }
+      }
+    },
+    "link_pausing": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app waits on purpose, because it has tried several times in a row.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnecting in a few seconds."
+          }
+        }
+      }
+    },
+    "link_relay_missing": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. sentence: what went wrong, such as “Could not reach Studio.” reason: a technical note in English that says why the way over the relay, a server on the internet, wasn't open.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(sentence)@ (relay unavailable: %(reason)@)"
+          }
+        }
+      }
+    },
+    "link_restarting": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. A service: one of the programs on the computer. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ is restarting a service."
+          }
+        }
+      }
+    },
+    "link_restarting__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. A service: one of the programs on the computer. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer is restarting a service."
+          }
+        }
+      }
+    },
+    "link_starting_up": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ is still starting up."
+          }
+        }
+      }
+    },
+    "link_starting_up__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer is still starting up."
+          }
+        }
+      }
+    },
+    "link_timed_out": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The computer didn't answer in time. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timed out reaching %(computer)@."
+          }
+        }
+      }
+    },
+    "link_timed_out__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. The app has just tried to connect. The computer didn't answer in time. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timed out reaching the computer."
+          }
+        }
+      }
+    },
+    "link_waiting": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. It begins small because it stands alone and describes what goes on. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for %(computer)@ to answer"
+          }
+        }
+      }
+    },
+    "link_waiting__the_computer": {
+      "comment": "One line in the status bar at the top of the app, or in a notice, about the connection to a computer. It begins small because it stands alone and describes what goes on. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for the computer to answer"
+          }
+        }
+      }
+    },
+    "makeup_discard_yes": {
+      "comment": "Button after “Discard your changes?”; it closes the form and drops them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard"
+          }
+        }
+      }
+    },
+    "makeup_keep_editing": {
+      "comment": "Button after “Discard your changes?”; it leads back to the form.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep editing"
+          }
+        }
+      }
+    },
+    "makeup_save_check": {
+      "comment": "“Verify it’s you” is the app's fixed phrase for the check with Face ID, Touch ID or the passcode; translate it the same way everywhere. Button that saves changes after the check.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verify it’s you to save"
+          }
+        }
+      }
+    },
+    "offer_checks": {
+      "comment": "“Verify it’s you” is the app's fixed phrase for the check with Face ID, Touch ID or the passcode; translate it the same way everywhere. Button that approves a request after the check.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verify it’s you to approve"
+          }
+        }
+      }
+    },
+    "pairing_ended": {
+      "comment": "Line in a list of what needs the person's attention. The computer no longer lets this phone in. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ has ended the pairing with this phone"
+          }
+        }
+      }
+    },
+    "pairing_ended__the_computer": {
+      "comment": "Line in a list of what needs the person's attention. The computer no longer lets this phone in. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer has ended the pairing with this phone"
+          }
+        }
+      }
+    },
+    "pairing_ended_computer_state": {
+      "comment": "In the row of a computer, in place of its state: the computer has ended the pairing with this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doesn't know this phone any more"
+          }
+        }
+      }
+    },
+    "pairing_ended_many": {
+      "comment": "Line in a list of what needs the person's attention. These computers no longer let this phone in. count: always more than one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld computer has ended the pairing with this phone"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld computers have ended the pairing with this phone"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pairing_ended_state": {
+      "comment": "In place of the state of a connection, such as in the line about a Fonso: its computer has ended the pairing with this phone and no longer lets it in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unpaired"
+          }
+        }
+      }
+    },
+    "pairing_ended_way_back": {
+      "comment": "On the page of a computer that no longer lets this phone in. “It” is the computer; pair: connect phone and computer. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ has ended the pairing with this phone. To use it here again, pair it again."
+          }
+        }
+      }
+    },
+    "pairing_ended_way_back__the_computer": {
+      "comment": "On the page of a computer that no longer lets this phone in. “It” is the computer; pair: connect phone and computer. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer has ended the pairing with this phone. To use it here again, pair it again."
+          }
+        }
+      }
+    },
+    "part_of_aft": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part gives the Fonsos their tools for reading and changing files.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent Foundational Toolkit"
+          }
+        }
+      }
+    },
+    "part_of_astrocyte": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part counts what the AI models cost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending Tracker"
+          }
+        }
+      }
+    },
+    "part_of_basal": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part runs jobs by themselves, for example every morning.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automations"
+          }
+        }
+      }
+    },
+    "part_of_broca": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part runs the Fonsos' conversations with AI models.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model Runner"
+          }
+        }
+      }
+    },
+    "part_of_callosum": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part connects the person's phones and computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected Devices"
+          }
+        }
+      }
+    },
+    "part_of_cerebellum": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part lets a Fonso use a web browser and the computer's screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browser and Computer Use"
+          }
+        }
+      }
+    },
+    "part_of_cingulate": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part asks the person before something risky happens.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approvals"
+          }
+        }
+      }
+    },
+    "part_of_ckbus": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part carries messages between the other parts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message Bus"
+          }
+        }
+      }
+    },
+    "part_of_claustrum": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part keeps passwords and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credential Vault"
+          }
+        }
+      }
+    },
+    "part_of_colliculus": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part turns speech into text and makes sound and pictures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice and Media"
+          }
+        }
+      }
+    },
+    "part_of_engram": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part keeps copies of the data.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup and Restore"
+          }
+        }
+      }
+    },
+    "part_of_entorhinal": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part keeps the list of the Fonsos and of the projects they work on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsos and Projects"
+          }
+        }
+      }
+    },
+    "part_of_fusiform": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part keeps the list of the AI models.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model Catalog"
+          }
+        }
+      }
+    },
+    "part_of_inspect": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part shows which programs are running.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Process Inspector"
+          }
+        }
+      }
+    },
+    "part_of_insula": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part watches how much of an AI subscription is left.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usage Limits"
+          }
+        }
+      }
+    },
+    "part_of_magic_context": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part decides what a Fonso remembers of a long conversation.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Context and Memory Manager"
+          }
+        }
+      }
+    },
+    "part_of_mcp": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part connects tools that speak MCP, a standard for tools of AI models.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP Gateway"
+          }
+        }
+      }
+    },
+    "part_of_motor": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part builds and tests programs on other computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Builds"
+          }
+        }
+      }
+    },
+    "part_of_nats_hub": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part links the message buses of several computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message Bus Hub"
+          }
+        }
+      }
+    },
+    "part_of_nats_server": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part is the server behind the message bus.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message Bus Server"
+          }
+        }
+      }
+    },
+    "part_of_occipital": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part prepares the conversations for the screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat Views"
+          }
+        }
+      }
+    },
+    "part_of_plexus": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part connects the Fonsos to services such as mail or calendars.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service Connections"
+          }
+        }
+      }
+    },
+    "part_of_prefrontal": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part coordinates the Fonsos' work. Agent: a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent Coordination"
+          }
+        }
+      }
+    },
+    "part_of_striatum": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part chooses which AI model answers a request.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI Model Routing"
+          }
+        }
+      }
+    },
+    "part_of_synapse": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part runs AI models on the computer itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local AI Engine"
+          }
+        }
+      }
+    },
+    "part_of_thalamus": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part runs Fonsos in programs of other makers, such as Claude Code, which are called harnesses.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Third-Party Harnesses"
+          }
+        }
+      }
+    },
+    "part_of_wernicke": {
+      "comment": "Name of a part of CortexKit, the program on the person's computers. It fills a place as a name does. This part lets Fonsos answer in messengers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat Bots"
+          }
+        }
+      }
+    },
+    "search_clear": {
+      "comment": "VoiceOver label of the button with a cross in a search field; it empties the field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear search"
+          }
+        }
+      }
+    },
+    "sheet_collapsed": {
+      "comment": "VoiceOver value of the handle of a sheet, the page that slides up from below: the sheet covers only the lowest part of the screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapsed"
+          }
+        }
+      }
+    },
+    "sheet_expanded": {
+      "comment": "VoiceOver value of the handle of a sheet, the page that slides up from below: the sheet covers most of the screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
+          }
+        }
+      }
+    },
+    "sheet_grabber": {
+      "comment": "VoiceOver label of the handle at the top of a sheet, the page that slides up from below. iOS uses the same words for its own sheets; take Apple's words in your language.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sheet Grabber"
+          }
+        }
+      }
+    },
+    "sheet_half": {
+      "comment": "VoiceOver value of the handle of a sheet, the page that slides up from below: the sheet covers about half of the screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Half screen"
+          }
+        }
+      }
+    },
+    "span_hours": {
+      "comment": "A span of time, alone or inside a sentence such as “Ends in 4 min”. h stands for hours. hours: a number, 1 or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)@ h"
+          }
+        }
+      }
+    },
+    "span_hours_minutes": {
+      "comment": "A span of time, alone or inside a sentence such as “Ends in 4 min”. h stands for hours, min for minutes. hours: a number, 1 or more; minutes: 1 to 59.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)@ h %(minutes)lld min"
+          }
+        }
+      }
+    },
+    "span_minutes": {
+      "comment": "A span of time, alone or inside a sentence such as “Ends in 4 min”. min stands for minutes. count: 1 to 59.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lld min"
+          }
+        }
+      }
+    },
+    "span_seconds": {
+      "comment": "A span of time, alone or inside a sentence such as “Ends in 4 min”. s stands for seconds. count: 1 to 59.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lld s"
+          }
+        }
+      }
+    },
+    "verify_incomplete": {
+      "comment": "“Verify it’s you” is the app's fixed phrase for the check with Face ID, Touch ID or the passcode; translate it the same way everywhere. The person cancelled the check, or it failed. A sentence that says what didn't happen stands before it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifying it’s you didn’t complete."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

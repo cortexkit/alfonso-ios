@@ -75,11 +75,11 @@ struct ShellFurnitureReferenceTests: AsyncPredicateTestWaits {
         let bar = try #require(root.view.subviews.compactMap { $0 as? TransportStatusBar }.first)
         let elements = WindowAccessibilityTree.elements(in: window)
         let controls = elements.filter { $0.accessibilityTraits.contains(.button) || $0.accessibilityLabel == "How it works" }
-        #expect(Set(["gearshape", "Get started", "How it works"]).isSubset(of: Set(controls.compactMap(\.accessibilityLabel))))
+        #expect(Set(["Connection settings", "Get started", "How it works"]).isSubset(of: Set(controls.compactMap(\.accessibilityLabel))))
         for control in controls {
             let frame = window.screen.coordinateSpace.convert(control.accessibilityFrame, to: window)
             let hit = try #require(window.hitTest(CGPoint(x: frame.midX, y: frame.midY), with: nil))
-            if control.accessibilityLabel == "gearshape" {
+            if control.accessibilityLabel == "Connection settings" {
                 #expect(hit === bar.settingsButton || hit.isDescendant(of: bar.settingsButton))
             } else {
                 #expect(!hit.isDescendant(of: bar))

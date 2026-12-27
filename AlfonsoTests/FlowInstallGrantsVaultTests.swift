@@ -860,15 +860,11 @@ struct FlowGrantsHarness {
                                  makeStore: makeStore)
     }
 
-    /// Tries every way this phone could approve the card: the grants path,
-    /// the statement path and the generic option path.
+    /// Tries both specialized paths and verifies the card can't open a generic approval page.
     func tryEveryApproval() async {
         await store.approveFlowInstallGrants(record)
         await store.flowSecretsModel(for: record).allow(record, store: store, computer: "Study computer", now: S.recordedNow)
-        if let approve = record.soleOrdinaryOption(effect: .grant) {
-            await store.tap(approve, on: record)
-            await store.tap(approve, on: record)
-        }
+        expectSpecializedApprovalScreen(record, in: store, body: FlowSecretsCardView.self)
     }
 }
 
@@ -894,8 +890,7 @@ struct FlowInstallGrantsVaultReplayTests {
         #expect(h.store.filingMachineID(h.record) == S.machineID(name))
         let body = try #require(h.store.flowInstallGrants(h.record))
         #expect(body == FlowSecretsCard.grantsBody(h.record, filingMachineID: S.machineID(name)))
-        let decline = try #require(h.record.soleOrdinaryOption(effect: .decline))
-        #expect(h.store.offersUnreadableDecline(decline, on: h.record))
+        #expect(h.record.soleOrdinaryOption(effect: .decline) != nil)
     }
 
     /// A card's only grant is signed as a single grant card's is, behind one
@@ -938,9 +933,7 @@ struct FlowInstallGrantsVaultReplayTests {
     func declineSendsTheRecordedDecline(name: String) async throws {
         let h = try await FlowGrantsHarness.make(name)
         await h.computer.scriptAnswer(.body(Data(try S.resultText(name, "decline").utf8)))
-        let decline = try #require(h.record.soleOrdinaryOption(effect: .decline))
-        #expect(h.store.offersUnreadableDecline(decline, on: h.record))
-        await h.store.tap(decline, on: h.record)
+        await h.store.declineSecretUse(h.record)
 
         let writes = await h.computer.writes
         try #require(writes.count == 1)
@@ -1179,7 +1172,7 @@ struct FlowInstallGrantsMixedCardTests {
         #expect(h.maker.signatures == 0 && h.approvalMaker.signatures == 0)
         #expect(await h.computer.writes.isEmpty)
         await h.computer.scriptAnswer(.body(try S.replyBody(S.phoneCall(name, "decline"))))
-        await h.store.tap(try #require(read.soleOrdinaryOption(effect: .decline)), on: read)
+        await h.store.declineSecretUse(read)
         #expect(await h.computer.writes.count == 1)
     }
 
@@ -1236,8 +1229,7 @@ struct FlowInstallGrantsMixedCardTests {
     func declineSendsAPlainDecline(name: String) async throws {
         let h = try await FlowGrantsHarness.make(name)
         await h.computer.scriptAnswer(.body(try S.replyBody(S.phoneCall(name, "decline"))))
-        let decline = try #require(h.record.soleOrdinaryOption(effect: .decline))
-        await h.store.tap(decline, on: h.record)
+        await h.store.declineSecretUse(h.record)
 
         let writes = await h.computer.writes
         try #require(writes.count == 1)

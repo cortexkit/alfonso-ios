@@ -5,15 +5,15 @@
     ],
     "frame" : [
       [
-        61.99999999999999,
+        61.999999999999986,
         77.33333333333333
       ],
       [
-        70.33333333333331,
+        198.66666666666663,
         19.33333333333333
       ]
     ],
-    "label" : "Lark asks",
+    "label" : "One of Lark’s workers asks",
     "readingOrder" : 0,
     "traits" : 64
   },
@@ -41,8 +41,26 @@
     ],
     "frame" : [
       [
+        18,
+        130
+      ],
+      [
+        56.33333333333334,
+        14.333333333333343
+      ]
+    ],
+    "label" : "On Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
         36,
-        148
+        184.33333333333334
       ],
       [
         271,
@@ -50,7 +68,7 @@
       ]
     ],
     "label" : "Run one command outside the sandbox?",
-    "readingOrder" : 2,
+    "readingOrder" : 3,
     "traits" : 65600
   },
   {
@@ -60,32 +78,14 @@
     "frame" : [
       [
         36,
-        214.33333333333334
+        250.66666666666669
       ],
       [
-        109.33333333333331,
-        18
+        312.3333333333333,
+        36
       ]
     ],
-    "label" : "A worker asked.",
-    "readingOrder" : 3,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        36,
-        244.33333333333334
-      ],
-      [
-        307.3333333333333,
-        36.00000000000003
-      ]
-    ],
-    "label" : "Runs outside the standard sandbox, with full access to your logins and files.",
+    "label" : "Runs outside the sandbox, with full access to your logins and files.",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -95,15 +95,15 @@
     ],
     "frame" : [
       [
-        18,
-        316.3333333333333
+        37.5,
+        299.6666666666667
       ],
       [
-        58.33333333333334,
-        14.333333333333314
+        132,
+        18
       ]
     ],
-    "label" : "Command",
+    "label" : "Shell command",
     "readingOrder" : 5,
     "traits" : 64
   },
@@ -113,17 +113,17 @@
     ],
     "frame" : [
       [
-        32,
-        350.66666666666663
+        36,
+        329.9466666666667
       ],
       [
-        338,
+        330,
         18
       ]
     ],
-    "label" : "1:   printf '%s\\n' 'Garden inventory'",
+    "label" : "Expires in 10 min",
     "readingOrder" : 6,
-    "traits" : 0
+    "traits" : 576
   },
   {
     "customActions" : [
@@ -131,34 +131,16 @@
     ],
     "frame" : [
       [
-        32,
-        368.66666666666663
+        18,
+        387.9466666666667
       ],
       [
-        338,
-        36
-      ]
-    ],
-    "label" : "2: \tprintf '%s\\n' 'End of example'  ",
-    "readingOrder" : 7,
-    "traits" : 0
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        32,
-        450.6666666666667
-      ],
-      [
-        36,
+        58.33333333333334,
         14.333333333333314
       ]
     ],
-    "label" : "Folder",
-    "readingOrder" : 8,
+    "label" : "Command",
+    "readingOrder" : 7,
     "traits" : 64
   },
   {
@@ -168,16 +150,16 @@
     "frame" : [
       [
         32,
-        471
+        422.28000000000003
       ],
       [
-        148.359375,
-        17.900390625
+        338,
+        18
       ]
     ],
-    "readingOrder" : 9,
-    "traits" : 64,
-    "value" : "/example/orchard"
+    "label" : "1:   printf '%s\\n' 'Garden inventory'",
+    "readingOrder" : 8,
+    "traits" : 0
   },
   {
     "customActions" : [
@@ -186,14 +168,32 @@
     "frame" : [
       [
         32,
-        501
+        440.28000000000003
       ],
       [
-        28.33333333333333,
+        338,
+        36
+      ]
+    ],
+    "label" : "2: \tprintf '%s\\n' 'End of example'  ",
+    "readingOrder" : 9,
+    "traits" : 0
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        522.2800000000001
+      ],
+      [
+        36,
         14.333333333333371
       ]
     ],
-    "label" : "Shell",
+    "label" : "Folder",
     "readingOrder" : 10,
     "traits" : 64
   },
@@ -204,16 +204,16 @@
     "frame" : [
       [
         32,
-        521.3333333333334
+        542.6133333333335
       ],
       [
-        139.0869140625,
+        148.359375,
         17.900390625
       ]
     ],
     "readingOrder" : 11,
     "traits" : 64,
-    "value" : "/example/bin/sh"
+    "value" : "/example/orchard"
   },
   {
     "customActions" : [
@@ -221,15 +221,15 @@
     ],
     "frame" : [
       [
-        18,
-        571.3333333333334
+        32,
+        572.6133333333335
       ],
       [
-        219.33333333333334,
-        18
+        28.33333333333333,
+        14.333333333333371
       ]
     ],
-    "label" : "Keeps running after you answer.",
+    "label" : "Shell",
     "readingOrder" : 12,
     "traits" : 64
   },
@@ -240,16 +240,16 @@
     "frame" : [
       [
         32,
-        621.3333333333333
+        592.9466666666667
       ],
       [
-        81.33333333333333,
-        14.333333333333371
+        139.0869140625,
+        17.900390625
       ]
     ],
-    "label" : "Fonso's words",
     "readingOrder" : 13,
-    "traits" : 64
+    "traits" : 64,
+    "value" : "/example/bin/sh"
   },
   {
     "customActions" : [
@@ -257,15 +257,15 @@
     ],
     "frame" : [
       [
-        32,
-        641.6666666666666
+        18,
+        642.9466666666667
       ],
       [
-        327.6666666666667,
+        219.33333333333334,
         18
       ]
     ],
-    "label" : "Show the inventory report in the example folder.",
+    "label" : "Keeps running after you answer.",
     "readingOrder" : 14,
     "traits" : 64
   },
@@ -275,15 +275,15 @@
     ],
     "frame" : [
       [
-        19.43333333333333,
-        691.6666666666667
+        20,
+        678.9466666666667
       ],
       [
-        118.33333333333334,
+        166.33333333333334,
         14.333333333333371
       ]
     ],
-    "label" : "Expires at 09:10.",
+    "label" : "WHY, IN LARK’S WORDS",
     "readingOrder" : 15,
     "traits" : 64
   },
@@ -293,16 +293,34 @@
     ],
     "frame" : [
       [
+        32,
+        715.28
+      ],
+      [
+        327.6666666666667,
+        18
+      ]
+    ],
+    "label" : "Show the inventory report in the example folder.",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
         18,
-        724.0000000000001
+        769.2800000000001
       ],
       [
         366,
-        46.33333333333337
+        50.33333333333337
       ]
     ],
     "label" : "Run once, then verify it’s you",
-    "readingOrder" : 16,
+    "readingOrder" : 17,
     "traits" : 1
   },
   {
@@ -312,15 +330,33 @@
     "frame" : [
       [
         18,
-        780.3333333333335
+        827.6133333333335
       ],
       [
         366,
-        42
+        47.33333333333337
       ]
     ],
     "label" : "Don't run",
-    "readingOrder" : 17,
+    "readingOrder" : 18,
     "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        882.9466666666667
+      ],
+      [
+        178.33333333333334,
+        14.333333333333371
+      ]
+    ],
+    "label" : "If you don’t answer: “Don't run”",
+    "readingOrder" : 19,
+    "traits" : 64
   }
 ]

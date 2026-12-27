@@ -21,7 +21,7 @@ final class SecretsScreen: MenuScrollPage {
     private var flowNotices: [String: String] = [:]
     private var confirmingDelete: SecretListEntry?
     private var confirmingRevoke: SecretGrantSummary?
-    private let search = PaperSearchRow(prompt: "Search secrets")
+    private let search = PaperSearchRow(prompt: String(localized: .Secrets.secretsSearch))
     private let retainedCards = SecretInventoryCards()
 
     init(model: SecretsViewModel, confirmingDelete: SecretListEntry? = nil, confirmingRevoke: SecretGrantSummary? = nil,
@@ -38,7 +38,7 @@ final class SecretsScreen: MenuScrollPage {
         self.sceneState = sceneState
         self.observesScene = observesScene
         super.init(clock: clock, cadence: .periodic(30))
-        navigationItem.title = "Secrets"
+        navigationItem.title = String(localized: .Secrets.secretsTitle)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -49,7 +49,7 @@ final class SecretsScreen: MenuScrollPage {
     /// A vault opened by an approval card keeps its own navigation and its card's model.
     static func vaultSheet(model: SecretsViewModel, sceneState: UIScene.ActivationState) -> UINavigationController {
         let page = SecretsScreen(model: model, sceneState: sceneState)
-        page.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Done", primaryAction: UIAction { [weak page] _ in
+        page.navigationItem.rightBarButtonItem = UIBarButtonItem(title: String(localized: .Secrets.doneCommand), primaryAction: UIAction { [weak page] _ in
             page?.dismiss(animated: true)
         })
         return navigation(page)
@@ -177,13 +177,12 @@ final class SecretsScreen: MenuScrollPage {
 
     func revokeMessage(_ grant: SecretGrantSummary) -> String {
         let agent = SecretPresentation.agent(grant) { directory.entry(agentID: $0) }
-        if case .unnamed = grant.agentID { return "This unnamed Fonso will have to ask again." }
-        return "\(SecretPresentation.holder(grant, agent: agent)) will have to ask again."
+        if case .unnamed = grant.agentID { return String(localized: .Secrets.secretAskAgainUnnamed) }
+        return SecretPresentation.mustAskAgain(grant, agent: agent)
     }
 
     static func deleteQuestion(computer: String) -> String {
-        "\(SecretsViewModel.capitalized(computer)) removes it for good, with every grant on it. "
-            + VerificationWords.phoneAsks
+        String(localized: .Secrets.secretDeleteTextHere(computer: SecretsViewModel.capitalized(computer))) + " " + VerificationWords.phoneAsks
     }
 
     /// The confirmation sheet's title for the statement the home issued: a
@@ -193,14 +192,13 @@ final class SecretsScreen: MenuScrollPage {
     static func deleteTitle(_ proposal: SecretDeleteProposal, place: (String) -> SecretsOnOneComputer.ProgramPlace) -> String {
         switch proposal.subject {
         case let .own(entry, statement):
-            guard statement.syncedItems != nil else { return "Delete \(entry.name)?" }
-            return "Delete \(entry.name) on all your computers?"
+            guard statement.syncedItems != nil else { return String(localized: .Secrets.secretDeleteAsk(name: entry.name)) }
+            return String(localized: .Secrets.secretDeleteAskAll(name: entry.name))
         case let .elsewhere(password):
-            let computer = switch place(password.memberID) {
-            case let .paired(name): name
-            case let .unpaired(digits): "an unpaired computer (\(digits))"
+            return switch place(password.memberID) {
+            case let .paired(computer): String(localized: .Secrets.secretDeletePasswordAsk(name: password.name, computer: computer))
+            case let .unpaired(digits): String(localized: .Secrets.secretDeletePasswordAskUnpaired(name: password.name, digits: digits))
             }
-            return "Delete the saved password “\(password.name)” for \(computer)?"
         }
     }
 
@@ -215,14 +213,15 @@ final class SecretsScreen: MenuScrollPage {
         switch proposal.subject {
         case let .own(_, statement):
             guard let items = statement.syncedItems else { return deleteQuestion(computer: computer) }
-            let copies = items.count >= 2 ? "It's saved with the same value on \(items.count) computers. " : ""
-            return copies + "Every computer removes it for good, with every grant on it. " + VerificationWords.phoneAsks
+            let copies = items.count >= 2 ? [String(localized: .Secrets.secretDeleteSameValue(count: items.count))] : []
+            return (copies + [String(localized: .Secrets.secretDeleteTextEvery), VerificationWords.phoneAsks]).joined(separator: " ")
         case let .elsewhere(password):
-            let removal = switch place(password.memberID) {
-            case let .paired(name): "When \(name) syncs again, it removes this version but keeps any newer one. "
-            case .unpaired: "If that computer ever syncs again, it removes this version but keeps any newer one. "
+            let removal: LocalizedStringResource = switch place(password.memberID) {
+            case let .paired(name): .Secrets.secretVersionRemoved(computer: name)
+            case .unpaired: .Secrets.secretVersionRemovedUnpairedComputer
             }
-            return removal + "This doesn't change the computer's login password. " + VerificationWords.phoneAsks
+            return [String(localized: removal), String(localized: .Secrets.secretLoginPasswordStays), VerificationWords.phoneAsks]
+                .joined(separator: " ")
         }
     }
 
@@ -234,9 +233,9 @@ final class SecretsScreen: MenuScrollPage {
         let secretName = model.entries.first { entry in
             entry.grants.contains { $0.grantID == grant.grantID } || entry.fleetGrants.contains { $0.grantID == grant.grantID }
         }?.name ?? model.fleetPage?.secretName(ofCopy: grant.grantID)
-        let title = secretName.map { "Revoke access to \($0)?" } ?? "Revoke this grant?"
+        let title = String(localized: .Secrets.secretRevokeAsk(name: secretName))
         let prompt = PaperConfirmationContent.Prompt(title: title, message: revokeMessage(grant),
-            confirmTitle: "Revoke")
+            confirmTitle: String(localized: .Secrets.secretRevoke))
         PaperConfirmationController(prompt, regularForm: Self.confirmationForm) { [oneComputer = self.model.oneComputer] in
             oneComputer.clearNotice()
             Task { await model.revoke(grant, on: session) }
@@ -301,7 +300,7 @@ final class SecretsScreen: MenuScrollPage {
         let phase: SecretsViewModel.Phase
         let unasked: String?
         let homeNotice: String?
-        let notice: String?
+        let notice: TroubleNote?
         let canChange: Bool
         let keys: [SecretSSHKeySummary]
         let unreadableKeys: Int
@@ -358,21 +357,25 @@ final class SecretsScreen: MenuScrollPage {
             MenuBox.column(rows, gap: 12, centered: true, width: width).inset(top: 100, width: width)
         }
         func tryAgain() -> MenuBox {
-            layout.button("Try again", .secondary, width: wide) { [model] in Task { await model.reload() } }
+            layout.button(String(localized: .Secrets.tryAgain), .secondary, width: wide) { [model] in Task { await model.reload() } }
         }
         func symbol(_ name: String) -> MenuBox {
             let size = PaperText.font(.largeTitle, category: category).pointSize
             return layout.icon(name, size: size, color: Palette.inkFaint, weight: .light)
         }
         func report(_ heading: String, _ lines: [SecretHome.Line], retries: Bool) -> MenuBox {
-            let reports = lines.map { layout.text($0.text, .meta, width: wide - 28) }
+            let reports = lines.map { line in
+                line.note.box(.caption1, Palette.ink, weight: .medium, width: wide - 28, category: category) {
+                    layout.text($0, .meta, width: wide - 28)
+                }
+            }
             let card = MenuBox.column(reports, gap: 8, width: wide - 28).inset(x: 14, top: 14, bottom: 14)
                 .card(.warm(radius: 16))
             return placeholder([symbol("questionmark.folder"), label(heading), card] + (retries ? [tryAgain()] : []))
         }
         switch model.home.phase {
         case .checking:
-            return [placeholder([.spinner(category: category), label("Finding the computer that keeps the secrets…", font: .meta)])]
+            return [placeholder([.spinner(category: category), label(String(localized: .Secrets.secretsFinding), font: .meta)])]
         case .noVault:
             return [placeholder([symbol("key.slash"), label(SecretHome.noVaultLine)])]
         case let .disagreement(lines):
@@ -380,7 +383,7 @@ final class SecretsScreen: MenuScrollPage {
         case let .incomplete(lines):
             return [report(SecretHome.incompleteHeading, lines, retries: true)]
         case let .homeUnreachable(home, lines):
-            return [report("Can't reach \(home.displayName), which keeps the secrets, so they can't be read or changed.",
+            return [report(String(localized: .Secrets.secretsHomeUnreachable(computer: home.displayName)),
                            lines, retries: true)]
         case .found: break
         }
@@ -393,14 +396,16 @@ final class SecretsScreen: MenuScrollPage {
         if let unasked = model.home.unaskedLine { rows.append(note(unasked)) }
         if let notice = model.home.notice { rows.append(note(notice)) }
         for notice in (model.canChange ? [model.notice].compactMap { $0 } : []) + model.oneComputer.notices {
-            rows.append(layout.labeledSymbol("info.circle", words: notice, color: Palette.inkSoft, width: width - 28, selectable: true)
+            rows.append(layout.noted("info.circle", notice, color: Palette.inkSoft, width: width - 28)
                 .inset(x: 14, top: 14, bottom: 14, width: width).card(.warm(radius: 16)))
         }
         switch model.phase {
         case .loading:
-            rows.append(placeholder([.spinner(category: category), label("Reading the secrets on \(model.computerLabel)…", font: .meta)]))
+            rows.append(placeholder([.spinner(category: category), label(String(localized: .Secrets.secretsReading(computer: model.computerLabel)), font: .meta)]))
         case let .cannot(line): rows.append(placeholder([symbol("lock.slash"), label(line)]))
-        case let .failed(line): rows.append(placeholder([label(line), tryAgain()]))
+        case let .failed(note):
+            let words = note.box(.subheadline, Palette.inkSoft, isCentered: true, width: wide, category: category) { label($0) }
+            rows.append(placeholder([words, tryAgain()]))
         case .needsRetry: rows.append(tryAgain())
         case .loaded:
             let entries = model.oneComputer.homeEntries
@@ -431,7 +436,7 @@ final class SecretsScreen: MenuScrollPage {
                         .contains { $0.localizedCaseInsensitiveContains(query) }
             }
             if hasSearch, matches.isEmpty, keptMatches.isEmpty, keys.isEmpty, elsewhere.isEmpty, programs.isEmpty {
-                rows.append(PaperSearchRow.emptyResult("No secrets match “\(query)”", width: width, category: category))
+                rows.append(PaperSearchRow.emptyResult(String(localized: .Secrets.secretsNoMatch(query: query)), width: width, category: category))
             }
             let cards = SecretListCards(layout: layout, width: width, now: now, revoking: model.revoking,
                 revokedElsewhere: model.revokedElsewhere, deleting: model.deleting, checkingDelete: model.checkingDelete,
@@ -509,14 +514,14 @@ final class SecretsScreen: MenuScrollPage {
         refresh()
         defer { loadingFlowID = nil; refresh() }
         guard let flows, let computerID = model.home.home?.computerKey else {
-            flowNotices[secretName] = "The flow could not be read. Try again."
+            flowNotices[secretName] = String(localized: .Secrets.secretFlowUnread)
             return
         }
         do {
             let selection = try await flows.installedFlow(flowID: grant.flowID, version: grant.version, computerID: computerID)
             guard model.session === session, model.canChange else { return }
             guard let selection else {
-                flowNotices[secretName] = "This flow isn't installed on \(model.computerLabel) anymore."
+                flowNotices[secretName] = String(localized: .Secrets.secretFlowNotInstalled(computer: model.computerLabel))
                 return
             }
             guard view.window != nil, presentedViewController == nil else { return }
@@ -534,7 +539,7 @@ final class SecretsScreen: MenuScrollPage {
             present(sheet, animated: true)
         } catch {
             guard model.session === session else { return }
-            flowNotices[secretName] = "The flow could not be read. Try again."
+            flowNotices[secretName] = String(localized: .Secrets.secretFlowUnread)
         }
     }
 

@@ -23,7 +23,7 @@ struct AppTooOldError: LocalizedError, Equatable {
 @MainActor @Observable
 final class AppTooOld {
     nonisolated static let shared = AppTooOld()
-    nonisolated static let sentence = "This version of Alfonso is too old. Please update it."
+    nonisolated static let sentence = String(localized: .Shared.appTooOld)
 
     /// The path without its query: the same route with another cursor is
     /// just as retired. The host belongs to it, because the two services may

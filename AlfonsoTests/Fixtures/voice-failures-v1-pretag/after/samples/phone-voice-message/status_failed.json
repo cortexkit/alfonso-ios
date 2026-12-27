@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "result": {
+      "causes": [
+        {
+          "code": "no_words_found",
+          "group": "input",
+          "module": "colliculus",
+          "started": "unknown"
+        }
+      ],
+      "failure": {
+        "class": "permanent",
+        "code": "engine_empty_result",
+        "message": "The engine returned an empty transcript"
+      },
+      "status": "failed"
+    }
+  },
+  "frame": "response",
+  "request": {
+    "method": "media.status",
+    "params": {
+      "job_id": "example-job-failed"
+    }
+  },
+  "tag": "status_failed"
+}

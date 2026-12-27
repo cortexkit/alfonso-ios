@@ -151,15 +151,11 @@ struct GrantAnswerRoutingTests: AsyncPredicateTestWaits {
 
     @Test func noGenericButtonCanAnswerAPermissionReview() async throws {
         let wire = try pending(phone())
-        for id in ["approve", "decline"] {
-            let (h, record) = try await setup(wire)
-            let option = try #require(record.option(id: id))
-            await h.store.tap(option, on: record)
-            #expect(!h.store.isArmed(choiceID: id, cardKey: record.id))
-            await h.store.tap(option, on: record)
-            #expect(await h.client.calls(.consentAnswer).isEmpty)
-            #expect(h.maker.signatures == 0)
-        }
+        let (h, record) = try await setup(wire)
+        try #require(record.option(id: "approve") != nil && record.option(id: "decline") != nil)
+        expectSpecializedApprovalScreen(record, in: h.store, body: GrantCardBody.self)
+        #expect(await h.client.calls(.consentAnswer).isEmpty)
+        #expect(h.maker.signatures == 0)
     }
 
     @Test(arguments: ["use-one-repository", "use-mixed", "keep-existing-37-rows"])

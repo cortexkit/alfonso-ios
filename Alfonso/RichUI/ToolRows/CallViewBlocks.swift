@@ -166,7 +166,7 @@ extension ToolPageBlock.Plan {
             line(facts, top: y, space: room, style: .subheadline, color: RichPalette.inkSoft)
         }
         if let copies {
-            place(.copy(copies, what: label), x: width - 44, top: 0, width: 44, height: height + 2 * CallView.copyReach)
+            place(.copy(copies, label: String(localized: .RichUI.copyPart(part: label.lowercased()))), x: width - 44, top: 0, width: 44, height: height + 2 * CallView.copyReach)
             y = max(y, height + 2 * CallView.copyReach)
         }
     }
@@ -272,7 +272,8 @@ extension ToolPageBlock.Plan {
             source(lines)
         } else {
             source(Array(lines.prefix(head)))
-            line("\(lines.count - head - tail) more lines", top: y + RichLayout.gapS, style: .footnote, color: RichPalette.inkSoft,
+            line(String(localized: .RichUI.moreLines(
+                number: String(lines.count - head - tail), count: lines.count - head - tail)), top: y + RichLayout.gapS, style: .footnote, color: RichPalette.inkSoft,
                  alignment: .center)
             source(Array(lines.suffix(tail)), top: y + RichLayout.gapS)
         }
@@ -332,7 +333,7 @@ extension ToolPageBlock.Plan {
             }
             changedFile(path, beside: paths, added: added, removed: removed)
             if let last = hunks.indices.last { hunks[last].omitted = left }
-            else if left > 0 { line("\(left) more lines not shown", style: .footnote, color: RichPalette.inkSoft) }
+            else if left > 0 { line(String(localized: .RichUI.cardMoreLines(omitted: String(left), count: left)), style: .footnote, color: RichPalette.inkSoft) }
             let diff = ToolDiff(parsedHunks: hunks)
             if !hunks.isEmpty { place(.diff(diff), top: next, width: width, height: ToolDiffView.height(for: diff)) }
         }

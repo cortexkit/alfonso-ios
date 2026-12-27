@@ -1033,6 +1033,126 @@
         }
       }
     },
+    "line_again": {
+      "comment": "In the thin line at the bottom of the first pages, where a person signs in and adds a computer. The network has changed, for example from Wi-Fi to mobile data, or the phone has signed in anew, and the phone is connecting to the computer once more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting again…"
+          }
+        }
+      }
+    },
+    "line_connected": {
+      "comment": "In the thin line at the bottom of the first pages, where a person signs in and adds a computer. The phone is connected to the computer. A state.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
+          }
+        }
+      }
+    },
+    "line_connected_here": {
+      "comment": "In the thin line at the bottom of the first pages, where a person signs in and adds a computer. The phone is connected to the computer, and both are in the same network, for example at home.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected on this network"
+          }
+        }
+      }
+    },
+    "line_connected_internet": {
+      "comment": "In the thin line at the bottom of the first pages, where a person signs in and adds a computer. The phone is connected to the computer directly, over the internet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected over the internet"
+          }
+        }
+      }
+    },
+    "line_connected_relay": {
+      "comment": "In the thin line at the bottom of the first pages, where a person signs in and adds a computer. The phone is connected to the computer through a service of CortexKit that passes everything on without being able to read it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected through a relay"
+          }
+        }
+      }
+    },
+    "line_connecting": {
+      "comment": "In the thin line at the bottom of the first pages, where a person signs in and adds a computer. The phone is connecting to the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting…"
+          }
+        }
+      }
+    },
+    "line_label": {
+      "comment": "VoiceOver’s name of the small symbol at the beginning of the thin line about the connection, at the bottom of the first pages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection"
+          }
+        }
+      }
+    },
+    "line_no_computer": {
+      "comment": "In the thin line at the bottom of the first pages, where a person signs in and adds a computer. This phone has no computer yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No computer yet"
+          }
+        }
+      }
+    },
+    "line_offline": {
+      "comment": "In the thin line at the bottom of the first pages, where a person signs in and adds a computer. The phone has no network. A state.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline"
+          }
+        }
+      }
+    },
+    "line_settings": {
+      "comment": "VoiceOver’s name of the button with a gear at the end of the thin line about the connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection settings"
+          }
+        }
+      }
+    },
     "name_example": {
       "comment": "Example in the empty field for this phone’s name. Robin is a person’s name; choose one that is common in the language. e.g. means “for example”.",
       "extractionState": "manual",

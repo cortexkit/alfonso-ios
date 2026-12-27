@@ -1,0 +1,78 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "details": {
+      "comment": "Heading of a part of a request’s page that can be unfolded. It holds more facts about the request.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        }
+      }
+    },
+    "row_collapsed": {
+      "comment": "VoiceOver says this after the name of a row that can be unfolded: what lies in it doesn’t show.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapsed"
+          }
+        }
+      }
+    },
+    "row_expanded": {
+      "comment": "VoiceOver says this after the name of a row that can be unfolded: what lies in it shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
+          }
+        }
+      }
+    },
+    "tick_off": {
+      "comment": "VoiceOver says this after the name of something with a tick: it isn’t ticked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "tick_on": {
+      "comment": "VoiceOver says this after the name of something with a tick: it’s ticked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        }
+      }
+    },
+    "tick_partly": {
+      "comment": "VoiceOver says this after the name of a list with ticks, such as a mail account with several mailboxes: some of them are ticked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partly on"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -32,8 +32,8 @@ struct AnswerHistoryList: Equatable {
     static let emptyFiltered = String(localized: .Permissions.answersEmptyFiltered)
 
     var days: [Day] = []
-    var absences: [String] = []
-    var unreachable: String?
+    var absences: [TroubleNote] = []
+    var unreachable: TroubleNote?
     var isLoading = false
     var isReadingOn = false
     var isEmpty = false

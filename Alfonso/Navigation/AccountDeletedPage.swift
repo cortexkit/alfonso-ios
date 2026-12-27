@@ -9,10 +9,11 @@ final class AccountDeletedPage: SettingsMenuSurfacePage {
         var detail: String?
         let button: String
 
-        static let deleted = Words(title: "This account was deleted.",
-                                   detail: "This phone keeps its data. Sign in to start a new account.", button: "Sign in")
+        static let deleted = Words(title: String(localized: .Navigation.refusalDeleted),
+                                   detail: String(localized: .Navigation.accountDeletedNext),
+                                   button: String(localized: .Navigation.accountDeletedSignIn))
         static let removed = Words(title: RemovedPhonePresentation.failureTitle, button: RemovedPhonePresentation.failureButton)
-        static let newPhone = Words(title: "This is a new phone.", button: RemovedPhonePresentation.failureButton)
+        static let newPhone = Words(title: String(localized: .Navigation.phoneIsNew), button: RemovedPhonePresentation.failureButton)
     }
 
     private let words: Words

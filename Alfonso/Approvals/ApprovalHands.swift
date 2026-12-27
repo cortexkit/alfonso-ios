@@ -1,0 +1,38 @@
+import Foundation
+import SignedKit
+
+/// What the shared rules of an approval can't do themselves: calls, the person's check, keys and the clock.
+///
+/// Each of these ends once. A task that is cancelled closes the system's prompt.
+protocol ApprovalHands: Sendable {
+    /// The moment on two clocks. The steady one also runs while the phone sleeps.
+    func now() -> ApprovalMachine.Now
+    func sleep(_ duration: Duration) async throws
+    /// Whether the device was locked at any time after this steady moment. It's asked right before an answer goes out, on another thread.
+    func wasLocked(since moment: Int64) -> Bool
+
+    func read(_ call: ApprovalMachine.Call) async -> ApprovalMachine.Reading
+    /// What comes back is never written down.
+    func openText(_ call: ApprovalMachine.Call) async -> ApprovalMachine.TextEnd
+    /// Sends an answer once. `mayLeave` is asked right before its bytes go out, after any wait for the computer.
+    func answer(_ call: ApprovalMachine.Call, mayLeave: @escaping @Sendable () -> Bool) async -> ApprovalMachine.Answered
+
+    /// `at` is the steady moment at which the device has said it.
+    func check(saying words: ApprovalWords.Prompt) async -> (checked: ApprovalMachine.Checked, at: Int64)
+    /// Signs with the approval key, for which the device asks whether it's the person. `computer` is the one that has the request, and `at` the
+    /// steady moment at which the signature was there.
+    func sign(_ bytes: Data, saying words: ApprovalWords.Prompt, on computer: String) async -> (end: ApprovalMachine.SignEnd, at: Int64)
+    /// Signs with the second key, which asks nobody.
+    func signByTap(_ bytes: Data, with key: Data) async -> ApprovalMachine.SignEnd
+    /// Writes the second key's introduction down and brings it to the request's computer. False if it couldn't.
+    func introduce(_ key: Data, statement: Data, signature: Data, to computer: String?) async -> Bool
+    /// Whether this phone may sign there, now and after every change, until the calling task ends. `couldTakeATap` says that a second key
+    /// would be of use for this request, so it's worth making one.
+    func signing(for about: ApprovalMachine.SignsFor, couldTakeATap: Bool) -> AsyncStream<ApprovalMachine.Signing>
+    /// Seals what stands in the page's field, or gives nil. The text itself never gets to the rules.
+    func seal(to publicKey: Data, info: Data, maxBytes: Int) async -> ApprovalMachine.Sealed?
+
+    /// For the app's own record. Neither holds a word of a request.
+    func note(_ failure: ApprovalMachine.Failure)
+    func note(_ note: ApprovalMachine.Note)
+}

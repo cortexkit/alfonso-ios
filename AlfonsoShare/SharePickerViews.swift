@@ -181,7 +181,7 @@ final class ShareTargetRow: UIControl {
         ShareLayout.setIcon(tick, value.picked ? "checkmark.circle.fill" : "circle", size: 22, weight: .regular)
         tick.tintColor = value.picked ? PaperPalette.ink : PaperPalette.inkFaint
         accessibilityLabel = value.title
-        accessibilityValue = value.result == nil ? (value.picked ? "Selected" : "") : value.detail
+        accessibilityValue = value.result == nil ? (value.picked ? String(localized: .AlfonsoShare.shareSelected) : "") : value.detail
         accessibilityTraits = value.canPick ? .button : []
         if value.picked { accessibilityTraits.insert(.selected) }
         resultSymbol.isHidden = value.result == nil

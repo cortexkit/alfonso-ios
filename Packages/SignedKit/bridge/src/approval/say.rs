@@ -49,16 +49,18 @@ macro_rules! transparent {
 transparent!(CardText, Version, ChoicesVersion, TextId, RowsId);
 
 structs! {
-    Page { id, version, choices, state, place, who, request_calls_itself, what, end, continue_until, silence,
+    Page { id, version, choices, state, place, who, request_calls_itself, filed_by, what, end, continue_until, silence,
            sections, ticks_allow, text, programs, has_lookalikes, options, only_decline, signed, line }
     Settled { how, by, at, lasting, outcome, replaced_by }
     Fonso { id, name, needs_id }
-    Choosing { section, chosen, fits }
-    Thing { id, label }
+    Choosing { section, chosen, rows, fits }
+    Thing { id, label, title, detail, within, stays_out, more }
+    Ticked { mark, can_change, no_longer_follows }
     Offer { id, label, detail, allows, is_dangerous, takes_two_taps, is_armed, needs_check, then_a_tap_is_enough,
             signs, pale, is_ready, waits_for_the_end }
     What { kind, title, prompt, target, command, tool, note, facts, explanation, changes, warnings, comparison,
-           capabilities, preview, source, dry_run, field, has_sign_in, media }
+           capabilities, preview, source, dry_run, field, has_sign_in, media, spending }
+    SpendingFor { agent_id, project_id, credential_id }
     Media { agent_id, project_id, workspace_id, request_id, kind, output, provider, model, estimate_nanos, maximum_nanos,
             reason, rule, allowances, limits }
     MediaRule { rule_id, scope, id, covers, mode, period, limit_nanos, spent_nanos, remaining_nanos }
@@ -115,6 +117,7 @@ words! {
     AtVault { Asking => "asking", Unsure => "unsure", Telling => "telling", NotHeard => "not_heard", MayBeAllowed => "may_be_allowed", }
     Without { OnlyInforms => "only_informs", Elsewhere => "elsewhere", }
     Gone { NotThere => "not_there", FonsoDecides => "fonso_decides", }
+    Mark { Off => "off", Partly => "partly", On => "on", Through => "through", }
     By { ThisPhone => "this_phone", AnotherDevice => "another_device", Somebody => "somebody", Fonso => "fonso", Nobody => "nobody", }
     OnlyDecline {
         NotBuilt => "not_built", UnknownKind => "unknown_kind", UnknownChoice => "unknown_choice",
@@ -123,7 +126,8 @@ words! {
     }
     MediaKind { Image => "image", Video => "video", Speech => "speech", Transcription => "transcription", Music => "music", }
     MediaReason { DefaultAsk => "default_ask", RuleAsk => "rule_ask", Allowance => "allowance", Limit => "limit", }
-    NoCheck { NoScreenLock => "no_screen_lock", KeyGone => "key_gone", Other => "other", }
+    // Only Android gives the two reasons about a finger, so this app never hears them back.
+    NoCheck { NoScreenLock => "no_screen_lock", NoFinger => "no_finger", NoSensor => "no_sensor", KeyGone => "key_gone", Other => "other", }
     FieldState { Empty => "empty", Ready => "ready", TooLong => "too_long", }
     ProgramsAre { Offered => "offered", NotVisible => "not_visible", NotPlain => "not_plain", Allowed => "allowed", }
     NoAnswer { OtherKey => "other_key", OtherWay => "other_way", Wrong => "wrong", }
@@ -203,6 +207,7 @@ enums! {
         Self::MacosPermission => "macos_permission" (),
         Self::SandboxEscape => "sandbox_escape" (),
         Self::Install => "install" (),
+        Self::FlowDecision => "flow_decision" (),
         Self::Permission => "permission" (),
         Self::Settings => "settings" (),
         Self::SecretUse => "secret_use" (),
@@ -257,6 +262,8 @@ enums! {
     NotHere {
         Self::Preparing => "preparing" (),
         Self::NoScreenLock => "no_screen_lock" (),
+        Self::NoFinger => "no_finger" (),
+        Self::NoSensor => "no_sensor" (),
         Self::NotAccepted => "not_accepted" (),
         Self::NotAcceptedAtTheVault => "not_accepted_at_the_vault" (),
         Self::VaultTakesNoPhones => "vault_takes_no_phones" (),

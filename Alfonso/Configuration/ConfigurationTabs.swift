@@ -4,7 +4,17 @@ import UIKit
 enum ConfigurationTab: String, CaseIterable, Sendable {
     case tools, flows, skills, workers, plugins, abilities, memory
 
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .tools: String(localized: .Configuration.makeupTabTools)
+        case .flows: String(localized: .Configuration.makeupPageFlows)
+        case .skills: String(localized: .Configuration.makeupTabSkills)
+        case .workers: String(localized: .Configuration.makeupPageWorkers)
+        case .plugins: String(localized: .Configuration.makeupTabPlugins)
+        case .abilities: String(localized: .Configuration.makeupPageAbilities)
+        case .memory: String(localized: .Configuration.makeupPageMemory)
+        }
+    }
 }
 
 /// The configuration page's tab item, drawn with the same row and cell as the

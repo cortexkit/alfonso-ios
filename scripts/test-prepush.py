@@ -610,6 +610,12 @@ class NestedMacroTests(unittest.TestCase):
                        '#expect(a, "\\(b("x")) (")\n#expect(c)', '#expect(a.contains(/f\\(x/))\n#expect(b)', '#expect(a) // (\n#expect(b)'):
             self.assertEqual(self.check.nested(source), [], source)
 
+    def test_a_check_of_nothing_but_a_call_with_a_key_path_is_found(self):
+        self.assertEqual(self.check.rethrowing('let a = 1\n#expect(!page.options.contains(where: \\.allows))\n'), [2])
+        self.assertEqual(self.check.rethrowing('try #require(all.allSatisfy(\\.isOpen), "why")'), [1])
+        for source in ('#expect(a.contains { $0.allows })', '#expect(a.map(\\.id) == b)', '#expect(a.contains(where: \\.x) && b)', '#expect(a.filter(\\.x).count == 1)'):
+            self.assertEqual(self.check.rethrowing(source), [], source)
+
 
 if __name__ == "__main__":
     unittest.main()

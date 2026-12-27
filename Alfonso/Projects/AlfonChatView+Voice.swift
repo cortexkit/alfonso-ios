@@ -23,7 +23,7 @@ extension AlfonChatViewController {
         composerField.resignFirstResponder()
         CallCoordinator.shared.start(agentID: agentID, name: agentLabel,
                                      creature: composerIdentityAvatar, avatar: callAvatar, mood: callMood,
-                                     transport: transport, from: self)
+                                     transport: transport, computerName: computerName, openPlace: openPlace, from: self)
     }
 
     /// Asks once per appearance whether the agent's computer offers a call's
@@ -75,6 +75,8 @@ extension AlfonChatViewController {
     func wireVoiceSession(_ session: VoiceMessageSession) {
         session.onStrip = { [weak self] state in
             self?.composerContainer.setVoiceStrip(state)
+            let told: RefusalReason? = if case let .failed(_, _, told) = state { told } else { nil }
+            self?.voiceReason = told
             // Holding to record closes the names to mention; they may open
             // again once the field is back.
             self?.updateMentions()

@@ -48,11 +48,6 @@ struct SecretHostRule: Equatable, Hashable, Sendable {
     /// One host without a wildcard, the only rule the vault shows outside `rules`.
     var isExact: Bool { !host.utf8.contains(0x2A) }
 
-    var wildcardExplanation: String? {
-        guard host.hasPrefix("*.") else { return nil }
-        return "Covers any one name directly under \(host.dropFirst(2))."
-    }
-
     static func precedes(_ lhs: Self, _ rhs: Self) -> Bool {
         guard lhs.host.utf8.elementsEqual(rhs.host.utf8) else {
             return lhs.host.utf8.lexicographicallyPrecedes(rhs.host.utf8)
@@ -146,18 +141,6 @@ enum SecretExtendedScope: Equatable, Sendable {
                   origins.allSatisfy({ !$0.isEmpty && !$0.utf8.contains(0x2A) }),
                   Set(origins.map { Data($0.utf8) }).count == origins.count
             else { throw .siteEntriesInvalid }
-        }
-    }
-
-    var useLines: [String] {
-        let signIn = SecretPresentation.basicSignInLines(.extended(self))
-        if !signIn.isEmpty { return signIn }
-        switch self {
-        case let .apiKey(rules, location):
-            return rules.flatMap { rule in
-                [rule.display] + (rule.wildcardExplanation.map { [$0] } ?? [])
-            } + [SecretPresentation.locationLine(location)]
-        case let .siteLogin(origins): return origins
         }
     }
 }

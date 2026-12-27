@@ -1,0 +1,3794 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "arrival_approval": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. The answer to a request for permission.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approval"
+          }
+        }
+      }
+    },
+    "arrival_arrived": {
+      "comment": "Above things that came into a Fonso’s chat together. The number of them follows after a middle dot. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrived"
+          }
+        }
+      }
+    },
+    "arrival_arrived_at": {
+      "comment": "Above things that came into a Fonso’s chat together. The number of them follows after a middle dot. time: today’s, such as 14:02. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrived at %(time)@"
+          }
+        }
+      }
+    },
+    "arrival_arrived_on": {
+      "comment": "Above things that came into a Fonso’s chat together. The number of them follows after a middle dot. day: with the time, such as Dec 24 at 14:02. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrived on %(day)@"
+          }
+        }
+      }
+    },
+    "arrival_command": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. News from a command that runs in the background on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Command"
+          }
+        }
+      }
+    },
+    "arrival_flow": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. News from a flow, a small program that runs on a schedule.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flow"
+          }
+        }
+      }
+    },
+    "arrival_from_to": {
+      "comment": "VoiceOver, for a message between two Fonsos: who sent it and who got it. The message follows after a comma. from, to: names, such as Cedar. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(from)@ to %(to)@"
+          }
+        }
+      }
+    },
+    "arrival_items": {
+      "comment": "How many things came into a chat together: messages, notices and results. Follows “Woken at 14:02” or “Arrived at 14:02” after a middle dot.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld items"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "arrival_message": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. A message to the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
+          }
+        }
+      }
+    },
+    "arrival_messages": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. Messages from other Fonsos. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages"
+          }
+        }
+      }
+    },
+    "arrival_notice": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. A notice from a part of CortexKit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notice"
+          }
+        }
+      }
+    },
+    "arrival_posts": {
+      "comment": "In front of the newest message (post) of a room, a chat with several members, if several came together. number: how many.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)@ %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "post"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "posts"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "arrival_printed": {
+      "comment": "What a command in the background wrote that the Fonso was waiting for, between middle dots. text: the command’s own words. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Printed “%(text)@”"
+          }
+        }
+      }
+    },
+    "arrival_reminder": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. News from a flow, a small program that runs on a schedule, such as a reminder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder"
+          }
+        }
+      }
+    },
+    "arrival_so_far": {
+      "comment": "How long a command has run that still runs, between middle dots. time: such as 2 m 05 s.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ so far"
+          }
+        }
+      }
+    },
+    "arrival_unknown_sender": {
+      "comment": "Instead of the name of the Fonso that sent a message, if nobody knows it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        }
+      }
+    },
+    "arrival_urgent": {
+      "comment": "Above the time of a message that came into a chat: its sender marked it as urgent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urgent"
+          }
+        }
+      }
+    },
+    "arrival_with_result": {
+      "comment": "Above things that came into a Fonso’s chat together with the result of one of its steps. The number of them follows after a middle dot. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrived with a result"
+          }
+        }
+      }
+    },
+    "arrival_with_result_at": {
+      "comment": "Above things that came into a Fonso’s chat together with the result of one of its steps. The number of them follows after a middle dot. time: today’s, such as 14:02. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrived at %(time)@ with a result"
+          }
+        }
+      }
+    },
+    "arrival_with_result_on": {
+      "comment": "Above things that came into a Fonso’s chat together with the result of one of its steps. The number of them follows after a middle dot. day: with the time, such as Dec 24 at 14:02. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrived on %(day)@ with a result"
+          }
+        }
+      }
+    },
+    "arrival_woken": {
+      "comment": "Above things that came into a Fonso’s chat together and made it start to work. The number of them follows after a middle dot. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woken"
+          }
+        }
+      }
+    },
+    "arrival_woken_at": {
+      "comment": "Above things that came into a Fonso’s chat together and made it start to work. The number of them follows after a middle dot. time: today’s, such as 14:02. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woken at %(time)@"
+          }
+        }
+      }
+    },
+    "arrival_woken_on": {
+      "comment": "Above things that came into a Fonso’s chat together and made it start to work. The number of them follows after a middle dot. day: with the time, such as Dec 24 at 14:02. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woken on %(day)@"
+          }
+        }
+      }
+    },
+    "arrival_work_delivered": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. A worker, a helper that does a piece of work for the Fonso, is done. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work delivered"
+          }
+        }
+      }
+    },
+    "arrival_worker": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. News from a worker, a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worker"
+          }
+        }
+      }
+    },
+    "arrival_worker_asks": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. A question from a worker, a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worker asks"
+          }
+        }
+      }
+    },
+    "arrival_your_ask": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. The answer to a question that the Fonso had put to somebody. “Your” means the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your ask"
+          }
+        }
+      }
+    },
+    "ask_stub": {
+      "comment": "On a short row in place of a question that a Fonso puts to the person. question: its first words. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asked you: %(question)@"
+          }
+        }
+      }
+    },
+    "ask_stub_answered": {
+      "comment": "On a short row in place of a question that a Fonso puts to the person: the answer stands further down in the chat. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "answered further down"
+          }
+        }
+      }
+    },
+    "call_came_with": {
+      "comment": "VoiceOver, on a step of a Fonso’s work: notices that reached the Fonso together with the step’s result. notices: their texts, separated by semicolons. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Came with the result: %(notices)@"
+          }
+        }
+      }
+    },
+    "call_dropped": {
+      "comment": "At the end of a row for a step of a Fonso’s work, in small letters: the AI model no longer reads its result, to save room. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dropped"
+          }
+        }
+      }
+    },
+    "call_failed": {
+      "comment": "In red at the end of a row for a step of a Fonso’s work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        }
+      }
+    },
+    "call_not_sent": {
+      "comment": "At the end of a row for a step of a Fonso’s work, in small letters: the AI model never got its result. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not sent"
+          }
+        }
+      }
+    },
+    "call_not_sent_said": {
+      "comment": "VoiceOver, on a step of a Fonso’s work: the AI model never got its result. The row shows “not sent”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sent to the model"
+          }
+        }
+      }
+    },
+    "call_stamped": {
+      "comment": "VoiceOver, on a step of a Fonso’s work. The Fonso marked its result as one that its AI model no longer needs to read; it leaves the context soon. The row shows a stamp. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamped: to be dropped"
+          }
+        }
+      }
+    },
+    "call_tokens": {
+      "comment": "At the end of a row for a step of a Fonso’s work: how much text its result is for the AI model. tok is short for tokens, the pieces in which AI models count text. count: such as 1,240 or ~1,240, about. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ tok"
+          }
+        }
+      }
+    },
+    "chat_detail": {
+      "comment": "Title of the sheet that sets how much of a Fonso’s work its chat shows, and VoiceOver label of the gear that opens it. Detail: how finely. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat detail"
+          }
+        }
+      }
+    },
+    "chat_detail_about": {
+      "comment": "Below the title of the sheet “Chat detail”. agent: a Fonso’s name, such as Cedar. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much of %(agent)@'s work the chat shows."
+          }
+        }
+      }
+    },
+    "command_background_ended": {
+      "comment": "A line under a step of a Fonso’s work. name: what the command was for or how it is called, in the computer’s words, such as (Run the tests). A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A background command ended %(name)@"
+          }
+        }
+      }
+    },
+    "command_background_running": {
+      "comment": "A line under a step of a Fonso’s work. name: what the command is for or how it is called, in the computer’s words, such as (Run the tests). A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A background command is still running %(name)@"
+          }
+        }
+      }
+    },
+    "command_ended": {
+      "comment": "About a command in the background: it is over.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ended"
+          }
+        }
+      }
+    },
+    "command_failed": {
+      "comment": "On a row or page of a command that a Fonso left running in the background. It ended with an error. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        }
+      }
+    },
+    "command_killed": {
+      "comment": "On a row or page of a command that a Fonso left running in the background. Somebody stopped it by force. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Killed"
+          }
+        }
+      }
+    },
+    "command_killed_after": {
+      "comment": "On a row or page of a command that a Fonso left running in the background. Somebody stopped it by force. time: how long it had run, such as 3 m. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Killed after %(time)@"
+          }
+        }
+      }
+    },
+    "command_output_cut": {
+      "comment": "On the page of a command that ran on the computer. Below its output: the computer kept only the last part.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The record holds only the end of the output."
+          }
+        }
+      }
+    },
+    "command_still_running": {
+      "comment": "About a command in the background.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still running"
+          }
+        }
+      }
+    },
+    "command_still_running_for": {
+      "comment": "On a row or page of a command that a Fonso left running in the background. time: such as 1 m. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still running, %(time)@ so far"
+          }
+        }
+      }
+    },
+    "command_timed_out_after": {
+      "comment": "On a row or page of a command that a Fonso left running in the background. It took longer than it was allowed to and was stopped. time: such as 30 m. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timed out after %(time)@"
+          }
+        }
+      }
+    },
+    "command_took": {
+      "comment": "How long a command ran, after a middle dot, such as “Exit 0 · took 22 m”, so it begins small. time: such as 22 m.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "took %(time)@"
+          }
+        }
+      }
+    },
+    "command_watch_matched": {
+      "comment": "About a command in the background: it wrote the words that the Fonso was waiting for. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch matched"
+          }
+        }
+      }
+    },
+    "detail_advanced": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Heading that opens and closes the finer switches. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advanced"
+          }
+        }
+      }
+    },
+    "detail_advanced_about": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Above the finer switches. level: the name of the chosen level, such as Conversation. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These change what %(level)@ shows, in every chat."
+          }
+        }
+      }
+    },
+    "detail_bubbles": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Name of a switch: messages stand in rounded boxes. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages in bubbles"
+          }
+        }
+      }
+    },
+    "detail_changed": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Follows the name of the chosen level and a colon, instead of the level’s description: the person changed its switches. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "changed by you."
+          }
+        }
+      }
+    },
+    "detail_collapse": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver label of a switch, before the kind of step: steps of this kind are kept to one line. A command. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapse"
+          }
+        }
+      }
+    },
+    "detail_collapse_title": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Heading over a column of switches: steps of one kind are kept to one line. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapse"
+          }
+        }
+      }
+    },
+    "detail_collapsed": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver value of the heading “Advanced”: its switches are hidden. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapsed"
+          }
+        }
+      }
+    },
+    "detail_expanded": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver value of the heading “Advanced”: its switches show. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
+          }
+        }
+      }
+    },
+    "detail_group": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver label of a switch, before the kind of step: neighbouring steps of this kind stand together. A command. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group"
+          }
+        }
+      }
+    },
+    "detail_group_title": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Heading over a column of switches: neighbouring steps of one kind stand together. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group"
+          }
+        }
+      }
+    },
+    "detail_hidden": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver value of the eye beside a kind of step: the chat hides it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidden"
+          }
+        }
+      }
+    },
+    "detail_lines": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Name of a switch: thin lines between the steps (calls) of a Fonso’s work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lines between calls"
+          }
+        }
+      }
+    },
+    "detail_reset": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Button that takes back the person’s own changes to a level. A command. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        }
+      }
+    },
+    "detail_seal": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Name of a switch: a small stamp on results that the AI model will soon no longer read. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The mark of what is to be dropped"
+          }
+        }
+      }
+    },
+    "detail_shown": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver value of the eye beside a kind of step: the chat shows it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shown"
+          }
+        }
+      }
+    },
+    "detail_stretches": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Heading over the choices for a stretch of work: all the steps between two messages. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stretches of work"
+          }
+        }
+      }
+    },
+    "detail_time": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Name of a switch. A call is one step of a Fonso’s work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How long each call took"
+          }
+        }
+      }
+    },
+    "detail_tokens": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Name of a switch. Tokens are the pieces in which AI models count text. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What each result costs, in tokens"
+          }
+        }
+      }
+    },
+    "detail_width": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T Heading over the choices of how wide the text of a chat runs on an iPad. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Width"
+          }
+        }
+      }
+    },
+    "detail_width_points": {
+      "comment": "One line under a chat while the Fonso works: what it does right now.T VoiceOver value of a choice: how wide the text runs. pt is short for points, the unit of the screen. points: such as 720. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(points)@ pt"
+          }
+        }
+      }
+    },
+    "doing_ask_close": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. An ask is a question that a Fonso puts to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closing the ask"
+          }
+        }
+      }
+    },
+    "doing_ask_panel": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A consult: several AI models, the panel, are asked for advice. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asking the panel"
+          }
+        }
+      }
+    },
+    "doing_ask_read": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. An ask is a question that a Fonso puts to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading an ask"
+          }
+        }
+      }
+    },
+    "doing_ask_sidekick": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. The sidekick is a helper that looks things up; “sidekick” is its name. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asking sidekick"
+          }
+        }
+      }
+    },
+    "doing_ask_update": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. An ask is a question that a Fonso puts to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updating the ask"
+          }
+        }
+      }
+    },
+    "doing_ask_write": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. It adds something to it. An ask is a question that a Fonso puts to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Writing on an ask"
+          }
+        }
+      }
+    },
+    "doing_ask_you": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. It puts a question to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asking you"
+          }
+        }
+      }
+    },
+    "doing_asks_list": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. An ask is a question that a Fonso puts to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listing asks"
+          }
+        }
+      }
+    },
+    "doing_call": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. tool: the technical name of a tool, such as peer_send. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calling %(tool)@"
+          }
+        }
+      }
+    },
+    "doing_command_check": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. It looks at a command that runs on the computer meanwhile. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking a background command"
+          }
+        }
+      }
+    },
+    "doing_command_stop": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopping a background command"
+          }
+        }
+      }
+    },
+    "doing_command_wait": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for a background command"
+          }
+        }
+      }
+    },
+    "doing_consult_pause": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A consult: several AI models, the panel, are asked for advice. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausing a consult"
+          }
+        }
+      }
+    },
+    "doing_consult_read": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A consult: several AI models, the panel, are asked for advice. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading a consult"
+          }
+        }
+      }
+    },
+    "doing_consult_resume": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A consult: several AI models, the panel, are asked for advice. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resuming a consult"
+          }
+        }
+      }
+    },
+    "doing_consult_stop": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A consult: several AI models, the panel, are asked for advice. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopping a consult"
+          }
+        }
+      }
+    },
+    "doing_consults_list": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A consult: several AI models, the panel, are asked for advice. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listing consults"
+          }
+        }
+      }
+    },
+    "doing_edit": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. file: a file’s name, such as Plan.md. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editing %(file)@"
+          }
+        }
+      }
+    },
+    "doing_edit_files": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Editing %(count)lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Editing %(count)lld files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "doing_edit_patch": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. It writes a change (a patch) to files whose names aren’t known yet. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editing Patch"
+          }
+        }
+      }
+    },
+    "doing_flows_manage": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A flow is a small program that runs on a schedule. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Managing flows"
+          }
+        }
+      }
+    },
+    "doing_list_fonsos": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listing Fonsos"
+          }
+        }
+      }
+    },
+    "doing_look_up_how_to": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A how-to is a page of instructions. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking up a how-to"
+          }
+        }
+      }
+    },
+    "doing_memory_accept": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepting a proposed memory change"
+          }
+        }
+      }
+    },
+    "doing_memory_archive": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiving a memory"
+          }
+        }
+      }
+    },
+    "doing_memory_keep": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. It declines a proposed change. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keeping a memory unchanged"
+          }
+        }
+      }
+    },
+    "doing_memory_look_up": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking up memories"
+          }
+        }
+      }
+    },
+    "doing_memory_manage": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Managing memories"
+          }
+        }
+      }
+    },
+    "doing_memory_merge": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merging memories"
+          }
+        }
+      }
+    },
+    "doing_memory_save": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving a memory"
+          }
+        }
+      }
+    },
+    "doing_memory_update": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updating a memory"
+          }
+        }
+      }
+    },
+    "doing_message_discard": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A message from another Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discarding a message"
+          }
+        }
+      }
+    },
+    "doing_messages_read": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. Messages from other Fonsos. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading messages"
+          }
+        }
+      }
+    },
+    "doing_note_update": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A note that the Fonso keeps for itself. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updating a note"
+          }
+        }
+      }
+    },
+    "doing_note_write": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A note that the Fonso keeps for itself. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Writing a note"
+          }
+        }
+      }
+    },
+    "doing_notes_dismiss": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. Notes that the Fonso kept for itself; it no longer needs them. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismissing notes"
+          }
+        }
+      }
+    },
+    "doing_notes_read": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. Notes that the Fonso keeps for itself. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading notes"
+          }
+        }
+      }
+    },
+    "doing_read": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. file: a file’s or folder’s name, such as Plan.md. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading %(file)@"
+          }
+        }
+      }
+    },
+    "doing_read_app": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. It looks at what an app on the computer shows. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading app"
+          }
+        }
+      }
+    },
+    "doing_read_board": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. The board is the Fonso’s page with its plans and work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the board"
+          }
+        }
+      }
+    },
+    "doing_read_history": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. It looks at earlier parts of the chat. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading older history"
+          }
+        }
+      }
+    },
+    "doing_read_symbol": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A symbol is one named part of a program’s code. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading a symbol"
+          }
+        }
+      }
+    },
+    "doing_room_close": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closing a room"
+          }
+        }
+      }
+    },
+    "doing_room_invite": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inviting to a room"
+          }
+        }
+      }
+    },
+    "doing_room_join": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joining a room"
+          }
+        }
+      }
+    },
+    "doing_room_mute": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muting a room"
+          }
+        }
+      }
+    },
+    "doing_room_open": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. It starts a new one. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening a room"
+          }
+        }
+      }
+    },
+    "doing_room_post": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. It writes a message. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posting in a room"
+          }
+        }
+      }
+    },
+    "doing_room_read": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading a room"
+          }
+        }
+      }
+    },
+    "doing_room_unmute": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unmuting a room"
+          }
+        }
+      }
+    },
+    "doing_rooms_list": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listing rooms"
+          }
+        }
+      }
+    },
+    "doing_rooms_manage": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Managing rooms"
+          }
+        }
+      }
+    },
+    "doing_run_program": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A short program that it wrote itself. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running a program"
+          }
+        }
+      }
+    },
+    "doing_search": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. what: the words it looks for, such as TODO. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching %(what)@"
+          }
+        }
+      }
+    },
+    "doing_search_web": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching the web"
+          }
+        }
+      }
+    },
+    "doing_send_notice": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A short message on the person’s phone. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending a notice"
+          }
+        }
+      }
+    },
+    "doing_set_reminder": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setting a reminder"
+          }
+        }
+      }
+    },
+    "doing_stamp_outputs": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. It marks results of earlier steps that its AI model no longer needs to read. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamping old outputs"
+          }
+        }
+      }
+    },
+    "doing_think": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thinking"
+          }
+        }
+      }
+    },
+    "doing_update_board": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. The board is the Fonso’s page with its plans and work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updating the board"
+          }
+        }
+      }
+    },
+    "doing_use_browser": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Using the browser"
+          }
+        }
+      }
+    },
+    "doing_use_computer": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. It controls apps on the computer’s screen. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Using the computer"
+          }
+        }
+      }
+    },
+    "doing_work_accept": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepting a worker's delivery"
+          }
+        }
+      }
+    },
+    "doing_work_answer": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answering a worker"
+          }
+        }
+      }
+    },
+    "doing_work_list": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listing delegated work"
+          }
+        }
+      }
+    },
+    "doing_work_manage": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Managing workers"
+          }
+        }
+      }
+    },
+    "doing_work_read": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading a worker's delivery"
+          }
+        }
+      }
+    },
+    "doing_work_reject": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejecting a worker's delivery"
+          }
+        }
+      }
+    },
+    "doing_work_run": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting a worker"
+          }
+        }
+      }
+    },
+    "doing_work_stop": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopping a worker"
+          }
+        }
+      }
+    },
+    "doing_work_wait": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for a worker"
+          }
+        }
+      }
+    },
+    "doing_write": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. file: a file’s name, such as Plan.md. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Writing %(file)@"
+          }
+        }
+      }
+    },
+    "doing_write_command": {
+      "comment": "One line under a chat while the Fonso works: what it does right now. The command isn’t written out yet. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Writing a command…"
+          }
+        }
+      }
+    },
+    "menu_rooms": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. A new message in a room, a chat with several members.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rooms"
+          }
+        }
+      }
+    },
+    "notice_cut": {
+      "comment": "Below the text of a notice in a Fonso’s chat: the chat keeps only its first words. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the start of the notice; the chat holds no more of it."
+          }
+        }
+      }
+    },
+    "notice_others": {
+      "comment": "Below the text of a notice in a Fonso’s chat, whose text couldn’t be separated from what came with it: messages, results or other notices. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "This arrived together with %(count)lld other thing; both are shown."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "This arrived together with %(count)lld other things; all of it is shown."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "running_hours": {
+      "comment": "How long a step has run or took. h stands for hours, m for minutes. hours: 1 or more. minutes: two digits, such as 05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)@ h %(minutes)@ m"
+          }
+        }
+      }
+    },
+    "running_milliseconds": {
+      "comment": "How long a step took. ms stands for milliseconds, a thousandth of a second. count: 0 to 999.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ ms"
+          }
+        }
+      }
+    },
+    "running_minutes": {
+      "comment": "How long a step has run or took. m stands for minutes, s for seconds. minutes: 1 to 59. seconds: two digits, such as 05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)@ m %(seconds)@ s"
+          }
+        }
+      }
+    },
+    "running_seconds": {
+      "comment": "How long a step has run or took. s stands for seconds. seconds: such as 45 or 3.2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(seconds)@ s"
+          }
+        }
+      }
+    },
+    "running_whole_minutes": {
+      "comment": "How long a command ran. m stands for minutes. minutes: 1 to 59.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)@ m"
+          }
+        }
+      }
+    },
+    "sender_another_session": {
+      "comment": "Instead of the name of who sent a message to a Fonso: another session, that is another chat with an AI model. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another session"
+          }
+        }
+      }
+    },
+    "shells_exit": {
+      "comment": "How a command ended: the number that it gave back, 0 if all went well. Exit is the technical term. code: such as 1.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit %(code)@"
+          }
+        }
+      }
+    },
+    "shells_timed_out": {
+      "comment": "On a row or page of a command that a Fonso left running in the background. It took longer than it was allowed to and was stopped. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timed out"
+          }
+        }
+      }
+    },
+    "standing_working": {
+      "comment": "One line under a chat while the Fonso works, if the chat shows its steps above. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working"
+          }
+        }
+      }
+    },
+    "tally_accepted_memory_changes": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. It agreed to new words for a memory, a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Accepted %(count)lld memory change"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Accepted %(count)lld memory changes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_and_more": {
+      "comment": "In the line that sums up what a Fonso did between two messages. After the first four kinds of steps and a comma: how many other kinds there were. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "and %(count)lld more"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "and %(count)lld more"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_archived_memories": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Archived %(count)lld memory"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Archived %(count)lld memories"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_arrived": {
+      "comment": "In the line that sums up what a Fonso did between two messages. How many messages and notices came in, after a comma, so it begins small. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld arrived"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld arrived"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_asked_questions": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. It put questions to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Asked %(count)lld question"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Asked %(count)lld questions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_asked_sidekick": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. The sidekick is a helper that looks things up; “sidekick” is its name. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Asked sidekick"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Asked sidekick %(count)lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_called": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. tool: the technical name of a tool that it used, such as peer_send. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Called %(tool)@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Called %(tool)@ %(count)lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_edited_files": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Edited %(count)lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Edited %(count)lld files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_kept_memories": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. It declined new words for a memory, a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Kept %(count)lld memory unchanged"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Kept %(count)lld memories unchanged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_looked_up_memories": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looked up memories"
+          }
+        }
+      }
+    },
+    "tally_made_calls": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A call is one use of a tool, if nothing more is known about it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Made %(count)lld call"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Made %(count)lld calls"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_managed_memories": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Managed memories"
+          }
+        }
+      }
+    },
+    "tally_managed_rooms": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Managed rooms"
+          }
+        }
+      }
+    },
+    "tally_managed_workers": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Managed workers"
+          }
+        }
+      }
+    },
+    "tally_merged_memories": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merged memories"
+          }
+        }
+      }
+    },
+    "tally_other": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. verb: what it did, in English words from the computer, such as “Searched the docs”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(verb)@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(verb)@ %(count)lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_ran_commands": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ran %(count)lld command"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ran %(count)lld commands"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_ran_programs": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. Short programs that it wrote itself. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ran %(count)lld program"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ran %(count)lld programs"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_read_board": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. The board is the Fonso’s page with its plans and work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read the board"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read the board %(count)lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_read_channels": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A channel is a room, a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read %(count)lld channel"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read %(count)lld channels"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_read_files": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read %(count)lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read %(count)lld files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_saved_memories": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Saved %(count)lld memory"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Saved %(count)lld memories"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_searched": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Searched %(count)lld time"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Searched %(count)lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_searched_web": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Searched the web"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Searched the web %(count)lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_sent_messages": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. PM: a private message to another Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sent %(count)lld PM"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sent %(count)lld PMs"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_sent_notices": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. Short messages on the person’s phone. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sent %(count)lld notice"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sent %(count)lld notices"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_set_timers": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Set %(count)lld timer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Set %(count)lld timers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_stamped_outputs": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. It marked results of earlier steps that its AI model no longer needs to read. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamped old outputs"
+          }
+        }
+      }
+    },
+    "tally_started_workers": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Started %(count)lld worker"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Started %(count)lld workers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_stopped_commands": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Stopped %(count)lld command"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Stopped %(count)lld commands"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_thought": {
+      "comment": "In the line that sums up what a Fonso did between two messages. Stands alone, if the Fonso only thought. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thought"
+          }
+        }
+      }
+    },
+    "tally_updated_asks": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. An ask is a question to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Updated %(count)lld ask"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Updated %(count)lld asks"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_updated_board": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. The board is the Fonso’s page with its plans and work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Updated the board"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Updated the board %(count)lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_updated_memories": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Updated %(count)lld memory"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Updated %(count)lld memories"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_used_browser": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Used the browser"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Used the browser %(count)lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_used_computer": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. It controlled apps on the computer’s screen. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Used the computer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Used the computer %(count)lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_waited_on_commands": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Waited on %(count)lld command"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Waited on %(count)lld commands"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_wrote_files": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wrote %(count)lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wrote %(count)lld files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tally_wrote_to_channels": {
+      "comment": "One part of the line that sums up what a Fonso did between two messages, such as “Read 2 files, Ran 3 commands”. A channel is a room, a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wrote to %(count)lld channel"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wrote to %(count)lld channels"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tool_app_drag": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It drags something with the pointer in an app on the computer. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag"
+          }
+        }
+      }
+    },
+    "tool_app_keys": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It presses keys in an app on the computer. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press keys"
+          }
+        }
+      }
+    },
+    "tool_app_open": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It opens an app on the computer; the app’s name follows. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open app"
+          }
+        }
+      }
+    },
+    "tool_app_pointer": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It moves the pointer on the computer’s screen. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move pointer"
+          }
+        }
+      }
+    },
+    "tool_app_press": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It clicks on something in an app on the computer. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press"
+          }
+        }
+      }
+    },
+    "tool_app_read": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It looks at what an app on the computer shows; the app’s name follows. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read app"
+          }
+        }
+      }
+    },
+    "tool_app_scroll": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It scrolls in an app on the computer. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll"
+          }
+        }
+      }
+    },
+    "tool_app_type": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It types text into an app on the computer. A verb, not “kind”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        }
+      }
+    },
+    "tool_app_wait": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It waits for an app on the computer. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait"
+          }
+        }
+      }
+    },
+    "tool_apps_list": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It looks which apps the computer has. “List” is a verb. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List apps"
+          }
+        }
+      }
+    },
+    "tool_ask_closed": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. An ask is a question that a Fonso puts to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closed the ask"
+          }
+        }
+      }
+    },
+    "tool_ask_panel": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A consult: several AI models, the panel, are asked for advice. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask the panel"
+          }
+        }
+      }
+    },
+    "tool_ask_read": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. An ask is a question that a Fonso puts to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read an ask"
+          }
+        }
+      }
+    },
+    "tool_ask_updated": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. An ask is a question that a Fonso puts to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated the ask"
+          }
+        }
+      }
+    },
+    "tool_ask_wrote": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It added something to it. An ask is a question that a Fonso puts to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrote on an ask"
+          }
+        }
+      }
+    },
+    "tool_asked_you": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It put a question to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asked you"
+          }
+        }
+      }
+    },
+    "tool_asks_listed": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. An ask is a question that a Fonso puts to the person. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listed asks"
+          }
+        }
+      }
+    },
+    "tool_changes": {
+      "comment": "At the end of the row “Update the board” in a Fonso’s chat: how many changes it made at once. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld change"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld changes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tool_command_check": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It looks at a command that runs on the computer meanwhile. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check a background command"
+          }
+        }
+      }
+    },
+    "tool_command_stop": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop a background command"
+          }
+        }
+      }
+    },
+    "tool_command_wait": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for a background command"
+          }
+        }
+      }
+    },
+    "tool_consult_pause": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A consult: several AI models, the panel, are asked for advice. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause a consult"
+          }
+        }
+      }
+    },
+    "tool_consult_read": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A consult: several AI models, the panel, are asked for advice. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read a consult"
+          }
+        }
+      }
+    },
+    "tool_consult_resume": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A consult: several AI models, the panel, are asked for advice. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume a consult"
+          }
+        }
+      }
+    },
+    "tool_consult_stop": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A consult: several AI models, the panel, are asked for advice. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop a consult"
+          }
+        }
+      }
+    },
+    "tool_consults_list": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A consult: several AI models, the panel, are asked for advice. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List consults"
+          }
+        }
+      }
+    },
+    "tool_files": {
+      "comment": "Title of a row in a Fonso’s chat for a step that changed several files at once; the pencil in front says so. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tool_flow": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A flow is a small program that runs on a schedule. action: what it did with one, in English from the computer, such as install. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flow: %(action)@"
+          }
+        }
+      }
+    },
+    "tool_lines": {
+      "comment": "At the end of a row for a file that a Fonso read in part, in small letters. first, last: the numbers of the lines. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lines %(first)@–%(last)@"
+          }
+        }
+      }
+    },
+    "tool_lines_from": {
+      "comment": "At the end of a row for a file that a Fonso read from a line to the end, in small letters. first: the number of the line. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lines %(first)@–"
+          }
+        }
+      }
+    },
+    "tool_list_fonsos": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It looks which others there are. “List” is a verb. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List Fonsos"
+          }
+        }
+      }
+    },
+    "tool_look_up_how_to": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A how-to is a page of instructions. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look up a how-to"
+          }
+        }
+      }
+    },
+    "tool_memory_accept": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accept a proposed memory change"
+          }
+        }
+      }
+    },
+    "tool_memory_archive": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive a memory"
+          }
+        }
+      }
+    },
+    "tool_memory_keep": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It declines a proposed change. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep a memory unchanged"
+          }
+        }
+      }
+    },
+    "tool_memory_look_up": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look up memories"
+          }
+        }
+      }
+    },
+    "tool_memory_manage": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage memories"
+          }
+        }
+      }
+    },
+    "tool_memory_merge": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge memories"
+          }
+        }
+      }
+    },
+    "tool_memory_save": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save a memory"
+          }
+        }
+      }
+    },
+    "tool_memory_update": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A memory is a fact that a Fonso notes for later. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update a memory"
+          }
+        }
+      }
+    },
+    "tool_message_discard": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A message from another Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard a message"
+          }
+        }
+      }
+    },
+    "tool_messages_read": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. Messages from other Fonsos. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read messages"
+          }
+        }
+      }
+    },
+    "tool_note": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It writes a note for itself. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        }
+      }
+    },
+    "tool_note_update": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A note that the Fonso keeps for itself. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update a note"
+          }
+        }
+      }
+    },
+    "tool_notes_dismiss": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. Notes that the Fonso kept for itself; it no longer needs them. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss notes"
+          }
+        }
+      }
+    },
+    "tool_notes_read": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. Notes that the Fonso keeps for itself. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read notes"
+          }
+        }
+      }
+    },
+    "tool_notify": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It sends a short message to the person’s phone; the message’s title follows. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notify"
+          }
+        }
+      }
+    },
+    "tool_outputs": {
+      "comment": "At the end of the row “Stamp old outputs” in a Fonso’s chat: how many results it marked. number: such as 12. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)@ %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "output"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "outputs"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tool_patch": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A change to files whose names aren’t known. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patch"
+          }
+        }
+      }
+    },
+    "tool_read_board": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. The board is the Fonso’s page with its plans and work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the board"
+          }
+        }
+      }
+    },
+    "tool_read_history": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It looks at earlier parts of the chat. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read older history"
+          }
+        }
+      }
+    },
+    "tool_read_symbol": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A symbol is one named part of a program’s code. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read a symbol"
+          }
+        }
+      }
+    },
+    "tool_research": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A helper looked something up. A noun. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Research"
+          }
+        }
+      }
+    },
+    "tool_room_closed": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closed a room"
+          }
+        }
+      }
+    },
+    "tool_room_invited": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It invited others. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invited to a room"
+          }
+        }
+      }
+    },
+    "tool_room_joined": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joined a room"
+          }
+        }
+      }
+    },
+    "tool_room_left": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left a room"
+          }
+        }
+      }
+    },
+    "tool_room_muted": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muted a room"
+          }
+        }
+      }
+    },
+    "tool_room_opened": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It started a new one. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opened a room"
+          }
+        }
+      }
+    },
+    "tool_room_post": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A message that it wrote in a room, a chat with several members; the message follows below. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room post"
+          }
+        }
+      }
+    },
+    "tool_room_post_urgent": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A message that it wrote in a room, a chat with several members, and marked as urgent; the message follows below. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room post · urgent"
+          }
+        }
+      }
+    },
+    "tool_room_read": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read a room"
+          }
+        }
+      }
+    },
+    "tool_room_unmuted": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unmuted a room"
+          }
+        }
+      }
+    },
+    "tool_rooms_listed": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A room is a chat with several members. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listed rooms"
+          }
+        }
+      }
+    },
+    "tool_run_program": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A short program that it wrote itself. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run a program"
+          }
+        }
+      }
+    },
+    "tool_set_reminder": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a reminder"
+          }
+        }
+      }
+    },
+    "tool_stamp_outputs": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. It marks results of earlier steps that its AI model no longer needs to read. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stamp old outputs"
+          }
+        }
+      }
+    },
+    "tool_tasks": {
+      "comment": "At the end of the row “Research” in a Fonso’s chat: how many questions it gave to its helper. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld task"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld tasks"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tool_update_board": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. The board is the Fonso’s page with its plans and work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update the board"
+          }
+        }
+      }
+    },
+    "tool_web_search": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. Shown if the words that it searched for aren’t known. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web search"
+          }
+        }
+      }
+    },
+    "tool_work_accept": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accept a worker's delivery"
+          }
+        }
+      }
+    },
+    "tool_work_answer": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer a worker"
+          }
+        }
+      }
+    },
+    "tool_work_list": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List delegated work"
+          }
+        }
+      }
+    },
+    "tool_work_other": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. Something else with the work that it gave to helpers. action: in English from the computer, such as pause. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work: %(action)@"
+          }
+        }
+      }
+    },
+    "tool_work_read": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read a worker's delivery"
+          }
+        }
+      }
+    },
+    "tool_work_reject": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reject a worker's delivery"
+          }
+        }
+      }
+    },
+    "tool_work_run": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a worker"
+          }
+        }
+      }
+    },
+    "tool_work_stop": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop a worker"
+          }
+        }
+      }
+    },
+    "tool_work_wait": {
+      "comment": "Title of a row in a Fonso’s chat for one step of its work; the words name the step, they aren’t a button. A worker is a helper that does a piece of work for the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for a worker"
+          }
+        }
+      }
+    },
+    "work_sidekick": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver. An answer from the sidekick, a helper that looks things up. It’s a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sidekick"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

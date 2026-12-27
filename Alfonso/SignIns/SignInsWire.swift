@@ -342,9 +342,9 @@ extension SignInRow {
 
 // MARK: - Refusals
 
-/// The vault's refusal of a change or a read, by its code. The vault's
-/// `message` is never kept: the page shows only this app's own sentence for
-/// the code.
+/// The vault's refusal of a change or a read, by its code. The page shows this
+/// app's own sentence for the code or the shared words for the vault's reason.
+/// The vault's `message` only stands in the details that a person can copy.
 struct SignInRefusal: Error, Equatable, Sendable {
     enum Code: Equatable, Sendable {
         case approvalDeclined, approvalUnavailable
@@ -368,6 +368,8 @@ struct SignInRefusal: Error, Equatable, Sendable {
     }
 
     let code: Code
+    /// The vault's reasons, which a page puts into words. What the app does goes by the code.
+    private(set) var causes: Trouble.Causes?
 
     init(code: Code) { self.code = code }
 
@@ -400,6 +402,7 @@ struct SignInRefusal: Error, Equatable, Sendable {
         guard let object = try? SignInsWire.object(data), let error = object["error"] as? [String: Any],
               let code = error["code"] as? String else { return nil }
         self.init(code: code, detail: error["detail"] as? [String: Any], reason: error["reason"] as? String)
+        causes = Trouble.Causes(in: error["detail"] as? [String: Any], message: error["message"] as? String)
     }
 
     /// The refusal a failed call carries, when the transport raised it as an
@@ -411,6 +414,7 @@ struct SignInRefusal: Error, Equatable, Sendable {
             detail = ["home_computer": home]
         }
         self.init(code: code, detail: detail)
+        causes = Trouble.Causes(refusal: error)
     }
 }
 

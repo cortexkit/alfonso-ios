@@ -2,6 +2,7 @@ import AVFoundation
 import AvatarKit
 import CallKit
 import OSLog
+import SignedKit
 import UIKit
 import WebRTC
 
@@ -19,6 +20,8 @@ final class CallCoordinator: NSObject, @preconcurrency CXProviderDelegate {
     private var currentAvatar: ResolvedAgentAvatar?
     private var currentMood: Mood = .neutral
     private var agentName = ""
+    /// What this phone calls the Fonso's computer, for a reason why the call couldn't start.
+    private var computerName: String?
     private var screen: CallScreen?
     private weak var presenter: UIViewController?
     private var activated = false
@@ -106,7 +109,8 @@ final class CallCoordinator: NSObject, @preconcurrency CXProviderDelegate {
 
     func start(agentID: String, name: String, creature: UIImage?,
                avatar: ResolvedAgentAvatar? = nil, mood: Mood = .neutral,
-               transport: any RealtimeTransport, from presenter: UIViewController) {
+               transport: any RealtimeTransport, computerName: String? = nil, openPlace: ((TroublePlace) -> Void)? = nil,
+               from presenter: UIViewController) {
         guard !isActive else { showScreen(); return }
         guard !VoiceMicrophoneUse.shared.sendBoxIsBusy else { return }
         // Every earlier call's lease cleanup, not only the last one: a start
@@ -155,8 +159,14 @@ final class CallCoordinator: NSObject, @preconcurrency CXProviderDelegate {
             let avatar = self.currentAvatar
             let mood = self.currentMood
             self.closeScreen { self.start(agentID: agentID, name: name, creature: creature,
-                                          avatar: avatar, mood: mood, transport: transport, from: presenter) }
+                                          avatar: avatar, mood: mood, transport: transport, computerName: computerName,
+                                          openPlace: openPlace, from: presenter) }
         }
+        if let openPlace {
+            // The call screen covers the whole app, so it goes first.
+            screen.openPlace = { [weak self] place in self?.closeScreen { openPlace(place) } }
+        }
+        self.computerName = computerName
         session.onChange = { [weak self] in
             self?.refreshCamera()
             self?.refreshScreen()
@@ -377,6 +387,9 @@ final class CallCoordinator: NSObject, @preconcurrency CXProviderDelegate {
             status: session.status, elapsed: session.elapsed, muted: session.muted, speaker: speaker,
             unavailableReason: session.unavailableReason, serviceCause: session.serviceCause,
             gemini: session.isGemini)
+        if state.finished {
+            state.trouble = session.told?.trouble(on: computerName, changes: true, names: .init(fonsos: [agentID: agentName]))
+        }
         state.videoCapable = session.offersCamera && peers?.declinedVideo != true
         state.cameraOn = camera?.state == .on
         state.cameraPosition = camera?.position ?? .back

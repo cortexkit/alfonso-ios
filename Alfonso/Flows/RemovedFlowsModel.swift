@@ -14,6 +14,8 @@ final class RemovedFlowsModel {
         var started = false
         var loading = false
         var failed = false
+        /// Why it failed, if the computer has said it.
+        var causes: Trouble.Causes?
         /// The removed flows on the pages read so far that this build can't read.
         var unreadable = 0
 
@@ -46,6 +48,7 @@ final class RemovedFlowsModel {
         let cursor = sections[index].cursor
         sections[index].loading = true
         sections[index].failed = false
+        sections[index].causes = nil
         defer { sections[index].loading = false }
         do {
             let (result, onlyRemoved) = try await page(of: computer, after: cursor)
@@ -62,7 +65,9 @@ final class RemovedFlowsModel {
             sections[index].cursor = result.removedNextCursor == cursor ? nil : result.removedNextCursor
             if let count = result.removedCount { sections[index].total = count }
         } catch {
-            if !Task.isCancelled { sections[index].failed = true }
+            guard !Task.isCancelled else { return }
+            sections[index].failed = true
+            sections[index].causes = Trouble.Causes(refusal: error)
         }
     }
 

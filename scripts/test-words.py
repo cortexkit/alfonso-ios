@@ -3,6 +3,7 @@
 
 import json
 from pathlib import Path
+import plistlib
 import subprocess
 import sys
 import tempfile
@@ -64,6 +65,22 @@ class WordsTests(unittest.TestCase):
         self.assertIn("removed English or its places missing", self.check(base))
         self.write_catalog(source, route="From %(origin)@ to %(destination)@.")
         self.assertEqual(self.check(base), "")
+
+    def test_a_sentence_may_move_to_the_catalog_of_the_lowest_part(self):
+        base = self.baseline('let x = "Unnamed computer"; let y = "Key \\(key)"')
+        self.write_catalog('let x = String(localized: .Shared.unnamed); let y = String(localized: .Shared.mark(key: key))\n'
+                           'let z = String(localized: .Asks.retry)', retry="Try again.")
+        shared = self.root / "Alfonso/Shared/Shared.xcstrings"
+        shared.parent.mkdir()
+
+        def check(**entries):
+            words.save(shared, {"sourceLanguage": "en", "version": "1.0", "strings": {
+                key: words.entry(value, "Test caption.") for key, value in entries.items()}})
+            return "\n".join(words.check([self.table, shared], base, self.rules))
+
+        self.assertEqual(check(unnamed="Unnamed computer", mark="Key %(key)@"), "")
+        errors = check(unnamed="Computer", mark="Code %(key)@")
+        self.assertEqual(errors.count("removed English or its places missing"), 2, errors)
 
     def test_missing_sister_and_stale_generated_overload(self):
         source = 'let x = String(localized: .Asks.waitsFor(computer: name))'
@@ -157,6 +174,16 @@ class WordsTests(unittest.TestCase):
             words.save(self.rules, {"composed": [{**row, "fills": fills}]})
             self.assertIn("removed English or its places missing", self.check(base))
 
+    def test_a_kept_literal_may_move_into_a_new_file(self):
+        base = self.baseline('let pattern = "Weekday pattern"\nlet x = "Paused."')
+        self.write_catalog('let x = String(localized: .Asks.paused)', paused="Paused.")
+        (self.root / "Alfonso/Asks/AskDates.swift").write_text('let pattern = "Weekday pattern"\n')
+        self.assertIn("removed English or its places missing", self.check(base))
+        words.save(self.rules, {"kept": [{"file": "Alfonso/Asks/AskDates.swift", "literal": '"Weekday pattern"', "reason": "Date pattern."}]})
+        self.assertEqual(self.check(base), "")
+        (self.root / "Alfonso/Asks/AskDates.swift").write_text('let pattern = "Another pattern"\n')
+        self.assertIn("stale kept rule", self.check(base))
+
     def hidden_reason(self, **changes):
         item = words.entry("%(computer)@ asks for %(check)@ before %#@count@ there.", "Reason; count: permissions, not printed.")
         item["localizations"]["en"]["substitutions"] = {"count": {"argNum": 3, "formatSpecifier": "lld",
@@ -220,6 +247,69 @@ class WordsTests(unittest.TestCase):
         self.write_catalog('let x = String(localized: .Asks.sync(computer: name))', sync="%(computer)@ stops until %(computer)@ syncs.")
         with self.assertRaisesRegex(ValueError, "a name of its own"):
             self.check()
+
+    def test_a_folder_without_a_catalog_is_named(self):
+        self.write_catalog('let x = String(localized: .Asks.retry)', retry="Try again.")
+        files = {"Alfonso/Fed/Dial.swift": '"Dial failed."', "Alfonso/App.swift": '"Not connected."', "AlfonsoShare/Page.swift": '"Send to"'}
+        for name, literal in files.items():
+            (self.root / name).parent.mkdir(exist_ok=True)
+            (self.root / name).write_text(f"let x = {literal}\n", encoding="utf-8")
+        errors = self.check()
+        for name in ("Alfonso", "Alfonso/Fed", "AlfonsoShare"):
+            self.assertIn(f"{name}: this folder has no catalog", errors)
+        kept = [{"file": name, "literal": literal, "reason": "Log."} for name, literal in files.items()]
+        words.save(self.rules, {"kept": kept})
+        self.assertEqual(self.check(), "")
+        words.save(self.rules, {"kept": kept[:2], "unchecked": [{"folder": "AlfonsoShare", "reason": "Moves next."}]})
+        left_out = {}
+        self.assertEqual(words.check([self.table], None, self.rules, left_out), [])
+        self.assertEqual(left_out, {"AlfonsoShare": 1})
+
+    def test_a_folder_without_a_catalog_hands_its_words_to_another(self):
+        wire = self.root / "Alfonso/Wire/Reply.swift"
+        wire.parent.mkdir()
+        wire.write_text('let x = "It was refused."\n', encoding="utf-8")
+        base = self.baseline("")
+        wire.write_text("let x = refused\n", encoding="utf-8")
+        self.write_catalog('let x = String(localized: .Asks.refused)', refused="It was refused twice.")
+        self.assertIn("removed English or its places missing from every catalog", self.check(base))
+        self.write_catalog('let x = String(localized: .Asks.refused)', refused="It was refused.")
+        self.assertEqual(self.check(base), "")
+
+    def test_only_a_generated_file_is_kept_as_a_whole(self):
+        self.write_catalog('let x = String(localized: .Asks.retry)', retry="Try again.")
+        names = self.area / "Names.generated.swift"
+        names.write_text('let names = ["Acme Cloud", "Other"]\n', encoding="utf-8")
+        self.assertIn("literal left behind", self.check())
+        words.save(self.rules, {"kept": [{"file": "Alfonso/Asks/Names.generated.swift", "reason": "Names of companies."}]})
+        self.assertEqual(self.check(), "")
+        words.save(self.rules, {"kept": [{"file": "Alfonso/Asks/Ask.swift", "reason": "Names of companies."}]})
+        with self.assertRaises(KeyError):
+            self.check()
+
+    def test_texts_that_ios_shows_are_the_same_in_both_places(self):
+        self.write_catalog('let x = String(localized: .Asks.retry)', retry="Try again.")
+        prompts = {"CFBundleDisplayName": "Alfonso", "NSCameraUsageDescription": "Alfonso uses the camera."}
+        for target, name in words.INFO_PLISTS.items():
+            catalog = self.root / name
+            for folder in (self.root / target, catalog.parent):
+                folder.mkdir(parents=True, exist_ok=True)
+            (self.root / target / "Info.plist").write_bytes(plistlib.dumps({**prompts, "CFBundleName": "$(PRODUCT_NAME)"}))
+
+            def check(**strings):
+                words.save(catalog, {"sourceLanguage": "en", "version": "1.0", "strings": {
+                    key: words.entry(text, "Shown in a question of iOS.") for key, text in strings.items()}})
+                return self.check()
+
+            self.assertIn(f"NSCameraUsageDescription of {target}/Info.plist has no entry", check(CFBundleDisplayName="Alfonso"))
+            self.assertIn("has other English", check(**{**prompts, "NSCameraUsageDescription": "Alfonso uses a camera."}))
+            self.assertIn("Info.plist has no NSMicrophoneUsageDescription", check(**prompts, NSMicrophoneUsageDescription="Voice."))
+            self.assertEqual(check(**prompts), "")
+
+    def test_the_catalog_of_an_info_plist_is_not_the_areas_catalog(self):
+        self.write_catalog('let x = String(localized: .Asks.retry)', retry="Try again.")
+        (self.area / "InfoPlist.xcstrings").write_text("{}", encoding="utf-8")
+        self.assertEqual(words.catalog_path(self.area), self.table)
 
     def test_propose_prefers_android_file_and_apply_leaves_complex_expression(self):
         android = self.root / "android.json"

@@ -66,7 +66,7 @@ enum ChatQuoteMenu {
         guard !selection.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             return UIMenu(children: suggestedActions)
         }
-        let action = UIAction(title: "Quote", image: UIImage(systemName: "text.quote")) { _ in quote(selection) }
+        let action = UIAction(title: String(localized: .Chat.writtenQuote), image: UIImage(systemName: "text.quote")) { _ in quote(selection) }
         func inserting(_ elements: [UIMenuElement]) -> (elements: [UIMenuElement], inserted: Bool) {
             var result = elements
             for (index, element) in elements.enumerated() {
@@ -76,7 +76,7 @@ enum ChatQuoteMenu {
                     return (result, true)
                 }
                 if let copy = element as? UIAction,
-                   copy.identifier.rawValue == "com.apple.menu.standard.copy" || copy.title == "Copy" {
+                   copy.identifier.rawValue == "com.apple.menu.standard.copy" || copy.title == String(localized: .Chat.messageCopy) {
                     result.insert(action, at: index + 1)
                     return (result, true)
                 }
@@ -241,8 +241,8 @@ final class ComposerQuoteCard: UIView {
         removeButton.tintColor = AgentPagePalette.UIColors.inkSoft
         let firstWords = text.split(whereSeparator: \.isWhitespace).prefix(6).joined(separator: " ")
         label.isAccessibilityElement = true
-        label.accessibilityLabel = "Quote: \(firstWords)"
-        removeButton.accessibilityLabel = "Remove quote: \(firstWords)"
+        label.accessibilityLabel = String(localized: .Chat.quoteSaid(text: firstWords))
+        removeButton.accessibilityLabel = String(localized: .Chat.quoteRemove(text: firstWords))
         // The editor supplies the ordered accessibility elements. Hiding the
         // provider subtree prevents native hosting from reading them again.
         accessibilityElementsHidden = true

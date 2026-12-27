@@ -74,6 +74,10 @@ private extension RichJSON {
 }
 
 extension ToolPageBlock.Plan {
+    private static func lineCount(_ count: Int) -> String {
+        String(localized: .RichUI.stepLines(count: String(count), amount: count))
+    }
+
     private mutating func source(_ lines: [ToolPageSource.Line], gaps: Bool = false, error: Bool = false) {
         guard !lines.isEmpty else { return }
         let body = ToolPageSource(lines, gaps: gaps, error: error)
@@ -89,10 +93,15 @@ extension ToolPageBlock.Plan {
         }
         let lines = ToolPageSource.lines(props["text"]?.string ?? "", start: props.integer("start"))
         if let first = lines.first?.number, let last = lines.last?.number {
-            let range = first == last ? "Line \(first)" : "Lines \(first)–\(last)"
-            line(range + (props.integer("total").map { " of \($0)" } ?? ""), style: .subheadline)
+            let range: LocalizedStringResource = switch (first == last, props.integer("total")) {
+            case (true, nil): .RichUI.stepReadLine(line: String(first))
+            case (true, let total?): .RichUI.fileLineOf(line: String(first), total: String(total))
+            case (false, nil): .RichUI.stepReadLines(first: String(first), last: String(last))
+            case (false, let total?): .RichUI.fileLinesOf(first: String(first), last: String(last), total: String(total))
+            }
+            line(String(localized: range), style: .subheadline)
         } else if lines.isEmpty {
-            line("No lines to show.", style: .subheadline, color: RichPalette.inkSoft)
+            line(String(localized: .RichUI.cardNoLines), style: .subheadline, color: RichPalette.inkSoft)
         }
         source(lines)
     }
@@ -110,20 +119,20 @@ extension ToolPageBlock.Plan {
             source((fields["lines"]?.array ?? []).compactMap { $0["record"].flatMap(ToolPageSource.hit) })
         }
         if let shown = props.integer("shown"), let total = props.integer("total") {
-            line("Showing \(shown) of \(total)", style: .footnote, color: RichPalette.inkSoft)
+            line(String(localized: .RichUI.cardShowing(shown: String(shown), total: String(total))), style: .footnote, color: RichPalette.inkSoft)
         }
     }
 
     mutating func output(_ props: RichJSON) {
         let streams = (props["streams"]?.array ?? []).compactMap { $0["record"] }
         guard !streams.isEmpty else {
-            line("No output is held for this call.", style: .subheadline, color: RichPalette.inkSoft)
+            line(String(localized: .RichUI.cardNoOutput), style: .subheadline, color: RichPalette.inkSoft)
             return
         }
-        var caption = ["Output"]
-        if let count = props.integer("lines") { caption.append(count == 1 ? "1 line" : "\(count) lines") }
-        if let code = props.integer("exitCode") { caption.append("Exit \(code)") }
-        else if props["running"] == .bool(true) { caption.append("Running") }
+        var caption = [String(localized: .RichUI.stepOutput)]
+        if let count = props.integer("lines") { caption.append(Self.lineCount(count)) }
+        if let code = props.integer("exitCode") { caption.append(String(localized: .RichUI.shellsExit(code: String(code)))) }
+        else if props["running"] == .bool(true) { caption.append(String(localized: .RichUI.stepRunning)) }
         let tag = caption.joined(separator: " · ")
         let top = next
         let headingHeight = metrics.t(tag, style: .subheadline, width: max(1, width - 48), maxLines: nil)
@@ -135,21 +144,24 @@ extension ToolPageBlock.Plan {
             let error = stream["name"]?.string == "err"
             let start = stream["start"]?.string ?? ""
             if error {
-                line("Error output", style: .subheadline, color: RichPalette.brick)
-                separate(); copy += "Error output\n"
+                let title = String(localized: .RichUI.cardErrorOutput)
+                line(title, style: .subheadline, color: RichPalette.brick)
+                separate(); copy += "\(title)\n"
             }
             source(ToolPageSource.lines(start), error: error)
             copy += start
             guard let end = stream["end"]?.string else { continue }
-            let lines = stream.integer("omittedLines").map { $0 == 1 ? "1 line" : "\($0) lines" }
-            let bytes = stream.integer("omittedBytes").map { $0 == 1 ? "1 byte" : "\($0) bytes" }
+            let lines = stream.integer("omittedLines").map(Self.lineCount)
+            let bytes = stream.integer("omittedBytes").map {
+                String(localized: .RichUI.sizeBytes(count: String($0), amount: $0))
+            }
             let count = [lines, bytes].compactMap { $0 }.joined(separator: " · ")
-            let gap = count.isEmpty ? "Output omitted" : "\(count) omitted"
+            let gap = count.isEmpty ? String(localized: .RichUI.cardOutputOmitted) : String(localized: .RichUI.cardOmitted(count: count))
             line(gap, style: .footnote, color: RichPalette.inkSoft, alignment: .center)
             source(ToolPageSource.lines(end), error: error)
             separate(); copy += "[… \(gap) …]\n" + end
         }
-        place(.copy(copy, what: "Output"), x: max(0, width - 44), top: top, width: min(width, 44), height: 44)
+        place(.copy(copy, label: String(localized: .RichUI.copyOutput)), x: max(0, width - 44), top: top, width: min(width, 44), height: 44)
     }
 }
 

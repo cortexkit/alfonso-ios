@@ -6,20 +6,16 @@ import UIKit
 /// adds only the state lines, headings and notes the fleet listing needs.
 enum SecretFleetPresentation {
     static func catchUpLine(_ computer: String) -> String {
-        "\(computer) is still catching up with your other computers. Permissions show here when it's done."
+        String(localized: .Secrets.secretsCatchingUp(computer: computer))
     }
-    static let otherComputersHeading = "On other computers"
-    static let onlyElsewhereHeading = "Only on other computers"
+    static let otherComputersHeading = String(localized: .Secrets.secretOnOthers)
+    static let onlyElsewhereHeading = String(localized: .Secrets.secretOnlyElsewhere)
     /// The group heading for a computer none of this phone's pairings has the key of.
-    static let unpairedHeading = "A computer that isn't paired here"
-    /// The same computer inside a state line.
-    static let unpairedInLine = "a computer that isn't paired here"
-    /// With the first digits of its id, where the person has to tell it apart from another one.
-    static func unpairedWithDigits(_ digits: String) -> String { "\(unpairedInLine) (\(digits))" }
+    static let unpairedHeading = String(localized: .Secrets.secretUnpairedFirst)
     /// Under a computer that hasn't recently said how it holds the name.
-    static func mayDifferNote(_ computer: String) -> String { "May not be the same key as \(computer)'s" }
-    static let notActiveYet = "Not active yet"
-    static let removing = "Removing…"
+    static func mayDifferNote(_ computer: String) -> String { String(localized: .Secrets.secretMayDiffer(computer: computer)) }
+    static let notActiveYet = String(localized: .Secrets.secretNotYet)
+    static let removing = String(localized: .Secrets.secretRemoving)
 
     enum Tone: Equatable {
         case allowed, waiting, quiet
@@ -39,12 +35,11 @@ enum SecretFleetPresentation {
     /// or nil for one this phone isn't paired with), or nil for a state this
     /// build doesn't know.
     static func copyStateLine(_ state: SecretFleetGrant.State, computer: String?) -> (String, Tone)? {
-        let name = computer ?? unpairedInLine
-        return switch state {
-        case .live: ("Allowed on \(name)", .allowed)
-        case .held: ("Not active yet on \(name)", .waiting)
-        case .removed: ("Removed on \(name)", .quiet)
-        case .unconfirmed: ("Not confirmed by \(name)", .waiting)
+        switch state {
+        case .live: (String(localized: .Secrets.secretAllowedOn(computer: computer)), .allowed)
+        case .held: (String(localized: .Secrets.secretNotYetOn(computer: computer)), .waiting)
+        case .removed: (String(localized: .Secrets.secretRemovedOn(computer: computer)), .quiet)
+        case .unconfirmed: (String(localized: .Secrets.secretNotConfirmed(computer: computer)), .waiting)
         case .other: nil
         }
     }
@@ -52,7 +47,7 @@ enum SecretFleetPresentation {
     /// A copy the person has just revoked. Its computer goes on using it, and
     /// the vault goes on listing it, until that computer hears of the revoke.
     static func revokedCopyLine(computer: String?) -> (String, Tone) {
-        ("\(removing) It still counts on \(computer ?? unpairedInLine) until that computer has heard of it.", .waiting)
+        (removing + " " + String(localized: .Secrets.secretStillCountsOn(computer: computer)), .waiting)
     }
 
     /// The paired computer whose static key `memberID` names, by the name the

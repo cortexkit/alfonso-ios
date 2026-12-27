@@ -85,6 +85,10 @@ final class TranscriptEmptyStateView: UIView {
     private let messageLabel = UILabel()
     private let content = UIStackView()
     private var startNotice: ChatStartNoticeView?
+    /// Stands in the place of ``content`` when the computer says why the chat can't be read. Made the first time it's needed.
+    private var reasonView: CenteredReasonView?
+    /// Opens a place of the app where the person can do something about the reason.
+    var openPlace: ((TroublePlace) -> Void)?
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -128,7 +132,31 @@ final class TranscriptEmptyStateView: UIView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("not from a nib") }
 
-    func showMessageOnly(_ message: String) {
+    private func show(_ reason: CenteredReasonView.Content) {
+        startNotice?.isHidden = true
+        spinner.stopAnimating()
+        content.isHidden = true
+        let shown: CenteredReasonView
+        if let reasonView {
+            shown = reasonView
+        } else {
+            shown = CenteredReasonView(frame: bounds)
+            shown.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            addSubview(shown)
+            reasonView = shown
+        }
+        shown.openPlace = openPlace
+        shown.isHidden = false
+        shown.show(reason)
+    }
+
+    /// - Parameter reason: What the computer says about it. It stands in the place of `message`.
+    func showMessageOnly(_ message: String, reason: Trouble? = nil) {
+        if let reason {
+            show(.init(trouble: reason))
+            return
+        }
+        reasonView?.isHidden = true
         startNotice?.isHidden = true
         spinner.stopAnimating()
         content.isHidden = false
@@ -137,7 +165,13 @@ final class TranscriptEmptyStateView: UIView {
         messageLabel.text = message
     }
 
-    func configure(state: ChatReadState, agentLabel: String, hidesHeldTurns: Bool = false) {
+    /// - Parameter reason: What the computer says about a failure. It stands in the place of the message in `state`.
+    func configure(state: ChatReadState, agentLabel: String, hidesHeldTurns: Bool = false, reason: Trouble? = nil) {
+        if case .failed = state, let reason {
+            show(.init(trouble: reason, symbol: Self.failureSymbol, title: String(localized: .Projects.chatUnavailable)))
+            return
+        }
+        reasonView?.isHidden = true
         startNotice?.isHidden = true
         switch state {
         case .opening:
@@ -146,7 +180,7 @@ final class TranscriptEmptyStateView: UIView {
         case let .failed(message):
             spinner.stopAnimating()
             content.isHidden = false
-            iconView.image = UIImage(systemName: "wifi.exclamationmark")
+            iconView.image = UIImage(systemName: Self.failureSymbol)
             titleLabel.text = String(localized: .Projects.chatUnavailable)
             messageLabel.text = message
         case .empty:
@@ -163,7 +197,10 @@ final class TranscriptEmptyStateView: UIView {
         }
     }
 
+    private static let failureSymbol = "wifi.exclamationmark"
+
     func showChatStartStatus(_ status: AgentChatStartStatus) {
+        reasonView?.isHidden = true
         spinner.stopAnimating()
         content.isHidden = true
         startNotice = ChatStartNoticeView.show(status, in: self, reusing: startNotice)
@@ -247,7 +284,8 @@ final class TranscriptUnreadableBannerView: UIView {
     }
 }
 
-/// A send failure or informational notice, above the bar, on a card of its own.
+/// A send failure or informational notice, above the bar, on a card of its own. Without either it can say why a recording wasn't
+/// turned into text.
 ///
 /// The conversation scrolls under the bar's glass, so a bare line of text here
 /// would sit on top of whatever message passed behind it. The card keeps it
@@ -258,6 +296,15 @@ final class TranscriptUnreadableBannerView: UIView {
 @MainActor
 final class ComposerBannerView: UIView {
     enum Tone { case problem, neutral }
+
+    /// What a computer says about a recording that it couldn't turn into text.
+    struct Reason {
+        let trouble: Trouble
+        /// How tall the card may be. A longer reason scrolls.
+        let tallest: CGFloat
+        let open: ((TroublePlace) -> Void)?
+    }
+
     /// From the screen's edges to the card.
     private static let horizontalMargin: CGFloat = 16
     /// From the card's edges to its text.
@@ -266,7 +313,10 @@ final class ComposerBannerView: UIView {
 
     private let card = UIView()
     private let errorLabel = UILabel()
+    private var reasonScroll: UIScrollView?
+    private var drawnReason: (trouble: Trouble, width: CGFloat, category: UIContentSizeCategory, height: CGFloat)?
     private(set) var requiredHeight: CGFloat = 0
+    var showsReason: Bool { reasonScroll?.isHidden == false }
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -309,7 +359,18 @@ final class ComposerBannerView: UIView {
 
     private var configured: (sendError: String?, width: CGFloat, tone: Tone, textSize: CGFloat)?
 
-    func configure(sendError: String?, width: CGFloat, tone: Tone = .problem) {
+    /// - Parameter reason: Only shows without a `sendError`: a message that wasn't sent comes first.
+    func configure(sendError: String?, width: CGFloat, tone: Tone = .problem, reason: Reason? = nil) {
+        if sendError?.isEmpty != false, let reason, width > 0 {
+            configured = nil
+            errorLabel.text = nil
+            show(reason, width: width)
+            return
+        }
+        if showsReason {
+            reasonScroll?.isHidden = true
+            configured = nil
+        }
         // The chat configures the card on every redraw. Invalidating its size
         // when nothing changed would lay the message bar out again each time.
         let textSize = UIFont.preferredFont(forTextStyle: .caption1).pointSize
@@ -322,6 +383,42 @@ final class ComposerBannerView: UIView {
         isHidden = height == 0
         requiredHeight = height
         invalidateIntrinsicContentSize()
+    }
+
+    private func show(_ reason: Reason, width: CGFloat) {
+        let scroll = reasonScroll ?? makeReasonScroll(), category = traitCollection.preferredContentSizeCategory
+        if drawnReason?.trouble != reason.trouble || drawnReason?.width != width || drawnReason?.category != category {
+            let textWidth = max(width - (Self.horizontalMargin + Self.horizontalPadding) * 2, 1)
+            let box = TroubleView.box(reason.trouble, look: .line(.caption1, .orange), width: textWidth, category: category, open: reason.open)
+            scroll.subviews.filter { $0 is TroubleView }.forEach { $0.removeFromSuperview() }
+            let words = box.make()
+            words.frame = CGRect(origin: .zero, size: box.size)
+            scroll.addSubview(words)
+            scroll.contentSize = box.size
+            scroll.contentOffset = .zero
+            drawnReason = (reason.trouble, width, category, box.size.height)
+        }
+        scroll.isHidden = false
+        isHidden = false
+        let height = min(ceil(drawnReason?.height ?? 0) + Self.verticalPadding * 2, reason.tallest)
+        guard height != requiredHeight else { return }
+        requiredHeight = height
+        invalidateIntrinsicContentSize()
+    }
+
+    private func makeReasonScroll() -> UIScrollView {
+        let scroll = UIScrollView()
+        scroll.contentInsetAdjustmentBehavior = .never
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        card.addSubview(scroll)
+        NSLayoutConstraint.activate([
+            scroll.topAnchor.constraint(equalTo: card.topAnchor, constant: Self.verticalPadding),
+            scroll.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -Self.verticalPadding),
+            scroll.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: Self.horizontalPadding),
+            scroll.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -Self.horizontalPadding),
+        ])
+        reasonScroll = scroll
+        return scroll
     }
 
     override var intrinsicContentSize: CGSize {

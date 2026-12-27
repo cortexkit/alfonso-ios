@@ -38,6 +38,9 @@ struct PairingReferenceTests {
                     window.makeKeyAndVisible()
                     try await Task.sleep(for: .milliseconds(190))
                     try await Self.waitForCameraReport(in: window)
+                    // On a busy machine VoiceOver can still find the previous page, or none, after the pause. A page with a
+                    // running animation never stands still, so this waits only a while.
+                    _ = await WatchTestSupport.stands(window, seconds: 2)
                     if surface == .addComputer {
                         // The list of the account's computers comes from a read of its own.
                         try #require(await WatchTestSupport.eventually {

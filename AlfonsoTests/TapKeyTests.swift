@@ -105,7 +105,7 @@ private actor Meeting {
 /// One phone: the production stores and registries over a keychain in memory,
 /// with software keys.
 @MainActor
-private final class TapPhone {
+final class TapPhone {
     let keychain = FakeKeychain()
     let approvalMaker: SoftwareApprovalKeyMaker
     let tapMaker: SoftwareTapKeyMaker

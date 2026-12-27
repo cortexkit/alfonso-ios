@@ -9,15 +9,15 @@ extension ConnectionPage {
             ? model.inventory.value.flatMap { rule.joinedGrant(in: $0) } : nil
         let cardOrigin: String? = if rule.cardRef == nil { nil }
         else if let grant {
-            "From your answer to a card · \(Date(timeIntervalSince1970: Double(grant.grantedAtMs) / 1000).formatted(.dateTime.day().month(.abbreviated)))"
-        } else { "From your answer to a card" }
+            "\(String(localized: .Connections.connFromCard)) · \(Date(timeIntervalSince1970: Double(grant.grantedAtMs) / 1000).formatted(.dateTime.day().month(.abbreviated)))"
+        } else { String(localized: .Connections.connFromCard) }
         let excludesEmail = rule.effect == .allow && rule.action == "*" && model.policies.value?.showEmailException == true
-        let ruleTitle = excludesEmail && rule.subject == .wholeAction ? "Every action except sending email" : rule.subjectTitle
+        let ruleTitle = excludesEmail && rule.subject == .wholeAction ? String(localized: .Connections.connEveryExcept) : rule.subjectTitle
         let subject = rule.subtitle(holder: model.holderName(rule.holder), excludingEmail: excludesEmail)
-        let unavailable = rule.available ? nil : "Unavailable"
-        let reason: String? = if case .disabled = availability, !model.isCheckingEditOperations,
+        let unavailable = rule.available ? nil : String(localized: .Connections.connUnavailable)
+        let reason: TroubleNote? = if case .disabled = availability, !model.isCheckingEditOperations,
                                  !model.operations.contains(.permissionsRevoke), let name = model.computerNames[presentation.key.computerID] {
-            ConnectionPageCopy.unavailable(name, rules: true)
+            TroubleNote(ConnectionPageCopy.unavailable(name, rules: true))
         } else { availability.reason }
         func ruleCard(_ rowLayout: ConnectionPageLayout) -> MenuBox {
             let tail = rowLayout.note(effect, width: rowLayout.stacked ? rowLayout.inside : rowLayout.inside / 3, color: color)
@@ -25,7 +25,8 @@ extension ConnectionPage {
                 rowLayout.leading(rowLayout.holderIcon(rule.holder, agent: agent), width: width) { textWidth in
                     .column([rowLayout.body(ruleTitle, width: textWidth, weight: .semibold),
                              rowLayout.note(subject, width: textWidth)] +
-                        [unavailable, cardOrigin, reason].compactMap { $0 }.map { rowLayout.note($0, width: textWidth) }, gap: 3)
+                        [unavailable, cardOrigin].compactMap { $0 }.map { rowLayout.note($0, width: textWidth) }
+                        + [reason].compactMap { $0 }.map { rowLayout.noted($0, width: textWidth) }, gap: 3)
                 }
             }
             return rowLayout.padded(content).card(.paper)

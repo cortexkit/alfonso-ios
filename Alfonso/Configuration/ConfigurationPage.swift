@@ -82,8 +82,10 @@ final class ConfigurationPage: UIViewController, GuardedPageDismissal {
         }
     }
 
-    /// The Alfonso's name for the page's sentences.
-    var displayName: String { model.agent?.name ?? model.previewName ?? "the Fonso" }
+    /// The Alfonso's name for the page's sentences, which have a form of their own when it isn't known.
+    var fonsoName: String? { model.agent?.name ?? model.previewName }
+    /// The sentences of the Flows pages only take a name, so a Fonso without one is called "the Fonso" there.
+    var displayName: String { fonsoName ?? String(localized: .Configuration.theFonso) }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -189,7 +191,7 @@ final class ConfigurationPage: UIViewController, GuardedPageDismissal {
         config.baseForegroundColor = PaperPalette.ink
         config.cornerStyle = .capsule
         let button = UIButton(configuration: config, primaryAction: UIAction { _ in back() })
-        button.accessibilityLabel = "Back"
+        button.accessibilityLabel = String(localized: .Configuration.makeupBack)
         button.widthAnchor.constraint(equalToConstant: 44).isActive = true
         button.heightAnchor.constraint(equalToConstant: 44).isActive = true
         let label = V.label(title, style: .headline, weight: .semibold)
@@ -231,7 +233,7 @@ final class ConfigurationPage: UIViewController, GuardedPageDismissal {
             return
         }
         guard let title = model.discardTitle else { finish(); return }
-        let sheet = PaperConfirmationController(.init(title: title, confirmTitle: "Discard", cancelTitle: "Keep editing")) { [weak self] in
+        let sheet = PaperConfirmationController(.init(title: title, confirmTitle: String(localized: .Configuration.makeupDiscardYes), cancelTitle: String(localized: .Configuration.makeupKeepEditing))) { [weak self] in
             self?.model.discard()
             finish()
         }
@@ -351,8 +353,8 @@ final class ConfigurationPage: UIViewController, GuardedPageDismissal {
         let (scroll, body) = page(tab)
         var parts: [UIView] = []
         if model.unreachable, let read = model.lastRead {
-            let time = read.formatted(.dateTime.hour().minute())
-            parts.append(V.card([V.paragraph("Showing what \(model.computer) said at \(time).")]))
+            let time = SentenceValues().time(read)
+            parts.append(V.card([V.paragraph(String(localized: .Configuration.makeupSaidAt(computer: model.computer, time: time)))]))
         }
         V.update(body, with: parts + content(for: tab))
         staleTabs.remove(tab)
@@ -392,16 +394,16 @@ final class ConfigurationPage: UIViewController, GuardedPageDismissal {
         guard n > 0 else { return rows }
         let endsElsewhere = model.draft.plugins.count { !$0.value && model.draft.pluginRows[$0.key]?.shared == true }
         if endsElsewhere > 0 { rows.append(V.paragraph(W.alsoTurnsOffElsewhere(endsElsewhere), color: PaperPalette.inkSoft)) }
-        let cancel = V.button("Cancel", primary: false, enabled: model.canLeave) { [weak self, weak presenter] in
+        let cancel = V.button(String(localized: .Configuration.cancel), primary: false, enabled: model.canLeave) { [weak self, weak presenter] in
             guard let presenter else { return }
             self?.confirmDiscard(from: presenter) {}
         }
-        let saveTitle = model.saving ? "Saving…" : model.draft.saveTitle()
+        let saveTitle = model.saving ? String(localized: .Configuration.makeupSaving) : model.draft.saveTitle()
         let symbol = model.draft.needsCheck ? DeviceOwnerCheck.current().symbol : nil
         let save = V.button(saveTitle, primary: true, enabled: model.canSave, symbol: symbol) { [weak model] in
             Task { await model?.save() }
         }
-        let text = V.label(W.count(n, "change", "changes"), style: .footnote, weight: .semibold)
+        let text = V.label(W.changes(n), style: .footnote, weight: .semibold)
         text.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
         let larger = presenter.traitCollection.preferredContentSizeCategory.isAccessibilityCategory
         let buttons = V.stack([cancel, save], axis: larger ? .vertical : .horizontal, gap: 8)

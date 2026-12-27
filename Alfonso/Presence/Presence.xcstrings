@@ -1,0 +1,342 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "act_decline": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Button that refuses the request.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decline"
+          }
+        }
+      }
+    },
+    "approvals_set_up": {
+      "comment": "Button that teaches a computer this phone's key, so that the person can approve requests from the phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up approvals"
+          }
+        }
+      }
+    },
+    "hire_unnamed_computer": {
+      "comment": "Stands where the name of a computer belongs when it has none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unnamed computer"
+          }
+        }
+      }
+    },
+    "verify_alert_over": {
+      "comment": "Short notice after a tap on an old notification about a request to approve something.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This request is no longer waiting."
+          }
+        }
+      }
+    },
+    "verify_alert_unchecked": {
+      "comment": "Short notice after a tap on a notification about a request to approve something: the app couldn't find out whether the request still waits.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check this confirmation."
+          }
+        }
+      }
+    },
+    "verify_all_devices": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Last line, when the person's other devices show the same request. “It” is the request.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declining ends the request on all devices. Closing it here leaves it open on the others."
+          }
+        }
+      }
+    },
+    "verify_already_over": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Shown after the answer couldn't be given or sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This request was already answered or withdrawn."
+          }
+        }
+      }
+    },
+    "verify_answered_elsewhere": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Shown after the answer couldn't be given or sent. The person, or somebody with another device of the same account, was faster.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answered on another device."
+          }
+        }
+      }
+    },
+    "verify_approving": {
+      "comment": "Text in the Approve button while the approval is being sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approving…"
+          }
+        }
+      }
+    },
+    "verify_asks": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. The request follows below. service: the program that asks, such as Automations. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(service)@ on %(computer)@ asks:"
+          }
+        }
+      }
+    },
+    "verify_bad_statement": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Shown after the answer couldn't be given or sent. The signature that proves who answered wasn't accepted. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ couldn't check this phone's answer."
+          }
+        }
+      }
+    },
+    "verify_cannot_show": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Shown in place of a request that this version of the app can't display. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can't show this request. Approve it on %(computer)@."
+          }
+        }
+      }
+    },
+    "verify_close": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Button that closes the sheet after an answer was sent whose arrival is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "verify_close_without": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Button that closes the sheet and leaves the request as it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close without answering"
+          }
+        }
+      }
+    },
+    "verify_code": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. A noun: the code by which the person can compare this request with the one on the computer. code: such as 4F2-A91; VoiceOver spells it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check code %(code)@"
+          }
+        }
+      }
+    },
+    "verify_expired": {
+      "comment": "Short notice at the edge of the screen. The request asked the person to approve or decline something. Its time ran out without an answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The request expired."
+          }
+        }
+      }
+    },
+    "verify_expired_first": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Shown after the answer couldn't be given or sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The request expired before your answer arrived."
+          }
+        }
+      }
+    },
+    "verify_expires": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. time: the minutes and seconds that are left, such as 1:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expires in %(time)@."
+          }
+        }
+      }
+    },
+    "verify_maybe_arrived": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. The connection broke while the answer was being sent. “It” is the answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your answer may have arrived. Closing won’t cancel it."
+          }
+        }
+      }
+    },
+    "verify_no_answer_sent": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Shown after the answer couldn't be given or sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No answer was sent."
+          }
+        }
+      }
+    },
+    "verify_no_longer_open": {
+      "comment": "Short notice at the edge of the screen. The request asked the person to approve or decline something. It was cancelled, or answered on another device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This request is no longer open."
+          }
+        }
+      }
+    },
+    "verify_not_verified": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Shown after the answer couldn't be given or sent. The request may be damaged or forged.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone couldn't verify the request. No answer was sent."
+          }
+        }
+      }
+    },
+    "verify_nothing_approved": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Shown after the answer couldn't be given or sent. The sentence “Verifying it’s you didn’t complete.” follows it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing was approved."
+          }
+        }
+      }
+    },
+    "verify_only_here": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Last line, when no other device shows the request.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only this phone can answer this request."
+          }
+        }
+      }
+    },
+    "verify_refused": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Shown after the answer couldn't be given or sent. Nothing more is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't send your answer."
+          }
+        }
+      }
+    },
+    "verify_scroll_to_approve": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. Above the Approve button, which stays off until the person has seen the whole request.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll to the end to approve."
+          }
+        }
+      }
+    },
+    "verify_setup_unconfirmed": {
+      "comment": "In the sheet where the person approves or declines something that a program on a computer wants to do. The computer doesn't know this phone's key for approvals yet; the button Set up approvals follows. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone couldn't confirm approval setup on %(computer)@."
+          }
+        }
+      }
+    },
+    "verify_withdrawn": {
+      "comment": "Short notice at the edge of the screen. The request asked the person to approve or decline something. The program that had asked cancelled it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The request was withdrawn."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

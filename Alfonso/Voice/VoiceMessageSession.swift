@@ -247,7 +247,7 @@ final class VoiceMessageSession {
     static func failure(from error: any Error) -> VoiceTranscriptionFailure {
         if let failure = error as? VoiceTranscriptionFailure { return failure }
         if let refusal = VoiceTranscriber.refusal(from: error) {
-            return VoiceTranscriptionFailure(code: refusal.code, hasApprovalCard: refusal.cardID != nil)
+            return VoiceTranscriptionFailure(code: refusal.code, hasApprovalCard: refusal.cardID != nil, told: refusal.told)
         }
         return VoiceTranscriptionFailure(code: "transport")
     }

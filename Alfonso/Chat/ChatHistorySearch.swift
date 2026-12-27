@@ -61,9 +61,9 @@ struct ChatSearchHit: Decodable, Identifiable, Equatable, Sendable {
         }
     }
 
-    func author(agentName: String) -> String { role == "user" ? "You" : agentName }
+    func author(agentName: String) -> String { role == "user" ? String(localized: .Chat.searchYou) : agentName }
     func when(now: Date = .now) -> String {
-        guard let atMs else { return "Time unknown" }
+        guard let atMs else { return String(localized: .Chat.searchNoTime) }
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .full
         return formatter.localizedString(for: Date(timeIntervalSince1970: Double(atMs) / 1000), relativeTo: now)

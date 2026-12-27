@@ -235,6 +235,7 @@ python3 scripts/check-nested-macros.py
 
 echo '==> string catalogs'
 python3 scripts/words.py check
+python3 -B scripts/test-translations.py
 
 echo '==> license list matches the pinned packages'
 scripts/licenses.sh pins

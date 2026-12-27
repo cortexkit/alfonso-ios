@@ -275,6 +275,31 @@ struct RootRouterTests: AsyncPredicateTestWaits {
         #expect(root.currentCover == .connectionSettings && root.coverage.connectionSettings)
     }
 
+    /// Without a computer there's no home, whose menu leads to Settings otherwise. The gear below the setup pages does it then, so
+    /// that the person can still delete the account or take the phone off it.
+    @Test func theGearOpensSettingsForAnAccountWithoutAComputer() async throws {
+        let app = RootRouterHarness(store: InMemoryPairingStateStore(paired: false))
+        defer { app.tearDown() }
+        try app.mount()
+        let root = try #require(app.root)
+        try #require(await eventually { root.hasAppearedForTesting && root.pairingModel != nil })
+        let gear = try #require(root.view.subviews.compactMap { $0 as? TransportStatusBar }.first?.settingsButton)
+
+        root.isOnAccount = { false }
+        gear.sendActions(for: .touchUpInside)
+        try #require(await eventually { root.coverage.connectionSettings })
+        let diagnostics = try #require(root.presentedViewController as? ConnectionSettingsContainer)
+        await withCheckedContinuation { done in diagnostics.dismiss(animated: false) { done.resume() } }
+
+        root.isOnAccount = { true }
+        gear.sendActions(for: .touchUpInside)
+        try #require(await eventually { root.presentedViewController is SettingsSheet && root.coverage.connectionSettings })
+        let sheet = try #require(root.presentedViewController as? SettingsSheet)
+        let settings = try #require(sheet.topViewController as? SettingsPage)
+        settings.close?()
+        try #require(await eventually { root.presentedViewController == nil && root.currentCover == nil && !root.coverage.connectionSettings })
+    }
+
     @Test func pairingRouteChangeDismissesTheHostedPairingScanner() async throws {
         let app = RootRouterHarness(store: InMemoryPairingStateStore(paired: false))
         defer { app.tearDown() }
@@ -1753,9 +1778,8 @@ struct HostedNavigationTests: AsyncPredicateTestWaits {
         }
 
         let pages: [(String, UIViewController.Type)] = [
-            ("Personalization", PersonalizationPage.self), ("Look & Feel", LookAndFeelPage.self),
-            ("App Permissions", AppPermissionsPage.self), ("Storage", StoragePage.self),
-            ("Vault recovery", VaultRecoveryPage.self),
+            // The other rows wait for the first computer, and this app has none.
+            ("Look & Feel", LookAndFeelPage.self), ("App Permissions", AppPermissionsPage.self), ("Storage", StoragePage.self),
         ]
         for (row, pageType) in pages {
             try tap(row, on: menu)
@@ -2194,7 +2218,7 @@ struct HostedNavigationSourceTests {
             "Alfonso/Asks/AskRecordScreen.swift",
             "Alfonso/Asks/AskDetailView.swift",
             "Alfonso/Elicitations/ElicitationScreen.swift",
-            "Alfonso/Elicitations/ElicitationCardView.swift",
+            "Alfonso/Approvals/ApprovalPageView.swift",
             "Alfonso/Computers/ComputerScreen.swift",
             "Alfonso/Permissions/PermissionsScreen.swift",
             "Alfonso/SessionDiagnostics/DetailsScreen.swift",

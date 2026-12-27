@@ -130,16 +130,17 @@ final class FolderApprovalsPage: MenuScrollPage {
 
         switch model.state {
         case .idle, .reading:
-            boxes.append(layout.message("Reading folders…"))
+            boxes.append(layout.message(String(localized: .FolderApprovals.projectReadingFolders)))
         case .unreadable:
-            boxes.append(layout.message(FolderApprovalModel.unreadableMessage, action: "Try again") { [weak self] in
+            boxes.append(layout.message(FolderApprovalModel.unreadableMessage, action: String(localized: .FolderApprovals.tryAgain)) { [weak self] in
                 self?.read()
             })
         case .loaded:
             if let empty = model.emptyMessage { boxes.append(layout.message(empty)) }
         }
 
-        for (heading, rows) in [("Workspaces", model.workspaceRows), ("Projects", model.projectRows)] where !rows.isEmpty {
+        for (heading, rows) in [(String(localized: .FolderApprovals.foldersWorkspaces), model.workspaceRows),
+                                (String(localized: .FolderApprovals.foldersProjects), model.projectRows)] where !rows.isEmpty {
             boxes.append(layout.heading(heading))
             boxes.append(layout.group(presentation.entries(rows), computer: label))
         }

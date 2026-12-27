@@ -13,7 +13,7 @@
         10.333333969116211
       ]
     ],
-    "label" : "Cellular Data",
+    "label" : "Connection",
     "readingOrder" : 0,
     "traits" : 4
   },
@@ -49,7 +49,7 @@
         14
       ]
     ],
-    "label" : "gearshape",
+    "label" : "Connection settings",
     "readingOrder" : 2,
     "traits" : 1
   },

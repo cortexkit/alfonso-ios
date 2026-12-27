@@ -14,7 +14,6 @@ struct SpendingMediaCardRenderTests {
         case recorded
         /// Made from the recorded card with `requirePresence: true` added.
         case syntheticPresence = "synthetic-presence"
-        case armed
         /// The recorded card with an unknown media field: decline only.
         case unreadable
         /// The recorded card with served warnings and its decline under
@@ -40,7 +39,6 @@ struct SpendingMediaCardRenderTests {
         Picture(name: "card-rule-ask", sample: .ruleAsk, variant: .recorded, size: .large),
         Picture(name: "card-ordinary-limit-only", sample: .limitOnly, variant: .recorded, size: .large),
         Picture(name: "card-project-limit", sample: .scopedLimit, variant: .recorded, size: .large),
-        Picture(name: "card-armed", sample: .defaultAsk, variant: .armed, size: .large),
         Picture(name: "card-unreadable-decline-only", sample: .defaultAsk, variant: .unreadable, size: .large),
         Picture(name: "card-unreadable-no-decline", sample: .defaultAsk, variant: .unanswerable, size: .large),
     ]
@@ -70,27 +68,21 @@ struct SpendingMediaCardRenderTests {
         window.traitOverrides.preferredContentSizeCategory = picture.size
         defer { window.isHidden = true; window.rootViewController = nil; previous?.makeKey() }
         let output = try TestRenders.folder("media-cards")
-        let words = card.spendingMedia.map {
-            SpendingMediaCardWords(card: $0, names: SpendingMediaCardTests.names(), directory: AgentCreatureDirectory())
-        }
         let unreadable = picture.variant == .unreadable || picture.variant == .unanswerable
-        #expect((words == nil) == unreadable)
 
         for style in [UIUserInterfaceStyle.light, .dark] {
             let name = "\(picture.name)-\(style == .light ? "light" : "dark")"
-            let view = ElicitationCardView(store: store, record: card, clock: { SpendingMediaCardTests.filedAt })
+            let phone = try ApprovalPageTests.Phone(try #require(card.served?.json), at: 10_000,
+                                                   fonsos: ["example-agent": "CMO"], projects: ["example-project": "spring-launch"])
+            let view = try #require(phone.view)
+            let words = phone.words?.media
+            let textOf = ApprovalText(now: phone.now).plain
+            #expect((words == nil) == (unreadable || card.spendingMedia == nil))
             let asker = AskAsker.resolve(card, in: AgentCreatureDirectory())
             window.frame = CGRect(x: 0, y: 0, width: 393, height: 852)
             window.overrideUserInterfaceStyle = style
             window.rootViewController = ApprovalCardTestHost(view, asker: asker)
             window.makeKeyAndVisible()
-            // Leaving a card disarms it, so each picture arms the card once it
-            // is shown; a press on a card already armed would send the answer.
-            if picture.variant == .armed, !store.isArmed(choiceID: "allow_once", cardKey: card.id) {
-                await store.tap(try #require(card.option(id: "allow_once")), on: card)
-                try #require(store.isArmed(choiceID: "allow_once", cardKey: card.id))
-            }
-            view.refreshContent()
             window.layoutIfNeeded()
             // A card taller than the screen is drawn whole on a taller window,
             // so every row and both choices can be checked and seen.
@@ -99,8 +91,6 @@ struct SpendingMediaCardRenderTests {
                 // The normal phone viewport must render successfully before expanding the window.
                 _ = try UIKitComparison.capture(window)
                 window.frame.size.height += view.contentSize.height - view.bounds.height
-                window.layoutIfNeeded()
-                view.refreshContent()
                 window.layoutIfNeeded()
             }
             #expect(view.contentSize.height <= view.bounds.height + 1, "\(name): card extends past its viewport")
@@ -120,10 +110,13 @@ struct SpendingMediaCardRenderTests {
                 capture = UIKitComparison.Capture(png: png, accessibility: UIKitComparison.accessibility(in: window))
             }
             let text = UIKitComparison.visibleTexts(in: window)
-            var expected = ["Spending Tracker asks", "Expires in 24 h"]
+            var expected = ["Spending Tracker asks"]
             if let words {
-                expected += [words.title, SpendingMediaCardWords.footnote, "If you don't answer: Deny"]
-                if let warning = words.priceWarning {
+                expected += [textOf(words.kind), textOf(words.model.value), textOf(words.cost.value), textOf(words.askedBy.value)]
+                if let project = words.project { expected.append(textOf(project.value)) }
+                if let onlyThis = words.onlyThisOne { expected.append(textOf(onlyThis)) }
+                if let caution = words.mayCostMore {
+                    let warning = textOf(caution)
                     expected.append(warning)
                     let notice = try #require(capture.accessibility.first { $0.label == warning }?.frame)
                     let approve = try #require(capture.accessibility.first { $0.label?.hasPrefix("Approve once") == true && $0.traits & UIAccessibilityTraits.button.rawValue != 0 }?.frame)
@@ -131,19 +124,17 @@ struct SpendingMediaCardRenderTests {
                 } else {
                     #expect(!text.contains { $0.contains("charge more") })
                 }
-                expected += words.facts.flatMap { [$0.label, $0.value] }
-                if let line = words.crossedLine { expected.append(line) }
+                if let line = words.crossedTitle { expected.append(textOf(line)) }
                 #expect(!text.contains(card.prompt), "\(name): the served prompt is shown")
                 // The amount to reserve is never drawn as a cap.
                 for phrase in ["at most", "up to", "estimate only"] {
                     #expect(!text.contains { $0.contains(phrase) }, "\(name): shows \(phrase)")
                 }
             } else if picture.variant == .unanswerable {
-                expected += [card.prompt, SpendingMediaCardWords.unanswerable]
-                #expect(!text.contains(ConfigPlanCard.unreadable), "\(name): offers a decline it doesn't have")
+                expected.append(card.prompt)
                 #expect(!text.contains { $0.uppercased() == "YOUR ANSWER" }, "\(name): draws an empty answer group")
             } else {
-                expected += [card.prompt, ConfigPlanCard.unreadable]
+                expected.append(card.prompt)
             }
             for line in expected { #expect(text.contains(line), "\(name): missing \(line)") }
             for id in ["reserved:astrocyte", "example-agent", "example-project", "example-workspace", "agent-videos"] {
@@ -151,23 +142,15 @@ struct SpendingMediaCardRenderTests {
             }
             let rows = capture.accessibility.map(\.label)
             for row in words?.crossed ?? [] {
-                #expect(rows.contains { $0?.contains(row.name) == true && $0?.contains(row.detail) == true },
-                        "\(name): missing crossed row \(row.name)")
+                #expect(rows.contains { $0?.contains(textOf(row.title)) == true && $0?.contains(textOf(row.amounts)) == true },
+                        "\(name): missing crossed row \(textOf(row.title))")
             }
 
-            let approve = switch picture.variant {
-            case .syntheticPresence: "Approve once, then verify it’s you"
-            case .armed: "Approve once, Tap again to allow"
-            case .recorded: picture.sample.recordedCheck ? "Approve once, then verify it’s you" : "Approve once"
-            case .unreadable, .unanswerable: ""
-            }
-            let labels: [String] = switch picture.variant {
-            case .unreadable: ["Don't allow"]
-            case .unanswerable: [String]()
-            default: [approve, "Deny"]
-            }
+            let page = try #require(phone.page), spoken = try #require(phone.words)
+            let labels = zip(page.options, spoken.options).map { option, words in words.title.map(textOf) ?? option.label.text }
+            #expect(labels.count == (picture.variant == .unanswerable ? 0 : (unreadable ? 1 : 2)))
             for label in labels {
-                let button = try #require(capture.accessibility.first { $0.label == label }, "\(name): missing \(label)")
+                let button = try #require(capture.accessibility.first { $0.label?.hasPrefix(label) == true }, "\(name): missing \(label)")
                 #expect(button.traits & UIAccessibilityTraits.button.rawValue != 0)
                 #expect(button.traits & UIAccessibilityTraits.notEnabled.rawValue == 0)
                 let frame = try #require(button.frame)

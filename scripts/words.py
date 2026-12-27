@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
+import plistlib
 import re
 import subprocess
 import sys
@@ -18,6 +19,12 @@ KEY = re.compile(r"[a-z][a-z0-9]*(?:_{1,2}[a-z0-9]+)*\Z")
 PLACE = re.compile(r"%\(([a-z][a-z0-9]*(?:_[a-z0-9]+)*)\)(@|lld)|%%")
 SIMPLE_EXPRESSION = re.compile(r"(?:\$\d+|[A-Za-z_]\w*)(?:\.[A-Za-z_]\w*)*\Z")
 LITERAL_START = re.compile(r'#+"|"')
+# The catalog of the lowest part of the app, whose files import no page.
+SHARED = "Shared"
+# The folders of the app and of its two extensions.
+TARGETS = ("Alfonso", "AlfonsoShare", "AlfonsoNotificationService")
+# The catalogs of the texts in an Info.plist, which iOS reads by itself.
+INFO_PLISTS = {"Alfonso": "Alfonso/Resources/InfoPlist.xcstrings", "AlfonsoShare": "AlfonsoShare/InfoPlist.xcstrings"}
 PRODUCTS = {"Alfonso", "CortexKit", "Fonso", "GitHub", "iPhone", "iPad"}
 
 
@@ -175,7 +182,7 @@ def literal_line(source, literal):
 
 
 def catalog_path(folder):
-    catalogs = sorted(folder.glob("*.xcstrings"))
+    catalogs = sorted(path for path in folder.glob("*.xcstrings") if path.stem != "InfoPlist")
     if len(catalogs) > 1:
         raise ValueError(f"{folder}: expected one catalog")
     return catalogs[0] if catalogs else folder / f"{folder.name}.xcstrings"
@@ -352,7 +359,7 @@ def apply(folder, proposals):
 
 
 def catalog_files():
-    return sorted(path for root in ("Alfonso", "AlfonsoShare", "AlfonsoNotificationService")
+    return sorted(path for root in TARGETS
                   for path in (ROOT / root).rglob("*.xcstrings") if path.stem != "InfoPlist")
 
 
@@ -486,24 +493,54 @@ def files_at(folder, ref):
 
 
 def repo_swift_files():
-    return [path for folder in ("Alfonso", "AlfonsoShare", "AlfonsoNotificationService")
-            for path in swift_files(ROOT / folder)]
+    return [path for folder in TARGETS for path in swift_files(ROOT / folder)]
+
+
+def area(path):
+    """The folder a file belongs to: one of Alfonso, Alfonso itself, or an extension."""
+    parts = path.relative_to(ROOT).parts
+    return "/".join(parts[:2] if parts[0] == TARGETS[0] and len(parts) > 2 else parts[:1])
+
+
+def areas_without_catalog(catalogs, sources, base):
+    """The Swift files that stand below no catalog, by their area, and which of them the base commit has."""
+    folders = [catalog.parent for catalog in catalogs]
+
+    def outside(paths):
+        return {path for path in paths if path.suffix == ".swift" and not any(path.is_relative_to(at) for at in folders)}
+
+    old = outside(ROOT / name for target in TARGETS for name in files_at(ROOT / target, base)) if base else set()
+    groups = defaultdict(set)
+    for path in outside(sources) | old:
+        groups[area(path)].add(path)
+    return dict(sorted(groups.items())), {path.relative_to(ROOT).as_posix() for path in old}
 
 
 def shape(value):
     return PLACE.sub(lambda match: "{}" if match[1] else "%", value)
 
 
-def check_copy(catalog, entries, sources, uses, kept, hand, base):
+def check_copy(place, paths, old_paths, sources, tables, known, kept, hand, base):
+    """Check what stands in the code of one area, and that what left it stands in a catalog.
+
+    tables: the entries and uses of each catalog that may hold the area's words; known: the entries that
+    a record of a hand rewrite may name; place: what an error calls these catalogs.
+    """
     errors = []
     values = defaultdict(list)
-    for key, (forms, _) in entries.items():
-        for value in forms:
-            values[shape(value)].append((key, value))
-    old_paths = {name for name in files_at(catalog.parent, base) if name.endswith(".swift")} if base else set()
-    paths = set(swift_files(catalog.parent)) | {ROOT / name for name in old_paths}
+    for entries_there, uses_there in tables:
+        for key, (forms, _) in entries_there.items():
+            for value in forms:
+                values[shape(value)].append((uses_there[key], value))
+    # A literal that stays in Swift may move with its code into a file of the area that is new since the base.
+    moved = Counter()
+    for (name, raw), row in kept.items():
+        if ROOT / name in paths and name not in old_paths:
+            moved[raw] += row.get("count", 1)
     for path in sorted(paths):
         rel = path.relative_to(ROOT).as_posix()
+        if (rel, None) in kept:
+            continue
         source = sources.get(path, "")
         remaining = list(candidates(source))
         kept_count = Counter()
@@ -526,21 +563,24 @@ def check_copy(catalog, entries, sources, uses, kept, hand, base):
             if existing[literal.raw]:
                 existing[literal.raw] -= 1
                 continue
+            if moved[literal.raw]:
+                moved[literal.raw] -= 1
+                continue
             options = values["{}".join(literal.parts)]
             if not literal.arguments and options:
                 continue
-            if literal.arguments and any(matches_call(literal, key, value, uses) for key, value in options):
+            if literal.arguments and any(matches_call(literal, calls, value) for calls, value in options):
                 continue
-            if identity in hand and matches_hand(literal, hand[identity], entries):
+            if identity in hand and any(matches_hand(literal, hand[identity], entries) for entries in known):
                 continue
             line = literal_line(original, literal)
-            errors.append(f"{rel}:{line} at {base}: removed English or its places missing from {catalog.name}: {literal.raw!r}")
+            errors.append(f"{rel}:{line} at {base}: removed English or its places missing from {place}: {literal.raw!r}")
     return errors
 
 
-def matches_call(literal, key, value, uses):
+def matches_call(literal, calls, value):
     order = [swift_name(match[1]) for match in PLACE.finditer(value) if match[1]]
-    for call in uses[key]:
+    for call in calls:
         # String(count) prints the same digits as the old interpolation, without the
         # separators that a catalog puts into a large integer.
         expected = [r"\b" + name + r"\s*:\s*(?:" + re.escape(arg) + r"|String\(" + re.escape(arg) + r"\))\s*(?=,|$)"
@@ -591,7 +631,9 @@ def rules(path):
     for kind in ("kept", "composed"):
         group = {}
         for row in data.get(kind, []):
-            identity = (row["file"], row["literal"])
+            # A generated file may be kept as a whole: the next import changes its literals.
+            whole = kind == "kept" and "literal" not in row and row["file"].endswith(".generated.swift")
+            identity = (row["file"], None if whole else row["literal"])
             if identity in group or not row["reason"].strip():
                 raise ValueError(f"{identity}: duplicate rule or missing reason")
             group[identity] = row
@@ -599,13 +641,46 @@ def rules(path):
     return parsed
 
 
-def check(catalogs, base, rules_path):
+def unchecked_folders(path):
+    """Areas without a catalog that the check leaves out for now, each with its reason."""
+    rows = (load(path) if path.exists() else {}).get("unchecked", [])
+    if not all(row["reason"].strip() for row in rows):
+        raise ValueError("unchecked: missing reason")
+    return {row["folder"]: row["reason"] for row in rows}
+
+
+def check_info_plists():
+    """iOS shows these texts itself. The Info.plist, which Apple reads, and the catalog hold the same English."""
     errors = []
+    for target, name in INFO_PLISTS.items():
+        catalog = ROOT / name
+        if not (ROOT / target / "Info.plist").exists():
+            continue
+        plist = plistlib.loads((ROOT / target / "Info.plist").read_bytes())
+        shown = {key: text for key, text in plist.items() if key.endswith("UsageDescription") or key == "CFBundleDisplayName"}
+        strings = load(catalog)["strings"] if catalog.exists() else {}
+        for key in sorted(shown.keys() | strings.keys()):
+            if key not in strings:
+                errors.append(f"{name}: {key} of {target}/Info.plist has no entry")
+            elif key not in shown:
+                errors.append(f"{name}: {target}/Info.plist has no {key}")
+            elif english_values(key, strings[key]) != [shown[key]]:
+                errors.append(f"{name}: {key} has other English than project.yml and {target}/Info.plist")
+            elif error := translator_comment_error(key, strings[key].get("comment")):
+                errors.append(f"{name}: {key}: {error}")
+    return errors
+
+
+def check(catalogs, base, rules_path, unchecked=None):
+    """unchecked: takes the areas that the check left out, with the number of their literals."""
+    errors = check_info_plists()
     if base is not None:
         subprocess.run(["git", "rev-parse", "--verify", f"{base}^{{commit}}"], cwd=ROOT,
                        check=True, stdout=subprocess.DEVNULL)
     kept, hand = rules(rules_path)
     sources = {path: path.read_text(encoding="utf-8") for path in repo_swift_files()}
+    checked = []
+    shared = ({}, {})
     for catalog in catalogs:
         entries = catalog_entries(catalog)
         generated = catalog.with_name(f"{catalog.stem}+Sisters.swift")
@@ -642,7 +717,27 @@ def check(catalogs, base, rules_path):
                     and uses[key.split("__", 1)[0]]):
                 continue
             errors.append(f"{catalog.relative_to(ROOT)}: unused key {key}")
-        errors += check_copy(catalog, entries, sources, uses, kept, hand, base)
+        checked.append((catalog, entries, uses))
+        if catalog.stem == SHARED:
+            shared = (entries, uses)
+    for catalog, entries, uses in checked:
+        old = {name for name in files_at(catalog.parent, base) if name.endswith(".swift")} if base else set()
+        paths = set(swift_files(catalog.parent)) | {ROOT / name for name in old}
+        # The lowest part of the app has one catalog for its files in every folder, so a sentence
+        # that left this folder's code may stand there.
+        tables = [(entries, uses)] + ([] if catalog.stem == SHARED else [shared])
+        errors += check_copy(catalog.name, paths, old, sources, tables, [{**shared[0], **entries}], kept, hand, base)
+    groups, old = areas_without_catalog(catalogs, sources, base)
+    left_out = unchecked_folders(rules_path)
+    tables = [(entries, uses) for _, entries, uses in checked]
+    for name, paths in groups.items():
+        if name in left_out:
+            if unchecked is not None:
+                unchecked[name] = sum(1 for path in paths for _ in candidates(sources.get(path, "")))
+            continue
+        found = check_copy("every catalog", paths, old, sources, tables, [entries for entries, _ in tables], kept, hand, base)
+        if found:
+            errors += [f"{name}: this folder has no catalog, and words stand in its code"] + found
     return errors
 
 
@@ -676,7 +771,10 @@ def main(argv=None):
             sisters(catalog_files())
         else:
             catalogs = catalog_files()
-            errors = check(catalogs, args.base, ROOT / "scripts/words-kept.json")
+            unchecked = {}
+            errors = check(catalogs, args.base, ROOT / "scripts/words-kept.json", unchecked)
+            for name, count in unchecked.items():
+                print(f"Words: {name} has no catalog and is not checked; {count} literals look like words")
             if errors:
                 print("\n".join(errors), file=sys.stderr)
                 return 1

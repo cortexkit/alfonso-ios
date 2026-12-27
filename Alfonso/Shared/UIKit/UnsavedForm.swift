@@ -29,7 +29,10 @@ final class UnsavedForm {
     func close() {
         guard !isBusy, let page, page.presentedViewController == nil else { return }
         guard isUnsaved() else { return page.dismiss(animated: true) }
-        PaperConfirmationController(.init(title: "Discard your changes?", confirmTitle: "Discard", cancelTitle: "Keep editing")) { [weak page] in
+        PaperConfirmationController(.init(
+            title: String(localized: .Shared.formDiscardAsk),
+            confirmTitle: String(localized: .Shared.makeupDiscardYes),
+            cancelTitle: String(localized: .Shared.makeupKeepEditing))) { [weak page] in
             page?.dismiss(animated: true)
         }.present(from: page)
     }

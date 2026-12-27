@@ -145,6 +145,8 @@ struct FlowBrowserLayout {
         if let run = flow.lastRun, style == .removed || (style != .preview && flow.persona?.off != true && run.outcome != "failed") {
             runLine = FlowPresentation.cardRun(run, now: now)
         }
+        let words = CauseText(now: now)
+        let reason = FlowPresentation.isOff(flow) ? flow.trouble(on: row.computerName)?.short : nil
         let stateLine = AgentNameLine.write(agentName: lookup.agentName) { names in
             let audience = FlowPresentation.audience(of: flow, agentName: names.name)
             let state = FlowPresentation.cardStatus(flow, audience: audience.title, agentName: names.name)
@@ -153,6 +155,8 @@ struct FlowBrowserLayout {
                 status.append(audience.reaches)
             }
             if update == nil, let runLine { status.append(runLine) }
+            // It ends with a full stop, so nothing follows it.
+            if let reason { status.append(words.string(reason)) }
             return status.joined(separator: " · ")
         }
         let tone: FlowPresentation.Tone = if flow.state == FlowState.removed { .removed }
@@ -194,6 +198,7 @@ struct FlowBrowserLayout {
             lines = [.line([avatar, .column(lines, gap: 4, width: textWidth)], gap: 10, centered: false)]
         }
         return card(lines, spoken: spoken, open: flow.opensDetails ? open : nil)
+            .speaking(spoken.joined(separator: ", "), reason: reason, text: words)
     }
 
     /// Labelled values. A value that is only a Fonso's name has the creature to its left; a name inside a longer

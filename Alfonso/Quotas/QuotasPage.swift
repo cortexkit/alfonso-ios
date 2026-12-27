@@ -9,6 +9,8 @@ final class QuotasPage: MenuScrollPage {
     private var follow: Task<Void, Never>?
     private var providerOffsets: [Data: CGFloat] = [:]
     var openBudgets: (() -> Void)?
+    /// Opens the place of a button beside a reason. Without it there are no such buttons.
+    var openPlace: ((TroublePlace) -> Void)?
     override var sides: CGFloat { 18 }
     override var topPadding: CGFloat { 8 }
     override var bottomPadding: CGFloat { 40 }
@@ -81,7 +83,8 @@ final class QuotasPage: MenuScrollPage {
                 providerOffsets[Data(provider.name.utf8)] = y
                 let lines = QuotasPresentation.computerLines(in: group,
                     computerIDs: provider.accounts.map(\.readingComputerID), names: names)
-                append(QuotaProviderCard.box(group, now: now, width: width, computerLines: lines) { [weak self] index in
+                append(QuotaProviderCard.box(group, now: now, width: width, computerLines: lines,
+                                             computers: provider.accounts.map { names[$0.readingComputerID] }) { [weak self] index in
                     self?.open(provider.accounts[index])
                 })
             }
@@ -159,15 +162,22 @@ final class QuotasPage: MenuScrollPage {
             return .init(entry: account.entry, computers: account.computerIDs.compactMap { names[$0] },
                          resetComputer: names[target.computerID], offersHold: target.offersHold,
                          hasReplyToCheck: target.hasReplyToCheck, resetInFlight: target.inFlight,
-                         openKind: target.openKind, allowedKinds: target.allowedKinds, openRequestID: target.openRequestID)
+                         openKind: target.openKind, allowedKinds: target.allowedKinds, openRequestID: target.openRequestID,
+                         readingComputer: names[account.readingComputerID])
         }
         let result: (QuotasModel.SavedResetReply) -> QuotaAccountSheet.ResetResult = { [model] reply in
-            .init(outcome: reply.outcome, computer: model.displayNames[reply.computerID], kind: reply.kind, requestID: reply.requestID)
+            .init(outcome: reply.outcome, computer: model.displayNames[reply.computerID], kind: reply.kind, requestID: reply.requestID,
+                  causes: reply.causes)
         }
         let sheet = QuotaAccountSheet(display: display, clock: clock,
             useSavedReset: { [model] in result(await model.useSavedReset(for: current())) },
             checkSavedReset: { [model] in await model.checkSavedReset(for: current()).map(result) },
             useClaudeSavedReset: { [model] kind in result(await model.useSavedReset(for: current(), kind: kind)) })
+        if openPlace != nil {
+            sheet.openPlace = { [weak self] place in
+                self?.dismiss(animated: true) { self?.openPlace?(place) }
+            }
+        }
         sheet.modalPresentationStyle = .pageSheet
         sheet.sheetPresentationController?.detents = [.medium(), .large()]
         sheet.sheetPresentationController?.prefersGrabberVisible = true

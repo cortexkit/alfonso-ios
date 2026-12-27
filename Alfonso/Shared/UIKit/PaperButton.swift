@@ -2,7 +2,8 @@ import UIKit
 
 /// An app action in the paper sheet's capsule style.
 final class PaperButton: UIControl {
-    enum Kind { case primary, quiet, danger }
+    /// `stop` is filled with red, for the one press that ends something for good.
+    enum Kind { case primary, quiet, danger, stop }
 
     struct Style {
         var kind: Kind = .quiet
@@ -11,7 +12,7 @@ final class PaperButton: UIControl {
         var vertical: CGFloat { compact ? 6 : 12 }
         var border: PaperBorder? {
             switch kind {
-            case .primary: nil
+            case .primary, .stop: nil
             case .quiet: PaperBorder(width: 1, color: PaperPalette.inkFaint.withAlphaComponent(0.6))
             case .danger: PaperBorder(width: 1, color: PaperPalette.brick.withAlphaComponent(0.45))
             }
@@ -21,16 +22,52 @@ final class PaperButton: UIControl {
             case .primary: PaperPalette.paper
             case .quiet: PaperPalette.ink
             case .danger: PaperPalette.brick
+            case .stop: PaperPalette.onAmber
+            }
+        }
+        var ground: UIColor {
+            switch kind {
+            case .primary: PaperPalette.ink
+            case .quiet, .danger: PaperPalette.card
+            case .stop: PaperPalette.brick
             }
         }
     }
 
-    let title: String
+    var title: String {
+        didSet {
+            guard title != oldValue else { return }
+            text.text = title
+            accessibilityLabel = title
+            invalidateIntrinsicContentSize()
+            setNeedsLayout()
+        }
+    }
     let symbol: String?
     let iconOnly: Bool
     let style: Style
     private let text: UILabel
     private let icon = UIImageView()
+    private var spinner: UIActivityIndicatorView?
+    /// What the button has started is under way: it shows a spinner, stays strong, and can't be pressed again.
+    var isWorking = false {
+        didSet {
+            guard isWorking != oldValue else { return }
+            spinner?.removeFromSuperview()
+            spinner = nil
+            if isWorking {
+                let spinner = UIActivityIndicatorView(style: .medium)
+                spinner.color = style.ink
+                spinner.isAccessibilityElement = false
+                spinner.startAnimating()
+                addSubview(spinner)
+                self.spinner = spinner
+            }
+            isUserInteractionEnabled = !isWorking
+            refreshState()
+            setNeedsLayout()
+        }
+    }
     private var fixedIconSide: CGFloat? { iconOnly ? 20 : nil }
 
     init(_ title: String, symbol: String? = nil, iconOnly: Bool = false, style: Style = .init(),
@@ -47,7 +84,7 @@ final class PaperButton: UIControl {
         icon.contentMode = .center
         if !iconOnly { addSubview(text) }
         if symbol != nil { addSubview(icon) }
-        backgroundColor = style.kind == .primary ? PaperPalette.ink : PaperPalette.card
+        backgroundColor = style.ground
         isAccessibilityElement = true
         accessibilityLabel = title
         accessibilityTraits = .button
@@ -120,6 +157,14 @@ final class PaperButton: UIControl {
         let drawingWidth = PaperText.drawingWidth(size.width, scale: traitCollection.displayScale)
         text.frame = CGRect(x: x + iconSize.width + gap - (drawingWidth - size.width) / 2,
             y: bounds.midY - size.height / 2, width: drawingWidth, height: size.height)
+        if let spinner {
+            // As tall as a line, so the button needs no more room than with its words alone.
+            let side = min(20, PaperText.lineHeight(font))
+            spinner.transform = CGAffineTransform(scaleX: side / 20, y: side / 20)
+            let room = side + 6
+            text.frame.origin.x += min(room / 2, max(0, bounds.width - style.horizontal - text.frame.maxX))
+            spinner.center = CGPoint(x: text.frame.minX - 6 - side / 2, y: bounds.midY)
+        }
     }
 
     private func refreshEdge() { style.border?.apply(to: layer, traits: traitCollection) }
@@ -129,11 +174,11 @@ final class PaperButton: UIControl {
 
     private func refreshState() {
         alpha = isEnabled ? (isHighlighted ? 0.65 : 1) : 0.35
-        if isEnabled { accessibilityTraits.remove(.notEnabled) } else { accessibilityTraits.insert(.notEnabled) }
+        if isEnabled, !isWorking { accessibilityTraits.remove(.notEnabled) } else { accessibilityTraits.insert(.notEnabled) }
     }
 
     override func accessibilityActivate() -> Bool {
-        guard isEnabled else { return false }
+        guard isEnabled, !isWorking else { return false }
         sendActions(for: .touchUpInside)
         return true
     }

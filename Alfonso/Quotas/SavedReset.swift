@@ -134,11 +134,12 @@ enum SavedResetOutcome: Equatable, Sendable {
     func message(locale: Locale, timeZone: TimeZone, computerName: String? = nil, provider: String = "codex") -> String {
         let company = provider == "claude" ? "Anthropic" : "OpenAI"
         let login = provider == "claude" ? "Claude" : "Codex"
+        let values = SentenceValues(locale: locale, timeZone: timeZone)
         return switch self {
         case .reset:
             String(localized: .Quotas.quotaResetDone)
         case let .replayedReset(redeemedAt):
-            String(localized: .Quotas.quotaResetEarlier(time: Self.day(redeemedAt, locale, timeZone)))
+            String(localized: .Quotas.quotaResetEarlier(time: values.day(redeemedAt, month: .abbreviated, year: .never)))
         case .noCredit:
             String(localized: .Quotas.quotaResetNoneLeft)
         case .nothingToReset:
@@ -146,10 +147,10 @@ enum SavedResetOutcome: Equatable, Sendable {
         case .unknownOutcome:
             String(localized: .Quotas.quotaResetNotUnderstood(computer: computerName))
         case let .recentlyReset(_, until?):
-            String(localized: .Quotas.quotaResetCooldown(time: Self.clock(until, locale, timeZone, paddedHour: true)))
+            String(localized: .Quotas.quotaResetCooldown(time: values.time(until)))
         case let .recentlyReset(at?, nil):
-            String(localized: .Quotas.quotaResetRecentlyAt(time: Self.clock(at, locale, timeZone),
-                again: Self.clock(at.addingTimeInterval(30 * 60), locale, timeZone)))
+            String(localized: .Quotas.quotaResetRecentlyAt(time: values.time(at),
+                again: values.time(at.addingTimeInterval(30 * 60))))
         case .recentlyReset(nil, nil), .refused(code: "recently_reset"):
             String(localized: .Quotas.quotaResetRecently)
         case let .providerRefused(_, result, reason) where provider == "claude":
@@ -201,21 +202,48 @@ enum SavedResetOutcome: Equatable, Sendable {
         let whole = text.replacingOccurrences(of: #"\.[0-9]+"#, with: "", options: .regularExpression)
         return ISO8601DateFormatter().date(from: whole)
     }
+}
 
-    private static func day(_ date: Date, _ locale: Locale, _ timeZone: TimeZone) -> String {
-        var style = Date.FormatStyle().day().month(.abbreviated)
-        style.locale = locale
-        style.timeZone = timeZone
-        return date.formatted(style)
+/// What a hold came to, with the reason that the computer gives for it. The outcome alone decides whether a reset counts as used, refused
+/// or unknown and whether the request stays open. The causes are only words about it.
+struct SavedResetAnswer: Sendable {
+    let outcome: SavedResetOutcome
+    /// Nil when the app's own sentence says it better, and when the answer wasn't accepted as one about this request: then nobody
+    /// knows what happened.
+    private(set) var causes: Trouble.Causes?
+
+    init(_ outcome: SavedResetOutcome) { self.outcome = outcome }
+
+    init(reply: Data, sentAt: Date?, expectedPersonId: String?) {
+        outcome = SavedResetOutcome(reply: reply, sentAt: sentAt, expectedPersonId: expectedPersonId)
+        if outcome.takesReason { causes = Trouble.Causes(object: reply) }
     }
 
-    private static func clock(_ date: Date, _ locale: Locale, _ timeZone: TimeZone, paddedHour: Bool = false) -> String {
-        var style = paddedHour
-            ? Date.FormatStyle().hour(.twoDigits(amPM: .abbreviated)).minute(.twoDigits)
-            : Date.FormatStyle(date: .omitted, time: .shortened)
-        style.locale = locale
-        style.timeZone = timeZone
-        return date.formatted(style)
+    init(failure error: any Error) {
+        outcome = SavedResetOutcome(failure: error)
+        guard outcome.takesReason, let detail = try? error.managementDetail?.jsonData() else { return }
+        let refusal = error.unwrappingUndispatched
+        let message: String?
+        if case let .moduleError(_, said, _, _) = refusal.managementFedFailure {
+            message = said
+        } else {
+            message = (refusal as? ManagementCallError)?.message
+        }
+        causes = Trouble.Causes(object: detail, message: message)
+    }
+}
+
+extension SavedResetOutcome {
+    /// Whether the computer's reason stands in the place of ``message(locale:timeZone:computerName:provider:)``.
+    fileprivate var takesReason: Bool {
+        switch self {
+        // The app's own sentence names the account's plan, and the reason only says that the provider refused.
+        case .providerRefused(_, "ineligible"?, "tier"?): false
+        // While the request is open, the next hold repeats the same request, which can't use a second reset. The app's own sentence
+        // promises that, and it's truer here than the general doubt of a reason, which says to look before trying again.
+        case .noCredit, .nothingToReset, .unknownOutcome, .refused, .recentlyReset, .providerRefused: settlesRequest
+        case .reset, .replayedReset, .notSent, .unconfirmed: false
+        }
     }
 }
 
@@ -337,8 +365,9 @@ enum SavedResetControl {
 
     static func rows(remaining: Int, provider: String = "codex", kind: String? = nil,
                      computerName: String? = nil, enabled: Bool, checking: Bool = false, working: Bool = false,
-                     blocked: Bool = false, showsFootnote: Bool = true, outcome: SavedResetOutcome?,
-                     width: CGFloat, action: @escaping () -> Void) -> [MenuBox] {
+                     blocked: Bool = false, showsFootnote: Bool = true, outcome: SavedResetOutcome?, trouble: Trouble? = nil,
+                     width: CGFloat, category: UIContentSizeCategory = .large, open: ((TroublePlace) -> Void)? = nil,
+                     action: @escaping () -> Void) -> [MenuBox] {
         var rows: [MenuBox] = []
         if enabled && (outcome?.allowsAnotherPress ?? true) {
             rows.append(button(width: width, provider: provider, kind: kind,
@@ -347,7 +376,9 @@ enum SavedResetControl {
                 rows.append(.text(footnote(remaining: remaining), MenuFurnitureLayout.meta, PaperPalette.inkSoft, width: width))
             }
         }
-        if let outcome {
+        if let trouble {
+            rows.append(TroubleView.box(trouble, look: .plain, width: width, category: category, open: open))
+        } else if let outcome {
             let success = outcome == .reset
             let color = success ? PaperPalette.moss : PaperPalette.ink
             let message = outcome.message(locale: .current, timeZone: .current, computerName: computerName, provider: provider)

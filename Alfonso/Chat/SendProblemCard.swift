@@ -275,7 +275,7 @@ final class SendProblemMarkButton: UIButton {
         self.configuration = configuration
         tintColor = problem.kind.markTint
         accessibilityLabel = problem.kind == .waitingForAgentMove ? problem.explanation : problem.title
-        accessibilityHint = "Shows what happened and what you can do."
+        accessibilityHint = String(localized: .Chat.problemHint)
         accessibilityIdentifier = Self.accessibilityID
     }
 
@@ -428,7 +428,7 @@ private final class ProblemTitleLabel: UILabel {
 }
 
 private final class ProblemDisclosure: UIControl {
-    private let label = PaperText.label("Details", color: .secondaryLabel)
+    private let label = PaperText.label(String(localized: .Chat.problemDetails), color: .secondaryLabel)
     private let icon = UIImageView()
 
     init() {
@@ -438,7 +438,7 @@ private final class ProblemDisclosure: UIControl {
         icon.contentMode = .center
         icon.tintColor = .label
         isAccessibilityElement = true
-        accessibilityLabel = "Details"
+        accessibilityLabel = String(localized: .Chat.problemDetails)
         accessibilityTraits = .button
     }
 

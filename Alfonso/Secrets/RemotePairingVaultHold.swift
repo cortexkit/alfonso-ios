@@ -6,7 +6,7 @@ struct RemotePairingVaultHold: Equatable, Sendable {
     init?(refusal: SecretRefusal, computer: PairedComputer?) {
         guard refusal.code == "fed_not_exposed", let computer, computer.confirmedOn != nil else { return nil }
         let name = computer.name
-        text = "Confirm this phone on \(name) first. Until then, its secrets can't be used from this phone. On \(name), open Computers and allow vault use for this phone, or run the command below."
+        text = String(localized: .Secrets.hereConfirm(computer: name, again: name))
     }
 
     static func command(fingerprint: String) -> String {
@@ -67,6 +67,6 @@ private final class SecretCommandCopyButton: SecretActionButton {
 
     private func show(copied: Bool) {
         setImage(UIImage(systemName: copied ? "checkmark" : "doc.on.doc", withConfiguration: configurationForIcon), for: .normal)
-        accessibilityLabel = copied ? "Copied" : "Copy command"
+        accessibilityLabel = copied ? String(localized: .Secrets.commandCopied) : String(localized: .Secrets.copyCommand)
     }
 }

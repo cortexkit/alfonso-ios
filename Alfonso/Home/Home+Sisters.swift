@@ -82,6 +82,11 @@ nonisolated extension LocalizedStringResource.Home {
         return journeyMovingTo(computer: computer)
     }
 
+    static func journeyNoteDiskFull(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return journeyNoteDiskFullTheOtherComputer }
+        return journeyNoteDiskFull(computer: computer)
+    }
+
     static func journeyServiceNotPrepared(service: String?, name: String) -> LocalizedStringResource {
         guard let service else { return journeyServiceNotPreparedAService(name: name) }
         return journeyServiceNotPrepared(service: service, name: name)
@@ -260,6 +265,46 @@ nonisolated extension LocalizedStringResource.Home {
     static func setupStoppedWhileImport(harness: String?) -> LocalizedStringResource {
         guard let harness else { return setupStoppedWhileImportTheNewHarness }
         return setupStoppedWhileImport(harness: harness)
+    }
+
+    static func workNoAnswer(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return workNoAnswerTheComputer }
+        return workNoAnswer(computer: computer)
+    }
+
+    static func workNotThere(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return workNotThereTheComputer }
+        return workNotThere(computer: computer)
+    }
+
+    static func workOnlyFonso(name: String?) -> LocalizedStringResource {
+        guard let name else { return workOnlyFonsoTheFonso }
+        return workOnlyFonso(name: name)
+    }
+
+    static func workOnlyLooks(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return workOnlyLooksTheComputer }
+        return workOnlyLooks(computer: computer)
+    }
+
+    static func workPausedBy(name: String?) -> LocalizedStringResource {
+        guard let name else { return workPausedByTheFonso }
+        return workPausedBy(name: name)
+    }
+
+    static func workRefused(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return workRefusedTheComputer }
+        return workRefused(computer: computer)
+    }
+
+    static func workStepOfPausedPlan(name: String?) -> LocalizedStringResource {
+        guard let name else { return workStepOfPausedPlanTheFonso }
+        return workStepOfPausedPlan(name: name)
+    }
+
+    static func workStopTold(name: String?) -> LocalizedStringResource {
+        guard let name else { return workStopToldTheFonso }
+        return workStopTold(name: name)
     }
 
     static func workWaitsForAnswer(name: String?) -> LocalizedStringResource {

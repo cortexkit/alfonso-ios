@@ -313,7 +313,8 @@ struct PeerThreadRoute: Hashable {
     let agentID: String
     let otherAgentID: String
     let agentName: String
-    let otherName: String
+    /// Nil if the computer didn't name the other Fonso; the page then says so in its own words.
+    let otherName: String?
     let messageID: String
 
     init(message: ReceivedPeerMessage, computerKey: String?, agentName: String) {
@@ -321,13 +322,13 @@ struct PeerThreadRoute: Hashable {
         agentID = message.recipient.id
         otherAgentID = message.sender.id
         self.agentName = message.recipient.displayName ?? agentName
-        otherName = message.sender.displayName ?? "Another Fonso"
+        otherName = message.sender.displayName
         messageID = message.id
     }
 
     init(
         computerKey: String?, agentID: String, otherAgentID: String,
-        agentName: String, otherName: String, messageID: String = ""
+        agentName: String, otherName: String?, messageID: String = ""
     ) {
         self.computerKey = computerKey
         self.agentID = agentID

@@ -41,7 +41,7 @@ struct ChatToolKindsTests {
         let tally = ChatToolKinds.tally(tool: call.name, input: input)
         #expect(tally.verb == "Read" && tally.noun?.plural == "files")
         #expect(tally.things == ["/Users/someone/Work/app/src/layout.rs"])
-        #expect(ChatToolKinds.doing(tool: call.name, row: row, tally: tally) == "Reading layout.rs")
+        #expect(ChatToolKinds.doing(tool: call.name, input: input) == "Reading layout.rs")
     }
 
     @Test func aCommandIsNamedByWhatItIsForOrElseByItsFirstLine() {
@@ -49,7 +49,7 @@ struct ChatToolKindsTests {
         let row = ChatToolKinds.rowText(tool: "bash", input: described)
         #expect(row.title == "Run the tests")
         #expect(!row.monospaced)
-        #expect(ChatToolKinds.doing(tool: "bash", row: row, tally: ChatToolKinds.tally(tool: "bash", input: described)) == "Run the tests")
+        #expect(ChatToolKinds.doing(tool: "bash", input: described) == "Run the tests")
         let bare = ChatToolKinds.input(for: ChatFoldFixtures.source("bash", #"{"command": "\ncargo test --locked\nls"}"#))
         let bareRow = ChatToolKinds.rowText(tool: "bash", input: bare)
         #expect(bareRow.title == "cargo test --locked")
@@ -73,7 +73,25 @@ struct ChatToolKindsTests {
         #expect(row.subtitle == "the first words")
         let sum = ChatToolKinds.tally(tool: tool, input: input)
         #expect(sum.verb == "Called a_new_tool")
-        #expect(ChatToolKinds.doing(tool: tool, row: row, tally: sum) == "Calling a_new_tool")
+        #expect(ChatToolKinds.doing(tool: tool, input: input) == "Calling a_new_tool")
+    }
+
+    /// The shared library names a kind by an English verb and noun. The words a chat
+    /// shows for it come from the catalog, and in English they are the same.
+    @Test func aCountedKindShowsWhatItsNamesInTheSharedLibrarySay() {
+        for kind in ChatToolKinds.Counted.allCases {
+            let tally = kind.tally
+            for count in 1...3 {
+                let joined = if let noun = tally.noun {
+                    "\(tally.verb) \(count) \(count == 1 ? noun.singular : noun.plural)"
+                } else { count > 1 && !tally.once ? "\(tally.verb) \(count) times" : tally.verb }
+                #expect(tally.phrase(count) == joined)
+            }
+        }
+        let unknown = ChatToolKinds.Tally(verb: "Painted", noun: .init(singular: "wall", plural: "walls"))
+        #expect(ChatToolKinds.Counted(unknown) == nil && unknown.phrase(1) == "Painted 1 wall" && unknown.phrase(2) == "Painted 2 walls")
+        #expect(ChatToolKinds.tally(tool: "a_new_tool", input: [:]).phrase(1) == "Called a_new_tool")
+        #expect(ChatToolKinds.tally(tool: "a_new_tool", input: [:]).phrase(2) == "Called a_new_tool 2 times")
     }
 
     @Test func aPatchReadsLikeAnEditOfItsFiles() throws {

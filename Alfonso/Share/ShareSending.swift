@@ -160,7 +160,7 @@ struct SharePending: Codable, Equatable, Sendable, Identifiable {
 }
 
 /// What a share became, shown as one line under its target on the Send to
-/// page.
+/// page (`line`).
 enum ShareSendResult: Hashable, Sendable {
     /// The computer answered the call.
     case sent
@@ -177,24 +177,6 @@ enum ShareSendResult: Hashable, Sendable {
     var isModuleRefusal: Bool {
         if case .moduleRefused = self { return true }
         return false
-    }
-
-    var line: String {
-        switch self {
-        case .sent: return "Sent"
-        case .willSend: return "Alfonso will send it"
-        case .mayHaveArrived: return "May have arrived; check in Alfonso"
-        case .refused: return "Couldn't send"
-        case .moduleRefused(let code):
-            let reason = switch code {
-            case "invalid_request", "invalid_params": "The computer couldn't use the details of this share."
-            case "message_too_long": "The message is too long."
-            case "not_found", "room_not_found", "session_not_found": "The destination is no longer available."
-            case "forbidden", "unauthorized", "unknown_member": "This phone isn't allowed to share with that destination."
-            default: "The computer didn't accept this share."
-            }
-            return "Couldn't be sent. \(reason)"
-        }
     }
 }
 

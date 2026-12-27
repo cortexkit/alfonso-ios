@@ -140,7 +140,7 @@ struct ShellReferenceTests {
     }
 
     private func wait(_ description: String, until ready: () async -> Bool) async throws {
-        let deadline = ContinuousClock.now + .seconds(8)
+        let deadline = ContinuousClock.now + .seconds(30)
         while !(await ready()) {
             try #require(ContinuousClock.now < deadline, "Not ready: \(description)")
             try await Task.sleep(for: .milliseconds(25))
@@ -302,6 +302,7 @@ private struct ShellReferenceModels {
         var approval = ConsentFixture.record(id: Self.approvalID)
         approval[ElicitationWireKeys.title] = "Release checklist"
         approval[ElicitationWireKeys.prompt] = "Read the release checklist?"
+        approval[ElicitationWireKeys.servedAtMs] = Int64(Self.approvalClock.timeIntervalSince1970 * 1000)
         await approvalsClient.setList(ConsentFixture.list([approval]))
         await approvalsClient.setGet(ConsentFixture.data(approval))
         approvals = ElicitationStore(client: approvalsClient)

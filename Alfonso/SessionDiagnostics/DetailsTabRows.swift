@@ -33,10 +33,10 @@ struct DetailsTabRows {
         }
         var rows: [(String, MenuBox)] = []
         if let purpose = content.purpose {
-            rows.append(("purpose", card([captioned("Purpose", words(purpose, within: inside))]).inset(bottom: 12)))
+            rows.append(("purpose", card([captioned(String(localized: .SessionDiagnostics.setupPurpose), words(purpose, within: inside))]).inset(bottom: 12)))
         }
         if let supervisor = content.supervisor {
-            let box = card([captioned("Reports to", member(supervisor))])
+            let box = card([captioned(String(localized: .SessionDiagnostics.teamReportsTo), member(supervisor))])
             let note = caption(DetailsTeam.changeSupervisorNote(computerName: computerName), within: width)
             rows.append(("supervisor", .column([box, note], gap: 6, width: width)))
         }
@@ -44,18 +44,18 @@ struct DetailsTabRows {
             var reports = content.reports.map(member)
             if let reportsAction { reports.append(lastRow(reportsAction)) }
             if !reports.isEmpty {
-                rows.append(("reports", section("Reports", card(reports, ruleStart: inset + creature + columnGap),
+                rows.append(("reports", section(String(localized: .SessionDiagnostics.setupReports), card(reports, ruleStart: inset + creature + columnGap),
                                                 top: rows.isEmpty ? 0 : 28)))
             }
             if let workspace = content.workspaceName {
-                let memory = row("Workspace memory", detail: "Magic Context keeps it for the \(workspace) workspace")
-                rows.append(("memory", card([captioned("Memory", memory)]).inset(top: rows.isEmpty ? 0 : 12)))
+                let memory = row(String(localized: .SessionDiagnostics.setupWorkspaceMemoryLabel), detail: String(localized: .SessionDiagnostics.setupWorkspaceMemoryText(workspace: workspace)))
+                rows.append(("memory", card([captioned(String(localized: .SessionDiagnostics.setupMemory), memory)]).inset(top: rows.isEmpty ? 0 : 12)))
             }
         }
         var project = content.project.map(member)
         if let projectAction { project.append(lastRow(projectAction)) }
         if !project.isEmpty {
-            rows.append(("project-team", section("Fonsos in this project",
+            rows.append(("project-team", section(String(localized: .SessionDiagnostics.setupInProject),
                                                 card(project, ruleStart: inset + creature + columnGap),
                                                 top: rows.isEmpty ? 0 : 28)))
         }
@@ -71,12 +71,12 @@ struct DetailsTabRows {
             rows.append(value(ComputerMoveWords.computer, computer.name))
             if computer.canMove { rows.append(row(ComputerMoveWords.open, color: PaperPalette.info, perform: computer.open)) }
         }
-        if let harness = content.harness { rows.append(value("Harness", harness)) }
-        if let model = content.model { rows.append(value("Model", model)) }
+        if let harness = content.harness { rows.append(value(String(localized: .SessionDiagnostics.runsOnHarness), harness)) }
+        if let model = content.model { rows.append(value(String(localized: .SessionDiagnostics.runsOnModel), model)) }
         if content.canStart { rows.append(row(HarnessMoveWords.open, color: PaperPalette.info, perform: open)) }
         if let nextPlan { rows.append(nextPlanRow(nextPlan, perform: openPlan)) }
         guard !rows.isEmpty else { return nil }
-        return section("Runs on", card(rows, ruleStart: inset), top: 0)
+        return section(String(localized: .SessionDiagnostics.hireRunsOn), card(rows, ruleStart: inset), top: 0)
     }
 
     /// The New plan row in the other rows' type: a small clock, the title,
@@ -110,7 +110,7 @@ struct DetailsTabRows {
     }
 
     func project(_ name: String?, open: @escaping () -> Void) -> MenuBox {
-        card([row("Project", detail: name, leading: .icon("folder", size: 16), perform: open)])
+        card([row(String(localized: .SessionDiagnostics.setupProject), detail: name, leading: .icon("folder", size: 16), perform: open)])
     }
 
     func quietCard(_ quiet: AgentQuiet, name: String, refusals: [AgentQuiet.Kind: String],
@@ -122,18 +122,18 @@ struct DetailsTabRows {
     }
 
     func configuration(_ persona: ConfigurationPersona?, summary: String?, open: @escaping () -> Void) -> MenuBox {
-        configurationCard(persona, rows: [row("Made of", detail: summary, perform: open)])
+        configurationCard(persona, rows: [row(String(localized: .SessionDiagnostics.hireMadeOf), detail: summary, perform: open)])
     }
 
     func configurationFailure(_ persona: ConfigurationPersona?, message: String, retry: @escaping () -> Void) -> MenuBox {
-        let rows = [row("Made of", refusal: message), row("Try again", color: PaperPalette.info, chevron: false, perform: retry)]
+        let rows = [row(String(localized: .SessionDiagnostics.hireMadeOf), refusal: message), row(String(localized: .SessionDiagnostics.tryAgain), color: PaperPalette.info, chevron: false, perform: retry)]
         return configurationCard(persona, rows: rows)
     }
 
     private func configurationCard(_ persona: ConfigurationPersona?, rows: [MenuBox]) -> MenuBox {
         var content: [MenuBox] = []
         if let persona {
-            let lines = [words("Persona", within: inside, weight: .semibold), caption(persona.title, within: inside)]
+            let lines = [words(String(localized: .SessionDiagnostics.hirePersona), within: inside, weight: .semibold), caption(persona.title, within: inside)]
                 + (persona.sourceLine.map { [caption($0, within: inside)] } ?? [])
             content.append(.column(lines, gap: 3, width: inside))
         }

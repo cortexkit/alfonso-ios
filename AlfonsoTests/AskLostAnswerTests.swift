@@ -752,10 +752,42 @@ actor LostCardClient: ManagementClient {
     typealias K = ElicitationWireKeys
     static let pendingCard = ConsentFixture.data(ConsentFixture.record())
     static let declinedCard = ConsentFixture.data(ConsentFixture.record(state: K.stateAnswered, answeredChoice: "deny"))
+    private typealias Phone = ApprovalPageTests.Phone
+    private typealias Rules = ApprovalPageTests.Rules
+
+    /// A phone whose own readings of the card get no reply, so only what a test hands over reaches the rules.
+    private func phone(_ card: Data) throws -> Phone {
+        let phone = try Phone(card)
+        phone.respondsToReadActions = false
+        return phone
+    }
+
+    private func adapter(_ client: LostCardClient, for phone: Phone) -> ApprovalCalls {
+        let now = phone.now
+        return ApprovalCalls(client: { _ in client }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
+    }
+
+    private func answer(_ option: String, on phone: Phone, client: LostCardClient) async throws -> Rules.Answered {
+        let before = phone.asked.count
+        try phone.press(option)
+        guard case let .answer(number, call, _, _, _)? = phone.asked.dropFirst(before).last else {
+            Issue.record("No answer was sent"); throw CocoaError(.coderInvalidValue)
+        }
+        let end = await adapter(client, for: phone).answer(call, mayLeave: { true })
+        phone.tell(.answered(number: number, end: end))
+        return end
+    }
+
+    private func checkNoResend(_ phone: Phone, client: LostCardClient) async {
+        #expect(await client.answerCount == 1)
+        #expect(phone.asked.filter { if case .answer = $0 { true } else { false } }.count == 1)
+    }
     private static var plainFlowInstall: Data {
         var card = ConsentFixture.record()
         card[K.kind] = K.kindFlowInstall
         card[K.target] = [K.targetKind: "flow", K.targetLabel: "Example flow"]
+        // An automation that gets no secrets. Without this member, the card would count as damaged.
+        card["flowInstall"] = [String: String]()
         return ConsentFixture.data(card)
     }
 
@@ -763,187 +795,164 @@ actor LostCardClient: ManagementClient {
     func aFlowInstallAnswerProvedNotSentRestoresButtonsWithoutReadback(throwsDirectly: Bool) async throws {
         let client = LostCardClient(card: Self.plainFlowInstall, tracksEffects: false, throwsUndispatchedDirectly: throwsDirectly)
         await client.scriptAnswer(.undispatched)
-        let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 1_700_000_000) })
-        let record = try #require(await store.loadRecord(id: "eli_1"))
-        let approve = try #require(record.option(id: "transfer:chrome"))
-        let readsBeforeAnswer = await client.readCount
-        await store.tap(approve, on: record)
-        await store.tap(approve, on: record)
-
-        #expect(await client.answerCount == 1)
-        #expect(await client.readCount == readsBeforeAnswer)
+        let phone = try phone(Self.plainFlowInstall)
+        phone.advance(1_000)
+        guard case .notSent = try await answer("transfer:chrome", on: phone, client: client) else { Issue.record("The adapter lost the dispatch verdict"); return }
+        await checkNoResend(phone, client: client)
+        #expect(await client.readCount == 0)
         #expect(await client.settledLookups.isEmpty)
-        #expect(store.failure == ElicitationFailure(cardKey: record.id, text: "The request wasn't answered. Try again."))
-        #expect(store.canAnswer(record))
+        guard case .notSent? = phone.page?.line, case .open? = phone.page?.state else {
+            Issue.record("An unsent answer should leave an open page that says nothing was sent"); return
+        }
     }
 
     @Test func reopeningAPendingCardAfterAnUnconfirmedAnswerShowsAppCopy() async throws {
         let client = LostCardClient(card: Self.plainFlowInstall, tracksEffects: false)
         await client.scriptAnswer(.lost)
-        let store = ElicitationStore(client: client)
-        let record = try #require(await store.loadRecord(id: "eli_1"))
+        let phone = try phone(Self.plainFlowInstall)
         await client.setCardFails(true)
-        await store.tap(try #require(record.option(id: "deny")), on: record)
-
-        #expect(store.localState(id: record.id) == .settling)
-        #expect(!store.canAnswer(record))
-        #expect(store.failure?.text == "This request is unavailable. Its answer could not be confirmed. Open it again to check.")
-
+        guard case .notKnown(card: nil) = try await answer("deny", on: phone, client: client),
+              case .unsure? = phone.page?.state else { Issue.record("An unreachable card should not settle"); return }
+        #expect(phone.page?.options.isEmpty == true)
+        let card = try #require(phone.page)
+        phone.tell(.close)
         await client.setCardFails(false)
-        guard case let .found(reopened) = await store.openRecord(id: record.id) else {
-            Issue.record("Expected the reopened card")
-            return
-        }
-        #expect(reopened.isPending)
-        #expect(store.canAnswer(reopened))
-        #expect(store.failure == ElicitationFailure(cardKey: record.id, text: "The request wasn't answered. Try again."))
-        #expect(await client.answerCount == 1)
+        let names = Rules.Names(computer: "Studio", vaults: [], computers: .init(thisComputer: .notKnown, thisVault: nil, ownNames: [], ownFonsos: []))
+        phone.tell(.open(.init(computer: "studio", id: card.id, card: nil, names: names, ownDevice: nil)))
+        guard case let .read(number, call)? = phone.asked.last else { Issue.record("Reopening did not ask for a fresh read"); return }
+        phone.tell(.read(number: number, end: await adapter(client, for: phone).read(call)))
+        guard case .open? = phone.page?.state else { Issue.record("The fresh reading did not open the pending card"); return }
+        await checkNoResend(phone, client: client)
     }
 
     @Test func anUnrecognizedRefusalShowsAppCopyInsteadOfTheComputerMessage() async throws {
         let client = LostCardClient(card: Self.pendingCard)
         await client.scriptAnswer(.failure(ManagementCallError(message: "The computer's refusal text", code: "unrecognized_refusal")))
-        let store = ElicitationStore(client: client)
-        let record = try #require(await store.loadRecord(id: "eli_1"))
-        await store.tap(try #require(record.option(id: "deny")), on: record)
-
-        #expect(store.failure == ElicitationFailure(cardKey: record.id, text: "The request wasn't answered. Try again."))
-        #expect(store.canAnswer(record))
-        #expect(await client.answerCount == 1)
+        let phone = try phone(Self.pendingCard)
+        guard case let .refused(code, message) = try await answer("deny", on: phone, client: client) else { Issue.record("The adapter did not pass the refusal"); return }
+        // The rules look for the name of a list in the computer's text. Nobody sees the text itself.
+        #expect(code == "unrecognized_refusal" && message == "The computer's refusal text")
+        let said = [phone.words?.state?.title, phone.words?.line].compactMap { $0 }.map { ApprovalText(now: phone.now).plain($0) }
+        #expect(!said.isEmpty)
+        #expect(!said.contains { $0.contains("The computer's refusal text") })
+        await checkNoResend(phone, client: client)
     }
 
-    /// Declines the card (one tap), loses the reply, and has the transport
-    /// answer the lookup with `outcome`.
+    /// Dispatches a decline once and feeds the adapter's result back to the open page.
     private func declineLosingTheReply(
         _ outcome: SecretFakeVault.Settled, card: Data? = pendingCard, tracksEffects: Bool = true
-    ) async throws -> (ElicitationStore, LostCardClient, ElicitationRecord) {
+    ) async throws -> (Phone, LostCardClient, Rules.Answered) {
         let client = LostCardClient(card: card, tracksEffects: tracksEffects)
         await client.scriptAnswer(.lost)
         await client.settle(LostAnswerClient.effect(1), outcome)
-        let store = ElicitationStore(client: client)
-        await store.refresh()
-        let record = try #require(store.pending.first)
-        await store.tap(try #require(record.option(id: "deny")), on: record)
-        #expect(await client.answerCount == 1)
-        return (store, client, record)
+        let phone = try phone(Self.pendingCard)
+        let end = try await answer("deny", on: phone, client: client)
+        await checkNoResend(phone, client: client)
+        return (phone, client, end)
     }
 
     @Test func aRecordedReplyReadsAsAnswered() async throws {
-        let (store, _, record) = try await declineLosingTheReply(.body(
+        let (phone, client, end) = try await declineLosingTheReply(.body(
             String(decoding: ConsentFixture.answered("deny"), as: UTF8.self)))
-        #expect(store.localState(id: record.id) == .answeredHere)
-        #expect(store.failure == nil)
+        guard case .answered = end, case let .settled(receipt)? = phone.page?.state else {
+            Issue.record("The effect's recorded reply did not settle the page"); return
+        }
+        #expect(receipt.by == .thisPhone)
+        #expect(await client.readCount == 0)
+        #expect(await client.settledLookups.count == 1)
     }
 
     @Test func aRecordedRefusalIsShownByItsCode() async throws {
-        let (store, _, record) = try await declineLosingTheReply(.moduleError("user_not_at_console"))
-        #expect(store.failure == ElicitationFailure(cardKey: record.id, text: "This request doesn’t accept an answer from this device."))
-        #expect(store.canAnswer(record))
+        let (_, client, end) = try await declineLosingTheReply(.moduleError("elicitation_invalid_choice"))
+        guard case .refused(code: "elicitation_invalid_choice", message: "") = end else {
+            Issue.record("Recorded refusal did not keep its code"); return
+        }
+        #expect(await client.readCount == 0)
     }
 
     @Test func notSentMayBeAnsweredAgain() async throws {
-        let (store, _, record) = try await declineLosingTheReply(.notSent)
-        #expect(store.failure?.cardKey == record.id)
-        #expect(store.localState(id: record.id) == .none)
-        #expect(store.canAnswer(record))
+        let (phone, client, end) = try await declineLosingTheReply(.notSent)
+        guard case .notSent = end, case .open? = phone.page?.state else {
+            Issue.record("A recorded veto should leave the page open"); return
+        }
+        #expect(await client.readCount == 0)
     }
 
-    @Test func aFinalVerdictWithTheCardAnsweredReadsAsAnswered() async throws {
-        let (store, _, record) = try await declineLosingTheReply(.indeterminate, card: Self.declinedCard)
-        #expect(store.localState(id: record.id) == .answeredHere)
+    @Test func aLookupWithoutAReplyCanReadTheRecordedChoice() async throws {
+        let (phone, client, end) = try await declineLosingTheReply(.indeterminate, card: Self.declinedCard)
+        guard case .notKnown(card: .some) = end, case let .settled(receipt)? = phone.page?.state,
+              case .declined = receipt.how else { Issue.record("The reread did not show the committed decline"); return }
+        #expect(await client.readCount == 1)
     }
 
-    @Test func aFinalVerdictWithTheCardPendingMayBeAnsweredAgain() async throws {
-        let (store, _, record) = try await declineLosingTheReply(.indeterminate)
-        #expect(store.failure?.cardKey == record.id)
-        #expect(store.localState(id: record.id) == .none)
-        #expect(store.canAnswer(record))
+    /// The answer can still be on its way, so a card that waits says nothing yet.
+    @Test func aLookupThatFindsNothingInTimeDoesNotReadTheCard() async throws {
+        let (phone, client, end) = try await declineLosingTheReply(.lookupFailed(.timedOut))
+        guard case .notKnown(card: nil) = end, case .unsure? = phone.page?.state else { Issue.record("The answer was taken for lost"); return }
+        #expect(await client.readCount == 0)
+        phone.receive(Self.declinedCard)
+        guard case .settled? = phone.page?.state else { Issue.record("The card that came later did not settle the page"); return }
     }
 
-    /// A lookup that can never answer differently is final too: with the card
-    /// still pending, the answer wasn't recorded and may be given again.
-    @Test(arguments: [FedSettledOutcomeError.unknownEffect, .resultNotRetained])
-    func aLookupThatCanNeverAnswerWithTheCardPendingMayBeAnsweredAgain(lookup: FedSettledOutcomeError) async throws {
-        let (store, _, record) = try await declineLosingTheReply(.lookupFailed(lookup))
-        #expect(store.failure?.cardKey == record.id)
-        #expect(store.localState(id: record.id) == .none)
-        #expect(store.canAnswer(record))
-    }
-
-    @Test func aFailedLookupWithTheCardAnsweredReadsAsAnswered() async throws {
-        let (store, _, record) = try await declineLosingTheReply(.lookupFailed(.timedOut), card: Self.declinedCard)
-        #expect(store.localState(id: record.id) == .answeredHere)
-    }
-
-    /// The transport can't say yet and the card reads pending: the card keeps
-    /// saying its answer is on its way, can't be answered again, and shows
-    /// no failure.
-    @Test func aFailedLookupWithTheCardPendingStaysSettling() async throws {
-        let (store, client, record) = try await declineLosingTheReply(.lookupFailed(.timedOut))
-        #expect(store.localState(id: record.id) == .settling)
-        #expect(store.failure == nil)
-        #expect(store.canAnswer(record) == false)
-        await store.tap(try #require(record.option(id: "deny")), on: record)
-        #expect(await client.answerCount == 1, "a lost answer was sent a second time")
+    @Test(arguments: [SecretFakeVault.Settled.indeterminate, .lookupFailed(.unknownEffect), .lookupFailed(.resultNotRetained)])
+    func anUnresolvedEffectLeavesItsVerdictToTheRules(_ outcome: SecretFakeVault.Settled) async throws {
+        let (_, client, end) = try await declineLosingTheReply(outcome)
+        guard case let .notKnown(card?) = end else { Issue.record("The adapter did not return the pending reading"); return }
+        let record = try ElicitationRecord(wire: JSONSerialization.jsonObject(with: card.card))
+        #expect(record.isPending)
+        #expect(await client.readCount == 1)
+        #expect(await client.settledLookups.count == 1)
     }
 
     @Test func aFailedLookupAndAnUnreadableCardStaySettling() async throws {
         let client = LostCardClient(card: Self.pendingCard)
         await client.scriptAnswer(.lost)
         await client.settle(LostAnswerClient.effect(1), .lookupFailed(.timedOut))
-        let store = ElicitationStore(client: client)
-        await store.refresh()
-        let record = try #require(store.pending.first)
         await client.setCardFails(true)
-        await store.tap(try #require(record.option(id: "deny")), on: record)
-        #expect(store.localState(id: record.id) == .settling)
-        #expect(store.canAnswer(record) == false)
+        let phone = try phone(Self.pendingCard)
+        guard case .notKnown(card: nil) = try await answer("deny", on: phone, client: client),
+              case .unsure? = phone.page?.state else { Issue.record("An unreachable card should not settle"); return }
+        #expect(phone.page?.options.isEmpty == true)
+        try phone.tap("deny")
+        await checkNoResend(phone, client: client)
     }
 
     @Test func noEffectIDReadsTheCardAsBefore() async throws {
-        let (store, client, record) = try await declineLosingTheReply(.indeterminate, tracksEffects: false)
-        #expect(store.failure?.cardKey == record.id)
+        let (_, client, end) = try await declineLosingTheReply(.indeterminate, tracksEffects: false)
+        guard case .notKnown(card: .some) = end else { Issue.record("The adapter skipped the card reread"); return }
         #expect(await client.settledLookups.isEmpty)
-        #expect(store.canAnswer(record))
+        #expect(await client.readCount == 1)
     }
 
     @Test func anUnreachableReadWithoutAnEffectKeepsTheWarningAndGateUntilReadback() async throws {
         let client = LostCardClient(card: Self.pendingCard, tracksEffects: false)
         await client.scriptAnswer(.lost)
-        let store = ElicitationStore(client: client)
-        let record = try #require(await store.loadRecord(id: "eli_1"))
-        let decline = try #require(record.option(id: "deny"))
+        let phone = try phone(Self.pendingCard)
         await client.setCardFails(true)
-        await store.tap(decline, on: record)
-
-        #expect(store.failure?.text == "This request is unavailable. Its answer could not be confirmed. Open it again to check.")
-        #expect(store.localState(id: record.id) == .settling)
-        #expect(!store.canAnswer(record))
-        await store.tap(decline, on: record)
-        #expect(await client.answerCount == 1)
-
+        guard case .notKnown(card: nil) = try await answer("deny", on: phone, client: client),
+              case .unsure? = phone.page?.state else { Issue.record("An unreachable card should not settle"); return }
+        #expect(phone.page?.options.isEmpty == true)
+        try phone.tap("deny")
+        await checkNoResend(phone, client: client)
         await client.setCardFails(false)
-        await client.setCard(Self.declinedCard)
-        await store.resolveAwaitedAnswer(id: record.id)
-        #expect(store.localState(id: record.id) == .answeredHere)
-        #expect(store.failure == nil)
-        #expect(await client.answerCount == 1)
+        phone.receive(Self.declinedCard)
+        guard case .settled? = phone.page?.state else { Issue.record("The new reading did not settle the decline"); return }
+        await checkNoResend(phone, client: client)
     }
 
-    /// Opening the card again asks the transport again, and its recorded
-    /// reply settles the answer without sending it again.
+    /// Opening the card again reads it without sending another answer.
     @Test func openingTheCardAgainResolvesAnUnsettledAnswer() async throws {
-        let (store, client, record) = try await declineLosingTheReply(.lookupFailed(.timedOut))
-        #expect(store.localState(id: record.id) == .settling)
-
-        await client.settle(LostAnswerClient.effect(1), .body(
-            String(decoding: ConsentFixture.answered("deny"), as: UTF8.self)))
+        let (phone, client, _) = try await declineLosingTheReply(.lookupFailed(.timedOut))
+        let card = try #require(phone.page)
+        phone.tell(.close)
         await client.setCard(Self.declinedCard)
-        _ = await store.openRecord(id: record.id)
-
-        #expect(store.localState(id: record.id) == .answeredHere)
-        #expect(await client.settledLookups == [LostAnswerClient.effect(1), LostAnswerClient.effect(1)])
-        #expect(await client.answerCount == 1)
+        let names = Rules.Names(computer: "Studio", vaults: [], computers: .init(thisComputer: .notKnown, thisVault: nil, ownNames: [], ownFonsos: []))
+        phone.tell(.open(.init(computer: "studio", id: card.id, card: nil, names: names, ownDevice: nil)))
+        guard case let .read(number, call)? = phone.asked.last else { Issue.record("Reopening did not read the card"); return }
+        phone.tell(.read(number: number, end: await adapter(client, for: phone).read(call)))
+        guard case .settled? = phone.page?.state else { Issue.record("The authoritative reading did not settle the card"); return }
+        #expect(await client.settledLookups.count == 1)
+        await checkNoResend(phone, client: client)
     }
 
     /// A lost answer without an effect id stays awaited when the card read
@@ -956,24 +965,17 @@ actor LostCardClient: ManagementClient {
             card["round"] = round
             return ConsentFixture.data(card)
         }
-        let client = LostCardClient(card: card(round: 2), tracksEffects: false)
+        let client = LostCardClient(card: card(round: 1), tracksEffects: false)
         await client.scriptAnswer(.lost)
-        // Before the fixture card's expiry.
-        let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 1_700_000_100) })
-        let record = try #require(await store.loadRecord(id: "eli_1"))
-        #expect(record.round == 2)
-        let decline = try #require(record.option(id: "deny"))
-        await client.setCard(card(round: 1))
-        await store.tap(decline, on: record)
-
-        #expect(store.localState(id: record.id) == .settling)
-        #expect(!store.canAnswer(record))
-        await store.tap(decline, on: record)
-        #expect(await client.answerCount == 1)
-
-        await client.setCard(card(round: 2, state: K.stateAnswered, answered: "deny"))
-        await store.resolveAwaitedAnswer(id: record.id)
-        #expect(store.localState(id: record.id) == .answeredHere)
-        #expect(await client.answerCount == 1)
+        let phone = try phone(card(round: 2))
+        guard case .notKnown(card: .some) = try await answer("deny", on: phone, client: client) else {
+            Issue.record("The old round didn't reach the rules"); return
+        }
+        guard case .unsure? = phone.page?.state else { Issue.record("The old round settled the answer"); return }
+        try phone.tap("deny")
+        await checkNoResend(phone, client: client)
+        phone.receive(card(round: 2, state: K.stateAnswered, answered: "deny"))
+        guard case .settled? = phone.page?.state else { Issue.record("The current round did not settle"); return }
+        await checkNoResend(phone, client: client)
     }
 }

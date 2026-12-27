@@ -1,10 +1,9 @@
 import Foundation
 
-enum RecoveryPasskeyPhoneCard {
-    static let kind = "vault_recovery_passkey"
-    static let title = "Make a recovery passkey file"
+extension RecoveryPasskeyPhoneCard {
+    static let title = String(localized: .Elicitations.recoveryTitle)
     static let symbol = "key.horizontal.fill"
-    static func sender(_ computer: String) -> String { "Vault on \(computer)" }
+    static func sender(_ computer: String?) -> String { String(localized: .Elicitations.vaultOn(computer: computer)) }
 
     static func computer(_ statement: RecoveryPasskeyPhoneStatement?, members: SecretVaultMembers, names: [String]) -> String? {
         guard let statement, let index = members.computer(named: statement.computer),
@@ -14,7 +13,8 @@ enum RecoveryPasskeyPhoneCard {
 
     static func expiry(_ millis: Int64, now: Date) -> String {
         let minutes = (Double(millis) / 1_000 - now.timeIntervalSince1970) / 60
-        return minutes > 0 ? "Expires in \(Int(minutes.rounded(.up))) min" : "Expired"
+        return String(localized: minutes > 0
+            ? .Elicitations.recoveryExpiresIn(minutes: String(Int(minutes.rounded(.up)))) : .Elicitations.approvalExpired)
     }
 
     static func recoveryKey(_ value: String) -> String {

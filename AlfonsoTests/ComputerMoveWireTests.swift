@@ -126,6 +126,20 @@ struct ComputerMoveWireTests {
         #expect(try note("sealed", ["code": "slow", "module_id": "colliculus"]) == "Waiting for Voice and Media")
     }
 
+    /// The computer that takes the Fonso over has no room for it. The other one says so in every reply about the move until there is.
+    @Test func aFullDiskOnTheOtherComputerIsNamed() throws {
+        let cases = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: MoveSamples.folder.appendingPathComponent("receiver-hold.json"))) as? [[String: Any]])
+        var notes: [String?] = []
+        for sample in cases {
+            guard let reply = sample["reply_bytes"] as? String, let request = sample["request_bytes"] as? String,
+                  request.contains(#""method":"agent.move_status""#),
+                  let body = try JSONSerialization.jsonObject(with: Data(reply.utf8)) as? [String: Any], let result = body["result"] else { continue }
+            let record = try ComputerMoveWire.record(JSONSerialization.data(withJSONObject: result))
+            notes.append(steps(card(record)).first { $0.mark == .waiting }?.note)
+        }
+        #expect(notes == ["Computer B doesn’t have enough free disk space. The move goes on once there is room."])
+    }
+
     @Test func aHoldThatNeedsARepairSaysSoOverTheSteps() throws {
         func alert(_ name: String) throws -> String? {
             guard case let .moving(_, alert, steps, action, _) = card(try MoveSamples.record(name, in: "outcomes")) else { return nil }

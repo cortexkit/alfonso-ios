@@ -14,12 +14,6 @@ import SubcFed
 /// refusal is a `{error: {code, class}}` result body. An unknown code stays a
 /// string and is never retried (`SecretRefusal`).
 extension ManagementClient {
-    /// The sentence for a reply this build couldn't read, named by its fault and
-    /// never by the reply's content.
-    static func replySentence(_ error: any Error) -> String {
-        (error as? SecretReplyFault)?.sentence ?? "The computer's reply couldn't be read."
-    }
-
     /// `secret.phone_keys_register {deposit_pub, approval_pub}`. Answers
     /// `stored` or `already_stored`; `phone_key_conflict` means the vault holds
     /// different keys for this pairing and the phone must be re-paired.
@@ -266,10 +260,6 @@ enum SecretSettledApproval: Equatable, Sendable {
 }
 
 extension SecretCallFailure {
-    /// The sentence for a call that got no answer. Fixed, because a transport
-    /// error's own wording can carry text from the network or the computer.
-    static let noAnswerSentence = "The computer didn't answer."
-
     /// Sorts a failed `call` into a refusal (a known or unknown code) or a
     /// transport failure, by the error's type and code — never its wording.
     static func reading(_ error: any Error) -> SecretCallFailure {
@@ -277,7 +267,7 @@ extension SecretCallFailure {
             // `invalid_params` and `permissions_operator_required` arrive as
             // transport frames without a class; a result-body refusal carries
             // its class in the body, which `SecretRefusal(reply:)` read.
-            return .refused(SecretRefusal(code: code))
+            return .refused(SecretRefusal(code: code, causes: Trouble.Causes(refusal: error)))
         }
         return .transport(noAnswerSentence)
     }

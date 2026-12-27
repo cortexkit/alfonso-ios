@@ -8,10 +8,10 @@ struct AvatarStageCast: Equatable, Sendable {
 
         var title: String {
             switch self {
-            case .stage: "Stage"
-            case .wild: "Wild"
-            case .plaza: "Plaza"
-            case .mixed: "Mixed"
+            case .stage: String(localized: .Avatar.stageChoiceStage)
+            case .wild: String(localized: .Avatar.stageChoiceWild)
+            case .plaza: String(localized: .Avatar.stageChoicePlaza)
+            case .mixed: String(localized: .Avatar.stageChoiceMixed)
             }
         }
 

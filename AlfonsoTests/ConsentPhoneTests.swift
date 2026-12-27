@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import SubcFed
+import SignedKit
 import Testing
 import SwiftUI
 import UIKit
@@ -36,6 +37,11 @@ private actor PhoneConsentClient: ManagementClient {
 
     func enqueue(_ operation: FedOperation, _ reply: Reply) {
         replies[operation.rawValue, default: []].append(reply)
+    }
+
+    func replyToOpening(_ card: ElicitationRecord) throws {
+        let body = try #require(card.served?.json)
+        replies[FedOperation.consentGet.rawValue, default: []].insert(envelope(try JSONSerialization.jsonObject(with: body)), at: 0)
     }
     func deny(_ operation: FedOperation) { ungranted.insert(operation.rawValue) }
     func isOperationAvailable(_ method: String) async -> Bool { !ungranted.contains(method) }
@@ -195,7 +201,7 @@ struct ConsentCardTextVectorTests {
     /// The flow install and package pending lists decode through the real
     /// client with their code and trial run, and each card's facts arrive as
     /// the plain sentences the card shows.
-    @Test func flowAndPackageCardsCarryCodeAndAWordedDryRun() async throws {
+    @MainActor @Test func flowAndPackageCardsCarryCodeAndAWordedDryRun() async throws {
         let client = PhoneConsentClient()
         await client.enqueue(.consentListPending, .bytes(try ConsentCardTextCorpus.bytes("flow-install-list-pending")))
         let flow = try #require(try await client.pendingConsents(ifRevision: nil).page?.records.first)
@@ -207,7 +213,9 @@ struct ConsentCardTextVectorTests {
         #expect(flowRun.would.count == 2)
         #expect(flowRun.problems.isEmpty)
         #expect(flow.facts.map(\.label) == ["Runs", "Can wake", "Token limit"])
-        #expect(ElicitationCardPresentation.sourceTitle(try #require(flow.sourceCode)) == "Source (JavaScript)")
+        let phone = try ApprovalPageTests.Phone(flow)
+        let source = try #require(phone.words?.details.source)
+        #expect(ApprovalText(now: phone.now).plain(source) == "Source (JavaScript)")
 
         await client.enqueue(.consentListPending, .bytes(try ConsentCardTextCorpus.bytes("package-list-pending")))
         let package = try #require(try await client.pendingConsents(ifRevision: nil).page?.records.first)
@@ -306,6 +314,7 @@ struct FlowDecisionPhoneVectorTests {
             window.overrideUserInterfaceStyle = style
             window.rootViewController = page
             window.makeKeyAndVisible()
+            try #require(await WatchTestSupport.eventually { cardLabels(in: page.view).contains { $0.text == record.prompt } })
             window.layoutIfNeeded()
             if let output {
                 let name = style == .light ? "reenable-light.png" : "reenable-dark.png"
@@ -327,25 +336,23 @@ struct FlowDecisionPhoneVectorTests {
         return ((view as? UILabel).map { [$0] } ?? []) + view.subviews.flatMap { cardLabels(in: $0) }
     }
 
-    private func shortDecisionCard() async throws -> ElicitationCardView {
+    private func shortDecisionCard() async throws -> (ApprovalPageTests.Phone, ElicitationRecord) {
         let client = PhoneConsentClient()
         await client.enqueue(.consentGet, .bytes(try ConsentPhoneCorpus.bytes("flow-decision-get-pending")))
         let record = try #require(try await client.elicitation(id: "el_2"))
-        let card = ElicitationCardView(store: ElicitationStore(clients: [client]), record: record)
-        card.refreshContent()
-        return card
+        return (try ApprovalPageTests.Phone(record), record)
     }
 
-    private func resize(_ card: ElicitationCardView, to width: CGFloat) {
-        let height = card.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height
-        card.frame = CGRect(x: 0, y: 0, width: width, height: height)
+    private func resize(_ card: ApprovalPageView, to width: CGFloat) {
+        card.frame = CGRect(x: 0, y: 0, width: width, height: 874)
         card.setNeedsLayout()
         card.layoutIfNeeded()
-        #expect(card.contentSize.height == height)
+        #expect(card.contentSize.height > 0)
     }
 
     @Test func aShortDecisionQuestionStaysInHeadlineStyle() async throws {
-        let card = try await shortDecisionCard()
+        let (phone, _) = try await shortDecisionCard()
+        let card = try #require(phone.view)
         resize(card, to: 402)
         let labels = cardLabels(in: card)
         let question = try #require(labels.first { $0.text == "Send this summary to the inbox?" })
@@ -355,7 +362,8 @@ struct FlowDecisionPhoneVectorTests {
     }
 
     @Test func twoWrappedLinesAtTheLargestTextSizeStillCountAsAHeadline() async throws {
-        let card = try await shortDecisionCard()
+        let (phone, record) = try await shortDecisionCard()
+        let card = try #require(phone.view)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let previous = scene.keyWindow
         let window = UIWindow(windowScene: scene)
@@ -366,10 +374,10 @@ struct FlowDecisionPhoneVectorTests {
         defer { window.isHidden = true; window.rootViewController = nil; previous?.makeKey() }
         window.layoutIfNeeded()
         try #require(card.traitCollection.preferredContentSizeCategory == .accessibilityExtraExtraExtraLarge)
-        let title = try #require(card.record.title)
+        let title = try #require(record.title)
         resize(card, to: 640)
         let wideLabels = cardLabels(in: card)
-        let question = try #require(wideLabels.first { $0.text == card.record.prompt })
+        let question = try #require(wideLabels.first { $0.text == record.prompt })
         #expect(question.font.pointSize > AskPageFonts.question.pointSize)
         #expect(abs(question.bounds.height - 2 * question.font.lineHeight) <= 1)
         #expect(!wideLabels.contains { $0.text == title })
@@ -378,7 +386,7 @@ struct FlowDecisionPhoneVectorTests {
         resize(card, to: 320)
         let narrowLabels = cardLabels(in: card)
         let headline = try #require(narrowLabels.first { $0.text == title })
-        let paragraph = try #require(narrowLabels.first { $0.text == card.record.prompt })
+        let paragraph = try #require(narrowLabels.first { $0.text == record.prompt })
         #expect(headline.font.fontName == question.font.fontName)
         #expect(headline.font.pointSize == question.font.pointSize)
         #expect(paragraph.font.pointSize < headline.font.pointSize)
@@ -389,8 +397,8 @@ struct FlowDecisionPhoneVectorTests {
         wire["prompt"] = "Send it?\u{2028}Send it now?"
         let record = try ElicitationRecord(wire: wire)
         #expect(record.hasStructuredSections)
-        let card = ElicitationCardView(store: ElicitationStore(clients: [PhoneConsentClient()]), record: record)
-        card.refreshContent()
+        let phone = try ApprovalPageTests.Phone(record)
+        let card = try #require(phone.view)
         resize(card, to: 402)
         let labels = cardLabels(in: card)
         let title = try #require(record.title)
@@ -399,7 +407,7 @@ struct FlowDecisionPhoneVectorTests {
 
         wire.removeValue(forKey: "title")
         let untitled = try ElicitationRecord(wire: wire)
-        card.update(untitled)
+        phone.receive(try ConsentFixture.data(wire))
         resize(card, to: 402)
         #expect(cardLabels(in: card).first { $0.text == untitled.prompt }?.font.pointSize == AskPageFonts.question.pointSize)
     }
@@ -427,7 +435,8 @@ struct FlowDecisionPhoneVectorTests {
             #expect(record.subject.headAgentID == nil)
             #expect(record.requesterName == "Automations")
             #expect(AskAsker.title(for: record, in: AgentCreatureDirectory()) == "Automations asks")
-            #expect(ElicitationCardPresentation.moduleLine(record) == nil)
+            let phone = try ApprovalPageTests.Phone(record)
+            #expect(ApprovalText(now: phone.now).plain(try #require(phone.words?.head.title)) == "Automations asks")
         }
     }
 
@@ -445,7 +454,8 @@ struct FlowDecisionPhoneVectorTests {
         #expect(read.requesterName == nil)
         #expect(read.subject.headAgentID == nil)
         #expect(AskAsker.title(for: read, in: AgentCreatureDirectory()) == nil)
-        #expect(ElicitationCardPresentation.moduleLine(read) == nil)
+        let phone = try ApprovalPageTests.Phone(read)
+        #expect(ApprovalText(now: phone.now).plain(try #require(phone.words?.head.title)) == "Approval needed")
     }
 
     /// The card says which run, which call is in doubt and why its outcome is
@@ -454,9 +464,10 @@ struct FlowDecisionPhoneVectorTests {
         let record = try #require(try await pending().first { $0.elicitationID == "el_1" })
         #expect(record.options.map(\.label)
             == ["Send the call again", "Continue as applied", "Cancel the run", "Leave it unresolved"])
-        #expect(record.options.map { ElicitationCardPresentation.optionStyle($0.effect) }
-            == [.neutral, .neutral, .neutral, .decline],
-            "an action is never drawn as a grant")
+        let phone = try ApprovalPageTests.Phone(record)
+        let options = try #require(phone.page?.options)
+        #expect(options.map(\.id) == record.options.map(\.id))
+        #expect(options.allSatisfy { $0.signs == nil }, "a choice of action is not a signed permission")
         // No answer leaves it unresolved, so the card carries no sentence of
         // its own and the line names its default, as on any other card.
         #expect(ElicitationCardPresentation.defaultLine(record) == "If you don't answer: Leave it unresolved")
@@ -466,16 +477,25 @@ struct FlowDecisionPhoneVectorTests {
         #expect(facts(record)["Why unknown"] == "The connection closed before a reply came.")
     }
 
-    /// `Re-enable the flow` waits for a second tap, and its hint says "choose
-    /// this" rather than "allow", since it grants no permission. `Keep
-    /// disabled`, the decline and default, is sent on the first tap.
-    @Test func aReenableDecisionArmsTheActionAndSendsTheDeclineAtOnce() async throws {
+    /// Either ordinary choice is sent on its first tap.
+    @Test func aReenableDecisionSendsEitherChoiceAtOnce() async throws {
         let record = try #require(try await pending().first { $0.elicitationID == "el_2" })
         let reenable = try #require(record.options.first { $0.id == "reenable" })
         let keep = try #require(record.options.first { $0.id == "keep" })
         #expect(reenable.effect == .other("choose"))
-        #expect(reenable.effect.requiresConfirmation)
-        #expect(ElicitationCardPresentation.armedHint(reenable) == "Tap again to choose this")
+        for option in [reenable, keep] {
+            let phone = try ApprovalPageTests.Phone(record)
+            #expect(phone.page?.options.first { $0.id == option.id }?.takesTwoTaps == false)
+            phone.advance(1_000)
+            try phone.tap(option.id)
+            let answers: [ApprovalPageTests.Rules.Call] = phone.asked.compactMap {
+                if case let .answer(_, call, _, _, _) = $0 { return call }
+                return nil
+            }
+            try #require(answers.count == 1)
+            let sent = try #require(JSONSerialization.jsonObject(with: Data(answers[0].params.utf8)) as? [String: Any])
+            #expect(sent["choiceId"] as? String == option.id)
+        }
         #expect(keep.effect == .decline)
         #expect(!keep.effect.requiresConfirmation)
         #expect(ElicitationCardPresentation.defaultLine(record) == "If you don't answer: Keep disabled")
@@ -787,55 +807,6 @@ struct CingulateRoutingTests {
 }
 
 @MainActor
-struct CingulateLostAnswerTests {
-    @Test func lostAnswerNeverApprovesWithoutAuthoritativeGet() async throws {
-        let failures: [PhoneConsentClient.Reply] = [.refusal("elicitation_store_error"), .refusal("cancelled"),
-                                                   .disconnected, .timedOut]
-        let cases = failures.flatMap { failure in
-            ["pending", "answered", "not_found", "unreachable"].map { (failure, $0) }
-        }
-        for (failure, recovery) in cases {
-            let client = PhoneConsentClient()
-            let store = ElicitationStore(client: client)
-            await client.enqueue(.consentListPending, consentPage(["new"], revision: "r1"))
-            #expect(await store.refresh())
-            let record = try #require(store.record(id: "new"))
-            await client.enqueue(.consentAnswer, failure)
-            switch recovery {
-            case "not_found": await client.enqueue(.consentGet, .refusal("elicitation_not_found"))
-            case "unreachable": await client.enqueue(.consentGet, .disconnected)
-            default:
-                await client.enqueue(.consentGet, envelope(ConsentFixture.record(id: "new", state: recovery,
-                    answeredChoice: recovery == "answered" ? "transfer:chrome" : nil)))
-            }
-            await store.tap(try #require(record.option(id: "deny")), on: record)
-            #expect(await client.calls.map(\.method) == [
-                FedOperation.consentListPending.rawValue,
-                FedOperation.consentAnswer.rawValue,
-                FedOperation.consentGet.rawValue,
-            ])
-            #expect(await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }.count == 1,
-                    "recovery must not automatically retry an answer")
-            let known = try #require(store.record(id: "new"))
-            if recovery == "answered" {
-                #expect(known.answeredChoiceID == "transfer:chrome", "show the committed choice, not the attempted decline")
-                #expect(store.localState(id: ElicitationRecord.key("new", computer: 0)) == .alreadySettled)
-            } else {
-                #expect(known.answeredChoiceID == nil)
-                #expect(store.localState(id: ElicitationRecord.key("new", computer: 0)) != .answeredHere)
-                if recovery == "pending" {
-                    #expect(store.canAnswer(known))
-                    #expect(store.pending.map(\.elicitationID) == ["new"])
-                } else {
-                    #expect(store.failure?.text.contains("unavailable") == true)
-                    #expect(store.failure?.text.contains("could not be confirmed") == true)
-                }
-            }
-        }
-    }
-}
-
-@MainActor
 struct CingulateCardTests {
     @Test func anOrdinaryDeclineStillSettlesTheCard() async throws {
         let client = PhoneConsentClient()
@@ -848,7 +819,11 @@ struct CingulateCardTests {
             "result": try JSONSerialization.jsonObject(with: ConsentFixture.answered(decline.id)),
         ])))
 
-        await store.tap(decline, on: record)
+        try await client.replyToOpening(record)
+        let approval = OpenApprovalForTest(record, in: store)
+        defer { approval.close() }
+        approval.tap(decline.id, on: try await approval.ready())
+        try #require(await WatchTestSupport.eventually { store.pending.isEmpty })
 
         let answers = await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }
         try #require(answers.count == 1)
@@ -856,23 +831,24 @@ struct CingulateCardTests {
         #expect(Set(params.keys) == ["choiceId", "elicitationId", "clientFeatures"])
         #expect(params["choiceId"] as? String == decline.id)
         #expect(params["elicitationId"] as? String == record.elicitationID)
-        #expect(params["clientFeatures"] as? [String] == CingulateClientFeatures.declared)
-        #expect(store.localState(id: record.id) == .answeredHere)
+        #expect((params["clientFeatures"] as? [String])?.contains(ElicitationWireKeys.featureServedTime) == true)
+        guard case let .settled(receipt)? = store.desk.showing.page?.state else { Issue.record("No settled page"); return }
+        #expect(receipt.by == .thisPhone)
     }
 
     @Test func aNotFoundAnswerShowsTheCardAsGone() async throws {
         let client = PhoneConsentClient()
-        let store = ElicitationStore(client: client)
+        let store = ElicitationStore(client: client, now: { Date(timeIntervalSince1970: 10) })
         await client.enqueue(.consentListPending, .bytes(try ConsentPhoneCorpus.bytes("package-list-pending")))
         #expect(await store.refresh())
         let record = try #require(store.pending.first)
         await client.enqueue(.consentAnswer, .bytes(try ConsentPhoneCorpus.bytes("answer-not-found")))
-        await store.tap(try #require(record.option(id: "deny")), on: record)
-        #expect(store.localState(id: record.id) == .gone)
-        #expect(store.pending.isEmpty)
-        #expect(!store.canAnswer(record))
-        #expect(ElicitationCardPresentation.outcomeLine(record, local: store.localState(id: record.id))
-                == "This request is unavailable.")
+        try await client.replyToOpening(record)
+        let approval = OpenApprovalForTest(record, in: store)
+        defer { approval.close() }
+        approval.tap("deny", on: try await approval.ready())
+        try #require(await WatchTestSupport.eventually { if case .gone? = store.desk.showing.page?.state { true } else { false } })
+        #expect(store.desk.showing.page?.options.isEmpty == true)
     }
 
     @Test func completedEmptyApprovalReadLeavesNothingWaiting() async throws {
@@ -905,41 +881,20 @@ struct CingulateCardTests {
 
     @Test func conflictShowsTheCommittedChoiceNotTheAttempt() async throws {
         let client = PhoneConsentClient()
-        let store = ElicitationStore(client: client)
+        let store = ElicitationStore(client: client, now: { Date(timeIntervalSince1970: 10) })
         await client.enqueue(.consentListPending, .bytes(try ConsentPhoneCorpus.bytes("package-list-pending")))
         #expect(await store.refresh())
         let record = try #require(store.pending.first)
         await client.enqueue(.consentAnswer, .bytes(try ConsentPhoneCorpus.bytes("answer-different-choice")))
-        await store.tap(try #require(record.option(id: "deny")), on: record)
-        let committed = try #require(store.record(id: record.id))
-        #expect(committed.answeredChoiceID == "allow")
-        #expect(store.localState(id: record.id) == .alreadySettled)
-        #expect(ElicitationCardPresentation.outcomeLine(committed, local: .alreadySettled) == "Already answered: Approve")
-    }
-
-    // These checks avoid SwiftUI's accessibility tree, which stays empty on CI's
-    // headless simulators because no accessibility client is attached there.
-    // The rules are read from the same values the views draw, and a source scan
-    // checks that each view still draws them.
-
-    @Test func consoleCardCannotSendAndRendersNoActionButtons() async throws {
-        let client = PhoneConsentClient()
-        let store = ElicitationStore(client: client)
-        var wire = ConsentFixture.record()
-        wire["atConsole"] = "console-machine"
-        let record = try ElicitationRecord(wire: wire)
-        // The card's options section is drawn only when the store allows an answer.
-        #expect(!store.canAnswer(record))
-        #expect(ElicitationCardPresentation.consoleNotice(record) == "This request doesn’t accept an answer from this device.")
-        await store.tap(try #require(record.option(id: "deny")), on: record)
-        #expect(await client.calls.isEmpty)
-        // The same card without a console requirement is answerable and silent.
-        let ordinary = try ElicitationRecord(wire: ConsentFixture.record())
-        #expect(store.canAnswer(ordinary))
-        #expect(ElicitationCardPresentation.consoleNotice(ordinary) == nil)
-        let card = try Self.source("Alfonso/Elicitations/ElicitationCardView.swift")
-        #expect(card.contains("ElicitationCardPresentation.consoleNotice(record)"))
-        #expect(card.contains("store.canAnswer(record)"))
+        try await client.replyToOpening(record)
+        let approval = OpenApprovalForTest(record, in: store)
+        defer { approval.close() }
+        approval.tap("deny", on: try await approval.ready())
+        try #require(await WatchTestSupport.eventually { if case .settled? = store.desk.showing.page?.state { true } else { false } })
+        guard case let .settled(receipt)? = store.desk.showing.page?.state,
+              case let .allowed(option) = receipt.how else { Issue.record("The committed approval wasn't shown"); return }
+        #expect(option?.text == "Approve")
+        #expect(receipt.by != .thisPhone)
     }
 
     /// Three failed approval reads in a row set the refresh notice, even with
@@ -978,7 +933,7 @@ struct CingulateCardTests {
     }
 
     @Test func refusalCodesSurviveBothErrorSeams() throws {
-        for code in ["elicitation_invalid_choice", "user_not_at_console", "elicitation_operator_required",
+        for code in ["elicitation_invalid_choice", "elicitation_operator_required",
                      "consent_unavailable", "elicitation_store_error", "cancelled", "elicitation_not_found"] {
             let body = ConsentFixture.data(["error": ["code": code, "message": "unrelated prose"]])
             do {
@@ -1265,14 +1220,15 @@ struct DangerOptionGroupTests {
         let client = PhoneConsentClient()
         await client.enqueue(.consentListPending, try DangerOptionCorpus.reply("list-pending-declared"))
         let record = try #require(try await client.pendingConsents().page?.records.first)
-        let groups = ElicitationCardPresentation.optionGroups(record)
+        let phone = try ApprovalPageTests.Phone(record)
+        let options = try #require(phone.page?.options)
+        let regular = options.filter { !$0.isDangerous }, danger = options.filter(\.isDangerous)
 
-        #expect(groups.regular.map(\.id) == ["app_30m", "app_always", "deny"])
-        #expect(groups.danger.map(\.label)
+        #expect(regular.map(\.id) == ["app_30m", "app_always", "deny"])
+        #expect(danger.map(\.label.text)
             == ["Use the whole computer for 30 minutes", "Always allow the whole computer"])
-        #expect(groups.danger.allSatisfy { $0.detail == "Includes taking over your mouse and keyboard." })
-        #expect(groups.danger.allSatisfy { $0.effect == .grant })
-        #expect(groups.regular.allSatisfy { !$0.isDanger })
+        #expect(danger.allSatisfy { $0.detail?.text == "Includes taking over your mouse and keyboard." })
+        #expect(danger.allSatisfy { $0.allows })
         #expect(ElicitationCardPresentation.defaultLine(record) == "If you don't answer: Don't allow")
         #expect(record.defaultOption?.isDanger == false, "a danger option was the default")
     }
@@ -1285,19 +1241,23 @@ struct DangerOptionGroupTests {
         let listed = try #require(try await client.pendingConsents().page?.records.first)
         let read = try #require(try await client.elicitation(id: "el_1"))
         for record in [listed, read] {
-            #expect(ElicitationCardPresentation.optionGroups(record).regular.map(\.id) == ["app_30m", "app_always", "deny"])
-            #expect(ElicitationCardPresentation.optionGroups(record).danger.isEmpty)
+            let phone = try ApprovalPageTests.Phone(record)
+            let options = try #require(phone.page?.options)
+            #expect(options.map(\.id) == ["app_30m", "app_always", "deny"])
+            #expect(!options.contains { $0.isDangerous })
         }
     }
 
-    @Test func closingDangerZoneDisarmsItWithoutReplacingOtherChoices() async throws {
+    @Test func closingDangerZoneDisarmsItAndKeepsTheOtherChoices() async throws {
         let client = PhoneConsentClient()
         await client.enqueue(.consentListPending, try DangerOptionCorpus.reply("list-pending-declared"))
         let store = ElicitationStore(client: client)
         #expect(await store.refresh())
         let record = try #require(store.pending.first { $0.elicitationID == "el_1" })
         let danger = try #require(record.option(id: "computer_30m"))
-        let card = ElicitationCardView(store: store, record: record)
+        let phone = try ApprovalPageTests.Phone(record)
+        phone.advance(1_000)
+        let card = try #require(phone.view)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         let key = scene.keyWindow
@@ -1312,56 +1272,24 @@ struct DangerOptionGroupTests {
             return view.subviews.lazy.compactMap { button(prefix, in: $0) }.first
         }
         func toggle(_ control: AskPageButton) { UIView.performWithoutAnimation { #expect(control.accessibilityActivate()) } }
-        let header = try #require(button(ElicitationCardPresentation.dangerZoneTitle, in: card))
+        let head = "Danger zone"
+        let header = try #require(button(head, in: card))
         #expect(button(danger.label, in: card) == nil)
         toggle(header)
-        #expect(button(ElicitationCardPresentation.dangerZoneTitle, in: card) === header)
+        #expect(button(head, in: card) === header)
         #expect(button(danger.label, in: card)?.isEnabled == true)
-        await store.tap(danger, on: record)
-        let hint = ElicitationCardPresentation.armedHint(danger)
-        try #require(await WatchTestSupport.eventually { button(danger.label, in: card)?.accessibilityLabel?.contains(hint) == true })
-        let armedHeader = try #require(button(ElicitationCardPresentation.dangerZoneTitle, in: card))
+        toggle(try #require(button(danger.label, in: card)))
+        try #require(phone.page?.options.first { $0.id == danger.id }?.isArmed == true)
+        let armedHeader = try #require(button(head, in: card))
         let decline = try #require(record.option(id: "deny"))
-        let declineButton = try #require(button(decline.label, in: card))
-        let viewsReconfigured = card.viewsReconfigured
         toggle(armedHeader)
-        #expect(!store.isArmed(choiceID: danger.id, cardKey: record.id))
+        #expect(phone.page?.options.first { $0.id == danger.id }?.isArmed == false)
         #expect(button(danger.label, in: card) == nil)
         await Task.yield()
-        #expect(card.viewsReconfigured == viewsReconfigured)
-        #expect(button(decline.label, in: card) === declineButton)
-        #expect(declineButton.isEnabled)
-        toggle(armedHeader)
-        #expect(button(danger.label, in: card)?.accessibilityLabel?.contains(hint) == false)
-        #expect(await client.calls.allSatisfy { $0.method != FedOperation.consentAnswer.rawValue })
-    }
-
-    /// Allowing a danger option (a grant much broader than the request) takes
-    /// two taps, as every grant does, and the line under the armed option says
-    /// once more how broad it is. The second tap sends exactly one answer,
-    /// naming that option.
-    @Test func allowingADangerOptionTakesTwoTaps() async throws {
-        let client = PhoneConsentClient()
-        await client.enqueue(.consentListPending, try DangerOptionCorpus.reply("list-pending-declared"))
-        let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 1_000) })
-        #expect(await store.refresh())
-        let record = try #require(store.pending.first { $0.elicitationID == "el_1" })
-        let danger = try #require(record.option(id: "computer_30m"))
-
-        await store.tap(danger, on: record)
-        #expect(await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }.isEmpty,
-            "a danger option was sent on one tap")
-        #expect(store.isArmed(choiceID: "computer_30m", cardKey: record.id))
-        #expect(ElicitationCardPresentation.armedHint(danger) == "Tap again to allow this much broader access")
-
-        await client.enqueue(.consentAnswer, try DangerOptionCorpus.reply("answer-danger-declared"))
-        await store.tap(danger, on: record)
-        let answers = await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }
-        #expect(answers.count == 1)
-        #expect(answers.first?.params[ElicitationWireKeys.paramChoiceID] as? String == "computer_30m")
-        let settled = try #require(store.record(id: record.id))
-        #expect(ElicitationCardPresentation.outcomeLine(settled, local: store.localState(id: record.id))
-            == "You chose: Use the whole computer for 30 minutes")
+        #expect(button(decline.label, in: card)?.isEnabled == true)
+        toggle(try #require(button(head, in: card)))
+        toggle(try #require(button(danger.label, in: card)))
+        #expect(!phone.asked.contains { if case .answer = $0 { true } else { false } })
     }
 
     /// If the consent module refuses an answer naming a danger option because
@@ -1371,38 +1299,29 @@ struct DangerOptionGroupTests {
     @Test func anOptionGroupRefusalRereadsTheCardAndNeverResends() async throws {
         let client = PhoneConsentClient()
         await client.enqueue(.consentListPending, try DangerOptionCorpus.reply("list-pending-declared"))
-        let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 1_000) })
-        #expect(await store.refresh())
-        let record = try #require(store.pending.first { $0.elicitationID == "el_1" })
+        let record = try #require(try await client.pendingConsents().page?.records.first)
         let danger = try #require(record.option(id: "computer_30m"))
         await client.enqueue(.consentAnswer, try DangerOptionCorpus.reply("answer-danger-undeclared"))
         await client.enqueue(.consentGet, try DangerOptionCorpus.reply("get-declared"))
 
-        await store.tap(danger, on: record)
-        await store.tap(danger, on: record)
+        let phone = try ApprovalPageTests.Phone(record)
+        phone.respondsToReadActions = false
+        try phone.press(danger.id)
+        guard case let .answer(number, call, _, _, _)? = phone.asked.last else { Issue.record("The double tap didn't send"); return }
+        let now = phone.now
+        let adapter = ApprovalCalls(client: { _ in client }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
+        phone.tell(.answered(number: number, end: await adapter.answer(call, mayLeave: { true })))
+        guard case let .read(read, call)? = phone.asked.last else { Issue.record("The option refusal didn't reread"); return }
+        phone.tell(.read(number: read, end: await adapter.read(call)))
 
         let calls = await client.calls
         #expect(calls.filter { $0.method == FedOperation.consentAnswer.rawValue }.count == 1,
             "the refused answer was sent again")
         #expect(calls.last?.method == FedOperation.consentGet.rawValue, "the card wasn't read again")
-        #expect(store.failure?.text == "This choice couldn't be sent. Check the card and choose again.")
-        #expect(store.record(id: record.id)?.isPending == true)
+        guard case .open? = phone.page?.state else { Issue.record("The choice cannot be made again"); return }
+        #expect(!phone.page!.options.contains { $0.isArmed })
     }
 
-    /// An option whose `group` is a value this app doesn't know is shown
-    /// nowhere, because the app can't tell the reader what that group means.
-    @Test func anOptionInAnUnknownGroupIsNotShown() async throws {
-        var card = try #require(try DangerOptionCorpus.vector("get-declared")["reply"] as? [String: Any])
-        var options = try #require(card["options"] as? [[String: Any]])
-        options[3]["group"] = "caution"
-        card["options"] = options
-        let client = PhoneConsentClient()
-        await client.enqueue(.consentGet, envelope(card))
-        let record = try #require(try await client.elicitation(id: "el_1"))
-        let groups = ElicitationCardPresentation.optionGroups(record)
-        #expect(groups.regular.map(\.id) == ["app_30m", "app_always", "deny"])
-        #expect(groups.danger.map(\.id) == ["computer_always"])
-    }
 }
 
 /// Cingulate's tool-permission recordings, including worker requests passed up
@@ -1464,7 +1383,11 @@ struct EscalatedPermissionCardTests {
             #expect(card.prompt == "A Fonso wants to read 1 path: /x/y")
             #expect(card.subject.viaWorker)
             #expect(AskAsker.title(for: card, in: AgentCreatureDirectory()) == "One of agent's workers asks")
-            #expect(ElicitationCardPresentation.moduleLine(card) == "From Agent Foundational Toolkit")
+            let phone = try ApprovalPageTests.Phone(card)
+            let view = try #require(phone.view)
+            view.frame = .init(x: 0, y: 0, width: 402, height: 874)
+            view.layoutIfNeeded()
+            #expect(UIKitComparison.visibleTexts(in: view).contains("From Agent Foundational Toolkit"))
             #expect(card.options.map(\.label) == ["Allow once", "Allow for this task", "Don't allow"])
             #expect(card.options.map(\.effect) == [.grant, .grant, .decline])
             #expect(ElicitationCardPresentation.defaultLine(card) == "If you don't answer: Don't allow")
@@ -1498,9 +1421,10 @@ struct EscalatedPermissionCardTests {
         let head = try #require(try await client.elicitation(id: "acc_9"))
         #expect(head.title == "Fonso permission")
         #expect(AskAsker.title(for: head, in: AgentCreatureDirectory()) == "Navigator ‹\(try #require(head.subject.headAgentID))› asks")
-        #expect(ElicitationCardPresentation.optionGroups(head).regular.map(\.label) == ["Allow once", "Allow for this task", "Don't allow"])
+        let headPage = try #require(try ApprovalPageTests.Phone(head).page)
+        #expect(headPage.options.filter { !$0.isDangerous }.map(\.label.text) == ["Allow once", "Allow for this task", "Don't allow"])
         #expect(worker.facts.contains { $0.label == "Fonso's note" && $0.value == "Please decide" })
-        #expect(ElicitationCardPresentation.optionGroups(informational).regular.isEmpty)
+        #expect(try #require(try ApprovalPageTests.Phone(informational).page).options.isEmpty)
         let response = try FedManagementClient.decodeReply(body: samples.bytes("phone-settled-reply"), method: "consent.answer")
         let settled = try #require(ElicitationReplyParser.answerOutcome(data: response).record)
         #expect(settled.elicitationID == worker.elicitationID)
@@ -1517,15 +1441,16 @@ struct EscalatedPermissionCardTests {
         return (client, store, card)
     }
 
-    /// Allowing an escalated request takes two taps, sends the sample's
-    /// parameters plus the danger-option declaration, and leaves the card
-    /// saying which choice was made rather than only that it closed.
+    /// An escalated request uses the recorded answer parameters and says which choice was committed.
     @Test func answeringAnEscalatedRequestSaysWhatWasChosen() async throws {
         let (client, store, card) = try await storeWithPendingCard()
         let allowOnce = try #require(card.option(id: "allow_once"))
         await client.enqueue(.consentAnswer, try EscalatedPermissionCorpus.reply("answer-reply"))
-        await store.tap(allowOnce, on: card)
-        await store.tap(allowOnce, on: card)
+        try await client.replyToOpening(card)
+        let approval = OpenApprovalForTest(card, in: store)
+        defer { approval.close() }
+        approval.tap(allowOnce.id, on: try await approval.ready())
+        try #require(await WatchTestSupport.eventually { store.pending.allSatisfy { $0.id != card.id } })
 
         let answers = await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }
         #expect(answers.count == 1)
@@ -1536,10 +1461,9 @@ struct EscalatedPermissionCardTests {
         #expect(sent.removeValue(forKey: ElicitationWireKeys.paramClientFeatures) != nil)
         #expect(try sortedJSON(sent) == JSONSerialization.data(withJSONObject: sampleParams, options: .sortedKeys))
 
-        let settled = try #require(store.record(id: card.id))
-        #expect(settled.state == ElicitationWireKeys.stateAnswered)
-        #expect(ElicitationCardPresentation.outcomeLine(settled, local: store.localState(id: card.id))
-            == "You chose: Allow once")
+        guard case let .settled(receipt)? = store.desk.showing.page?.state,
+              case let .allowed(option) = receipt.how else { Issue.record("No settled approval"); return }
+        #expect(receipt.by == .thisPhone && option?.text == "Allow once")
     }
 
     /// When the answer's reply is lost, reading the card again confirms the
@@ -1550,16 +1474,17 @@ struct EscalatedPermissionCardTests {
         let allowOnce = try #require(card.option(id: "allow_once"))
         await client.enqueue(.consentAnswer, .disconnected)
         await client.enqueue(.consentGet, try EscalatedPermissionCorpus.reply("get-after-answer-reply"))
-        await store.tap(allowOnce, on: card)
-        await store.tap(allowOnce, on: card)
+        try await client.replyToOpening(card)
+        let approval = OpenApprovalForTest(card, in: store)
+        defer { approval.close() }
+        approval.tap(allowOnce.id, on: try await approval.ready())
+        try #require(await WatchTestSupport.eventually { store.pending.allSatisfy { $0.id != card.id } })
 
         #expect(await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }.count == 1,
             "the answer was sent again")
-        #expect(store.localState(id: card.id) == .answeredHere)
-        #expect(store.failure == nil, "a confirmed answer was reported as unconfirmed")
-        let settled = try #require(store.record(id: card.id))
-        #expect(ElicitationCardPresentation.outcomeLine(settled, local: store.localState(id: card.id))
-            == "You chose: Allow once")
+        guard case let .settled(receipt)? = store.desk.showing.page?.state,
+              case let .allowed(option) = receipt.how else { Issue.record("The read did not settle the approval"); return }
+        #expect(option?.text == "Allow once")
     }
 
     /// A request the lead agent declined after passing it up, or that the
@@ -1652,7 +1577,11 @@ struct CerebellumPermissionCardTests {
             #expect(card.defaultOption?.isDanger == false, "a danger option was the default")
         }
         for card in cards {
-            #expect(ElicitationCardPresentation.moduleLine(card) == "From Browser and Computer Use")
+            let phone = try ApprovalPageTests.Phone(card)
+            let view = try #require(phone.view)
+            view.frame = .init(x: 0, y: 0, width: 402, height: 874)
+            view.layoutIfNeeded()
+            #expect(UIKitComparison.visibleTexts(in: view).contains("From Browser and Computer Use"))
         }
         let alf = try #require(cards.first?.subject.headAgentID)
         let titles = Dictionary(uniqueKeysWithValues: cards.map {
@@ -1679,10 +1608,12 @@ struct CerebellumPermissionCardTests {
         ]
         for (id, want) in expected {
             let card = try #require(cards[id])
-            let groups = ElicitationCardPresentation.optionGroups(card)
-            #expect(groups.regular.map(\.id) == want.regular, "\(id) ordinary options")
-            #expect(groups.danger.map(\.id) == want.danger, "\(id) danger options")
-            #expect(groups.danger.allSatisfy { $0.detail == want.detail && $0.effect == .grant }, "\(id) danger details")
+            let phone = try ApprovalPageTests.Phone(card)
+            let options = try #require(phone.page?.options)
+            let danger = options.filter(\.isDangerous)
+            #expect(options.filter { !$0.isDangerous }.map(\.id) == want.regular, "\(id) ordinary options")
+            #expect(danger.map(\.id) == want.danger, "\(id) danger options")
+            #expect(danger.allSatisfy { $0.detail?.text == want.detail && $0.allows }, "\(id) danger details")
         }
         let site = try #require(cards["el_3"])
         #expect(site.target?.label == "example.com")
@@ -1828,16 +1759,17 @@ struct SettledCardReadTests {
         let approve = try #require(card.option(id: "allow"))
         await client.enqueue(.consentAnswer, .disconnected)
         await client.enqueue(.consentGet, try SettledCardCorpus.reply("answered-after-ack-pending-execution-phone-get"))
-        await store.tap(approve, on: card)
-        await store.tap(approve, on: card)
+        try await client.replyToOpening(card)
+        let approval = OpenApprovalForTest(card, in: store)
+        defer { approval.close() }
+        approval.tap(approve.id, on: try await approval.ready())
+        try #require(await WatchTestSupport.eventually { if case .settled? = store.desk.showing.page?.state { true } else { false } })
 
         #expect(await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }.count == 1,
                 "the answer was sent again")
-        #expect(store.localState(id: card.id) == .answeredHere)
-        #expect(store.failure == nil, "a confirmed answer was reported as unconfirmed")
-        let settled = try #require(store.record(id: card.id))
-        #expect(ElicitationCardPresentation.outcomeLine(settled, local: store.localState(id: card.id))
-                == "You chose: Approve")
+        guard case let .settled(receipt)? = store.desk.showing.page?.state,
+              case let .allowed(option) = receipt.how else { Issue.record("The read did not settle the approval"); return }
+        #expect(option?.text == "Approve")
     }
 
     /// A second answer to a card that is already answered is refused with the
@@ -1846,13 +1778,15 @@ struct SettledCardReadTests {
         let (client, store, card) = try await Self.storeWithPendingCard()
         let decline = try #require(card.option(id: "deny"))
         await client.enqueue(.consentAnswer, try SettledCardCorpus.reply("answer-acknowledged-conflict"))
-        await store.tap(decline, on: card)
+        try await client.replyToOpening(card)
+        let approval = OpenApprovalForTest(card, in: store)
+        defer { approval.close() }
+        approval.tap(decline.id, on: try await approval.ready())
+        try #require(await WatchTestSupport.eventually { if case .settled? = store.desk.showing.page?.state { true } else { false } })
 
-        #expect(store.localState(id: card.id) == .alreadySettled)
-        let settled = try #require(store.record(id: card.id))
-        #expect(settled.answeredOption?.label == "Approve")
-        #expect(ElicitationCardPresentation.outcomeLine(settled, local: .alreadySettled)
-                == "Already answered: Approve")
+        guard case let .settled(receipt)? = store.desk.showing.page?.state,
+              case let .allowed(option) = receipt.how else { Issue.record("The committed approval wasn't shown"); return }
+        #expect(option?.text == "Approve" && receipt.by != .thisPhone)
     }
 
     /// A store holding the pending package card, read by id.
@@ -2105,25 +2039,10 @@ struct SpendingTrackerConsentTests {
         }
     }
 
-    private actor PresenceCheck: OperatorAuthenticating {
-        let client: PhoneConsentClient
-        private(set) var attempts = 0
-
-        init(client: PhoneConsentClient) { self.client = client }
-
-        func authenticate(action: OperatorAction) async throws {
-            try #require(action == .approveConsent)
-            #expect(await client.calls.allSatisfy { $0.method != "consent.answer" })
-            attempts += 1
-            if attempts == 1 { throw CancellationError() }
-        }
-    }
-
     @Test(arguments: Limit.allCases)
     func pairedApprovalRequiresPresenceBeforeItCanSettle(_ limit: Limit) async throws {
         let client = PhoneConsentClient()
-        let check = PresenceCheck(client: client)
-        let store = ElicitationStore(clients: [client], now: { Self.filedAt }, consentAuthenticator: check)
+        let store = ElicitationStore(clients: [client], now: { Self.filedAt })
         let card = try await pendingCard(limit, route: "paired", client: client, store: store)
         let allow = try #require(card.option(id: "allow_once"))
 
@@ -2139,22 +2058,32 @@ struct SpendingTrackerConsentTests {
 
         // The phone checks the device owner locally before sending its mark.
         await client.enqueue(.consentAnswer, .bytes(try Self.bytes(limit, "paired-answer-reply")))
-        await store.tap(allow, on: card)
-        #expect(await check.attempts == 1)
+        let phone = try ApprovalPageTests.Phone(card)
+        phone.advance(1_000)
+        try phone.tap(allow.id)
+        guard case let .check(first, _)? = phone.asked.last else { Issue.record("No owner check"); return }
+        phone.tell(.checked(number: first, end: .cancelled, at: phone.now.steady))
+        #expect(!phone.asked.contains { if case .answer = $0 { true } else { false } })
         #expect(await client.calls.allSatisfy { $0.method != "consent.answer" })
         #expect(store.pending == [card])
 
-        await store.tap(allow, on: card)
-        #expect(await check.attempts == 2)
+        phone.advance(1_000)
+        try phone.tap(allow.id)
+        guard case let .check(second, _)? = phone.asked.last else { Issue.record("No new owner check"); return }
+        #expect(first != second)
+        phone.tell(.checked(number: second, end: .verified, at: phone.now.steady))
+        guard case let .answer(number, call, _, _, _)? = phone.asked.last else { Issue.record("The check did not send the approval"); return }
+        let now = phone.now
+        let adapter = ApprovalCalls(client: { _ in client }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
+        phone.tell(.answered(number: number, end: await adapter.answer(call, mayLeave: { true })))
         let answers = await client.calls.filter { $0.method == "consent.answer" }
         try #require(answers.count == 1)
         #expect(answers[0].params["elicitationId"] as? String == card.elicitationID)
         #expect(answers[0].params["choiceId"] as? String == "allow_once")
         #expect(answers[0].params["userPresence"] as? String == "verified")
-        #expect(store.failure == nil)
-        #expect(store.pending.isEmpty)
-        #expect(store.localState(id: card.id) == .answeredHere)
-        #expect(store.record(id: card.id)?.answeredOption?.label == "Allow once")
+        guard case let .settled(receipt)? = phone.page?.state,
+              case let .allowed(option) = receipt.how else { Issue.record("The checked answer did not settle"); return }
+        #expect(receipt.by == .thisPhone && option?.text == "Allow once")
     }
 
     @Test(arguments: Limit.allCases)
@@ -2172,12 +2101,14 @@ struct SpendingTrackerConsentTests {
 
         for style in [UIUserInterfaceStyle.light, .dark] {
             let name = "\(limit.rawValue)-\(style == .light ? "light" : "dark")"
-            let view = ElicitationCardView(store: store, record: card, clock: { Self.filedAt })
-            let asker = AskAsker.resolve(card, in: AgentCreatureDirectory())
+            let phone = try ApprovalPageTests.Phone(card, at: Int64(Self.filedAt.timeIntervalSince1970 * 1_000))
+            phone.advance(1_000)
+            let view = try #require(phone.view)
+            let words = try #require(phone.words)
+            let asker = AskAsker(title: ApprovalText(now: phone.now).plain(words.head.title), creature: nil, tint: .neutral)
             window.overrideUserInterfaceStyle = style
             window.rootViewController = ApprovalCardTestHost(view, asker: asker)
             window.makeKeyAndVisible()
-            view.refreshContent()
             window.layoutIfNeeded()
             #expect(view.bounds.width == 393)
             #expect(view.traitCollection.userInterfaceStyle == style)

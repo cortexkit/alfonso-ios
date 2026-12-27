@@ -14,6 +14,8 @@ struct RunnerRefusal: Equatable, Sendable {
     /// The wait the refusal names, never less than `minimumWait`. Nil when it
     /// names none.
     var namedWait: Duration?
+    /// The computer's own reason. Only the message's card says it; the tries go by the members above.
+    var told: RefusalReason?
 
     /// The code when what holds the message back is the Fonso's account.
     var accountCode: String? {
@@ -37,46 +39,6 @@ struct RunnerRefusal: Equatable, Sendable {
     }
     var waitsWithoutEnd: Bool { Self.waitsWithoutEnd(runnerCode: runnerCode, cause: cause) }
 
-    /// When a message goes out that waits without an end. iOS lets no app send
-    /// while it's closed.
-    private var goesOut: String { "This message goes out when \(Self.end(of: runnerCode)) and Alfonso is open." }
-
-    /// What ends a wait that has no end of its own.
-    static func end(of code: String?) -> String {
-        switch code {
-        case ChatRestoring.code: "the chat is back"
-        case pausedCode: "the reply goes on"
-        default: "the vault is ready"
-        }
-    }
-
-    /// Why a Fonso's last reply is paused, by the runner's `cause`.
-    static func pause(_ cause: String?, of agentName: String = "The Fonso") -> String {
-        switch cause {
-        case "auth_required": "\(agentName)'s last reply is paused until you sign in again."
-        case "account_limit", "concurrency_full": "\(agentName)'s last reply is paused until its account has room."
-        case "spend_limit": "A spending limit pauses \(agentName == "The Fonso" ? "the Fonso" : agentName)'s last reply."
-        case "tool_held": "\(agentName)'s last reply waits for an approval."
-        case "restart": "\(agentName)'s last reply goes on after a restart."
-        default: "\(agentName)'s last reply is paused."
-        }
-    }
-
-    /// What a message waits for, where a refusal says more than that something is busy.
-    func waitsFor(computerName: String?) -> (title: String, reason: String)? {
-        switch runnerCode {
-        case ModelListProblem.code:
-            return ModelListProblem(cause: cause)?.waiting(computerName: computerName).map { ("Waiting for the AI model list", $0) }
-        case ChatRestoring.code:
-            return ("Waiting for this chat to come back", ChatRestoring(reason: cause, path: path).sentence(computerName: computerName) + " " + goesOut)
-        case Self.pausedCode:
-            return ("Waiting for the Fonso's last reply", "\(Self.pause(cause)) \(goesOut)")
-        case _ where cause == Self.vaultCause:
-            return ("Waiting for the Credential Vault", "It's locked or still starting on \(computerName ?? "the computer"). \(goesOut)")
-        default: return nil
-        }
-    }
-
     var retryDelay: Duration { namedWait ?? Self.minimumWait }
 
     /// The earliest next try, for a refusal that arrived at `now`.
@@ -95,6 +57,8 @@ struct RunnerRefusalWait: Codable, Equatable, Sendable {
     private(set) var countsFrom: Date
     private(set) var runnerCode: String?
     private(set) var cause: String?
+    /// The computer's own reason for the latest refusal, for the card of a message whose tries have ended.
+    private(set) var told: RefusalReason?
     /// Whether the latest try never reached Occipital. Such a message waits
     /// without an end, until a refusal shows that it got through again.
     var suspended = false
@@ -108,6 +72,7 @@ struct RunnerRefusalWait: Codable, Equatable, Sendable {
         countsFrom = Self.start(refusal, at: now)
         runnerCode = refusal.runnerCode
         cause = refusal.cause
+        told = refusal.told
     }
 
     mutating func note(_ refusal: RunnerRefusal, at now: Date) {
@@ -123,6 +88,7 @@ struct RunnerRefusalWait: Codable, Equatable, Sendable {
         }
         runnerCode = refusal.runnerCode
         cause = refusal.cause
+        told = refusal.told
         suspended = false
     }
 
@@ -153,6 +119,7 @@ extension Error {
         if case let .integer(milliseconds)? = fields["retryAfterMs"] {
             refusal.namedWait = max(RunnerRefusal.minimumWait, .milliseconds(milliseconds))
         }
+        refusal.told = RefusalReason(self, from: ChatRouting.readerModule)
         return refusal
     }
 }
@@ -177,24 +144,6 @@ struct UnusableModel: Equatable, Sendable {
         self.provider = provider.flatMap { PushPayloadReader.displayText($0, limit: 100) }
         self.model = model.flatMap { PushPayloadReader.displayText($0, limit: 100) }
     }
-
-    func sentence(computerName: String?) -> String {
-        let computer = computerName ?? "the computer"
-        switch reason {
-        case .noKeyOrLogin:
-            guard let provider else {
-                return "No key or sign-in is left for this Fonso's model. Add one on \(computer) or choose another model, then send again."
-            }
-            let name = HeadModelPresentation.providerName(provider: provider, model: model ?? "", answer: nil)
-            return "No key or sign-in for \(name) is left on \(computer). Add one there or choose another model, then send again."
-        case .unknown:
-            guard let provider, let model else {
-                return "This Fonso's model isn't available any more. Choose another model, then send again."
-            }
-            let name = HeadModelPresentation.modelName(provider: provider, model: model, answer: nil)
-            return "\(name) isn't available on \(computer) any more. Choose another model, then send again."
-        }
-    }
 }
 
 /// Why a chat can't use the computer's list of AI models: the `cause` a runner
@@ -218,33 +167,6 @@ enum ModelListProblem: Equatable, Sendable {
         case "trust_record_unreadable", "model_list_refresh_failed": self = .unchecked
         case "model_list_replaced": self = .replaced
         default: return nil
-        }
-    }
-
-    /// Why a message waits. Nil when the general sentence fits better.
-    func waiting(computerName: String?) -> String? {
-        switch self {
-        case .withdrawn: "CortexKit no longer trusts its list of AI models."
-        case .unchecked: "\(computerName ?? "The computer") can't check the list of AI models right now."
-        case .replaced: nil
-        }
-    }
-
-    /// Why a message didn't reach the Fonso.
-    func unsent(computerName: String?) -> String {
-        switch self {
-        case .withdrawn: "CortexKit no longer trusts its list of AI models."
-        case .unchecked: "\(computerName ?? "The computer") couldn't check the list of AI models."
-        case .replaced: "The list of AI models changed before this message was sent."
-        }
-    }
-
-    /// Why a reply stopped between two of its steps.
-    func stoppedReply(computerName: String?) -> String {
-        switch self {
-        case .withdrawn: "The reply stopped: CortexKit no longer trusts its list of AI models."
-        case .unchecked: "The reply stopped: \(computerName ?? "the computer") couldn't check the list of AI models."
-        case .replaced: "The reply stopped because the list of AI models changed. Send a message to continue."
         }
     }
 }

@@ -73,9 +73,11 @@ final class UnifiedSignInsModel: Hashable {
     }
 
     private enum Read<Value: Sendable>: Sendable {
-        case answer(Value), offline, incomplete, phoneAccessOff
+        case answer(Value), offline, incomplete(Trouble.Causes? = nil), phoneAccessOff
 
         var value: Value? { if case let .answer(value) = self { value } else { nil } }
+        /// Why the computer didn't give the whole answer.
+        var causes: Trouble.Causes? { if case let .incomplete(causes) = self { causes } else { nil } }
         var isOffline: Bool { if case .offline = self { true } else { false } }
         var isPhoneAccessOff: Bool { if case .phoneAccessOff = self { true } else { false } }
     }
@@ -87,6 +89,13 @@ final class UnifiedSignInsModel: Hashable {
         let appNotConfirmed: Bool
 
         var isOffline: Bool { signIns.isOffline && services.isOffline }
+
+        /// What is missing stays, and the reason follows it: the vault's for its sign-ins and keys, or else that of Service Connections.
+        func incomplete(on computer: String) -> TroubleNote {
+            let text = SignInsWords.sourceIncomplete(computer)
+            let reason = signIns.causes.map { ($0, SignInsWire.moduleID) } ?? services.causes.map { ($0, ConnectionWire.moduleID) }
+            return TroubleNote(text, reason.map { .init(causes: $0.0, module: $0.1, computer: computer, lead: text + " ") })
+        }
 
         /// Whether the services were read completely, whatever became of the
         /// vault's sign-ins and keys.
@@ -128,16 +137,16 @@ final class UnifiedSignInsModel: Hashable {
     }
 
     /// What is missing from the list, one or two sentences a computer.
-    var issues: [String] {
+    var issues: [TroubleNote] {
         guard isCurrent else { return [] }
-        return scope.sources.flatMap { source -> [String] in
+        return scope.sources.flatMap { source -> [TroubleNote] in
             guard let answer = answers[source.computer.key], answer.isIncomplete else { return [] }
             let name = source.computer.name
             if answer.signIns.isPhoneAccessOff {
-                return [SignInsWords.phoneAccessOff(name)] + (answer.servicesAreWhole ? [] : [SignInsWords.sourceIncomplete(name)])
+                return [TroubleNote(SignInsWords.phoneAccessOff(name))] + (answer.servicesAreWhole ? [] : [answer.incomplete(on: name)])
             }
-            if answer.appNotConfirmed { return [UnconfirmedAppWords.sentence(name)] }
-            return [answer.isOffline ? SignInsWords.sourceOffline(name) : SignInsWords.sourceIncomplete(name)]
+            if answer.appNotConfirmed { return [TroubleNote(UnconfirmedAppWords.sentence(name))] }
+            return [answer.isOffline ? TroubleNote(SignInsWords.sourceOffline(name)) : answer.incomplete(on: name)]
         }
     }
 
@@ -276,7 +285,7 @@ final class UnifiedSignInsModel: Hashable {
 
     private nonisolated static func readSignIns(_ client: any ManagementClient) async -> Read<SignInList> {
         do { return .answer(try await SignInsClient(client: client).list()) }
-        catch let refusal as SignInRefusal { return refusal.code == .phoneAccessOff ? .phoneAccessOff : .incomplete }
+        catch let refusal as SignInRefusal { return refusal.code == .phoneAccessOff ? .phoneAccessOff : .incomplete(refusal.causes) }
         catch {
             return SignInRefusal(error: error)?.code == .phoneAccessOff ? .phoneAccessOff : readFailure(error)
         }
@@ -284,16 +293,16 @@ final class UnifiedSignInsModel: Hashable {
 
     private nonisolated static func readServices(_ client: any ManagementClient) async -> Read<ConnectionsWire.Overview> {
         let request = ConnectionWire.Request.overview
-        guard await client.isOperationAvailable(request.method), !Task.isCancelled else { return .incomplete }
+        guard await client.isOperationAvailable(request.method), !Task.isCancelled else { return .incomplete() }
         let data: Data
         do { data = try await client.call(method: request.method, params: request.checkedParams()) }
         catch { return readFailure(error) }
-        guard let overview = try? JSONDecoder().decode(ConnectionsWire.Overview.self, from: data) else { return .incomplete }
+        guard let overview = try? JSONDecoder().decode(ConnectionsWire.Overview.self, from: data) else { return .incomplete() }
         return .answer(overview)
     }
 
     private nonisolated static func readFailure<Value: Sendable>(_ error: any Error) -> Read<Value> {
-        if error is ManagementCallError || error.managementCode != nil { return .incomplete }
+        if error is ManagementCallError || error.managementCode != nil { return .incomplete(Trouble.Causes(refusal: error)) }
         return .offline
     }
 }

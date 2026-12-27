@@ -81,10 +81,10 @@ final class ShareViewController: UIViewController {
             model.discardStagingAttachments()
             model.sendingFailed()
             let alert = UIAlertController(
-                title: "Couldn't send",
-                message: "Alfonso couldn't save this share on the phone. Try again.",
+                title: String(localized: .AlfonsoShare.shareNotSavedTitle),
+                message: String(localized: .AlfonsoShare.shareNotSaved),
                 preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            alert.addAction(UIAlertAction(title: String(localized: .AlfonsoShare.shareNotSavedOk), style: .default))
             present(alert, animated: true)
             return
         }

@@ -29,6 +29,9 @@ struct BudgetStatus: Decodable, Sendable {
                 .allSatisfy { $0.day.limitNanos == nil && $0.month.limitNanos == nil }
     }
 
+    /// Whether this tracker counts what somebody buys on top of a plan. It says so only once there was such a call.
+    var countsPaidExtras: Bool { overall.day.spend.paidExtras != nil || overall.month.spend.paidExtras != nil }
+
     struct Computer: Decodable, Sendable {
         let computer: String
         let name: String?
@@ -73,9 +76,14 @@ struct BudgetStatus: Decodable, Sendable {
         let pricedNanos: UInt64
         let heldNanos: UInt64
         let estimatedNanos: UInt64
+        /// The part of `pricedNanos` that was bought on top of a plan. It's in there already.
+        let paidExtras: PaidExtras?
 
         var total: Decimal { Decimal(pricedNanos) + Decimal(heldNanos) + Decimal(estimatedNanos) }
     }
+
+    /// Only its presence counts here. Without `nanos` it still says that such calls count.
+    struct PaidExtras: Decodable, Sendable {}
 
     struct Period: Decodable, Sendable {
         let spend: Spend

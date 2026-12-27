@@ -28,6 +28,53 @@ enum LocalSecretServedSamples {
         let record = try #require(await store.loadRecord(id: "el_1"))
         return (store, record)
     }
+
+    @MainActor static func sendRecordedInput(_ record: ElicitationRecord, input: SealedTextInput,
+                                              through client: LocalSecretServedClient) async throws {
+        let phone = try ApprovalPageTests.Phone(record)
+        phone.advance(1_000)
+        let field = try #require(phone.page?.what?.field)
+        #expect(field.maxBytes == UInt(input.maxBytes))
+        func send() throws {
+            let page = try #require(phone.page)
+            let offer = try #require(page.options.first { $0.id == "send" })
+            let tap = ApprovalPageTests.Rules.Tap(version: page.version, choices: page.choices, option: offer.id)
+            phone.tell(offer.takesTwoTaps && !offer.isArmed ? .tap(tap) : .send(tap))
+        }
+        for bytes in [0, input.maxBytes + 2] {
+            phone.tell(.fieldChanged(version: field.version, bytes: UInt(bytes)))
+            try send()
+        }
+        #expect(!phone.asked.contains { if case .seal = $0 { true } else { false } })
+
+        let entry = SealedTextEntry(), box = ApprovalField()
+        entry.text = String(repeating: "x", count: input.maxBytes)
+        box.entry = entry
+        let (version, key, info, maxBytes) = try phone.requestSeal(for: "send", bytes: entry.text.utf8.count)
+        #expect(key == input.publicKey)
+        let value = try #require(box.seal(to: key, info: info, maxBytes: maxBytes))
+        phone.tell(.sealed(version: version, sealed: value))
+        guard case let .answer(number, call, _, _, _)? = phone.asked.last else {
+            Issue.record("The recorded card did not send the sealed value"); return
+        }
+        let now = phone.now
+        let adapter = ApprovalCalls(client: { _ in client }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
+        phone.tell(.answered(number: number, end: await adapter.answer(call, mayLeave: { true })))
+        let answers = await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }
+        try #require(answers.count == 1)
+        #expect(answers[0].params["choiceId"] as? String == "send")
+        let sealed = try #require(answers[0].params["inputs"] as? [[String: String]])
+        #expect(sealed.count == 1)
+        #expect(sealed.first?["id"] == input.id)
+        #expect(sealed.first?["ciphertext"] != nil)
+        #expect(!sealed.flatMap(\.values).contains(entry.text))
+        let expiresAt = try #require(record.expiresAtMs)
+        let expired = try ApprovalPageTests.Phone(record, at: expiresAt)
+        let expiredPage = try #require(expired.page)
+        expired.tell(.send(.init(version: expiredPage.version, choices: expiredPage.choices, option: "send")))
+        #expect(!expired.asked.contains { if case .seal = $0 { true } else { false } })
+        #expect(!expired.asked.contains { if case .answer = $0 { true } else { false } })
+    }
 }
 
 /// Replays unary envelopes through the transport decoder, without reserializing the served reads.
@@ -147,9 +194,10 @@ struct ElicitationLocalSecretServedTests {
         #expect(record.options.map(\.label) == (typed ? ["Send", "Decline"] : ["Allow once", "Allow for 1 hour", "Allow for this session", "Decline"]))
         #expect(record.options.dropLast().allSatisfy { $0.effect.isGrant })
         #expect(record.options.last?.effect.isDecline == true)
-        let groups = ElicitationCardPresentation.optionGroups(record)
-        #expect(groups.regular == record.options)
-        #expect(groups.danger.isEmpty)
+        let phone = try ApprovalPageTests.Phone(record)
+        let offers = try #require(phone.page?.options)
+        #expect(offers.map(\.id) == record.options.map(\.id))
+        #expect(!offers.contains { $0.isDangerous })
         #expect(record.expiresAtMs == LocalSecretServedSamples.expiresAt)
         #expect(record.onExpiry == "deny")
         #expect(ElicitationCardPresentation.expiryLine(expiresAtMs: record.expiresAtMs, nowMs: LocalSecretServedSamples.filedAt) == "Expires in 10 min")
@@ -176,7 +224,7 @@ struct ElicitationLocalSecretServedTests {
     }
 
     @Test(arguments: ["sudo-typed", "ssh-passphrase"])
-    func sealedTextOffersOnlyOneSendAndCannotSendAgainOrAfterExpiry(_ name: String) async throws {
+    func recordedInputsEnforceTheirByteCapsAndSendSealedText(_ name: String) async throws {
         let client = try LocalSecretServedClient(name)
         let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 1_800_000_000) })
         let record = try #require(await store.loadRecord(id: "el_1"))
@@ -185,36 +233,6 @@ struct ElicitationLocalSecretServedTests {
         #expect(input.label == (name == "sudo-typed" ? "Password for alice on fake-computer" : "Passphrase for key /home/alice/.ssh/fake_ed25519"))
         #expect(input.maxBytes == 4096)
         #expect(Base64URL.encode(input.publicKey) == "0_vt24sUrJtHzJMRhKkuA7CAd628uXGRAeAQWvTGSlw")
-        let send = try #require(record.option(id: "send"))
-        let entry = SealedTextEntry()
-        await store.tap(send, on: record, sealedText: entry)
-        #expect(store.armed == nil)
-        entry.text = "invented-secret"
-        await store.tap(send, on: record, sealedText: entry)
-        #expect(store.isArmed(choiceID: "send", cardKey: record.id))
-        #expect(await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }.isEmpty)
-        await store.tap(send, on: record, sealedText: entry)
-        #expect(entry.text.isEmpty)
-        #expect(!store.canAnswer(record))
-        entry.text = "invented-again"
-        await store.tap(send, on: record, sealedText: entry)
-        await store.tap(send, on: record, sealedText: entry)
-        let answers = await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }
-        #expect(answers.count == 1)
-        let answer = try #require(answers.first)
-        #expect(answer.params["choiceId"] as? String == "send")
-        let sealed = try #require(answer.params["inputs"] as? [[String: String]])
-        #expect(sealed.count == 1)
-        #expect(sealed.first?["id"] == input.id)
-        #expect(sealed.first?["ciphertext"] != nil)
-        #expect(!sealed.flatMap(\.values).contains("invented-secret"))
-
-        let expiredClient = try LocalSecretServedClient(name)
-        let expiredStore = ElicitationStore(clients: [expiredClient], now: { Date(timeIntervalSince1970: 1_800_000_600) })
-        let expired = try #require(await expiredStore.loadRecord(id: "el_1"))
-        #expect(!expiredStore.canAnswer(expired))
-        await expiredStore.tap(send, on: expired, sealedText: entry)
-        await expiredStore.tap(send, on: expired, sealedText: entry)
-        #expect(await expiredClient.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }.isEmpty)
+        try await LocalSecretServedSamples.sendRecordedInput(record, input: input, through: client)
     }
 }

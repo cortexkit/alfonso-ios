@@ -250,7 +250,7 @@ struct SecretPhoneFlowTests {
         model.otpauth = "otpauth://totp/x:alice?secret=JBSWY3DPEHPK3PXP"
         #expect(await model.store() == false)
         #expect(model.password.isEmpty && model.otpauth.isEmpty, "the secret stayed in the form")
-        #expect(model.phase == .failed("Studio didn't answer. Try again.", canRetry: true))
+        #expect(model.phase == .failed(TroubleNote("Studio didn't answer. Try again."), canRetry: true))
         // Trying again sends the sealed copy; the person types nothing again.
         await fixture.vault.always(.secretDeposit, .body(#"{"status":"already_stored"}"#))
         #expect(await model.store() == true)
@@ -312,7 +312,7 @@ struct SecretPhoneFlowTests {
         await model.revoke(grant, on: model.session)
         #expect(await fixture.vault.calls(.secretRevokeGrant).count == 1)
         #expect(await fixture.vault.calls(.secretList).count == 2, "the page didn't read again")
-        #expect(model.notice == "Couldn't reach Unnamed computer, so nothing was sent. Try again.")
+        #expect(model.notice?.text == "Couldn't reach Unnamed computer, so nothing was sent. Try again.")
     }
 
     // MARK: Delete

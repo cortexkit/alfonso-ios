@@ -76,7 +76,7 @@ final class StoppedMessageAlerts {
     }
 
     static func sentence(name: String?) -> String {
-        name.map { "Your message to \($0) couldn't be sent" } ?? "Your message couldn't be sent"
+        String(localized: .Push.pushNotSentTo(name: name))
     }
 
     private static func identifier(_ key: String) -> String { identifierPrefix + key }

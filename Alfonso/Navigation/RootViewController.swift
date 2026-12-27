@@ -77,6 +77,9 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
     private var pairingBatchPresentation: RootPairingBatchPresentation?
     private var pairingBatchLocked = false
 
+    /// Whether this phone is on an account. The key is in the Keychain, which tests don't share with the app.
+    var isOnAccount: () -> Bool = { DeviceTokenStore().load() != nil }
+
     #if DEBUG
     var diagnosticsFixture: DiagnosticsPageFactory?
     #endif
@@ -211,7 +214,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
             environment: environment,
             sceneState: sceneState)
         installContent(host)
-        let bar = TransportStatusBar(environment: environment) { [weak self] in self?.showConnectionSettings() }
+        let bar = TransportStatusBar(environment: environment) { [weak self] in self?.openSettingsBeforePairing() }
         transportStatusBar = bar
         view.addSubview(bar)
         // The transport controls preceded the pairing content in reading order.
@@ -426,6 +429,16 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
             }
         })
         if attention.isPresented { showBell() }
+    }
+
+    /// The gear below the setup pages. Without an account there's nothing to set, so it leads to Diagnostics alone.
+    private func openSettingsBeforePairing() {
+        guard isOnAccount() else { return showConnectionSettings() }
+        let sheet = router.makeSettingsSheet()
+        sheet.didClose = { [weak self] in
+            Task { @MainActor in self?.finishDismissalIfDetached() }
+        }
+        presentCover(.connectionSettings, controller: sheet)
     }
 
     func showConnectionSettings() {
@@ -651,6 +664,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         if let contentController { updateHostedSceneState(in: contentController) }
         if let bell = coverController as? AttentionSheetController { bell.setSceneState(state) }
         if let diagnostics = coverController as? ConnectionSettingsContainer { diagnostics.setSceneState(state) }
+        (coverController as? SettingsSheet)?.setSceneState(state)
         presenceLifecycle.setSceneActive(environment, state == .foregroundActive)
     }
 

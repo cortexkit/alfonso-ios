@@ -508,16 +508,4 @@ enum SecretReplyFault: Error, Equatable, Sendable {
     case missing(String)
     case malformed(String)
     case unexpectedStatus(String)
-
-    var sentence: String {
-        switch self {
-        case .notAnObject:
-            "The computer's reply couldn't be read."
-        case let .missing(field), let .malformed(field):
-            "The computer's reply is missing \(field) or has it in a form this app doesn't know."
-        case .unexpectedStatus:
-            // The status is the computer's text, so it is never shown.
-            "The computer answered in a way this app didn't expect."
-        }
-    }
 }

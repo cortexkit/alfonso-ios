@@ -34,6 +34,8 @@ struct RealtimeRefusal: Error, Equatable {
     var routingCode: String?
     var reason: String?
     var cardID: String?
+    /// The computer's own reason, only to be said. What the app does goes by the code.
+    var told: RefusalReason?
 
     var serviceCause: VoiceServiceCause? {
         VoiceServiceCause.read(code: code, reason: reason, hasApprovalCard: cardID != nil)
@@ -52,18 +54,19 @@ struct RealtimeRefusal: Error, Equatable {
         return RealtimeRefusal(
             code: code, transient: detail["class"] as? String == "transient", retryAfterMs: retry?.intValue,
             routingCode: detail["routing_code"] as? String, reason: detail["reason"] as? String,
-            cardID: code == VoiceRefusal.spendingLimitCode ? detail["card_id"] as? String : nil)
+            cardID: code == VoiceRefusal.spendingLimitCode ? detail["card_id"] as? String : nil, told: VoiceRefusal.told(in: object))
     }
 
     /// The computer's coded refusal inside a transport error, when there is one.
     static func from(_ error: any Error) -> RealtimeRefusal? {
         if let refusal = error as? RealtimeRefusal { return refusal }
         if let voice = error as? VoiceRefusal {
-            return RealtimeRefusal(code: voice.code, routingCode: voice.routingCode, reason: voice.reason, cardID: voice.cardID)
+            return RealtimeRefusal(code: voice.code, routingCode: voice.routingCode, reason: voice.reason, cardID: voice.cardID,
+                                   told: voice.told)
         }
         if let tracked = error as? ManagementTrackedCallError { return from(tracked.underlying) }
         guard let code = error.managementCode else { return nil }
-        var refusal = RealtimeRefusal(code: code)
+        var refusal = RealtimeRefusal(code: code, told: RefusalReason(error, from: VoiceWire.mediaModule))
         if case let .object(detail)? = error.managementDetail {
             if case let .string(kind)? = detail["class"] { refusal.transient = kind == "transient" }
             for key in ["retry_after_ms", "retryAfterMs"] {

@@ -67,8 +67,8 @@ import UIKit
         ], gap: 6), horizontally: 4)
     }
 
-    static func heldApproval(_ computer: String) -> UIView {
-        ApprovalUI.padded(ApprovalUI.text("\(SecretsViewModel.capitalized(computer)) holds the approval, but the request isn't answered yet.",
+    static func heldApproval(_ computer: String?) -> UIView {
+        ApprovalUI.padded(ApprovalUI.text(String(localized: .Elicitations.approvalHeld(computer: computer.map(SecretsViewModel.capitalized))),
                                           AskPageFonts.body, Palette.inkSoft), horizontally: 4)
     }
 

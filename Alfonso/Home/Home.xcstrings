@@ -2197,18 +2197,6 @@
         }
       }
     },
-    "flows_empty_sign": {
-      "comment": "VoiceOver label of a large sign on the empty page “Flows”: boxes joined by arrows. A flow is an automation.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Workflow"
-          }
-        }
-      }
-    },
     "fonso": {
       "comment": "In place of a Fonso’s name that nobody knows, where names stand as titles. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
@@ -3209,6 +3197,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Can’t reach it"
+          }
+        }
+      }
+    },
+    "journey_note_disk_full": {
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below the step “Waiting for … to take it”, while the move waits by itself. computer: the one it moves to, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn’t have enough free disk space. The move goes on once there is room."
+          }
+        }
+      }
+    },
+    "journey_note_disk_full__the_other_computer": {
+      "comment": "On the page of a Fonso, one of the person’s AI partners, about its move to another computer. Below the step “Waiting for … to take it”, while the move waits by itself. The same without the computer’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The other computer doesn’t have enough free disk space. The move goes on once there is room."
           }
         }
       }
@@ -6622,13 +6634,13 @@
       }
     },
     "setup_until_morning": {
-      "comment": "Button on the page that puts a Fonso to sleep or keeps others from disturbing it: how long. A Fonso is one of the person’s AI partners. Eight in the morning, today or tomorrow.",
+      "comment": "Button on the page that puts a Fonso to sleep or keeps others from disturbing it: how long. A Fonso is one of the person’s AI partners. time: eight in the morning, today or tomorrow, as the iPhone writes it, such as 08:00 or 8:00 AM.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Until 08:00"
+            "value": "Until %(time)@"
           }
         }
       }
@@ -7281,6 +7293,18 @@
         }
       }
     },
+    "work_busy": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. The person pressed one of them, and several tries didn’t help.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer is busy with this worker. Try again in a moment."
+          }
+        }
+      }
+    },
     "work_campaign": {
       "comment": "Kind of work that a Fonso gives out: several AI models write and check a plan for something new.",
       "extractionState": "manual",
@@ -7305,6 +7329,18 @@
         }
       }
     },
+    "work_cant_pause": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. The person pressed “Pause”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This kind of work can't be paused."
+          }
+        }
+      }
+    },
     "work_consult": {
       "comment": "Kind of a worker to which a Fonso gives work. It’s a name that the app gave it; keep it. It gives advice; several AI models think about one question.",
       "extractionState": "manual",
@@ -7313,6 +7349,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Athena"
+          }
+        }
+      }
+    },
+    "work_dont_stop": {
+      "comment": "On the sheet that asks before a Fonso’s worker is stopped. A Fonso is one of the person’s AI partners. Button that closes it: the worker goes on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't stop"
           }
         }
       }
@@ -7401,6 +7449,30 @@
         }
       }
     },
+    "work_no_answer": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. The person pressed one of them; it may have worked all the same. Its state: that of the worker, at the top of the card. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ hasn't answered. Look at its state before you try again."
+          }
+        }
+      }
+    },
+    "work_no_answer__the_computer": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. The person pressed one of them; it may have worked all the same. Its state: that of the worker, at the top of the card. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer hasn't answered. Look at its state before you try again."
+          }
+        }
+      }
+    },
     "work_not_loaded": {
       "comment": "Short notice after a tap on a piece of work. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
@@ -7409,6 +7481,78 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't load the work item. Try again."
+          }
+        }
+      }
+    },
+    "work_not_there": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This worker isn't on %(computer)@ any more."
+          }
+        }
+      }
+    },
+    "work_not_there__the_computer": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This worker isn't on the computer any more."
+          }
+        }
+      }
+    },
+    "work_only_fonso": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. It: the worker’s work, which is halted. name: the Fonso’s, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only %(name)@ can start it again."
+          }
+        }
+      }
+    },
+    "work_only_fonso__the_fonso": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. It: the worker’s work, which is halted. Use this form when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the Fonso can start it again."
+          }
+        }
+      }
+    },
+    "work_only_looks": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. Why there are no such buttons. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone may only look at workers on %(computer)@. What each device may do is set on the computer."
+          }
+        }
+      }
+    },
+    "work_only_looks__the_computer": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. Why there are no such buttons. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone may only look at workers on the computer. What each device may do is set on the computer."
           }
         }
       }
@@ -7449,6 +7593,78 @@
         }
       }
     },
+    "work_pause": {
+      "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. Button. A command: halts the worker, which can go on later.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "work_pause_spoken": {
+      "comment": "VoiceOver reads it for the button “Pause” on the card of a piece of work. A command. Mason is the kind of worker that writes code; it’s a name that the app gave it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause this mason"
+          }
+        }
+      }
+    },
+    "work_paused_by": {
+      "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. State of the work: the Fonso halted it, and it can go on later. name: that Fonso’s, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused by %(name)@"
+          }
+        }
+      }
+    },
+    "work_paused_by__the_fonso": {
+      "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. State of the work: the Fonso halted it, and it can go on later. Use this form when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused by the Fonso"
+          }
+        }
+      }
+    },
+    "work_paused_by_you": {
+      "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. State of the work: the person halted it, and it can go on later.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused by you"
+          }
+        }
+      }
+    },
+    "work_pausing": {
+      "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. In place of the button “Pause” while the computer does it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausing…"
+          }
+        }
+      }
+    },
     "work_provider": {
       "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. Label before the name of the company behind the AI model, such as OpenAI.",
       "extractionState": "manual",
@@ -7469,6 +7685,78 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ran for"
+          }
+        }
+      }
+    },
+    "work_refused": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. The person pressed one of them. computer: its name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ refused it."
+          }
+        }
+      }
+    },
+    "work_refused__the_computer": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. The person pressed one of them. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused it."
+          }
+        }
+      }
+    },
+    "work_resume": {
+      "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. Button. A command: the halted worker goes on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume"
+          }
+        }
+      }
+    },
+    "work_resume_sent": {
+      "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. In place of the button “Resume” while the computer does it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resuming…"
+          }
+        }
+      }
+    },
+    "work_resume_spoken": {
+      "comment": "VoiceOver reads it for the button “Resume” on the card of a piece of work. A command. Mason is the kind of worker that writes code; it’s a name that the app gave it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume this mason"
+          }
+        }
+      }
+    },
+    "work_resuming": {
+      "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. State of the work: it was halted and is about to go on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resuming…"
           }
         }
       }
@@ -7629,6 +7917,42 @@
         }
       }
     },
+    "work_step_of_paused_plan": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. Why there are no such buttons. This: the worker’s work. name: the Fonso’s, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is one step of a larger plan, and the plan is paused. It goes on when %(name)@ resumes the plan."
+          }
+        }
+      }
+    },
+    "work_step_of_paused_plan__the_fonso": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. Why there are no such buttons. This: the worker’s work. Use this form when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is one step of a larger plan, and the plan is paused. It goes on when the Fonso resumes the plan."
+          }
+        }
+      }
+    },
+    "work_step_of_plan": {
+      "comment": "Below the buttons that pause, resume or stop a Fonso’s worker. A Fonso is one of the person’s AI partners. Why there are no such buttons. This: the worker’s work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is one step of a larger plan. Its Fonso can pause or stop the whole plan."
+          }
+        }
+      }
+    },
     "work_still_running": {
       "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. After the label “Finished”, in place of a time.",
       "extractionState": "manual",
@@ -7637,6 +7961,162 @@
           "stringUnit": {
             "state": "translated",
             "value": "Still running"
+          }
+        }
+      }
+    },
+    "work_stop": {
+      "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. Button. A command: ends the worker for good. The dots mean that a question comes first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop…"
+          }
+        }
+      }
+    },
+    "work_stop_and_lose": {
+      "comment": "On the sheet that asks before a Fonso’s worker is stopped. A Fonso is one of the person’s AI partners. Red button. A command. It: the unfinished work that the sheet names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop and lose it"
+          }
+        }
+      }
+    },
+    "work_stop_loses_both": {
+      "comment": "On the sheet that asks before a Fonso’s worker is stopped. A Fonso is one of the person’s AI partners. A commit is a saved step of the work in Git. Its: the worker’s. count: how many commits. The words between two pairs of asterisks are drawn bold; keep both pairs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "This is lost: **%(count)lld commit** that is only in its own copy of the project, and **files that aren't committed yet**."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "This is lost: **%(count)lld commits** that are only in its own copy of the project, and **files that aren't committed yet**."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "work_stop_loses_commits": {
+      "comment": "On the sheet that asks before a Fonso’s worker is stopped. A Fonso is one of the person’s AI partners. A commit is a saved step of the work in Git. Its: the worker’s. count: how many commits. The words between two pairs of asterisks are drawn bold; keep both pairs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "This is lost: **%(count)lld commit** that is only in its own copy of the project."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "This is lost: **%(count)lld commits** that are only in its own copy of the project."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "work_stop_loses_files": {
+      "comment": "On the sheet that asks before a Fonso’s worker is stopped. A Fonso is one of the person’s AI partners. A commit is a saved step of the work in Git; these files are in none. The words between two pairs of asterisks are drawn bold; keep both pairs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is lost: **files that aren't committed yet**."
+          }
+        }
+      }
+    },
+    "work_stop_loses_unknown": {
+      "comment": "On the sheet that asks before a Fonso’s worker is stopped. A Fonso is one of the person’s AI partners. It: the worker. The computer couldn’t say what would be lost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What it hasn't handed over yet may be lost."
+          }
+        }
+      }
+    },
+    "work_stop_now": {
+      "comment": "On the sheet that asks before a Fonso’s worker is stopped. A Fonso is one of the person’s AI partners. Red button. A command. Nothing is lost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "work_stop_question": {
+      "comment": "On the sheet that asks before a Fonso’s worker is stopped. A Fonso is one of the person’s AI partners. Its title. Mason is the kind of worker that writes code; it’s a name that the app gave it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop this mason?"
+          }
+        }
+      }
+    },
+    "work_stop_spoken": {
+      "comment": "VoiceOver reads it for the button “Stop…” on the card of a piece of work. A command. Mason is the kind of worker that writes code; it’s a name that the app gave it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop this mason"
+          }
+        }
+      }
+    },
+    "work_stop_told": {
+      "comment": "On the sheet that asks before a Fonso’s worker is stopped. A Fonso is one of the person’s AI partners. It: the worker’s work. name: the Fonso’s, such as Cedar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ sees that you stopped it, and won't start it again unless you ask."
+          }
+        }
+      }
+    },
+    "work_stop_told__the_fonso": {
+      "comment": "On the sheet that asks before a Fonso’s worker is stopped. A Fonso is one of the person’s AI partners. It: the worker’s work. Use this form when the Fonso’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso sees that you stopped it, and won't start it again unless you ask."
           }
         }
       }
@@ -7665,6 +8145,18 @@
         }
       }
     },
+    "work_transcript": {
+      "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. Small button beside one that stops the worker: opens the messages between the worker and its AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcript"
+          }
+        }
+      }
+    },
     "work_variant": {
       "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. Label before how hard the AI model thinks, such as high.",
       "extractionState": "manual",
@@ -7685,6 +8177,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting"
+          }
+        }
+      }
+    },
+    "work_waits_for_account": {
+      "comment": "On the card of a piece of work that a Fonso gave to a worker. A Fonso is one of the person’s AI partners. State of the work: every account with an AI provider is used up for now. It goes on by itself when one can be used again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waits for a free account"
           }
         }
       }

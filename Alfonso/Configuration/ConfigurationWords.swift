@@ -1,63 +1,66 @@
 import Foundation
+import SignedKit
 import SubcFed
 
 enum ConfigurationWords {
-    static let notAPermission = "These choices don’t grant permission or change the tools workers can use."
-    static func unavailableHere(_ computer: String) -> String { "Not available on \(computer)." }
-    static let toolListUnavailable = "Couldn’t list these tools right now."
-    static let changed = "What it is made of changed while you were changing it. Check your changes and save again."
-    static let moving = "It is moving to another computer. Make the change after the move."
-    static let runsElsewhere = "It runs on another computer now. Go back and open this page again to make the change."
-    static let checking = "Checking whether it saved…"
-    static let checkAgain = "Check again"
-    static let leaveTitle = "Leave this page?"
-    static let leave = "Leave"
-    static let stay = "Stay"
+    static let notAPermission = String(localized: .Configuration.makeupHelpNote)
+    static func unavailableHere(_ computer: String) -> String { String(localized: .Configuration.makeupNotHere(computer: computer)) }
+    static let toolListUnavailable = String(localized: .Configuration.makeupNotListable)
+    static let changed = String(localized: .Configuration.makeupChanged)
+    static let moving = String(localized: .Configuration.makeupIsMoving)
+    static let runsElsewhere = String(localized: .Configuration.makeupRunsElsewhere)
+    static let checking = String(localized: .Configuration.makeupCheckingSave)
+    static let checkAgain = String(localized: .Configuration.makeupCheckAgain)
+    static let leaveTitle = String(localized: .Configuration.makeupLeaveTitle)
+    static let leave = String(localized: .Configuration.makeupLeave)
+    static let stay = String(localized: .Configuration.makeupStay)
     static func leaveMessage(_ computer: String, dropsChanges: Bool) -> String {
-        "\(computer) hasn't confirmed the last change, so it may still arrive."
-            + (dropsChanges ? " Changes that weren't sent are dropped." : "")
+        let unconfirmed = String(localized: .Configuration.makeupLeaveText(computer: computer))
+        return dropsChanges ? unconfirmed + " " + String(localized: .Configuration.makeupLeaveDrops) : unconfirmed
     }
-    static let notSaved = "Not saved. Your changes are still here."
-    static func tooOld(_ computer: String) -> String { "This needs a newer CortexKit on \(computer)." }
+    static let notSaved = String(localized: .Configuration.makeupNotSaved)
+    static func tooOld(_ computer: String) -> String { String(localized: .Configuration.makeupTooOld(computer: computer)) }
     /// For a change that was possible when it was made and isn't any more.
-    static func notOffered(_ title: String) -> String { "\(title) isn't offered anymore. Take the change back, or choose something else." }
-    static func busy(_ computer: String) -> String { "A service on \(computer) is starting or busy. Try again in a moment." }
-    static let flowUnconfirmed = "Turning this flow on is still waiting for setup. Press Save again to check."
-    static let abilityWithdrawalUnconfirmed = "Access is off. Work that was already started may still finish."
+    static func notOffered(_ title: String) -> String { String(localized: .Configuration.makeupNotOffered(title: title)) }
+    static func busy(_ computer: String) -> String { String(localized: .Configuration.makeupBusy(computer: computer)) }
+    static let flowUnconfirmed = String(localized: .Configuration.makeupSetUpLater)
+    static let abilityWithdrawalUnconfirmed = String(localized: .Configuration.makeupMayFinish)
     /// A refused check covers every ability in the request, so it is said once and names none of them.
-    static let checkIncomplete = "\(notSaved) \(VerificationWords.incomplete)"
+    static let checkIncomplete = String(localized: .Configuration.makeupNotVerified)
 
-    static func abilityGrantLimit(_ limit: Int) -> String { "Turn on or update at most \(limit) abilities in one save." }
-    static let skillsChanged = "Skills changed. Review your choices again."
-    static let skillsUnavailable = "Skills aren’t available right now."
-    static let noSkills = "No skills are available."
-    /// What the three choices do, each under its own name.
-    static func skillsHelp(_ name: String) -> [(choice: ConfigurationWire.SkillDelivery, does: String)] {
-        [(.off, "hides a skill."), (.search, "lets \(name) find it when needed."), (.pinned, "also puts a shortcut in the prompt.")]
+    static func abilityGrantLimit(_ limit: Int) -> String { String(localized: .Configuration.makeupAtMost(count: limit)) }
+    static let skillsChanged = String(localized: .Configuration.makeupSkillsChanged)
+    static let skillsUnavailable = String(localized: .Configuration.makeupNoSkillsNow)
+    static let noSkills = String(localized: .Configuration.makeupNoSkills)
+    /// What the three choices do. Each sentence says its choice's name.
+    static func skillsHelp(_ name: String?) -> [(choice: ConfigurationWire.SkillDelivery, meaning: String)] {
+        [(.off, String(localized: .Configuration.makeupOffMeans)),
+         (.search, String(localized: .Configuration.makeupSkillSearchMeans(name: name))),
+         (.pinned, String(localized: .Configuration.makeupSkillPinnedMeans))]
     }
 
-    static let sourceUnavailable = "The source is unavailable."
+    static let sourceUnavailable = String(localized: .Configuration.makeupWhySource)
 
     /// `otherwise` is what to say when the computer names no reason, or one this build doesn't know.
-    static func skillReason(_ code: String?, otherwise: String = "This choice can’t be changed now.") -> String {
+    static func skillReason(_ code: String?, otherwise: String = String(localized: .Configuration.makeupWhyOther)) -> String {
         switch code {
-        case "persona_required": "Required by this persona."
-        case "pin_limit": "The limit of pinned skills is reached."
-        case "conflicting_choices": "Older saved choices disagree. Choose again."
+        case "persona_required": String(localized: .Configuration.makeupWhyRequired)
+        case "pin_limit": String(localized: .Configuration.makeupWhyLimit)
+        case "conflicting_choices": String(localized: .Configuration.makeupWhyDisagree)
         case "source_unavailable": sourceUnavailable
-        case "not_installed": "This skill isn’t installed."
-        case "permission_required": "Permission is required."
+        case "not_installed": String(localized: .Configuration.makeupWhyNotInstalled)
+        case "permission_required": String(localized: .Configuration.makeupWhyPermission)
         default: otherwise
         }
     }
 
     static func skillSource(_ kind: String) -> String {
         switch kind {
-        case "shared": "Shared folder"
-        case "project": "Project folder"
-        case "package": "Package"
-        case "plugin_package": "Plugin package"
-        default: "Skill source"
+        case "shared": String(localized: .Configuration.makeupSourceShared)
+        case "project": String(localized: .Configuration.makeupSourceProject)
+        case "package": String(localized: .Configuration.makeupSourcePackage)
+        case "plugin_package": String(localized: .Configuration.makeupSourcePlugin)
+        default: String(localized: .Configuration.makeupSourceOther)
         }
     }
 
@@ -65,91 +68,110 @@ enum ConfigurationWords {
     static func shortcut(_ state: ConfigurationWire.Skill.PinState) -> String? {
         switch state {
         case .absent, .present: nil
-        case .pending_add: "Waiting to add the shortcut to the prompt."
-        case .pending_remove: "Waiting to remove the shortcut from the prompt."
-        case .unknown: "Couldn’t check whether the prompt has its shortcut."
+        case .pending_add: String(localized: .Configuration.makeupShortcutAdded)
+        case .pending_remove: String(localized: .Configuration.makeupShortcutRemoved)
+        case .unknown: String(localized: .Configuration.makeupShortcutUnknown)
         }
     }
 
-    static func count(_ n: Int, _ singular: String, _ plural: String) -> String {
-        "\(n) \(n == 1 ? singular : plural)"
-    }
+    static func changes(_ n: Int) -> String { String(localized: .Configuration.makeupChanges(count: n)) }
 
     /// What each way of giving an Alfonso its tools means, for the Tools tab's explanation.
-    static func deliveryMeaning(_ delivery: ConfigurationWire.Delivery, name: String) -> String {
+    static func deliveryMeaning(_ delivery: ConfigurationWire.Delivery, name: String?) -> String {
         switch delivery {
-        case .direct: sentence("\(name) sees the tools in its tool list.")
-        case .pinned: "A short note tells \(name) how to call the tools from code."
-        case .search: sentence("\(name) looks up the tools when it needs them.")
+        case .direct: sentence(String(localized: .Configuration.makeupDirectMeans(name: name)))
+        case .pinned: String(localized: .Configuration.makeupPinnedMeans(name: name))
+        case .search: sentence(String(localized: .Configuration.makeupSearchMeans(name: name)))
         }
     }
 
-    static func plugins(_ name: String) -> String {
-        "Choose which services \(name) can use."
+    static func plugins(_ name: String?) -> String {
+        String(localized: .Configuration.makeupPluginsHint(name: name))
     }
 
     /// Below a plugin whose permission counts on more than this computer.
-    static let onAllComputers = "On all your computers"
+    static let onAllComputers = String(localized: .Configuration.makeupEverywhere)
     /// In its place while the person is turning it off.
-    static let turnsOffEverywhere = "Turns off on all your computers"
+    static let turnsOffEverywhere = String(localized: .Configuration.makeupOffEverywhere)
     /// Above Save, because the plugin's own row may be on another tab.
     static func alsoTurnsOffElsewhere(_ count: Int) -> String {
-        let plugins = count == 1 ? "a plugin" : "\(count) plugins"
-        return "This also turns off \(plugins) on your other computers."
+        String(localized: .Configuration.makeupEndsElsewhere(count: count))
     }
-    static let tooManyPlugins = "Too many at once. Untick some, save, then turn on the rest."
+    static let tooManyPlugins = String(localized: .Configuration.makeupTooManyPlugins)
     /// What was signed for a plugin doesn't count on its computer any more, for example because the plugin was updated.
-    static let pluginAccessChanged = "This has changed in the meantime."
+    static let pluginAccessChanged = String(localized: .Configuration.makeupPluginAccessChanged)
     /// For a plugin that the person has read about as counting on all computers.
     static func pluginOnlyHereNow(_ title: String, computer: String) -> String {
-        "\(title) would only count on \(computer) now, so it stays off. Save again if you want that."
+        String(localized: .Configuration.makeupPluginHereOnlyNow(title: title, computer: computer))
     }
-    static func pluginOnlyHereSoFar(_ title: String, computer: String) -> String { "\(title) is on, but only on \(computer) so far." }
+    static func pluginOnlyHereSoFar(_ title: String, computer: String) -> String { String(localized: .Configuration.makeupPluginOnlySoFar(title: title, computer: computer)) }
     /// On the sheet, before the person signs for the others.
-    static func pluginLeftOut(_ title: String, why: String) -> String { "\(title) isn't part of this and stays off. \(why)" }
+    static func pluginLeftOut(_ title: String, why: String) -> String { String(localized: .Configuration.makeupPluginLeftOut(title: title, reason: why)) }
     /// Above the lines of a sheet that comes after the rest of a Save.
-    static let restIsSaved = "Everything else is saved."
-    static func pluginNotAllowed(_ title: String) -> String { "\(title) stays off, because this wasn't allowed." }
+    static let restIsSaved = String(localized: .Configuration.makeupRestSaved)
+    static func pluginNotAllowed(_ title: String) -> String { String(localized: .Configuration.makeupPluginNotAllowed(title: title)) }
     /// The person has signed, and the computer doesn't have it yet.
-    static let pluginOnlyToSend = "You've already allowed this. It only has to be sent."
+    static let pluginOnlyToSend = String(localized: .Configuration.makeupPluginToSend)
 
     /// A Turn off was dropped because a fresh plugin list shows its row differently from the one reviewed.
-    static let pluginChanged = "This permission changed. Review it again."
+    static let pluginChanged = String(localized: .Configuration.makeupPluginChanged)
 
     /// A fresh plugin list and Approvals' own row show the grant still standing after a revoke stopped waiting.
-    static func pluginStillOn(_ title: String) -> String { "\(title) is still on." }
+    static func pluginStillOn(_ title: String) -> String { String(localized: .Configuration.makeupPluginNotYetOff(title: title)) }
 
-    static func abilities(_ name: String) -> String {
-        "Choose what \(name) can access. To turn an ability on, verify it’s you."
+    /// The computer names one thing in English, such as "mailbox".
+    static func plural(_ noun: String) -> String {
+        ["s", "x", "z", "ch", "sh"].contains(where: noun.hasSuffix) ? "\(noun)es" : "\(noun)s"
     }
 
-    static func automaticFlows(_ name: String) -> String { "CortexKit sets these up for \(name)." }
-    static func onDemandFlows(_ name: String) -> String { sentence("\(name) can use the same flow more than once.") }
+    /// What a tap in a list means beyond the ticks that it left, or why it changed nothing.
+    static func pickNote(_ state: TickList.State, section: ConfigurationWire.Choices.Section) -> String? {
+        if state.needs != nil {
+            return String(localized: section.max == 1 ? .Configuration.makeupPickOne : .Configuration.makeupPickLimit(count: section.max))
+        }
+        guard let id = state.noLongerFollows, let whole = section.options.first(where: { $0.id == id }) else { return nil }
+        let noun = plural(section.item_noun), name = whole.name ?? whole.label
+        let note: LocalizedStringResource = switch whole.more {
+        case nil: .Configuration.makeupPickNotFollowed(noun: noun, name: name)
+        case 1?: .Configuration.makeupPickNotFollowedOne(noun: noun, name: name)
+        case let more?: .Configuration.makeupPickNotFollowedMore(noun: noun, name: name, count: more)
+        }
+        return String(localized: note)
+    }
+
+    static func abilities(_ name: String?) -> String {
+        String(localized: .Configuration.makeupAbilitiesHint(name: name))
+    }
+
+    static func automaticFlows(_ name: String?) -> String { String(localized: .Configuration.makeupAutomaticHint(name: name)) }
+    static func onDemandFlows(_ name: String?) -> String { sentence(String(localized: .Configuration.makeupOnDemandHint(name: name))) }
     /// How many copies of a flow are running for the Alfonso, beside the flow's setting.
-    static func active(_ count: Int) -> String { "\(count) active" }
+    static func active(_ count: Int) -> String { String(localized: .Configuration.makeupActive(count: count)) }
 
     /// The lock's reason for an automation that comes with an ability and is switched there.
     static func comesWith(_ item: ConfigurationWire.Flow, abilities: [ConfigurationWire.Ability]?) -> String? {
-        item.fromAbility.map { id in "Comes with \(abilities?.first { $0.ability == id }?.title ?? id)" }
+        item.fromAbility.map { id in String(localized: .Configuration.makeupWithAbility(ability: abilities?.first { $0.ability == id }?.title ?? id)) }
     }
 
-    /// Start a sentence with a capital when the name falls back to "the Fonso".
+    /// Starts a sentence with a capital, also when a name written in small letters comes first.
     static func sentence(_ text: String) -> String { text.prefix(1).uppercased() + text.dropFirst() }
 
     static func counts(_ snapshot: ConfigurationWire.Snapshot) -> String {
-        var counts = [count(snapshot.capabilities.count, "capability", "capabilities"), count(snapshot.flows.count, "flow", "flows")]
+        var counts = [String(localized: .Configuration.makeupCapabilities(count: snapshot.capabilities.count)),
+                      String(localized: .Configuration.makeupFlowCount(count: snapshot.flows.count))]
         if let inventory = snapshot.skillInventory, inventory.unavailableSources.isEmpty {
-            counts.append(count(inventory.items.count, "skill", "skills"))
+            let skills = inventory.items.count
+            counts.append(String(localized: .Configuration.makeupSkillCount(count: String(skills), skills: skills)))
         }
         return counts.joined(separator: ", ")
     }
 
     static func need(_ raw: String?) -> String {
         switch raw {
-        case "mandatory": "Mandatory"
-        case "recommended": "Recommended"
-        case "optional": "Optional"
-        case nil: "Not in the persona"
+        case "mandatory": String(localized: .Configuration.makeupMandatory)
+        case "recommended": String(localized: .Configuration.makeupRecommended)
+        case "optional": String(localized: .Configuration.makeupOptional)
+        case nil: String(localized: .Configuration.makeupOutside)
         case let value?: plain(value)
         }
     }
@@ -159,13 +181,13 @@ enum ConfigurationWords {
     }
 
     static func pluginState(_ value: String) -> String {
-        ModuleNames.knownName(for: value) ?? "Status unknown"
+        ModuleNames.knownName(for: value) ?? String(localized: .Configuration.makeupStateUnknown)
     }
 
     static func moduleState(_ state: String, module: String?, computer: String) -> String? {
         switch ConfigurationWire.ItemState(rawValue: state) {
-        case .provider_missing: module.map { "Needs \(ModuleNames.name(for: $0)), which \(computer) doesn’t run." }
-        case .provider_down: "\(module.map { ModuleNames.name(for: $0) } ?? "The module") isn’t running right now."
+        case .provider_missing: module.map { String(localized: .Configuration.makeupNeedsPart(part: ModuleNames.name(for: $0), computer: computer)) }
+        case .provider_down: String(localized: .Configuration.makeupNotRunning(part: module.map { ModuleNames.name(for: $0) }))
         case .refused, nil: plain(state)
         default: nil
         }
@@ -175,77 +197,95 @@ enum ConfigurationWords {
         switch code {
         case "configuration_changed": changed
         case "skill_inventory_stale": skillsChanged
-        case "skill_source_unavailable": "The skill source is unavailable. Nothing was saved."
+        case "skill_source_unavailable": String(localized: .Configuration.makeupNoSource)
         case "agent_moving": moving
         case "agent_held_elsewhere": runsElsewhere
-        case "delivery_not_allowed", "invalid": "One of the ways you picked isn’t allowed for its item. Nothing was saved."
-        case "item_locked", "hire_in_progress": "One of the items you changed can’t be changed. Nothing was saved."
-        case "served_by_unknown": "A module you picked doesn’t serve that on \(computer). Nothing was saved."
-        case "tool_name_clash": "Two tools would have the same name. Nothing was saved."
-        case "operator_carrier_required": "Only you can change this, from this app or a paired phone. Nothing was saved."
-        case "flow_change_pending": "This flow is already waiting for setup."
-        case "flow_change_must_be_alone": "Save this flow separately from other changes."
-        case "flow_not_installed": "Install this flow in the Catalog first."
-        case "flow_unavailable": "This flow isn’t available right now."
-        case "flow_change_refused": "Automations refused to turn on this flow."
-        default: "\(computer) refused the change. Nothing was saved."
+        case "delivery_not_allowed", "invalid": String(localized: .Configuration.makeupNoWay)
+        case "item_locked", "hire_in_progress": String(localized: .Configuration.makeupNoItem)
+        case "served_by_unknown": String(localized: .Configuration.makeupNoModule(computer: computer))
+        case "tool_name_clash": String(localized: .Configuration.makeupNoClash)
+        case "operator_carrier_required": String(localized: .Configuration.makeupNoRight)
+        case "flow_change_pending": String(localized: .Configuration.makeupNoPending)
+        case "flow_change_must_be_alone": String(localized: .Configuration.makeupNoAlone)
+        case "flow_not_installed": String(localized: .Configuration.makeupNoFlowThere)
+        case "flow_unavailable": String(localized: .Configuration.makeupNoFlowNow)
+        case "flow_change_refused": String(localized: .Configuration.makeupNoFlowRefused)
+        default: String(localized: .Configuration.makeupNoChange(computer: computer))
         }
     }
 
     static func pluginRefusal(_ error: Error, title: String, on: Bool, computer: String) -> String {
-        let stays = on ? "off" : "on"
         if error.storeBusyRetryDelay != nil { return busy(computer) }
-        switch error.managementCode {
-        case "operator_confirmation_declined": return "\(title) stays \(stays). \(VerificationWords.incomplete)"
-        case "operator_confirmation_unavailable" where reason(error) == "route_closed":
+        // A refused change leaves the switch as it was, so turning on ends with "stays off".
+        let words: LocalizedStringResource = switch error.managementCode {
+        case "operator_confirmation_unavailable" where on && reason(error) == "route_closed":
             // A Turn off leaves the draft as it is sent, so Save alone wouldn't try again.
-            return "\(title) stays \(stays). \(VerificationWords.incomplete)" + (on ? " Save again to try once more." : "")
-        case "operator_confirmation_unavailable":
-            return "\(title) stays \(stays). \(VerificationWords.incomplete)"
-        case "plugin_not_installed": return "\(title) isn’t installed on \(computer) any more, so it stays \(stays)."
+            .Configuration.makeupStaysOffVerifyAgain(title: title)
+        case "operator_confirmation_declined", "operator_confirmation_unavailable":
+            on ? .Configuration.makeupStaysOffVerify(title: title) : .Configuration.makeupStaysOnVerify(title: title)
+        case "plugin_not_installed":
+            on ? .Configuration.makeupStaysOffNotInstalled(title: title, computer: computer) : .Configuration.makeupStaysOnNotInstalled(title: title, computer: computer)
         case "plugin_install_changed":
-            return "\(title) changed while you confirmed, so it stays \(stays). Save again to confirm it as it is now."
-        case "unknown_agent": return "Service Connections doesn’t know this Fonso yet, so \(title) stays \(stays)."
+            on ? .Configuration.makeupStaysOffInstallChanged(title: title) : .Configuration.makeupStaysOnInstallChanged(title: title)
+        case "unknown_agent":
+            on ? .Configuration.makeupStaysOffFonsoUnknown(title: title) : .Configuration.makeupStaysOnFonsoUnknown(title: title)
         case "fleet_unavailable":
-            return "Service Connections couldn’t read your Fonsos just now, so \(title) stays \(stays). Save again to try once more."
-        case "store_failure": return "Service Connections couldn’t save the change, so \(title) stays \(stays)."
+            on ? .Configuration.makeupStaysOffFonsosNotRead(title: title) : .Configuration.makeupStaysOnFonsosNotRead(title: title)
+        case "store_failure":
+            on ? .Configuration.makeupStaysOffNotStored(title: title) : .Configuration.makeupStaysOnNotStored(title: title)
         case "operator_authority_required", "plugin_access_service_required", "not_exposed":
-            return "\(computer) didn’t let this app switch plugins, so \(title) stays \(stays)."
-        default: return "Service Connections refused, so \(title) stays \(stays)."
+            on ? .Configuration.makeupStaysOffNoRight(computer: computer, title: title) : .Configuration.makeupStaysOnNoRight(computer: computer, title: title)
+        default:
+            on ? .Configuration.makeupStaysOffRefused(title: title) : .Configuration.makeupStaysOnRefused(title: title)
         }
+        return String(localized: words)
     }
 
     static func abilityRefusal(_ error: Error, title: String, computer: String?, on: Bool, noun: String?,
                                currentAbility: ConfigurationWire.Ability?) -> String {
         let here = computer ?? HiringWords.unnamedComputer
-        let stays = on ? "off" : "on"
-        let start = "\(title) stays \(stays):"
-        let module = "Browser and Computer Use"
         if error.storeBusyRetryDelay != nil { return busy(here) }
         if let reader = readerRefusal(error, title: title, computer: here,
                                       currentAbility: currentAbility) { return reader }
-        switch (error.managementCode, reason(error)) {
-        case ("operator_confirmation_declined", _): return "\(title) stays \(stays). \(VerificationWords.incomplete)"
-        case ("operator_confirmation_unavailable", _): return "\(title) stays \(stays). \(VerificationWords.incomplete) Try again."
-        case ("ability_changed", _): return "\(title)’s choices changed on \(here). The page shows the new list; choose again."
-        case ("ability_store_unavailable", "setup_needed"):
-            return "\(title) needs access on \(here) first. Allow it there, then try again."
-        case ("ability_store_unavailable", _): return "\(start) what it reads isn’t on \(here)."
-        case ("ability_setup_declined", _): return "\(title) access was declined on \(here)."
+        // A refused change leaves the switch as it was, so turning on ends with "stays off".
+        let words: LocalizedStringResource = switch (error.managementCode, reason(error)) {
+        case ("operator_confirmation_declined", _):
+            on ? .Configuration.makeupStaysOffVerify(title: title) : .Configuration.makeupStaysOnVerify(title: title)
+        case ("operator_confirmation_unavailable", _):
+            on ? .Configuration.makeupStaysOffVerifyRetry(title: title) : .Configuration.makeupStaysOnVerifyRetry(title: title)
+        case ("ability_changed", _): .Configuration.makeupAbilityChoicesChanged(title: title, computer: here)
+        case ("ability_store_unavailable", "setup_needed"): .Configuration.makeupAbilityNeedsAccess(title: title, computer: here)
+        case ("ability_store_unavailable", _):
+            on ? .Configuration.makeupStaysOffAbilityNoSource(title: title, computer: here) : .Configuration.makeupStaysOnAbilityNoSource(title: title, computer: here)
+        case ("ability_setup_declined", _): .Configuration.makeupAbilityAccessDeclined(title: title, computer: here)
         case ("ability_nothing_to_pick", _):
-            return noun.map { "\(start) \(here) has no \($0) to choose from." } ?? "\(start) \(here) has nothing to choose from."
+            nothingToPick(noun, title: title, computer: here, on: on)
         case ("ability_not_installed", _), ("ability_unknown", _):
-            return "\(title) isn’t installed on \(here) any more, so it stays \(stays)."
-        case ("ability_grants_unavailable", _): return "\(start) \(module) couldn’t save the change. Try again."
+            on ? .Configuration.makeupStaysOffNotInstalled(title: title, computer: here) : .Configuration.makeupStaysOnNotInstalled(title: title, computer: here)
+        case ("ability_grants_unavailable", _):
+            on ? .Configuration.makeupStaysOffAbilityNotStored(title: title) : .Configuration.makeupStaysOnAbilityNotStored(title: title)
         case ("operator_authority_required", _), ("not_exposed", _):
-            return "\(start) \(here) didn’t let this app change abilities."
+            on ? .Configuration.makeupStaysOffAbilityNoRight(title: title, computer: here) : .Configuration.makeupStaysOnAbilityNoRight(title: title, computer: here)
         case ("invalid_request", "not_offered"), ("invalid_request", "too_many_picks"), ("invalid_request", "no_picks"):
-            return "\(start) what you chose isn’t on offer any more. Choose again."
-        case ("invalid_request", _): return "\(start) \(module) didn’t take the request."
-        case ("cancelled", _): return "\(start) the request was cancelled. Try again."
-        case ("unknown_method", _): return "\(start) \(module) on \(here) can’t change abilities yet."
-        default: return "\(start) \(module) refused."
+            on ? .Configuration.makeupStaysOffAbilityOffer(title: title) : .Configuration.makeupStaysOnAbilityOffer(title: title)
+        case ("invalid_request", _):
+            on ? .Configuration.makeupStaysOffAbilityNotTaken(title: title) : .Configuration.makeupStaysOnAbilityNotTaken(title: title)
+        case ("cancelled", _):
+            on ? .Configuration.makeupStaysOffAbilityCancelled(title: title) : .Configuration.makeupStaysOnAbilityCancelled(title: title)
+        case ("unknown_method", _):
+            on ? .Configuration.makeupStaysOffAbilityTooOld(title: title, computer: here) : .Configuration.makeupStaysOnAbilityTooOld(title: title, computer: here)
+        default:
+            on ? .Configuration.makeupStaysOffAbilityRefused(title: title) : .Configuration.makeupStaysOnAbilityRefused(title: title)
         }
+        return String(localized: words)
+    }
+
+    /// `noun` is the computer's own word for what an ability lets the person choose, such as "calendar".
+    private static func nothingToPick(_ noun: String?, title: String, computer: String, on: Bool) -> LocalizedStringResource {
+        guard let noun else {
+            return on ? .Configuration.makeupStaysOffAbilityNothing(title: title, computer: computer) : .Configuration.makeupStaysOnAbilityNothing(title: title, computer: computer)
+        }
+        return on ? .Configuration.makeupStaysOffAbilityNoItems(title: title, computer: computer, noun: noun) : .Configuration.makeupStaysOnAbilityNoItems(title: title, computer: computer, noun: noun)
     }
 
     private static func readerRefusal(_ error: Error, title: String, computer: String,
@@ -254,11 +294,11 @@ enum ConfigurationWords {
               case let .string(reason) = detail["reason"] else { return nil }
         let reader: (id: String, name: String)?
         switch detail["token"] {
-        case .string("cap/calendar.read@1"): reader = ("@cortexkit/ability-calendar", "Calendar")
-        case .string("cap/contacts.read@1"): reader = ("@cortexkit/ability-contacts", "Contacts")
-        case .string("cap/reminders.read@1"): reader = ("@cortexkit/ability-reminders", "Reminders")
-        case .string("cap/mail.read@1"): reader = ("@cortexkit/ability-mail", "Mail")
-        case .string("cap/messages.read@1"): reader = ("@cortexkit/ability-messages", "Messages")
+        case .string("cap/calendar.read@1"): reader = ("@cortexkit/ability-calendar", String(localized: .Configuration.makeupReaderCalendar))
+        case .string("cap/contacts.read@1"): reader = ("@cortexkit/ability-contacts", String(localized: .Configuration.makeupReaderContacts))
+        case .string("cap/reminders.read@1"): reader = ("@cortexkit/ability-reminders", String(localized: .Configuration.makeupReaderReminders))
+        case .string("cap/mail.read@1"): reader = ("@cortexkit/ability-mail", String(localized: .Configuration.makeupReaderMail))
+        case .string("cap/messages.read@1"): reader = ("@cortexkit/ability-messages", String(localized: .Configuration.makeupReaderMessages))
         default: reader = nil
         }
         let matching = reader.flatMap { reader in
@@ -268,18 +308,51 @@ enum ConfigurationWords {
         let message: String
         switch reason {
         case "helper_unverified":
-            message = "Alfonso couldn’t verify the \(feature) reader on \(computer). Update Browser and Computer Use there."
+            message = String(localized: .Configuration.makeupReaderNotVerified(feature: feature, computer: computer))
         case "helper_revision_mismatch":
-            message = "The \(feature) reader and Browser and Computer Use are different versions on \(computer). Update Browser and Computer Use there."
+            message = String(localized: .Configuration.makeupReaderOtherVersion(feature: feature, computer: computer))
         default: return nil
         }
         // The refusal doesn't say whether access was already on before the request.
         guard let matching, let state = ConfigurationWire.AccessState(rawValue: matching.state) else { return message }
-        return "\(feature) stays \(state == .granted ? "on" : "off"). \(message)"
+        return String(localized: state == .granted ? .Configuration.makeupStaysOnReader(feature: feature, reason: message)
+            : .Configuration.makeupStaysOffReader(feature: feature, reason: message))
     }
 
     private static func reason(_ error: Error) -> String? {
         guard case let .object(detail) = error.managementDetail, case let .string(value) = detail["reason"] else { return nil }
         return value
     }
+}
+
+extension ConfigurationPersona {
+    var sourceLine: String? {
+        if source?.kind == "builtin" { return String(localized: .Configuration.makeupBuiltIn) }
+        let values = [source?.package, source?.version].compactMap { $0 }
+        return values.isEmpty ? nil : values.joined(separator: " ")
+    }
+}
+
+extension ConfigurationWire.Delivery {
+    var title: String {
+        switch self {
+        case .direct: String(localized: .Configuration.makeupWayDirect)
+        case .pinned: String(localized: .Configuration.makeupWayPinned)
+        case .search: String(localized: .Configuration.makeupWaySearch)
+        }
+    }
+}
+
+extension ConfigurationWire.SkillDelivery {
+    var title: String {
+        switch self {
+        case .off: String(localized: .Configuration.makeupSkillOff)
+        case .search: String(localized: .Configuration.makeupSkillSearch)
+        case .pinned: String(localized: .Configuration.makeupSkillPinned)
+        }
+    }
+}
+
+extension ConfigurationWire.MemoryPack {
+    var title: String { name == "@cortexkit/memory-swe" ? String(localized: .Configuration.makeupPackSoftware) : name }
 }

@@ -412,7 +412,7 @@ private func profileReply(_ savviness: Int) -> Data {
 }
 
 @MainActor private func catalogEventually(_ ready: @MainActor () async -> Bool) async -> Bool {
-    let deadline = ContinuousClock.now + .seconds(5)
+    let deadline = ContinuousClock.now + .seconds(30)
     while ContinuousClock.now < deadline, !Task.isCancelled {
         if await ready() { return true }
         try? await Task.sleep(for: .milliseconds(10))

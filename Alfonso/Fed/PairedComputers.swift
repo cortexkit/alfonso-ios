@@ -221,28 +221,6 @@ enum AccountListedComputers {
     }
 }
 
-/// The words for a computer that has ended the pairing with this phone. A
-/// computer without a name is "The computer".
-enum EndedPairingWords {
-    /// In place of the connection state, where the line is about a Fonso or a connection.
-    static let state = "Unpaired"
-    /// The same in the computer's own row.
-    static let computerState = "Doesn't know this phone any more"
-
-    static func title(_ computer: String?) -> String {
-        "\(computer ?? "The computer") has ended the pairing with this phone"
-    }
-
-    /// The same about one or several computers.
-    static func title(_ computers: [String?]) -> String {
-        computers.count == 1 ? title(computers[0]) : "\(computers.count) computers have ended the pairing with this phone"
-    }
-
-    static func wayBack(_ computer: String?) -> String {
-        "\(title(computer)). To use it here again, pair it again."
-    }
-}
-
 /// The computers this phone is paired with, kept in the App Group's preferences.
 ///
 /// They are added through QR pairing or the account's typed-code flow. A save

@@ -75,71 +75,6 @@ enum SecretCode: String, CaseIterable, Sendable {
     /// Whether asking again could ever get a different answer. Only a transient
     /// refusal can.
     var isRetryable: Bool { self.codeClass == .transient }
-
-    var sentence: String { sentence(computer: nil) }
-
-    func sentence(computer: String?) -> String {
-        switch self {
-        case .secretBasicAuthDisabled:
-            "\(computer ?? HiringWords.unnamedComputer) doesn't accept sign-in tokens yet."
-        case .secretLocalProgramsDisabled:
-            "\(computer ?? HiringWords.unnamedComputer) doesn't accept sudo passwords yet."
-        case .approvalInvalid:
-            "The computer didn't accept the approval. It may have expired or been answered already."
-        case .phoneNotRegistered:
-            "The computer doesn't have this phone's keys yet. Try again."
-        case .phoneKeyConflict:
-            "The computer holds other keys for this phone. This phone can't store or approve secrets until it's paired again."
-        case .depositConflict:
-            "The computer already used this deposit for something else. Start again to store the secret."
-        case .grantConflict:
-            "This flow already uses this service with a different name, key or connection."
-        case .credentialReplaced:
-            "The saved key changed or was removed."
-        case .providerNotFlowUsable:
-            "This service doesn't support the access the flow requested."
-        case .nameExists:
-            "The computer already has a secret with this name. Choose another name."
-        case .secretSetupIncomplete:
-            "The computer isn't set up to store secrets yet."
-        case .pairingUnavailable:
-            "The computer couldn't check this phone's pairing just now. Try again."
-        case .pendingLimit:
-            "Too many requests are waiting for an answer. Answer one, then try again."
-        case .limitExceeded:
-            "This is larger than the computer accepts."
-        case .permissionsOperatorRequired:
-            "Listing or revoking permissions needs the computer's operator route."
-        case .invalidParams:
-            "The computer didn't accept the request. This version of Alfonso may not match the computer's."
-        case .storeError:
-            "The computer couldn't save that. Nothing changed. Try again."
-        case .notFound:
-            "The computer has no such secret, or doesn't let this phone use secrets."
-        case .secretHomeElsewhere:
-            "The secrets are kept on another computer."
-        case .remoteSetupIncomplete:
-            "The computer can't tell which computer keeps the secrets."
-        case .secretMultiHostDisabled:
-            "The vault can't save a key for several hosts yet."
-        case .secretPortUnsupported:
-            "Update Alfonso on \(computer ?? HiringWords.unnamedComputer) to save a key for this address."
-        case .secretKeyUnusable: sentence(reason: nil)
-        }
-    }
-
-    /// Why a key can't be used. Only `secretKeyUnusable` comes with a reason.
-    func sentence(reason: String?) -> String {
-        guard self == .secretKeyUnusable else { return sentence }
-        return switch reason {
-        case "too_short":
-            "This key is too short. A Fonso can only use service keys with at least \(SecretModule.minimumAPIKeyBytes) characters."
-        case "placeholder_text": "This isn't a real key. Paste the key itself."
-        case "unsendable_character":
-            "This key has a character that can't be sent, such as a line break or an accent. Copy it again."
-        default: "A Fonso couldn't use this key."
-        }
-    }
 }
 
 /// The vault's three error classes.
@@ -180,16 +115,22 @@ struct SecretRefusal: Equatable, Sendable {
     var remedyMemberID: String?
     /// What `secret_key_unusable` found wrong with the key.
     var reason: String?
+    /// The vault's reasons, which a page puts into words. What the app does goes by the members above.
+    ///
+    /// **Never show it on an approval card**, where the person allows a Fonso to use a secret. Those cards say what a refusal means
+    /// from its code.
+    var causes: Trouble.Causes?
 
-    init(code: String, sentClass: String? = nil, remedyMemberID: String? = nil) {
+    init(code: String, sentClass: String? = nil, remedyMemberID: String? = nil, causes: Trouble.Causes? = nil) {
         self.code = code
         self.sentClass = sentClass
         self.remedyMemberID = remedyMemberID
+        self.causes = causes
     }
 
     /// The refusal a reply body carries, or nil when the body is the
     /// operation's own result. Reads only the body's shape: `{error: {code,
-    /// class?, remedy_member?}}`.
+    /// class?, remedy_member?, detail?}}`.
     init?(reply data: Data) {
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let error = root["error"] as? [String: Any],
@@ -201,6 +142,7 @@ struct SecretRefusal: Equatable, Sendable {
         }
         self.init(code: code, sentClass: error["class"] as? String, remedyMemberID: remedy)
         reason = error["reason"] as? String
+        causes = Trouble.Causes(in: error["detail"] as? [String: Any], message: error["message"] as? String)
     }
 
     /// The code as a value this build knows, or nil for one it does not.
@@ -217,17 +159,6 @@ struct SecretRefusal: Equatable, Sendable {
     var isRetryable: Bool {
         guard let known else { return false }
         return known.isRetryable
-    }
-
-    var sentence: String { sentence(computer: nil) }
-
-    func sentence(computer: String?) -> String {
-        if known == .secretKeyUnusable { return SecretCode.secretKeyUnusable.sentence(reason: reason) }
-        if let known { return known.sentence(computer: computer) }
-        // An unknown code is named only when it looks like a code, so text a
-        // computer put in the code field never reaches the screen as it is.
-        guard Self.isPlainCode(code) else { return "The computer refused the request." }
-        return "The computer refused the request (\(code))."
     }
 
     /// Whether `text` is shaped like a vault code: 1 to 64 characters of
@@ -253,16 +184,6 @@ enum SecretCallFailure: Error, Equatable, Sendable {
     /// An answer arrived but this build couldn't read it. The text is always
     /// this app's own sentence, never the reply's.
     case unreadable(String)
-
-    var sentence: String { sentence(computer: nil) }
-
-    func sentence(computer: String?) -> String {
-        switch self {
-        case let .refused(refusal): refusal.sentence(computer: computer)
-        case let .local(fault): fault.sentence(computer: computer)
-        case let .transport(detail), let .unreadable(detail): detail
-        }
-    }
 
     /// Whether repeating the call could change the answer. A transport failure
     /// might, because the first copy may never have arrived; an unreadable

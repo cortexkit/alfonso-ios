@@ -139,7 +139,7 @@ enum ConfigPlanCard {
     static func value(_ raw: Any?) -> Value {
         switch raw {
         case is NSNull:
-            return .shown("not set")
+            return notSet
         case let number as NSNumber:
             return numberText(number).map { .shown($0) } ?? .notShown
         case let text as String where isPlain(text, limit: shortTextLimit, allowsEmpty: true)
@@ -147,7 +147,7 @@ enum ConfigPlanCard {
             return .shown("\u{201C}\(text)\u{201D}")
         default:
             guard let raw else { return .notShown }
-            if hiddenDigest(raw) != nil { return .shown("a hidden value") }
+            if hiddenDigest(raw) != nil { return hiddenValue }
             var display = JSONDisplay()
             return display.append(raw, depth: 0) ? .json(display.text) : .notShown
         }
@@ -157,7 +157,7 @@ enum ConfigPlanCard {
     /// new one says whether it differs.
     static func values(old: Any?, new: Any?, read: (Any?) -> Value) -> (old: Value, new: Value) {
         guard let old, let new, let before = hiddenDigest(old), let after = hiddenDigest(new) else { return (read(old), read(new)) }
-        return (read(old), .shown(before == after ? "the same hidden value" : "a different hidden value"))
+        return (read(old), before == after ? sameHiddenValue : otherHiddenValue)
     }
 
     /// The digest of a value the computer hides, such as where a credential is
@@ -336,7 +336,7 @@ enum ConfigPlanCard {
             && isPlain(change.moduleID, limit: idLimit) && isPlain(change.path, limit: pathLimit)
             && (change.projectID.map { isPlain($0, limit: idLimit) } ?? true)
             && sourceWords(change.oldSource) != nil && sourceWords(change.newSource) != nil
-            && applyWords(change.apply, computer: "the computer") != nil
+            && applyWords(change.apply, computer: nil) != nil
     }
 
     /// The card's binding, when it is a readable `config_plan` card.
@@ -344,124 +344,5 @@ enum ConfigPlanCard {
         guard record.isConfigPlan, let plan = record.configPlan else { return nil }
         return Binding(elicitationID: record.elicitationID, round: record.round,
                        planDigest: plan.planDigest, baseRevision: plan.baseRevision)
-    }
-
-    /// Where a value comes from, in plain words.
-    static func sourceWords(_ source: String) -> String? {
-        switch source {
-        case "default": "Default"
-        case "user": "Your setting"
-        case "workspace": "Workspace setting"
-        case "project": "Project setting"
-        default: nil
-        }
-    }
-
-    /// When one change takes effect. A setting that could apply at once
-    /// (`live`) waits when its module holds it for the module's own transition,
-    /// such as a restart the same plan causes. The line then names that
-    /// transition, so it agrees with "How it applies" further down.
-    static func applyWords(for change: Change, in apply: Apply?, computer: String) -> String? {
-        if change.apply == "live",
-           let module = apply?.modules.first(where: { $0.moduleID == change.moduleID }),
-           module.deferredLiveFields.contains(change.path) {
-            switch module.transition {
-            case .moduleRestart: return applyWords("module_restart", computer: computer)
-            case .nextStart: return applyWords("next_supervision", computer: computer)
-            case .daemonRestart: return applyWords("daemon_restart", computer: computer)
-            case .routeRebind: return applyWords("route_rebind", computer: computer)
-            case .live: break
-            }
-        }
-        return applyWords(change.apply, computer: computer)
-    }
-
-    /// When a change takes effect, in plain words. `computer` is the name
-    /// the app shows for the computer that filed the card.
-    static func applyWords(_ apply: String, computer: String) -> String? {
-        switch apply {
-        case "live": "Applies right away"
-        case "module_restart": "Applies when the module restarts"
-        case "daemon_restart": "Applies when CortexKit restarts on \(computer)"
-        case "next_supervision": "Applies the next time the module starts"
-        case "route_rebind": "Applies when the module reconnects"
-        // A setting that chats already open keep, and chats started after
-        // the change pick up.
-        case "new_sessions": "Applies to new chats"
-        default: nil
-        }
-    }
-
-    /// A change's project as people know it: its name from the agents'
-    /// project information, else the last part of its folder, and the bare
-    /// id only when the app knows neither.
-    @MainActor static func projectName(_ id: String, directory: AgentCreatureDirectory) -> String {
-        // Several agents can carry the same project; it counts once.
-        let known = Set(directory.projectsByAgentID.values.filter { $0.id == id })
-        guard known.count == 1, let project = known.first else { return id }
-        if let name = project.name?.trimmingCharacters(in: .whitespacesAndNewlines), isPlain(name, limit: idLimit) {
-            return name
-        }
-        if let folder = project.roots?.first.flatMap({ ComputerPath($0).parts.last }).map(String.init),
-           isPlain(folder, limit: idLimit) { return folder }
-        return id
-    }
-
-    /// What the card calls the computer when the app doesn't know its name.
-    static let unnamedComputer = "the computer"
-
-    /// The line above the card, naming the computer it came from.
-    static func fromLine(computer: String?) -> String { "From \(computer ?? unnamedComputer)" }
-    static func heading(computer: String?) -> String { "Settings on \(computer ?? unnamedComputer)" }
-
-    /// The line a card that can't be approved here shows instead of
-    /// Approve.
-    static let declineOnlyLine = "This change can't be shown in full on this phone, so it can only be declined here."
-    static func noKeyLine(computer: String) -> String {
-        "This phone isn't set up to approve settings changes on \(computer) yet. You can still decline."
-    }
-    static let unreadable = "This request can't be read here, so it can only be declined."
-    /// The fixed sentence the system shows in the Face ID or passcode prompt.
-    static let faceIDReason = "Approve this settings change"
-    static let changed = "The request changed before it was approved. Check it and approve again."
-    static let expired = "This request has expired."
-    /// The end of a card without an end of its own. It says nothing about the
-    /// change, which the computer asks about again.
-    static let endedUnanswered = "This request ended without an answer. The changes still wait, and a new request comes for them."
-    static let cancelled = "Nothing was approved. \(VerificationWords.incomplete)"
-    static let keyFailed = "This phone couldn't use its approval key. Nothing was approved."
-    static let notAccepted = "The computer didn't accept the answer. The request wasn't answered."
-    /// A `statement_reused` refusal: the computer had already seen this
-    /// signed approval, so nothing was recorded; a new approval signs again.
-    static let statementReused = "This approval was already used, so it wasn't accepted again. Check the request and approve again."
-    /// Shown in place of an id or path the phone can't show exactly.
-    static let hiddenText = "(can't be shown here)"
-    static let notShownValue = "a value that can't be shown here"
-    static let approved = "Approved. The computer checks the approval before it changes anything."
-    static let declined = "Declined. Nothing changed."
-    static let withdrawn = "This request was withdrawn."
-    static let noLongerPending = "This request is no longer pending."
-
-    static func words(_ value: Value) -> String {
-        switch value {
-        case let .shown(text), let .json(text): text
-        case .notShown: notShownValue
-        }
-    }
-
-    /// How the card stands, when it is no longer waiting for an answer here.
-    @MainActor static func status(_ record: ElicitationRecord, store: ElicitationStore) -> String? {
-        let current = store.records[record.id] ?? record
-        guard current.round == record.round else { return nil }
-        if current.state == "expired" { return current.expiresAtMs == nil ? endedUnanswered : expired }
-        if current.isPending && store.configPlanExpired(current) { return expired }
-        if current.state == "withdrawn" { return withdrawn }
-        if current.state == "answered" {
-            if current.answeredChoiceID == approveChoice { return approved }
-            if current.answeredChoiceID == declineChoice { return declined }
-            return noLongerPending
-        }
-        if store.isSettledElsewhere(record.id) { return noLongerPending }
-        return nil
     }
 }

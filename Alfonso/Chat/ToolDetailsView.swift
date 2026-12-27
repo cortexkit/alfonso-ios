@@ -23,7 +23,7 @@ final class ToolDetailsLineView: UIView {
         line.font = .systemFont(ofSize: 12)
         line.textColor = .secondaryLabel
         line.lineBreakMode = .byTruncatingTail
-        pill.text = "Stamped"
+        pill.text = String(localized: .Chat.chipStamped)
         pill.font = .systemFont(ofSize: 11, weight: .semibold)
         pill.textColor = UIColor { $0.userInterfaceStyle == .dark ? .systemOrange : UIColor(red: 0.58, green: 0.30, blue: 0, alpha: 1) }
         pillBackground.backgroundColor = UIColor.systemOrange.withAlphaComponent(0.15)
@@ -49,9 +49,11 @@ final class ToolDetailsLineView: UIView {
         // naming that replaces the count instead of printing "0 tokens".
         let tokens: String?
         if details?.notSent == true {
-            tokens = "Not sent to the model"
+            tokens = String(localized: .Chat.stepNotSent)
         } else {
-            tokens = details?.tokens.map { SessionDiagnosticsPresentation.tokens($0) + " tokens" }
+            tokens = details?.tokens.map {
+                String(localized: .Chat.stepTokens(number: SessionDiagnosticsPresentation.tokens($0), count: Int(clamping: $0)))
+            }
         }
         line.text = [duration, tokens].compactMap(\.self).joined(separator: " · ")
         line.isHidden = line.text?.isEmpty != false
@@ -99,9 +101,10 @@ final class ToolDetailsView: UIView {
         guard !overflow, ms >= 0 else { return nil }
         if ms >= 60_000 {
             let seconds = ms / 1000
-            return "\(seconds / 60) min \(seconds % 60) s"
+            return String(localized: .Chat.countdownMinutesSeconds(minutes: String(seconds / 60), seconds: String(seconds % 60)))
         }
-        return (Double(ms) / 1000).formatted(.number.locale(locale).precision(.fractionLength(0...1))) + " s"
+        return String(localized: .Chat.countdownSeconds(
+            count: SentenceValues(locale: locale).number(Double(ms) / 1000, decimals: 0...1)))
     }
 
     static func size(chip natural: CGSize, width: CGFloat) -> CGSize {

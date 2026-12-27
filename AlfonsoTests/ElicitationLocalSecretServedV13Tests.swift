@@ -239,8 +239,10 @@ struct ElicitationLocalSecretServedV13Tests {
         let typed = ["sudo-typed", "ssh-passphrase"].contains(name)
         #expect(record.options.map(\.id) == (typed ? ["send", "decline"] : ["once", "hour", "session", "decline"]))
         #expect(record.options.map(\.label) == (typed ? ["Send", "Decline"] : ["Allow once", "Allow for 1 hour", "Allow for this session", "Decline"]))
-        #expect(ElicitationCardPresentation.optionGroups(record).regular == record.options)
-        #expect(ElicitationCardPresentation.optionGroups(record).danger.isEmpty)
+        let phone = try ApprovalPageTests.Phone(record)
+        let offers = try #require(phone.page?.options)
+        #expect(offers.map(\.id) == record.options.map(\.id))
+        #expect(!offers.contains { $0.isDangerous })
         #expect(ElicitationCardPresentation.defaultLine(record) == "If you don't answer: Decline")
         #expect(ElicitationCardPresentation.expiryLine(expiresAtMs: record.expiresAtMs, nowMs: LocalSecretServedV13Samples.filedAt) == "Expires in 10 min")
         #expect(ElicitationCardPresentation.expiryLine(expiresAtMs: record.expiresAtMs, nowMs: LocalSecretServedV13Samples.expiresAt) == "Expired")
@@ -259,7 +261,7 @@ struct ElicitationLocalSecretServedV13Tests {
     }
 
     @Test(arguments: ["sudo-typed", "ssh-passphrase"])
-    func typedInputsEnforceTheirServedByteCapsAndSendOnlyOnce(_ name: String) async throws {
+    func recordedInputsEnforceTheirByteCapsAndSendSealedText(_ name: String) async throws {
         let client = try LocalSecretServedClient(name, folder: LocalSecretServedV13Samples.folder)
         let store = ElicitationStore(clients: [client], now: { LocalSecretServedV13Samples.now })
         let record = try #require(await store.loadRecord(id: "el_1"))
@@ -267,29 +269,6 @@ struct ElicitationLocalSecretServedV13Tests {
         #expect(input.id == (name == "sudo-typed" ? "password" : "passphrase"))
         #expect(input.maxBytes == (name == "sudo-typed" ? 1022 : 4096))
         #expect(Base64URL.encode(input.publicKey) == "0_vt24sUrJtHzJMRhKkuA7CAd628uXGRAeAQWvTGSlw")
-        let send = try #require(record.option(id: "send"))
-        let entry = SealedTextEntry()
-        await store.tap(send, on: record, sealedText: entry)
-        #expect(store.armed == nil)
-        entry.text = String(repeating: "é", count: input.maxBytes / 2 + 1)
-        await store.tap(send, on: record, sealedText: entry)
-        #expect(store.armed == nil)
-        #expect(await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }.isEmpty)
-        entry.text = String(repeating: "x", count: input.maxBytes)
-        await store.tap(send, on: record, sealedText: entry)
-        #expect(store.isArmed(choiceID: "send", cardKey: record.id))
-        await store.tap(send, on: record, sealedText: entry)
-        #expect(entry.text.isEmpty)
-        #expect(!store.canAnswer(record))
-        let answers = await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }
-        #expect(answers.count == 1)
-        let sealed = try #require(answers.first?.params["inputs"] as? [[String: String]])
-        #expect(sealed.count == 1)
-        #expect(sealed.first?["id"] == input.id)
-        #expect(sealed.first?["ciphertext"] != nil)
-        entry.text = "do not send again"
-        await store.tap(send, on: record, sealedText: entry)
-        await store.tap(send, on: record, sealedText: entry)
-        #expect(await client.calls.filter { $0.method == FedOperation.consentAnswer.rawValue }.count == 1)
+        try await LocalSecretServedSamples.sendRecordedInput(record, input: input, through: client)
     }
 }

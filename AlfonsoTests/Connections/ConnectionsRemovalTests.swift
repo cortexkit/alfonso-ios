@@ -108,7 +108,7 @@ struct ConnectionsRemovalTests {
         }
         let feedback = try #require(model.feedback)
         #expect(ConnectionPageCopy.feedback(feedback, operation: .permissionsRevoke, computer: "Home")?.line == message)
-        #expect(model.removal(of: listed, in: page).reason == message)
+        #expect(model.removal(of: listed, in: page).reason?.text == message)
         #expect(!model.removals.isPending(computerID: "home", ruleID: "rule"))
         #expect(await client.writes.count == 1)
         model.close()

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Finds a #require inside another #require, and an #expect inside another #expect.
+"""Finds checks of Swift Testing that the compiler refuses: a #require inside another one, and a rethrowing call that takes a key path.
 
 The compiler refuses a macro whose expansion contains the same macro, but only after a build of many minutes, and its message doesn't name the
 line. This finds it in a second. Take the inner check out into a line of its own.
+
+`#expect(list.contains(where: \\.isOpen))` is refused, too, if that call is all that's checked, because the expansion calls it without `try`.
+With a closure it compiles: `#expect(list.contains { $0.isOpen })`.
 """
 import re
 import subprocess
@@ -11,6 +14,7 @@ import sys
 COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
 OPENING = re.compile(r'(#*)("""|")')
 CHECK = re.compile(r"#(require|expect)\s*\(")
+RETHROWING = re.compile(r"#(?:require|expect)\((?:try )?!?[\w.!?]+\.(?:contains|allSatisfy|firstIndex|first)\((?:where: )?\\\.[\w.]+\)[,)]")
 OF_INTEREST = re.compile(r'["/#\\()]')
 
 
@@ -62,12 +66,21 @@ def nested(source):
     return sorted(found)
 
 
+def rethrowing(source):
+    """The line numbers of checks that only call something with a key path."""
+    return [source.count("\n", 0, found.start()) + 1 for found in RETHROWING.finditer(source)]
+
+
 def main():
     files = subprocess.run(["git", "ls-files", "AlfonsoTests/*.swift"], check=True, capture_output=True, text=True).stdout.split("\n")
-    bad = [f"{name}:{line}" for name in filter(None, files) for line in nested(open(name, encoding="utf-8").read())]
+    sources = {name: open(name, encoding="utf-8").read() for name in filter(None, files)}
+    bad = [f"{name}:{line}" for name, source in sources.items() for line in nested(source)]
     if bad:
         print("A check contains the same check, which doesn't compile. Give the inner one a line of its own:", *bad, sep="\n  ")
-    return bool(bad)
+    with_paths = [f"{name}:{line}" for name, source in sources.items() for line in rethrowing(source)]
+    if with_paths:
+        print("A check of nothing but a call with a key path doesn't compile. Write a closure:", *with_paths, sep="\n  ")
+    return bool(bad or with_paths)
 
 
 if __name__ == "__main__":

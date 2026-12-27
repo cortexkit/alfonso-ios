@@ -15,10 +15,10 @@ struct ConnectionsWireTests {
 
     @Test func fixtureInventoriesMatchTheProducerManifests() throws {
         let pins = [
-            ("connections-app-v1", "14e00bf30db511d14393235cbc3de328e62f75d8c124ea3f02a54dec782ee387", [:]),
-            ("person-action-rules-v1", "5dc381ed66bff37580ca8f722259bb428257edf771eed9deb64fa0a8151f2fc9",
+            ("connections-app-v1", "4e97a8391c492b829b55832967e7ef504acbbababaf24e217f7cd91afe76f75e", [:]),
+            ("person-action-rules-v1", "bc88073406d4de7beb214c4051f137b9a7679121b5e28e9a1cd100e82cc91c77",
              ["README.md": "759747aa82673c3a6b330a24fde1170759551860c093e967c31557f1a888b705"]),
-            ("connections-local-mcp-v1", "f9b48b10aa84e66c8365cbf3d986edb9e6bb8d4ee8d7aedf9584023aaadf9eda", [:]),
+            ("connections-local-mcp-v1", "3d3da61eecfd563357aa4c3274927cc1c977964c44aded9c4d8490db3dd9f447", [:]),
         ]
         for (name, manifestDigest, extras) in pins {
             let folder = Self.fixtures.appendingPathComponent(name)

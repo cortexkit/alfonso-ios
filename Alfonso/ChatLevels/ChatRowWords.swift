@@ -14,14 +14,13 @@ enum ChatRowWords {
         var seek: String? = nil
 
         var cutNote: String? {
-            excerpt ? "This is the start of the notice; the chat holds no more of it." : nil
+            excerpt ? String(localized: .ChatLevels.noticeCut) : nil
         }
 
         var othersNote: String? {
             switch others {
             case 0: nil
-            case 1: "This arrived together with 1 other thing; both are shown."
-            default: "This arrived together with \(others) other things; all of it is shown."
+            default: String(localized: .ChatLevels.noticeOthers(count: Int(clamping: others)))
             }
         }
     }
@@ -45,7 +44,7 @@ enum ChatRowWords {
     }
 
     static func askStub(question: String, answeredFurtherDown: Bool) -> AskStub {
-        AskStub(title: "Asked you: \(question)", note: answeredFurtherDown ? "answered further down" : nil)
+        AskStub(title: String(localized: .ChatLevels.askStub(question: question)), note: answeredFurtherDown ? String(localized: .ChatLevels.askStubAnswered) : nil)
     }
 
     static func fileRead(_ call: AgentToolCall) -> ChatToolKinds.RowText? {
@@ -62,7 +61,7 @@ extension ChatRowWords {
         let output: String
         let cut: Bool
 
-        var cutNote: String? { cut ? "The record holds only the end of the output." : nil }
+        var cutNote: String? { cut ? String(localized: .ChatLevels.commandOutputCut) : nil }
     }
 
     static func commandStanding(exitCode: Int64, durationMs: Int64?, inTranscript: Bool = false) -> String {
@@ -79,15 +78,20 @@ extension ChatRowWords {
         let time = ms.flatMap { commandTime($0, inTranscript: inTranscript) }
         let standing: String
         if running {
-            let line = time.map { "Still running, \($0) so far" } ?? "Still running"
-            standing = string("watch_reason", in: record) == "pattern_match" ? "Watch matched · \(line)" : line
-        } else if status == "killed" || status == "timed_out" {
-            let kind = status == "killed" ? "Killed" : "Timed out"
-            standing = time.map { "\(kind) after \($0)" } ?? kind
+            let line = time.map { String(localized: .ChatLevels.commandStillRunningFor(time: $0)) }
+                ?? String(localized: .ChatLevels.commandStillRunning)
+            standing = string("watch_reason", in: record) == "pattern_match"
+                ? "\(String(localized: .ChatLevels.commandWatchMatched)) · \(line)" : line
+        } else if status == "killed" {
+            standing = time.map { String(localized: .ChatLevels.commandKilledAfter(time: $0)) }
+                ?? String(localized: .ChatLevels.commandKilled)
+        } else if status == "timed_out" {
+            standing = time.map { String(localized: .ChatLevels.commandTimedOutAfter(time: $0)) }
+                ?? String(localized: .ChatLevels.shellsTimedOut)
         } else if let code = integer("exit_code", in: record) {
             standing = exitStanding(code, time: time)
         } else {
-            standing = endedStanding(status == "failed" ? "Failed" : "Ended", duration: time)
+            standing = endedStanding(status == "failed" ? String(localized: .ChatLevels.commandFailed) : String(localized: .ChatLevels.commandEnded), duration: time)
         }
         let description = string("description", in: record).flatMap { $0.isEmpty ? nil : $0 }
         return Command(command: command, description: description, standing: standing,
@@ -95,11 +99,11 @@ extension ChatRowWords {
     }
 
     private static func endedStanding(_ ended: String, duration: String?) -> String {
-        duration.map { "\(ended) · took \($0)" } ?? ended
+        duration.map { "\(ended) · \(String(localized: .ChatLevels.commandTook(time: $0)))" } ?? ended
     }
 
     private static func exitStanding(_ code: Int64, time: String?) -> String {
-        endedStanding("Exit \(code)", duration: time)
+        endedStanding(String(localized: .ChatLevels.shellsExit(code: String(code))), duration: time)
     }
 
     /// Command pages use whole units. A folded call matches its facts line.
@@ -107,12 +111,13 @@ extension ChatRowWords {
         if inTranscript { return ms >= 0 ? ChatFold.lasted(ms) : nil }
         switch ms {
         case ..<0: return nil
-        case ..<1_000: return "\(ms) ms"
-        case ..<60_000: return "\(ms / 1_000) s"
-        case ..<3_600_000: return "\(ms / 60_000) m"
+        case ..<1_000: return String(localized: .ChatLevels.runningMilliseconds(count: String(ms)))
+        case ..<60_000: return String(localized: .ChatLevels.runningSeconds(seconds: String(ms / 1_000)))
+        case ..<3_600_000: return String(localized: .ChatLevels.runningWholeMinutes(minutes: String(ms / 60_000)))
         default:
             let minutes = ms / 60_000 % 60
-            return "\(ms / 3_600_000) h \(minutes < 10 ? "0" : "")\(minutes) m"
+            return String(localized: .ChatLevels.runningHours(
+                hours: String(ms / 3_600_000), minutes: "\(minutes < 10 ? "0" : "")\(minutes)"))
         }
     }
 
@@ -153,8 +158,8 @@ extension ChatRowWords {
         guard let space = first.firstIndex(of: " ") else { return nil }
         let about = first[first.index(after: space)...].split(separator: ":", maxSplits: 1,
                                                                omittingEmptySubsequences: false).first ?? ""
-        let happened = how == "COMPLETED" ? "A background command ended" : "A background command is still running"
-        return "\(happened) \(about)"
+        return how == "COMPLETED" ? String(localized: .ChatLevels.commandBackgroundEnded(name: String(about)))
+            : String(localized: .ChatLevels.commandBackgroundRunning(name: String(about)))
     }
 
     /// Short commentary takes the first line; short thinking keeps the lines
@@ -165,6 +170,15 @@ extension ChatRowWords {
 
     static func plainLines(_ words: String) -> String {
         lines(words).lazy.map(trimmed).filter { !$0.isEmpty }.map(unmarked).joined(separator: "\n")
+    }
+
+    /// Models begin a thought with a bold title. While that title is being written, its closing marks are still to come, and Markdown would
+    /// show the opening ones as they are.
+    static func closingTitle(_ words: String) -> String {
+        guard let line = lines(words).last, line.hasPrefix("*"), !line.dropFirst(2).contains("**") else { return words }
+        let title = line.drop { $0 == "*" }.trimmingCharacters(in: .whitespaces.union(["*"]))
+        guard line.hasPrefix("**") || title.isEmpty else { return words }
+        return words.dropLast(line.count) + (title.isEmpty ? "…" : "**\(title)**")
     }
 
     private static func unmarked(_ line: String) -> String {

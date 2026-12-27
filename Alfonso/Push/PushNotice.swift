@@ -87,17 +87,4 @@ struct PushNoticeSummary: Decodable, Equatable {
     let machineId: String?
     let noticeIds: [UInt64]
     let senderNames: [String]
-
-    var notificationBody: String {
-        let names = senderNames.compactMap { PushPayloadReader.displayText($0, limit: 64) }
-        let notices = count == 1 ? "1 notice" : "\(count) notices"
-        switch names.count {
-        case 0: return "\(notices)."
-        case 1: return "\(notices) from \(names[0])."
-        case 2: return "\(notices) from \(names[0]) and \(names[1])."
-        // Sender names may have been cut to fit the seal; never imply a longer
-        // list names every sender, even when only three names were retained.
-        default: return "\(notices) from \(names[0]), \(names[1]) and others."
-        }
-    }
 }

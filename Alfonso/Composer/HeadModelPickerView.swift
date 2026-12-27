@@ -58,6 +58,11 @@ final class HeadModelPickerView: UIView, UITextFieldDelegate, UICollectionViewDa
         didSet { if rows.isEmpty { applyFilter() } }
     }
 
+    /// Why the computer refused the list. It stands in the place of ``placeholder``.
+    var refused: RefusedModelList? {
+        didSet { if refused != oldValue, rows.isEmpty { applyFilter() } }
+    }
+
     override init(frame: CGRect) {
         let layout = HeadModelListLayout()
         modelLayout = layout
@@ -76,13 +81,13 @@ final class HeadModelPickerView: UIView, UITextFieldDelegate, UICollectionViewDa
         back.image = UIImage(systemName: "chevron.backward",
                              withConfiguration: UIImage.SymbolConfiguration(pointSize: 14, weight: .semibold))
         back.imagePadding = 10
-        back.attributedTitle = AttributedString("Model", attributes: AttributeContainer([
+        back.attributedTitle = AttributedString(String(localized: .Composer.pickerModel), attributes: AttributeContainer([
             .font: UIFont.systemFont(ofSize: 15, weight: .semibold),
         ]))
         back.baseForegroundColor = AgentPagePalette.UIColors.ink
         back.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 12)
         backButton.configuration = back
-        backButton.accessibilityLabel = "Back"
+        backButton.accessibilityLabel = String(localized: .Composer.pickerBack)
         backButton.accessibilityIdentifier = "head-model-picker-back"
         backButton.addAction(UIAction { [weak self] _ in self?.onBack?() }, for: .touchUpInside)
 
@@ -101,7 +106,7 @@ final class HeadModelPickerView: UIView, UITextFieldDelegate, UICollectionViewDa
         emptyLabel.textAlignment = .center
         emptyLabel.isHidden = true
 
-        searchField.placeholder = "Search models"
+        searchField.placeholder = String(localized: .Composer.panelSearch)
         searchField.font = .systemFont(ofSize: 16)
         searchField.textColor = AgentPagePalette.UIColors.ink
         searchField.backgroundColor = AgentPagePalette.UIColors.ink.withAlphaComponent(0.06)
@@ -190,8 +195,9 @@ final class HeadModelPickerView: UIView, UITextFieldDelegate, UICollectionViewDa
         }
         if modelLayout.isOpening { modelLayout.initialIndex = currentIndex }
         let query = (searchField.text ?? "").trimmingCharacters(in: .whitespaces)
+        let own = placeholder ?? String(localized: .Composer.panelNone)
         emptyLabel.text = query.isEmpty
-            ? placeholder ?? "No models to choose from." : "No models match “\(query)”."
+            ? refused?.sentence(insteadOf: own) ?? own : String(localized: .Composer.panelNotFound(query: query))
         emptyLabel.isHidden = !shown.isEmpty
         setNeedsDisplay()
     }
@@ -456,7 +462,7 @@ final class HeadModelChip: UIControl {
             .foregroundColor: isSelected ? AgentPagePalette.UIColors.paper : ink,
         ])
         if isDefault {
-            text.append(NSAttributedString(string: " default", attributes: [
+            text.append(NSAttributedString(string: " \(String(localized: .Composer.pickerDefault))", attributes: [
                 .font: UIFont.systemFont(ofSize: 10, weight: .medium),
                 .foregroundColor: isSelected
                     ? AgentPagePalette.UIColors.paper.withAlphaComponent(0.75) : AgentPagePalette.UIColors.inkFaint,
@@ -477,7 +483,7 @@ final class HeadModelChip: UIControl {
             label.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -10),
         ])
         isAccessibilityElement = true
-        accessibilityLabel = isDefault ? "\(title), default" : title
+        accessibilityLabel = isDefault ? String(localized: .Composer.panelDefaultSaid(effort: title)) : title
         accessibilityTraits = isSelected ? [.button, .selected] : .button
         applyBorder()
         registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: Self, _: UITraitCollection) in

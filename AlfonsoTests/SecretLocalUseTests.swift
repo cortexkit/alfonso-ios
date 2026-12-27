@@ -303,7 +303,7 @@ extension SecretLocalUseTests {
         model.kind = .sudoPassword; model.name = "sudo"; model.password = "test-only-password"
         #expect(await model.store() == false)
         guard case let .failed(line, canRetry) = model.phase else { Issue.record("Expected refusal"); return }
-        #expect(line.hasPrefix("Studio doesn't accept sudo passwords yet."))
+        #expect(line.text.hasPrefix("Studio doesn't accept sudo passwords yet."))
         #expect(!canRetry)
         #expect(model.password.isEmpty)
         #expect(model.pending == nil)

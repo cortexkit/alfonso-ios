@@ -178,7 +178,7 @@ final class ChatArrivalLineView: UIControl {
             let above = madeAbove()
             above.isHidden = false
             above.font = fonts.aboveFont
-            above.text = "Urgent"
+            above.text = String(localized: .ChatLevels.arrivalUrgent)
             above.textColor = PaperPalette.warning
         } else if let ended = arrival.ended {
             let above = madeAbove()
@@ -240,10 +240,10 @@ final class ChatArrivalLineView: UIControl {
     }
 
     private static func spoken(_ arrival: ChatArrival) -> String {
-        var who = arrival.from.name
-        if let to = arrival.to { who += " to \(to.name)" }
+        let who = arrival.to.map { String(localized: .ChatLevels.arrivalFromTo(from: arrival.from.name, to: $0.name)) }
+            ?? arrival.from.name
         return [who, arrival.subject, [arrival.lead, arrival.text].compactMap { $0 }.joined(separator: " "),
-                arrival.urgent ? "Urgent" : arrival.ended?.text, arrival.time]
+                arrival.urgent ? String(localized: .ChatLevels.arrivalUrgent) : arrival.ended?.text, arrival.time]
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
     }
 
@@ -355,7 +355,7 @@ final class ChatArrivalLineView: UIControl {
         let whenWidth = textWidth(arrival?.time, fonts.figures)
         plan.when = CGRect(x: right - whenWidth, y: mid - line(fonts.figures) / 2, width: whenWidth, height: line(fonts.figures))
         right -= whenWidth + (whenWidth > 0 ? gap : 0)
-        let aboveText = arrival?.urgent == true ? "Urgent" : arrival?.ended?.text
+        let aboveText = arrival?.urgent == true ? String(localized: .ChatLevels.arrivalUrgent) : arrival?.ended?.text
         let aboveWidth = textWidth(aboveText, fonts.aboveFont)
         if aboveWidth > 0 {
             plan.above = CGRect(x: right - aboveWidth, y: mid - line(fonts.aboveFont) / 2, width: aboveWidth,

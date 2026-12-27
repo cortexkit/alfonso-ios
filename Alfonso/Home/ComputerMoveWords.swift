@@ -185,7 +185,9 @@ enum ComputerMoveWords {
     static func waitsUntilConnected(_ name: String) -> String { String(localized: .Home.journeyNoteAway(name: name)) }
 
     /// Why a waiting step is paused, below its name.
-    static func hold(_ hold: ComputerMoveRecord.Hold, line: Int) -> String {
+    static func hold(_ hold: ComputerMoveRecord.Hold, line: Int, to: String?) -> String {
+        // The other computer's own reason. It tries again by itself.
+        if hold.code == "receiver_disk_full" { return String(localized: .Home.journeyNoteDiskFull(computer: to)) }
         guard let module = hold.moduleId.map(ModuleNames.name(for:)) else { return line == 2 ? String(localized: .Home.journeyNoteCannotReach) : waiting }
         return hold.code == "unavailable" ? String(localized: .Home.journeyNoteGetsReady(service: module)) : String(localized: .Home.moveWaitsForService(service: module))
     }

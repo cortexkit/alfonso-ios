@@ -39,6 +39,26 @@ struct EmptyModelListTests: AsyncPredicateTestWaits {
         #expect(store.emptySentence(for: other, computer: "Studio") == nil)
     }
 
+    /// Routing begins to name causes beside the reason. What the picker reads and says stays the same, and a model whose billing isn't
+    /// known is offered like every other.
+    @Test func theCausesBesideAnAnswerChangeNothing() throws {
+        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/route-picker-causes-v1-pretag/pairs.json")
+        let pairs = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: [String: [String: Any]]])
+        var withCauses = 0
+        for (name, pair) in pairs {
+            func read(_ side: String) throws -> HeadChoicesReply {
+                try HeadChoicesReply.decode(JSONSerialization.data(withJSONObject: #require(pair[side]?["result"])))
+            }
+            #expect(try read("after") == read("before"), "\(name)")
+            withCauses += (pair["after"]?["result"] as? [String: Any])?["causes"] == nil ? 0 : 1
+        }
+        #expect(pairs.count == 8 && withCauses == 6)
+        let listed = try #require(pairs["nonempty"]?["before"]?["result"])
+        let models = try HeadChoicesReply.decode(JSONSerialization.data(withJSONObject: listed)).models
+        #expect(models.map(\.modelID) == ["openai/example-chat"] && models.first?.billing == nil)
+    }
+
     @Test func aReasonThatThisBuildDoesNotKnowChangesNothing() async throws {
         let client = PickerCacheClient()
         await client.answerChoices(Data(#"{"catalog_version":"1","runner_module":"broca","models":[],"empty":{"reason":"later"}}"#.utf8))

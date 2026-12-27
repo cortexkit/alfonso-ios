@@ -63,7 +63,6 @@ final class SecretUseCardView: ApprovalCardBody {
         if let recovery = model.recoveryVaultComputer, recovery != record.computer { return nil }
         return computerName
     }
-    private var computer: String { vaultComputerName ?? "the computer" }
     /// Fleet Allow needs a registered key; a decline-only card doesn't sign anything.
     private var answerable: Bool {
         store.canAnswer(record) && !store.isSettledElsewhere(record.id)
@@ -122,14 +121,11 @@ final class SecretUseCardView: ApprovalCardBody {
         if model.offersAllow(items), !items.contains(where: { $0.statement?.localUse != nil }) {
             header.append(ApprovalUI.text(SecretUseCard.explanation(items), AskPageFonts.body, Palette.inkSoft))
         }
-        if let notice = ElicitationCardPresentation.consoleNotice(record) {
-            header.append(AskPageUI.caption(notice, symbol: "desktopcomputer", font: AskPageFonts.action, color: Palette.ink))
-        }
         if let expiry = timing.expiry { header.append(ApprovalUI.expiry(expiry)) }
         var rows: [UIView] = [ApprovalUI.header(header)]
         if let unverified = ElicitationUnverifiedLine.view(record) { rows.append(unverified) }
         if let outcome = ElicitationCardPresentation.outcomeLine(record, local: store.localState(id: record.id)) {
-            rows.append(ApprovalUI.block("Outcome", [ApprovalUI.text(outcome, AskPageFonts.option)]))
+            rows.append(ApprovalUI.block(String(localized: .Elicitations.askOutcome), [ApprovalUI.text(outcome, AskPageFonts.option)]))
         }
         if items.isEmpty, let problem = SecretUseCard.bodyProblem(record) {
             rows.append(ApprovalUI.block(nil, [ApprovalUI.warning(problem)]))
@@ -151,7 +147,7 @@ final class SecretUseCardView: ApprovalCardBody {
         let on = model.isOn(item)
         var rows: [UIView] = []
         if count > 1, choosing, item.readable != nil {
-            rows.append(ApprovalToggle("Include this request", on: on) { model.setOn($0, item: item, among: items) })
+            rows.append(ApprovalToggle(String(localized: .Elicitations.requestInclude), on: on) { model.setOn($0, item: item, among: items) })
         }
         if let statement = item.statement {
             var details: [UIView] = []
@@ -165,7 +161,7 @@ final class SecretUseCardView: ApprovalCardBody {
             }
             if let local = statement.localUse {
                 if local.program == "sudo" { details.append(secretRow(statement)) }
-                details.append(SecretLocalUseDetailsView.view(use: local, computer: computerName ?? "the computer",
+                details.append(SecretLocalUseDetailsView.view(use: local, computer: computerName,
                                                               includesAgentClaims: showsAgentDetails))
             } else {
                 details.append(secretRow(statement))
@@ -190,7 +186,7 @@ final class SecretUseCardView: ApprovalCardBody {
         } else {
             rows.append(ApprovalUI.warning(SecretUseCard.unreadableLine))
         }
-        return ApprovalUI.block(count > 1 ? "Request \(item.index + 1) of \(count)" : nil, rows)
+        return ApprovalUI.block(count > 1 ? String(localized: .Elicitations.requestPosition(number: item.index + 1, count: count)) : nil, rows)
     }
 
     private func secretRow(_ statement: SecretUseStatement) -> UIView {
@@ -217,7 +213,7 @@ final class SecretUseCardView: ApprovalCardBody {
         var rows: [UIView] = []
         switch model.stage {
         case .approving: rows.append(Furniture.statusProgress(VerificationWords.waiting))
-        case .answeringCard: rows.append(Furniture.statusProgress("Answering the request…"))
+        case .answeringCard: rows.append(Furniture.statusProgress(String(localized: .Elicitations.requestAnswering)))
         case .unconfirmed: rows.append(Furniture.unconfirmed())
         case .choosing, .noneGranted, .finished: break
         }
@@ -233,7 +229,7 @@ final class SecretUseCardView: ApprovalCardBody {
             rows.append(Furniture.hold(hold, fingerprint: fingerprint))
         } else if let notice = model.notice { rows.append(Furniture.warning(notice)) }
         if let failure = store.failure, failure.cardKey == record.id { rows.append(Furniture.warning(failure.text)) }
-        if model.stage == .finished, model.heldEnvelope != nil, record.isPending { rows.append(Furniture.heldApproval(computer)) }
+        if model.stage == .finished, model.heldEnvelope != nil, record.isPending { rows.append(Furniture.heldApproval(vaultComputerName)) }
         return rows
     }
 
@@ -247,8 +243,8 @@ final class SecretUseCardView: ApprovalCardBody {
             if model.isConfirmingPermanent, record.soleOrdinaryOption(effect: .grant) != nil {
                 allow = permanentConfirmation(items, enabled: timing.blocker == nil && !busy)
             } else {
-                var rows: [UIView] = [ApprovalUI.capsule("Allow", ownerCheck: model.ownerCheck,
-                    traits: traitCollection, kind: .primary, enabled: timing.blocker == nil && !busy) { [model, record, store, computer, clock] in
+                var rows: [UIView] = [ApprovalUI.capsule(String(localized: .Elicitations.actAllow), ownerCheck: model.ownerCheck,
+                    traits: traitCollection, kind: .primary, enabled: timing.blocker == nil && !busy) { [model, record, store, computer = vaultComputerName, clock] in
                     Task { await model.allow(record, store: store, computer: computer, now: clock?() ?? Date()) }
                 }]
                 if let blocker = timing.blocker {
@@ -265,7 +261,7 @@ final class SecretUseCardView: ApprovalCardBody {
             guard answerable, model.canResendCardAnswer(record, members: store.secretVaultMembers) else {
                 return [openVaultButton()]
             }
-            let retry = ApprovalUI.capsule("Send the answer again", symbol: "arrow.up.circle", traits: traitCollection,
+            let retry = ApprovalUI.capsule(String(localized: .Elicitations.answerSendAgain), symbol: "arrow.up.circle", traits: traitCollection,
                          kind: .primary, enabled: !busy) { [model, record, store] in
                 Task { await model.resendCardAnswer(record, store: store) }
             }
@@ -281,14 +277,14 @@ final class SecretUseCardView: ApprovalCardBody {
         let model = model
         let lines = SecretUseCard.permanentLines(model.chosen(items), subject: record.subject) { directory.entry(agentID: $0) }
         return Furniture.permanentConfirmation(lines, ownerCheck: model.ownerCheck, traits: traitCollection, enabled: enabled,
-            confirm: { [model, record, store, computer, clock] in
+            confirm: { [model, record, store, computer = vaultComputerName, clock] in
                 Task { await model.allow(record, store: store, computer: computer, now: clock?() ?? Date()) }
             }, cancel: { model.cancelPermanentConfirmation() })
     }
 
     private func declineButton(busy: Bool) -> [UIView] {
         guard model.offersDecline, record.soleOrdinaryOption(effect: .decline) != nil else { return [] }
-        return [ApprovalUI.capsule("Decline", symbol: "xmark.circle", traits: traitCollection, enabled: !busy) { [store, record] in
+        return [ApprovalUI.capsule(String(localized: .Elicitations.actDecline), symbol: "xmark.circle", traits: traitCollection, enabled: !busy) { [store, record] in
             Task { await store.declineSecretUse(record) }
         }]
     }
@@ -329,8 +325,9 @@ extension SecretApprovalFurniture {
         }
         let chips = ApprovalDurationChips(buttons)
         let headingFont = ApprovalUI.scaledFont(.caption1, traits, rounded: true, weight: .bold)
-        let heading = ApprovalUI.text("HOW LONG", headingFont, Palette.inkSoft)
-        heading.attributedText = NSAttributedString(string: "HOW LONG", attributes: [.kern: 1.1])
+        let title = String(localized: .Elicitations.howLongHeading)
+        let heading = ApprovalUI.text(title, headingFont, Palette.inkSoft)
+        heading.attributedText = NSAttributedString(string: title, attributes: [.kern: 1.1])
         return ApprovalUI.column([ApprovalUI.padded(heading, horizontally: 2), chips], gap: 8)
     }
 
@@ -346,7 +343,7 @@ extension SecretApprovalFurniture {
         let card = AskPageCard(warning, radius: 18, stroke: Palette.brick.withAlphaComponent(0.45), inset: 0)
         let confirm = ApprovalUI.capsule(SecretUseCard.permanentChoice, ownerCheck: ownerCheck, traits: traits,
                                          kind: .destructive, enabled: enabled, action: confirm)
-        let cancel = ApprovalUI.capsule("Choose a shorter time", symbol: "arrow.uturn.backward", traits: traits, action: cancel)
+        let cancel = ApprovalUI.capsule(String(localized: .Elicitations.shorterTime), symbol: "arrow.uturn.backward", traits: traits, action: cancel)
         return ApprovalUI.column([card, confirm, cancel])
     }
 }
@@ -359,7 +356,7 @@ private final class ApprovalDurationChips: UIView {
         self.items = items
         super.init(frame: .zero)
         for (button, _) in items { addSubview(button) }
-        accessibilityLabel = "How long"
+        accessibilityLabel = String(localized: .Elicitations.howLongLabel)
         accessibilityElements = items.map(\.0)
     }
 

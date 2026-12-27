@@ -27,7 +27,7 @@ final class PaperSearchRow: UIView, UITextFieldDelegate {
         field.delegate = self
         clear.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
         clear.tintColor = Palette.inkFaint
-        clear.accessibilityLabel = "Clear search"
+        clear.accessibilityLabel = String(localized: .Shared.searchClear)
         field.addAction(UIAction { [weak self] _ in self?.edited() }, for: .editingChanged)
         clear.addAction(UIAction { [weak self] _ in self?.field.text = ""; self?.edited() }, for: .touchUpInside)
         accessibilityElements = [field, clear]

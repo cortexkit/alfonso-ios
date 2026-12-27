@@ -40,7 +40,6 @@ final class FlowSecretsCardView: ApprovalCardBody {
         if let recovery = model.recoveryVaultComputer, recovery != record.computer { return nil }
         return computerName
     }
-    private var computer: String { vaultComputerName ?? "the computer" }
     private var answerable: Bool { store.canAnswer(record) && !store.isSettledElsewhere(record.id) }
 
     init(store: ElicitationStore, record: ElicitationRecord, computerName: String? = nil,
@@ -114,9 +113,6 @@ final class FlowSecretsCardView: ApprovalCardBody {
             heading.append(ApprovalUI.title(FlowSecretsCard.heading(nil), traits: traitCollection))
         }
         if model.stage == .choosing, answerable { heading.append(ApprovalUI.text(FlowSecretsCard.explanation)) }
-        if let notice = ElicitationCardPresentation.consoleNotice(record) {
-            heading.append(AskPageUI.caption(notice, symbol: "desktopcomputer", font: AskPageFonts.action, color: Palette.ink))
-        }
         if let expiry = timing.expiry { heading.append(ApprovalUI.expiry(expiry)) }
         var rows: [UIView] = [ApprovalUI.header(heading)]
         rows += ElicitationStructuredSections.warningsSection(record)
@@ -190,7 +186,7 @@ final class FlowSecretsCardView: ApprovalCardBody {
             rows.append(AskPageUI.caption(execution, symbol: ElicitationCardPresentation.executionSymbol(record),
                                           font: AskPageFonts.body, color: Palette.ink))
         }
-        return rows.isEmpty ? nil : ApprovalUI.block("Outcome", rows)
+        return rows.isEmpty ? nil : ApprovalUI.block(String(localized: .Elicitations.askOutcome), rows)
     }
 
     private func secretRow(_ item: FlowSecretsCardItem) -> UIView {
@@ -198,7 +194,7 @@ final class FlowSecretsCardView: ApprovalCardBody {
         var rows: [UIView] = [Furniture.secret(name: secret.name, kind: secret.kind,
                                               savedKeyID: secret.savedKeyID, traits: traitCollection)]
         if let provider = secret.provider, provider != secret.name {
-            rows.append(ApprovalUI.selectable("Provider: \(provider)", AskPageFonts.meta, Palette.inkSoft))
+            rows.append(ApprovalUI.selectable(String(localized: .Elicitations.connectionProvider(provider: provider)), AskPageFonts.meta, Palette.inkSoft))
         }
         rows.append(Furniture.scope(FlowSecretsCard.useDetails(item.statement), traits: traitCollection))
         if let outcome = model.results[item.requestID] {
@@ -220,7 +216,7 @@ final class FlowSecretsCardView: ApprovalCardBody {
         let listUnconfirmed = record.isPending && model.listApproval?.isGranted == false
         switch model.stage {
         case .approving: rows.append(Furniture.statusProgress(VerificationWords.waiting))
-        case .answeringCard: rows.append(Furniture.statusProgress("Answering the request…"))
+        case .answeringCard: rows.append(Furniture.statusProgress(String(localized: .Elicitations.requestAnswering)))
         case .unconfirmed: rows.append(Furniture.unconfirmed())
         case .choosing where listUnconfirmed: rows.append(Furniture.unconfirmed())
         case .choosing, .notAllAllowed, .finished: break
@@ -239,7 +235,7 @@ final class FlowSecretsCardView: ApprovalCardBody {
         // The block above already says that the approval couldn't be confirmed.
         if let failure = store.failure, failure.cardKey == record.id,
            !(listUnconfirmed && failure.text == FlowSecretsCard.unconfirmedAnswerLine) { rows.append(Furniture.warning(failure.text)) }
-        if model.stage == .finished && model.heldEnvelope != nil || model.listApproval?.isGranted == true, record.isPending { rows.append(Furniture.heldApproval(computer)) }
+        if model.stage == .finished && model.heldEnvelope != nil || model.listApproval?.isGranted == true, record.isPending { rows.append(Furniture.heldApproval(vaultComputerName)) }
         return rows
     }
 
@@ -253,7 +249,7 @@ final class FlowSecretsCardView: ApprovalCardBody {
             // approval, or a decline of the card alone, could leave the vault
             // with a grant nobody sees.
             if grants != nil, let held = model.listApproval {
-                let label = held.isGranted ? "Send the answer again" : FlowSecretsCard.checkAgainLabel
+                let label = held.isGranted ? String(localized: .Elicitations.answerSendAgain) : FlowSecretsCard.checkAgainLabel
                 let button = ApprovalUI.capsule(label, symbol: "arrow.clockwise", traits: traitCollection, kind: .primary,
                     enabled: timing.blocker == nil && !busy) { [record, store] in
                     Task { await store.approveFlowInstallGrants(record) }
@@ -267,8 +263,8 @@ final class FlowSecretsCardView: ApprovalCardBody {
             // An unreadable statement or flow identity leaves only Decline.
             if body != nil || grants != nil {
                 let signsGrants = grants != nil
-                let button = ApprovalUI.capsule("Allow", ownerCheck: model.ownerCheck,
-                    traits: traitCollection, kind: .primary, enabled: timing.blocker == nil && !busy) { [model, record, store, computer, clock] in
+                let button = ApprovalUI.capsule(String(localized: .Elicitations.actAllow), ownerCheck: model.ownerCheck,
+                    traits: traitCollection, kind: .primary, enabled: timing.blocker == nil && !busy) { [model, record, store, computer = vaultComputerName, clock] in
                     // Vault grants are signed and sent with the card's answer;
                     // statements go to the vault first.
                     if signsGrants {
@@ -288,7 +284,7 @@ final class FlowSecretsCardView: ApprovalCardBody {
             guard answerable, model.canResendCardAnswer(record, members: store.secretVaultMembers) else {
                 return [reviewAccess()]
             }
-            let retry = ApprovalUI.capsule("Send the answer again", symbol: "arrow.up.circle", traits: traitCollection,
+            let retry = ApprovalUI.capsule(String(localized: .Elicitations.answerSendAgain), symbol: "arrow.up.circle", traits: traitCollection,
                          kind: .primary, enabled: !busy) { [model, record, store] in
                 Task { await model.resendCardAnswer(record, store: store) }
             }
@@ -305,15 +301,15 @@ final class FlowSecretsCardView: ApprovalCardBody {
 
     private func declineButton(busy: Bool) -> [UIView] {
         guard model.offersDecline, record.soleOrdinaryOption(effect: .decline) != nil else { return [] }
-        return [ApprovalUI.capsule("Decline", symbol: "xmark.circle", traits: traitCollection, enabled: !busy) { [store, record] in
+        return [ApprovalUI.capsule(String(localized: .Elicitations.actDecline), symbol: "xmark.circle", traits: traitCollection, enabled: !busy) { [store, record] in
             Task { await store.declineSecretUse(record) }
         }]
     }
 
     private func reviewAccess(kind: ApprovalUI.CapsuleKind = .primary) -> UIView {
         if model.reviewInPermissions {
-            let hint = ApprovalUI.text("Look under Flows to check what this flow can use.", AskPageFonts.meta, Palette.inkSoft)
-            let button = ApprovalUI.capsule("Open Permissions", symbol: "key", traits: traitCollection,
+            let hint = ApprovalUI.text(String(localized: .Elicitations.flowLookUnder), AskPageFonts.meta, Palette.inkSoft)
+            let button = ApprovalUI.capsule(String(localized: .Elicitations.openPermissions), symbol: "key", traits: traitCollection,
                 kind: kind, enabled: openPermissions != nil) { [weak self] in
                 guard let self, isPresentingCard else { return }
                 openPermissions?()

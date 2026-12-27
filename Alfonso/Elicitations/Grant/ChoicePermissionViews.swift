@@ -1,38 +1,49 @@
 import SignedKit
 import UIKit
 
+/// A permission that is given for good, with one sentence for each of its rows.
+protocol LastingPermission: Sendable {
+    var permission: SignedCard.Permission { get }
+    var lines: [ChoiceGrants.Line] { get }
+    var lasts: SignedCard.Lasts { get }
+}
+
+extension ChoiceGrants.Grant: LastingPermission {}
+extension ApprovalMachine.ForGood: LastingPermission {}
+
 /// What an ordinary card shows of the permissions behind its choices: the library's own sentences, each made from the bytes
 /// that get signed, and below them what else the signature covers: the computers on which they count, how long they last,
 /// and whether earlier permissions end with them.
 @MainActor
 struct ChoicePermissionLines {
-    /// The most sentences inside a button, and in the list under the ticks, before the person opens all of them.
-    static let limitOnButton = 3
     static let limitUnderTicks = 6
 
     let traits: UITraitCollection
     let names: ComputerDisplayNames?
     let directory: AgentCreatureDirectory
 
-    static func count(_ grants: [ChoiceGrants.Grant]) -> Int { grants.map(\.lines.count).reduce(0, +) }
-    static func showAll(_ grants: [ChoiceGrants.Grant]) -> String { "Show all \(count(grants))" }
+    static func count(_ grants: [any LastingPermission]) -> Int { grants.map(\.lines.count).reduce(0, +) }
+    static func showAll(_ grants: [any LastingPermission]) -> String { String(localized: .Elicitations.permissionsShowAll(count: count(grants))) }
 
     /// One permission after another. Those with the same lines below them share these lines.
-    private func groups(_ grants: [ChoiceGrants.Grant], limit: Int?) -> [(lines: [(ChoiceGrants.Line, SignedCard.Row)], ends: [String])] {
+    /// `said` has the sentences of the shared rules for where each one counts and what it replaces, which know the person's own names for
+    /// their computers.
+    private func groups(_ grants: [any LastingPermission], limit: Int?, said: [(computers: String?, replaces: String?)]?) -> [(lines: [(ChoiceGrants.Line, SignedCard.Row)], ends: [String])] {
         var left = limit ?? .max
         var groups: [(lines: [(ChoiceGrants.Line, SignedCard.Row)], ends: [String])] = []
-        for grant in grants where left > 0 {
+        for (index, grant) in grants.enumerated() where left > 0 {
             let lines = Array(zip(grant.lines, grant.permission.rows).prefix(left))
             left -= lines.count
-            let ends = [Self.on(computers(grant.permission.computers)), Self.lasts(grant.lasts)]
-                + (Self.replaces(grant.permission.replaces.count).map { [$0] } ?? [])
+            let said = said.flatMap { $0.indices.contains(index) ? $0[index] : nil }
+                ?? (Self.on(computers(grant.permission.computers)), Self.replaces(grant.permission.replaces.count))
+            let ends = [said.computers, Self.lasts(grant.lasts), said.replaces].compactMap { $0 }
             if groups.last?.ends == ends { groups[groups.count - 1].lines += lines } else { groups.append((lines, ends)) }
         }
         return groups
     }
 
-    func views(_ grants: [ChoiceGrants.Grant], limit: Int?) -> [UIView] {
-        groups(grants, limit: limit).map { group in
+    func views(_ grants: [any LastingPermission], limit: Int?, said: [(computers: String?, replaces: String?)]? = nil) -> [UIView] {
+        groups(grants, limit: limit, said: said).map { group in
             let rows = group.lines.indices.flatMap { index -> [UIView] in
                 let (line, row) = group.lines[index]
                 return [sentence(line, row)] + details(line, row).map { detail in
@@ -46,8 +57,8 @@ struct ChoicePermissionLines {
     }
 
     /// Everything that the views say, for VoiceOver on a button.
-    func spoken(_ grants: [ChoiceGrants.Grant], limit: Int?) -> String {
-        groups(grants, limit: limit).flatMap { group in
+    func spoken(_ grants: [any LastingPermission], limit: Int?, said: [(computers: String?, replaces: String?)]? = nil) -> String {
+        groups(grants, limit: limit, said: said).flatMap { group in
             group.lines.indices.flatMap { index in
                 let (line, row) = group.lines[index]
                 return [line.text] + details(line, row) + (Self.pluginID(below: index, of: group.lines.map(\.1)).map { [$0] } ?? [])
@@ -88,23 +99,19 @@ struct ChoicePermissionLines {
     /// Always said. The button's label comes from whoever filed the card and could promise an hour.
     static func lasts(_ lasts: SignedCard.Lasts) -> String {
         switch lasts {
-        case .once: return "Once"
-        case .day: return "For a day"
-        case .hourFromNow: return "For an hour"
-        case .whileInstalled: return "As long as it's installed"
-        case .untilRevoked: return "Until you revoke it"
+        case .once: return String(localized: .Elicitations.lastsOnce)
+        case .day: return String(localized: .Elicitations.lastsDay)
+        case .hourFromNow: return String(localized: .Elicitations.lastsHour)
+        case .whileInstalled: return String(localized: .Elicitations.lastsWhileInstalled)
+        case .untilRevoked: return String(localized: .Elicitations.lastsRevoked)
         case let .hour(endsAtMs), let .until(endsAtMs):
             let end = Date(timeIntervalSince1970: Double(endsAtMs) / 1_000)
-            return "Permission expires \(end.formatted(date: .long, time: .shortened))"
+            return String(localized: .Elicitations.permissionExpires(date: end.formatted(date: .long, time: .shortened)))
         }
     }
 
     static func replaces(_ count: Int) -> String? {
-        switch count {
-        case 0: nil
-        case 1: "Replaces an earlier permission"
-        default: "Replaces \(count) earlier permissions"
-        }
+        count == 0 ? nil : String(localized: .Elicitations.replacesEarlier(count: count))
     }
 
     /// This phone's own name for a computer it's paired with. Any other name comes from the computer that sent the card, which
@@ -123,8 +130,8 @@ struct ChoicePermissionLines {
     }
 
     static func on(_ computers: [String]) -> String {
-        guard let last = computers.last, computers.count > 1 else { return "On \(computers.first ?? "")" }
-        return "On \(computers.dropLast().joined(separator: ", ")) and \(last)"
+        guard let last = computers.last, computers.count > 1 else { return String(localized: .Elicitations.approvalOn(computer: computers.first ?? "")) }
+        return String(localized: .Elicitations.approvalOnSeveral(computers: computers.dropLast().joined(separator: ", "), last: last))
     }
 
     /// `text` for a label that breaks a holder's folder after its slashes.
@@ -160,7 +167,7 @@ struct ChoicePermissionLines {
             spinner.isAccessibilityElement = true
             spinner.accessibilityTraits = .updatesFrequently
             return [AskPageColumn([.init(view: spinner, fillsWidth: false)])]
-        case .failed: return [text(ChoiceBlocker.ticksFailedLine, .subheadline), link("Try again", action: tryAgain)]
+        case .failed: return [text(ChoiceBlocker.ticksFailedLine, .subheadline), link(String(localized: .Elicitations.tryAgain), action: tryAgain)]
         case .unreadable: return [text(unreadable, .subheadline)]
         case let .read(picked):
             let grants = picked.grants.all.compactMap(\.grant)
@@ -176,8 +183,6 @@ struct ChoicePermissionLines {
         return AskPageButton(title, content: ApprovalOffsetRow(label, top: 8, bottom: 8), action: action)
     }
 }
-
-typealias ChoiceReview = TicksReview<PickedGrants>
 
 /// What stands behind the ticks of an open page, and which lists the person has opened. It belongs to one page and ends
 /// with it.
@@ -212,13 +217,5 @@ struct TicksReview<Picked: BehindTicks> {
     /// Whether everything behind the ticks is on the page.
     @MainActor func showsAll(of picked: Picked) -> Bool {
         shows(picked.grants.all.compactMap(\.grant), limit: ChoicePermissionLines.limitUnderTicks)
-    }
-}
-
-extension ChoiceReview {
-    /// Whether everything that this yes signs is on the page, behind the option and behind the ticks.
-    @MainActor func showsAll(of choice: ChoiceToSign) -> Bool {
-        shows([choice.own].compactMap(\.self), limit: ChoicePermissionLines.limitOnButton)
-            && choice.picked.map(showsAll) != false
     }
 }

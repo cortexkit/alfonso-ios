@@ -528,7 +528,7 @@ extension AlfonChatViewController {
         // Only the popover shows the computer name; the timeline mark has a
         // fixed size and its row need not be remeasured after a location read.
         let destination = problem?.kind == .agentMoved ? movedSendDestination?().computerName : nil
-        return problem?.namingAgent(agentLabel, movedTo: destination, move: openComputerMove?())
+        return problem?.namingAgent(agentLabel, movedTo: destination, move: openComputerMove?()).worded(on: computerName)
     }
 
     private func canSendAgain(_ record: SentMessage, problem: SendProblem) -> Bool {

@@ -47,7 +47,7 @@ struct NetworkPathSessionTests {
 
         await environment.networkPathChanged(NetworkPathEvent(satisfied: true, isHop: true))
         #expect(await harness.client.installedClientForTesting == nil, "a hop kept the old session")
-        #expect(environment.transportDescription == "reconnecting after network change…")
+        #expect(environment.transportDescription == "Connecting again…")
     }
 
     /// Starting offline says so, even though nothing is dropped.
@@ -55,6 +55,6 @@ struct NetworkPathSessionTests {
         let harness = try DialHarness()
         let environment = environment(harness)
         await environment.networkPathChanged(NetworkPathEvent(satisfied: false, isHop: false))
-        #expect(environment.transportDescription == "offline — no network path")
+        #expect(environment.transportDescription == "Offline")
     }
 }

@@ -3,14 +3,15 @@ import Observation
 
 @MainActor
 struct TranscriptAgentIdentity {
-    let name: String
+    /// Nil if the fleet doesn't name the Fonso.
+    let name: String?
     let voiceName: String
     let creature: UIImage?
 
     static func resolve(_ agentId: String, in directory: AgentCreatureDirectory = .shared) -> Self {
         // Approval cards use the same fleet directory; a served id is never a name.
         let agent = directory.entry(agentID: agentId)
-        return Self(name: agent?.name ?? "another Fonso", voiceName: agent?.name ?? agentId,
+        return Self(name: agent?.name, voiceName: agent?.name ?? agentId,
                     creature: agent?.creature)
     }
 }
@@ -73,14 +74,14 @@ final class MarkedMessageRowView: UIView {
             } onChange: { [weak self] in
                 Task { @MainActor [weak self] in self?.observeIdentity() }
             }
-            label = "From \(identity.name)"
-            voice = "From \(identity.voiceName)"
+            label = String(localized: .Chat.messageFrom(name: identity.name))
+            voice = String(localized: .Chat.messageFrom(name: identity.voiceName))
             creature.image = identity.creature
         } else if let origin = message.origin {
-            label = "Relayed by \(ModuleNames.name(for: origin.module))"
+            label = String(localized: .Chat.messageRelayed(name: ModuleNames.name(for: origin.module)))
             voice = label
         } else {
-            label = "From \(ModuleNames.name(for: message.sentBy?.module ?? ""))"
+            label = String(localized: .Chat.messageFrom(name: ModuleNames.name(for: message.sentBy?.module ?? "")))
             voice = label
         }
         title.text = label
@@ -161,7 +162,7 @@ final class MarkedRowTextView: QuoteTextView, UITextViewDelegate {
 
     func textView(_ textView: UITextView, editMenuForTextInRanges ranges: [NSValue],
                   suggestedActions: [UIMenuElement]) -> UIMenu? {
-        let copy = UIAction(title: "Copy", image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in
+        let copy = UIAction(title: String(localized: .Chat.messageCopy), image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in
             guard let self else { return }
             let selected = textView.selectedRange
             let text = textView.attributedText ?? NSAttributedString()
@@ -169,7 +170,7 @@ final class MarkedRowTextView: QuoteTextView, UITextViewDelegate {
                 ? text.attributedSubstring(from: selected).string : rawText
             copyDestination.copy(value)
         }
-        let select = UIAction(title: "Select All") { _ in
+        let select = UIAction(title: String(localized: .Chat.messageSelectAll)) { _ in
             textView.selectedRange = NSRange(location: 0, length: textView.attributedText.length)
         }
         return ChatQuoteMenu.menu(textView: textView, ranges: ranges, suggestedActions: [copy, select], quote: onQuote)

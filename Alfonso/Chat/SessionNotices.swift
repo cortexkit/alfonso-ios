@@ -12,11 +12,6 @@ struct SessionNotice: Equatable, Sendable {
     var senderName: String {
         ModuleNames.name(for: sender)
     }
-
-    static func countLabel(_ count: Int) -> String? {
-        guard count > 0 else { return nil }
-        return count == 1 ? "1 notice" : "\(count) notices"
-    }
 }
 
 extension SessionNotice {

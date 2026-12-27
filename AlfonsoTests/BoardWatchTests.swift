@@ -417,7 +417,7 @@ struct BoardWatchTests {
         shown.watch.send(try boardNotice("changes.json"))
         #expect(await eventually { await shown.computer.reads(of: shown.session) == 2 },
                 "the board on screen waited for the next check of every board")
-        #expect(shown.page.source.board?.heldVersion == "v2")
+        #expect(await eventually { shown.page.source.board?.heldVersion == "v2" })
         #expect(await shown.computer.versionChecks == 1, "a notice soon after a check wasn't paced")
         shown.stop()
     }

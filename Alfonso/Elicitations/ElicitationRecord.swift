@@ -16,7 +16,6 @@ enum ElicitationWireKeys {
     // Parameters sent with the operations.
     static let paramElicitationID = "elicitationId"
     static let paramChoiceID = "choiceId"
-    static let paramIncludeWorktrees = "includeWorktrees"
     static let paramUserPresence = "userPresence"
     /// Tells the consent module on the user's computer (Cingulate) which card
     /// features this app can display. Sent on every Cingulate call that
@@ -415,28 +414,6 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
         }
     }
 
-    /// A receipt drops the temporary content marker and the flags that say how
-    /// a choice is made (`once`, `requirePresence`), and adds the outcome. It must still describe the entire reviewed choice set.
-    func matchesPreviewReceipt(_ receipt: Self) -> Bool {
-        guard transientPreview != nil, !receipt.isPending, receipt.transientPreview == nil,
-              receipt.preview == nil, !optionsIncomplete, !receipt.optionsIncomplete,
-              samePreviewOptionIDs(as: receipt), createdAtMs == receipt.createdAtMs,
-              expiresAtMs == receipt.expiresAtMs, subject == receipt.subject, target == receipt.target,
-              requesterName == receipt.requesterName, prompt == receipt.prompt, title == receipt.title,
-              facts == receipt.facts, requirePresence == receipt.requirePresence,
-              appliesTo == receipt.appliesTo, signIn == receipt.signIn, defaultChoiceID == receipt.defaultChoiceID,
-              materialDamage == receipt.materialDamage, onExpiry == receipt.onExpiry,
-              lateExecution == receipt.lateExecution, noAnswer == receipt.noAnswer,
-              explanation == receipt.explanation, changes == receipt.changes, sourceCode == receipt.sourceCode,
-              dryRun == receipt.dryRun, cardPicks == receipt.cardPicks, picksDigest == receipt.picksDigest else { return false }
-        return zip(options, receipt.options).allSatisfy { original, returned in
-            var expected = original
-            expected.once = false
-            expected.requirePresence = false
-            return expected == returned
-        }
-    }
-
     let kind: String
     let title: String?
     let prompt: String
@@ -466,7 +443,6 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
     /// drawn without the line that says where the button is.
     var signIn: SignIn? = nil
     let target: Target?
-    var spendingScope: SpendingCardScope? = nil
     /// A Spending Tracker card asking to spend on generated media, read from
     /// its typed scope; nil for every other card and for one this build can't
     /// read exactly. Part of the card's equality, so a change to any filed
@@ -515,7 +491,6 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
     /// Why the requester took the card back (`withdrawnReason`). Kept as text,
     /// so a reason this build doesn't know reads like none.
     var withdrawnReason: String? = nil
-    let atConsole: String?
     /// Package bodies are absent on list records and fetched by get on opening.
     private(set) var package: Package?
     /// A `secret_use` card's items as served, before their statements are
@@ -568,32 +543,11 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
 
     var isSandboxEscape: Bool { kind == SandboxEscapeCard.kind }
 
-    /// The name of the chat that asks, when no agent runs it: "Quick session".
-    /// Only chats ask with these two kinds of card. On any other kind, a subject
-    /// without an agent's id is the service that made the card.
-    var askingSession: String? {
-        guard isSandboxEscape || kind == "tool_permission",
-              (subject.headAgentID ?? "").isEmpty, (subject.agentID ?? "").isEmpty, !subject.label.isEmpty else { return nil }
-        // Approvals before 0.78.0 put the internal name of the service there,
-        // such as "reserved:aft".
-        return subject.label.hasPrefix("reserved:") ? "Quick session" : subject.label
-    }
-    var sandboxEscape: SandboxEscapeCard.Request? = nil
-    /// The computer's sentence below the command of a sandbox card, when part of the command couldn't be read.
-    var commandNote: String?
-    private(set) var includeWorktrees: Bool? = nil
-
     var sealedTextInput: SealedTextInput? = nil
     var inputsUnreadable = false
     var inputSupplied = false
 
     var requirePresence = false
-
-    /// The computer says that a command outside the sandbox needs no check,
-    /// because the person has set it so: the card has `requirePresence`, and it
-    /// is `false`. An older computer sends a card without it, and there the
-    /// phone asks in any case.
-    private(set) var isTapEnough = false
 
     /// Whether the person must verify it's them before `option` is sent.
     /// Declining never asks.
@@ -601,22 +555,11 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
         (requirePresence || option.requirePresence) && option.effect.requiresConfirmation
     }
 
-    /// What opening and answering a card with a temporary preview declares.
-    var previewFeatures: [String]? {
-        transientPreview.map { marker in
-            marker.features + (options.contains(where: \.requirePresence) ? [ElicitationWireKeys.featureOptionPresence] : [])
-                + (hasSignedChoices ? [ElicitationWireKeys.featureOptionGrant] : [])
-        }
-    }
-
     /// Only an explicit false can relax a present requirement.
     private static func presenceRequired(_ value: Any?) -> Bool {
         guard let value else { return false }
         return (value as? NSNumber).map { CFGetTypeID($0) != CFBooleanGetTypeID() || $0.boolValue } ?? true
     }
-    /// The permissions behind this ordinary card's choices. Nil if there are
-    /// none, and once the card is no longer pending.
-    private(set) var choices: CardChoices? = nil
     var cardPicks: CardPicks? = nil
     var picksDigest: String? = nil
     var recordedSelections: [String: [String]]? = nil
@@ -701,6 +644,9 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
                   Set(sections.map(\.key)).count == sections.count else { return nil }
         }
     }
+
+    /// The card as it came, for the shared rules of its page.
+    var served: ServedCard?
 
     /// A `flow_install` card's secrets as served, before their statements
     /// are read. Nil when the card asks for no secrets, in which case it is
@@ -877,8 +823,9 @@ extension ElicitationRecord {
     /// option carrying both an id and a label.
     ///
     /// `vault` is the one of the computer that has sent the card, from its pairing (`ManagementClient.vaultMemberID`). Without
-    /// it a permission or an installation that would be signed for any vault can only be declined.
-    init(wire value: Any, vault: String? = nil) throws {
+    /// it a permission or an installation that would be signed for any vault can only be declined. `asked` is when the reading that has
+    /// brought the card started.
+    init(wire value: Any, vault: String? = nil, asked: ContinuousClock.Instant = .now) throws {
         typealias K = ElicitationWireKeys
         guard let object = value as? [String: Any] else {
             throw ElicitationDecodeError(reason: "the record is not an object")
@@ -905,6 +852,7 @@ extension ElicitationRecord {
         guard let kind = Wire.string(object, K.kind) else {
             throw ElicitationDecodeError(reason: "the record does not say what kind of request it is")
         }
+        served = ServedCard(object, asked: asked)
         let rawOptions = object[K.options] as? [Any] ?? []
         let options = try rawOptions.compactMap { raw -> Option? in
             let once = try TransientPreviewMarker.assertion((raw as? [String: Any])?[K.optionOnce])
@@ -972,7 +920,6 @@ extension ElicitationRecord {
         if kind != "consent", options.contains(where: { $0.carriesPermission }) { inputsUnreadable = true }
         if !Self.knownKinds.contains(kind) { inputsUnreadable = true }
         requirePresence = Self.presenceRequired(object[K.requirePresence])
-        isTapEnough = kind == SandboxEscapeCard.kind && object[K.requirePresence] != nil && !requirePresence
         if let rawPicks = object[K.cardPicks] {
             cardPicks = CardPicks(wire: rawPicks)
             cardPicksUnreadable = cardPicks == nil
@@ -1001,13 +948,7 @@ extension ElicitationRecord {
         } else {
             target = nil
         }
-        // A card the tracker marked as a media request never shows the
-        // ordinary spending card's rows, even when its scope also carries
-        // ordinary limit fields.
         let mediaMarked = SpendingMediaCard.isMarked(requesterLabel: object["requesterLabel"], scope: object["scope"])
-        if !mediaMarked, kind == "consent", target?.kind == "spend", object["requesterLabel"] as? String == "reserved:astrocyte" {
-            spendingScope = SpendingCardScope(wire: object["scope"])
-        }
         facts = (object[K.facts] as? [Any] ?? []).compactMap { raw in
             guard let entry = raw as? [String: Any],
                   let label = Wire.string(entry, K.factLabel),
@@ -1082,7 +1023,6 @@ extension ElicitationRecord {
         execution = Wire.string(object, K.execution)
         executionReason = Wire.string(object, K.executionReason)
         withdrawnReason = Wire.string(object, K.withdrawnReason)
-        atConsole = Wire.string(object, "atConsole")
         if let flag = object["signatureList"] as? NSNumber, CFGetTypeID(flag) == CFBooleanGetTypeID() {
             signatureList = flag.boolValue
         }
@@ -1118,22 +1058,6 @@ extension ElicitationRecord {
         if isRecoveryPasskeyPhone {
             recoveryPasskeyPhone = RecoveryPasskeyPhoneCard.statement(from: object)
         }
-        if isSandboxEscape {
-            sandboxEscape = SandboxEscapeCard.Request.read(object["sandboxEscape"])
-            if let value = object["commandNote"] {
-                // The line warns that something isn't shown, so a card that loses it must not offer to run the command.
-                guard let note = value as? String, (1...500).contains(note.count), SecretLocalUse.isSingleLineText(note) else {
-                    throw ElicitationDecodeError(reason: "the sandbox card has an unreadable note about its command")
-                }
-                commandNote = note
-            }
-            if let value = object["includeWorktrees"] {
-                guard let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() else {
-                    throw ElicitationDecodeError(reason: "the sandbox answer has an invalid worktree scope")
-                }
-                includeWorktrees = number.boolValue
-            }
-        }
         // Only the presence of `secrets` makes this a card that asks for
         // them; a malformed value still does, and is then unreadable rather
         // than drawn as an install that asks for nothing.
@@ -1160,7 +1084,6 @@ extension ElicitationRecord {
             spendingMedia = SpendingMediaCard.read(self, served: object)
             if spendingMedia == nil { inputsUnreadable = true }
         }
-        if kind == "consent", state == K.statePending, hasSignedChoices { choices = CardChoices(object) }
         if isGrantCard {
             // SignedKit reads what is signed, who files it, the target, the
             // default and the choices. These parts it doesn't look at: an
@@ -1195,7 +1118,7 @@ extension ElicitationRecord {
     func keepsGrantReviewOpen(with other: Self) -> Bool {
         permissionCard != nil && other.permissionCard != nil && sameGrantStatement(as: other)
             && signatureList == other.signatureList
-            && isPending && other.isPending && computer == other.computer && atConsole == nil && other.atConsole == nil
+            && isPending && other.isPending && computer == other.computer
             && expiresAtMs == other.expiresAtMs
     }
 }
@@ -1249,6 +1172,10 @@ struct UnreadableElicitationRow: Equatable, Sendable, Identifiable {
 struct ElicitationListPage: Equatable, Sendable {
     var records: [ElicitationRecord]
     var unreadable: [UnreadableElicitationRow]
+    /// Every row as it came, also those that this app doesn't show.
+    var served: [Data] = []
+
+    static func == (one: Self, other: Self) -> Bool { one.records == other.records && one.unreadable == other.unreadable }
 }
 
 /// How an answer landed.
@@ -1296,22 +1223,30 @@ enum ElicitationReplyParser {
     /// The reply is `{records: [...]}`. Any other shape throws: that is the
     /// operation being wrong, and reading it as "nothing pending" would hide a
     /// broken read.
-    static func page(from raw: Any, hidingKinds: Set<String> = [], vault: String? = nil) throws -> ElicitationListPage {
+    static func page(from raw: Any, hidingKinds: Set<String> = [], vault: String? = nil,
+                     asked: ContinuousClock.Instant = .now) throws -> ElicitationListPage {
         guard let rows = (raw as? [String: Any])?[ElicitationWireKeys.listRows] as? [Any] else {
             throw ManagementCallError(message: "consent list reply had no records list")
         }
         var records: [ElicitationRecord] = []
         var unreadable: [UnreadableElicitationRow] = []
+        var all: [Data] = []
         for row in rows {
             if let object = row as? [String: Any], let kind = object[ElicitationWireKeys.kind] as? String,
-               hidingKinds.contains(kind), !ElicitationRecord.hasGrantBatchMarker(object) { continue }
+               hidingKinds.contains(kind), !ElicitationRecord.hasGrantBatchMarker(object) {
+                if let served = ServedCard(row, asked: asked) { all.append(served.json) }
+                continue
+            }
             do {
-                records.append(try ElicitationRecord(wire: row, vault: vault))
+                let record = try ElicitationRecord(wire: row, vault: vault, asked: asked)
+                if let served = record.served { all.append(served.json) }
+                records.append(record)
             } catch {
+                if let served = ServedCard(row, asked: asked) { all.append(served.json) }
                 unreadable.append(salvagedRow(from: row, reason: error.localizedDescription))
             }
         }
-        return ElicitationListPage(records: records, unreadable: unreadable)
+        return ElicitationListPage(records: records, unreadable: unreadable, served: all)
     }
 
     private static func salvagedRow(from row: Any, reason: String) -> UnreadableElicitationRow {

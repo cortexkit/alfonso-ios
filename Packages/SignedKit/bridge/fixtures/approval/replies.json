@@ -41,6 +41,7 @@
           }
         },
         "request_calls_itself": null,
+        "filed_by": "Browser and Computer Use",
         "what": {
           "kind": {
             "consent": {}
@@ -66,7 +67,8 @@
           "dry_run": null,
           "field": null,
           "has_sign_in": false,
-          "media": null
+          "media": null,
+          "spending": null
         },
         "end": {
           "at": {
@@ -120,6 +122,157 @@
         "signed": null,
         "line": null
       },
+      "words": {
+        "head": {
+          "title": [
+            {
+              "name": {
+                "text": "ALF",
+                "of": {
+                  "fonso": {
+                    "id": "agent-alf"
+                  }
+                }
+              }
+            },
+            {
+              "words": {
+                "text": " asks"
+              }
+            }
+          ],
+          "work": null,
+          "place": [
+            {
+              "words": {
+                "text": "On "
+              }
+            },
+            {
+              "name": {
+                "text": "Garden studio",
+                "of": {
+                  "computer": {
+                    "id": null
+                  }
+                }
+              }
+            }
+          ],
+          "asked_on": null,
+          "calls_itself": null,
+          "filed_by": [
+            {
+              "words": {
+                "text": "From "
+              }
+            },
+            {
+              "name": {
+                "text": "Browser and Computer Use",
+                "of": {
+                  "program": {}
+                }
+              }
+            }
+          ]
+        },
+        "state": {
+          "title": [
+            {
+              "words": {
+                "text": "Sending your answer…"
+              }
+            }
+          ],
+          "line": null,
+          "spoken": null
+        },
+        "settled": null,
+        "line": null,
+        "question": null,
+        "end": [
+          {
+            "words": {
+              "text": "Expires in "
+            }
+          },
+          {
+            "moment": {
+              "moment": {
+                "left": {
+                  "until": 5599969
+                }
+              }
+            }
+          }
+        ],
+        "continue_until": null,
+        "silence": [
+          {
+            "words": {
+              "text": "If you don’t answer: “"
+            }
+          },
+          {
+            "quoted": {
+              "text": "Don't allow"
+            }
+          },
+          {
+            "words": {
+              "text": "”"
+            }
+          }
+        ],
+        "details": {
+          "in_their_words": null,
+          "keeps_running": null,
+          "source": null,
+          "trial": null,
+          "sign_in": null,
+          "comparison": null,
+          "capabilities": null
+        },
+        "media": null,
+        "spends_for": [],
+        "lookalikes": null,
+        "field": null,
+        "sections": [],
+        "ticks": null,
+        "to_read": null,
+        "programs": null,
+        "options": [
+          {
+            "title": null,
+            "hint": [
+              {
+                "words": {
+                  "text": "Verify it’s you to approve"
+                }
+              }
+            ],
+            "pale": null,
+            "then_a_tap": null,
+            "waits": null,
+            "permission": null
+          },
+          {
+            "title": null,
+            "hint": null,
+            "pale": null,
+            "then_a_tap": null,
+            "waits": null,
+            "permission": null
+          }
+        ],
+        "only_decline": null,
+        "danger": null,
+        "signed": null,
+        "try_again": null,
+        "send_again": null,
+        "open_permissions": null
+      },
       "is_same_page": false,
       "wake_at": 5092000,
       "open": {
@@ -146,24 +299,54 @@
         {
           "check": {
             "number": 2,
-            "question": "Let ALF browse garden.example?",
-            "who": {
-              "fonso": {
-                "fonso": {
-                  "id": "agent-alf",
-                  "name": "ALF",
-                  "needs_id": true
+            "words": {
+              "title": {
+                "card": {
+                  "text": "Let ALF browse garden.example?"
                 }
-              }
-            },
-            "place": {
-              "on": {
-                "computer": "Garden studio"
-              }
-            },
-            "option": "Allow",
-            "about": {
-              "the_card": {}
+              },
+              "line": [
+                {
+                  "name": {
+                    "text": "ALF",
+                    "of": {
+                      "fonso": {
+                        "id": "agent-alf"
+                      }
+                    }
+                  }
+                },
+                {
+                  "words": {
+                    "text": " · “"
+                  }
+                },
+                {
+                  "quoted": {
+                    "text": "Allow"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "” · "
+                  }
+                },
+                {
+                  "words": {
+                    "text": "on "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Garden studio",
+                    "of": {
+                      "computer": {
+                        "id": null
+                      }
+                    }
+                  }
+                }
+              ]
             }
           }
         }
@@ -192,6 +375,7 @@
           }
         },
         "request_calls_itself": null,
+        "filed_by": "Browser and Computer Use",
         "what": {
           "kind": {
             "consent": {}
@@ -217,7 +401,8 @@
           "dry_run": null,
           "field": null,
           "has_sign_in": false,
-          "media": null
+          "media": null,
+          "spending": null
         },
         "end": {
           "at": {
@@ -271,6 +456,157 @@
         "signed": null,
         "line": null
       },
+      "words": {
+        "head": {
+          "title": [
+            {
+              "name": {
+                "text": "ALF",
+                "of": {
+                  "fonso": {
+                    "id": "agent-alf"
+                  }
+                }
+              }
+            },
+            {
+              "words": {
+                "text": " asks"
+              }
+            }
+          ],
+          "work": null,
+          "place": [
+            {
+              "words": {
+                "text": "On "
+              }
+            },
+            {
+              "name": {
+                "text": "Garden studio",
+                "of": {
+                  "computer": {
+                    "id": null
+                  }
+                }
+              }
+            }
+          ],
+          "asked_on": null,
+          "calls_itself": null,
+          "filed_by": [
+            {
+              "words": {
+                "text": "From "
+              }
+            },
+            {
+              "name": {
+                "text": "Browser and Computer Use",
+                "of": {
+                  "program": {}
+                }
+              }
+            }
+          ]
+        },
+        "state": {
+          "title": [
+            {
+              "words": {
+                "text": "Waiting for you to verify it’s you…"
+              }
+            }
+          ],
+          "line": null,
+          "spoken": null
+        },
+        "settled": null,
+        "line": null,
+        "question": null,
+        "end": [
+          {
+            "words": {
+              "text": "Expires in "
+            }
+          },
+          {
+            "moment": {
+              "moment": {
+                "left": {
+                  "until": 5599969
+                }
+              }
+            }
+          }
+        ],
+        "continue_until": null,
+        "silence": [
+          {
+            "words": {
+              "text": "If you don’t answer: “"
+            }
+          },
+          {
+            "quoted": {
+              "text": "Don't allow"
+            }
+          },
+          {
+            "words": {
+              "text": "”"
+            }
+          }
+        ],
+        "details": {
+          "in_their_words": null,
+          "keeps_running": null,
+          "source": null,
+          "trial": null,
+          "sign_in": null,
+          "comparison": null,
+          "capabilities": null
+        },
+        "media": null,
+        "spends_for": [],
+        "lookalikes": null,
+        "field": null,
+        "sections": [],
+        "ticks": null,
+        "to_read": null,
+        "programs": null,
+        "options": [
+          {
+            "title": null,
+            "hint": [
+              {
+                "words": {
+                  "text": "Verify it’s you to approve"
+                }
+              }
+            ],
+            "pale": null,
+            "then_a_tap": null,
+            "waits": null,
+            "permission": null
+          },
+          {
+            "title": null,
+            "hint": null,
+            "pale": null,
+            "then_a_tap": null,
+            "waits": null,
+            "permission": null
+          }
+        ],
+        "only_decline": null,
+        "danger": null,
+        "signed": null,
+        "try_again": null,
+        "send_again": null,
+        "open_permissions": null
+      },
       "is_same_page": false,
       "wake_at": 5599969,
       "open": {
@@ -294,6 +630,7 @@
         }
       ],
       "page": null,
+      "words": null,
       "is_same_page": false,
       "wake_at": null,
       "open": null,
@@ -313,6 +650,7 @@
         }
       ],
       "page": null,
+      "words": null,
       "is_same_page": false,
       "wake_at": null,
       "open": null,
@@ -340,6 +678,7 @@
         }
       ],
       "page": null,
+      "words": null,
       "is_same_page": true,
       "wake_at": 5011000,
       "open": {
@@ -367,6 +706,7 @@
         }
       ],
       "page": null,
+      "words": null,
       "is_same_page": false,
       "wake_at": null,
       "open": null,
@@ -413,6 +753,7 @@
           }
         },
         "request_calls_itself": null,
+        "filed_by": null,
         "what": {
           "kind": {
             "permission": {}
@@ -434,7 +775,8 @@
           "dry_run": null,
           "field": null,
           "has_sign_in": false,
-          "media": null
+          "media": null,
+          "spending": null
         },
         "end": {
           "at": {
@@ -598,6 +940,253 @@
           }
         }
       },
+      "words": {
+        "head": {
+          "title": [
+            {
+              "words": {
+                "text": "A Fonso asks"
+              }
+            }
+          ],
+          "work": null,
+          "place": [
+            {
+              "words": {
+                "text": "On "
+              }
+            },
+            {
+              "name": {
+                "text": "Garden studio",
+                "of": {
+                  "computer": {
+                    "id": null
+                  }
+                }
+              }
+            }
+          ],
+          "asked_on": null,
+          "calls_itself": null,
+          "filed_by": null
+        },
+        "state": null,
+        "settled": null,
+        "line": [
+          {
+            "words": {
+              "text": "The signature didn’t work. Nothing was sent."
+            }
+          }
+        ],
+        "question": null,
+        "end": [
+          {
+            "words": {
+              "text": "Expires in "
+            }
+          },
+          {
+            "moment": {
+              "moment": {
+                "left": {
+                  "until": 91399969
+                }
+              }
+            }
+          }
+        ],
+        "continue_until": null,
+        "silence": null,
+        "details": {
+          "in_their_words": null,
+          "keeps_running": null,
+          "source": null,
+          "trial": null,
+          "sign_in": null,
+          "comparison": null,
+          "capabilities": null
+        },
+        "media": null,
+        "spends_for": [],
+        "lookalikes": null,
+        "field": null,
+        "sections": [],
+        "ticks": null,
+        "to_read": null,
+        "programs": null,
+        "options": [
+          {
+            "title": [
+              {
+                "words": {
+                  "text": "Decline"
+                }
+              }
+            ],
+            "hint": null,
+            "pale": null,
+            "then_a_tap": null,
+            "waits": null,
+            "permission": null
+          }
+        ],
+        "only_decline": null,
+        "danger": null,
+        "signed": {
+          "question": {
+            "title": [
+              {
+                "words": {
+                  "text": "Allow this access?"
+                }
+              }
+            ],
+            "line": null,
+            "spoken": null
+          },
+          "asker_note": null,
+          "requests": [],
+          "lengths": [
+            [
+              {
+                "words": {
+                  "text": "Until you revoke it"
+                }
+              }
+            ]
+          ],
+          "lengths_title": null,
+          "reach": null,
+          "covers": [],
+          "lasts_long": null,
+          "yes": [
+            {
+              "words": {
+                "text": "Allow until revoked"
+              }
+            }
+          ],
+          "no_yes": [],
+          "open_settings": null,
+          "permissions": [
+            {
+              "rows": [
+                {
+                  "holder": [
+                    {
+                      "words": {
+                        "text": "A Fonso "
+                      }
+                    },
+                    {
+                      "words": {
+                        "text": "this iPhone"
+                      }
+                    },
+                    {
+                      "words": {
+                        "text": " doesn’t know"
+                      }
+                    }
+                  ],
+                  "subject": [
+                    {
+                      "words": {
+                        "text": "Bot"
+                      }
+                    }
+                  ],
+                  "unnamed": [
+                    {
+                      "words": {
+                        "text": "It has no name that "
+                      }
+                    },
+                    {
+                      "words": {
+                        "text": "this iPhone"
+                      }
+                    },
+                    {
+                      "words": {
+                        "text": " can check."
+                      }
+                    }
+                  ],
+                  "resource": [
+                    {
+                      "words": {
+                        "text": "Repository"
+                      }
+                    }
+                  ],
+                  "effects": [
+                    [
+                      {
+                        "words": {
+                          "text": "Change"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "words": {
+                          "text": "Read"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "words": {
+                          "text": "Send"
+                        }
+                      }
+                    ]
+                  ],
+                  "methods": null,
+                  "destination": null,
+                  "signs_in": null
+                }
+              ],
+              "computers": [
+                {
+                  "words": {
+                    "text": "On "
+                  }
+                },
+                {
+                  "words": {
+                    "text": "another computer"
+                  }
+                },
+                {
+                  "words": {
+                    "text": " · "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "00000000",
+                    "of": {
+                      "thing": {}
+                    }
+                  }
+                }
+              ],
+              "lasts": null,
+              "replaces": null
+            }
+          ],
+          "settings": null,
+          "install": null,
+          "vault": null
+        },
+        "try_again": null,
+        "send_again": null,
+        "open_permissions": null
+      },
       "is_same_page": false,
       "wake_at": 91399969,
       "open": {
@@ -665,6 +1254,7 @@
           }
         },
         "request_calls_itself": null,
+        "filed_by": "Service Connections",
         "what": {
           "kind": {
             "consent": {}
@@ -695,7 +1285,8 @@
           "dry_run": null,
           "field": null,
           "has_sign_in": false,
-          "media": null
+          "media": null,
+          "spending": null
         },
         "end": {
           "at": {
@@ -754,6 +1345,164 @@
         "signed": null,
         "line": null
       },
+      "words": {
+        "head": {
+          "title": [
+            {
+              "name": {
+                "text": "ALF",
+                "of": {
+                  "fonso": {
+                    "id": "agent-alf"
+                  }
+                }
+              }
+            },
+            {
+              "words": {
+                "text": " asks"
+              }
+            }
+          ],
+          "work": null,
+          "place": [
+            {
+              "words": {
+                "text": "On "
+              }
+            },
+            {
+              "name": {
+                "text": "Garden studio",
+                "of": {
+                  "computer": {
+                    "id": null
+                  }
+                }
+              }
+            }
+          ],
+          "asked_on": null,
+          "calls_itself": null,
+          "filed_by": [
+            {
+              "words": {
+                "text": "From "
+              }
+            },
+            {
+              "name": {
+                "text": "Service Connections",
+                "of": {
+                  "program": {}
+                }
+              }
+            }
+          ]
+        },
+        "state": null,
+        "settled": null,
+        "line": null,
+        "question": null,
+        "end": [
+          {
+            "words": {
+              "text": "Expires in "
+            }
+          },
+          {
+            "moment": {
+              "moment": {
+                "left": {
+                  "until": 5059969
+                }
+              }
+            }
+          }
+        ],
+        "continue_until": null,
+        "silence": [
+          {
+            "words": {
+              "text": "If you don’t answer: “"
+            }
+          },
+          {
+            "quoted": {
+              "text": "Don't allow"
+            }
+          },
+          {
+            "words": {
+              "text": "”"
+            }
+          }
+        ],
+        "details": {
+          "in_their_words": null,
+          "keeps_running": null,
+          "source": null,
+          "trial": null,
+          "sign_in": null,
+          "comparison": null,
+          "capabilities": null
+        },
+        "media": null,
+        "spends_for": [],
+        "lookalikes": null,
+        "field": null,
+        "sections": [],
+        "ticks": null,
+        "to_read": {
+          "label": [
+            {
+              "name": {
+                "text": "Draft",
+                "of": {
+                  "thing": {}
+                }
+              }
+            },
+            {
+              "words": {
+                "text": " · Shown only here"
+              }
+            }
+          ],
+          "status": [
+            {
+              "words": {
+                "text": "Opening…"
+              }
+            }
+          ]
+        },
+        "programs": null,
+        "options": [
+          {
+            "title": null,
+            "hint": null,
+            "pale": null,
+            "then_a_tap": null,
+            "waits": null,
+            "permission": null
+          },
+          {
+            "title": null,
+            "hint": null,
+            "pale": null,
+            "then_a_tap": null,
+            "waits": null,
+            "permission": null
+          }
+        ],
+        "only_decline": null,
+        "danger": null,
+        "signed": null,
+        "try_again": null,
+        "send_again": null,
+        "open_permissions": null
+      },
       "is_same_page": false,
       "wake_at": 5059969,
       "open": {
@@ -811,6 +1560,7 @@
           }
         },
         "request_calls_itself": null,
+        "filed_by": "Browser and Computer Use",
         "what": {
           "kind": {
             "consent": {}
@@ -836,7 +1586,8 @@
           "dry_run": null,
           "field": null,
           "has_sign_in": false,
-          "media": null
+          "media": null,
+          "spending": null
         },
         "end": {
           "at": {
@@ -890,6 +1641,147 @@
         "signed": null,
         "line": null
       },
+      "words": {
+        "head": {
+          "title": [
+            {
+              "name": {
+                "text": "ALF",
+                "of": {
+                  "fonso": {
+                    "id": "agent-alf"
+                  }
+                }
+              }
+            },
+            {
+              "words": {
+                "text": " asks"
+              }
+            }
+          ],
+          "work": null,
+          "place": [
+            {
+              "words": {
+                "text": "On "
+              }
+            },
+            {
+              "name": {
+                "text": "Garden studio",
+                "of": {
+                  "computer": {
+                    "id": null
+                  }
+                }
+              }
+            }
+          ],
+          "asked_on": null,
+          "calls_itself": null,
+          "filed_by": [
+            {
+              "words": {
+                "text": "From "
+              }
+            },
+            {
+              "name": {
+                "text": "Browser and Computer Use",
+                "of": {
+                  "program": {}
+                }
+              }
+            }
+          ]
+        },
+        "state": null,
+        "settled": null,
+        "line": null,
+        "question": null,
+        "end": [
+          {
+            "words": {
+              "text": "Expires in "
+            }
+          },
+          {
+            "moment": {
+              "moment": {
+                "left": {
+                  "until": 5599969
+                }
+              }
+            }
+          }
+        ],
+        "continue_until": null,
+        "silence": [
+          {
+            "words": {
+              "text": "If you don’t answer: “"
+            }
+          },
+          {
+            "quoted": {
+              "text": "Don't allow"
+            }
+          },
+          {
+            "words": {
+              "text": "”"
+            }
+          }
+        ],
+        "details": {
+          "in_their_words": null,
+          "keeps_running": null,
+          "source": null,
+          "trial": null,
+          "sign_in": null,
+          "comparison": null,
+          "capabilities": null
+        },
+        "media": null,
+        "spends_for": [],
+        "lookalikes": null,
+        "field": null,
+        "sections": [],
+        "ticks": null,
+        "to_read": null,
+        "programs": null,
+        "options": [
+          {
+            "title": null,
+            "hint": [
+              {
+                "words": {
+                  "text": "Verify it’s you to approve"
+                }
+              }
+            ],
+            "pale": null,
+            "then_a_tap": null,
+            "waits": null,
+            "permission": null
+          },
+          {
+            "title": null,
+            "hint": null,
+            "pale": null,
+            "then_a_tap": null,
+            "waits": null,
+            "permission": null
+          }
+        ],
+        "only_decline": null,
+        "danger": null,
+        "signed": null,
+        "try_again": null,
+        "send_again": null,
+        "open_permissions": null
+      },
       "is_same_page": false,
       "wake_at": 5060000,
       "open": {
@@ -907,6 +1799,7 @@
     "ok": {
       "actions": [],
       "page": null,
+      "words": null,
       "is_same_page": true,
       "wake_at": 5599969,
       "open": {
@@ -933,6 +1826,7 @@
         }
       ],
       "page": null,
+      "words": null,
       "is_same_page": true,
       "wake_at": 5059969,
       "open": {
@@ -1032,6 +1926,7 @@
           }
         },
         "request_calls_itself": null,
+        "filed_by": "Service Connections",
         "what": {
           "kind": {
             "consent": {}
@@ -1062,7 +1957,8 @@
           "dry_run": null,
           "field": null,
           "has_sign_in": false,
-          "media": null
+          "media": null,
+          "spending": null
         },
         "end": {
           "at": {
@@ -1124,6 +2020,170 @@
         "signed": null,
         "line": null
       },
+      "words": {
+        "head": {
+          "title": [
+            {
+              "name": {
+                "text": "ALF",
+                "of": {
+                  "fonso": {
+                    "id": "agent-alf"
+                  }
+                }
+              }
+            },
+            {
+              "words": {
+                "text": " asks"
+              }
+            }
+          ],
+          "work": null,
+          "place": [
+            {
+              "words": {
+                "text": "On "
+              }
+            },
+            {
+              "name": {
+                "text": "Garden studio",
+                "of": {
+                  "computer": {
+                    "id": null
+                  }
+                }
+              }
+            }
+          ],
+          "asked_on": null,
+          "calls_itself": null,
+          "filed_by": [
+            {
+              "words": {
+                "text": "From "
+              }
+            },
+            {
+              "name": {
+                "text": "Service Connections",
+                "of": {
+                  "program": {}
+                }
+              }
+            }
+          ]
+        },
+        "state": null,
+        "settled": null,
+        "line": null,
+        "question": null,
+        "end": [
+          {
+            "words": {
+              "text": "Expires in "
+            }
+          },
+          {
+            "moment": {
+              "moment": {
+                "left": {
+                  "until": 5059969
+                }
+              }
+            }
+          }
+        ],
+        "continue_until": null,
+        "silence": [
+          {
+            "words": {
+              "text": "If you don’t answer: “"
+            }
+          },
+          {
+            "quoted": {
+              "text": "Don't allow"
+            }
+          },
+          {
+            "words": {
+              "text": "”"
+            }
+          }
+        ],
+        "details": {
+          "in_their_words": null,
+          "keeps_running": null,
+          "source": null,
+          "trial": null,
+          "sign_in": null,
+          "comparison": null,
+          "capabilities": null
+        },
+        "media": null,
+        "spends_for": [],
+        "lookalikes": null,
+        "field": null,
+        "sections": [],
+        "ticks": null,
+        "to_read": {
+          "label": [
+            {
+              "name": {
+                "text": "Draft",
+                "of": {
+                  "thing": {}
+                }
+              }
+            },
+            {
+              "words": {
+                "text": " · Shown only here"
+              }
+            }
+          ],
+          "status": [
+            {
+              "words": {
+                "text": "Scroll down to allow"
+              }
+            }
+          ]
+        },
+        "programs": null,
+        "options": [
+          {
+            "title": null,
+            "hint": null,
+            "pale": null,
+            "then_a_tap": null,
+            "waits": [
+              {
+                "words": {
+                  "text": "Scroll down to allow"
+                }
+              }
+            ],
+            "permission": null
+          },
+          {
+            "title": null,
+            "hint": null,
+            "pale": null,
+            "then_a_tap": null,
+            "waits": null,
+            "permission": null
+          }
+        ],
+        "only_decline": null,
+        "danger": null,
+        "signed": null,
+        "try_again": null,
+        "send_again": null,
+        "open_permissions": null
+      },
       "is_same_page": false,
       "wake_at": 5059969,
       "open": {
@@ -1144,116 +2204,64 @@
           "sign": {
             "id": 2,
             "words": {
-              "facts": {
-                "permission": {
-                  "permission": {
-                    "issuer": "claustrum",
-                    "decision": "use",
-                    "rows": [
-                      {
-                        "holder": {
-                          "fonso": {
-                            "name": {
-                              "id": "agent_4444444444444444",
-                              "name": null,
-                              "named_by": "",
-                              "needs_id": true
-                            },
-                            "workers": null
-                          }
-                        },
-                        "subject": {
-                          "kind": "bot",
-                          "name": {
-                            "id": "github_app:4617236",
-                            "name": null,
-                            "named_by": "",
-                            "needs_id": true
-                          },
-                          "destination": null
-                        },
-                        "resource": {
-                          "kind": "repository",
-                          "key": "github:octo-owner/new-repo",
-                          "label": "octo-owner/new-repo"
-                        },
-                        "abilities": [
-                          {
-                            "effect": "change",
-                            "label": "Change",
-                            "id": "github.group.change",
-                            "digest": "1b0fb441d397b9b93df118bc08be44421dae314d894d05b3c94d1d62e237dd52",
-                            "is_set": true
-                          },
-                          {
-                            "effect": "read",
-                            "label": "Read",
-                            "id": "github.group.read",
-                            "digest": "0a42104adfbe89cfaadb5d769bd8a120fc81739f0e14d816943274137fcb3dcc",
-                            "is_set": true
-                          },
-                          {
-                            "effect": "send",
-                            "label": "Send",
-                            "id": "github.group.send",
-                            "digest": "aedca84995c6cc938d6b16b6bc73736219ed8662e0cdf860a9fb2ec3a08cdb21",
-                            "is_set": true
-                          }
-                        ],
-                        "signs_in": false,
-                        "methods": []
+              "title": {
+                "app": {
+                  "text": [
+                    {
+                      "words": {
+                        "text": "Allow this access?"
                       }
-                    ],
-                    "computers": [
-                      {
-                        "machine_id": "0000000000000000000000000000000a",
-                        "short_id": "00000000",
-                        "name": null,
-                        "named_by": "",
-                        "needs_id": true
+                    }
+                  ]
+                }
+              },
+              "line": [
+                {
+                  "words": {
+                    "text": "A Fonso "
+                  }
+                },
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                },
+                {
+                  "words": {
+                    "text": " doesn’t know"
+                  }
+                },
+                {
+                  "words": {
+                    "text": " · "
+                  }
+                },
+                {
+                  "words": {
+                    "text": "Until you revoke it"
+                  }
+                },
+                {
+                  "words": {
+                    "text": " · "
+                  }
+                },
+                {
+                  "words": {
+                    "text": "on "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Garden studio",
+                    "of": {
+                      "computer": {
+                        "id": null
                       }
-                    ],
-                    "replaces": [],
-                    "records": [
-                      {
-                        "grant_id": "00000000000000000000000000000000",
-                        "fleet": "0000000000000000000000000000000f",
-                        "issued_at_ms": 1794355300123,
-                        "deliver_until_ms": 1794441700123,
-                        "ends_at_ms": null
-                      }
-                    ],
-                    "request": null
+                    }
                   }
                 }
-              },
-              "who": {
-                "fonso": {
-                  "fonso": {
-                    "id": "agent_4444444444444444",
-                    "name": null,
-                    "needs_id": true
-                  }
-                }
-              },
-              "place": {
-                "on": {
-                  "computer": "Garden studio"
-                }
-              },
-              "vault": null,
-              "choice": {
-                "id": "approve",
-                "lasts": {
-                  "until_revoked": {}
-                },
-                "workers": null,
-                "reach": {
-                  "listed_computers": {}
-                },
-                "reaches_far": true,
-                "grant_id": null
-              }
+              ]
             },
             "bytes": "eyJraW5kIjoiZmxlZXQtc2lnbmF0dXJlL3YxIiwicmVjb3JkX2RpZ2VzdCI6IjgxNTg5YTBlYTU0MmIyYzY4NDZjZWNiMDg5NDFkNGUxYjlmNDA2ZDliMjc1M2VmOGRiOWFhYzNmY2JiYzMzOTciLCJzaWduZXIiOnsiZmluZ2VycHJpbnQiOiJjOGYxOTNlNjc4ZTc2MmY5YzRiMjhmYzllMTFhNmU0M2Q1Y2Q3OTJkMmUxZTM3NmU1NmI4MGE3NmYyMjc0NGFjIiwia2V5IjoiZGV2aWNlIn19"
           }
@@ -1283,6 +2291,7 @@
           }
         },
         "request_calls_itself": null,
+        "filed_by": null,
         "what": {
           "kind": {
             "permission": {}
@@ -1304,7 +2313,8 @@
           "dry_run": null,
           "field": null,
           "has_sign_in": false,
-          "media": null
+          "media": null,
+          "spending": null
         },
         "end": {
           "at": {
@@ -1462,6 +2472,257 @@
         },
         "line": null
       },
+      "words": {
+        "head": {
+          "title": [
+            {
+              "words": {
+                "text": "A Fonso asks"
+              }
+            }
+          ],
+          "work": null,
+          "place": [
+            {
+              "words": {
+                "text": "On "
+              }
+            },
+            {
+              "name": {
+                "text": "Garden studio",
+                "of": {
+                  "computer": {
+                    "id": null
+                  }
+                }
+              }
+            }
+          ],
+          "asked_on": null,
+          "calls_itself": null,
+          "filed_by": null
+        },
+        "state": {
+          "title": [
+            {
+              "words": {
+                "text": "Waiting for you to verify it’s you…"
+              }
+            }
+          ],
+          "line": null,
+          "spoken": null
+        },
+        "settled": null,
+        "line": null,
+        "question": null,
+        "end": [
+          {
+            "words": {
+              "text": "Expires in "
+            }
+          },
+          {
+            "moment": {
+              "moment": {
+                "left": {
+                  "until": 91399969
+                }
+              }
+            }
+          }
+        ],
+        "continue_until": null,
+        "silence": null,
+        "details": {
+          "in_their_words": null,
+          "keeps_running": null,
+          "source": null,
+          "trial": null,
+          "sign_in": null,
+          "comparison": null,
+          "capabilities": null
+        },
+        "media": null,
+        "spends_for": [],
+        "lookalikes": null,
+        "field": null,
+        "sections": [],
+        "ticks": null,
+        "to_read": null,
+        "programs": null,
+        "options": [
+          {
+            "title": [
+              {
+                "words": {
+                  "text": "Decline"
+                }
+              }
+            ],
+            "hint": null,
+            "pale": null,
+            "then_a_tap": null,
+            "waits": null,
+            "permission": null
+          }
+        ],
+        "only_decline": null,
+        "danger": null,
+        "signed": {
+          "question": {
+            "title": [
+              {
+                "words": {
+                  "text": "Allow this access?"
+                }
+              }
+            ],
+            "line": null,
+            "spoken": null
+          },
+          "asker_note": null,
+          "requests": [],
+          "lengths": [
+            [
+              {
+                "words": {
+                  "text": "Until you revoke it"
+                }
+              }
+            ]
+          ],
+          "lengths_title": null,
+          "reach": null,
+          "covers": [],
+          "lasts_long": null,
+          "yes": [
+            {
+              "words": {
+                "text": "Allow until revoked"
+              }
+            }
+          ],
+          "no_yes": [],
+          "open_settings": null,
+          "permissions": [
+            {
+              "rows": [
+                {
+                  "holder": [
+                    {
+                      "words": {
+                        "text": "A Fonso "
+                      }
+                    },
+                    {
+                      "words": {
+                        "text": "this iPhone"
+                      }
+                    },
+                    {
+                      "words": {
+                        "text": " doesn’t know"
+                      }
+                    }
+                  ],
+                  "subject": [
+                    {
+                      "words": {
+                        "text": "Bot"
+                      }
+                    }
+                  ],
+                  "unnamed": [
+                    {
+                      "words": {
+                        "text": "It has no name that "
+                      }
+                    },
+                    {
+                      "words": {
+                        "text": "this iPhone"
+                      }
+                    },
+                    {
+                      "words": {
+                        "text": " can check."
+                      }
+                    }
+                  ],
+                  "resource": [
+                    {
+                      "words": {
+                        "text": "Repository"
+                      }
+                    }
+                  ],
+                  "effects": [
+                    [
+                      {
+                        "words": {
+                          "text": "Change"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "words": {
+                          "text": "Read"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "words": {
+                          "text": "Send"
+                        }
+                      }
+                    ]
+                  ],
+                  "methods": null,
+                  "destination": null,
+                  "signs_in": null
+                }
+              ],
+              "computers": [
+                {
+                  "words": {
+                    "text": "On "
+                  }
+                },
+                {
+                  "words": {
+                    "text": "another computer"
+                  }
+                },
+                {
+                  "words": {
+                    "text": " · "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "00000000",
+                    "of": {
+                      "thing": {}
+                    }
+                  }
+                }
+              ],
+              "lasts": null,
+              "replaces": null
+            }
+          ],
+          "settings": null,
+          "install": null,
+          "vault": null
+        },
+        "try_again": null,
+        "send_again": null,
+        "open_permissions": null
+      },
       "is_same_page": false,
       "wake_at": 5181800,
       "open": {
@@ -1491,6 +2752,7 @@
         }
       ],
       "page": null,
+      "words": null,
       "is_same_page": true,
       "wake_at": 5011000,
       "open": {
@@ -1554,6 +2816,7 @@
           }
         },
         "request_calls_itself": null,
+        "filed_by": null,
         "what": {
           "kind": {
             "secret_use": {}
@@ -1575,7 +2838,8 @@
           "dry_run": null,
           "field": null,
           "has_sign_in": false,
-          "media": null
+          "media": null,
+          "spending": null
         },
         "end": {
           "never": {}
@@ -1739,6 +3003,258 @@
           }
         },
         "line": null
+      },
+      "words": {
+        "head": {
+          "title": [
+            {
+              "words": {
+                "text": "A Fonso asks"
+              }
+            }
+          ],
+          "work": null,
+          "place": [
+            {
+              "words": {
+                "text": "On "
+              }
+            },
+            {
+              "name": {
+                "text": "Garden studio",
+                "of": {
+                  "computer": {
+                    "id": null
+                  }
+                }
+              }
+            }
+          ],
+          "asked_on": null,
+          "calls_itself": null,
+          "filed_by": null
+        },
+        "state": {
+          "title": [
+            {
+              "words": {
+                "text": "Asking the vault on "
+              }
+            },
+            {
+              "name": {
+                "text": "Garden vault",
+                "of": {
+                  "computer": {
+                    "id": "fed-computer:22222222222222222222222222222222"
+                  }
+                }
+              }
+            },
+            {
+              "words": {
+                "text": "…"
+              }
+            }
+          ],
+          "line": [
+            {
+              "words": {
+                "text": "You can close this page."
+              }
+            }
+          ],
+          "spoken": null
+        },
+        "settled": null,
+        "line": null,
+        "question": null,
+        "end": null,
+        "continue_until": null,
+        "silence": null,
+        "details": {
+          "in_their_words": null,
+          "keeps_running": null,
+          "source": null,
+          "trial": null,
+          "sign_in": null,
+          "comparison": null,
+          "capabilities": null
+        },
+        "media": null,
+        "spends_for": [],
+        "lookalikes": null,
+        "field": null,
+        "sections": [],
+        "ticks": null,
+        "to_read": null,
+        "programs": null,
+        "options": [],
+        "only_decline": null,
+        "danger": null,
+        "signed": {
+          "question": {
+            "title": [
+              {
+                "words": {
+                  "text": "A Fonso "
+                }
+              },
+              {
+                "words": {
+                  "text": "this iPhone"
+                }
+              },
+              {
+                "words": {
+                  "text": " doesn’t know"
+                }
+              },
+              {
+                "words": {
+                  "text": " wants to use a secret"
+                }
+              }
+            ],
+            "line": [
+              {
+                "words": {
+                  "text": "The Fonso never sees the secret. The computer adds it to the Fonso’s requests."
+                }
+              }
+            ],
+            "spoken": null
+          },
+          "asker_note": [
+            {
+              "words": {
+                "text": "Not one of your Fonsos."
+              }
+            }
+          ],
+          "requests": [
+            {
+              "unreadable": null,
+              "switch": null,
+              "destination": {
+                "title": [
+                  {
+                    "words": {
+                      "text": "Sent only to"
+                    }
+                  }
+                ],
+                "key_place": [
+                  {
+                    "words": {
+                      "text": "Key goes in the "
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": "“"
+                    }
+                  },
+                  {
+                    "quoted": {
+                      "text": "X-Api-Key"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": "”"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " header"
+                    }
+                  }
+                ]
+              },
+              "undoable": null,
+              "why": null,
+              "expects": null,
+              "asked_from": null,
+              "signs_in": null
+            }
+          ],
+          "lengths": [
+            [
+              {
+                "words": {
+                  "text": "Once"
+                }
+              }
+            ],
+            [
+              {
+                "words": {
+                  "text": "For an hour after you allow it"
+                }
+              }
+            ],
+            [
+              {
+                "words": {
+                  "text": "For a day"
+                }
+              }
+            ],
+            [
+              {
+                "words": {
+                  "text": "Until you revoke it"
+                }
+              }
+            ]
+          ],
+          "lengths_title": [
+            {
+              "words": {
+                "text": "How long"
+              }
+            }
+          ],
+          "reach": [
+            {
+              "words": {
+                "text": "Only on "
+              }
+            },
+            {
+              "name": {
+                "text": "Garden vault",
+                "of": {
+                  "computer": {
+                    "id": "fed-computer:22222222222222222222222222222222"
+                  }
+                }
+              }
+            }
+          ],
+          "covers": [
+            [
+              {
+                "words": {
+                  "text": "Covers only this Fonso, not its workers."
+                }
+              }
+            ]
+          ],
+          "lasts_long": null,
+          "yes": null,
+          "no_yes": [],
+          "open_settings": null,
+          "permissions": [],
+          "settings": null,
+          "install": null,
+          "vault": null
+        },
+        "try_again": null,
+        "send_again": null,
+        "open_permissions": null
       },
       "is_same_page": false,
       "wake_at": null,

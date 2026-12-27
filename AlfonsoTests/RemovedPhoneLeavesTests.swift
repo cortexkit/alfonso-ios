@@ -356,6 +356,10 @@ struct RemovedPhoneLeavesTests {
                 agentID: "moss"), attachments: []) != nil)
         }
         await stores.messageOutbox.start(persistence: stores.outboxPersistence, makeSender: { _, _ in nil })
+        // Until its first try has ended, a message may be on its way.
+        try await readTestProgress("the first message is still being tried") {
+            await stores.outboxPersistence.loadAll().allSatisfy { $0.message.phase == .held }
+        }
         let posts = RoomPostOutbox(directory: stores.places.roomPostOutbox) { _ in nil }
         // Until its first try has ended, a post may be on its way.
         await (try posts.enqueue(.init(destination: .init(computer: "computer", roomId: "room"), sendId: UUID().uuidString,

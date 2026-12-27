@@ -226,7 +226,7 @@ import UIKit
         try await readTestProgress { await rig.studio.changes.count == 1 && rig.model.sending == nil }
         try await rig.studio.setRows([Rows.secret("atlas-api", incarnation: "studio-9", items: [("item", 9)])])
         try DrawnPage.press("Keep only on Studio", on: rig.screen())
-        try await readTestProgress { rig.model.notice == "This has changed in the meantime. Look at it again." }
+        try await readTestProgress { rig.model.notice?.text == "This has changed in the meantime. Look at it again." }
         #expect(await rig.studio.changes.count == 1)
     }
 
@@ -238,7 +238,7 @@ import UIKit
         await rig.studio.answer(try OneComputerSamples.body(.manageSecretSetThisComputerOnly, "phone_not_registered"))
         try DrawnPage.press("Keep only on Studio", on: rig.screen())
         try await readTestProgress { rig.model.notice != nil && rig.model.sending == nil }
-        #expect(rig.model.notice == "Studio doesn’t know this phone any more. Pair it again under Computers.")
+        #expect(rig.model.notice?.text == "Studio doesn’t know this phone any more. Pair it again under Computers.")
         #expect(await rig.studio.changes.count == 1)
         #expect(await rig.studio.calls(.secretPhoneKeysRegister).count == registrations)
     }
@@ -349,7 +349,7 @@ import UIKit
         await change.value
         let card = try rig.card("atlas-api")
         #expect(card.place.name == "Laptop" && !card.answers)
-        #expect(rig.model.notice == "The change was saved.")
+        #expect(rig.model.notice?.text == "The change was saved.")
         let screen = rig.screen()
         #expect(DrawnPage.texts(screen).contains("Only on Laptop"))
         #expect(!DrawnPage.titles(screen).contains { $0.contains("atlas-api") || $0.hasPrefix("Share") }, "a silent computer's card has actions")

@@ -246,6 +246,19 @@ struct SecretLayout {
         labeledSymbol("exclamationmark.triangle.fill", words: words, color: color, width: width, selectable: selectable, bold: bold)
     }
 
+    /// A sentence that can be selected, beside its symbol, or the computer's reason in its place.
+    func noted(_ symbol: String, _ note: TroubleNote, color: UIColor, width: CGFloat) -> MenuBox {
+        guard note.trouble() != nil else {
+            return labeledSymbol(symbol, words: note.text, color: color, width: width, selectable: true)
+        }
+        let icon = self.icon(symbol, size: PaperText.font(.subheadline, category: category).pointSize, color: color)
+        let words = width - icon.size.width - 8
+        let box = note.box(.subheadline, Palette.ink, width: words, category: category) {
+            text($0, .body, Palette.ink, width: words, selectable: true)
+        }
+        return .line([icon, box], gap: 8, centered: false)
+    }
+
     func labeledSymbol(_ symbol: String, words: String, color: UIColor, width: CGFloat, selectable: Bool,
                        bold: Bool = false) -> MenuBox {
         let font = PaperText.font(.subheadline, category: category, weight: bold ? .medium : .regular)

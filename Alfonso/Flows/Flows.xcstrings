@@ -877,6 +877,30 @@
         }
       }
     },
+    "flow_list_from": {
+      "comment": "Below a list that couldn’t be read again. It follows a sentence about why, such as “Automations couldn’t read the requested information.” With several computers, that sentence begins with the name of one, and this is about its part of the list. time: when it was read, such as 18:05, or 21 Dec, 18:05 for another day.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This list is from %(time)@."
+          }
+        }
+      }
+    },
+    "flow_list_lacks": {
+      "comment": "Below a list of several computers’ flows. It follows the name of one of them and a sentence about why its flows couldn’t be read. Its: the computer’s.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its flows aren't in this list."
+          }
+        }
+      }
+    },
     "flow_manifest": {
       "comment": "Heading that opens and closes the flow’s technical description.",
       "extractionState": "manual",

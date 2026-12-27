@@ -37,19 +37,19 @@ extension ConfigurationPage {
         var parts: [UIView] = []
         if facts.reading != .notRead { parts.append(activeFlows(facts)) }
         if !facts.notActive.isEmpty {
-            parts.append(flowSection("not-active", "Not active", count: facts.hasCompleteList ? facts.notActive.count : nil,
+            parts.append(flowSection("not-active", String(localized: .Configuration.makeupNotActive), count: facts.hasCompleteList ? facts.notActive.count : nil,
                                      rows: [V.card(facts.notActive.map(flowCopy))]))
         }
         if !facts.readyToAdd.isEmpty {
-            parts.append(flowSection("ready", "Ready to add", count: facts.readyToAdd.count,
+            parts.append(flowSection("ready", String(localized: .Configuration.makeupReady), count: facts.readyToAdd.count,
                                      rows: [V.card(facts.readyToAdd.flatMap { flowSetting($0, lines: [$0.purpose ?? model.flowTemplates[$0.package]?.purpose]) })]))
         }
         if !facts.available.isEmpty {
             let total = facts.available.reduce(0) { $0 + $1.settings.count }
-            parts.append(flowSection("available", "Available to \(displayName)", count: total,
+            parts.append(flowSection("available", String(localized: .Configuration.makeupAvailableTo(name: fonsoName)), count: total,
                                      rows: [V.card(facts.available.flatMap(flowGroup))]))
         } else if model.snapshot != nil && facts.readyToAdd.isEmpty {
-            parts.append(V.paragraph("No flows in these settings."))
+            parts.append(V.paragraph(String(localized: .Configuration.makeupNoFlowSettings)))
         }
         return parts
     }
@@ -58,25 +58,25 @@ extension ConfigurationPage {
 
     private func activeFlows(_ facts: Facts) -> UIView {
         var rows: [UIView] = []
-        let computer = model.agent?.computer ?? "The computer"
+        let computer = model.agent?.computer
         switch facts.reading {
         case .notRead: break
-        case .unread(failed: false): rows.append(V.paragraph("Reading flows…"))
-        case .unread(failed: true): rows += [V.paragraph("The flows could not be read yet."), retryFlows()]
-        case .unavailable: rows.append(V.paragraph("\(computer) doesn't share its flows with this phone."))
+        case .unread(failed: false): rows.append(V.paragraph(String(localized: .Configuration.makeupReadingFlows)))
+        case .unread(failed: true): rows += [V.paragraph(String(localized: .Configuration.makeupFlowsNotRead)), retryFlows()]
+        case .unavailable: rows.append(V.paragraph(String(localized: .Configuration.makeupFlowsNotShared(computer: computer))))
         case let .read(stale, incomplete):
             if !facts.active.isEmpty { rows.append(V.card(facts.active.map(flowCopy))) }
-            if !incomplete && facts.active.isEmpty && facts.notActive.isEmpty { rows.append(V.paragraph("No flows reach this Fonso.")) }
+            if !incomplete && facts.active.isEmpty && facts.notActive.isEmpty { rows.append(V.paragraph(String(localized: .Configuration.makeupNoFlows))) }
             if incomplete { rows.append(V.paragraph(FlowsPage.membershipNote(computerName: model.agent?.computer))) }
-            if stale { rows += [V.paragraph("Showing the last flows read. The latest refresh failed."), retryFlows()] }
+            if stale { rows += [V.paragraph(String(localized: .Configuration.makeupFlowsOld)), retryFlows()] }
         }
         // The count waits for a list: an unread or refused list isn't an empty one.
         let count = facts.hasCompleteList ? facts.active.count : nil
-        return flowSection("active", "Active for \(displayName)", count: count, rows: rows)
+        return flowSection("active", String(localized: .Configuration.makeupActiveFor(name: fonsoName)), count: count, rows: rows)
     }
 
     private func retryFlows() -> UIView {
-        let button = V.button("Try again", primary: false) { [weak self] in
+        let button = V.button(String(localized: .Configuration.tryAgain), primary: false) { [weak self] in
             guard let flows = self?.flows else { return }
             Task { await flows.refresh() }
         }
@@ -93,18 +93,18 @@ extension ConfigurationPage {
         }
         guard open else { return header }
         var facts: [UIView] = []
-        if let purpose = copy.purpose { facts.append(V.flowFact("What it does", purpose)) }
+        if let purpose = copy.purpose { facts.append(V.flowFact(String(localized: .Configuration.makeupFlowDoes), purpose)) }
         if let version = copy.currentVersion {
-            facts.append(V.flowFact("Current version", "\(version)", update: copy.update))
+            facts.append(V.flowFact(String(localized: .Configuration.makeupFlowVersion), "\(version)", update: copy.update))
         } else if let update = copy.update {
-            facts.append(V.flowFact("Update", nil, update: update))
+            facts.append(V.flowFact(String(localized: .Configuration.makeupFlowUpdate), nil, update: update))
         }
-        if let schedule = copy.schedule { facts.append(V.flowFact("Runs", schedule)) }
-        if let stops = copy.stops { facts.append(V.flowFact("Stops", stops)) }
-        if let expires = copy.expires { facts.append(V.flowFact("Expires", expires)) }
-        facts.append(V.flowFact("Last run", copy.lastRun, color: copy.lastRunFailed ? PaperPalette.brick : PaperPalette.ink))
+        if let schedule = copy.schedule { facts.append(V.flowFact(String(localized: .Configuration.pkgRuns), schedule)) }
+        if let stops = copy.stops { facts.append(V.flowFact(String(localized: .Configuration.flowStops), stops)) }
+        if let expires = copy.expires { facts.append(V.flowFact(String(localized: .Configuration.makeupFlowExpires), expires)) }
+        facts.append(V.flowFact(String(localized: .Configuration.makeupFlowLastRun), copy.lastRun, color: copy.lastRunFailed ? PaperPalette.brick : PaperPalette.ink))
         if copy.flow.projected != true {
-            facts.append(V.link("Flow details") { [weak self] in self?.presentFlowDetails(copy.flow) })
+            facts.append(V.link(String(localized: .Configuration.makeupFlowDetails)) { [weak self] in self?.presentFlowDetails(copy.flow) })
         }
         let body = V.stack(facts, gap: 8)
         let large = UITraitCollection.current.preferredContentSizeCategory.isAccessibilityCategory
@@ -146,9 +146,9 @@ extension ConfigurationPage {
         let id = group.kind.rawValue
         let open = flowsState.openGroups.contains(id)
         let (title, hint): (String, String?) = switch group.kind {
-        case .automatic: ("Automatic", W.automaticFlows(displayName))
-        case .onDemand: ("On demand", W.onDemandFlows(displayName))
-        case .other: ("Other flows", nil)
+        case .automatic: (String(localized: .Configuration.makeupAutomatic), W.automaticFlows(fonsoName))
+        case .onDemand: (String(localized: .Configuration.makeupOnDemand), W.onDemandFlows(fonsoName))
+        case .other: (String(localized: .Configuration.makeupOtherFlows), nil)
         }
         let header = V.flowGroupHeader(title, count: group.settings.count, hint: hint,
                                        active: group.active.map(W.active), open: open) { [weak self] in
@@ -171,7 +171,7 @@ extension ConfigurationPage {
         let canEdit = item.editable && !model.readOnly && !model.unreachable && model.takesEdits
             && !model.isWaitingForFlowSetup(item.key)
         let module = item.requires?.modules.last
-        let state = item.state == "needs_setup" ? "Needs setup" : W.moduleState(item.state, module: module, computer: model.computer)
+        let state = item.state == "needs_setup" ? String(localized: .Configuration.makeupNeedsSetup) : W.moduleState(item.state, module: module, computer: model.computer)
         // An older, off copy doesn't have the lock to mark it as mandatory.
         let showNeed = item.need.flatMap(Wire.Need.init(rawValue:)) == nil || (item.mandatory && !item.switchLocked)
         let need = showNeed ? W.need(item.need) : nil
@@ -180,7 +180,7 @@ extension ConfigurationPage {
                           value: value,
                           toggle: canEdit ? { [weak model] in model?.change(item.key) { $0.checked = !on } } : nil)]
         if item.state == "provider_missing", let module, let openCatalog, !model.readOnly {
-            rows.append(V.row("Install…", tint: PaperPalette.info, open: { openCatalog(module) }))
+            rows.append(V.row(String(localized: .Configuration.makeupInstallPart), tint: PaperPalette.info, open: { openCatalog(module) }))
         }
         return rows
     }
@@ -233,7 +233,7 @@ extension ConfigurationViews {
         control.isAccessibilityElement = true
         control.accessibilityTraits = header ? [.button, .header] : .button
         control.accessibilityLabel = label
-        control.accessibilityValue = open ? "Expanded" : "Collapsed"
+        control.accessibilityValue = open ? String(localized: .Configuration.makeupExpanded) : String(localized: .Configuration.makeupCollapsed)
         control.addAction(UIAction { _ in action() }, for: .touchUpInside)
         return control
     }

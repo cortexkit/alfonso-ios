@@ -86,7 +86,7 @@ final class ChatSearchResults: ChatSidePage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        let header = ChatSearchHeader(title: "Search \(agentName)", query: initialQuery) { [weak self] in self?.close?() }
+        let header = ChatSearchHeader(title: String(localized: .Chat.searchTitle(name: agentName)), query: initialQuery) { [weak self] in self?.close?() }
         header.onQueryChange = { [weak self] in self?.scheduleSearch($0) }
         self.header = header
         bar = header
@@ -149,9 +149,9 @@ final class ChatSearchResults: ChatSidePage {
         var rows: [ChatSideRow] = []
         switch content.state {
         case .ready where content.hits.isEmpty:
-            rows.append(ChatSearchRows.notice("No results", width: inside, category: category))
+            rows.append(ChatSearchRows.notice(String(localized: .Chat.searchNothing), width: inside, category: category))
         case .idle:
-            rows.append(ChatSearchRows.notice("Find a message in this chat.", width: inside, category: category))
+            rows.append(ChatSearchRows.notice(String(localized: .Chat.searchEmpty), width: inside, category: category))
         case .loading:
             let side = DiagnosticsRowStyle.spinnerSide(category)
             rows.append(.init(id: "loading", height: side + 32) {
@@ -162,21 +162,21 @@ final class ChatSearchResults: ChatSidePage {
                 return ChatSearchRows.inset(card, width: inside, height: side + 32)
             })
         case .failed:
-            let text = ChatSideText(text: "Couldn't search this chat.", font: PaperText.font(.subheadline, category: category), color: AgentPagePalette.UIColors.inkSoft)
+            let text = ChatSideText(text: String(localized: .Chat.searchFailed), font: PaperText.font(.subheadline, category: category), color: AgentPagePalette.UIColors.inkSoft)
             let contentWidth = max(1, inside - 32)
             let textHeight = text.size(contentWidth).height
-            let button = ChatSearchRows.actionSize("Try again", width: contentWidth, category: category)
+            let button = ChatSearchRows.actionSize(String(localized: .Chat.searchTryAgain), width: contentWidth, category: category)
             let height = 32 + textHeight + button.height + 12
             rows.append(.init(id: "failure", height: height) { [search] in
                 let card = PaperSurface(style: .paper)
                 text.add(to: card.content, x: 16, y: 16, width: contentWidth)
-                let retry = ChatSearchRows.action("Try again") { Task { await search.retry() } }
+                let retry = ChatSearchRows.action(String(localized: .Chat.searchTryAgain)) { Task { await search.retry() } }
                 retry.frame = CGRect(x: 16, y: 28 + textHeight, width: button.width, height: button.height)
                 card.content.addSubview(retry)
                 return ChatSearchRows.inset(card, width: inside, height: height)
             })
         case .ready where content.hasMore:
-            rows.append(ChatSearchRows.actionRow("More results", width: inside, category: category) { [search] in Task { await search.more() } })
+            rows.append(ChatSearchRows.actionRow(String(localized: .Chat.searchMore), width: inside, category: category) { [search] in Task { await search.more() } })
         default:
             break
         }
@@ -202,7 +202,7 @@ private final class ChatSearchHeader: UIView {
     var query: String { field.text ?? "" }
 
     init(title: String, query: String, done: @escaping () -> Void) {
-        titleBar = PaperSheetBarView(title: title, trailing: .init(title: "Done", style: .init(kind: .primary), perform: done),
+        titleBar = PaperSheetBarView(title: title, trailing: .init(title: String(localized: .Chat.searchDone), style: .init(kind: .primary), perform: done),
                                      trailingKeepsNaturalWidth: true)
         super.init(frame: .zero)
         backgroundColor = AgentPagePalette.UIColors.paper
@@ -214,14 +214,14 @@ private final class ChatSearchHeader: UIView {
         icon.tintColor = AgentPagePalette.UIColors.inkFaint
         icon.contentMode = .center
         field.text = query
-        field.placeholder = "Search chat"
+        field.placeholder = String(localized: .Chat.searchField)
         field.textColor = AgentPagePalette.UIColors.ink
         field.autocapitalizationType = .none
         field.autocorrectionType = .no
         field.returnKeyType = .search
         field.addAction(UIAction { [weak self] _ in self?.changed() }, for: .editingChanged)
         field.addAction(UIAction { [weak self] _ in self?.field.resignFirstResponder() }, for: .editingDidEndOnExit)
-        clear.accessibilityLabel = "Clear search"
+        clear.accessibilityLabel = String(localized: .Chat.searchClear)
         clear.tintColor = AgentPagePalette.UIColors.inkFaint
         clear.addAction(UIAction { [weak self] _ in
             self?.field.text = ""

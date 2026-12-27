@@ -47,13 +47,30 @@ typedef struct RulesApproval RulesApproval;
 RulesApproval *rules_approval_new(const uint8_t *now, size_t len);
 // Overwrites reply. Free it with signed_kit_free_reply, including on refusal.
 void rules_approval_handle(RulesApproval *approval, const uint8_t *request, size_t len, SignedKitReply *reply);
-void rules_approval_sealed_may_leave(const RulesApproval *approval, const uint8_t *request, size_t len, SignedKitReply *reply);
+// What the app knows (the device and the names of what the person has). The reply has the words of the open page, put anew with it.
+void rules_approval_know(RulesApproval *approval, const uint8_t *app, size_t len, SignedKitReply *reply);
+void rules_approval_may_leave(const RulesApproval *approval, const uint8_t *request, size_t len, SignedKitReply *reply);
 // The features for every call about approvals, including the list and its watch, in the shared crate's order.
 void rules_approval_client_features(SignedKitReply *reply);
 void rules_approval_free(RulesApproval *approval);
 
 // Whether a link's words name another site than the one it leads to. `request` is {words, address}.
 void rules_link_misled(const uint8_t *request, size_t len, SignedKitReply *reply);
+
+// What went wrong in a part of CortexKit, in the person's language. The module `causes` has the forms.
+void rules_causes(const uint8_t *request, size_t len, SignedKitReply *reply);
+
+// How the rows of a list to tick stand, after a tap on one of them if there was one. The module `ticks` has the forms.
+void rules_ticks(const uint8_t *request, size_t len, SignedKitReply *reply);
+
+// What can be done with a Fonso's worker, for one open card. A state machine like RulesApproval: one owner, no calls at the same time.
+typedef struct RulesWorker RulesWorker;
+
+// NULL means that the library failed to start.
+RulesWorker *rules_worker_new(void);
+// Takes one event and overwrites reply with the orders, the view and the time to come back. The module `worker` has the forms.
+void rules_worker_handle(RulesWorker *worker, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_worker_free(RulesWorker *worker);
 
 // One of several inputs of a call.
 typedef struct {

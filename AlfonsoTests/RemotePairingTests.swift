@@ -649,7 +649,7 @@ import UIKit
         #expect(model.pending == nil)
         #expect(model.apiKey.isEmpty)
         #expect(model.vaultHold?.text == (remoteVault ? Self.vaultHoldCopy : nil))
-        #expect(line.contains("Confirm this phone") == remoteVault)
+        #expect(line.text.contains("Confirm this phone") == remoteVault)
         #expect(await vault.calls(.secretDeposit).count == 1)
     }
 

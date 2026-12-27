@@ -33,34 +33,31 @@ struct PushFailureHistory: Sendable {
 
         /// Why the phone couldn't show what the notification said.
         var reason: String {
-            if stage.hasPrefix(Self.timedOutPrefix) { return "Opening it took too long." }
+            if stage.hasPrefix(Self.timedOutPrefix) { return String(localized: .Push.pushTooSlow) }
             return switch stage {
             case PushExtensionStage.replay:
-                "It came again, or after a newer one about the same thing."
-            case PushExtensionStage.unknownSenderKey: "It came from a computer that this phone didn’t know yet."
-            case PushExtensionStage.missingSecret: "This phone didn’t have the computer’s secret for it yet."
+                String(localized: .Push.pushCameAgain)
+            case PushExtensionStage.unknownSenderKey: String(localized: .Push.pushUnknownComputer)
+            case PushExtensionStage.missingSecret: String(localized: .Push.pushNoSecret)
             case PushExtensionStage.decryptFailed:
-                "It was locked for another key, or this phone hadn’t been unlocked since its restart."
-            case PushExtensionStage.unsupportedVersion: "It needs a newer version of the app."
-            case PushExtensionStage.unsignedRefused: "It didn’t prove which computer sent it."
+                String(localized: .Push.pushOtherKey)
+            case PushExtensionStage.unsupportedVersion: String(localized: .Push.pushNewerVersion)
+            case PushExtensionStage.unsignedRefused: String(localized: .Push.pushUnsigned)
             case PushExtensionStage.machineIDMismatch, PushExtensionStage.confirmationComputerMismatch:
-                "It named another computer than the one that sent it."
+                String(localized: .Push.pushOtherComputer)
             case PushExtensionStage.noSealedBlob, PushExtensionStage.noAskID, PushExtensionStage.noEventStamp,
                  PushExtensionStage.collapseIDMismatch, PushExtensionStage.notificationIDMismatch:
-                "Its contents weren’t complete, or didn’t match."
+                String(localized: .Push.pushIncomplete)
             case PushExtensionStage.replayUnavailable, PushExtensionStage.replayBackgroundUnavailable:
-                "This phone couldn’t check whether it was a repeat."
-            default: "Opening it ended early."
+                String(localized: .Push.pushRepeatUnchecked)
+            default: String(localized: .Push.pushEndedEarly)
             }
         }
 
         private static let timedOutPrefix = "timed-out"
 
         var line: String {
-            let formatter = DateFormatter()
-            formatter.locale = Locale(identifier: "en_US_POSIX")
-            formatter.dateFormat = "HH:mm"
-            return "\(formatter.string(from: time)) · \(stage) · \(kind ?? "—") · \(key ?? "—")"
+            "\(time.formatted(.dateTime.hour().minute())) · \(stage) · \(kind ?? "—") · \(key ?? "—")"
         }
 
         fileprivate static let openedStages: Set<String> = [

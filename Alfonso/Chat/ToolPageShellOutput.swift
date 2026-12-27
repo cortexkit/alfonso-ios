@@ -52,13 +52,14 @@ struct ToolPageShellOutput: Equatable, Sendable {
 
     var count: String? {
         guard !lines.isEmpty else { return nil }
-        let label = lines.count == 1 ? "1 line" : "\(lines.count) lines"
-        return ended ? label : "\(label) so far"
+        let number = String(lines.count)
+        return ended ? String(localized: .Chat.stepLines(count: number, amount: lines.count))
+            : String(localized: .Chat.stepLinesSoFar(number: number, count: lines.count))
     }
 
     var emptyText: String? {
         guard isConnected, !receivedEnd, lines.isEmpty else { return nil }
-        return "Nothing printed yet. The output shows here while the command runs and after it ends."
+        return String(localized: .Chat.stepNothingPrinted)
     }
 
     private var hasCompleteOutput: Bool { receivedEnd && !lines.isEmpty }
@@ -86,31 +87,33 @@ struct ToolPageShellOutput: Equatable, Sendable {
         receivedEnd = output.ended != nil
         ended = row?.hasEnded == true
         let background = taskID?.isEmpty == false || row?.kind == "background"
-        caption = background && ended ? "OUTPUT, WHEN IT ENDED" : "OUTPUT"
+        caption = background && ended ? String(localized: .Chat.stepOutputEnded) : String(localized: .Chat.stepOutputCaps)
         lines = Array(output.lines.suffix(Self.lineLimit))
 
         if let row, ended {
             let code = row.exit?.code
-            status = code.map { "Exit \($0)" } ?? ShellsWording.endMark(row)
+            status = code.map { String(localized: .Chat.shellsExit(code: String($0))) } ?? ShellsWording.endMark(row)
             statusWarns = code.map { $0 != 0 } ?? (ShellsWording.endTone(row) == .failed)
         } else {
             status = row.map { row in
                 row.startedAtMs > 0
-                    ? "Running, \(ShellsWording.duration(now.timeIntervalSince(ShellsWording.date(row.startedAtMs))))"
-                    : "Running"
+                    ? String(localized: .Chat.stepRunningFor(
+                        duration: ShellsWording.duration(now.timeIntervalSince(ShellsWording.date(row.startedAtMs)))))
+                    : String(localized: .Chat.stepRunning)
             }
             statusWarns = false
         }
 
         if background, let row, ended {
-            let verb = statusWarns ? "failed" : "ended"
             if row.startedAtMs > 0, let end = row.endedAtMs, end >= row.startedAtMs {
-                heading = "Ran in the background and \(verb) \(ShellsWording.duration(Double(end - row.startedAtMs) / 1000)) later."
+                let duration = ShellsWording.duration(Double(end - row.startedAtMs) / 1000)
+                heading = String(localized: statusWarns ? .Chat.stepBackgroundFailedLater(duration: duration)
+                    : .Chat.stepBackgroundEndedLater(duration: duration))
             } else {
-                heading = "Ran in the background and \(verb)."
+                heading = String(localized: statusWarns ? .Chat.stepBackgroundFailed : .Chat.stepBackgroundEnded)
             }
         } else {
-            heading = background && row != nil ? "Running in the background." : nil
+            heading = background && row != nil ? String(localized: .Chat.stepBackgroundRunning) : nil
         }
     }
 }

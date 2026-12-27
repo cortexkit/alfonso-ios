@@ -143,8 +143,8 @@ enum ChatFoldApplier {
             return .alfonso(name: input.agentNames[sender.id] ?? sender.displayName ?? sender.id, id: sender.id)
         }
         if let name = openingName(string("message") ?? "") { return .alfonso(name: name, id: nil) }
-        if args["external"] != nil { return .alfonso(name: "Another session", id: nil) }
-        return .alfonso(name: "Unknown", id: nil)
+        if args["external"] != nil { return .alfonso(name: String(localized: .ChatLevels.senderAnotherSession), id: nil) }
+        return .alfonso(name: String(localized: .ChatLevels.arrivalUnknownSender), id: nil)
     }
 
     /// The sender of the peer message with this id, when this chat holds it.
@@ -470,7 +470,7 @@ extension ChatFoldApplier {
             let words = why.replacingOccurrences(of: "_", with: " ")
             return .note(words.prefix(1).uppercased() + words.dropFirst(), failed: false)
         }
-        if failed { return .note("Failed", failed: true) }
+        if failed { return .note(String(localized: .ChatLevels.callFailed), failed: true) }
         if case .muted(let words) = note { return .note(words, failed: false) }
         return nil
     }
@@ -482,7 +482,7 @@ extension ChatFoldApplier {
         .fold(.init(id: "now", style: .now, title: text, titleLines: 1))
     }
 
-    static let workingWords = "Working"
+    static let workingWords = String(localized: .ChatLevels.standingWorking)
 
     /// A piece of thinking: its words beside the brain, quieter than the calls
     /// around it, as the desktop draws it. Kept short, it is its first three
@@ -492,7 +492,7 @@ extension ChatFoldApplier {
     static func reasoningLine(id: String, text: String, short: Bool, whole: Bool,
                               separator: Bool = false) -> ChatFoldLine {
         let folded = short && !whole
-        return .init(id: id, style: .reasoning, title: folded ? ChatRowWords.plainLines(text) : text, symbol: "brain",
+        return .init(id: id, style: .reasoning, title: folded ? ChatRowWords.plainLines(text) : ChatRowWords.closingTitle(text), symbol: "brain",
                      expanded: short ? whole : nil, separator: separator, titleLines: folded ? 3 : 0)
     }
 
@@ -510,8 +510,10 @@ extension ChatFoldApplier {
     /// not here.
     /// The names an inbox notice's parts go by, from the headings of its text.
     private static let inboxParts = [
-        "Room posts": "Rooms", "Peer messages": "Messages", "Worker completions": "Worker",
-        "Worker questions": "Worker asks", "Sidekick answers": "Sidekick", "Flow digests": "Reminder",
+        "Room posts": String(localized: .ChatLevels.menuRooms), "Peer messages": String(localized: .ChatLevels.arrivalMessages),
+        "Worker completions": String(localized: .ChatLevels.arrivalWorker),
+        "Worker questions": String(localized: .ChatLevels.arrivalWorkerAsks),
+        "Sidekick answers": String(localized: .ChatLevels.workSidekick), "Flow digests": String(localized: .ChatLevels.arrivalReminder),
     ]
 
     /// What an Alfonso was told with no record of it, read from the notice's
@@ -527,7 +529,7 @@ extension ChatFoldApplier {
                                symbol: "info.circle"))
         }
         guard ride.whole.hasPrefix("Inbox") else {
-            let sender = message.notice.map { ModuleNames.name(for: $0.sender) } ?? "Notice"
+            let sender = message.notice.map { ModuleNames.name(for: $0.sender) } ?? String(localized: .ChatLevels.arrivalNotice)
             return [line(id, from: sender, ride)].compactMap { $0 }
         }
         return ride.whole.components(separatedBy: "\n## ").dropFirst().enumerated().compactMap { index, part in

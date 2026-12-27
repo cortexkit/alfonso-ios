@@ -10,7 +10,7 @@ struct ChatWordsInventoryTests {
         let phrases = try tablePhrases()
         for path in Self.productionFiles {
             let url = UserFacingCopyTests.repositoryRoot.appendingPathComponent(path)
-            let source = try String(contentsOf: url, encoding: .utf8)
+            let source = try UserFacingCopyTests.sourceWithCatalogCopy(at: url)
             try #require(!source.isEmpty, "\(path) did not contain Swift source")
             for duplicate in duplicates(in: source, at: path, from: phrases) {
                 Issue.record("\(path):\(duplicate.line) repeats a bundled phrase: \(duplicate.text)")

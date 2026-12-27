@@ -94,10 +94,10 @@ final class ConfigurationModel {
         return name
     }
     var readOnly: Bool { agent == nil }
-    var title: String { "What \(agent?.name ?? previewName ?? "a Fonso") is made of" }
+    var title: String { String(localized: .Configuration.makeupTitle(name: agent?.name ?? previewName)) }
     var subtitle: String? {
-        if let previewTitle { return "\(previewTitle) persona · nothing is made until you hire" }
-        return agent?.persona.map { "\($0) persona" }
+        if let previewTitle { return String(localized: .Configuration.makeupPersonaPreview(persona: previewTitle)) }
+        return agent?.persona.map { String(localized: .Configuration.makeupPersonaLine(persona: $0)) }
     }
 
     private(set) var expandedAbility: String?
@@ -106,6 +106,8 @@ final class ConfigurationModel {
     private var changedChoices = Set<String>()
     private(set) var choicesLoading: String?
     private(set) var abilityEdits: [String: ConfigurationAbilityEdit] = [:]
+    /// What the last tap in an ability's list means beyond the ticks, by the ability, with the list's key.
+    private var pickNotes: [String: (section: String, words: String)] = [:]
     var pluginErrors: [String: String] = [:]
     private(set) var abilityErrors: [String: String] = [:]
     private(set) var recheckingAbility: String?
@@ -410,13 +412,13 @@ final class ConfigurationModel {
     }
 
     var hold: String? {
-        if unreachable { return "\(computer) isn’t answering." }
+        if unreachable { return String(localized: .Configuration.setupComputerAway(computer: computer)) }
         if let moveNotice { return moveNotice }
         if draft.count > 0, let snapshot, snapshot.revision == nil { return ConfigurationWords.tooOld(computer) }
         if !draft.items.isEmpty, let item = snapshot?.allCapabilities.first(where: {
             $0.catalogUnavailable && draft.items[$0.key]?.hasToolDetails == true
         }) {
-            return "Wait for \(item.title.isEmpty ? item.tag : item.title) to list its tools before saving these changes."
+            return String(localized: .Configuration.makeupWaitForTools(part: item.title.isEmpty ? item.tag : item.title))
         }
         // The row with the change can be on another tab, so its name stands here.
         for item in snapshot?.allCapabilities ?? [] {
@@ -448,7 +450,7 @@ final class ConfigurationModel {
     }
 
     var discardTitle: String? {
-        draft.count == 0 ? nil : "Discard \(ConfigurationWords.count(draft.count, "change", "changes"))?"
+        draft.count == 0 ? nil : String(localized: .Configuration.makeupDiscard(count: draft.count))
     }
 
     /// Nothing can be changed while a Save runs, or while nobody knows what became of the last one.
@@ -595,7 +597,8 @@ final class ConfigurationModel {
         guard takesEdits, !unreachable, abilityAvailable, var edit = abilityEdits[id],
               let ability = abilities?.first(where: { $0.ability == id }) else { return }
         guard ability.unavailable == nil else { return }
-        edit.pick(option, in: section.key)
+        let after = edit.pick(option, in: section.key)
+        pickNotes = after.flatMap { ConfigurationWords.pickNote($0, section: section) }.map { [id: (section.key, $0)] } ?? [:]
         abilityEdits[id] = edit
         let saved = savedPicks[id] ?? edit.choices.picks ?? [:]
         let original = ConfigurationAbilityEdit(choices: edit.choices, picks: saved).change
@@ -603,6 +606,10 @@ final class ConfigurationModel {
         abilityErrors[id] = nil
         status = nil
         onChange?()
+    }
+
+    func pickNote(_ ability: String, section: String) -> String? {
+        pickNotes[ability].flatMap { $0.section == section ? $0.words : nil }
     }
 
     func abilityOn(_ ability: Wire.Ability) -> Bool {
@@ -631,6 +638,7 @@ final class ConfigurationModel {
         startingAbility = nil
         expandedAbility = nil
         choicesLoading = nil
+        pickNotes = [:]
     }
 
     private var exceededAbilityGrantLimit: Int? {
@@ -659,7 +667,7 @@ final class ConfigurationModel {
 
         if let pending = unconfirmedFlowRequest {
             guard await saveConfiguration(pending, client, agent) else { return }
-            if draft.count == 0 { status = "Saved"; return }
+            if draft.count == 0 { status = String(localized: .Configuration.makeupSaved); return }
             guard canSaveDraft else { return }
         }
 
@@ -755,7 +763,7 @@ final class ConfigurationModel {
 
         // A plugin Turn off that is still unsettled, from this Save or an earlier one, means not everything
         // the person asked for is known to be saved.
-        if targetIsCurrent(), !failed, pluginRemovals.isEmpty { status = "Saved" }
+        if targetIsCurrent(), !failed, pluginRemovals.isEmpty { status = String(localized: .Configuration.makeupSaved) }
     }
 
     func beginSaving() {
@@ -1301,7 +1309,7 @@ final class ConfigurationModel {
             }
         }
         let noun = abilityEdits[id]?.choices.sections.first?.item_noun
-        abilityErrors[id] = ConfigurationWords.abilityRefusal(error, title: row?.title ?? "Ability", computer: agent.computer,
+        abilityErrors[id] = ConfigurationWords.abilityRefusal(error, title: row?.title ?? String(localized: .Configuration.makeupUnnamedAbility), computer: agent.computer,
             on: change.on, noun: noun, currentAbility: currentAbility(id, version: row?.version))
     }
 
@@ -1448,7 +1456,7 @@ final class ConfigurationModel {
             sentChanges = sent
             pendingCheck = { [weak self] in
                 guard let self, let saved = await check() else { return false }
-                if saved && draft.count == 0 && pluginRemovals.isEmpty { status = "Saved" }
+                if saved && draft.count == 0 && pluginRemovals.isEmpty { status = String(localized: .Configuration.makeupSaved) }
                 return true
             }
             return false

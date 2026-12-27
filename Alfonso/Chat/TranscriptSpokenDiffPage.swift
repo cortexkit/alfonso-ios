@@ -96,7 +96,7 @@ final class TranscriptSpokenDiffPage: UIViewController {
         let spinner = UIActivityIndicatorView(style: .medium)
         spinner.color = AgentPagePalette.UIColors.inkSoft
         spinner.startAnimating()
-        let message = statusLabel("Fetching from the computer", font: .preferredFont(forTextStyle: .footnote),
+        let message = statusLabel(String(localized: .Chat.diffFetching), font: .preferredFont(forTextStyle: .footnote),
                                   color: AgentPagePalette.UIColors.inkSoft)
         showStatus([spinner, message], spacing: 10)
     }
@@ -105,14 +105,14 @@ final class TranscriptSpokenDiffPage: UIViewController {
         let icon = UIImageView(image: UIImage(systemName: "exclamationmark.triangle",
                                               withConfiguration: UIImage.SymbolConfiguration(pointSize: 26)))
         icon.tintColor = AgentPagePalette.UIColors.inkFaint
-        let message = statusLabel("Couldn't fetch this file.", font: .systemFont(ofSize: 16, weight: .semibold),
+        let message = statusLabel(String(localized: .Chat.diffFailed), font: .systemFont(ofSize: 16, weight: .semibold),
                                   color: AgentPagePalette.UIColors.ink)
         let detail: UILabel? = if error.managementCode == nil {
             statusLabel(error.reasonSentence, font: .preferredFont(forTextStyle: .subheadline),
                         color: AgentPagePalette.UIColors.inkSoft)
         } else { nil }
         var configuration = UIButton.Configuration.filled()
-        configuration.title = "Try again"
+        configuration.title = String(localized: .Chat.diffTryAgain)
         configuration.baseBackgroundColor = AgentPagePalette.UIColors.ink
         configuration.baseForegroundColor = AgentPagePalette.UIColors.paper
         configuration.cornerStyle = .capsule
@@ -173,7 +173,7 @@ final class TranscriptSpokenDiffPage: UIViewController {
             if file.binary {
                 let label = UILabel()
                 label.font = .preferredFont(forTextStyle: .footnote)
-                label.text = "Binary file"
+                label.text = String(localized: .Chat.diffBinary)
                 label.textColor = AgentPagePalette.UIColors.inkSoft
                 section.addArrangedSubview(label)
             } else if parsed[file.path] != nil {

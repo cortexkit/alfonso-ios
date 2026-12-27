@@ -48,6 +48,8 @@ final class DetailsScreen: ChatSidePage {
     private let rowPreparer = AgentDetailsRowPreparer()
     private let linkScope: ChatLinkScope
     private let stepsComputer: String
+    /// What this phone calls the computer, if it has a name for it.
+    private let computerName: String?
     private struct MoveLayout: Equatable {
         let content: HarnessMoveDetailsContent
         let width, scale: CGFloat
@@ -107,11 +109,11 @@ final class DetailsScreen: ChatSidePage {
             }
         }
 
-        func message(computer: String) -> String {
+        func message(computer: String?) -> String {
             switch self {
-            case .refused: "\(computer) refused this read."
-            case .unreachable: "\(computer) isn't answering."
-            case .unreadable: "The computer's reply couldn't be read."
+            case .refused: String(localized: .SessionDiagnostics.setupReadRefused(computer: computer))
+            case .unreachable: String(localized: .SessionDiagnostics.setupComputerAway(computer: computer))
+            case .unreadable: String(localized: .SessionDiagnostics.setupReplyUnreadable)
             }
         }
     }
@@ -127,6 +129,9 @@ final class DetailsScreen: ChatSidePage {
         var earlierPageState: SessionCacheSteps.EarlierPageState = .idle
         var summarizer: SummarizerProgress? = nil
         var fallback: ModelFallbackRound.Words? = nil
+        /// Why the chat may not be read, and why there's no breakdown, as the computer says it.
+        var chatRefusal: RefusalReason? = nil
+        var breakdownReason: RefusalReason? = nil
     }
 
     private var content: Content?
@@ -183,6 +188,7 @@ final class DetailsScreen: ChatSidePage {
         self.openAlfonso = openAlfonso
         linkScope = agents?.source.linkScope ?? ChatLinkScope(client: NoDetailsLinks())
         stepsComputer = computerName ?? HiringWords.unnamedComputer
+        self.computerName = computerName
         self.steps = steps
         self.context = context
         self.sceneState = sceneState
@@ -210,7 +216,7 @@ final class DetailsScreen: ChatSidePage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        let top = PaperPageTopBar(title: "Details") { [weak self] in self?.goBack() }
+        let top = PaperPageTopBar(title: String(localized: .SessionDiagnostics.details)) { [weak self] in self?.goBack() }
         bar = top
         topPadding = 8
         bottomPadding = 40
@@ -393,10 +399,10 @@ final class DetailsScreen: ChatSidePage {
         guard let (client, agent) = configurationTarget?(), configurationBinding?.matches((client, agent)) == true else { return nil }
         switch configurationResult {
         case let .ready(snapshot):
-            let summary = ConfigurationWords.counts(snapshot) + ", its memory profile"
+            let summary = String(localized: .SessionDiagnostics.setupMadeOf(counts: ConfigurationWords.counts(snapshot)))
             return layout.configuration(agentDetails?.persona, summary: summary) { [weak self] in self?.openConfiguration() }
         case let .failed(failure):
-            let computer = agent.computer ?? teamComputer ?? "The computer"
+            let computer = agent.computer ?? teamComputer
             return layout.configurationFailure(agentDetails?.persona, message: failure.message(computer: computer)) { [weak self] in
                 self?.readConfiguration(client, agent: agent)
             }
@@ -581,7 +587,8 @@ final class DetailsScreen: ChatSidePage {
         }
         let next = withObservationTracking {
             if readPresentation?.isDenied == true {
-                return Content(chatNotReadable: true, state: nil, steps: [], breakdown: .loading, reasons: [:])
+                return Content(chatNotReadable: true, state: nil, steps: [], breakdown: .loading, reasons: [:],
+                               chatRefusal: readPresentation?.refusal)
             }
             let rows = steps?.steps ?? []
             return Content(chatNotReadable: false, state: steps?.state, steps: rows, breakdown: context?.breakdown ?? .loading,
@@ -589,7 +596,8 @@ final class DetailsScreen: ChatSidePage {
                            contextSize: SessionDiagnosticsPresentation.contextSize(rows, fallback: steps?.latestPrompt),
                            hasEarlierSteps: steps?.hasEarlierSteps == true, earlierPageState: steps?.earlierPageState ?? .idle,
                            summarizer: summarizer.flatMap { SummarizerPresentation(value: $0).progress(in: .details) },
-                           fallback: readPresentation?.fallback?.words(names: agents?.source.harnessMove.names))
+                           fallback: readPresentation?.fallback?.words(names: agents?.source.harnessMove.names),
+                           breakdownReason: context?.reason)
         } onChange: { [weak self] in Task { @MainActor in self?.refresh() } }
         updateSummarizerReading()
         if next.chatNotReadable {
@@ -756,7 +764,12 @@ final class DetailsScreen: ChatSidePage {
             break
         }
         if content.chatNotReadable {
-            notice(ChatLoadProblem.chatNotReadable.sentence(computerName: nil))
+            if let trouble = content.chatRefusal?.trouble(on: computerName) {
+                box("notice", TroubleView.box(trouble, look: .line(.subheadline, AgentPagePalette.UIColors.inkSoft, isCentered: true),
+                                              width: inner, category: category).inset(top: 40))
+            } else {
+                notice(ChatLoadProblem.chatNotReadable.sentence(computerName: nil))
+            }
             list.replace(with: rows)
             #if DEBUG
             onRefusalRowsPlacedForTesting?()
@@ -772,20 +785,21 @@ final class DetailsScreen: ChatSidePage {
             gap(20)
         }
         func contextCard() {
-            section("Context")
+            section(String(localized: .SessionDiagnostics.contextHeading))
             let layout = SessionContextCard.Layout(breakdown: content.breakdown, providerTotal: content.contextSize?.tokens,
-                                                   providerTotalIsEstimate: content.contextSize?.estimated == true, summarizer: content.summarizer)
+                                                   providerTotalIsEstimate: content.contextSize?.estimated == true, summarizer: content.summarizer,
+                                                   reason: content.breakdownReason?.trouble(on: computerName))
             insert("breakdown", height: layout.height(width: inner)) {
                 SessionContextCard(layout: layout)
             }
         }
         switch content.state {
         case nil:
-            notice("\(stepsComputer) isn't paired with this phone any more.")
+            notice(String(localized: .SessionDiagnostics.contextNotPaired(computer: stepsComputer)))
         case .loading:
             insert("loading", height: 60 + DiagnosticsRowStyle.spinnerHeight) {
                 let view = UIView()
-                DiagnosticsRowStyle.loading("Reading this chat's steps…", font: DiagnosticsRowStyle.meta, into: view, y: 60, width: inner, centered: true)
+                DiagnosticsRowStyle.loading(String(localized: .SessionDiagnostics.contextStepsReading), font: DiagnosticsRowStyle.meta, into: view, y: 60, width: inner, centered: true)
                 return view
             }
         case let .unavailable(reason):
@@ -795,11 +809,11 @@ final class DetailsScreen: ChatSidePage {
         case .failed:
             contextCard()
             gap(22)
-            notice("Couldn't read this chat's steps.")
+            notice(String(localized: .SessionDiagnostics.contextStepsNotRead))
         case .ready:
             contextCard()
             gap(22)
-            section("Cache")
+            section(String(localized: .SessionDiagnostics.contextCache))
             insert("summary", height: SessionCacheSummary.height) { SessionCacheSummary(steps: content.steps) }
             let noteFont = PaperText.font(.caption1, category: category)
             if let window = SessionDiagnosticsPresentation.cacheWindow(count: content.steps.count, hasEarlierSteps: content.hasEarlierSteps) {
@@ -812,11 +826,11 @@ final class DetailsScreen: ChatSidePage {
                 tail = []
             case .loading, .failed:
                 let loading = content.earlierPageState == .loading
-                let note = MenuBox.text(loading ? "Reading earlier steps…" : "Couldn't read earlier steps.",
+                let note = MenuBox.text(loading ? String(localized: .SessionDiagnostics.contextEarlierReading) : String(localized: .SessionDiagnostics.contextEarlierNotRead),
                                         noteFont, PaperPalette.inkSoft, width: inner, alignment: .center)
-                let retry = MenuBox.text("Try again", noteFont, PaperPalette.info, width: inner, alignment: .center)
+                let retry = MenuBox.text(String(localized: .SessionDiagnostics.tryAgain), noteFont, PaperPalette.info, width: inner, alignment: .center)
                     .inset(top: 15, bottom: 15, width: inner, centered: true)
-                    .action("Try again") { [weak self] in self?.loadEarlier() }
+                    .action(String(localized: .SessionDiagnostics.tryAgain)) { [weak self] in self?.loadEarlier() }
                 let footer = MenuBox.column(loading ? [note] : [note, retry], gap: 0, centered: true, width: inner).inset(top: 12)
                 tail = [ChatSideRow(id: "earlier-steps", height: footer.size.height) {
                     let wrapper = UIView()
@@ -828,7 +842,7 @@ final class DetailsScreen: ChatSidePage {
             }
             if !content.steps.isEmpty {
                 gap(22)
-                section("Steps")
+                section(String(localized: .SessionDiagnostics.contextSteps))
                 let ordered = SessionDiagnosticsPresentation.newestFirst(content.steps)
                 let instant = now()
                 let reasons = content.reasons
@@ -889,9 +903,9 @@ final class DetailsScreen: ChatSidePage {
 
     static func unavailableText(_ reason: SessionCacheSteps.UnavailableReason, computer: String) -> String {
         switch reason {
-        case .notPermitted: "\(computer) doesn't share cache steps with this phone."
-        case .cannotFilterBySession: "\(computer) can't read one chat's steps on its own yet."
-        case .notOffered: "\(computer) doesn't keep cache steps."
+        case .notPermitted: String(localized: .SessionDiagnostics.contextNotShared(computer: computer))
+        case .cannotFilterBySession: String(localized: .SessionDiagnostics.contextCannotFilter(computer: computer))
+        case .notOffered: String(localized: .SessionDiagnostics.contextNotKept(computer: computer))
         }
     }
 }

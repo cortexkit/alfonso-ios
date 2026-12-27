@@ -318,15 +318,13 @@ struct FlowSecretsFlowTests {
     @Test func aBareInstallIsNeverSent() async throws {
         let store = store()
         let record = try FlowSecretsSamples.phoneRecord()
-        let install = try #require(record.options.first { $0.id == "install" })
-        await store.tap(install, on: record)
-        await store.tap(install, on: record)
+        try #require(record.option(id: "install") != nil)
+        expectSpecializedApprovalScreen(record, in: store, body: FlowSecretsCardView.self)
         #expect(await fixture.vault.calls.isEmpty)
     }
 
     /// A flow install that asks for no secrets is the card it always was:
-    /// not a vault approval, and Install goes out through the generic
-    /// option path, armed then sent, with no envelope.
+    /// not a vault approval, and Install goes out from the shared page with no envelope.
     @Test func aCardWithoutSecretsIsUnchanged() async throws {
         let object = try FlowSecretsSamples.object { body in
             body["secrets"] = nil
@@ -348,16 +346,21 @@ struct FlowSecretsFlowTests {
         let reply: [String: Any] = ["ok": true, "alreadyAnswered": false, "elicitation": answered]
         await fixture.vault.script(.consentAnswer, .body(
             String(decoding: try JSONSerialization.data(withJSONObject: reply), as: UTF8.self)))
-        let store = store()
-        store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-        let install = try #require(record.options.first { $0.id == "install" })
-        await store.tap(install, on: record)
-        #expect(store.isArmed(choiceID: "install", cardKey: record.id))
+        let phone = try ApprovalPageTests.Phone(record)
+        phone.advance(1_000)
+        #expect(phone.page?.options.first { $0.id == "install" }?.takesTwoTaps == false)
+        try phone.tap("install")
+        #expect(phone.asked.count { if case .answer = $0 { true } else { false } } == 1)
         #expect(await fixture.vault.calls.isEmpty)
-        await store.tap(install, on: record)
+        guard case let .answer(number, call, _, _, _)? = phone.asked.last else {
+            Issue.record("The approval did not send Install"); return
+        }
+        let now = phone.now, vault = fixture.vault
+        let runner = ApprovalCalls(client: { _ in vault }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
+        phone.tell(.answered(number: number, end: await runner.answer(call, mayLeave: { true })))
         let calls = await fixture.vault.calls
         #expect(calls.map(\.method) == [FedOperation.consentAnswer.rawValue])
-        #expect(calls.first?.params == ["choiceId": "install", "elicitationId": "el_1"])
+        #expect(calls.first?.params.filter { $0.key != "clientFeatures" } == ["choiceId": "install", "elicitationId": "el_1"])
         #expect(fixture.maker.signatures == 0)
     }
 

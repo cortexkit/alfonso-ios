@@ -46,7 +46,7 @@ struct PermissionsIncompleteTests {
         let page = page(client)
         await page.reload()
         #expect(await client.calls(.permissionsListAll).first?.clientFeatures?.contains("incomplete-permissions") == true)
-        #expect(page.unreadableModules == [Self.line])
+        #expect(page.unreadableModules == [TroubleNote(Self.line)])
         let rows = page.sections.flatMap(\.grants)
         #expect(rows.map(\.grant.id) == ids && rows.allSatisfy { page.canRevoke($0) })
         #expect(page.emptyLines.isEmpty)
@@ -69,7 +69,7 @@ struct PermissionsIncompleteTests {
         await client.script(.permissionsListAll, Self.reply(try Self.recording(step, in: file)))
         let page = page(client)
         await page.reload()
-        #expect(page.unreadableModules == (incomplete ? [Self.line] : []))
+        #expect(page.unreadableModules == (incomplete ? [TroubleNote(Self.line)] : []))
         #expect(page.sections.flatMap(\.grants).count == (file == "recovered" ? 4 : 3))
     }
 
@@ -131,7 +131,7 @@ struct PermissionsIncompleteTests {
         let page = page(client)
         await page.reload()
         await page.revoke(try #require(page.sections.flatMap(\.grants).first))
-        #expect(page.revokeNotices == [Self.sentence])
+        #expect(page.revokeNotices == [TroubleNote(Self.sentence)])
         #expect(page.sections.flatMap(\.grants).isEmpty)
         #expect(await client.calls(.permissionsRevoke).count == 1)
     }

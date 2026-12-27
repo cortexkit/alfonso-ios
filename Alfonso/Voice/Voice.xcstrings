@@ -1,0 +1,354 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "voice_cancel": {
+      "comment": "Button that stops turning a voice message into text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "voice_discard": {
+      "comment": "Button beside a recording that couldn't be turned into text or that stopped early; it throws the recording away.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard"
+          }
+        }
+      }
+    },
+    "voice_generic": {
+      "comment": "Shown in the message bar when a recording couldn't be turned into text and no better reason is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't turn the recording into text."
+          }
+        }
+      }
+    },
+    "voice_language_unknown": {
+      "comment": "Short reason in the message bar why a recording wasn't turned into text. language: the English name of a language, such as Turkish.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The speech model doesn't know %(language)@."
+          }
+        }
+      }
+    },
+    "voice_language_unknown__this_language": {
+      "comment": "Short reason in the message bar why a recording wasn't turned into text, when the app can't name the language that was spoken.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The speech model doesn't know this language."
+          }
+        }
+      }
+    },
+    "voice_mic_settings": {
+      "comment": "Button beside the notice about a missing permission. It opens the iPhone's own Settings app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "voice_microphone_off": {
+      "comment": "Notice in the message bar when somebody tries to record. Alfonso is the app's name; Settings is the iPhone's own Settings app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone access is off for Alfonso. You can turn it on in Settings."
+          }
+        }
+      }
+    },
+    "voice_model_list_unchecked": {
+      "comment": "Short reason in the message bar why a recording wasn't turned into text. The list says which AI models may be used. VoiceOver reads a longer sentence.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check the AI model list."
+          }
+        }
+      }
+    },
+    "voice_model_list_withdrawn": {
+      "comment": "Short reason in the message bar why a recording wasn't turned into text. The list says which AI models may be used. VoiceOver reads a longer sentence.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI model list no longer trusted."
+          }
+        }
+      }
+    },
+    "voice_no_engine_for_this": {
+      "comment": "Shown in the message bar. A transcription engine is a program that turns speech into text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No transcription engine can handle this recording."
+          }
+        }
+      }
+    },
+    "voice_notice_ok": {
+      "comment": "Button that closes the notice in the message bar about a missing permission.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "voice_record_button": {
+      "comment": "VoiceOver label of the button in the message bar that records a voice message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone"
+          }
+        }
+      }
+    },
+    "voice_record_button_hint": {
+      "comment": "VoiceOver hint of the microphone button in the message bar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold to record a voice message."
+          }
+        }
+      }
+    },
+    "voice_recording_stopped": {
+      "comment": "Shown in the message bar when a recording ended before the person let go of the button. Buttons to use or discard it follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The recording stopped."
+          }
+        }
+      }
+    },
+    "voice_release_cancel": {
+      "comment": "Shown in the message bar while the person holds the record button and has moved the finger away: letting go now throws the recording away.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Release to cancel"
+          }
+        }
+      }
+    },
+    "voice_speech_off": {
+      "comment": "Shown in the message bar after a recording. Speech recognition is a permission of the iPhone; Alfonso is the app's name; Settings is the iPhone's own Settings app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition is off for Alfonso. You can turn it on in Settings."
+          }
+        }
+      }
+    },
+    "voice_spending_limit": {
+      "comment": "Short reason in the message bar why a recording wasn't turned into text. The limit is an amount of money that the person has set. VoiceOver reads a longer sentence.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending limit reached."
+          }
+        }
+      }
+    },
+    "voice_spoken_language_unknown": {
+      "comment": "VoiceOver reads it in place of the short reason in the message bar. It speaks of a recording. language: the English name of a language, such as Turkish.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not turned into text: the speech model doesn't know %(language)@."
+          }
+        }
+      }
+    },
+    "voice_spoken_language_unknown__this_language": {
+      "comment": "VoiceOver reads it in place of the short reason in the message bar, when the app can't name the language that was spoken in the recording.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not turned into text: the speech model doesn't know this language."
+          }
+        }
+      }
+    },
+    "voice_spoken_recording": {
+      "comment": "VoiceOver label of the message bar while a voice message is being recorded. time: its length so far in minutes and seconds, such as 0:07.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording, %(time)@"
+          }
+        }
+      }
+    },
+    "voice_spoken_spend": {
+      "comment": "VoiceOver reads it in place of the short reason in the message bar. It speaks of a recording; the limit is an amount of money that the person has set.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not turned into text: a spending limit was reached."
+          }
+        }
+      }
+    },
+    "voice_spoken_spend_card": {
+      "comment": "VoiceOver reads it in place of the short reason in the message bar. It speaks of a recording; the card is a request to spend more, which waits in this app for the person's approval.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not turned into text: a spending limit was reached. Approve the card, then try again."
+          }
+        }
+      }
+    },
+    "voice_spoken_stays_on_devices": {
+      "comment": "VoiceOver reads it in place of the short reason in the message bar. It speaks of a recording that the person's own setting keeps from being sent to a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not turned into text: a setting keeps your voice on your devices."
+          }
+        }
+      }
+    },
+    "voice_spoken_unchecked": {
+      "comment": "VoiceOver reads it in place of the short reason in the message bar. It speaks of a recording; CortexKit is the program on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not turned into text: CortexKit can't check its list of AI models right now. Try again in a moment."
+          }
+        }
+      }
+    },
+    "voice_spoken_withdrawn": {
+      "comment": "VoiceOver reads it in place of the short reason in the message bar. It speaks of a recording; CortexKit is the program on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not turned into text: CortexKit no longer trusts its list of AI models."
+          }
+        }
+      }
+    },
+    "voice_stays_on_devices": {
+      "comment": "Short reason in the message bar why a recording wasn't turned into text: a setting of the person forbids sending it to a service. VoiceOver reads a longer sentence.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your voice stays on your devices."
+          }
+        }
+      }
+    },
+    "voice_try_again": {
+      "comment": "Button that tries once more to turn a recording into text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "voice_use_recording": {
+      "comment": "Button beside a recording that stopped early; it turns what was recorded into text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use it"
+          }
+        }
+      }
+    },
+    "voice_working": {
+      "comment": "Shown in the message bar in place of the typed text while a recorded voice message is turned into text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turning it into text…"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -20,7 +20,11 @@ struct ConfigurationSkillRow: Equatable {
         let title: String
     }
 
-    init(_ item: Wire.Skill, pending: String?, persona: String) {
+    /// Whether the choice to confirm was limited by how many skills can be pinned.
+    let overLimit: Bool
+
+    /// `persona` is its title, or nil when it isn't known.
+    init(_ item: Wire.Skill, pending: String?, persona: String?) {
         let resetting = pending == "default"
         offered = item.offered
         locked = item.locked
@@ -28,12 +32,16 @@ struct ConfigurationSkillRow: Equatable {
         else { selected = pending.flatMap(Wire.SkillDelivery.init(rawValue:)) ?? item.effective }
         resetTo = item.canReset && !resetting ? item.default : nil
         confirm = item.toConfirm.flatMap {
-            $0.rawValue == pending ? nil : .init(delivery: $0, title: "\(item.pinOverLimit ? "Use" : "Keep") \($0.title)")
+            $0.rawValue == pending ? nil : .init(delivery: $0, title: item.pinOverLimit
+                ? String(localized: .Configuration.makeupUse(choice: $0.title)) : String(localized: .Configuration.makeupKeep(choice: $0.title)))
         }
+        overLimit = item.pinOverLimit
 
         let need: String? = switch item.personaNeed {
-        case "mandatory": "Required by \(persona)"
-        case "recommended": "Recommended by \(persona)"
+        case "mandatory": persona.map { String(localized: .Configuration.makeupRequiredByPersona(persona: $0)) }
+            ?? String(localized: .Configuration.makeupRequired)
+        case "recommended": persona.map { String(localized: .Configuration.makeupRecommendedByPersona(persona: $0)) }
+            ?? String(localized: .Configuration.makeupRecommendedPersona)
         default: nil
         }
         // The computer sends a sentence beside the reason's code. It can say more, such as how many skills can be pinned.
@@ -41,19 +49,19 @@ struct ConfigurationSkillRow: Equatable {
         if reason == nil, item.reasonCode != nil || (item.locked && item.effective != nil), item.personaNeed != "mandatory" {
             reason = W.skillReason(item.reasonCode)
         }
-        let stands: String? = item.effective == nil ? "Unavailable." : item.pinOverLimit ? "Saved as Pinned." : nil
+        let stands: String? = item.effective == nil ? String(localized: .Configuration.makeupUnavailable) : item.pinOverLimit ? String(localized: .Configuration.makeupSavedAsPinned) : nil
         let explained = [stands, reason].compactMap { $0 }.joined(separator: " ")
         // A skill that can't be used has no shortcut to report on.
         let shortcut = item.effective == nil ? nil : W.shortcut(item.runningPin)
         lines = [item.source.label, need, explained.isEmpty ? nil : explained,
-                 resetting && selected == nil ? "Resets to the default, \(item.default.title)." : nil, shortcut].compactMap { $0 }
+                 resetting && selected == nil ? String(localized: .Configuration.makeupResets(choice: item.default.title)) : nil, shortcut].compactMap { $0 }
     }
 }
 
 extension ConfigurationPage {
     func skills() -> UIView {
         guard let inventory = model.skillInventory else {
-            return V.group("Skills", rows: [V.paragraph(W.skillsUnavailable)])
+            return V.group(String(localized: .Configuration.makeupTabSkills), rows: [V.paragraph(W.skillsUnavailable)])
         }
         var notes: [UIView] = inventory.unavailableSources.map {
             V.label($0.reason?.line ?? "\(W.skillSource($0.kind)): \(W.skillReason($0.reasonCode, otherwise: W.sourceUnavailable))", style: .footnote, color: PaperPalette.amber)
@@ -61,17 +69,22 @@ extension ConfigurationPage {
         if !inventory.items.isEmpty { notes.append(skillsHelp()) }
         var rows = inventory.items.map { skill($0, inventoryRevision: inventory.revision) }
         if rows.isEmpty, notes.isEmpty { rows = [V.paragraph(W.noSkills)] }
-        return V.group("Skills", count: "\(inventory.items.count)", below: notes, rows: rows)
+        return V.group(String(localized: .Configuration.makeupTabSkills), count: "\(inventory.items.count)", below: notes, rows: rows)
     }
 
     private func skillsHelp() -> UILabel {
         let label = V.label("", style: .footnote, color: PaperPalette.inkSoft)
         let strong = PaperText.font(.footnote, category: UITraitCollection.current.preferredContentSizeCategory, weight: .semibold)
         let text = NSMutableAttributedString()
-        for (choice, does) in W.skillsHelp(model.agent?.name ?? "the Fonso") {
+        for (choice, meaning) in W.skillsHelp(model.agent?.name) {
             if text.length > 0 { text.append(.init(string: " ")) }
-            text.append(.init(string: choice.title, attributes: [.font: strong, .foregroundColor: PaperPalette.ink]))
-            text.append(.init(string: " \(does)"))
+            let sentence = NSMutableAttributedString(string: meaning)
+            // The choice's name stands somewhere in its sentence, in English at the start.
+            let title = (meaning as NSString).range(of: choice.title)
+            if title.location != NSNotFound {
+                sentence.addAttributes([.font: strong, .foregroundColor: PaperPalette.ink], range: title)
+            }
+            text.append(sentence)
         }
         label.attributedText = text
         return label
@@ -79,7 +92,7 @@ extension ConfigurationPage {
 
     private func skill(_ item: Wire.Skill, inventoryRevision: String) -> UIView {
         let row = ConfigurationSkillRow(item, pending: model.draft.items[item.key]?.delivery,
-                                        persona: model.previewTitle ?? model.agent?.persona ?? "the persona")
+                                        persona: model.previewTitle ?? model.agent?.persona)
         let canEdit = !model.readOnly && !model.unreachable && model.takesEdits && model.snapshot?.revision != nil
         // Two skills may share a title, so controls are called by the source as well.
         let name = "\(item.title), \(item.source.label)"
@@ -94,7 +107,9 @@ extension ConfigurationPage {
             let button = V.button(confirm.title, primary: false, enabled: canEdit) { pick(confirm.delivery.rawValue) }
             button.configuration?.background.strokeColor = PaperPalette.inkFaint
             button.configuration?.background.strokeWidth = 1
-            button.accessibilityLabel = "\(confirm.title) for \(name)"
+            button.accessibilityLabel = String(localized: row.overLimit
+                ? .Configuration.makeupUseFor(choice: confirm.delivery.title, skill: name)
+                : .Configuration.makeupKeepFor(choice: confirm.delivery.title, skill: name))
             let line = V.stack([button, UIView()], axis: .horizontal)
             controls.append(line)
         }
@@ -127,14 +142,14 @@ extension ConfigurationPage {
             let button = UIButton(type: .system, primaryAction: UIAction(image: UIImage(systemName: "arrow.counterclockwise")) { _ in reset() })
             button.tintColor = PaperPalette.inkSoft
             button.isEnabled = canEdit
-            button.accessibilityLabel = "Reset \(name) to \(resetTo.title)"
+            button.accessibilityLabel = String(localized: .Configuration.makeupResetTo(skill: name, choice: resetTo.title))
             end = button
         } else if row.locked {
             let lock = UIImageView(image: UIImage(systemName: "lock.fill", withConfiguration: UIImage.SymbolConfiguration(pointSize: 13)))
             lock.contentMode = .center
             lock.tintColor = PaperPalette.inkFaint
             lock.isAccessibilityElement = true
-            lock.accessibilityLabel = "\(name), locked"
+            lock.accessibilityLabel = String(localized: .Configuration.makeupSkillLocked(skill: name))
             end = lock
         } else {
             end = UIView()

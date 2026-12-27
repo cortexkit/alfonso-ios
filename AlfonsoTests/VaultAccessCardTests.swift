@@ -483,7 +483,7 @@ import UIKit
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let previous = scene.keyWindow
         let window = UIWindow(windowScene: scene)
-        window.frame = CGRect(x: 0, y: 0, width: 402, height: category.isAccessibilityCategory ? 2_180 : 874)
+        window.frame = CGRect(x: 0, y: 0, width: 402, height: category.isAccessibilityCategory ? 2_400 : 874)
         window.overrideUserInterfaceStyle = style
         window.traitOverrides.preferredContentSizeCategory = category
         let page = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["home-mac"], clock: { now },

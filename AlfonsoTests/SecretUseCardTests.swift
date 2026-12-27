@@ -381,7 +381,7 @@ struct SecretUseFlowTests {
     }
 
     @Test(arguments: DeclineOptions.allCases, [false, true])
-    func declineRequiresOneOrdinaryChoice(_ variant: DeclineOptions, inputsUnreadable: Bool) async throws {
+    func specializedDeclineRequiresOneOrdinaryChoiceAndFallbackSendsTheDefaultNo(_ variant: DeclineOptions, inputsUnreadable: Bool) async throws {
         for var object in [try SecretUseSamples.singleObject(), try FlowSecretsSamples.phoneObject()] {
             let choice = "not_now"
             var options = try #require(object["options"] as? [[String: Any]])
@@ -394,24 +394,37 @@ struct SecretUseFlowTests {
                 options.append(["id": "deny", "effect": "decline", "label": "Deny"])
             }
             object["options"] = options
-            var record = try ElicitationRecord(wire: object)
-            record.inputsUnreadable = inputsUnreadable
+            if inputsUnreadable { object["inputs"] = ["unreadable"] }
+            let record = try ElicitationRecord(wire: object)
             let fixture = SecretSessionFixture()
             let store = ElicitationStore(clients: [fixture.vault], makeSecretSession: { _ in fixture.session() })
             store.apply(page: ElicitationListPage(records: [record], unreadable: []))
             await fixture.vault.script(.consentAnswer, .body(try SecretUseSamples.answerReply(choice: choice, object: object)))
 
-            let declines = record.options.filter(\.effect.isDecline)
-            for option in declines {
-                #expect(store.offersUnreadableDecline(option, on: record) == (variant == .renamed))
+            if inputsUnreadable {
+                let phone = try ApprovalPageTests.Phone(record)
+                phone.advance(1_000)
+                #expect(phone.page?.options.map(\.id) == [choice])
+                if variant == .ambiguous {
+                    try phone.tap("deny")
+                    #expect(!phone.asked.contains { if case .answer = $0 { true } else { false } })
+                }
+                try phone.tap(choice)
+                let answers = phone.asked.compactMap { action in
+                    if case let .answer(_, call, _, _, _) = action { return call }
+                    return nil
+                }
+                try #require(answers.count == 1)
+                let params = try #require(JSONSerialization.jsonObject(with: Data(answers[0].params.utf8)) as? [String: Any])
+                let plain = params.filter { $0.key != ElicitationWireKeys.paramClientFeatures }
+                #expect(plain as NSDictionary == ["choiceId": choice, "elicitationId": record.elicitationID] as NSDictionary)
+            } else {
+                await store.declineSecretUse(record)
             }
-            if inputsUnreadable || variant != .renamed {
-                for option in declines { await store.tap(option, on: record) }
-            }
-            if !inputsUnreadable || variant != .renamed { await store.declineSecretUse(record) }
             let calls = await fixture.vault.calls
-            #expect(calls.map(\.method) == (variant == .renamed ? [FedOperation.consentAnswer.rawValue] : []))
-            #expect(calls.compactMap { $0.params["choiceId"] } == (variant == .renamed ? [choice] : []))
+            let expectsDirect = !inputsUnreadable && variant == .renamed
+            #expect(calls.map(\.method) == (expectsDirect ? [FedOperation.consentAnswer.rawValue] : []))
+            #expect(calls.compactMap { $0.params["choiceId"] } == (expectsDirect ? [choice] : []))
             #expect(fixture.maker.signatures == 0)
         }
     }
@@ -680,9 +693,8 @@ struct SecretUseFlowTests {
     @Test func aBareAllowIsNeverSent() async throws {
         let store = store()
         let record = try single()
-        let allowOption = try #require(record.options.first { $0.id == "allow" })
-        await store.tap(allowOption, on: record)
-        await store.tap(allowOption, on: record)
+        try #require(record.option(id: "allow") != nil)
+        expectSpecializedApprovalScreen(record, in: store, body: SecretUseCardView.self)
         #expect(await fixture.vault.calls.isEmpty)
     }
 
@@ -993,11 +1005,21 @@ struct SignedApprovalRecoveryGuardTests {
     func genericDeclineCannotBypassAnUnconfirmedModel(_ kind: SignedApprovalSample) async throws {
         let store = makeStore()
         let record = try await loseVaultReply(kind, in: store)
-        let decline = try #require(record.options.first { $0.effect.isDecline && $0.group == nil })
         try #require(store.canAnswer(record))
         let calls = await fixture.vault.calls
-
-        await store.tap(decline, on: record)
+        var wire = try kind.object()
+        wire["inputs"] = ["unreadable"]
+        var unreadable = try ElicitationRecord(wire: wire)
+        unreadable.computer = record.computer
+        try #require(unreadable.id == record.id && unreadable.inputsUnreadable)
+        #expect(store.hasOpenSpecializedAnswer(unreadable))
+        if record.isSecretUse {
+            expectSpecializedApprovalScreen(unreadable, in: store, body: SecretUseCardView.self)
+            #expect(!store.secretUseModel(for: unreadable).offersDecline)
+        } else {
+            expectSpecializedApprovalScreen(unreadable, in: store, body: FlowSecretsCardView.self)
+            #expect(!store.flowSecretsModel(for: unreadable).offersDecline)
+        }
 
         #expect(await fixture.vault.calls == calls)
         #expect(await fixture.vault.calls(.consentAnswer).isEmpty)
@@ -1377,17 +1399,17 @@ struct SignedApprovalMalformedOptionTests {
     func malformedDeclineSendsNothing(_ kind: SignedApprovalSample, _ malformation: Malformation) async throws {
         var object = try kind.object()
         try malformation.apply(to: &object, effect: "decline")
-        var record = try ElicitationRecord(wire: object)
+        let record = try ElicitationRecord(wire: object)
         let decline = try #require(record.options.first { $0.effect.isDecline })
         let direct = show(record)
         try #require(direct.canAnswer(record))
         await direct.declineSecretUse(record)
 
-        record.inputsUnreadable = true
-        let fallback = show(record)
-        try #require(fallback.canAnswer(record))
-        #expect(!fallback.offersUnreadableDecline(decline, on: record))
-        await fallback.tap(decline, on: record)
+        object["inputs"] = ["unreadable"]
+        let unreadable = try ElicitationRecord(wire: object)
+        let fallback = try ApprovalPageTests.Phone(unreadable)
+        try fallback.tap(decline.id)
+        #expect(!fallback.asked.contains { if case .answer = $0 { true } else { false } })
 
         #expect(await fixture.vault.calls.isEmpty)
         #expect(fixture.maker.signatures == 0)

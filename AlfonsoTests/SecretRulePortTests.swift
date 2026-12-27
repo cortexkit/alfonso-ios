@@ -384,7 +384,7 @@ struct SecretRulePortFormTests {
         let model = model(fixture)
         (model.host, model.pathPrefix) = ("nas.home.example:8443", "/v1")
         #expect(await !model.store())
-        #expect(model.phase == .failed("Update Alfonso on Studio to save a key for this address.", canRetry: false))
+        #expect(model.phase == .failed(TroubleNote("Update Alfonso on Studio to save a key for this address."), canRetry: false))
         #expect(model.pending == nil && !model.areFieldsFrozen)
         #expect(model.name == "nas" && model.host == "nas.home.example:8443" && model.pathPrefix == "/v1")
         #expect(model.apiKey == "0123456789abcdef")

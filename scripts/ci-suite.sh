@@ -83,6 +83,13 @@ run() {
     -resultBundlePath "$bundle" "$@" > "$log" 2>&1 || status=$?
   # The app keeps no photo of an unsent message when less than a gigabyte is free, so a full disk fails tests.
   df -h . | awk 'NR == 2 {print "free disk space after the tests: " $4}'
+  # When the app ends in the middle of a test, only its crash report says where. macOS writes it a moment later.
+  if grep -q "Restarting after unexpected exit" "$log"; then
+    sleep 20
+    mkdir -p "$LOGS/crashes"
+    find "$HOME/Library/Logs/DiagnosticReports" -name 'Alfonso*.ips' -exec cp {} "$LOGS/crashes/" \;
+    echo "the app ended in the middle of a test; crash reports kept: $(find "$LOGS/crashes" -name '*.ips' | wc -l | tr -d ' ')"
+  fi
   check_tests "$log" "$name" "$bundle" "$status"
 }
 

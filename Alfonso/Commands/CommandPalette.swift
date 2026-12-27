@@ -494,7 +494,7 @@ final class CommandPalette {
         guard !confirmation.needsHold || held else { return }
         notice = nil
         if confirmation.needsBiometric {
-            guard await confirmOwner("Run \(command.title)") else {
+            guard await confirmOwner(String(localized: .Commands.commandConfirmReason(title: command.title))) else {
                 guard runSnapshot == snapshot else { return }
                 notice = CommandWording.biometricDeclined
                 onChange?()

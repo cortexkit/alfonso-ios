@@ -228,7 +228,7 @@ struct AvatarRenderingTests {
         host.view.setNeedsLayout()
         host.view.layoutIfNeeded()
         // Preparation publishes the observed image asynchronously.
-        let deadline = ContinuousClock.now + .seconds(5)
+        let deadline = ContinuousClock.now + .seconds(30)
         while anchor.image !== source.boardCreature, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(5))
         }

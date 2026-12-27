@@ -39,15 +39,15 @@ struct ContextHeaderSummary: Equatable {
     }
 
     /// Shown when the total is past the usable window.
-    static let pastWindowWarning = "Past the usable window, so the next reply may be cut short."
+    static let pastWindowWarning = String(localized: .SessionDiagnostics.contextPast)
 
     /// What the context card and the compact header say when there is no
     /// breakdown to draw.
-    static let loadingLine = "Reading what fills the context…"
-    static let unmanagedLine = "Magic Context doesn't manage this chat."
-    static let unavailableLine = "Magic Context can't break this chat's context down here."
-    static let waitsForNextMessageLine = "Magic Context takes over with your next message."
-    static let failedLine = "Couldn't read what fills the context. It's read again with the next step."
+    static let loadingLine = String(localized: .SessionDiagnostics.contextReading)
+    static let unmanagedLine = String(localized: .SessionDiagnostics.contextNotManaged)
+    static let unavailableLine = String(localized: .SessionDiagnostics.contextCannot)
+    static let waitsForNextMessageLine = String(localized: .SessionDiagnostics.contextWithNextMessage)
+    static let failedLine = String(localized: .SessionDiagnostics.contextNotReadYet)
 
     /// The one quiet line for a breakdown that has no summary, or nil for a
     /// measured one.
@@ -68,10 +68,10 @@ struct ContextHeaderSummary: Equatable {
         let total = row.total?.tokens
         self.total = total.map { SessionDiagnosticsPresentation.tokens($0, estimate: estimate) } ?? "–"
         if let window {
-            trailing = "of \(SessionDiagnosticsPresentation.tokens(window)) usable tokens"
+            trailing = String(localized: .SessionDiagnostics.contextOfUsable(window: SessionDiagnosticsPresentation.tokens(window)))
             percent = total.map { SessionDiagnosticsPresentation.percent(Double($0) / Double(window)) }
         } else {
-            trailing = "tokens in context"
+            trailing = String(localized: .SessionDiagnostics.contextInContext)
             percent = nil
         }
         if let window, let total { pastWindow = total > window } else { pastWindow = false }
@@ -84,12 +84,12 @@ struct ContextHeaderSummary: Equatable {
     static func notes(_ row: TokenBreakdown, window: Int64?, estimate: Bool) -> String {
         var notes: [String] = []
         if window != nil, let source = SessionDiagnosticsPresentation.windowSource(row.contextWindow?.source) {
-            notes.append("Window: \(source)")
+            notes.append(String(localized: .SessionDiagnostics.contextWindow(source: source)))
         }
         let estimated = (estimate && row.total?.tokens != nil)
             || row.parts.contains { $0.estimate && $0.tokens != nil }
-        if estimated { notes.append("≈ marks Magic Context's estimates") }
-        if let at = row.asOf?.atMs { notes.append("As of \(SessionDiagnosticsPresentation.time(ms: at))") }
+        if estimated { notes.append(String(localized: .SessionDiagnostics.contextEstimates)) }
+        if let at = row.asOf?.atMs { notes.append(String(localized: .SessionDiagnostics.contextAsOf(time: SessionDiagnosticsPresentation.time(ms: at)))) }
         return notes.joined(separator: " · ")
     }
 

@@ -16,13 +16,17 @@ final class CallSelfView: UIView {
     var onSwitch: (() -> Void)?
 
     var position = CallCameraPosition.back {
-        didSet { switchButton.accessibilityValue = position == .front ? "Front" : "Back" }
+        didSet { switchButton.accessibilityValue = Self.name(position) }
     }
 
     private let previewView = PreviewView()
     private var rotation: AVCaptureDevice.RotationCoordinator?
     private var rotationDevice: AVCaptureDevice?
     private var mirrored = false
+
+    private static func name(_ position: CallCameraPosition) -> String {
+        position == .front ? String(localized: .Calls.callCameraFront) : String(localized: .Calls.callCameraBack)
+    }
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -40,8 +44,8 @@ final class CallSelfView: UIView {
         switchButton.tintColor = .white
         switchButton.backgroundColor = UIColor.black.withAlphaComponent(0.45)
         switchButton.layer.cornerRadius = Self.switchTarget / 2
-        switchButton.accessibilityLabel = "Switch camera"
-        switchButton.accessibilityValue = "Back"
+        switchButton.accessibilityLabel = String(localized: .Calls.callSwitchCamera)
+        switchButton.accessibilityValue = Self.name(position)
         switchButton.addAction(UIAction { [weak self] _ in self?.onSwitch?() }, for: .touchUpInside)
         addSubview(switchButton)
         isAccessibilityElement = false

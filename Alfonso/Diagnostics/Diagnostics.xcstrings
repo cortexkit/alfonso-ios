@@ -121,6 +121,18 @@
         }
       }
     },
+    "apple_check_run": {
+      "comment": "Button after the question whether to check the sign-in with Apple; it starts the check.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run check"
+          }
+        }
+      }
+    },
     "apple_check_text": {
       "comment": "Below the question “Check Apple sign-in?”.",
       "extractionState": "manual",
@@ -309,6 +321,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avatars"
+          }
+        }
+      }
+    },
+    "build_unknown": {
+      "comment": "Last line of the page Settings when the app can't read its own version. Alfonso is the app's name; a build is one numbered version.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso (build unknown)"
+          }
+        }
+      }
+    },
+    "cancel": {
+      "comment": "Button that closes the question before a check of the sign-in with Apple; nothing runs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
           }
         }
       }
@@ -669,6 +705,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn’t prepare the file for sharing."
+          }
+        }
+      }
+    },
+    "diagnostics_done": {
+      "comment": "Button that closes the page Diagnostics.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
@@ -1533,6 +1581,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Send history size"
+          }
+        }
+      }
+    },
+    "set_diagnostics": {
+      "comment": "Title of the page with technical facts about the app and its connections.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostics"
           }
         }
       }

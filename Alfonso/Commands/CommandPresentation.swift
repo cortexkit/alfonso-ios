@@ -59,41 +59,41 @@ enum CommandWording {
     /// Why a preview says the command can't run now.
     static func unavailable(_ reason: String?, module: String) -> String {
         switch reason {
-        case "nothing_to_land": return "Nothing is waiting to land yet."
+        case "nothing_to_land": return String(localized: .Commands.commandNoLand)
         case "queued_in_recent_tail":
-            return "The queued drops are all in the Fonso's recent work, so nothing can be flushed yet."
-        case "thinking_hold": return "The Fonso is in the middle of a thinking step. Try again when it finishes."
-        case "summary_running": return "A summary is being written. Try again when it's done."
-        case "not_managed": return "\(ModuleNames.name(for: module)) doesn't manage this chat."
-        case "not_bound" where module == "aft": return "\(ModuleNames.name(for: module)) isn't working in this chat yet."
-        default: return "This command can't run right now."
+            return String(localized: .Commands.commandNoFlushRecent)
+        case "thinking_hold": return String(localized: .Commands.commandThinking)
+        case "summary_running": return String(localized: .Commands.commandSummaryRunning)
+        case "not_managed": return String(localized: .Commands.commandNotManaged(module: ModuleNames.name(for: module)))
+        case "not_bound" where module == "aft": return String(localized: .Commands.commandNotWorkingHere(module: ModuleNames.name(for: module)))
+        default: return String(localized: .Commands.commandCantRun)
         }
     }
 
     /// What a run did.
     static func outcome(_ outcome: String) -> String {
         switch outcome {
-        case "scheduled": return "Takes effect on the Fonso's next request."
-        case "applied": return "Done."
+        case "scheduled": return String(localized: .Commands.commandNextRequest)
+        case "applied": return String(localized: .Commands.commandDone)
         // Magic Context's "Run dreamer now": the run began.
-        case "started": return "Started."
-        case "approval_declined": return "The approval was declined, so nothing ran."
-        case "approval_expired": return "The approval wasn't given in time, so nothing ran."
+        case "started": return String(localized: .Commands.commandStarted)
+        case "approval_declined": return String(localized: .Commands.commandDeclined)
+        case "approval_expired": return String(localized: .Commands.commandApprovalLate)
         // The computer's check isn't set up or can't be shown, a restart cut it
         // off, or nobody answered it within its two minutes.
-        case "approval_unavailable": return "The computer couldn't ask, or nobody answered. Nothing ran."
+        case "approval_unavailable": return String(localized: .Commands.commandApprovalUnavailable)
         // Another approval is open, or a declined one keeps new ones back for a moment.
-        case "approval_busy": return "Another approval is waiting, or one was just declined. Nothing ran. Try again in a minute."
-        case "device_proof_required": return "This command needs approval this phone can't give yet, so nothing ran."
-        case "request_conflict": return "This run didn't match an earlier one, so nothing ran."
-        case "preview_stale": return "Things changed since the preview. Check it and run again."
+        case "approval_busy": return String(localized: .Commands.commandApprovalBusy)
+        case "device_proof_required": return String(localized: .Commands.commandNeedsProof)
+        case "request_conflict": return String(localized: .Commands.commandRunConflict)
+        case "preview_stale": return String(localized: .Commands.commandChanged)
         // Nothing started: the module hasn't read the chat yet, or the chat
         // must run once more first. Trying again later works.
-        case "not_ready": return "Not ready yet. Try again in a moment."
+        case "not_ready": return String(localized: .Commands.commandNotReady)
         // A module may answer with an outcome of its own, and the shared list
         // grows. An outcome this app doesn't know may mean nothing ran, so its
         // line says neither that the command ran nor that it worked.
-        default: return "It ended with an answer this app doesn't know."
+        default: return String(localized: .Commands.commandUnknownAnswer)
         }
     }
 
@@ -104,26 +104,26 @@ enum CommandWording {
     }
 
     static func unreachable(module: String, computerName: String?) -> String {
-        "Couldn't reach \(ModuleNames.name(for: module)) on \(computerName ?? "the computer"). Try again."
+        String(localized: .Commands.commandUnreachable(module: ModuleNames.name(for: module), computer: computerName))
     }
 
     static func notExposed(computerName: String?) -> String {
-        "This phone isn't allowed to run commands on \(computerName ?? "the computer")."
+        String(localized: .Commands.commandNotFromPhone(computer: computerName))
     }
 
-    static let previewFailed = "Couldn't load the preview."
-    static let uncertain = "Couldn't confirm whether the command ran. Check the Fonso before running it again."
-    static let refused = "The command was refused."
-    static let waitingForApproval = "Waiting for approval"
-    static let holdHint = "Hold Run for a second and a half to run it."
-    static let biometricDeclined = "The command didn’t run. \(VerificationWords.incomplete)"
+    static let previewFailed = String(localized: .Commands.commandPreviewFailed)
+    static let uncertain = String(localized: .Commands.commandRunUncertain)
+    static let refused = String(localized: .Commands.commandRefused)
+    static let waitingForApproval = String(localized: .Commands.commandWaitsForApproval)
+    static let holdHint = String(localized: .Commands.commandHold)
+    static let biometricDeclined = "\(String(localized: .Commands.commandNotRun)) \(VerificationWords.incomplete)"
 
     /// The button that opens what a run points at, for the kinds the chat has
     /// a route to. A work item has none in a chat yet, so it gets no button.
     static func openTitle(_ kind: String) -> String? {
         switch kind {
-        case "ask": return "Open the ask"
-        case "artifact": return "Open the artifact"
+        case "ask": return String(localized: .Commands.commandOpenQuestion)
+        case "artifact": return String(localized: .Commands.commandOpenArtifact)
         default: return nil
         }
     }
@@ -194,7 +194,7 @@ struct CommandFactLine: Equatable, Sendable {
         guard let now = worded(figure.value) else {
             return CommandFactLine(label: figure.label, text: placeholder, tone: .neutral, refused: true)
         }
-        let text = figure.was.flatMap(worded).map { "\(now) (was \($0))" } ?? now
+        let text = figure.was.flatMap(worded).map { String(localized: .Commands.commandWas(now: now, was: $0)) } ?? now
         return CommandFactLine(label: figure.label, text: text, tone: .neutral, refused: false)
     }
 }

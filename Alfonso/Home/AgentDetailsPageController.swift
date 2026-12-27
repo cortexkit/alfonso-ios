@@ -512,7 +512,7 @@ extension AgentDetailsPageController {
             self?.openTranscript(entry).map { open in
                 { [weak self] in self?.presentedViewController?.dismiss(animated: true, completion: open) }
             }
-        })
+        }, names: source.workerNames)
         present(work, animated: true)
     }
 

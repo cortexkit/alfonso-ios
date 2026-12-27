@@ -96,12 +96,6 @@ enum PushPayloadKeys {
     static let openedConfirmationComputer = "nseConfirmationComputer"
     static let openedConfirmationExpiresAtMs = "nseConfirmationExpiresAtMs"
 
-    /// The only text a waiting-confirmation alert ever shows, even after it
-    /// opens: no computer name, action, summary or request detail. The
-    /// computer and the action are named inside the app, on the confirmation
-    /// sheet the live watch opens.
-    static let confirmationWaitingText = "A confirmation is waiting"
-
     /// Optional attribution inside the seal, never sent in the clear to APNs.
     /// Older senders and unresolved agents omit these fields; the visible title
     /// and notification grouping must keep working without them.
@@ -325,15 +319,6 @@ struct PushFormSummary: Equatable {
     /// The most characters of a title shown. Prefrontal cuts titles to this length
     /// before sealing them, so it only bites on a sender that doesn't.
     static let titleLimit = 150
-
-    /// The notification's body, or nil when the title is empty once cleaned,
-    /// which leaves the sender's own body in place.
-    var body: String? {
-        guard let shown = PushPayloadReader.displayText(title, limit: Self.titleLimit) else { return nil }
-        let questions = questionCount == 1 ? "question" : "questions"
-        let count = round > 1 ? "\(questionCount) new \(questions)" : "\(questionCount) \(questions)"
-        return "\(shown) · \(count)"
-    }
 }
 
 /// Review pushes describe which file got replies, not what the replies said.
@@ -349,11 +334,6 @@ struct PushReviewReply: Decodable, Equatable {
 
     var notificationTitle: String? {
         agentName.flatMap { PushPayloadReader.displayText($0, limit: 64) }
-    }
-
-    var notificationBody: String? {
-        guard repliedNotes > 0, let name = PushPayloadReader.displayText(fileName, limit: 150) else { return nil }
-        return repliedNotes == 1 ? "Replied to your note on \(name)" : "Replied to \(repliedNotes) notes on \(name)"
     }
 }
 
@@ -377,16 +357,6 @@ struct PushRoomMention: Decodable, Equatable {
     /// Whether the post hands the reader the floor. Any other reason,
     /// including an unknown one, reads as an ordinary mention.
     var isFloor: Bool { reason == PushPayloadKeys.reasonFloor }
-
-    /// The agent and the room, such as "Host in Release planning". Both
-    /// halves are cleaned for one line before display; a missing or unusable
-    /// half keeps the sender's title.
-    var notificationTitle: String? {
-        guard let agent = agentName.flatMap({ PushPayloadReader.displayText($0, limit: 64) }),
-              let room = roomTitle.flatMap({ PushPayloadReader.displayText($0, limit: 64) })
-        else { return nil }
-        return "\(agent) in \(room)"
-    }
 
     /// The post's excerpt on one line. The floor handover's excerpt already
     /// reads "You have the floor", so it shows through the same path as any
@@ -574,93 +544,6 @@ enum PushPayloadReader {
         return value
     }
 
-    /// The notification text from a sealed form, ask delivery or update, review reply
-    /// or room mention. Review replies use only a file name and count, never
-    /// thread text; room mentions use only the post's excerpt, never the
-    /// post's full text. An absent body keeps the sender's placeholder;
-    /// retractions have none.
-    static func deliveryBody(inPlaintext plaintext: Data) -> String? {
-        guard retraction(inPlaintext: plaintext) == nil else { return nil }
-        if let body = cardDeliveryBody(inPlaintext: plaintext) { return body }
-        if fields(plaintext)?[PushPayloadKeys.kind] as? String == PushPayloadKeys.kindReviewReply {
-            return reviewReply(inPlaintext: plaintext)?.notificationBody
-        }
-        if fields(plaintext)?[PushPayloadKeys.kind] as? String == PushPayloadKeys.kindRoomMention {
-            return roomMention(inPlaintext: plaintext)?.notificationBody
-        }
-        if fields(plaintext)?[PushPayloadKeys.kind] as? String == PushPayloadKeys.kindThreadUpdate {
-            return threadUpdateBody(inPlaintext: plaintext)
-        }
-        if let summary = formSummary(inPlaintext: plaintext) { return summary.body }
-        return question(inPlaintext: plaintext)
-    }
-
-    /// A clarification reply names its question and quotes only the sealed
-    /// excerpt. Both are required: older pushes carry neither and keep the
-    /// sender's generic notice. No ask lookup or unsealed text fills a gap.
-    static func threadUpdateBody(inPlaintext plaintext: Data) -> String? {
-        guard askID(inPlaintext: plaintext) != nil,
-              let fields = fields(plaintext),
-              fields[PushPayloadKeys.kind] as? String == PushPayloadKeys.kindThreadUpdate,
-              let rawQuestion = fields[PushPayloadKeys.question] as? String,
-              let question = displayText(rawQuestion, limit: Int.max),
-              let rawExcerpt = fields[PushPayloadKeys.excerpt] as? String,
-              let excerpt = displayText(rawExcerpt, limit: questionLimit)
-        else { return nil }
-        let shownQuestion = question.count > questionLimit
-            ? String(question.prefix(questionLimit - 1)) + "…" : question
-        return "On “\(shownQuestion)”: \(excerpt)"
-    }
-
-    /// The phone owns the approval wording. Depending on the card kind, the
-    /// opened payload supplies the subject line or requester attribution.
-    /// Without a card kind the caller keeps the notification's placeholder body.
-    static func cardDeliveryBody(inPlaintext plaintext: Data) -> String? {
-        guard let fields = fields(plaintext),
-              fields[PushPayloadKeys.kind] as? String == PushPayloadKeys.kindElicitation,
-              elicitationID(inPlaintext: plaintext) != nil,
-              let kind = fields[PushPayloadKeys.cardKind] as? String else { return nil }
-        let heading: String
-        // A settings change never shows its subject or any plan detail on the
-        // lock screen; the card itself shows the change once opened.
-        if kind == "config_plan" { return "Approve a settings change" }
-        if kind == "sandbox_escape" {
-            // Use only sealed attribution, never the card subject or command details.
-            let name = agentName(inPlaintext: plaintext).flatMap {
-                displayText($0.split(whereSeparator: \.isWhitespace).joined(separator: " "), limit: 64)
-            }
-            let requester: String
-            if let marker = fields[PushPayloadKeys.viaWorker] as? NSNumber,
-               CFGetTypeID(marker) == CFBooleanGetTypeID(), marker.boolValue {
-                requester = name.map { "A worker of \($0)" } ?? "A worker"
-            } else {
-                requester = name ?? "A Fonso"
-            }
-            return "\(requester) asks to run a command outside its sandbox"
-        }
-        switch kind {
-        case "secret_use": heading = "Approve secret use"
-        case "flow_install": heading = "Approve a flow install"
-        case "consent": heading = "Approve on this phone"
-        case "rich_ui": heading = "Approve a view"
-        default: heading = "Approval needed"
-        }
-        guard let raw = fields[PushPayloadKeys.cardSubject] as? String else { return heading }
-        // Replace line breaks before the shared display cleaner so words stay
-        // separate. Card subjects use the producer's scalar limit, not the
-        // grapheme limit retained for older notification text.
-        let singleLine = String(String.UnicodeScalarView(raw.unicodeScalars.map { scalar -> Unicode.Scalar in
-            scalar.properties.generalCategory == .control || CharacterSet.newlines.contains(scalar)
-                ? " " : scalar
-        }))
-        guard let cleaned = displayText(singleLine, limit: Int.max) else { return heading }
-        let scalars = cleaned.unicodeScalars
-        let subject = scalars.count > 200
-            ? String(String.UnicodeScalarView(scalars.prefix(199))) + "…"
-            : cleaned
-        return "\(heading)\n\(subject)"
-    }
-
     /// The most characters of a question shown. Prefrontal cuts a question to this
     /// length before sealing it, so it only bites on a sender that doesn't.
     static let questionLimit = 150
@@ -840,7 +723,7 @@ enum PushPayloadReader {
         text.utf8.count == count && text.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
     }
 
-    private static func fields(_ plaintext: Data) -> [String: Any]? {
+    static func fields(_ plaintext: Data) -> [String: Any]? {
         guard let object = try? JSONSerialization.jsonObject(with: plaintext) else { return nil }
         return object as? [String: Any]
     }

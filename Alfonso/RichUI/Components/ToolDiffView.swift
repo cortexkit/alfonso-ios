@@ -181,7 +181,7 @@ private final class ToolDiffScrollView: ToolSourceScroller {
         }
         if hunk.omitted > 0 {
             let row = UIView()
-            let text = label("\(hunk.omitted) more lines not shown", color: RichPalette.inkSoft)
+            let text = label(String(localized: .RichUI.cardMoreLines(omitted: String(hunk.omitted), count: hunk.omitted)), color: RichPalette.inkSoft)
             widest = max(widest, place(text, at: 0, in: row))
             rows.append(row)
         }

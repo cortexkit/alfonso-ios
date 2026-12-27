@@ -19,8 +19,8 @@ import Foundation
 final class ConfirmationTapSettlement {
     static let settleDelay: Duration = .seconds(2)
     static let watchOpenWait: Duration = .seconds(10)
-    static let endedMessage = "This request is no longer waiting."
-    static let uncheckedMessage = "Couldn't check this confirmation."
+    static let endedMessage = String(localized: .Presence.verifyAlertOver)
+    static let uncheckedMessage = String(localized: .Presence.verifyAlertUnchecked)
 
     private let timing: OperatorPresenceService.Timing
     private let toast: (String) -> Void

@@ -6,11 +6,19 @@ enum SpendingChanged {
     static let runnerCode = "account_selection_final"
     static let cause = "spending_placement_changed"
 
-    private static let why = "The spending check was for a different key or cost."
-    static let stoppedReply = "No answer: the spending check was for a different key or cost. Send a new message to check the current cost."
-    static let unsent = "\(why) Send it again to check the current cost."
+    static let stoppedReply = String(localized: .Chat.replySpendingChanged)
+    static let unsent = String(localized: .Chat.stopSpendingChanged)
 
     static func isTheReason(runnerCode: String?, cause: String?) -> Bool { runnerCode == Self.runnerCode && cause == Self.cause }
+}
+
+/// A part of CortexKit sees each message before the Fonso does, and it wasn't there, took too long or gave no usable answer. Nothing goes out
+/// again by itself.
+enum MessageNotChecked {
+    static let runnerCode = "pre_user_unavailable"
+
+    static let stoppedReply = String(localized: .Chat.replyNotChecked)
+    static let unsent = String(localized: .Chat.stopNotChecked)
 }
 
 /// The words for work paused at a spending limit the person set. The line
@@ -38,21 +46,26 @@ struct SpendLimitWords: Equatable, Sendable {
     /// when that doesn't fit into what is left. It then asks again every
     /// minute and goes on once there is room.
     private var hasRoom: Bool {
-        guard periodWords != nil, ["alfonso", "project", "sign_in", "overall"].contains(scope),
+        guard limitPeriod != nil, ["alfonso", "project", "sign_in", "overall"].contains(scope),
               let limitNanos, let spentNanos else { return false }
         return Self.cents(spentNanos) < Self.cents(limitNanos)
     }
 
-    /// The words for a pause at a limit that may not be reached at all. Nil when the limit is the reason.
-    private var otherReason: String? {
-        let words = switch reason {
-        case nil, "limit_reached": nil as String?
-        case "totals_unsynced":
-            "CortexKit can't see what your other computers have spent. You chose to stop paid work until they're connected again. "
-                + "It goes on by itself then"
-        default: "a spending limit holds this work for now. It goes on by itself"
+    /// Whether the work pauses at a limit that may not be reached at all.
+    private var hasOtherReason: Bool { reason != nil && reason != "limit_reached" }
+
+    /// The words for `hasOtherReason`.
+    private func otherReason(saysPaused: Bool) -> LocalizedStringResource {
+        switch (reason == "totals_unsynced", cardOpen, saysPaused) {
+        case (true, false, true): .Chat.pausedUnsynced
+        case (true, true, true): .Chat.pausedUnsyncedCard
+        case (true, false, false): .Chat.limitUnsynced
+        case (true, true, false): .Chat.limitUnsyncedCard
+        case (false, false, true): .Chat.pausedHeld
+        case (false, true, true): .Chat.pausedHeldCard
+        case (false, false, false): .Chat.limitHeld
+        case (false, true, false): .Chat.limitHeldCard
         }
-        return words.map { $0 + (cardOpen ? ", or when you approve the card" : "") }
     }
 
     /// "Paused: the project reached its $5.00 daily spending limit." Where
@@ -60,68 +73,96 @@ struct SpendLimitWords: Equatable, Sendable {
     /// at the limit: "The project reached its …". With money left it reads
     /// "The next step could cost more than …", and what is spent.
     func sentence(locale: Locale, saysPaused: Bool) -> String {
-        let clause = otherReason ?? clause(locale: locale)
-        var text = saysPaused ? "Paused: \(clause)." : clause.prefix(1).uppercased() + clause.dropFirst() + "."
-        if otherReason == nil, let spent = spent(locale: locale) { text += " \(spent)" }
-        return text
+        if hasOtherReason { return String(localized: otherReason(saysPaused: saysPaused)) }
+        let limit = String(localized: limit(locale: locale, saysPaused: saysPaused))
+        return spent(locale: locale).map { "\(limit) \($0)" } ?? limit
     }
 
     /// The countdown to the reset after `sentence`, when the limit names one.
     func reset(after sentence: String) -> TranscriptLastRun.LimitReset? {
         // Any other reason passes on its own, at a time nobody can name.
-        guard otherReason == nil else { return nil }
+        guard !hasOtherReason else { return nil }
         return resetsAtMs.map { reset in
             TranscriptLastRun.LimitReset(date: Date(timeIntervalSince1970: Double(reset) / 1_000), sentence: sentence,
                                          wording: .goesOn(afterCard: cardOpen, withRoom: hasRoom))
         }
     }
 
-    private var periodWords: (adjective: String, span: String)? {
-        switch period {
-        case "day": ("daily", "today")
-        case "month": ("monthly", "this month")
-        default: nil
+    private enum Period: String { case day, month }
+    private var limitPeriod: Period? { period.flatMap(Period.init) }
+
+    /// "The project reached its $5.00 daily spending limit."; a limit this
+    /// build can't read is still "A spending limit was reached."
+    private func limit(locale: Locale, saysPaused: Bool) -> LocalizedStringResource {
+        guard let limitNanos, let period = limitPeriod else { return saysPaused ? .Chat.pausedReached : .Chat.limitReached }
+        let amount = Self.dollars(limitNanos, locale: locale)
+        return hasRoom ? tooSmall(amount, period: period, saysPaused: saysPaused)
+            : reached(amount, period: period, saysPaused: saysPaused)
+    }
+
+    /// A limit that is reached, by whose it is.
+    private func reached(_ amount: String, period: Period, saysPaused: Bool) -> LocalizedStringResource {
+        switch (scope, period, saysPaused) {
+        case ("alfonso", .day, true): .Chat.pausedAlfonsoDay(amount: amount)
+        case ("alfonso", .day, false): .Chat.limitAlfonsoDay(amount: amount)
+        case ("alfonso", .month, true): .Chat.pausedAlfonsoMonth(amount: amount)
+        case ("alfonso", .month, false): .Chat.limitAlfonsoMonth(amount: amount)
+        case ("project", .day, true): .Chat.pausedProjectDay(amount: amount)
+        case ("project", .day, false): .Chat.limitProjectDay(amount: amount)
+        case ("project", .month, true): .Chat.pausedProjectMonth(amount: amount)
+        case ("project", .month, false): .Chat.limitProjectMonth(amount: amount)
+        case ("sign_in", .day, true): .Chat.pausedSignInDay(amount: amount)
+        case ("sign_in", .day, false): .Chat.limitSignInDay(amount: amount)
+        case ("sign_in", .month, true): .Chat.pausedSignInMonth(amount: amount)
+        case ("sign_in", .month, false): .Chat.limitSignInMonth(amount: amount)
+        case ("overall", .day, true): .Chat.pausedOverallDay(amount: amount)
+        case ("overall", .day, false): .Chat.limitOverallDay(amount: amount)
+        case ("overall", .month, true): .Chat.pausedOverallMonth(amount: amount)
+        case ("overall", .month, false): .Chat.limitOverallMonth(amount: amount)
+        case (_, .day, true): .Chat.pausedOtherDay(amount: amount)
+        case (_, .day, false): .Chat.limitOtherDay(amount: amount)
+        case (_, .month, true): .Chat.pausedOtherMonth(amount: amount)
+        case (_, .month, false): .Chat.limitOtherMonth(amount: amount)
         }
     }
 
-    /// "the project reached its $5.00 daily spending limit"; a limit this
-    /// build can't read is still "a spending limit was reached".
-    private func clause(locale: Locale) -> String {
-        guard let limitNanos, let period = periodWords else { return "a spending limit was reached" }
-        let amount = Self.dollars(limitNanos, locale: locale)
-        if hasRoom {
-            let limit = "\(amount) \(period.adjective) spending limit"
-            let (step, whose) = switch scope {
-            case "alfonso": ("the Fonso's next step", "its \(limit)")
-            case "project": ("the next step", "the project's \(limit)")
-            case "sign_in": ("the next step", "the \(limit) of the Fonso's sign-in")
-            default: ("the next step", "your \(limit)")
-            }
-            return "\(step) could cost more than \(whose) has left"
-        }
-        return switch scope {
-        case "alfonso": "the Fonso reached its \(amount) \(period.adjective) spending limit"
-        case "project": "the project reached its \(amount) \(period.adjective) spending limit"
-        case "sign_in": "the Fonso's sign-in reached its \(amount) \(period.adjective) spending limit"
-        case "overall": "your \(amount) \(period.adjective) spending limit is reached"
-        default: "a \(amount) \(period.adjective) spending limit was reached"
+    /// What is left under the limit may not be enough for the next step.
+    private func tooSmall(_ amount: String, period: Period, saysPaused: Bool) -> LocalizedStringResource {
+        switch (scope, period, saysPaused) {
+        case ("alfonso", .day, true): .Chat.pausedRoomAlfonsoDay(amount: amount)
+        case ("alfonso", .day, false): .Chat.limitRoomAlfonsoDay(amount: amount)
+        case ("alfonso", .month, true): .Chat.pausedRoomAlfonsoMonth(amount: amount)
+        case ("alfonso", .month, false): .Chat.limitRoomAlfonsoMonth(amount: amount)
+        case ("project", .day, true): .Chat.pausedRoomProjectDay(amount: amount)
+        case ("project", .day, false): .Chat.limitRoomProjectDay(amount: amount)
+        case ("project", .month, true): .Chat.pausedRoomProjectMonth(amount: amount)
+        case ("project", .month, false): .Chat.limitRoomProjectMonth(amount: amount)
+        case ("sign_in", .day, true): .Chat.pausedRoomSignInDay(amount: amount)
+        case ("sign_in", .day, false): .Chat.limitRoomSignInDay(amount: amount)
+        case ("sign_in", .month, true): .Chat.pausedRoomSignInMonth(amount: amount)
+        case ("sign_in", .month, false): .Chat.limitRoomSignInMonth(amount: amount)
+        case (_, .day, true): .Chat.pausedRoomOverallDay(amount: amount)
+        case (_, .day, false): .Chat.limitRoomOverallDay(amount: amount)
+        case (_, .month, true): .Chat.pausedRoomOverallMonth(amount: amount)
+        case (_, .month, false): .Chat.limitRoomOverallMonth(amount: amount)
         }
     }
 
     /// "$4.82 spent today.", left out when it rounds to the limit's own amount.
     /// With money left, the amount also holds what is held back for running work.
     private func spent(locale: Locale) -> String? {
-        guard let limitNanos, let spentNanos, let period = periodWords else { return nil }
+        guard let limitNanos, let spentNanos, let period = limitPeriod else { return nil }
         let spent = Self.dollars(spentNanos, locale: locale)
-        if hasRoom { return "\(spent) is spent or held back \(period.span)." }
-        return spent == Self.dollars(limitNanos, locale: locale) ? nil : "\(spent) spent \(period.span)."
+        if hasRoom { return String(localized: period == .day ? .Chat.spentHeldDay(amount: spent) : .Chat.spentHeldMonth(amount: spent)) }
+        guard spent != Self.dollars(limitNanos, locale: locale) else { return nil }
+        return String(localized: period == .day ? .Chat.spentDay(amount: spent) : .Chat.spentMonth(amount: spent))
     }
 
     /// A part of a cent is dropped, as the Spending Tracker drops it.
     private static func cents(_ nanos: Int64) -> Int64 { nanos / 10_000_000 }
 
-    /// "$5.00" from billionths of a dollar, in the reader's locale.
+    /// "$5.00" from billionths of a dollar.
     private static func dollars(_ nanos: Int64, locale: Locale) -> String {
-        (Double(cents(nanos)) / 100).formatted(.currency(code: "USD").locale(locale))
+        SentenceValues(locale: locale).dollars(Decimal(cents(nanos)) / 100)
     }
 }

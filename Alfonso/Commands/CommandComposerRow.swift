@@ -97,7 +97,7 @@ final class CommandComposerRow: UIView {
         remove.baseForegroundColor = AgentPagePalette.UIColors.inkSoft
         remove.contentInsets = .zero
         removeButton.configuration = remove
-        removeButton.accessibilityLabel = "Remove command"
+        removeButton.accessibilityLabel = String(localized: .Commands.commandRemove)
         removeButton.accessibilityIdentifier = "command-remove"
         removeButton.translatesAutoresizingMaskIntoConstraints = false
         removeButton.addTarget(self, action: #selector(removeTapped), for: .touchUpInside)
@@ -185,20 +185,20 @@ final class CommandComposerRow: UIView {
         let showsRun = confirmation.offersRun && !hidesRun
         runEnabled = snapshot != nil && showsRun && !running
         chipTitle.text = command.title
-        chip.accessibilityLabel = "Command: \(command.title)"
+        chip.accessibilityLabel = String(localized: .Commands.commandChosen(title: command.title))
         chip.accessibilityHint = command.summary
         removeButton.isEnabled = !running
         runButton.isHidden = !showsRun
         runGap?.isActive = showsRun
-        runButton.configuration?.title = running ? "Running…" : "Run \(command.title)"
+        runButton.configuration?.title = running ? String(localized: .Commands.commandRunning) : String(localized: .Commands.commandRun(title: command.title))
         // While its run is out, Run stays drawn in ink and reads "Running…";
         // taps and holds do nothing then, since `runEnabled` is false.
         runButton.isEnabled = self.runEnabled || running
         runButton.setNeedsUpdateConfiguration()
-        runButton.accessibilityLabel = "Run \(command.title)"
-        runButton.accessibilityHint = confirmation.needsHold ? "Hold for a second and a half to run." : nil
+        runButton.accessibilityLabel = String(localized: .Commands.commandRun(title: command.title))
+        runButton.accessibilityHint = confirmation.needsHold ? String(localized: .Commands.commandHoldHint) : nil
         runButton.accessibilityCustomActions = confirmation.needsHold && self.runEnabled
-            ? [UIAccessibilityCustomAction(name: "Run \(command.title)", target: self, selector: #selector(accessibleRun))]
+            ? [UIAccessibilityCustomAction(name: String(localized: .Commands.commandRun(title: command.title)), target: self, selector: #selector(accessibleRun))]
             : nil
         holdRecognizer.isEnabled = confirmation.needsHold && self.runEnabled
         if !self.runEnabled { resetHold() }

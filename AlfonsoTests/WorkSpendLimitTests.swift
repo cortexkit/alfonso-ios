@@ -28,7 +28,7 @@ struct WorkSpendLimitTests {
         #expect(AgentHistoryPresentation.status(of: entry) == "Paused")
         #expect(AgentHistoryPresentation.tone(of: entry) == .paused)
         #expect(AgentHistoryPresentation.pausedReason(entry, locale: Self.locale)
-            == "The next step could cost more than the project's US$0.20 daily spending limit has left. US$0.19 is spent or held back today.")
+            == "The next step could cost more than the project's $0.20 daily spending limit has left. $0.19 is spent or held back today.")
         #expect(entry.spendLimit?.cardId == (sample == "spend-limit-with-card" ? "example-card" : nil))
         let other = try #require(page.work.first { $0.id == "wi_bg_native" })
         #expect(AgentHistoryPresentation.status(of: other) == "Running")

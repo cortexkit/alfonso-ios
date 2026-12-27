@@ -131,7 +131,7 @@ struct MenuBox {
         return Self(size: image?.size ?? .zero) {
             let view = MenuWorkflowSymbol(image: image)
             view.tintColor = PaperPalette.inkFaint
-            view.accessibilityLabel = String(localized: .Home.flowsEmptySign)
+            view.accessibilityLabel = String(localized: .Shared.flowsEmptySign)
             view.accessibilityTraits = .image
             view.isAccessibilityElement = true
             return view

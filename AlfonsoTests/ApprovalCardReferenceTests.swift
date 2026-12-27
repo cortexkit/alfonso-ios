@@ -13,13 +13,30 @@ struct ApprovalCardReferenceTests {
 
     private enum State: String, CaseIterable {
         case loading, gone, offline
-        case generic, genericFacts, genericArmed, genericDeclined, genericExpired, genericWithdrawn
+        case generic, genericFacts, genericDeclined, genericExpired, genericWithdrawn
         case genericAwaitingExecution, genericExecuted, genericNotRun, genericUnverified, genericUnreadable
         case danger, package, flow, sealed, sealedUnreadable
         case settings, settingsDeclineOnly, settingsUnverified, settingsExpired
         case sandbox, sandboxForeground, sandboxUnreadable, sandboxExpired
         case secret, secretBatch, secretUnreadable, secretDeclined, secretExpired
         case flowSecrets, flowSecretsUnreadable, flowSecretsDeclined, flowSecretsExpired
+
+        /// The page of these is drawn by what the rules say that all Alfonso apps share (`ApprovalPageView`).
+        var isOnTheSharedPage: Bool {
+            switch self {
+            case .generic, .genericFacts, .genericDeclined, .genericExpired, .genericWithdrawn, .genericAwaitingExecution, .genericExecuted,
+                 .genericNotRun, .genericUnverified, .genericUnreadable, .danger, .package, .flow, .sealed, .sealedUnreadable, .sandbox,
+                 .sandboxForeground, .sandboxUnreadable, .sandboxExpired: true
+            default: false
+            }
+        }
+    }
+
+    /// The rules answer from another task, so a page that they draw is there a moment after its screen.
+    private func waitForPage(on screen: ElicitationScreen) async throws {
+        guard let page = descendants(of: screen.view, type: ApprovalPageView.self).first else { return }
+        try #require(await WatchTestSupport.eventually { descendants(of: page, type: UILabel.self).contains { $0.window != nil } })
+        screen.view.window?.layoutIfNeeded()
     }
 
     @Test func aStructuredApprovalShowsItsServedTargetBelowTheQuestion() async throws {
@@ -33,7 +50,7 @@ struct ApprovalCardReferenceTests {
         }
     }
 
-    @Test func longAuthorExplanationsFoldWithoutHidingShortOnes() async throws {
+    @Test func longAuthorExplanationsFoldOnlyAfterTheAnswer() async throws {
         let short = try await BasalFlowCardSamples.Card.agentNew.record()
         let shortText = try #require(short.explanation?.text)
         try await reviewCard(short) { window in
@@ -51,14 +68,26 @@ struct ApprovalCardReferenceTests {
         try #require(!record.hasStructuredSections)
         try await reviewCard(record) { window in
             try saveReview("rule-4-long-explanation", in: window)
-            let buttons = descendants(of: window, type: AskPageButton.self)
-            let expand = try #require(buttons.first { $0.accessibilityLabel == "Show all" })
-            let approve = try #require(buttons.first { $0.accessibilityLabel == "Approve" })
-            #expect(expand.convert(expand.bounds, to: window).maxY < approve.convert(approve.bounds, to: window).minY)
+            let elements = WindowAccessibilityTree.elements(in: window)
+            let explanation = try #require(elements.first { $0.accessibilityLabel == BasalFlowCardSamples.explanation })
+            let approve = try #require(elements.first { $0.accessibilityLabel?.hasPrefix("Approve") == true })
+            #expect(explanation.accessibilityFrame.maxY < approve.accessibilityFrame.minY)
+            #expect(!elements.contains { $0.accessibilityLabel == "Show all" })
+        }
+
+        legacy["state"] = "answered"
+        legacy["answeredChoiceId"] = try #require(record.soleOrdinaryOption(effect: .decline)).id
+        wire["result"] = legacy
+        let settled = try await sample.record(envelope: JSONSerialization.data(withJSONObject: wire))
+        try await reviewCard(settled) { window in
+            let expand = try #require(descendants(of: window, type: AskPageButton.self).first { $0.accessibilityLabel == "Show all" })
+            @MainActor func isCut() -> Bool { UIKitComparison.truncations(in: window).contains { $0.text == BasalFlowCardSamples.explanation } }
+            #expect(isCut())
             UIView.performWithoutAnimation { #expect(expand.accessibilityActivate()) }
             window.layoutIfNeeded()
             #expect(expand.accessibilityLabel == "Show less")
             #expect(UIKitComparison.visibleTexts(in: window).contains(BasalFlowCardSamples.explanation))
+            #expect(!isCut())
         }
     }
 
@@ -103,13 +132,21 @@ struct ApprovalCardReferenceTests {
 
     private func reviewCard(_ record: ElicitationRecord, body: (UIWindow) throws -> Void) async throws {
         let now = Date(timeIntervalSince1970: Double(record.createdAtMs ?? 0) / 1_000 + 1)
-        let store = ElicitationStore(clients: [FlowCardStructureReplayClient(Data())], now: { now })
+        let wire = try #require(record.served?.json)
+        let client = ScriptedConsentClient()
+        await client.setGet(wire)
+        let store = ElicitationStore(clients: [client], now: { now })
         store.apply(page: ElicitationListPage(records: [record], unreadable: []))
-        let card = ElicitationScreen(elicitationID: record.id, store: store, clock: { now }, sceneState: .foregroundInactive)
-        try await reviewWindow(card, body: body)
+        // The list has no card that was answered already.
+        _ = await store.loadRecord(id: record.id)
+        let card = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"], clock: { now }, sceneState: .foregroundInactive)
+        try await reviewWindow(card) { window in
+            try await waitForPage(on: card)
+            try body(window)
+        }
     }
 
-    private func reviewWindow(_ controller: UIViewController, body: (UIWindow) throws -> Void) async throws {
+    private func reviewWindow(_ controller: UIViewController, body: (UIWindow) async throws -> Void) async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let previous = scene.keyWindow
         let window = UIWindow(windowScene: scene)
@@ -118,7 +155,7 @@ struct ApprovalCardReferenceTests {
         window.traitOverrides.preferredContentSizeCategory = .large
         defer { window.isHidden = true; previous?.makeKey() }
         try await AppearanceProbe().show(controller, in: window)
-        try body(window)
+        try await body(window)
     }
 
     private func saveReview(_ name: String, in window: UIWindow) throws {
@@ -132,11 +169,12 @@ struct ApprovalCardReferenceTests {
         let geometry = "\(Int(size.width))x\(Int(size.height))"
         try #require(["402x874", "820x1180", "1180x820"].contains(geometry), "Unexpected reference geometry: \(geometry)")
         for style in [UIUserInterfaceStyle.light, .dark] {
-            for state in State.allCases {
+            // The shared page has been recorded on the iPhone only.
+            for state in State.allCases where geometry == "402x874" || !state.isOnTheSharedPage {
                 let name = "approval-\(state.rawValue)-\(geometry)-\(style == .light ? "light" : "dark")"
                 try await capture(state, named: name, in: scene, style: style)
             }
-            for state in [State.offline, .sealed, .settings, .secretBatch, .flowSecrets] {
+            for state in [State.offline, .sealed, .settings, .secretBatch, .flowSecrets] where geometry == "402x874" || !state.isOnTheSharedPage {
                 let name = "approval-\(state.rawValue)-\(geometry)-\(style == .light ? "light" : "dark")-axl"
                 try await capture(state, named: name, in: scene, style: style, category: .accessibilityExtraLarge)
             }
@@ -156,6 +194,7 @@ struct ApprovalCardReferenceTests {
                 // The first read replaces the loading view with the reported problem.
                 try #require(await WatchTestSupport.eventually { screen.screenReconfigurations > 1 })
             }
+            try await waitForPage(on: screen)
             let capture = try UIKitComparison.capture(window)
             try #require(capture.accessibility.contains { $0.label == "Close" }, "\(name) was not laid out with application accessibility enabled")
             let folder = Self.before.deletingLastPathComponent()
@@ -224,7 +263,7 @@ struct ApprovalCardReferenceTests {
     }
 
     @Test func unchangedReadAndClockDoNotReconfigureThePage() async throws {
-        let (record, store, clock) = try await fixture(.generic)
+        let (record, store, clock) = try await fixture(.secret)
         let page = ElicitationScreen(elicitationID: record.id, store: store, clock: { clock })
         let (window, previous) = try approvalWindow()
         defer { window.isHidden = true; previous?.makeKey() }
@@ -251,87 +290,14 @@ struct ApprovalCardReferenceTests {
         #expect(card.viewsReconfigured == count)
     }
 
-    @Test func typingKeepsTheSecureFieldInPlaceAndFocused() async throws {
-        let (record, store, clock) = try await fixture(.sealed)
-        var displayTime = clock
-        let entry = SealedTextEntry()
-        let page = ElicitationScreen(elicitationID: record.id, store: store, clock: { displayTime }, sealedText: entry)
-        let (window, previous) = try approvalWindow()
-        defer { window.isHidden = true; previous?.makeKey() }
-        try await AppearanceProbe().show(page, in: window)
-        let field = try #require(descendants(of: page.view, type: UITextField.self).first)
-        let parent = try #require(field.superview)
-        let card = try #require(descendants(of: page.view, type: ApprovalCardBody.self).first)
-        #expect(field.becomeFirstResponder())
-        for (index, key) in "One example sentence.".enumerated() {
-            field.insertText(String(key))
-            if index == 5 { displayTime = clock.addingTimeInterval(120); card.secondDidChange() }
-            await Task.yield()
-            #expect(field.isFirstResponder && field.superview === parent && field.window === window)
-        }
-        #expect(UIKitComparison.accessibility(in: window).contains { $0.label == "Expires in 8 min" })
-        let grant = try #require(record.option(id: "allow_once"))
-        await store.tap(grant, on: record, sealedText: entry)
-        try #require(store.isArmed(choiceID: grant.id, cardKey: record.id))
-        var wire = try SealedTextSamples.card()
-        wire["createdAtMs"] = record.createdAtMs
-        wire["expiresAtMs"] = record.expiresAtMs
-        for wait in [30, 45, nil] as [Int64?] {
-            let now = Int64(displayTime.timeIntervalSince1970 * 1_000)
-            let deadline = wait.map { now + $0 * 1_000 }
-            wire["blockUntilMs"] = deadline
-            let next = try ElicitationRecord(wire: wire)
-            let previous = try #require(store.pending.first)
-            #expect(next != previous)
-            #expect(next.hasSameTerms(as: previous) && previous.hasSameTerms(as: next))
-            store.apply(page: .init(records: [next], unreadable: []))
-            let expected = ElicitationCardPresentation.blockLine(blockUntilMs: deadline, nowMs: now)
-            try #require(await WatchTestSupport.eventually {
-                let labels = UIKitComparison.accessibility(in: window).compactMap(\.label)
-                return labels.first { $0.hasPrefix("Answer within") } == expected
-            })
-            #expect(store.pending == [next] && store.record(id: next.id) == next)
-            #expect(store.canAnswer(record) && store.isArmed(choiceID: grant.id, cardKey: record.id))
-            #expect(field.isFirstResponder && field.superview === parent && field.window === window)
-            #expect(field.text == "One example sentence." && entry.text == field.text)
-        }
-    }
-
-    @Test func typingDoesNotObservePlaintextOrRebuildRows() async throws {
-        let (record, store, clock) = try await fixture(.sealed)
-        let entry = SealedTextEntry()
-        let page = ElicitationScreen(elicitationID: record.id, store: store, clock: { clock }, sealedText: entry)
-        let (window, previous) = try approvalWindow()
-        defer { window.isHidden = true; previous?.makeKey() }
-        try await AppearanceProbe().show(page, in: window)
-        let body = try #require(descendants(of: page.view, type: ApprovalCardBody.self).first)
-        let field = try #require(descendants(of: page.view, type: SealedTextSecureField.self).first)
-        let button = try #require(descendants(of: page.view, type: UIControl.self).first { $0.accessibilityLabel == "Allow once" })
-        #expect(!button.isEnabled)
-        let builds = body.viewsReconfigured
-        withObservationTracking { _ = entry.text } onChange: { Issue.record("Typing invalidated an observer of plaintext") }
-        field.text = "example"
-        field.sendActions(for: .editingChanged)
-        await Task.yield()
-        #expect(entry.text == "example")
-        #expect(button.isEnabled)
-        #expect(body.viewsReconfigured == builds)
-        let input = try #require(record.sealedTextInput)
-        field.text = String(repeating: "x", count: input.maxBytes + 1)
-        field.sendActions(for: .editingChanged)
-        await Task.yield()
-        #expect(!button.isEnabled)
-        #expect(body.viewsReconfigured == builds)
-        #expect(descendants(of: page.view, type: UILabel.self).contains { $0.text == "Too long for this request." })
-    }
-
     @Test func disappearanceWipesTypedInputWhileStillAttached() async throws {
         let (record, store, clock) = try await fixture(.sealed)
         let entry = SealedTextEntry()
-        let page = ElicitationScreen(elicitationID: record.id, store: store, clock: { clock }, sealedText: entry)
+        let page = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"], clock: { clock }, sealedText: entry)
         let (window, previous) = try approvalWindow()
         defer { window.isHidden = true; previous?.makeKey() }
         try await AppearanceProbe().show(page, in: window)
+        try #require(await WatchTestSupport.eventually { descendants(of: page.view, type: SealedTextSecureField.self).first != nil })
         let field = try #require(descendants(of: page.view, type: SealedTextSecureField.self).first)
         field.text = "example"
         field.sendActions(for: .editingChanged)
@@ -340,29 +306,6 @@ struct ApprovalCardReferenceTests {
         page.endAppearanceTransition()
         try #require(page.view.window === window)
         #expect(entry.text.isEmpty && field.text == "")
-    }
-
-    @Test func disappearanceCancelsSandboxAnswerWhileStillAttached() async throws {
-        let client = SandboxEscapeClient(wire: try SandboxEscapeSamples.reply("phone-get"), answer: Data("{}".utf8))
-        let store = ElicitationStore(clients: [client], now: { SandboxEscapeSamples.now })
-        let record = try #require(await store.loadRecord(id: "el_1"))
-        let page = ElicitationScreen(elicitationID: record.id, store: store, clock: { SandboxEscapeSamples.now })
-        let (window, previous) = try approvalWindow()
-        defer { window.isHidden = true; previous?.makeKey() }
-        try await AppearanceProbe().show(page, in: window)
-        let gate = SecretTestGate()
-        await client.holdDispatch(on: gate)
-        defer { Task { await gate.release() } }
-        let decline = try #require(descendants(of: page.view, type: UIControl.self).first { $0.accessibilityLabel == "Don't run" })
-        decline.sendActions(for: .touchUpInside)
-        await gate.waitUntilEntered()
-        #expect(store.submittingID == record.id)
-        page.beginAppearanceTransition(false, animated: false)
-        page.endAppearanceTransition()
-        try #require(page.view.window === window)
-        await gate.release()
-        try #require(await WatchTestSupport.eventually { store.submittingID == nil })
-        #expect(await client.bodies("consent.answer").isEmpty)
     }
 
     private func approvalWindow() throws -> (UIWindow, UIWindow?) {
@@ -394,7 +337,9 @@ struct ApprovalCardReferenceTests {
             let (window, previous) = try approvalWindow()
             defer { window.isHidden = true; previous?.makeKey() }
             try await AppearanceProbe().show(page, in: window)
-            let body = try #require(descendants(of: page.view, type: ApprovalCardBody.self).first)
+            try await waitForPage(on: page)
+            let body: UIScrollView = try #require(descendants(of: page.view, type: ApprovalCardBody.self).first
+                ?? descendants(of: page.view, type: ApprovalPageView.self).first)
             #expect(abs(body.convert(body.bounds, to: window).maxY - window.bounds.maxY) <= 1)
             #expect(body.contentInset.bottom == page.view.safeAreaInsets.bottom)
             let offset = max(0, body.contentSize.height + body.contentInset.bottom - body.bounds.height)
@@ -410,47 +355,6 @@ struct ApprovalCardReferenceTests {
             #expect(header.layer.borderWidth == 0.75)
             #expect(header.layer.shadowOpacity > 0)
         }
-    }
-
-    @Test func submittingOverlayStaysCentredInTheCardViewport() async throws {
-        let canned = ElicitationFixtureClient()
-        let bytes = try await canned.call(method: FedOperation.consentGet.rawValue,
-                                         params: [ElicitationWireKeys.paramElicitationID: ElicitationFixtureClient.githubLoginID])
-        let client = ScriptedConsentClient()
-        await client.setGet(bytes)
-        await client.holdNextAnswer()
-        let store = ElicitationStore(client: client)
-        let record = try #require(await store.loadRecord(id: ElicitationFixtureClient.githubLoginID))
-        let decline = try #require(record.options.first { $0.effect.isDecline })
-        let page = ElicitationScreen(elicitationID: record.id, store: store)
-        let (window, previous) = try approvalWindow()
-        defer { window.isHidden = true; previous?.makeKey() }
-        try await AppearanceProbe().show(page, in: window)
-
-        let answer = Task { await store.tap(decline, on: record) }
-        defer { answer.cancel(); Task { await client.releaseAnswer() } }
-        func visibleSpinner() -> UIActivityIndicatorView? {
-            descendants(of: page.view, type: UIActivityIndicatorView.self).first { $0.isAnimating && !$0.isHidden }
-        }
-        try #require(await WatchTestSupport.eventually { await client.answerCount() == 1 })
-        try #require(await WatchTestSupport.eventually { visibleSpinner() != nil })
-        window.layoutIfNeeded()
-        let spinner = try #require(visibleSpinner())
-        let body = try #require(descendants(of: page.view, type: ApprovalCardBody.self).first)
-        let position = spinner.convert(CGPoint(x: spinner.bounds.midX, y: spinner.bounds.midY), to: window)
-        // The SwiftUI overlay used the scroll viewport, below the title bar
-        // and above the bottom safe area, without padding or offset.
-        let visibleBottom = window.bounds.maxY - page.view.safeAreaInsets.bottom
-        let visibleTop = body.convert(body.bounds, to: window).minY
-        #expect(abs(position.x - window.bounds.midX) <= 1)
-        #expect(abs(position.y - (visibleTop + visibleBottom) / 2) <= 1)
-        if FileManager.default.fileExists(atPath: Self.before.path) {
-            let review = UIKitComparison.ReviewArtifacts(folder: Self.before.deletingLastPathComponent().appendingPathComponent("overlays"))
-            let name = "submitting-\(Int(window.bounds.width))x\(Int(window.bounds.height))"
-            try review.writeReferencePNG(try UIKitComparison.capture(window).png, named: name)
-        }
-        await client.releaseAnswer()
-        await answer.value
     }
 
     private func fixture(_ state: State) async throws -> (ElicitationRecord, ElicitationStore, Date) {
@@ -552,9 +456,6 @@ struct ApprovalCardReferenceTests {
         if ![.loading, .gone, .offline].contains(state) {
             _ = await store.loadRecord(id: record.id)
         }
-        if state == .genericArmed, let option = record.options.first(where: { $0.effect.isGrant }) {
-            await store.tap(option, on: record)
-        }
         return (record, store, clock)
     }
 
@@ -599,14 +500,14 @@ struct ApprovalAnswerTextSizeTests {
     private static let declineDetail = "Nothing is copied."
     private static let dangerLabel = "Allow every saved login"
     private static let dangerDetail = "PLEX could copy any login saved in this browser."
-    private static let noAnswerLine = "If you don't answer: Don't allow"
+    private static let noAnswerLine = "If you don’t answer: “Don't allow”"
 
     /// The point sizes the answers use at the default text size.
     private static let choiceSize: CGFloat = 16
     private static let noteSize: CGFloat = 12
 
     @Test func answersKeepTheirSizesAtTheDefaultTextSize() async throws {
-        try await withCard(category: .large) { card, window in
+        try await withCard(category: .large) { card, window, _ in
             try openDangerZone(in: card, window: window)
             let grant = try label(Self.grantLabel, in: card)
             #expect(grant.font.pointSize == Self.choiceSize)
@@ -620,7 +521,7 @@ struct ApprovalAnswerTextSizeTests {
     }
 
     @Test func answersGrowAtAnAccessibilityTextSize() async throws {
-        try await withCard(category: .accessibilityExtraLarge) { card, window in
+        try await withCard(category: .accessibilityExtraLarge) { card, window, _ in
             try openDangerZone(in: card, window: window)
             let grant = try label(Self.grantLabel, in: card)
             #expect(grant.font.pointSize > Self.choiceSize)
@@ -634,11 +535,11 @@ struct ApprovalAnswerTextSizeTests {
     }
 
     @Test func answersWrapUnclippedAtTheLargestTextSize() async throws {
-        try await withCard(category: .accessibilityExtraExtraExtraLarge) { card, window in
+        try await withCard(category: .accessibilityExtraExtraExtraLarge) { card, window, _ in
             try openDangerZone(in: card, window: window)
-            // The card's height is measured before layout, and layout keeps it.
-            let measured = card.sizeThatFits(CGSize(width: card.bounds.width, height: .greatestFiniteMagnitude)).height
-            #expect(card.contentSize.height == measured)
+            let column = try #require(card.subviews.compactMap { $0 as? AskPageColumn }.first)
+            let measured = column.sizeThatFits(CGSize(width: column.bounds.width, height: .greatestFiniteMagnitude)).height
+            #expect(abs(column.bounds.height - measured) <= 1)
 
             let grant = try label(Self.grantLabel, in: card)
             #expect(grant.font.pointSize > Self.choiceSize)
@@ -662,12 +563,15 @@ struct ApprovalAnswerTextSizeTests {
 
     @Test func theArmedHintGrowsAtAnAccessibilityTextSize() async throws {
         for category in [UIContentSizeCategory.large, .accessibilityExtraLarge] {
-            try await withCard(category: category) { card, window in
+            try await withCard(category: category) { card, window, phone in
+                try openDangerZone(in: card, window: window)
                 let grant = try #require(descendants(of: card, type: AskPageButton.self).first {
-                    $0.accessibilityLabel?.hasPrefix(Self.grantLabel) == true
+                    $0.accessibilityLabel?.hasPrefix(Self.dangerLabel) == true
                 })
                 grant.sendActions(for: .touchUpInside)
-                let hint = ElicitationCardPresentation.armedHint(try #require(card.record.options.first { $0.effect.isGrant }))
+                let page = try #require(phone.page), words = try #require(phone.words)
+                let armed = try #require(page.options.firstIndex { $0.isArmed })
+                let hint = ApprovalText(now: phone.now).plain(try #require(words.options[armed].hint))
                 try #require(await WatchTestSupport.eventually {
                     window.layoutIfNeeded()
                     return descendants(of: card, type: UILabel.self).contains { $0.text == hint }
@@ -691,14 +595,10 @@ struct ApprovalAnswerTextSizeTests {
     }
 
     private func withCard(category: UIContentSizeCategory,
-                          body: (ElicitationCardView, UIWindow) async throws -> Void) async throws {
-        let client = ScriptedConsentClient()
-        await client.setList(ConsentFixture.list([Self.record()]))
-        let now = Self.now
-        let store = ElicitationStore(clients: [client], now: { now })
-        await store.refresh()
-        let record = try #require(store.pending.first)
-        let card = ElicitationCardView(store: store, record: record, clock: { now })
+                           body: (ApprovalPageView, UIWindow, ApprovalPageTests.Phone) async throws -> Void) async throws {
+        let phone = try ApprovalPageTests.Phone(try ConsentFixture.data(Self.record()))
+        phone.advance(1_000)
+        let card = try #require(phone.view)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let previous = scene.keyWindow
         let window = UIWindow(windowScene: scene)
@@ -708,7 +608,7 @@ struct ApprovalAnswerTextSizeTests {
         defer { window.isHidden = true; previous?.makeKey() }
         try await AppearanceProbe().show(ApprovalCardTestHost(card), in: window)
         try #require(card.traitCollection.preferredContentSizeCategory == category)
-        try await body(card, window)
+        try await body(card, window, phone)
     }
 
     private static func record() -> [String: Any] {
@@ -724,9 +624,9 @@ struct ApprovalAnswerTextSizeTests {
 
     /// The danger zone's choices are drawn by the same answer control, folded
     /// away until the reader opens it.
-    private func openDangerZone(in card: ElicitationCardView, window: UIWindow) throws {
+    private func openDangerZone(in card: ApprovalPageView, window: UIWindow) throws {
         let toggle = try #require(descendants(of: card, type: AskPageButton.self).first {
-            $0.accessibilityLabel == ElicitationCardPresentation.dangerZoneTitle
+            $0.accessibilityLabel == "Danger zone"
         })
         UIView.performWithoutAnimation { #expect(toggle.accessibilityActivate()) }
         window.layoutIfNeeded()

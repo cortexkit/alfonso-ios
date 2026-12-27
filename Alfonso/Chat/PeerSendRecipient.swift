@@ -1,8 +1,13 @@
+import Foundation
+
 /// The Alfonso a `peer_send` call wrote to, so a tap on the call can open the
 /// conversation between the two instead of the call's page.
 struct PeerSendRecipient {
     let agentID: String
-    let name: String
+    /// Nil if neither the call nor the fleet names the recipient.
+    let knownName: String?
+    /// For a place where the name stands alone.
+    var name: String { knownName ?? String(localized: .Chat.anotherFonsoFirst) }
 
     /// The send record names the recipient even when the message being answered
     /// has left the loaded history. Use the same call key for the picture and the tap.
@@ -15,7 +20,7 @@ struct PeerSendRecipient {
               let state = record["state"] as? String, state == "sent" || state == "held",
               let id = record["toAgent"] as? String, !id.isEmpty,
               !id.contains(where: \.isWhitespace) else { return nil }
-        return Self(agentID: id, name: name(id) ?? "Another Fonso")
+        return Self(agentID: id, knownName: name(id))
     }
 
     /// The recipient the call's arguments name: an agent id, a fleet name
@@ -30,15 +35,15 @@ struct PeerSendRecipient {
               let arguments = ToolCallJSON.decode(call.argumentsJSON) as? [String: Any] else { return nil }
         func string(_ key: String) -> String? { (arguments[key] as? String).flatMap { $0.isEmpty ? nil : $0 } }
         if let id = string("agent_id") {
-            return Self(agentID: id, name: directory.entry(agentID: id)?.name ?? string("agent") ?? "Another Fonso")
+            return Self(agentID: id, knownName: directory.entry(agentID: id)?.name ?? string("agent"))
         }
         if let id = directory.agentID(named: string("agent")) ?? directory.entry(session: string("session_id"))?.agentID,
            let entry = directory.entry(agentID: id) {
-            return Self(agentID: id, name: entry.name)
+            return Self(agentID: id, knownName: entry.name)
         }
         if let pmid = string("reply_to_pmid"), let sender = replySender(pmid), !sender.id.isEmpty {
             return Self(agentID: sender.id,
-                        name: directory.entry(agentID: sender.id)?.name ?? sender.displayName ?? "Another Fonso")
+                        knownName: directory.entry(agentID: sender.id)?.name ?? sender.displayName)
         }
         return nil
     }
@@ -46,7 +51,7 @@ struct PeerSendRecipient {
     @MainActor
     static func fromPage(_ target: AppPageTarget?, directory: AgentCreatureDirectory) -> Self? {
         guard case .peer(let agentID)? = target else { return nil }
-        return Self(agentID: agentID, name: directory.entry(agentID: agentID)?.name ?? "Another Fonso")
+        return Self(agentID: agentID, knownName: directory.entry(agentID: agentID)?.name)
     }
 
     /// Who sent the peer message with this id, from the wake records of the

@@ -414,7 +414,7 @@ enum AgentHistoryPresentation {
     /// to the cache, so the three don't overlap. Reasoning is part of output,
     /// not added to it, so it reads as a share of output.
     static func tokenRows(_ usage: WorkSessionDetails.Usage) -> [(String, String)] {
-        func amount(_ value: Int?) -> String { value.map { $0.formatted(.number) } ?? String(localized: .Home.tokensNotReported) }
+        func amount(_ value: Int?) -> String { value.map { SentenceValues().count($0) } ?? String(localized: .Home.tokensNotReported) }
         var rows: [(String, String)] = [
             (String(localized: .Home.tokensNewInput), amount(usage.inputTokens)),
             (String(localized: .Home.contextReadFromCache), amount(usage.cachedInputTokens)),
@@ -424,7 +424,7 @@ enum AgentHistoryPresentation {
             (String(localized: .Home.contextSteps), amount(usage.steps)),
         ]
         if let unreported = usage.unreportedSteps, unreported > 0 {
-            rows.append((String(localized: .Home.tokensUncountedSteps), unreported.formatted(.number)))
+            rows.append((String(localized: .Home.tokensUncountedSteps), SentenceValues().count(unreported)))
         }
         return rows
     }
@@ -531,9 +531,7 @@ enum AgentHistoryPresentation {
     /// A moment as the work card shows it: the day's heading and the time.
     static func moment(_ epochMs: Int64, now: Date, calendar: Calendar = .current) -> String {
         let date = Date(timeIntervalSince1970: Double(epochMs) / 1_000)
-        let time = date.formatted(Date.FormatStyle(date: .omitted, time: .shortened,
-                                                   locale: calendar.locale ?? .current,
-                                                   calendar: calendar, timeZone: calendar.timeZone))
+        let time = SentenceValues(locale: calendar.locale ?? .current, calendar: calendar).time(date)
         return "\(dayHeading(epochMs, now: now, calendar: calendar)) \(time)"
     }
 

@@ -5,7 +5,7 @@ func appBuildPresentation(infoDictionary: [String: Any]) -> String {
           !version.isEmpty,
           let build = infoDictionary["CFBundleVersion"] as? String,
           !build.isEmpty
-    else { return "Alfonso (build unknown)" }
+    else { return String(localized: .Diagnostics.buildUnknown) }
     return "Alfonso \(version) (\(build))"
 }
 
@@ -52,7 +52,7 @@ final class ConnectionSettingsView: MenuScrollPage {
         appleAccountCheck?.onChange = { [weak self] in self?.refresh() }
         appleSignInComparison?.onChange = { [weak self] in self?.refresh() }
         self.close = close
-        navigationItem.title = "Diagnostics"
+        navigationItem.title = String(localized: .Diagnostics.setDiagnostics)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -69,7 +69,7 @@ final class ConnectionSettingsView: MenuScrollPage {
     override func viewDidLoad() {
         super.viewDidLoad()
         scroll.rowGap = 0
-        setBar("Diagnostics")
+        setBar(String(localized: .Diagnostics.setDiagnostics))
         paperBar = view.subviews.compactMap { $0 as? PaperPageTopBar }.first
         if !isPushed { configureSheetBar() }
     }
@@ -143,11 +143,11 @@ final class ConnectionSettingsView: MenuScrollPage {
               presentedViewController == nil, appleSignInComparison?.beginConfirmation() == true else { return }
         let alert = UIAlertController(title: AppleSignInComparison.confirmationTitle,
                                       message: AppleSignInComparison.confirmationMessage, preferredStyle: .alert)
-        let cancel = UIAlertAction(title: "Cancel", style: .cancel) { [weak self, weak alert] _ in
+        let cancel = UIAlertAction(title: String(localized: .Diagnostics.cancel), style: .cancel) { [weak self, weak alert] _ in
             if let alert { self?.respondToAppleSignInAlert(alert, run: false) }
         }
         alert.addAction(cancel)
-        alert.addAction(UIAlertAction(title: "Run check", style: .default) { [weak self, weak alert] _ in
+        alert.addAction(UIAlertAction(title: String(localized: .Diagnostics.appleCheckRun), style: .default) { [weak self, weak alert] _ in
             if let alert { self?.respondToAppleSignInAlert(alert, run: true) }
         })
         alert.preferredAction = cancel
@@ -177,9 +177,9 @@ final class ConnectionSettingsView: MenuScrollPage {
 
     private func configureSheetBar() {
         guard let paperBar else { return }
-        paperBar.subviews.first { $0.accessibilityLabel == "Back" }?.isHidden = true
+        paperBar.backIsHidden = true
         paperBar.subviews.compactMap { $0 as? UILabel }.first?.accessibilityTraits = .header
-        let done = PaperButton("Done") { [weak self] in self?.close?() }
+        let done = PaperButton(String(localized: .Diagnostics.diagnosticsDone)) { [weak self] in self?.close?() }
         // Keep the capsule on one line in the fixed-height navigation bar, like its title.
         done.traitOverrides.preferredContentSizeCategory = Self.doneCategory
         doneButton = done

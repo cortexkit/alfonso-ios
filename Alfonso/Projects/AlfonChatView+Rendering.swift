@@ -178,13 +178,15 @@ extension AlfonChatViewController {
         if let status = chatStartStatus, !hasKeptMessages, !readsHaveMoved, chatNotReadable || state != .opening {
             emptyStateView.showChatStartStatus(status)
         } else if chatNotReadable {
-            emptyStateView.showMessageOnly(ChatLoadProblem.chatNotReadable.sentence(computerName: nil))
+            emptyStateView.showMessageOnly(ChatLoadProblem.chatNotReadable.sentence(computerName: nil),
+                                           reason: routeLifetime?.readPresentation.refusal?.trouble(on: computerName))
         } else {
             // At a level without work the computer sends none. That there is some
             // shows only in the chat having had a run.
             let holdsWork = hasKeptMessages
                 || (levelWiring.values?.showsNoWork == true && list.drawing.state?.lastRun != nil)
-            emptyStateView.configure(state: state, agentLabel: agentLabel, hidesHeldTurns: holdsWork && state == .empty)
+            emptyStateView.configure(state: state, agentLabel: agentLabel, hidesHeldTurns: holdsWork && state == .empty,
+                                     reason: readReason)
         }
     }
 
@@ -197,7 +199,7 @@ extension AlfonChatViewController {
             showUnreadableBanner(Self.unavailableChatBody)
         } else if let problem = readProblem {
             let showsKeptCopy = !list.hasAnswered && !readsHaveMoved && !list.drawing.entries.isEmpty
-            showUnreadableBanner(showsKeptCopy ? Self.keptCopyNotice : problem)
+            showUnreadableBanner(showsKeptCopy ? Self.keptCopyNotice : lineAboveMessages ?? problem)
         } else {
             hideUnreadableBanner()
         }

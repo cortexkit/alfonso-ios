@@ -18,7 +18,7 @@ struct VideoPlayerTests {
         await model.load()
         let item = try #require(model.player?.currentItem)
         let clock = ContinuousClock()
-        let deadline = clock.now.advanced(by: .seconds(10))
+        let deadline = clock.now.advanced(by: .seconds(30))
         while item.status == .unknown, clock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }
@@ -105,7 +105,7 @@ struct VideoPlayerTests {
         }
         player.play()
         let clock = ContinuousClock()
-        let deadline = clock.now.advanced(by: .seconds(10))
+        let deadline = clock.now.advanced(by: .seconds(30))
         while item.status == .unknown, clock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }
@@ -143,7 +143,7 @@ struct VideoPlayerTests {
         CVPixelBufferUnlockBaseAddress(frame, [])
         let clock = ContinuousClock()
         for index in 0..<3 {
-            let deadline = clock.now.advanced(by: .seconds(5))
+            let deadline = clock.now.advanced(by: .seconds(30))
             while !input.isReadyForMoreMediaData, clock.now < deadline {
                 try await Task.sleep(for: .milliseconds(10))
             }

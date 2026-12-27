@@ -25,7 +25,8 @@ final class TranscriptNoticeRowView: UIView {
         backgroundColor = AgentPagePalette.UIColors.transcriptCard
         layer.cornerRadius = 10
         var configuration = UIButton.Configuration.plain()
-        configuration.title = mark.map { "Notice from \(ModuleNames.name(for: $0.sender))" } ?? "Notice"
+        configuration.title = mark.map { String(localized: .Chat.noticeFrom(name: ModuleNames.name(for: $0.sender))) }
+            ?? String(localized: .Chat.noticeTitle)
         configuration.image = UIImage(systemName: expanded ? "chevron.down" : "chevron.right")
         configuration.imagePadding = 6
         configuration.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: Self.inset, bottom: 0, trailing: Self.inset)
@@ -40,8 +41,8 @@ final class TranscriptNoticeRowView: UIView {
         button.titleLabel?.lineBreakMode = .byTruncatingTail
         button.titleLabel?.numberOfLines = 1
         button.accessibilityLabel = configuration.title
-        button.accessibilityValue = expanded ? "Expanded" : "Collapsed"
-        button.accessibilityHint = expanded ? "Hides the notice text." : "Shows the notice text."
+        button.accessibilityValue = expanded ? String(localized: .Chat.noticeExpanded) : String(localized: .Chat.noticeCollapsed)
+        button.accessibilityHint = expanded ? String(localized: .Chat.noticeHides) : String(localized: .Chat.noticeShows)
         button.accessibilityIdentifier = "transcript-notice-toggle"
         button.addAction(UIAction { [weak self] _ in self?.onToggle?() }, for: .touchUpInside)
         addSubview(button)

@@ -291,11 +291,9 @@ extension SendProblemTests {
         let problem = SendProblem.forError(error, phoneIsOnline: true, at: refusedAt, route: .occipital)
         let nextDay = try #require(calendar.date(byAdding: .day, value: 1, to: refusedAt))
         let retryAt = try #require(calendar.date(bySettingHour: 0, minute: 0, second: 15, of: nextDay))
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .short
+        let time = SentenceValues(now: refusedAt).dayAndTime(retryAt, year: .always)
         #expect(problem.title == "Waiting for an account")
-        #expect(problem.explanation == "The Fonso's account is at its usage limit. This message goes out at \(formatter.string(from: retryAt)) if this chat is open then, or when you open it later.")
+        #expect(problem.explanation == "The Fonso's account is at its usage limit. This message goes out at \(time) if this chat is open then, or when you open it later.")
         #expect(problem.since == refusedAt)
         #expect(SendProblem.forError(error, phoneIsOnline: true, at: refusedAt, route: nil).kind == .refused)
     }

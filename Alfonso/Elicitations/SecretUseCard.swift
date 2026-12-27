@@ -60,16 +60,23 @@ struct SecretUseAgent: Equatable {
     /// The line naming the agent.
     var title: String {
         switch identity {
-        case let .known(name): isWorker ? "A worker of \(name)" : name
-        case let .unknown(id): isWorker ? "A worker of a Fonso this phone doesn't know" : id
-        case .unnamed: "No Fonso was named"
-        case .workerWithoutAgent: "A worker"
+        case let .known(name): isWorker ? String(localized: .Elicitations.workerOf(name: name)) : name
+        case let .unknown(id): isWorker ? String(localized: .Elicitations.workerOf(name: nil)) : id
+        case .unnamed: String(localized: .Elicitations.noFonsoNamed)
+        case .workerWithoutAgent: String(localized: .Elicitations.askerWorker)
         }
+    }
+
+    /// The line above the card, when it's the agent who asks.
+    var asksTitle: String {
+        guard isWorker else { return String(localized: .Elicitations.whoAsks(name: title)) }
+        if case let .known(name) = identity { return String(localized: .Elicitations.workerAsks(name: name)) }
+        return String(localized: .Elicitations.workerAsks(name: nil))
     }
 
     /// A second line for an agent the card can't name from the agent list.
     var note: String? {
-        if case .unknown = identity { return "Not one of your Fonsos." }
+        if case .unknown = identity { return String(localized: .Elicitations.askerNotYours) }
         return nil
     }
 
@@ -159,14 +166,14 @@ enum SecretUseCard {
     /// a local statement, whose card stays as it was.
     static func askedFromLine(_ statement: SecretUseStatement, computer: String?) -> String? {
         guard statement.askingMemberID != nil else { return nil }
-        return "Asked from \(computer ?? "another computer")"
+        return String(localized: .Elicitations.askedFrom(computer: computer))
     }
 
     /// Why the card as a whole can't be allowed, or nil when it can be read:
     /// it must carry between one and sixteen items.
     static func bodyProblem(_ record: ElicitationRecord) -> String? {
         guard let items = record.secretUseItems, (1...maximumItems).contains(items.count) else {
-            return "This request can't be read here, so it can't be allowed."
+            return String(localized: .Elicitations.noUnreadable)
         }
         return nil
     }
@@ -232,9 +239,10 @@ enum SecretUseCard {
         var warning: String?
         if !subjectIDs.isEmpty, !subjectIDs.contains(where: { $0 == statement.agentID }) {
             let claimed = subjectIDs.compactMap { lookup($0)?.name }.first ?? subject.label
-            warning = "The request calls itself \(claimed)."
+            warning = String(localized: .Elicitations.requestNamesItself(name: claimed))
         } else if let signed, labelNamesSomeoneElse(subject.label, signed: signed, ids: subjectIDs) {
-            warning = "The request calls itself \(subject.label.trimmingCharacters(in: .whitespacesAndNewlines))."
+            warning = String(localized: .Elicitations.requestNamesItself(
+                name: subject.label.trimmingCharacters(in: .whitespacesAndNewlines)))
         }
         return agent(
             agentID: statement.agentID, isWorker: statement.scope.kind == "worker",
@@ -281,11 +289,11 @@ enum SecretUseCard {
     ) -> AskAsker {
         let items = items(record, members: members)
         if workerLine(record, items: items) != nil, let id = record.subject.agentID {
-            let entry = lookup(id)
-            return AskAsker(title: "\(entry?.name ?? "\(record.subject.label) ‹\(id)›") asks", creature: entry?.creature, tint: entry?.tint ?? .neutral)
+            let entry = lookup(id), name = entry?.name ?? "\(record.subject.label) ‹\(id)›"
+            return AskAsker(title: String(localized: .Elicitations.whoAsks(name: name)), creature: entry?.creature, tint: entry?.tint ?? .neutral)
         }
         if hasOnlyUnattributedRequests(items) {
-            let title = record.requesterName.map { "\($0) asks" } ?? "Approval needed"
+            let title = record.requesterName.map { String(localized: .Elicitations.whoAsks(name: $0)) } ?? String(localized: .Elicitations.approvalNeeded)
             return AskAsker(title: title, creature: nil, tint: .neutral)
         }
         let statements = items.compactMap(\.statement)
@@ -294,10 +302,10 @@ enum SecretUseCard {
             let head = statements.allSatisfy { $0.scope.kind == "head" }
             if worker || (head && !id.isEmpty && lookup(id) != nil) {
                 let agent = agent(agentID: id, isWorker: worker, lookup: lookup)
-                return AskAsker(title: "\(agent.title) asks", creature: agent.creature, tint: agent.tint)
+                return AskAsker(title: agent.asksTitle, creature: agent.creature, tint: agent.tint)
             }
         }
-        return AskAsker(title: "A Fonso asks", creature: nil, tint: .neutral)
+        return AskAsker(title: String(localized: .Elicitations.whoAFonsoAsks), creature: nil, tint: .neutral)
     }
 
     static func workerLine(_ record: ElicitationRecord, items: [SecretUseCardItem]) -> String? {
@@ -313,17 +321,17 @@ enum SecretUseCard {
 
     /// The card's heading.
     static func heading(itemCount: Int) -> String {
-        itemCount > 1 ? "A Fonso wants to use \(itemCount) secrets" : "A Fonso wants to use a secret"
+        String(localized: .Elicitations.wantsToUseSecrets(count: max(1, itemCount)))
     }
 
     /// The heading for one saved login. The browser asks nothing more before the
     /// Fonso presses the page's sign-in button, so this says what a yes means.
     static func signInHeading(name: String, origins: [String]) -> String {
-        guard origins.count == 1, let origin = origins.first else { return "Sign in with the saved login “\(name)”?" }
+        guard origins.count == 1, let origin = origins.first else { return String(localized: .Elicitations.wantsLoginSeveral(name: name)) }
         // Anything but https on its usual port stays in sight.
         var site = origin.hasPrefix("https://") ? String(origin.dropFirst("https://".count)) : origin
         if site != origin, site.hasSuffix(":443") { site = String(site.dropLast(":443".count)) }
-        return "Sign in to \(site) with the saved login “\(name)”?"
+        return String(localized: .Elicitations.wantsLogin(site: site, name: name))
     }
 
     static func heading(_ record: ElicitationRecord, items: [SecretUseCardItem], computer: String?) -> String {
@@ -332,7 +340,7 @@ enum SecretUseCard {
             return signInHeading(name: statement.secret.name, origins: origins)
         }
         guard items.count == 1, let use = items.first?.statement?.localUse else { return heading(itemCount: items.count) }
-        return use.title(computer: computer ?? "the computer")
+        return use.title(computer: computer)
     }
 
     /// Under the heading: what allowing does and doesn't do.
@@ -340,11 +348,9 @@ enum SecretUseCard {
     /// `signingIn` counts the logins whose yes also covers pressing the
     /// website's sign-in button.
     static func explanation(logins: Int, signingIn: Int, others: Int) -> String {
-        if logins == 0 { return "The Fonso never sees the secret. The computer adds it to the Fonso's requests." }
-        guard others == 0 else { return "The Fonso never sees these secrets." }
-        return signingIn == logins
-            ? "The Fonso never sees the password. The computer types it into the sign-in form and presses the sign-in button."
-            : "The Fonso never sees the password. The computer types it into the sign-in form."
+        if logins == 0 { return String(localized: .Elicitations.secretNeverSeen) }
+        guard others == 0 else { return String(localized: .Elicitations.secretSeveralNeverSeen) }
+        return String(localized: signingIn == logins ? .Elicitations.passwordTypedAndSent : .Elicitations.passwordTyped)
     }
 
     static func explanation(_ items: [SecretUseCardItem]) -> String {
@@ -354,7 +360,7 @@ enum SecretUseCard {
 
     /// The line on a request whose yes also covers the sign-in button, for a
     /// card where the explanation can't say it because it isn't true of all.
-    static let alsoSignsIn = SecretScopeDetail.location("Also presses the sign-in button")
+    static let alsoSignsIn = SecretScopeDetail.location(String(localized: .Elicitations.alsoSignsIn))
 
     static func signingIn(_ items: [SecretUseCardItem]) -> Int { items.filter { $0.statement?.signsIn == true }.count }
 
@@ -398,47 +404,54 @@ enum SecretUseCard {
         if statement.coverage == SecretUseStatement.agentAndWorkers { return coverageLine(workers: true) }
         switch statement.scope.kind {
         case "head": return coverageLine(workers: false)
-        case "worker": return "Covers only this worker."
-        default: return "Covers only what asked."
+        case "worker": return String(localized: .Elicitations.coversWorker)
+        default: return String(localized: .Elicitations.coversWhatAsked)
         }
     }
 
     static func coverageLine(workers: Bool) -> String {
-        workers ? "Covers the Fonso and all its workers." : "Covers only this Fonso, not its workers."
+        String(localized: workers ? .Elicitations.coversWorkers : .Elicitations.coversFonso)
     }
 
     /// The duration's label on the card's chooser.
     static func durationLabel(_ duration: SecretModule.Duration) -> String {
-        duration == .permanent ? "Until you revoke it" : SecretPresentation.durationLabel(duration.rawValue)
+        duration == .permanent ? String(localized: .Elicitations.lastsRevoked) : SecretPresentation.durationLabel(duration.rawValue)
     }
 
     /// The line for one item after the vault answered.
     static func resultLine(_ outcome: SecretItemResult.Outcome, duration: SecretModule.Duration, computer: String? = nil) -> String {
         switch outcome {
         case .granted:
-            "Allowed. \(durationLabel(duration))."
+            switch duration {
+            case .once: String(localized: .Elicitations.allowedOnce)
+            case .hour: String(localized: .Elicitations.allowedHour)
+            case .session: String(localized: .Elicitations.allowedDay)
+            case .permanent: String(localized: .Elicitations.allowedUntilRevoked)
+            // No such card offers these two.
+            case .version, .none: String(localized: .Elicitations.flowAllowed)
+            }
         case let .refused(_, refusal):
-            "Not allowed. " + (refusal?.sentence(computer: computer) ?? "The computer didn't make this grant.")
+            String(localized: .Elicitations.notAllowed(why: refusal?.sentence(computer: computer)))
         case .unknownOutcome:
-            "The computer answered in a way this app doesn't know."
+            String(localized: .Elicitations.answerNotUnderstood)
         }
     }
 
-    static let leftOutLine = "Left out. The computer won't allow this one."
-    static let unreadableLine = "This request can't be read here, so it can't be allowed."
+    static let leftOutLine = String(localized: .Elicitations.thingLeftOut)
+    static let unreadableLine = String(localized: .Elicitations.noUnreadable)
 
     /// The sentence for a refusal Cingulate gave the card's answer, read by
     /// its code alone. Nil for a code this card has no sentence for.
     static func cardRefusalSentence(code: String?) -> String? {
         switch code {
         case "elicitation_secret_use_approval_required":
-            "Only a phone that can approve secrets can answer this request."
+            String(localized: .Elicitations.onlySecretPhone)
         case "elicitation_expired":
-            "This request has expired. The Fonso has to ask again."
+            String(localized: .Elicitations.codeExpired)
         case "invalid_params":
-            "The computer didn't accept the answer. This version of Alfonso may not match the computer's."
+            String(localized: .Elicitations.answerVersionMismatch)
         case "elicitation_invalid_request":
-            "The computer didn't accept the approval's details, so the request wasn't answered."
+            String(localized: .Elicitations.answerDetailsRefused)
         default:
             nil
         }
@@ -446,33 +459,37 @@ enum SecretUseCard {
 
     /// The vault's refusal of a whole envelope.
     static func vaultRefusalLine(_ refusal: SecretRefusal, computer: String? = nil) -> String {
-        "Nothing was allowed. \(refusal.sentence(computer: computer))"
+        String(localized: .Elicitations.nothingAllowed(why: refusal.sentence(computer: computer)))
     }
 
-    static let unconfirmedTitle = "Couldn't confirm the approval."
-    static let unconfirmedDetail = "The computer may already hold it. Nothing is sent again by itself."
+    static let unconfirmedTitle = String(localized: .Elicitations.approvalUnconfirmed)
+    static let unconfirmedDetail = String(localized: .Elicitations.approvalUnconfirmedDetail)
     /// The card answer failed in a way this app has no sentence for. Fixed,
     /// because the failure's own wording can carry text from the network or
     /// the computer.
     static let noneGrantedLine =
-        "The computer didn't allow any of them, so the request wasn't answered. You can decline it."
-    static let cancelledLine = "Nothing was sent. \(VerificationWords.incomplete)"
+        String(localized: .Elicitations.secretsNoneAllowed)
+    static let cancelledLine = String(localized: .Elicitations.lineNothingSent) + " " + VerificationWords.incomplete
     /// An approval whose answer was lost turned out never to have reached
     /// the computer.
     static let notSentAfterAllLine =
-        "The approval never reached the computer, so nothing was allowed. You can allow again."
+        String(localized: .Elicitations.approvalNeverArrived)
 
     /// The one action while an approval is unconfirmed: the computer's
     /// Secrets page, where the person can see its grants and revoke them.
     static func openSecretsLabel(computer: String?) -> String {
-        "Open Secrets on \(computer ?? HiringWords.unnamedComputer)"
+        String(localized: .Elicitations.openSecretsOn(computer: computer))
     }
+
+    /// The sentences of the Secrets area write "Unnamed computer" where they
+    /// get no name. The cards have always handed them these words instead.
+    static let unnamedComputer = String(localized: .Elicitations.theComputer)
 
     // MARK: Permanent access
 
-    static let permanentTitle = "Lasts until you revoke it"
-    static let permanentFooter = "This allows more than the request needs right now. You can revoke it on the Secrets page."
-    static let permanentChoice = "Allow until revoked"
+    static let permanentTitle = String(localized: .Elicitations.farTitle)
+    static let permanentFooter = String(localized: .Elicitations.farFooter)
+    static let permanentChoice = String(localized: .Elicitations.actAllowRevoked)
 
     /// What allowing permanently lets each chosen item's agent do, one line
     /// per item, such as "ALF can use key until you revoke it." or "ALF and
@@ -488,22 +505,26 @@ enum SecretUseCard {
     }
 
     static func permanentLine(_ agent: SecretUseAgent, workers: Bool, secret: String) -> String {
-        let who: String = switch agent.identity {
-        case let .known(name): name
-        case let .unknown(id): "Fonso \(id)"
-        case .unnamed: "An unnamed Fonso"
-        case .workerWithoutAgent: "A worker"
+        let line: LocalizedStringResource = switch agent.identity {
+        case let .known(name):
+            workers ? .Elicitations.canUseFarWithWorkers(name: name, secret: secret) : .Elicitations.canUseFar(name: name, secret: secret)
+        case let .unknown(id):
+            workers ? .Elicitations.canUseFarWithWorkersUnknownFonso(id: id, secret: secret) : .Elicitations.canUseFarUnknownFonso(id: id, secret: secret)
+        case .unnamed:
+            workers ? .Elicitations.canUseFarWithWorkersUnnamed(secret: secret) : .Elicitations.canUseFarUnnamed(secret: secret)
+        case .workerWithoutAgent:
+            workers ? .Elicitations.canUseFarWithWorkersAWorker(secret: secret) : .Elicitations.canUseFarAWorker(secret: secret)
         }
-        return "\(who)\(workers ? " and its workers" : "") can use \(secret) until you revoke it."
+        return String(localized: line)
     }
 
     /// The line when nothing could be sent to the computer.
-    static func notSentLine(_ failure: SecretCallFailure, computer: String) -> String {
+    static func notSentLine(_ failure: SecretCallFailure, computer: String?) -> String {
         switch failure {
         case .transport, .unreadable:
-            "Couldn't reach \(computer), so nothing was sent. Try again."
+            String(localized: .Elicitations.notReachedNothingSent(computer: computer))
         case .refused, .local:
-            failure.sentence(computer: computer)
+            failure.sentence(computer: computer ?? unnamedComputer)
         }
     }
 }

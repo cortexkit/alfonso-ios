@@ -19,14 +19,14 @@ struct AgentTranscriptError: Codable, Equatable, Hashable, Sendable {
     func reportingText() -> String {
         switch self.name {
         case "APIError":
-            if let statusCode { return "The model's provider refused this request (\(statusCode))." }
-            return "The model's provider returned an error."
+            if let statusCode { return String(localized: .Chat.replyRefusedCode(code: String(statusCode))) }
+            return String(localized: .Chat.replyProviderError)
         case "ProviderAuthError":
-            return "The model's provider needs you to sign in again."
+            return String(localized: .Chat.replySignIn)
         case "MessageOutputLengthError":
-            return "The reply reached the model's output limit and stopped."
-        case "MessageAbortedError": return "This reply was stopped."
-        default: return "This reply failed."
+            return String(localized: .Chat.replyOutputLimit)
+        case "MessageAbortedError": return String(localized: .Chat.replyWasStopped)
+        default: return String(localized: .Chat.replyFailed)
         }
     }
 }

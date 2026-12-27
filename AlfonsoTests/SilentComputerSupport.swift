@@ -152,6 +152,7 @@ actor ReadTestComputer: ModuleRoutingClient {
 }
 
 @MainActor func readTestProgress(_ label: String = "controlled tasks did not make progress",
+                                sourceLocation: SourceLocation = #_sourceLocation,
                                 _ condition: @MainActor () async -> Bool) async throws {
     let deadline = ContinuousClock.now.advanced(by: .seconds(60)) // the machines of the full check are slow
     var turn = 0
@@ -165,7 +166,7 @@ actor ReadTestComputer: ModuleRoutingClient {
         }
         turn += 1
     }
-    #expect(await condition(), "\(label)")
+    #expect(await condition(), "\(label)", sourceLocation: sourceLocation)
     throw ReadTestFailure.noProgress
 }
 

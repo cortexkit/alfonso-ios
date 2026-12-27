@@ -26,14 +26,12 @@ struct AccountDeletionPresentation: Equatable {
     let isCancelling: Bool
     let failureSentence: String?
 
-    init?(_ view: FedAccountDeletionView, isCancelling: Bool, failureSentence: String?, timeZone: TimeZone = .current) {
+    init?(_ view: FedAccountDeletionView, isCancelling: Bool, failureSentence: String?, timeZone: TimeZone = .current,
+          locale: Locale = .current) {
         guard let start = UInt64(view.executeAfterMS), let created = UInt64(view.createdAtMS) else { return nil }
-        let date = DateFormatter()
-        date.locale = Locale(identifier: "en_GB")
-        date.timeZone = timeZone
-        date.dateFormat = "EEE d MMM 'at' HH:mm"
+        let values = SentenceValues(locale: locale, timeZone: timeZone)
         func time(_ milliseconds: UInt64) -> String {
-            date.string(from: Date(timeIntervalSince1970: Double(milliseconds) / 1_000))
+            values.dayAndTime(Date(timeIntervalSince1970: Double(milliseconds) / 1_000), weekday: true, year: .never)
         }
         let starting = time(start)
         if view.automaticHold == nil {

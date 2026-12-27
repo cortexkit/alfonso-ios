@@ -257,8 +257,13 @@ struct BasalFlowCardTests {
         result["options"] = options
         envelope["result"] = result
         let record = try await card.record(envelope: JSONSerialization.data(withJSONObject: envelope))
-        let visible = ElicitationCardPresentation.optionGroups(record)
-        #expect(!(visible.regular + visible.danger).contains { $0.effect.isGrant })
+        let phone = try ApprovalPageTests.Phone(record)
+        let offered = try #require(phone.page).options
+        if group == nil {
+            #expect(!offered.contains { $0.allows })
+        } else {
+            #expect(offered.allSatisfy { !$0.allows || $0.isDangerous })
+        }
     }
 
     private func checkModuleCard(_ record: ElicitationRecord, card: Card) {
@@ -267,9 +272,8 @@ struct BasalFlowCardTests {
         #expect(record.isPending && !record.inputsUnreadable)
         #expect(record.subject == .init(agentID: nil, headAgentID: nil, label: "reserved:basal"))
         #expect(record.requesterName == "Automations")
-        let groups = ElicitationCardPresentation.optionGroups(record)
-        #expect(groups.regular.map(\.effect) == [.grant, .decline])
-        #expect(groups.danger.isEmpty)
+        #expect(record.options.map(\.effect) == [.grant, .decline])
+        #expect(record.options.allSatisfy { $0.group == nil })
         switch card {
         case .agentNew, .agentUpdate, .flowSecrets, .maxExplanation, .switchRefile:
             #expect(record.facts.contains(.init(label: "Author", value: "Sample Agent (verified)")))
@@ -279,7 +283,6 @@ struct BasalFlowCardTests {
             break
         }
         #expect(AskAsker.resolve(record, in: AgentCreatureDirectory()).title == "Automations asks")
-        #expect(ElicitationCardPresentation.moduleLine(record) == nil)
         #expect(!AgentPagePresentation.consent(record, belongsTo: "ag_vector_sample"))
     }
 }

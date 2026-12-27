@@ -38,7 +38,7 @@ struct ComputerDisplayNames: Equatable {
             let ids = pairedIDs.filter { group.contains($0.key) && Self.nonblank($0.value) != nil }
             let idLengths = ids.count == group.count ? Self.prefixLengths(ids, compare: compare) : nil
             for key in group {
-                let title = Self.nonblank(trimmed[key]) ?? String(localized: .Computers.computerWithoutName)
+                let title = Self.nonblank(trimmed[key]) ?? String(localized: .Shared.computerWithoutName)
                 if let id = ids[key], let length = idLengths?[key] {
                     marks[key] = Mark(title: title, value: id, length: length)
                 } else {
@@ -128,7 +128,7 @@ struct ComputerDisplayNames: Equatable {
         var label: String {
             let mark = String(value.prefix(length))
             return "\(title) \(String(repeating: "·", count: dots)) "
-                + (usesKey ? String(localized: .Computers.computerKeyMark(key: mark)) : mark)
+                + (usesKey ? String(localized: .Shared.computerKeyMark(key: mark)) : mark)
         }
     }
 }

@@ -19,32 +19,6 @@ struct ChatUploadRefusal: Error, Equatable, LocalizedError, Sendable {
     var isFolderPermissionRefusal: Bool { code == "destination_unsafe" && cause == "not_permitted" }
 
     static var folderPermissionRefusal: Self { .init(code: "destination_unsafe", cause: "not_permitted") }
-
-    var errorDescription: String? {
-        errorDescription(computerName: nil)
-    }
-
-    func errorDescription(computerName: String?) -> String? {
-        let computer = computerName ?? "The computer"
-        switch code {
-        case "upload_expired", "upload_unknown": return "The upload is no longer available. Try sending it again."
-        case "upload_too_large": return "\(computer) refused the file as too large."
-        case "disk_floor": return "\(computer) needs more free space before it can take this file."
-        case "checksum_mismatch", "chunk_mismatch": return "The file did not arrive intact. Try sending it again."
-        case "offset_gap": return "Some of the file has not arrived. Try sending it again."
-        case "destination_unsafe" where cause == "not_permitted":
-            return "\(computer) can't write to this project's folder. Check the folder permissions and privacy settings on that computer, then send again."
-        case "destination_unsafe" where cause == "project_folder_changed":
-            return "This chat's project folder changed during the upload. Edit the message and send it again to use the new folder."
-        case "destination_unsafe" where isFolderMissing:
-            return "This project's folder isn't there any more on \(computerName ?? "the computer"). Put it back, then send again."
-        case "destination_unsafe": return "\(computer) cannot safely save this file."
-        case "session_on_other_machine": return "This conversation is on another computer."
-        case "upload_not_yours": return "\(computer) refused this upload because it belongs to another device."
-        case "session_unknown": return "\(computer) cannot find this conversation."
-        default: return "\(computer) refused the upload."
-        }
-    }
 }
 
 /// Upload ids and the enqueue-started proof are journalled here. The outbox owns
@@ -181,10 +155,6 @@ struct AttachmentUploadProgress: Equatable, Sendable {
     let totalBytes: Int
 
     var fraction: Double { Double(acknowledgedBytes) / Double(max(1, totalBytes)) }
-    var accessibilityValue: String { "Uploading, \(Int((fraction * 100).rounded())) percent" }
-    var byteLabel: String {
-        String(format: "%.1f of %.1f MB", Double(acknowledgedBytes) / 1_000_000, Double(totalBytes) / 1_000_000)
-    }
 }
 
 struct ChatUpload {

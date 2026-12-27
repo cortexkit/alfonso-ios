@@ -63,7 +63,7 @@ final class DiagnosticsNotificationsPage: DiagnosticsLocalSnapshotPage<Diagnosti
             .withdrawn(snapshot.withdrawn),
         ]
         let delivery = histories.map { history in
-            menu.link(history.title, value: history.count?.formatted() ?? DiagnosticsStatus.notRecorded.title) { [weak self] in
+            menu.link(history.title, value: history.count.map { SentenceValues().count($0) } ?? DiagnosticsStatus.notRecorded.title) { [weak self] in
                 self?.onHistory(history)
             }
         }
@@ -144,7 +144,7 @@ final class DiagnosticsNotificationHistoryPage: DiagnosticsMenuPage {
             let rows = entries.map { menu.described(DiagnosticsMenu.date($0.time), detail: $0.reason) }
             return [menu.card(rows.isEmpty ? [menu.value(String(localized: .Diagnostics.noFailures))] : rows)]
         case let .withdrawn(entries):
-            let rows = entries.map { menu.value(DiagnosticsMenu.date($0.time), $0.count.formatted()) }
+            let rows = entries.map { menu.value(DiagnosticsMenu.date($0.time), SentenceValues().count($0.count)) }
             return [menu.card(rows.isEmpty ? [menu.value(String(localized: .Diagnostics.noWithdrawals))] : rows)]
         }
     }

@@ -76,22 +76,22 @@ enum ArtifactReadError: Error, Equatable, LocalizedError, Sendable {
 
     var errorDescription: String? {
         switch self {
-        case .tooLarge: return "This attachment is too large to open on the phone."
-        case .stillBeingWritten: return "This file is still being written. Try again once it has finished."
-        case .digestMismatch: return "The file changed on the way to the phone. Try again."
+        case .tooLarge: return String(localized: .Artifacts.fileTooLarge)
+        case .stillBeingWritten: return String(localized: .Artifacts.fileStillWritten)
+        case .digestMismatch: return String(localized: .Artifacts.docDamaged)
         case let .refused(code, _): return Self.refusalSentence(code)
-        default: return "The file didn't finish loading. Try again."
+        default: return String(localized: .Artifacts.fileNotLoaded)
         }
     }
 
     /// A refusal in the reader's words, never the computer's code.
     static func refusalSentence(_ code: String, computerName: String? = nil) -> String {
         switch code {
-        case "artifact_unknown": "\(computerName ?? "The computer") doesn't have it anymore."
+        case "artifact_unknown": String(localized: .Artifacts.fileGoneThere(computer: computerName))
         case "artifact_foreign_project", "artifact_unauthorized", "unauthorized", "forbidden":
-            "\(computerName ?? "The computer") doesn't share it with the phone."
-        case "artifact_not_byte_backed": "It's a link, with no file to show."
-        default: "\(computerName ?? "The computer") refused to send this file."
+            String(localized: .Artifacts.docNotOffered(computer: computerName))
+        case "artifact_not_byte_backed": String(localized: .Artifacts.fileIsLink)
+        default: String(localized: .Artifacts.docRefused(computer: computerName))
         }
     }
 }

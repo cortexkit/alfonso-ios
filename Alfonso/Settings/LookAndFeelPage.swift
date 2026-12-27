@@ -74,14 +74,14 @@ final class LookAndFeelPage: SettingsMenuSurfacePage {
         let isSelected = appearance.selection == choice
         let mark = MenuBox.icon("checkmark", size: 15, weight: .semibold, color: PaperPalette.moss)
         let inset = SettingsRows.inset
-        let title = SettingsRows.text(choice.rawValue, font: SettingsRows.titleFont(category), color: PaperPalette.ink,
+        let title = SettingsRows.text(choice.title, font: SettingsRows.titleFont(category), color: PaperPalette.ink,
                                       width: width - 2 * inset - mark.size.width - 12)
         let height = max(52, title.size.height + 32)
         var pieces = [(title, CGPoint(x: inset, y: (height - title.size.height) / 2))]
         if isSelected {
             pieces.append((mark, CGPoint(x: width - inset - mark.size.width, y: (height - mark.size.height) / 2)))
         }
-        let row = MenuBox.positioned(pieces, width: width, height: height).action(choice.rawValue) { [weak self] in
+        let row = MenuBox.positioned(pieces, width: width, height: height).action(choice.title) { [weak self] in
             self?.appearance.select(choice)
         }
         if !isSelected { return row }

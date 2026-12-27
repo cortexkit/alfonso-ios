@@ -46,7 +46,7 @@ struct TranscriptQueuedSend: Decodable, Equatable, Sendable {
         /// The runner's own reason for the wait, and the folder it names.
         let cause: String?
         let path: String?
-        private let awaits: TranscriptLastRun.Awaits?
+        let awaits: TranscriptLastRun.Awaits?
 
         init(from decoder: Decoder) throws {
             let wait = try? TranscriptLastRun.Awaits(from: decoder)
@@ -56,39 +56,6 @@ struct TranscriptQueuedSend: Decodable, Equatable, Sendable {
             let fields = try? decoder.container(keyedBy: CodingKeys.self)
             cause = try? fields?.decodeIfPresent(String.self, forKey: .cause)
             path = try? fields?.decodeIfPresent(String.self, forKey: .path)
-        }
-
-        /// Nil for a wait that this app has no words for.
-        func sentence(agentName: String, computerName: String?, now: Date = Date()) -> String? {
-            func goesOut(_ code: String) -> String { "Your message goes out when \(RunnerRefusal.end(of: code))." }
-            switch reason {
-            case .restart: return "The runner is restarting. Your message will start when it’s ready."
-            case .vault:
-                return "The \(TranscriptQueuedSends.vault(of: computerName)) can’t be reached right now. Your message will start when it’s back."
-            case .asleep: return "This waits until \(agentName) wakes up."
-            // A paused reply says the same: the runner is the one that waits.
-            case .accountLimit, .signIn:
-                return awaits.flatMap { TranscriptLastRun(state: "paused", awaits: $0).waitingText($0, now: now, computerName: computerName) }
-            case .restoring:
-                return ChatRestoring(reason: cause, path: path).sentence(computerName: computerName) + " " + goesOut(ChatRestoring.code)
-            case .paused: return RunnerRefusal.pause(cause, of: agentName) + " " + goesOut(RunnerRefusal.pausedCode)
-            case .locked:
-                return "The \(TranscriptQueuedSends.vault(of: computerName)) is locked or still starting. " + goesOut(RunnerRefusal.vaultCause)
-            case nil: return nil
-            }
-        }
-    }
-
-    /// Why its runner refused it, where this app has words for that.
-    fileprivate func refusal(computerName: String?) -> String? {
-        // The runner's code is a general one here; only the cause says it.
-        if cause == SendProblem.switchedOffCause { return SendProblem.programOff(nil, computerName: computerName) }
-        if SpendingChanged.isTheReason(runnerCode: runnerCode, cause: cause) { return SpendingChanged.unsent }
-        return switch runnerCode {
-        case ModelListProblem.code: ModelListProblem(cause: cause)?.unsent(computerName: computerName)
-        case ChatRestoring.code: ChatRestoring(reason: cause).sentence(computerName: computerName)
-        case ChatLoadProblem.notBackedUpCode: ChatLoadProblem.notBackedUp.sentence(computerName: computerName)
-        default: UnusableModel(runnerCode: runnerCode)?.sentence(computerName: computerName)
         }
     }
 
@@ -120,10 +87,6 @@ struct TranscriptQueuedSends: Equatable, Sendable {
     var entries: [TranscriptQueuedSend] = []
     var truncated = false
 
-    /// The service that holds the keys of the Fonso's computer, without which
-    /// the runner can't sign in to a model.
-    static func vault(of computerName: String?) -> String { "Credential Vault on \(computerName ?? "the computer")" }
-
     static func decode(_ object: [String: Any]) -> Self {
         let entries = (object["queuedSends"] as? [[String: Any]] ?? []).compactMap { raw in
             guard let data = try? JSONSerialization.data(withJSONObject: raw) else { return nil as TranscriptQueuedSend? }
@@ -142,7 +105,7 @@ struct TranscriptQueuedSends: Equatable, Sendable {
                 return entry.held == nil ? nil : .sending
             }
             return .init(text: wait, canSendAgain: false, stillGoes: true)
-        case "unknown": return .init(text: "May not have arrived", canSendAgain: false)
+        case "unknown": return .mayNotHaveArrived
         case "unsent":
             if let problem = entry.hostRefusal { return .hostRefused(problem) }
             if let problem = entry.accountProblem(attempt: attempt) {
@@ -168,40 +131,4 @@ struct TranscriptQueuedSends: Equatable, Sendable {
 struct WaitingMessageActions {
     let edit: (() -> Void)?
     let delete: () -> Void
-}
-
-struct HeldSendPresentation: Equatable {
-    let text: String
-    var canSendAgain: Bool
-    var isUnsent = false
-    var problem: SendProblem? = nil
-    /// The message still reaches the Alfonso without the reader's help: the
-    /// computer holds it for a restarting runner, or the phone sends it again
-    /// after an account wait.
-    var stillGoes = false
-
-    var hasAction: Bool { canSendAgain }
-
-    static let sending = Self(text: "Sending…", canSendAgain: false, stillGoes: true)
-    static let takingBack = Self(text: "Taking it back…", canSendAgain: false, stillGoes: true)
-
-    static func unsent(
-        reason: String?, refusal: String?, agentName: String, computerName: String?, canSendAgain: Bool
-    ) -> Self {
-        let title = SendProblem.notDelivered(since: .distantPast, agentName: agentName).title
-        let explanation = switch reason {
-        case "session_moving": "\(agentName) was moving, so this wasn't sent."
-        case "runner_unavailable": "\(agentName) was restarting and didn't come back in time."
-        case SendProblem.folderMissingCause:
-            "This chat's folder on \(computerName ?? "the computer") isn't there any more. Put it back, then send again."
-        case "credential_vault_unavailable": "The \(TranscriptQueuedSends.vault(of: computerName)) couldn't be reached in time."
-        default: refusal
-        }
-        return .init(text: explanation.map { "\(title)\n\($0)" } ?? title, canSendAgain: canSendAgain, isUnsent: true)
-    }
-
-    static func hostRefused(_ problem: SendProblem) -> Self {
-        .init(text: problem.title + (problem.explanation.isEmpty ? "" : "\n" + problem.explanation),
-              canSendAgain: false, isUnsent: true, problem: problem)
-    }
 }

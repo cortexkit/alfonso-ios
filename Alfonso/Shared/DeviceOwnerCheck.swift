@@ -1,3 +1,4 @@
+import Foundation
 import LocalAuthentication
 import Synchronization
 
@@ -119,13 +120,13 @@ enum DeviceOwnerCheck: CaseIterable, Sendable {
 
 /// The step has one name regardless of how the phone verifies the person.
 enum VerificationWords {
-    static let title = "Verify it’s you"
-    static let approve = "Verify it’s you to approve"
-    static let save = "Verify it’s you to save"
-    static let delete = "Verify it’s you to delete"
-    static let waiting = "Waiting for you to verify it’s you…"
-    static let phoneAsks = "This phone asks you to verify it’s you."
-    static let incomplete = "Verifying it’s you didn’t complete."
+    static let title = String(localized: .Shared.checkTitle)
+    static let approve = String(localized: .Shared.offerChecks)
+    static let save = String(localized: .Shared.makeupSaveCheck)
+    static let delete = String(localized: .Shared.checkToDelete)
+    static let waiting = String(localized: .Shared.approvalVerifying)
+    static let phoneAsks = String(localized: .Shared.checkPhoneAsks)
+    static let incomplete = String(localized: .Shared.verifyIncomplete)
 
-    static func after(_ action: String) -> String { "\(action), then verify it’s you" }
+    static func after(_ action: String) -> String { String(localized: .Shared.checkAfterAction(action: action)) }
 }

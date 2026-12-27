@@ -35,9 +35,9 @@ struct ConnectionHistoryRows {
         if history.hasUnreadableRows { boxes.append(layout.note(ConnectionPageCopy.historyPartial).inset(top: 8)) }
         if history.isEmpty { boxes.append(layout.note(ConnectionPageCopy.historyEmpty)) }
         if history.problem != nil {
-            let message = full && history.hasReadPage ? "Couldn't load more entries." : ConnectionPageCopy.historyFailed
+            let message = full && history.hasReadPage ? String(localized: .Connections.connMoreFailed) : ConnectionPageCopy.historyFailed
             boxes.append(layout.note(message).inset(top: 8))
-            boxes.append(layout.link("Try again", id: "\(prefix)-retry", perform: retry).inset(top: 8))
+            boxes.append(layout.link(String(localized: .Connections.tryAgain), id: "\(prefix)-retry", perform: retry).inset(top: 8))
         }
         if history.isLoading || (!history.hasReadPage && history.problem == nil) { boxes.append(layout.spinner().inset(top: 8)) }
         return boxes
@@ -48,29 +48,25 @@ extension ConnectionsWire.AuditEntry {
     var summaryTitle: String {
         guard !targets.isEmpty else { return title }
         let label: String
-        if targets.count == 1 { label = targets[0].value ?? "Target unavailable" }
-        else if targets.allSatisfy({ $0.kind == .email }) { label = "\(targets.count) addresses" }
-        else if targets.allSatisfy({ $0.kind == .webHost }) { label = "\(targets.count) sites" }
-        else { label = "\(targets.count) targets" }
+        if targets.count == 1 { label = targets[0].value ?? String(localized: .Connections.connTargetUnavailable) }
+        else if targets.allSatisfy({ $0.kind == .email }) { label = String(localized: .Connections.connReachedAddresses(count: targets.count)) }
+        else if targets.allSatisfy({ $0.kind == .webHost }) { label = String(localized: .Connections.connReachedSites(count: targets.count)) }
+        else { label = String(localized: .Connections.connReachedSeveral(count: targets.count)) }
         return "\(title) · \(label)"
     }
 
-    func time(relativeTo now: Date = Date(), calendar: Calendar = .current) -> String {
+    func time(relativeTo now: Date = Date(), calendar: Calendar = .current, locale: Locale = .current) -> String {
         let date = Date(timeIntervalSince1970: Double(timestampMs) / 1000)
-        var style = Date.FormatStyle(calendar: calendar, timeZone: calendar.timeZone).hour().minute()
-        if !calendar.isDate(date, inSameDayAs: now) {
-            style = style.day().month(.abbreviated)
-            if !calendar.isDate(date, equalTo: now, toGranularity: .year) { style = style.year() }
-        }
-        return date.formatted(style)
+        let values = SentenceValues(now: now, locale: locale, calendar: calendar)
+        return calendar.isDate(date, inSameDayAs: now) ? values.time(date) : values.dayAndTime(date)
     }
 
     var verdictTitle: String {
         switch verdict {
-        case .allowed: "Allowed"
-        case .held: "Waiting for your answer"
-        case .refused: "Refused"
-        case .unknown: "Unknown"
+        case .allowed: String(localized: .Connections.connVerdictAllowed)
+        case .held: String(localized: .Connections.connVerdictWaits)
+        case .refused: String(localized: .Connections.connVerdictRefused)
+        case .unknown: String(localized: .Connections.connUnknown)
         }
     }
 
@@ -94,23 +90,23 @@ extension ConnectionsWire.AuditEntry {
 
     var outcomeTitle: String {
         switch outcome {
-        case .completed where completed: "Completed"
-        case .failed: "Failed"
-        case .notSent: "Not sent"
-        case nil: "No outcome recorded"
-        default: "Unknown"
+        case .completed where completed: String(localized: .Connections.connEndingCompleted)
+        case .failed: String(localized: .Connections.connEndingFailed)
+        case .notSent: String(localized: .Connections.connEndingNotSent)
+        case nil: String(localized: .Connections.connEndingNotRecorded)
+        default: String(localized: .Connections.connUnknown)
         }
     }
 
     var refusalReason: String? {
         guard verdict == .refused else { return nil }
         return switch reasonCode {
-        case "target_denied": "A rule says no"
-        case "policy_blocked": "Blocked by the setting"
-        case "consent_denied": "You declined"
-        case "consent_expired": "The approval expired"
-        case "consent_withdrawn": "The approval was withdrawn"
-        default: "Refused"
+        case "target_denied": String(localized: .Connections.connBecauseRule)
+        case "policy_blocked": String(localized: .Connections.connBecauseSetting)
+        case "consent_denied": String(localized: .Connections.connBecausePerson)
+        case "consent_expired": String(localized: .Connections.connBecauseExpired)
+        case "consent_withdrawn": String(localized: .Connections.connBecauseWithdrawn)
+        default: String(localized: .Connections.connVerdictRefused)
         }
     }
 }

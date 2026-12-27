@@ -17,8 +17,8 @@ final class ChatDetailAdvancedView: UIStackView {
         addArrangedSubview(intro)
 
         let kindCard = Self.card()
-        let group = Self.columnTitle("Group")
-        let collapse = Self.columnTitle("Collapse")
+        let group = Self.columnTitle(String(localized: .ChatLevels.detailGroupTitle))
+        let collapse = Self.columnTitle(String(localized: .ChatLevels.detailCollapseTitle))
         kindHeader.spacing = KindRow.columnGap
         kindHeader.isLayoutMarginsRelativeArrangement = true
         kindHeader.directionalLayoutMargins = .init(top: 8, leading: 8, bottom: 8, trailing: KindRow.margin)
@@ -35,7 +35,7 @@ final class ChatDetailAdvancedView: UIStackView {
         addArrangedSubview(kindCard)
 
         let stretchTitle = ChatDetailUI.label(.subheadline, weight: .semibold, maximumPointSize: 27)
-        stretchTitle.text = "Stretches of work"
+        stretchTitle.text = String(localized: .ChatLevels.detailStretches)
         stretchTitle.accessibilityTraits.insert(.header)
         addArrangedSubview(stretchTitle)
         setCustomSpacing(6, after: stretchTitle)
@@ -61,11 +61,11 @@ final class ChatDetailAdvancedView: UIStackView {
 
         let switchCard = Self.card()
         let fields: [(String, String, WritableKeyPath<Values, Bool>)] = [
-            ("bubbles", "Messages in bubbles", \.bubbles),
-            ("time", "How long each call took", \.time),
-            ("tokens", "What each result costs, in tokens", \.tokens),
-            ("seal", "The mark of what is to be dropped", \.seal),
-            ("lines", "Lines between calls", \.lines),
+            ("bubbles", String(localized: .ChatLevels.detailBubbles), \.bubbles),
+            ("time", String(localized: .ChatLevels.detailTime), \.time),
+            ("tokens", String(localized: .ChatLevels.detailTokens), \.tokens),
+            ("seal", String(localized: .ChatLevels.detailSeal), \.seal),
+            ("lines", String(localized: .ChatLevels.detailLines), \.lines),
         ]
         for (id, name, key) in fields {
             let label = ChatDetailUI.label(.body, maximumPointSize: 34)
@@ -93,7 +93,7 @@ final class ChatDetailAdvancedView: UIStackView {
     required init(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     func apply(_ values: ChatLevelsTable.Values, levelName: String) {
-        intro.text = "These change what \(levelName) shows, in every chat."
+        intro.text = String(localized: .ChatLevels.detailAdvancedAbout(level: levelName))
         for kind in kinds {
             if let value = values.kinds[kind.id] { kind.apply(value, allowsGrouping: !values.hidesStretches) }
         }
@@ -176,10 +176,10 @@ final class ChatDetailAdvancedView: UIStackView {
         init(kind: ChatLevelsTable.Kind, change: @escaping (WritableKeyPath<ChatLevelsTable.KindValues, Bool>, Bool) -> Void) {
             self.kind = kind
             let prefix = "chat-detail.kind.\(kind.id)"
-            let group = KindControl(title: "Group", name: kind.label, id: "\(prefix).group", supported: kind.canStandApart) {
+            let group = KindControl(title: String(localized: .ChatLevels.detailGroup), name: kind.label, id: "\(prefix).group", supported: kind.canStandApart) {
                 change(\.group, $0)
             }
-            let collapse = KindControl(title: "Collapse", name: kind.label, id: "\(prefix).collapse", supported: kind.shortForm != nil) {
+            let collapse = KindControl(title: String(localized: .ChatLevels.detailCollapse), name: kind.label, id: "\(prefix).collapse", supported: kind.shortForm != nil) {
                 change(\.short, $0)
             }
             collapse.toggle?.accessibilityHint = kind.shortForm
@@ -265,7 +265,7 @@ final class ChatDetailAdvancedView: UIStackView {
             let color = shown ? PaperPalette.inkSoft : PaperPalette.inkFaint
             eye.setImage(UIImage(systemName: shown ? "eye" : "eye.slash"), for: .normal)
             eye.tintColor = color
-            eye.accessibilityValue = shown ? "Shown" : "Hidden"
+            eye.accessibilityValue = shown ? String(localized: .ChatLevels.detailShown) : String(localized: .ChatLevels.detailHidden)
             name.textColor = shown ? PaperPalette.ink : color
             controls[0].apply(on: allowsGrouping && value.group, enabled: shown && allowsGrouping)
             controls[1].apply(on: value.short, enabled: shown)

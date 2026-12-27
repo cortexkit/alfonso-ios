@@ -129,6 +129,10 @@ enum FedOperation: String, CaseIterable, Sendable {
     case agentConfigurationWatch = "agent.configuration_watch"
     case agentConfigure = "agent.configure"
     case workerRoles = "worker.roles"
+    /// Pauses, resumes or stops one execution of a Fonso's worker, and what of that can be done now. Only a computer whose Agent
+    /// Coordination provides `worker-control/v1` has them (`WorkerControl`).
+    case workerControl = "worker.control"
+    case workerControlState = "worker.control_state"
     case projectGetPack = "project.get_pack"
     case projectKinds = "project.kinds"
     case projectGetDomain = "project.get_domain"
@@ -461,7 +465,7 @@ enum FedOperation: String, CaseIterable, Sendable {
              .agentSessions, .agentSessionForHarness, .agentFleetIdentity, .fleetStatus,
              .agentAvatarRead, .agentWhereMany, .agentDetails, .agentPersonaChoices, .peerThread, .workGraph,
              .awaitedApprovals,
-             .agentSwitchStatus, .agentSwitchTargets, .agentMoveStatus, .agentMoves, .agentArchiveTargets, .agentConfiguration, .workerRoles, .projectGetPack, .pluginAccessList, .pluginAccessPrepare, .abilityAccessList,
+             .agentSwitchStatus, .agentSwitchTargets, .agentMoveStatus, .agentMoves, .agentArchiveTargets, .agentConfiguration, .workerRoles, .workerControlState, .projectGetPack, .pluginAccessList, .pluginAccessPrepare, .abilityAccessList,
              .projectKinds, .projectGetDomain, .catalogInstalled,
              .usageGet, .usageStepsRead, .usageCacheSteps, .usageStepsContext, .sessionDataRead, .spendLimitsStatus, .spendLimitsEvents,
              .spendLimitsMediaCheck,
@@ -491,7 +495,7 @@ enum FedOperation: String, CaseIterable, Sendable {
              .askPersistAnswer, .askRequestClarification, .askResolveUserAskChecked, .askKeepForLater,
              .consentAnswer, .consentHistoryDelete, .consentKeyRegister, .tapKeyRegister, .presenceAnswer, .permissionsRevoke, .permissionsWentBackSeen, .fleetRecordPublish,
              .sessionEnqueueUserMessage, .sessionStop, .sessionChatTakeBack, .commandsRun, .usageUseSavedReset, .flowDisable, .flowEnable, .flowUninstall,
-             .agentHire, .agentSwitchHarness, .agentSwitchHarnessCancel, .agentMove, .agentMoveAbort, .agentConfigure,
+             .agentHire, .agentSwitchHarness, .agentSwitchHarnessCancel, .agentMove, .agentMoveAbort, .agentConfigure, .workerControl,
              .pluginAccessGrant, .abilityAccessGrant, .abilityAccessRevoke,
              .dndSet, .dndClear,
              .roomsPost, .roomsSignal, .roomsAck, .roomsMarkRead, .roomsInvite,

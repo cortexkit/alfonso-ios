@@ -8,14 +8,14 @@ final class AvatarStageMeasurementController: UIViewController {
     private let presentStatsShare: (@MainActor (String) -> Void)?
     private let stage: AvatarStageView
     private let modeControl = UISegmentedControl(items: AvatarStageCast.Choice.allCases.map(\.title))
-    private let footnote = PaperText.label("Test robots: no Fonsos have robot creatures yet.",
+    private let footnote = PaperText.label(String(localized: .Avatar.stageNote),
                                            color: PaperPalette.inkSoft)
     private let stats = PaperText.label("", color: PaperPalette.inkSoft)
-    private lazy var shareStatsButton = PaperButton("Share stats", style: .init(compact: true)) { [weak self] in
+    private lazy var shareStatsButton = PaperButton(String(localized: .Avatar.stageShare), style: .init(compact: true)) { [weak self] in
         self?.shareStats()
     }
     private lazy var reactions = AvatarReactionFlow(Reaction.allCases.map { reaction in
-        PaperButton(reaction.rawValue.capitalized, style: .init(compact: true)) { [weak stage] in
+        PaperButton(reaction.title, style: .init(compact: true)) { [weak stage] in
             stage?.play(reaction)
         }
     })
@@ -39,7 +39,7 @@ final class AvatarStageMeasurementController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = PaperPalette.paper
-        let topBar = PaperPageTopBar(title: "3D robots") { [weak self] in self?.close() }
+        let topBar = PaperPageTopBar(title: String(localized: .Avatar.stageTitle)) { [weak self] in self?.close() }
         let scroll = UIScrollView()
         let stageBox = UIView()
         let column = UIStackView(arrangedSubviews: [modeControl, footnote, stageBox, stats, shareStatsButton, reactions])
@@ -136,29 +136,35 @@ final class AvatarStageMeasurementController: UIViewController {
             }
         }
         if reading?.available == false {
-            stats.text = "The 3D stage couldn't start on this device."
+            stats.text = String(localized: .Avatar.stageFailed)
             return
         }
         let cap: String
         switch stage.policy {
-        case .paused(let heat): cap = heat ? "Paused (heat)" : "Paused"
-        case .running(let fps, let limits):
-            let reasons = limits.map { $0 == .lowPower ? "Low Power" : "heat" }.joined(separator: ", ")
-            cap = reasons.isEmpty ? "\(fps) fps cap" : "\(fps) fps cap (\(reasons))"
+        case .paused(let heat): cap = heat ? String(localized: .Avatar.stagePausedHeat) : String(localized: .Avatar.stagePaused)
+        case .running(let rate, let limits):
+            let fps = Int(rate)
+            let reasons = limits.map {
+                $0 == .lowPower ? String(localized: .Avatar.stageLimitLowPower) : String(localized: .Avatar.stageLimitHeat)
+            }.joined(separator: ", ")
+            cap = reasons.isEmpty
+                ? String(localized: .Avatar.stageFps(count: fps)) : String(localized: .Avatar.stageFpsBecause(count: fps, reasons: reasons))
         }
 
         let skipped = reading?.skipped ?? 0
         let count = max(0, cast.seeds.count - skipped)
         let shown = cast.mode == .stage ? min(1, count) : count
-        let creatures = onlyRobots ? (shown == 1 ? "1 robot" : "\(shown) robots")
-            : (shown == 1 ? "1 creature" : "\(shown) creatures")
-        let castSummary = cast.seeds.isEmpty ? "No Fonsos loaded yet." : "\(creatures) · \(skipped) skipped"
+        let creatures = onlyRobots
+            ? String(localized: .Avatar.stageRobots(count: shown)) : String(localized: .Avatar.stageCreatures(count: shown))
+        let castSummary = cast.seeds.isEmpty
+            ? String(localized: .Avatar.stageNoFonsos) : String(localized: .Avatar.stageSkipped(creatures: creatures, count: skipped))
         let frame = reading?.stats
         let cpu = milliseconds(frame?.cpu)
         let gpu = milliseconds(frame?.gpu)
         let dropped = frame.map { String($0.framesDropped) } ?? "—"
         let memory = frame.map { String(format: "%.2f MB", Double($0.gpuMemoryBytes) / 1_000_000) } ?? "—"
-        let text = "CPU \(cpu) · GPU \(gpu)\nDropped \(dropped) · GPU memory \(memory)\n\(cap) · \(castSummary)"
+        let text = String(localized: .Avatar.stageNumbers(
+            cpu: cpu, gpu: gpu, dropped: dropped, memory: memory, limit: cap, creatures: castSummary))
         if stats.text != text { stats.text = text }
     }
 
@@ -191,6 +197,18 @@ final class AvatarStageMeasurementController: UIViewController {
     private func milliseconds(_ timing: StageTiming?) -> String {
         guard let timing, timing.count > 0 else { return "—" }
         return String(format: "%.2f ms", Double(timing.p50Us) / 1000)
+    }
+}
+
+private extension Reaction {
+    var title: String {
+        switch self {
+        case .hello: String(localized: .Avatar.stageReactHello)
+        case .ask: String(localized: .Avatar.stageReactAsk)
+        case .done: String(localized: .Avatar.stageReactDone)
+        case .blocked: String(localized: .Avatar.stageReactBlocked)
+        case .poke: String(localized: .Avatar.stageReactPoke)
+        }
     }
 }
 

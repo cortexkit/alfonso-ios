@@ -939,7 +939,7 @@ final class ScreenComposerContainer: UIView {
         configuration.contentInsets = .zero
         configuration.background.cornerRadius = ComposerMetrics.attachControlDiameter / 2
         let button = UIButton(configuration: configuration)
-        button.accessibilityLabel = "Add attachment"
+        button.accessibilityLabel = String(localized: .Chat.composerAttach)
         button.accessibilityIdentifier = "message-composer-attach"
         return button
     }()
@@ -966,7 +966,7 @@ final class ScreenComposerContainer: UIView {
         } else {
             configuration.image = shownLeadingImage(ComposerControlStyle.floatingGlyph(
                 "paperclip", weight: .medium))
-            attachButton.accessibilityLabel = "Add attachment"
+            attachButton.accessibilityLabel = String(localized: .Chat.composerAttach)
         }
         attachButton.configuration = configuration
         leadingControlShownOrHidden()
@@ -1014,7 +1014,7 @@ final class ScreenComposerContainer: UIView {
         guard offered != voiceRecordingOffered else { return }
         voiceRecordingOffered = offered
         voiceHoldRecognizer.isEnabled = offered
-        attachButton.accessibilityHint = offered ? "Hold to record a voice message." : nil
+        attachButton.accessibilityHint = offered ? String(localized: .Chat.composerHoldVoice) : nil
         leadingControlShownOrHidden()
     }
 
@@ -1148,7 +1148,7 @@ final class ScreenComposerContainer: UIView {
         button.cornerConfiguration = .uniformCorners(
             radius: .fixed(ComposerMetrics.sendControlCornerRadius))
         button.clipsToBounds = true
-        button.accessibilityLabel = "Send message"
+        button.accessibilityLabel = String(localized: .Chat.writingSend)
         button.accessibilityIdentifier = "message-composer-send"
         return button
     }()
@@ -1713,10 +1713,10 @@ final class ScreenComposerContainer: UIView {
             attachButton.showsMenuAsPrimaryAction = false
         case .sources:
             attachButton.menu = UIMenu(children: [
-                UIAction(title: "Photos", image: UIImage(systemName: "photo")) { [weak self] _ in
+                UIAction(title: String(localized: .Chat.composerPhotos), image: UIImage(systemName: "photo")) { [weak self] _ in
                     self?.onChooseAttachmentSource?(.photos)
                 },
-                UIAction(title: "Files", image: UIImage(systemName: "paperclip")) { [weak self] _ in
+                UIAction(title: String(localized: .Chat.composerFiles), image: UIImage(systemName: "paperclip")) { [weak self] _ in
                     self?.onChooseAttachmentSource?(.files)
                 },
             ])
@@ -1755,7 +1755,7 @@ final class ScreenComposerContainer: UIView {
         applyLeadingMenu()
         let placementChanged = wasShown != showsLeadingControl
         sendButton.isHidden = !hasSendControl
-        sendButton.accessibilityLabel = showsStop ? "Stop" : "Send message"
+        sendButton.accessibilityLabel = showsStop ? String(localized: .Chat.composerStop) : String(localized: .Chat.writingSend)
         if self.showsStop != showsStop || self.stopRunID != stopRunID || isSending {
             stopHoldRecognizer.isEnabled = false
             resetStopHoldRing()
@@ -1763,9 +1763,9 @@ final class ScreenComposerContainer: UIView {
         self.showsStop = showsStop
         self.stopRunID = stopRunID
         stopHoldRecognizer.isEnabled = showsStop && !isSending
-        sendButton.accessibilityHint = showsStop ? "Hold for a second and a half to stop the reply." : nil
+        sendButton.accessibilityHint = showsStop ? String(localized: .Chat.composerStopHold) : nil
         sendButton.accessibilityCustomActions = showsStop
-            ? [UIAccessibilityCustomAction(name: "Stop the reply", target: self, selector: #selector(accessibleStop))] : nil
+            ? [UIAccessibilityCustomAction(name: String(localized: .Chat.composerStopReply), target: self, selector: #selector(accessibleStop))] : nil
         sendButton.confirmStop = showsStop ? { [weak self] in _ = self?.requestStopConfirmation() } : nil
         var configuration = sendButton.configuration ?? .plain()
         configuration.image = isSending ? nil : (showsStop ? Self.stopImage : Self.sendImage)

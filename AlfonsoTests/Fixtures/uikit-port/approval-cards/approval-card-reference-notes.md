@@ -20,3 +20,5 @@ The comparison uses `UIKitComparison` for public accessibility traits, frames, l
 The 402×874 login approval references were recaptured in UIKit when the approval card began using “Copy a login” as the headline and the longer prompt as body text. The wider references retain the prompt as the headline because it fits in two lines there.
 
 A later UIKit recapture updated only the states that moved when targets rose above sealed fields and unreadable text, flow explanations used the same fold, and device-owner checks moved to trailing badges. The affected states were sealed, sealed unreadable, generic unreadable, sandbox and foreground sandbox, secret and secret batch, and flow with secrets at the phone's Accessibility Extra Large size. Both appearances were compared at each reference geometry.
+
+Since the rules and sentences of approvals come from the shared library, the cards that need no signature of their own (ordinary, flow and package, sealed input, sandbox escape) stand on one page, `ApprovalPageView`. Their iPhone references were taken anew from it, in both appearances. It has no iPad references yet, and the old ones of those states are gone.

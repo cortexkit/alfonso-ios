@@ -283,7 +283,7 @@
         17
       ]
     ],
-    "label" : "New input, 14.222",
+    "label" : "New input, 14,222",
     "readingOrder" : 15,
     "traits" : 64
   },
@@ -301,7 +301,7 @@
         17
       ]
     ],
-    "label" : "Read from cache, 3.600",
+    "label" : "Read from cache, 3,600",
     "readingOrder" : 16,
     "traits" : 64
   },

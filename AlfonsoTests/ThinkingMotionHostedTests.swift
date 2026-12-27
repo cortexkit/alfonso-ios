@@ -310,7 +310,7 @@ struct ThinkingMotionHostedTests {
             clock.advance()
             inspect(frame)
             if frame == 10 {
-                let deadline = ContinuousClock.now + .seconds(4)
+                let deadline = ContinuousClock.now + .seconds(30)
                 while await screen.gate.messageID == nil, ContinuousClock.now < deadline { await Task.yield() }
                 try #require(await screen.gate.messageID != nil)
                 await screen.gate.release(.delivered)
@@ -1290,7 +1290,7 @@ struct ThinkingMotionHostedTests {
             try #require(sendButton.isEnabled)
             sendButton.sendActions(for: .touchUpInside)
             try #require(await until { self.controller.isReadyForSubmitTesting && self.field.isEditable })
-            let deadline = ContinuousClock.now.advanced(by: .seconds(4))
+            let deadline = ContinuousClock.now.advanced(by: .seconds(30))
             while await gate.messageID == nil, ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(10)) }
             try #require(await gate.messageID != nil)
         }

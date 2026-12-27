@@ -21,8 +21,8 @@ struct FlowCardStructureRenderTests {
         let record = try ElicitationRecord(wire: object)
         let store = ElicitationStore(clients: [FlowCardStructureReplayClient(Data())])
         #expect(store.canAnswer(record))
-        let card = ElicitationCardView(store: store, record: record, clock: { Date(timeIntervalSince1970: 1_800_000_000) })
-        try await render(variant, content: card)
+        let phone = try ApprovalPageTests.Phone(record, at: 1_800_000_000_000)
+        try await render(variant, content: phone.view)
     }
 
     @Test func signedFlowKeepsItsHeaderAndStructuredComparison() async throws {
@@ -149,13 +149,20 @@ struct FlowCardStructureRenderTests {
         #expect(!keys.contains("Provider: alpha"))
     }
 
-    private func render(_ name: String, content: ApprovalCardBody) async throws {
+    private func render(_ name: String, content: UIScrollView) async throws {
         for style in [UIUserInterfaceStyle.light, .dark] {
             let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
             let host = ApprovalCardTestHost(content)
             host.overrideUserInterfaceStyle = style
-            content.refreshContent()
-            let height = ceil(content.sizeThatFits(CGSize(width: 402, height: 12_000)).height)
+            let height: CGFloat
+            if let card = content as? ApprovalCardBody {
+                card.refreshContent()
+                height = ceil(card.sizeThatFits(CGSize(width: 402, height: 12_000)).height)
+            } else {
+                content.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
+                content.layoutIfNeeded()
+                height = ceil(content.contentSize.height)
+            }
             #expect(height > 700 && height < 12_000)
             let window = UIWindow(windowScene: scene)
             window.frame = CGRect(x: 0, y: 0, width: 402, height: height)

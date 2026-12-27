@@ -4,7 +4,7 @@
       "method": "consent.request",
       "params": {
         "args_digest": "sha256:86a94d5eec32a6d93cafc016c5230592dbf272da986af97b6c5572fdb5fabe62",
-        "dedup_key": "req_mail_fixture",
+        "dedup_key": "call:sha256:c07f6a4a042fb43003535e42949fe896219f3abec5a84d93098864bd0badd999",
         "default": "deny",
         "everyday": true,
         "expires_in_ms": 60000,
@@ -155,64 +155,6 @@
         },
         "urgency": "normal"
       }
-    }
-  },
-  "discovery": {
-    "paired_desktop": {
-      "reply": {
-        "senders": [
-          {
-            "account_id": "fixture-google-subject",
-            "address": "fixture@example.test",
-            "available": true,
-            "connection_id": "gmail-work",
-            "credential_id": "oauth:google-workspace",
-            "service": "Gmail"
-          }
-        ]
-      },
-      "request": {
-        "method": "connections.email_senders",
-        "params": {
-          "connection_id": "gmail-work"
-        }
-      }
-    },
-    "paired_phone": {
-      "reply": {
-        "senders": [
-          {
-            "account_id": "fixture-google-subject",
-            "address": "fixture@example.test",
-            "available": true,
-            "connection_id": "gmail-work",
-            "credential_id": "oauth:google-workspace",
-            "service": "Gmail"
-          }
-        ]
-      },
-      "request": {
-        "method": "connections.email_senders",
-        "params": {
-          "connection_id": "gmail-work"
-        }
-      }
-    },
-    "reply": {
-      "senders": [
-        {
-          "account_id": "fixture-google-subject",
-          "address": "fixture@example.test",
-          "available": true,
-          "connection_id": "gmail-work",
-          "credential_id": "oauth:google-workspace",
-          "service": "Gmail"
-        }
-      ]
-    },
-    "request": {
-      "method": "connections.email_senders",
-      "params": {}
     }
   },
   "permissions_list": {
@@ -589,7 +531,7 @@
         "reply": {
           "error": {
             "code": "policy_blocked",
-            "message": "governance denied the connector operation",
+            "message": "The person's settings block this action. Nothing was done.",
             "terminal": true
           }
         }
@@ -642,7 +584,7 @@
         "reply": {
           "error": {
             "code": "policy_blocked",
-            "message": "governance denied the connector operation",
+            "message": "The person's settings block this action. Nothing was done.",
             "terminal": true
           }
         }
@@ -737,9 +679,19 @@
         "code": "email_rule_required",
         "detail": {
           "action": "send_message",
+          "causes": [
+            {
+              "code": "email_allowed_on_card",
+              "group": "input",
+              "started": "no",
+              "values": {
+                "tool": "send_message"
+              }
+            }
+          ],
           "field": "action"
         },
-        "message": "Email actions need an account-bound email rule"
+        "message": "This tool sends email. You can allow that on the card of an email, or block the tool here."
       },
       "request": {
         "method": "rules.add",
@@ -747,77 +699,6 @@
           "action": "send_message",
           "connection_id": "gmail-work",
           "effect": "allow",
-          "holder": {
-            "agent_id": "agent-mail",
-            "kind": "agent"
-          }
-        }
-      }
-    },
-    "email_scope_changed": {
-      "reply": {
-        "code": "email_scope_changed",
-        "detail": {
-          "entries": [
-            {
-              "connection_id": "gmail-work",
-              "reason": "account_changed"
-            }
-          ]
-        },
-        "message": "The reviewed sign-ins changed. Review the current accounts and try again."
-      },
-      "request": {
-        "method": "rules.add",
-        "params": {
-          "effect": "allow",
-          "email": {
-            "accounts": [
-              {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "connection_id": "gmail-work",
-                "credential_id": "oauth:google-workspace"
-              }
-            ],
-            "recipients": {
-              "kind": "exact",
-              "value": "later@example.com"
-            }
-          },
-          "holder": {
-            "agent_id": "agent-mail",
-            "kind": "agent"
-          }
-        }
-      }
-    },
-    "invalid_target_value": {
-      "reply": {
-        "code": "invalid_target_value",
-        "detail": {
-          "field": "email.recipients.value"
-        },
-        "message": "that target value cannot be used with this scope"
-      },
-      "request": {
-        "method": "rules.add",
-        "params": {
-          "effect": "allow",
-          "email": {
-            "accounts": [
-              {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "connection_id": "gmail-work",
-                "credential_id": "oauth:google-workspace"
-              }
-            ],
-            "recipients": {
-              "kind": "exact",
-              "value": "not an address"
-            }
-          },
           "holder": {
             "agent_id": "agent-mail",
             "kind": "agent"
@@ -830,9 +711,19 @@
         "code": "email_rule_required",
         "detail": {
           "action": "send_message",
+          "causes": [
+            {
+              "code": "email_allowed_on_card",
+              "group": "input",
+              "started": "no",
+              "values": {
+                "tool": "send_message"
+              }
+            }
+          ],
           "field": "action"
         },
-        "message": "Email actions need an account-bound email rule"
+        "message": "This tool sends email. You can allow that on the card of an email, or block the tool here."
       },
       "request": {
         "method": "policies.set",
@@ -840,284 +731,6 @@
           "action": "send_message",
           "connection_id": "gmail-work",
           "effect": "allow"
-        }
-      }
-    },
-    "public_mail_domain": {
-      "reply": {
-        "code": "public_mail_domain",
-        "detail": {
-          "field": "email.recipients.value"
-        },
-        "message": "a domain rule cannot cover a public mail domain"
-      },
-      "request": {
-        "method": "rules.add",
-        "params": {
-          "effect": "allow",
-          "email": {
-            "accounts": [
-              {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "connection_id": "gmail-work",
-                "credential_id": "oauth:google-workspace"
-              }
-            ],
-            "recipients": {
-              "kind": "domain",
-              "value": "gmail.com"
-            }
-          },
-          "holder": {
-            "agent_id": "agent-mail",
-            "kind": "agent"
-          }
-        }
-      }
-    }
-  },
-  "rules_add": {
-    "anyone": {
-      "reply": {
-        "rules": [
-          {
-            "agent_id": "agent-mail",
-            "email_scope": {
-              "account": {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "credential_id": "oauth:google-workspace"
-              },
-              "computer": "0123456789abcdef0123456789abcdef",
-              "connection_id": "gmail-work",
-              "from": [
-                "fixture@example.test"
-              ],
-              "method": "gmail",
-              "recipients": {
-                "kind": "anyone"
-              }
-            },
-            "granted_at_ms": 1767484800000,
-            "holder": {
-              "agent_id": "agent-mail",
-              "kind": "agent",
-              "label": "a Fonso (agent-mail)"
-            },
-            "id": "plxe_fixture_anyone",
-            "module": "plexus",
-            "scope": "email_send",
-            "scope_label": "a Fonso (agent-mail) may send email from fixture@example.test to anyone",
-            "subject_label": "Gmail"
-          }
-        ]
-      },
-      "request": {
-        "method": "rules.add",
-        "params": {
-          "effect": "allow",
-          "email": {
-            "accounts": [
-              {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "connection_id": "gmail-work",
-                "credential_id": "oauth:google-workspace"
-              }
-            ],
-            "recipients": {
-              "kind": "anyone"
-            }
-          },
-          "holder": {
-            "agent_id": "agent-mail",
-            "kind": "agent"
-          }
-        }
-      }
-    },
-    "block": {
-      "reply": {
-        "rules": [
-          {
-            "agent_id": "agent-mail",
-            "effect": "deny",
-            "email_scope": {
-              "account": {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "credential_id": "oauth:google-workspace"
-              },
-              "computer": "0123456789abcdef0123456789abcdef",
-              "connection_id": "gmail-work",
-              "from": [
-                "fixture@example.test"
-              ],
-              "method": "gmail",
-              "recipients": {
-                "kind": "exact",
-                "value": "block@example.com"
-              }
-            },
-            "granted_at_ms": 1767484800000,
-            "holder": {
-              "agent_id": "agent-mail",
-              "kind": "agent",
-              "label": "a Fonso (agent-mail)"
-            },
-            "id": "plxe_fixture_block",
-            "module": "plexus",
-            "scope": "email_send",
-            "scope_label": "a Fonso (agent-mail) may not send email from fixture@example.test to block@example.com",
-            "subject_label": "Gmail"
-          }
-        ]
-      },
-      "request": {
-        "method": "rules.add",
-        "params": {
-          "effect": "block",
-          "email": {
-            "accounts": [
-              {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "connection_id": "gmail-work",
-                "credential_id": "oauth:google-workspace"
-              }
-            ],
-            "recipients": {
-              "kind": "exact",
-              "value": "block@example.com"
-            }
-          },
-          "holder": {
-            "agent_id": "agent-mail",
-            "kind": "agent"
-          }
-        }
-      }
-    },
-    "domain": {
-      "reply": {
-        "rules": [
-          {
-            "agent_id": "agent-mail",
-            "email_scope": {
-              "account": {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "credential_id": "oauth:google-workspace"
-              },
-              "computer": "0123456789abcdef0123456789abcdef",
-              "connection_id": "gmail-work",
-              "from": [
-                "fixture@example.test"
-              ],
-              "method": "gmail",
-              "recipients": {
-                "kind": "domain",
-                "value": "example.com"
-              }
-            },
-            "granted_at_ms": 1767484800000,
-            "holder": {
-              "agent_id": "agent-mail",
-              "kind": "agent",
-              "label": "a Fonso (agent-mail)"
-            },
-            "id": "plxe_fixture_domain",
-            "module": "plexus",
-            "scope": "email_send",
-            "scope_label": "a Fonso (agent-mail) may send email from fixture@example.test to anyone at example.com",
-            "subject_label": "Gmail"
-          }
-        ]
-      },
-      "request": {
-        "method": "rules.add",
-        "params": {
-          "effect": "allow",
-          "email": {
-            "accounts": [
-              {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "connection_id": "gmail-work",
-                "credential_id": "oauth:google-workspace"
-              }
-            ],
-            "recipients": {
-              "kind": "domain",
-              "value": "example.com"
-            }
-          },
-          "holder": {
-            "agent_id": "agent-mail",
-            "kind": "agent"
-          }
-        }
-      }
-    },
-    "exact": {
-      "reply": {
-        "rules": [
-          {
-            "agent_id": "agent-mail",
-            "email_scope": {
-              "account": {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "credential_id": "oauth:google-workspace"
-              },
-              "computer": "0123456789abcdef0123456789abcdef",
-              "connection_id": "gmail-work",
-              "from": [
-                "fixture@example.test"
-              ],
-              "method": "gmail",
-              "recipients": {
-                "kind": "exact",
-                "value": "zoe@example.com"
-              }
-            },
-            "granted_at_ms": 1767484800000,
-            "holder": {
-              "agent_id": "agent-mail",
-              "kind": "agent",
-              "label": "a Fonso (agent-mail)"
-            },
-            "id": "plxe_fixture_exact",
-            "module": "plexus",
-            "scope": "email_send",
-            "scope_label": "a Fonso (agent-mail) may send email from fixture@example.test to zoe@example.com",
-            "subject_label": "Gmail"
-          }
-        ]
-      },
-      "request": {
-        "method": "rules.add",
-        "params": {
-          "effect": "allow",
-          "email": {
-            "accounts": [
-              {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "connection_id": "gmail-work",
-                "credential_id": "oauth:google-workspace"
-              }
-            ],
-            "recipients": {
-              "kind": "exact",
-              "value": "zoe@example.com"
-            }
-          },
-          "holder": {
-            "agent_id": "agent-mail",
-            "kind": "agent"
-          }
         }
       }
     }
@@ -1254,104 +867,6 @@
         "method": "permissions.revoke",
         "params": {
           "id": "plxe_fixture_gmail-work"
-        }
-      }
-    },
-    "rules_add": {
-      "reply": {
-        "rules": [
-          {
-            "agent_id": "agent-mail",
-            "email_scope": {
-              "account": {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "credential_id": "oauth:google-workspace"
-              },
-              "computer": "0123456789abcdef0123456789abcdef",
-              "connection_id": "gmail-personal",
-              "from": [
-                "fixture@example.test"
-              ],
-              "method": "gmail",
-              "recipients": {
-                "kind": "exact",
-                "value": "zoe@example.com"
-              }
-            },
-            "granted_at_ms": 1767484800000,
-            "holder": {
-              "agent_id": "agent-mail",
-              "kind": "agent",
-              "label": "a Fonso (agent-mail)"
-            },
-            "id": "plxe_fixture_gmail-personal",
-            "module": "plexus",
-            "scope": "email_send",
-            "scope_label": "a Fonso (agent-mail) may send email from fixture@example.test to zoe@example.com",
-            "subject_label": "Gmail"
-          },
-          {
-            "agent_id": "agent-mail",
-            "email_scope": {
-              "account": {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "credential_id": "oauth:google-workspace"
-              },
-              "computer": "0123456789abcdef0123456789abcdef",
-              "connection_id": "gmail-work",
-              "from": [
-                "fixture@example.test"
-              ],
-              "method": "gmail",
-              "recipients": {
-                "kind": "exact",
-                "value": "zoe@example.com"
-              }
-            },
-            "granted_at_ms": 1767484800000,
-            "holder": {
-              "agent_id": "agent-mail",
-              "kind": "agent",
-              "label": "a Fonso (agent-mail)"
-            },
-            "id": "plxe_fixture_gmail-work",
-            "module": "plexus",
-            "scope": "email_send",
-            "scope_label": "a Fonso (agent-mail) may send email from fixture@example.test to zoe@example.com",
-            "subject_label": "Gmail"
-          }
-        ]
-      },
-      "request": {
-        "method": "rules.add",
-        "params": {
-          "effect": "allow",
-          "email": {
-            "accounts": [
-              {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "connection_id": "gmail-work",
-                "credential_id": "oauth:google-workspace"
-              },
-              {
-                "account_id": "fixture-google-subject",
-                "address": "fixture@example.test",
-                "connection_id": "gmail-personal",
-                "credential_id": "oauth:google-workspace"
-              }
-            ],
-            "recipients": {
-              "kind": "exact",
-              "value": "zoe@example.com"
-            }
-          },
-          "holder": {
-            "agent_id": "agent-mail",
-            "kind": "agent"
-          }
         }
       }
     }

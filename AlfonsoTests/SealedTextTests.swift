@@ -42,7 +42,7 @@ private actor SealedTextClient: ManagementClient {
         answered["state"] = "answered"
         answered["answeredChoiceId"] = choice
         if choice == "allow_once" { answered["input_supplied"] = true }
-        reply = ConsentFixture.data(["ok": true, "elicitation": answered])
+        reply = ConsentFixture.data(["ok": true, "alreadyAnswered": false, "elicitation": answered])
     }
 
     func loseReply(final: Bool = false, recorded: Bool = false) {
@@ -163,59 +163,84 @@ struct SealedTextTests {
             let record = try ElicitationRecord(wire: wire)
             #expect(record.inputsUnreadable)
             #expect(record.sealedTextInput == nil)
-            let client = try SealedTextClient(card: ConsentFixture.data(wire), choice: "deny")
-            let store = ElicitationStore(client: client)
-            let entry = SealedTextEntry(); entry.text = "invented"
             let grant = try #require(record.options.first(where: { $0.effect.isGrant }))
-            await store.tap(grant, on: record, sealedText: entry)
-            await store.tap(grant, on: record, sealedText: entry)
-            #expect(await client.calls.isEmpty)
-            await store.tap(try #require(record.options.first(where: { $0.effect.isDecline })), on: record, sealedText: entry)
-            #expect(await client.calls.count == 1)
-            #expect(entry.text.isEmpty)
-            #expect(await client.calls.first?["inputs"] == nil)
+            let decline = try #require(record.options.first(where: { $0.effect.isDecline }))
+            try checkOnlyDecline(record, grant: grant.id, decline: decline.id)
         }
     }
 
     @Test(arguments: ["secret_use", "config_plan", "flow_install", "package", "unknown"])
-    func inputsOnOtherKindsCannotGrant(_ kind: String) async throws {
-        for inputs in [[], [try SealedTextSamples.input()]] {
-            var wire = try SealedTextSamples.card(live: true); wire["kind"] = kind; wire["inputs"] = inputs
-            let record = try ElicitationRecord(wire: wire)
-            #expect(record.inputsUnreadable)
-            let client = try SealedTextClient(card: ConsentFixture.data(wire), choice: "deny")
-            let store = ElicitationStore(client: client)
-            let grant = try #require(record.options.first(where: { $0.effect.isGrant }))
-            await store.tap(grant, on: record)
-            await store.tap(grant, on: record)
-            #expect(await client.calls.isEmpty)
-            let decline = try #require(record.options.first(where: { $0.effect.isDecline }))
-            await store.tap(decline, on: record)
-            let requiresFixedDeclineID = kind == "config_plan"
-            let calls = await client.calls
-            #expect(calls.count == (requiresFixedDeclineID ? 0 : 1))
-            if !requiresFixedDeclineID {
-                #expect(calls.first?["choiceId"] as? String == decline.id)
-                #expect(calls.first?["inputs"] == nil)
-            }
+    func aTypedInputOnAnotherKindCannotGrant(_ kind: String) throws {
+        var wire = try SealedTextSamples.card(live: true)
+        wire["kind"] = kind
+        wire["inputs"] = [try SealedTextSamples.input()]
+        let record = try ElicitationRecord(wire: wire)
+        #expect(record.inputsUnreadable)
+        let grant = try #require(record.options.first(where: { $0.effect.isGrant }))
+        let decline = try #require(record.options.first(where: { $0.effect.isDecline }))
+        try checkOnlyDecline(record, grant: grant.id, decline: decline.id)
+    }
+
+    @Test func anEmptyInputListDoesNotHoldAnOrdinaryApproval() throws {
+        var wire = try SealedTextSamples.card()
+        wire["kind"] = "package"
+        wire["inputs"] = [] as [Any]
+        let phone = try ApprovalPageTests.Phone(ConsentFixture.data(wire))
+        #expect(phone.page?.what?.field == nil)
+        let grant = try #require(phone.page?.options.first { $0.allows })
+        phone.advance(1_000)
+        try phone.tap(grant.id)
+        #expect(!phone.asked.contains { if case .seal = $0 { true } else { false } })
+        let answers = phone.asked.compactMap { action -> ApprovalPageTests.Rules.Call? in
+            if case let .answer(_, call, _, _, _) = action { return call }
+            return nil
+        }
+        try #require(answers.count == 1)
+        let sent = try #require(JSONSerialization.jsonObject(with: Data(answers[0].params.utf8)) as? [String: Any])
+        #expect(sent["choiceId"] as? String == grant.id && sent["inputs"] == nil)
+    }
+
+    private func checkOnlyDecline(_ record: ElicitationRecord, grant: String, decline: String?) throws {
+        let phone = try ApprovalPageTests.Phone(record)
+        phone.advance(1_000)
+        let page = try #require(phone.page)
+        #expect(!page.options.contains { $0.allows })
+        phone.tell(.send(.init(version: page.version, choices: page.choices, option: grant)))
+        try phone.tap(grant)
+        #expect(phone.asked.allSatisfy { if case .answer = $0 { false } else { true } })
+        if let decline {
+            try phone.tap(decline)
+            guard case let .answer(_, call, _, _, _)? = phone.asked.last else { Issue.record("No plain decline"); return }
+            let sent = try #require(JSONSerialization.jsonObject(with: Data(call.params.utf8)) as? [String: Any])
+            #expect(sent["choiceId"] as? String == decline && sent["inputs"] == nil)
+        } else {
+            #expect(page.options.isEmpty)
         }
     }
 
     @Test func canonicalInfoIsExactAndBindsCardFieldAndRound() throws {
-        let input = try SealedTextInput(wire: SealedTextSamples.input())
-        #expect(String(decoding: try input.info(card: "el_1", round: 0), as: UTF8.self) ==
+        #expect(String(decoding: try sealingInfo(), as: UTF8.self) ==
                 "{\"card\":\"el_1\",\"field\":\"password\",\"round\":0,\"v\":\"ck-sealed-text/v1\"}")
-        #expect(String(decoding: try input.info(card: "el_2", round: 3), as: UTF8.self) ==
+        #expect(String(decoding: try sealingInfo(card: "el_2", round: 3), as: UTF8.self) ==
                 "{\"card\":\"el_2\",\"field\":\"password\",\"round\":3,\"v\":\"ck-sealed-text/v1\"}")
+    }
+
+    private func sealingInfo(card: String = "el_1", round: Int = 0) throws -> Data {
+        var wire = try SealedTextSamples.card()
+        wire["elicitationId"] = card
+        if round != 0 { wire["round"] = round }
+        let phone = try ApprovalPageTests.Phone(JSONSerialization.data(withJSONObject: wire))
+        return try phone.requestSeal(bytes: 6).info
     }
 
     @Test func roundTripUsesBoundInfoAndRejectsDifferentInfo() throws {
         let recipientKey = Curve25519.KeyAgreement.PrivateKey()
-        var wire = try SealedTextSamples.input()
-        wire["hpke"] = ["suite": SealedTextInput.suite, "public_key": Base64URL.encode(recipientKey.publicKey.rawRepresentation)]
-        let input = try SealedTextInput(wire: wire)
         let text = " e\u{301}🔐\n "
-        let answer = try input.seal(text, card: "el_1", round: 0)
+        let field = ApprovalField(), entry = SealedTextEntry()
+        field.entry = entry
+        entry.text = text
+        let answer = try #require(field.seal(to: recipientKey.publicKey.rawRepresentation, info: sealingInfo(), maxBytes: 128))
+        #expect(entry.text.isEmpty)
         let enc = try #require(Base64URL.decode(answer.enc))
         let ciphertext = try #require(Base64URL.decode(answer.ciphertext))
         #expect(enc.count == 32)
@@ -260,8 +285,7 @@ struct SealedTextTests {
     }
 
     @Test func opensProducerCiphertextWithAppEncodedInfo() throws {
-        let input = try SealedTextInput(wire: SealedTextSamples.input())
-        var (recipient, ciphertext) = try producerRecipient(info: input.info(card: "el_1", round: 0))
+        var (recipient, ciphertext) = try producerRecipient(info: sealingInfo())
         let plaintext = try recipient.open(ciphertext, authenticating: Data())
         #expect(plaintext == Data("invented-sudo-password".utf8))
     }
@@ -273,15 +297,14 @@ struct SealedTextTests {
 
     @Test func limitsCountExactUTF8WithoutTrimmingOrNormalization() throws {
         var wire = try SealedTextSamples.input(); wire["max_bytes"] = 4
-        let input = try SealedTextInput(wire: wire)
-        #expect(!input.accepts(""))
-        #expect(input.accepts("    "))
-        #expect(input.accepts("🔐"))
-        #expect(!input.accepts("🔐a"))
-        #expect(input.accepts("éé"))
-        #expect(!input.accepts("e\u{301}e\u{301}"))
-        #expect(throws: SealedTextError.self) { try input.seal("", card: "el_1", round: 0) }
-        #expect(throws: SealedTextError.self) { try input.seal("🔐a", card: "el_1", round: 0) }
+        let input = try SealedTextInput(wire: wire), info = try sealingInfo()
+        let field = ApprovalField(), entry = SealedTextEntry()
+        field.entry = entry
+        for (text, fits) in [("", false), ("    ", true), ("🔐", true), ("🔐a", false), ("éé", true), ("e\u{301}e\u{301}", false)] {
+            entry.text = text
+            #expect((field.seal(to: input.publicKey, info: info, maxBytes: input.maxBytes) != nil) == fits)
+            #expect(entry.text.isEmpty)
+        }
         for limit in [1, 4096] {
             wire["max_bytes"] = limit
             #expect(try SealedTextInput(wire: wire).maxBytes == limit)
@@ -290,26 +313,30 @@ struct SealedTextTests {
 
     @Test func approveAndDeclineMatchServedRequestMembers() async throws {
         for choice in ["allow_once", "deny"] {
-            let wire = try SealedTextSamples.card(live: true)
+            let wire = try SealedTextSamples.card()
             let record = try ElicitationRecord(wire: wire)
             let client = try SealedTextClient(card: ConsentFixture.data(wire), choice: choice)
-            let store = ElicitationStore(client: client)
-            var seals = 0
-            let entry = SealedTextEntry { input, text, card, round in
-                seals += 1
-                return try input.seal(text, card: card, round: round)
-            }
+            let phone = try ApprovalPageTests.Phone(record)
+            phone.advance(1_000)
+            let field = ApprovalField(), entry = SealedTextEntry()
+            field.entry = entry
             entry.text = "invented-sudo-password"
-            let option = try #require(record.option(id: choice))
-            await store.tap(option, on: record, sealedText: entry)
-            if option.effect.isGrant {
-                #expect(await client.calls.isEmpty)
-                #expect(entry.text == "invented-sudo-password")
-                await store.tap(option, on: record, sealedText: entry)
+            if choice == "allow_once" {
+                let (version, key, info, maxBytes) = try phone.requestSeal(for: choice, bytes: entry.text.utf8.count)
+                let sealed = try #require(field.seal(to: key, info: info, maxBytes: maxBytes))
+                #expect(entry.text.isEmpty)
+                phone.tell(.sealed(version: version, sealed: sealed))
+            } else {
+                let input = try #require(phone.page?.what?.field)
+                phone.tell(.fieldChanged(version: input.version, bytes: UInt(entry.text.utf8.count)))
+                try phone.tap(choice)
             }
-            #expect(entry.text.isEmpty)
+            guard case let .answer(number, call, _, _, _)? = phone.asked.last else { Issue.record("No answer was sent"); continue }
+            let now = phone.now
+            let calls = ApprovalCalls(client: { _ in client }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
+            phone.tell(.answered(number: number, end: await calls.answer(call, mayLeave: { true })))
             #expect(await client.calls.count == 1)
-            #expect(seals == (choice == "deny" ? 0 : 1))
+            #expect(phone.asked.filter { if case .seal = $0 { true } else { false } }.count == (choice == "deny" ? 0 : 1))
             let sent = try #require(await client.calls.first)
             var actual = sent.mapValues { $0 as Any }
             let sample = try SealedTextSamples.object(choice == "deny" ? "decline-request" : "approve-request")
@@ -320,7 +347,7 @@ struct SealedTextTests {
             let allowedExistingExtras: Set<String> = choice == "deny"
                 ? ["clientFeatures", "expectedRound"] : ["clientFeatures"]
             #expect(Set(actual.keys).subtracting(expected.keys).isSubset(of: allowedExistingExtras))
-            #expect(actual["clientFeatures"] as? [String] == CingulateClientFeatures.declared)
+            #expect((actual["clientFeatures"] as? [String])?.contains(ElicitationWireKeys.featureServedTime) == true)
             for extra in allowedExistingExtras { actual.removeValue(forKey: extra) }
             if choice == "allow_once" {
                 let input = try #require((actual["inputs"] as? [[String: String]])?.first)
@@ -336,7 +363,8 @@ struct SealedTextTests {
                 #expect(actual["inputs"] == nil)
             }
             #expect(NSDictionary(dictionary: actual).isEqual(to: expected))
-            #expect(store.localState(id: record.id) == .answeredHere)
+            guard case let .settled(receipt)? = phone.page?.state else { Issue.record("The recording did not settle"); continue }
+            #expect(receipt.by == .thisPhone)
         }
     }
 
@@ -348,23 +376,37 @@ struct SealedTextTests {
         options.append(["id": "broad", "label": "Allow broadly", "effect": "grant", "group": "danger"])
         wire["options"] = options
         let record = try ElicitationRecord(wire: wire)
-        let client = try SealedTextClient(card: ConsentFixture.data(wire))
-        let store = ElicitationStore(client: client)
-        let entry = SealedTextEntry()
+        let phone = try ApprovalPageTests.Phone(record)
+        let field = try #require(phone.page?.what?.field)
+        phone.advance(1_000)
         for value in ["", "🔐a"] {
-            entry.text = value
+            phone.tell(.fieldChanged(version: field.version, bytes: UInt(value.utf8.count)))
             for grant in record.options.filter(\.effect.isGrant) {
-                await store.tap(grant, on: record, sealedText: entry)
-                await store.tap(grant, on: record, sealedText: entry)
-                #expect(!store.isArmed(choiceID: grant.id, cardKey: record.id))
+                try sendField(phone, choice: grant.id)
             }
         }
-        #expect(await client.calls.isEmpty)
-        entry.text = "🔐"
+        #expect(!phone.asked.contains { if case .seal = $0 { true } else { false } })
+        #expect(!phone.asked.contains { if case .answer = $0 { true } else { false } })
         let grant = try #require(record.options.first(where: { $0.effect.isGrant }))
-        await store.tap(grant, on: record, sealedText: entry)
-        await store.tap(grant, on: record, sealedText: entry)
-        #expect(await client.calls.count == 1)
+        _ = try phone.requestSeal(for: grant.id, bytes: 4)
+        #expect(phone.asked.filter { if case .seal = $0 { true } else { false } }.count == 1)
+    }
+
+    private func sendField(_ phone: ApprovalPageTests.Phone, choice: String = "allow_once") throws {
+        let page = try #require(phone.page)
+        phone.tell(.send(.init(version: page.version, choices: page.choices, option: choice)))
+    }
+
+    private func submitField(_ phone: ApprovalPageTests.Phone, entry: SealedTextEntry) throws -> (UInt64, ApprovalPageTests.Rules.Call) {
+        let box = ApprovalField()
+        box.entry = entry
+        let (version, key, info, maxBytes) = try phone.requestSeal(bytes: entry.text.utf8.count)
+        phone.tell(.sealed(version: version, sealed: box.seal(to: key, info: info, maxBytes: maxBytes)))
+        guard case let .answer(number, call, _, _, _)? = phone.asked.last else {
+            Issue.record("No action sent the sealed answer")
+            throw CocoaError(.coderInvalidValue)
+        }
+        return (number, call)
     }
 
     @Test func lostReplyReadsRecordedOutcomeWithoutSealingAgain() async throws {
@@ -372,52 +414,45 @@ struct SealedTextTests {
         let record = try ElicitationRecord(wire: wire)
         let client = try SealedTextClient(card: ConsentFixture.data(wire))
         await client.loseReply(recorded: true)
-        let store = ElicitationStore(client: client)
-        var seals = 0
-        let entry = SealedTextEntry { input, text, card, round in
-            seals += 1
-            return try input.seal(text, card: card, round: round)
-        }
+        let phone = try ApprovalPageTests.Phone(record)
+        let entry = SealedTextEntry()
         entry.text = "invented"
-        let grant = try #require(record.options.first(where: { $0.effect.isGrant }))
-        await store.tap(grant, on: record, sealedText: entry)
-        await store.tap(grant, on: record, sealedText: entry)
-        await store.resolveAwaitedAnswer(id: record.id)
-        await store.tap(grant, on: record, sealedText: entry)
-        #expect(seals == 1)
+        let (number, call) = try submitField(phone, entry: entry)
+        let now = phone.now
+        let calls = ApprovalCalls(client: { _ in client }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
+        let end = await calls.answer(call, mayLeave: { true })
+        guard case let .answered(body, _) = end else { Issue.record("The recorded effect wasn't recovered"); return }
+        let result = try #require(JSONSerialization.jsonObject(with: body) as? [String: Any])
+        #expect((result["elicitation"] as? [String: Any])?["input_supplied"] as? Bool == true)
+        phone.tell(.answered(number: number, end: end))
+        try sendField(phone)
+        #expect(phone.asked.filter { if case .seal = $0 { true } else { false } }.count == 1)
         #expect(await client.calls.count == 1)
         #expect(await client.lookups == 1)
-        #expect(store.record(id: record.id)?.inputSupplied == true)
+        #expect(phone.page?.what?.field == nil)
         #expect(entry.text.isEmpty)
     }
 
-    @Test func unknownReplyThenFreshReadNeverResendsAndOpenCardNeedsRetyping() async throws {
+    @Test func oneAdapterCallReadsTheCardOnceWhenTheEffectCannotBeFound() async throws {
         let wire = try SealedTextSamples.card(live: true)
         let record = try ElicitationRecord(wire: wire)
         let client = try SealedTextClient(card: ConsentFixture.data(wire))
-        await client.loseReply()
-        let store = ElicitationStore(client: client)
-        var seals = 0
-        let entry = SealedTextEntry { input, text, card, round in
-            seals += 1
-            return try input.seal(text, card: card, round: round)
-        }
+        await client.loseReply(final: true)
+        let phone = try ApprovalPageTests.Phone(record)
+        let entry = SealedTextEntry()
         entry.text = "invented"
-        let grant = try #require(record.options.first(where: { $0.effect.isGrant }))
-        await store.tap(grant, on: record, sealedText: entry)
-        await store.tap(grant, on: record, sealedText: entry)
-        #expect(store.localState(id: record.id) == .settling)
+        let (_, call) = try submitField(phone, entry: entry)
         #expect(entry.text.isEmpty)
-        await store.tap(grant, on: record, sealedText: entry)
-        await client.makeLookupFinal()
-        await store.resolveAwaitedAnswer(id: record.id)
-        #expect(store.canAnswer(record))
-        #expect(await client.reads >= 2)
-        await store.tap(grant, on: record, sealedText: entry)
-        await store.tap(grant, on: record, sealedText: entry)
-        #expect(seals == 1)
+        let now = phone.now
+        let calls = ApprovalCalls(client: { _ in client }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
+        guard case let .notKnown(came?) = await calls.answer(call, mayLeave: { true }) else {
+            Issue.record("The adapter did not return the fresh reading with the unknown outcome"); return
+        }
+        let fresh = try ElicitationRecord(wire: JSONSerialization.jsonObject(with: came.card))
+        #expect(fresh.isPending && fresh.elicitationID == record.elicitationID)
+        #expect(await client.lookups == 1)
+        #expect(await client.reads == 1)
         #expect(await client.calls.count == 1)
-        #expect(store.failure?.text == ElicitationFailure.notAnsweredLine)
     }
 
     @Test func leavingForegroundWipesTheValueAndTheNativeField() {

@@ -83,7 +83,7 @@ final class FlowDateText {
         guard let minute = number(fields[0], below: 60), let hour = number(fields[1], below: 24) else { return nil }
         let id = zone ?? "UTC"
         guard let scheduleZone = TimeZone(identifier: id) else { return nil }
-        let time = "\(String(format: "%02d:%02d", hour, minute))\(zoneName(scheduleZone, as: id))"
+        let time = "\(SentenceValues(now: now, locale: locale, calendar: calendar).time(hour: hour, minute: minute))\(zoneName(scheduleZone, as: id))"
         switch fields[4] {
         case "*": return String(localized: .Flows.flowDaily(time: time))
         case "1-5": return String(localized: .Flows.flowWeekdays(time: time))

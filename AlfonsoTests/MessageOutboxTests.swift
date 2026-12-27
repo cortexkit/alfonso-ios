@@ -820,6 +820,9 @@ struct SendProblemTests {
         let changed = problem("account_selection_final", ["cause": .string("spending_placement_changed")])
         #expect(changed.kind == .triesEnded, "only the person sends it again")
         #expect(changed.explanation == "The spending check was for a different key or cost. Send it again to check the current cost.")
+        let unchecked = problem("pre_user_unavailable")
+        #expect(unchecked.kind == .triesEnded, "nothing was kept, so the same message can go again")
+        #expect(unchecked.explanation == "A part of CortexKit couldn't check your message.")
         #expect(problem("account_selection_final").kind == .refused)
         #expect(problem("a_later_code", names).kind == .refused)
     }

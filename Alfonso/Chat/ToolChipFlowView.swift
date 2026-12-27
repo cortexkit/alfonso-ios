@@ -36,7 +36,7 @@ final class ToolChipView: UIControl {
         withConfiguration: UIImage.SymbolConfiguration(pointSize: 11))
     private static let nameFont = UIFont.systemFont(ofSize: 11)
     private static let noticeFont = UIFont.systemFont(ofSize: 10)
-    private static let noticeCountWidth = ceil((" · 99 notices" as NSString).size(withAttributes: [.font: noticeFont]).width)
+    private static let noticeCountWidth = ceil((" · \(SessionNotice.countLabel(99) ?? "")" as NSString).size(withAttributes: [.font: noticeFont]).width)
     private static let pixelScale = UIGraphicsImageRendererFormat.default().scale
     #if DEBUG
     static var didCreateForTesting: (() -> Void)?
@@ -89,14 +89,12 @@ final class ToolChipView: UIControl {
         addSubview(noticeLabel)
 
         isUserInteractionEnabled = false
-        let outcome: String
-        switch call?.unanswered {
-        case "not_executed": outcome = ", didn't run: the step limit was reached"
-        case "denied": outcome = ", didn't run: this tool isn't available to the Fonso"
-        case .some: outcome = ", didn't run"
-        case .none: outcome = failed ? ", failed" : ""
+        accessibilityLabel = switch call?.unanswered {
+        case "not_executed": String(localized: .Chat.chipStepLimit(title: title))
+        case "denied": String(localized: .Chat.chipDenied(title: title))
+        case .some: String(localized: .Chat.chipNotRunSaid(title: title))
+        case .none: failed ? String(localized: .Chat.chipFailed(title: title)) : title
         }
-        accessibilityLabel = title + outcome
         naturalSize = Self.naturalSize(text: baseTitle, reservesNoticeSpace: call?.callKey != nil && notices != nil)
         baseAccessibilityLabel = accessibilityLabel ?? ""
         noticeStore = notices
@@ -135,7 +133,7 @@ final class ToolChipView: UIControl {
     override var intrinsicContentSize: CGSize { naturalSize }
 
     private static func labelText(_ title: String, unanswered: Bool) -> String {
-        title + (unanswered ? " · didn't run" : "")
+        unanswered ? "\(title) · \(String(localized: .Chat.chipNotRun))" : title
     }
 
     static func naturalSize(name: String, call: AgentToolCall?, reservesNoticeSpace: Bool) -> CGSize {

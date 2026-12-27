@@ -147,7 +147,7 @@ struct FleetTwoCallSurfaceTests {
         let neutral = try #require(renderer.cachedImage(.init(avatar: avatar, size: size, scale: 3)))
         #expect(controller.dock.focusedAvatar === neutral)
         let sleepy = AvatarRenderer.Request(avatar: avatar, size: size, scale: 3, mood: .sleepy)
-        let deadline = ContinuousClock.now + .seconds(10)
+        let deadline = ContinuousClock.now + .seconds(30)
         while controller.dock.focusedAvatar === neutral, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }

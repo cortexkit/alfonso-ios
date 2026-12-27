@@ -3,7 +3,7 @@ import UIKit
 /// The strip under the status bar that says this version of the app is too
 /// old. It can't be dismissed, because nothing but an update ends the state.
 final class AppTooOldBar: UIView {
-    static let updateTitle = "Update"
+    static let updateTitle = String(localized: .Shared.appUpdate)
     private static let buttonStyle = PaperButton.Style(kind: .primary, compact: true)
     private static let side: CGFloat = 16
     private static let vertical: CGFloat = 8
@@ -101,7 +101,7 @@ final class AppTooOldBar: UIView {
 /// Takes the whole window while no computer is connected: without one, a
 /// strip above pages that can't load would leave the person guessing.
 final class AppTooOldScreen: UIView {
-    static let reassurance = "Everything on this phone stays as it is."
+    static let reassurance = String(localized: .Shared.appTooOldStays)
     private static let buttonStyle = PaperButton.Style(kind: .primary)
     private static let side: CGFloat = 24
     private static let widest: CGFloat = 420

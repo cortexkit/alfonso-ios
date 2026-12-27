@@ -13,6 +13,8 @@ final class PaperPageTopBar: UIView {
     }
 
     static let buttonSide: CGFloat = 44
+    /// What VoiceOver calls the button that leads back.
+    static let backLabel = String(localized: .Shared.hireBack)
     private static let side: CGFloat = 16
     private static let top: CGFloat = 4
     private static let bottom: CGFloat = 10
@@ -67,7 +69,7 @@ final class PaperPageTopBar: UIView {
             titleImage.accessibilityElementsHidden = true
             addSubview(titleImage)
         }
-        backButton.accessibilityLabel = "Back"
+        backButton.accessibilityLabel = Self.backLabel
         backButton.addAction(UIAction { _ in onBack() }, for: .touchUpInside)
         addSubview(backButton)
         if let trailing, let trailingButton {
@@ -93,8 +95,18 @@ final class PaperPageTopBar: UIView {
         }
     }
 
+    /// For a page that nothing leads back from.
+    var backIsHidden: Bool {
+        get { backButton.isHidden }
+        set {
+            backButton.isHidden = newValue
+            updateAccessibilityElements()
+        }
+    }
+
     private func updateAccessibilityElements() {
-        accessibilityElements = [backButton, title] + (trailingButton.map { $0.isHidden ? [] : [$0 as Any] } ?? [])
+        // VoiceOver goes to every view in this list, also to a hidden one.
+        accessibilityElements = [backButton, title, trailingButton].compactMap(\.self).filter { !$0.isHidden }
     }
 
     private static var titleFont: UIFont { .systemFont(ofSize: 17, weight: .semibold) }

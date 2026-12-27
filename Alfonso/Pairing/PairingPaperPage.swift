@@ -175,8 +175,8 @@ class PairingPaperPage: MenuScrollPage {
         super.viewDidLoad()
         scroll.rowGap = PairingPaperMenu.gap
         setBar(barTitle)
-        if let bar = view.subviews.first(where: { $0 is PaperPageTopBar }) {
-            bar.subviews.first { $0.accessibilityLabel == "Back" }?.isHidden = true
+        if let bar = view.subviews.compactMap({ $0 as? PaperPageTopBar }).first {
+            bar.backIsHidden = true
             for title in bar.subviews.compactMap({ $0 as? UILabel }) { title.accessibilityTraits = .header }
             view.accessibilityElements = [scroll, bar]
         }

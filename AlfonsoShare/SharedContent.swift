@@ -18,13 +18,13 @@ struct SharedContent: Equatable, Sendable {
     var files: [File] = []
     var fileError: String? = nil
 
-    var photoSummary: String { photos.count == 1 ? "1 photo" : "\(photos.count) photos" }
+    var photoSummary: String { String(localized: .AlfonsoShare.sharePhotos(count: photos.count)) }
     var attachmentCount: Int { photos.count + files.count }
     var includesFiles: Bool { !files.isEmpty || fileError != nil }
     var attachmentSummary: String {
-        let fileSummary = files.count == 1 ? "1 file" : "\(files.count) files"
+        let fileSummary = String(localized: .AlfonsoShare.shareFiles(count: files.count))
         if photos.isEmpty { return fileSummary }
-        return files.isEmpty ? photoSummary : "\(photoSummary) and \(fileSummary)"
+        return files.isEmpty ? photoSummary : String(localized: .AlfonsoShare.sharePhotosAndFiles(photos: photoSummary, files: fileSummary))
     }
 
     @MainActor
@@ -46,7 +46,7 @@ struct SharedContent: Equatable, Sendable {
                         continue
                     }
                     if let root, let photo = await loadPhoto(from: provider, root: root) { content.photos.append(photo) }
-                    else { content.photoError = "A shared photo couldn't be read." }
+                    else { content.photoError = String(localized: .AlfonsoShare.sharePhotoUnreadable) }
                     continue
                 }
                 switch await loadItem(from: provider, root: root, roomForAttachment: roomForAttachment) {
@@ -61,23 +61,23 @@ struct SharedContent: Equatable, Sendable {
                     if content.text == nil { content.text = text }
                 case let .photo(photo):
                     if let photo { content.photos.append(photo) }
-                    else { content.photoError = "A shared photo couldn't be read." }
+                    else { content.photoError = String(localized: .AlfonsoShare.sharePhotoUnreadable) }
                 case let .file(file):
                     if let file { content.files.append(file) }
-                    else { content.fileError = "A shared file couldn't be read." }
+                    else { content.fileError = String(localized: .AlfonsoShare.shareFileUnreadable) }
                 case .tooManyPhotos:
                     exceededCount = true
                 case .tooManyFiles:
                     exceededCount = true
-                    content.fileError = "A share can carry up to four items."
+                    content.fileError = String(localized: .AlfonsoShare.shareTooMany)
                 case nil:
                     break
                 }
             }
         }
         if exceededCount {
-            if content.includesFiles { content.fileError = "A share can carry up to four items." }
-            else { content.photoError = "A share can carry up to four photos." }
+            if content.includesFiles { content.fileError = String(localized: .AlfonsoShare.shareTooMany) }
+            else { content.photoError = String(localized: .AlfonsoShare.shareTooManyPhotos) }
         }
         // Text that is only a web address is the link itself, shared by an app
         // that offers no link type.

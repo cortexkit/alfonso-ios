@@ -17,7 +17,7 @@ struct ElicitationLocalSecretServedV13RenderTests {
                 window.frame = CGRect(x: 0, y: 0, width: 390, height: 1_900)
                 window.overrideUserInterfaceStyle = style
                 let screen = ElicitationScreen(
-                    elicitationID: record.id, store: store, directory: ChoicePhone.directory(["agent-A": "Build coordinator"]),
+                    elicitationID: record.id, store: store, computerNames: ["Studio"], directory: ChoicePhone.directory(["agent-A": "Build coordinator"]),
                     clock: { LocalSecretServedV13Samples.now }, factsExpanded: true,
                     sleep: { _ in try? await Task.sleep(for: .seconds(60)) })
                 window.rootViewController = screen
@@ -27,7 +27,7 @@ struct ElicitationLocalSecretServedV13RenderTests {
                 if record.isSecretUse {
                     let items = SecretUseCard.items(record, members: store.secretVaultMembers)
                     let local = try #require(items.first?.statement?.localUse)
-                    expectedHeading = local.title(computer: "the computer")
+                    expectedHeading = local.title(computer: "Studio")
                     #expect(store.secretUseModel(for: record).allowBlocker(
                         record, items: items, nowMillis: LocalSecretServedV13Samples.filedAt) == nil)
                 } else {
@@ -36,6 +36,7 @@ struct ElicitationLocalSecretServedV13RenderTests {
                 #expect(await WatchTestSupport.eventually {
                     SecretUseSamples.accessibilityLabels(in: window).contains(expectedHeading)
                 })
+                if record.sealedTextInput != nil { try #require(await WatchTestSupport.eventually { secureField(in: window) != nil }) }
                 window.layoutIfNeeded()
                 let labels = SecretUseSamples.accessibilityLabels(in: window)
                 let visible = (labels + nativeText(in: window)).joined(separator: "\n")

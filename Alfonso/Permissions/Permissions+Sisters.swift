@@ -157,6 +157,11 @@ nonisolated extension LocalizedStringResource.Permissions {
         return permNoneStanding(modules: modules, computer: computer)
     }
 
+    static func permRevokeFailed(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return permRevokeFailedNoComputer }
+        return permRevokeFailed(computer: computer)
+    }
+
     static func permRevokeFailedNotAllowed(computer: String?) -> LocalizedStringResource {
         guard let computer else { return permRevokeFailedNotAllowedNoComputer }
         return permRevokeFailedNotAllowed(computer: computer)

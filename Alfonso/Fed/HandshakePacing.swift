@@ -178,8 +178,6 @@ final class HandshakePacer: Sendable {
 /// unreachable, because it is not, and it must not read as permanent, because
 /// it ends by itself.
 struct HandshakePacingError: LocalizedError, Equatable {
-    static let readerMessage = "Reconnecting in a few seconds."
-
     let nanosUntilNextToken: UInt64
 
     var errorDescription: String? { Self.readerMessage }

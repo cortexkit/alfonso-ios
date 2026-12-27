@@ -111,7 +111,7 @@ enum AccountComputers {
                   seen.insert(key).inserted
             else { return nil }
             let name = row.name.trimmingCharacters(in: .whitespacesAndNewlines)
-            return AccountComputer(key: key, name: name.isEmpty ? "Unnamed computer" : name, online: row.online)
+            return AccountComputer(key: key, name: name.isEmpty ? HiringWords.unnamedComputer : name, online: row.online)
         }
         .sorted {
             let order = $0.name.localizedStandardCompare($1.name)

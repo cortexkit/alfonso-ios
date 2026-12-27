@@ -1,0 +1,2028 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "cancel": {
+      "comment": "Button that closes a sheet without a change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "conn_no_computers": {
+      "comment": "Message in place of the list when the app isn’t connected to any computer. Paired means linked with this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No computers are paired."
+          }
+        }
+      }
+    },
+    "journey_away": {
+      "comment": "State beside a computer that can’t be picked because it can’t be reached.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not connected"
+          }
+        }
+      }
+    },
+    "quotas_refresh": {
+      "comment": "Button below that message. It reads the list again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        }
+      }
+    },
+    "secret_add": {
+      "comment": "VoiceOver label of the plus button at the top of the page. A secret is a key or password that AI partners may use.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a secret"
+          }
+        }
+      }
+    },
+    "setup_computer_away": {
+      "comment": "Message when a computer can’t be reached; computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn’t answering."
+          }
+        }
+      }
+    },
+    "sign_in_access": {
+      "comment": "Heading above what the reader has allowed to use this sign-in. Each line below can be removed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access you gave"
+          }
+        }
+      }
+    },
+    "sign_in_added": {
+      "comment": "Last part of the line below a key’s name, after a middle dot, so it begins small; date: the day and the month, such as 2 Sep.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "added %(date)@"
+          }
+        }
+      }
+    },
+    "sign_in_again_on": {
+      "comment": "Says where the reader can repair an expired account; the phone can’t do it. computer: the name of the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in again on %(computer)@"
+          }
+        }
+      }
+    },
+    "sign_in_another_computer": {
+      "comment": "Stands alone in place of a computer’s name that isn’t known: as a value beside “Kept on”, or as the title of a version of a key.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another computer"
+          }
+        }
+      }
+    },
+    "sign_in_api_key": {
+      "comment": "First part of the line below a key’s name, before middle dots: the kind of the entry. Other facts follow, such as “work” and “added 2 Sep”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key"
+          }
+        }
+      }
+    },
+    "sign_in_as": {
+      "comment": "Label beside an account’s e-mail address or name, on the page of one sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed in as"
+          }
+        }
+      }
+    },
+    "sign_in_by_plan": {
+      "comment": "How using an account is paid for: the subscription already covers it. A value on the page and a choice in the sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Covered by a plan"
+          }
+        }
+      }
+    },
+    "sign_in_by_plan_text": {
+      "comment": "Explanation below the choice “Covered by a plan”. Spending limits are the amounts the reader allows AI partners to spend.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use this for a subscription or an always-free key. Spending limits won’t apply to this key."
+          }
+        }
+      }
+    },
+    "sign_in_changed_meanwhile": {
+      "comment": "Message when a key or secret is no longer the one that the reader saw, so nothing was changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This has changed in the meantime. Look at it again."
+          }
+        }
+      }
+    },
+    "sign_in_changes_elsewhere": {
+      "comment": "The same line when the name of that computer isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes happen on the computer that keeps it."
+          }
+        }
+      }
+    },
+    "sign_in_changes_on": {
+      "comment": "Line at the end of the page of a copy; computer: the name of the computer where the original can be changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes happen on %(computer)@."
+          }
+        }
+      }
+    },
+    "sign_in_choose_version": {
+      "comment": "Button on the page of a key that has several versions. The dots say that a sheet follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a version…"
+          }
+        }
+      }
+    },
+    "sign_in_confirm": {
+      "comment": "State of an account that its company has stopped until the reader confirms it; provider: the company, such as Google.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(provider)@ wants you to confirm this account"
+          }
+        }
+      }
+    },
+    "sign_in_confirm_note": {
+      "comment": "Explanation below the state that an account has to be confirmed; provider: the company. The page is a web page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing uses this sign-in until you confirm the account on %(provider)@’s page."
+          }
+        }
+      }
+    },
+    "sign_in_confirmed_it": {
+      "comment": "Button the reader taps after confirming the account on the company’s web page. The app then tries the account again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I’ve confirmed it"
+          }
+        }
+      }
+    },
+    "sign_in_copy": {
+      "comment": "Line below the name of a sign-in whose original is on another computer. This one only has a copy; computer: the name of the computer with the original.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A copy kept on %(computer)@"
+          }
+        }
+      }
+    },
+    "sign_in_copy__another_computer": {
+      "comment": "The same line when the name of the computer with the original isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A copy kept on another computer"
+          }
+        }
+      }
+    },
+    "sign_in_cost": {
+      "comment": "Label beside how using this account or key is paid for, such as “Pay per use”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cost"
+          }
+        }
+      }
+    },
+    "sign_in_cost_default": {
+      "comment": "Value beside “Cost” that the reader didn’t choose; value: “Covered by a plan” or “Pay per use”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(value)@ · Default"
+          }
+        }
+      }
+    },
+    "sign_in_cost_note": {
+      "comment": "Line below the choices in the sheet about the cost. The provider is the company that the account belongs to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It doesn’t change your plan with the provider."
+          }
+        }
+      }
+    },
+    "sign_in_cost_title": {
+      "comment": "Title of the sheet where the reader says how using an account is paid for; name: the account or key, such as OpenAI · work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cost of %(name)@"
+          }
+        }
+      }
+    },
+    "sign_in_cost_unknown": {
+      "comment": "Value beside “Cost” when the app doesn’t know how using the account is paid for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        }
+      }
+    },
+    "sign_in_cost_withdrawn": {
+      "comment": "Line in the sheet about the cost. The list comes from outside and couldn’t be verified. CortexKit is a product name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit no longer trusts its list of AI models and prices. You can still set the cost."
+          }
+        }
+      }
+    },
+    "sign_in_created": {
+      "comment": "Line below a version of a key; date: when it was saved, such as 14 Dec 2026 at 10:42.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created %(date)@"
+          }
+        }
+      }
+    },
+    "sign_in_damaged": {
+      "comment": "State of a damaged entry. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vault can’t read this"
+          }
+        }
+      }
+    },
+    "sign_in_damaged_note": {
+      "comment": "Explanation on the page of a damaged entry. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vault can’t read this. Remove it, then sign in or add the key again."
+          }
+        }
+      }
+    },
+    "sign_in_default": {
+      "comment": "Choice in the sheet about the cost: the reader decides nothing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the default"
+          }
+        }
+      }
+    },
+    "sign_in_default_text": {
+      "comment": "Explanation below “Use the default”. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let the vault use the plan or the type of key."
+          }
+        }
+      }
+    },
+    "sign_in_delete": {
+      "comment": "Button that deletes an account or key; name: its name, such as OpenAI. The dots say that a confirmation follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %(name)@…"
+          }
+        }
+      }
+    },
+    "sign_in_found_badge": {
+      "comment": "Small badge beside the plan that the reader didn’t choose. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Found by the vault"
+          }
+        }
+      }
+    },
+    "sign_in_gone": {
+      "comment": "Message in place of the page of one sign-in after it was removed somewhere else.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This sign-in or key is no longer available."
+          }
+        }
+      }
+    },
+    "sign_in_home_checked": {
+      "comment": "Line below the name of the computer that keeps the original: this copy is known to be right.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked with that computer"
+          }
+        }
+      }
+    },
+    "sign_in_home_not_yet": {
+      "comment": "Line below the name of the computer that keeps the original.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not checked with that computer yet"
+          }
+        }
+      }
+    },
+    "sign_in_home_problem": {
+      "comment": "Line below the name of the computer that keeps the original. It is the sign-in or key.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That computer reports a problem with it"
+          }
+        }
+      }
+    },
+    "sign_in_in_use": {
+      "comment": "Small badge beside the version of a key that this computer uses now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In use here"
+          }
+        }
+      }
+    },
+    "sign_in_ineligible": {
+      "comment": "State of an account without the right to use a service; provider: the company, such as Google; name: the service, such as Antigravity.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(provider)@ says this account can’t use %(name)@"
+          }
+        }
+      }
+    },
+    "sign_in_ineligible_note": {
+      "comment": "Explanation when an account may not use a service; provider: the company. The page is a web page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing uses this sign-in. %(provider)@ gives no page to fix this from here."
+          }
+        }
+      }
+    },
+    "sign_in_keep_on_one": {
+      "comment": "Button that confirms the choice of the one computer that keeps a secret.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep on one computer"
+          }
+        }
+      }
+    },
+    "sign_in_keep_on_one_menu": {
+      "comment": "Entry in the menu of a secret. The dots say that the reader picks the computer next.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep on one computer…"
+          }
+        }
+      }
+    },
+    "sign_in_keep_only_on": {
+      "comment": "Button that leaves a key or secret on one computer and deletes it on the others; computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep only on %(computer)@"
+          }
+        }
+      }
+    },
+    "sign_in_kept_on": {
+      "comment": "Label beside the name of the computer that stores the original of this sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kept on"
+          }
+        }
+      }
+    },
+    "sign_in_label": {
+      "comment": "Label beside the name of an account or key, on the page of something that was allowed to use it. A noun: the account, not the act of signing in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in"
+          }
+        }
+      }
+    },
+    "sign_in_leaves_unknown": {
+      "comment": "Warning below the choice “Use the default” in the sheet about the cost. CortexKit is a product name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you remove this setting, the cost will be unknown until CortexKit has a verified model list."
+          }
+        }
+      }
+    },
+    "sign_in_let_find": {
+      "comment": "Button that drops the reader’s own choice of plan. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let the vault find it"
+          }
+        }
+      }
+    },
+    "sign_in_loses_bytes": {
+      "comment": "Warning in the sheet about the cost, when the choice drops the free amount for each month that the reader had set. It counts bytes of text in the encoding UTF-8. amount: the number, such as 1,000 or 2.5; count only picks the form of the word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving removes the monthly allowance of %(amount)@ %#@count@."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "UTF-8 byte"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "UTF-8 bytes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sign_in_loses_characters": {
+      "comment": "Warning in the sheet about the cost, when the choice drops the free amount for each month that the reader had set. It counts characters of text. amount: the number, such as 1,000 or 2.5; count only picks the form of the word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving removes the monthly allowance of %(amount)@ %#@count@."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "character"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "characters"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sign_in_loses_dollars": {
+      "comment": "Warning in the sheet about the cost, when the choice drops the free amount for each month that the reader had set; amount: money, such as $5.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving removes the %(amount)@ monthly allowance."
+          }
+        }
+      }
+    },
+    "sign_in_loses_images": {
+      "comment": "Warning in the sheet about the cost, when the choice drops the free amount for each month that the reader had set. It counts images. amount: the number, such as 1,000 or 2.5; count only picks the form of the word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving removes the monthly allowance of %(amount)@ %#@count@."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "image"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "images"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sign_in_loses_other_unit": {
+      "comment": "The same warning for a unit that the app doesn’t know; amount: the number, such as 1,000; unit: an English code from the computer, such as page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving removes the monthly allowance of %(amount)@ %(unit)@."
+          }
+        }
+      }
+    },
+    "sign_in_loses_requests": {
+      "comment": "Warning in the sheet about the cost, when the choice drops the free amount for each month that the reader had set. It counts requests to a service. amount: the number, such as 1,000 or 2.5; count only picks the form of the word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving removes the monthly allowance of %(amount)@ %#@count@."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "request"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "requests"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sign_in_loses_results": {
+      "comment": "Warning in the sheet about the cost, when the choice drops the free amount for each month that the reader had set. It counts results of a search. amount: the number, such as 1,000 or 2.5; count only picks the form of the word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving removes the monthly allowance of %(amount)@ %#@count@."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "result"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "results"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sign_in_loses_seconds": {
+      "comment": "Warning in the sheet about the cost, when the choice drops the free amount for each month that the reader had set. It counts seconds of sound or video. amount: the number, such as 1,000 or 2.5; count only picks the form of the word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving removes the monthly allowance of %(amount)@ %#@count@."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "second"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "seconds"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sign_in_loses_text_units": {
+      "comment": "Warning in the sheet about the cost, when the choice drops the free amount for each month that the reader had set. It counts units of text in the encoding UTF-16. amount: the number, such as 1,000 or 2.5; count only picks the form of the word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving removes the monthly allowance of %(amount)@ %#@count@."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "UTF-16 unit"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "UTF-16 units"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sign_in_loses_tokens": {
+      "comment": "Warning in the sheet about the cost, when the choice drops the free amount for each month that the reader had set. It counts tokens, the pieces of text that AI models count. amount: the number, such as 1,000 or 2.5; count only picks the form of the word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving removes the monthly allowance of %(amount)@ %#@count@."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "token"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "tokens"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sign_in_loses_videos": {
+      "comment": "Warning in the sheet about the cost, when the choice drops the free amount for each month that the reader had set. It counts videos. amount: the number, such as 1,000 or 2.5; count only picks the form of the word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving removes the monthly allowance of %(amount)@ %#@count@."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "video"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "videos"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sign_in_manage_on": {
+      "comment": "Row on the page of a sign-in that several computers have. It opens the settings of the one on this computer; computer: a name such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage on %(computer)@"
+          }
+        }
+      }
+    },
+    "sign_in_needs": {
+      "comment": "State of an account whose sign-in has expired.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs a new sign-in"
+          }
+        }
+      }
+    },
+    "sign_in_needs_note": {
+      "comment": "Explanation below the state “Needs a new sign-in”. Nothing means no AI partner and no service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This sign-in stopped working. Nothing can use it until you sign in again."
+          }
+        }
+      }
+    },
+    "sign_in_not_changed": {
+      "comment": "Below the card of a sign-in or key, after the computer refused a change such as signing out or setting its plan. The reason follows as a sentence of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not changed."
+          }
+        }
+      }
+    },
+    "sign_in_not_working": {
+      "comment": "State of an account or key when the app doesn’t know the reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not working"
+          }
+        }
+      }
+    },
+    "sign_in_only_on": {
+      "comment": "Fact beside a key or secret that isn’t shared; computer: the name of the one computer that has it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only on %(computer)@"
+          }
+        }
+      }
+    },
+    "sign_in_open_on": {
+      "comment": "Row on the page of a sign-in that several computers have, for a copy that can’t be changed there; computer: the name of the computer whose page it opens.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open on %(computer)@"
+          }
+        }
+      }
+    },
+    "sign_in_open_page": {
+      "comment": "Button that opens a web page about the problem, when its company isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the page"
+          }
+        }
+      }
+    },
+    "sign_in_open_provider": {
+      "comment": "Button that opens the company’s web page; provider: the company, such as Google.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open %(provider)@’s page"
+          }
+        }
+      }
+    },
+    "sign_in_other_note": {
+      "comment": "Explanation below the state “Not working”. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vault reports a state this app doesn’t know."
+          }
+        }
+      }
+    },
+    "sign_in_others_delete": {
+      "comment": "Line below that question: what happens to the secret on all other computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your other computers delete it."
+          }
+        }
+      }
+    },
+    "sign_in_per_use": {
+      "comment": "How using an account is paid for: each use costs money. A value on the page and a choice in the sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pay per use"
+          }
+        }
+      }
+    },
+    "sign_in_per_use_text": {
+      "comment": "Explanation below the choice “Pay per use”. Spending limits are the amounts the reader allows AI partners to spend.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending limits apply to usage beyond any free allowance."
+          }
+        }
+      }
+    },
+    "sign_in_phone_unknown": {
+      "comment": "Message when a change was refused; computer: the name of the computer. “It” is the phone. Computers is the name of a page in this app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn’t know this phone any more. Pair it again under Computers."
+          }
+        }
+      }
+    },
+    "sign_in_plan": {
+      "comment": "Label beside the subscription of an account, such as Pro or Max. Not an intention.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        }
+      }
+    },
+    "sign_in_plan_by_month": {
+      "comment": "Name of a subscription that its company gives no name of its own, in the list of plans; provider: the company, such as OpenAI; price: such as $100.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(provider)@, %(price)@ a month"
+          }
+        }
+      }
+    },
+    "sign_in_plan_by_period": {
+      "comment": "Name of a subscription that its company gives no name of its own, in the list of plans; provider: the company, such as OpenAI; price: such as $100. period: an English word for any other span of time, as the price list has it, such as week.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(provider)@, %(price)@ a %(period)@"
+          }
+        }
+      }
+    },
+    "sign_in_plan_by_year": {
+      "comment": "Name of a subscription that its company gives no name of its own, in the list of plans; provider: the company, such as OpenAI; price: such as $100.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(provider)@, %(price)@ a year"
+          }
+        }
+      }
+    },
+    "sign_in_plan_found": {
+      "comment": "Value beside “Plan” when the reader didn’t set the plan; name: the plan, such as Max. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@, found by the vault"
+          }
+        }
+      }
+    },
+    "sign_in_plan_title": {
+      "comment": "Title of the sheet where the reader picks the subscription of an account; name: the account, such as OpenAI.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@’s plan"
+          }
+        }
+      }
+    },
+    "sign_in_plans_withdrawn": {
+      "comment": "Line on the page of an account whose plan can’t be chosen now. The list comes from outside and couldn’t be verified. CortexKit is a product name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit no longer trusts its list of AI models and prices. You can choose a plan when it has a verified list again."
+          }
+        }
+      }
+    },
+    "sign_in_problem": {
+      "comment": "State of an account when the app doesn’t know which problem it has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There’s a problem with this sign-in"
+          }
+        }
+      }
+    },
+    "sign_in_problem_note": {
+      "comment": "Explanation below an unknown problem with an account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing uses this sign-in until the problem is fixed."
+          }
+        }
+      }
+    },
+    "sign_in_read_only": {
+      "comment": "Line above the list when the phone can only show it; computer: where the reader can change the sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes to these are made on %(computer)@ for now."
+          }
+        }
+      }
+    },
+    "sign_in_refused": {
+      "comment": "State of a key. The provider is the company that issued it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider refused this key"
+          }
+        }
+      }
+    },
+    "sign_in_refused_note": {
+      "comment": "Explanation on the page of a key that the company no longer accepts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider refused this key. Nothing can use it until you replace it."
+          }
+        }
+      }
+    },
+    "sign_in_remove_access": {
+      "comment": "Button beside something that was allowed to use this sign-in. It takes that permission away.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove access"
+          }
+        }
+      }
+    },
+    "sign_in_replace_on": {
+      "comment": "Says where the reader can replace a refused key; the phone can’t do it. computer: the name of the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace the key on %(computer)@"
+          }
+        }
+      }
+    },
+    "sign_in_save": {
+      "comment": "Button of the sheet about the cost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "sign_in_saved": {
+      "comment": "Message when a change went through although the list couldn’t be read again afterwards.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The change was saved."
+          }
+        }
+      }
+    },
+    "sign_in_services": {
+      "comment": "Heading above the services that use this sign-in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linked services"
+          }
+        }
+      }
+    },
+    "sign_in_set_plan": {
+      "comment": "Button that saves the chosen subscription.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set this plan"
+          }
+        }
+      }
+    },
+    "sign_in_share_with_all": {
+      "comment": "Button for a key or secret that only one computer keeps. All computers of the reader get it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share with all your computers"
+          }
+        }
+      }
+    },
+    "sign_in_sharing_off": {
+      "comment": "Message when a key or secret couldn’t be shared or moved; computer: the name of the computer that keeps it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing between your computers is off on %(computer)@, so this stays there."
+          }
+        }
+      }
+    },
+    "sign_in_sign_out": {
+      "comment": "Button that stops using this account or key until the reader turns it back on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out"
+          }
+        }
+      }
+    },
+    "sign_in_signed_out": {
+      "comment": "State of an account or key that the reader has signed out.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed out"
+          }
+        }
+      }
+    },
+    "sign_in_signed_out_note": {
+      "comment": "Explanation below the state “Signed out”. Here means on this computer. A button “Turn back on” stands on the same page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed out here. Nothing can use it until you turn it back on."
+          }
+        }
+      }
+    },
+    "sign_in_try_it": {
+      "comment": "Button that tries an account with a problem again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try it again"
+          }
+        }
+      }
+    },
+    "sign_in_turn_on": {
+      "comment": "Button that lets a signed-out account or key be used again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn back on"
+          }
+        }
+      }
+    },
+    "sign_in_unconfirmed": {
+      "comment": "Message when the computer didn’t answer after a change was sent, so the app can’t tell whether it was made.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t confirm the change."
+          }
+        }
+      }
+    },
+    "sign_in_update_computer": {
+      "comment": "Message when the software on a computer is too old for the change; computer: its name. CortexKit is a product name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update CortexKit on %(computer)@ first."
+          }
+        }
+      }
+    },
+    "sign_in_vault_found": {
+      "comment": "Line in the sheet about the plan; plan: its name, such as Max. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vault found %(plan)@. Set it yourself only if that is wrong."
+          }
+        }
+      }
+    },
+    "sign_in_vault_no_answer": {
+      "comment": "Message when the list couldn’t be read or a change wasn’t sent. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vault didn’t answer in time."
+          }
+        }
+      }
+    },
+    "sign_in_vault_not_running": {
+      "comment": "Message when the list couldn’t be read or a change wasn’t sent. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vault isn’t running right now."
+          }
+        }
+      }
+    },
+    "sign_in_vault_unreachable": {
+      "comment": "Message when the list couldn’t be read or a change wasn’t sent. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vault can’t be reached right now."
+          }
+        }
+      }
+    },
+    "sign_in_version_title": {
+      "comment": "Title of the sheet for a key that has different values on several computers; name: the key, such as OpenAI · work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a version of %(name)@"
+          }
+        }
+      }
+    },
+    "sign_in_versions": {
+      "comment": "Badge on a key that has different values on several computers; count: how many, always two or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld version"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld versions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sign_in_versions_intro": {
+      "comment": "First line in the sheet where the reader picks one version of a key.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These keys have the same name but different values."
+          }
+        }
+      }
+    },
+    "sign_in_versions_keep": {
+      "comment": "Button that keeps one version of a key and removes the others.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep selected version"
+          }
+        }
+      }
+    },
+    "sign_in_versions_offline": {
+      "comment": "Second line below the versions of a key, about computers that can’t be reached now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline computers will switch when they next sync."
+          }
+        }
+      }
+    },
+    "sign_in_versions_outcome": {
+      "comment": "Line below the versions of a key: what the button does.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every computer will keep the selected version and remove the others."
+          }
+        }
+      }
+    },
+    "sign_in_which_keeps": {
+      "comment": "Title of the sheet where the reader picks the one computer that keeps a secret; name: the secret’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which computer keeps %(name)@?"
+          }
+        }
+      }
+    },
+    "sign_in_why_app_unproven": {
+      "comment": "Message when a change was refused because this copy of the app can’t prove where it was installed from. Alfonso is the name of the app; TestFlight and App Store are Apple’s names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only Alfonso from TestFlight or the App Store can make this change."
+          }
+        }
+      }
+    },
+    "sign_in_why_changed": {
+      "comment": "Message when a change was refused because the account or key had been changed on another device meanwhile; name: its name, such as OpenAI.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ changed somewhere else before your change arrived, so nothing was changed. This page now shows the latest. Try again."
+          }
+        }
+      }
+    },
+    "sign_in_why_changed__the_list": {
+      "comment": "The same message about the whole list of accounts and keys, with the page’s title in place of one name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-ins & keys changed somewhere else before your change arrived, so nothing was changed. This page now shows the latest. Try again."
+          }
+        }
+      }
+    },
+    "sign_in_why_conflict": {
+      "comment": "Message when a change was refused because the key has several versions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two computers saved different keys under this name. Choose one first."
+          }
+        }
+      }
+    },
+    "sign_in_why_declined": {
+      "comment": "Message after the reader answered no when asked to confirm a change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You declined. Nothing was changed."
+          }
+        }
+      }
+    },
+    "sign_in_why_elsewhere": {
+      "comment": "Message when a change was refused because the original is on another computer; computer: its name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is managed on %(computer)@."
+          }
+        }
+      }
+    },
+    "sign_in_why_elsewhere_unknown": {
+      "comment": "The same message when the name of that computer isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is managed on the computer that keeps it."
+          }
+        }
+      }
+    },
+    "sign_in_why_gone": {
+      "comment": "Message when the changed account or key doesn’t exist any more. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is no longer in the vault."
+          }
+        }
+      }
+    },
+    "sign_in_why_invalid": {
+      "comment": "Message when a change was refused because the computer doesn’t understand it. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vault didn’t accept this request."
+          }
+        }
+      }
+    },
+    "sign_in_why_not_listed": {
+      "comment": "Message when a change was refused; computer: the name of the computer that no longer knows this phone. “It” is the phone, “its page” the computer’s page in this app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn’t list this phone. Pair it again from its page."
+          }
+        }
+      }
+    },
+    "sign_in_why_other": {
+      "comment": "Message when a change was refused for a reason that the app doesn’t know. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vault refused this."
+          }
+        }
+      }
+    },
+    "sign_in_why_pairing": {
+      "comment": "Message when a change was refused; computer: the name of the computer that was asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ couldn’t check this phone in time. Try again."
+          }
+        }
+      }
+    },
+    "sign_in_why_prices": {
+      "comment": "Message when a choice of plan wasn’t saved because its price couldn’t be read again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t check the plan prices. Nothing changed. Try again."
+          }
+        }
+      }
+    },
+    "sign_in_why_prices_changed": {
+      "comment": "Message when the plans or prices are no longer the ones that the reader saw in the open sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The plan list changed. Review the current prices before saving."
+          }
+        }
+      }
+    },
+    "sign_in_why_saved_keys_off": {
+      "comment": "Message when a change was refused; computer: the name of the computer whose setting stands in the way.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing saved keys is turned off on %(computer)@. Turn it on there, then try again."
+          }
+        }
+      }
+    },
+    "sign_in_why_sign_in": {
+      "comment": "Message when a change was refused because the account’s own sign-in has expired.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in again first."
+          }
+        }
+      }
+    },
+    "sign_in_why_sign_ins_off": {
+      "comment": "Message when a change was refused; computer: the name of the computer whose setting stands in the way.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing sign-ins is turned off on %(computer)@. Turn it on there, then try again."
+          }
+        }
+      }
+    },
+    "sign_in_why_store": {
+      "comment": "Message when a change failed while it was being saved. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vault couldn’t do this. Try again."
+          }
+        }
+      }
+    },
+    "sign_in_why_sync": {
+      "comment": "Message when a change was refused; computer: the name of the computer that was asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn’t sharing keys with your other computers yet."
+          }
+        }
+      }
+    },
+    "sign_in_why_timed_out": {
+      "comment": "Message when nobody confirmed the change in time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The confirmation timed out. Nothing was changed. Try again."
+          }
+        }
+      }
+    },
+    "sign_ins_cloud": {
+      "comment": "Heading above the accounts and keys of hosting and infrastructure services.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud services"
+          }
+        }
+      }
+    },
+    "sign_ins_communication": {
+      "comment": "Heading above the accounts and keys of mail and messaging services.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Communication"
+          }
+        }
+      }
+    },
+    "sign_ins_empty": {
+      "comment": "Message in place of the list of one computer that has no accounts or keys. A Fonso is one of the AI partners in this app; keep the name. A model is an AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sign-ins or keys yet. Add one so your Fonsos can use a model."
+          }
+        }
+      }
+    },
+    "sign_ins_list_unreadable": {
+      "comment": "Message above the list when a computer’s sign-ins and keys can’t all be shown. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vault’s list couldn’t be read."
+          }
+        }
+      }
+    },
+    "sign_ins_models": {
+      "comment": "Heading above the accounts and keys of companies that offer AI models.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI models"
+          }
+        }
+      }
+    },
+    "sign_ins_no_match": {
+      "comment": "Message below the search field; query: what the reader typed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing matches “%(query)@”."
+          }
+        }
+      }
+    },
+    "sign_ins_nothing_yet": {
+      "comment": "Message in place of the whole list when none of the reader’s computers has anything to show.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sign-ins, keys or services yet."
+          }
+        }
+      }
+    },
+    "sign_ins_other": {
+      "comment": "Heading above the accounts and keys that belong to no other group.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        }
+      }
+    },
+    "sign_ins_other_services": {
+      "comment": "Heading above connected services that need an account but don’t belong to one in the list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other services"
+          }
+        }
+      }
+    },
+    "sign_ins_phone_access_off": {
+      "comment": "Message when the computer doesn’t let this phone see its sign-ins and keys; computer: its name. The vault is the part of CortexKit on a computer that stores sign-ins and keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone access is off for the vault on %(computer)@."
+          }
+        }
+      }
+    },
+    "sign_ins_search": {
+      "comment": "Hint inside the empty search field above the list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search sign-ins and keys"
+          }
+        }
+      }
+    },
+    "sign_ins_searching": {
+      "comment": "Heading above the accounts and keys of web search services. A kind of service, not a button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "sign_ins_service_connected": {
+      "comment": "State of a service that works, after the computer’s name and a middle dot.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
+          }
+        }
+      }
+    },
+    "sign_ins_services_no_sign_in": {
+      "comment": "Heading above connected services that work without an account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Services that don’t need a sign-in"
+          }
+        }
+      }
+    },
+    "sign_ins_some_unread_on": {
+      "comment": "Message below the list when it may be incomplete; computer: the name of the computer whose entries are missing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some sign-ins, keys or services couldn’t be read on %(computer)@."
+          }
+        }
+      }
+    },
+    "sign_ins_tab_secrets": {
+      "comment": "Second tab of the page: the keys and passwords that AI partners may use for their work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secrets"
+          }
+        }
+      }
+    },
+    "sign_ins_title": {
+      "comment": "Title of the page with the accounts and keys that AI models and services are used with, and of its first tab. A sign-in is an account, not the act of signing in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-ins & keys"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button that reads the list again after a computer didn’t answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

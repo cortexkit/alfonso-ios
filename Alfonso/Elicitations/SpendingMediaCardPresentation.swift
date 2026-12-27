@@ -92,9 +92,10 @@ struct SpendingMediaCardWords {
     /// end, and an amount must never lose the word saying what it is.
     var attentionHeadline: String {
         let estimate = SpendingMediaCard.dollars(card.estimateNanos)
-        let request = "\(agent(card.agentID)?.name ?? "A Fonso"): \(card.output)"
-        guard reservesMore else { return "Cost: \(estimate) · \(request)" }
-        return "Estimate: \(estimate) · To reserve: \(SpendingMediaCard.dollars(card.reservationNanos)) · \(request)"
+        let name = agent(card.agentID)?.name
+        guard reservesMore else { return String(localized: .Elicitations.mediaBellCost(cost: estimate, name: name, output: card.output)) }
+        let reserve = SpendingMediaCard.dollars(card.reservationNanos)
+        return String(localized: .Elicitations.mediaBellEstimate(estimate: estimate, reserve: reserve, name: name, output: card.output))
     }
 
     /// Nil when the request names no project.

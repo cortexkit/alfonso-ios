@@ -63,7 +63,7 @@ final class ToolFileContentView: ToolMeasuredView {
     init(box: CGSize, file: ToolFileContent, context: ToolComponentContext) {
         self.file = file
         if file.kind == .markdown {
-            let control = UISegmentedControl(items: ["Formatted", "Source"])
+            let control = UISegmentedControl(items: [String(localized: .RichUI.fileFormatted), String(localized: .RichUI.documentSource)])
             control.selectedSegmentIndex = file.showsSource ? 1 : 0
             control.frame = CGRect(x: 0, y: 0, width: box.width, height: ToolFileContent.switchHeight)
             control.addAction(UIAction { [weak control] _ in

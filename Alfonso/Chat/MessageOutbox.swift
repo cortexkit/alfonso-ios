@@ -893,9 +893,8 @@ final class MessageOutbox {
     }
 
     private func routeChangedProblem() -> SendProblem {
-        SendProblem(kind: .uncertain, title: "Delivery uncertain",
-                    explanation: "This chat moved while the message was on its way. "
-                        + "The message may already have arrived. Edit it into a new message, or delete it.",
+        SendProblem(kind: .uncertain, title: String(localized: .Chat.stopUncertain),
+                    explanation: String(localized: .Chat.stopUncertainText),
                     detail: nil, since: now())
     }
 
@@ -1229,7 +1228,7 @@ final class MessageOutbox {
         // case it was accepted, withdrawn, deleted, held or rerouted meanwhile.
         guard var entry = entries[id], !withdrawing.contains(id) else { return }
         guard entry.phase != .held else { return }
-        if case .terminalFailure("taken_back", _)? = outcome {
+        if case .terminalFailure("taken_back", _, _)? = outcome {
             // The person took it back, here or on another device, while a try
             // was under way.
             let records = await tried.store.remove(id: id, forSession: entry.visibleSession)
@@ -1990,7 +1989,9 @@ final class MessageOutbox {
             entry.clientMessageID = stored.clientMessageID
             entry.neverResend = stored.neverResend ?? false
             entry.migrationPending = item.migrationPending
-            if stored.route == nil,
+            // Held with a reason and known not to have arrived, such as for a computer that isn't paired any more: it never left.
+            let neverLeft = stored.mayHaveArrived == false && stored.problem != nil && !entry.neverResend
+            if stored.route == nil, !neverLeft,
                stored.problem?.kind.isMoveRefusal != true,
                stored.phase == .dispatching || stored.phase == .held
                  || stored.problem?.kind == .uncertain || entry.neverResend {
@@ -2030,9 +2031,8 @@ final class MessageOutbox {
                 // can't be sent as written.
                 entry.phase = .held
                 entry.problem = SendProblem(
-                    kind: .refused, title: "Attachment lost",
-                    explanation: "The app closed before it saved this message's attachment. "
-                        + "Edit the message to add it again, or delete it.",
+                    kind: .refused, title: String(localized: .Chat.stopFileGone),
+                    explanation: String(localized: .Chat.stopFileNotSaved),
                     detail: nil, since: now)
                 persist(entry, as: .held)
             case _ where stored.route == nil && (entry.mayHaveArrived || stored.phase == .dispatching):

@@ -29,8 +29,9 @@ final class SecretsHomeModel {
 
     /// The one sentence a wrong-vault refusal leaves: where the secrets are,
     /// and that nothing was sent.
-    static let wrongVaultLine =
-        "Nothing was sent: the secrets are kept on %@. Try again there."
+    static func wrongVaultLine(_ computer: String) -> String {
+        String(localized: .Secrets.secretsNothingSent(computer: computer))
+    }
 
     private(set) var phase: Phase = .checking
     /// A page over the vault named by an approval card's statement, which
@@ -128,11 +129,11 @@ final class SecretsHomeModel {
         var sentences: [String] = []
         if !pending.isEmpty {
             let names = pending.map { $0.name ?? $0.key }
-            sentences.append("Still asking \(ListFormatter.localizedString(byJoining: names))…")
+            sentences.append(String(localized: .Secrets.secretsAsking(names: ListFormatter.localizedString(byJoining: names))))
         }
         if !dropped.isEmpty {
             let names = dropped.map { $0.name ?? $0.key }
-            sentences.append("\(ListFormatter.localizedString(byJoining: names)) couldn't be asked just now.")
+            sentences.append(String(localized: .Secrets.secretsSilent(names: ListFormatter.localizedString(byJoining: names))))
         }
         return sentences.joined(separator: " ")
     }
@@ -280,9 +281,9 @@ final class SecretsHomeModel {
         notice = nil
         let home = await check()
         guard let home else {
-            notice = "Nothing was sent, and this phone still can't tell which computer keeps the secrets."
+            notice = String(localized: .Secrets.secretsNothingSentUnknown)
             return
         }
-        notice = String(format: Self.wrongVaultLine, home.displayName)
+        notice = Self.wrongVaultLine(home.displayName)
     }
 }

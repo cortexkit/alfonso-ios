@@ -212,6 +212,11 @@ struct PermissionModuleReading: Codable, Equatable, Sendable {
     /// The module itself couldn't read some of its permissions, and applies none of those until it can. The rows it
     /// did send are good. Optional, so that a list saved before this existed still opens.
     var incomplete: Bool? = nil
+    /// The JSON object with the reasons for ``state`` that Approvals passed on from the module. Saved with the list, because the
+    /// computer sends no reasons again for a list that hasn't changed.
+    var reasons: Data? = nil
+
+    var causes: Trouble.Causes? { reasons.map { Trouble.Causes(object: $0) } }
 
     /// Whether a row that isn't in this list may still exist, unread by its module.
     var mayMissRows: Bool { incomplete == true }
@@ -345,13 +350,15 @@ extension ManagementClient {
                 method: FedOperation.permissionsRevoke.rawValue,
                 params: scope?.params(module: module, id: id) ?? ["module": module, "id": id], dispatchAllowed: dispatchAllowed)
         } catch let tracked as ManagementTrackedCallError {
-            return PermissionRevokeAttempt(result: .failure(tracked.underlying), effect: tracked.effect)
+            return PermissionRevokeAttempt(result: .failure(tracked.underlying), effect: tracked.effect,
+                                           causes: Trouble.Causes(refusal: tracked.underlying))
         } catch {
-            return PermissionRevokeAttempt(result: .failure(error), effect: nil)
+            return PermissionRevokeAttempt(result: .failure(error), effect: nil, causes: Trouble.Causes(refusal: error))
         }
         do {
             return PermissionRevokeAttempt(
-                result: .success(try PermissionsReplyParser.revokeOutcome(from: reply.body, of: .init(module: module, id: id))), effect: reply.effect)
+                result: .success(try PermissionsReplyParser.revokeOutcome(from: reply.body, of: .init(module: module, id: id))),
+                effect: reply.effect, causes: PermissionsReplyParser.revokeCauses(from: reply.body))
         } catch {
             // An unreadable answer doesn't show that the revoke didn't happen.
             return PermissionRevokeAttempt(result: .failure(error), effect: reply.effect)
@@ -370,6 +377,8 @@ extension ManagementClient {
 struct PermissionRevokeAttempt: Sendable {
     let result: Result<PermissionRevokeOutcome, any Error>
     let effect: String?
+    /// Why the removal was refused or waits, or what else it brought about. It only says it: what the app does goes by ``result``.
+    var causes: Trouble.Causes? = nil
 
     /// How long a revoke's answer can take. Before Approvals removes a "Don't allow" rule, a rule whose
     /// effect it doesn't know, or a row it couldn't read, it waits up to 290 seconds for the person to
@@ -441,7 +450,8 @@ enum PermissionsReplyParser {
         default:
             state = .unreadable(.unreadableReply)
         }
-        return PermissionModuleReading(module: module, state: state, incomplete: incomplete == true ? true : nil)
+        return PermissionModuleReading(module: module, state: state, incomplete: incomplete == true ? true : nil,
+                                       reasons: Trouble.Causes(in: object)?.object)
     }
 
     static func grant(_ value: Any, in outerModule: String) -> PermissionGrant? {
@@ -544,6 +554,13 @@ enum PermissionsReplyParser {
     static func integer(_ value: Any?) -> Int64? {
         guard let number = value as? NSNumber, CFGetTypeID(number) != CFBooleanGetTypeID() else { return nil }
         return Int64(number.stringValue)
+    }
+
+    /// The reasons beside the one outcome of a revoke, which `revokeOutcome` has read.
+    static func revokeCauses(from data: Data) -> Trouble.Causes? {
+        guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
+        let entries = object["results"] as? [[String: Any]]
+        return Trouble.Causes(in: entries.map { $0.first ?? [:] } ?? object)
     }
 
     /// A request with a reach is answered with a list. The app always asks for one row, so one entry has to be about `row`.

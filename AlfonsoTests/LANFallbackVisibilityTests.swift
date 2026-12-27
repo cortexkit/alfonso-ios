@@ -57,22 +57,10 @@ struct LANFallbackVisibilityTests {
         #expect(FedManagementClient.lanUnavailable(attempts: attempts, winner: nil) == false)
     }
 
-    @Test @MainActor func theTransportBarPrintsTheAddressThatWon() {
-        let text = AppEnvironment.liveTransportDescription(
-            path: .lanDirect,
-            connectedAddress: "192.168.50.23:7841",
-            lanPathUnavailable: false)
-
-        #expect(text == "fed LAN-direct → 192.168.50.23:7841")
-    }
-
-    @Test @MainActor func theTransportBarOmitsAMissingAddress() {
-        let text = AppEnvironment.liveTransportDescription(
-            path: .lanDirect,
-            connectedAddress: "   ",
-            lanPathUnavailable: false)
-
-        #expect(text == "fed LAN-direct")
-        #expect(!text.contains("→"), "an arrow with no destination renders an empty address")
+    /// The line on the first pages is for a person: it says how the connection runs, and never an address or a word of ours for it.
+    @Test @MainActor func theLineSaysHowTheConnectionRuns() {
+        #expect(AppEnvironment.liveTransportDescription(path: .lanDirect) == "Connected on this network")
+        #expect(AppEnvironment.liveTransportDescription(path: .wanDirect) == "Connected over the internet")
+        #expect(AppEnvironment.liveTransportDescription(path: .relay) == "Connected through a relay")
     }
 }

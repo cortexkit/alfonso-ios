@@ -79,6 +79,30 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
         #expect(page.entries.map { AnswerHistoryWords.tone($0) } == [.neutral, .grant, .neutral, .neutral, .grant, .grant, .grant])
     }
 
+    // MARK: Permissions that something else took away
+
+    /// Switching a plugin off, removing a tool server or keeping fewer choices of an ability takes permissions away, each press as one entry
+    /// however many they were.
+    @Test(arguments: [
+        ("plugin-off", "Cedar | Removed: Cedar may use Mail | Removed | –", 4),
+        ("ability-reduced", "Alder | Removed: Calendar: Work and Home | Removed | Another device", 4),
+        ("denial-removed", "Cedar | Removed a \"Don't allow\": Mail to example.test | Removed | –", 4),
+        ("without-by", "Birch | Removed: Birch may use Maps | Removed | –", 4),
+        ("server-removed", "For Cedar, Birch, and Alder | Removed: Cedar may use Map tool 1, and 69 more | Removed | –", 68),
+    ])
+    func removalsBySomethingElseAreWorded(file: String, row: String, facts: Int) throws {
+        let url = SignedSample.fixtures.appendingPathComponent("approvals-history-removals-v1-pretag/\(file).json")
+        let sample = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let history = try #require(sample["history"] as? [String: Any])
+        let page = try AnswerHistoryReader.page(from: FedManagementClient.decodeReply(
+            body: JSONSerialization.data(withJSONObject: #require(history["reply"])), method: FedOperation.consentHistory.rawValue))
+        let names = AnswerHistoryNames(computers: ["studio": "Studio"], agents: ["agent-cedar": "Cedar", "agent-birch": "Birch", "agent-alder": "Alder"],
+                                       ownFingerprint: nil, ownKind: "iPhone")
+        #expect(Self.rows(page.entries, names: names) == [row])
+        #expect(page.entries.map(\.details.count) == [facts])
+        #expect(page.entries.map { AnswerHistoryWords.tone($0) } == [.neutral])
+    }
+
     // MARK: pages.json
 
     @Test func thePagesReadToTheirEnd() async throws {

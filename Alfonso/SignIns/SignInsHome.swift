@@ -4,9 +4,15 @@ import UIKit
 /// uses itself, and the secrets Fonsos use. Each half stays the page it is; this one holds their shared bar.
 @MainActor
 final class SignInsHome: UIViewController {
-    enum Tab: String, CaseIterable, Hashable {
-        case signIns = "Sign-ins & keys"
-        case secrets = "Secrets"
+    enum Tab: CaseIterable, Hashable {
+        case signIns, secrets
+
+        var title: String {
+            switch self {
+            case .signIns: SignInsWords.title
+            case .secrets: String(localized: .SignIns.signInsTabSecrets)
+            }
+        }
     }
 
     let signIns: UnifiedSignInsPage
@@ -17,10 +23,10 @@ final class SignInsHome: UIViewController {
     private var addSecret: (() -> Void)?
     private var shown: UIViewController?
     private var laidOut = CGSize.zero
-    private lazy var bar = PaperPageTopBar(title: SignInsWords.title, trailing: .init(title: "Add a secret", symbol: "plus") {
+    private lazy var bar = PaperPageTopBar(title: SignInsWords.title, trailing: .init(title: String(localized: .SignIns.secretAdd), symbol: "plus") {
         [weak self] in self?.addSecret?()
     }, onBack: { [weak self] in self?.close() })
-    private lazy var tabs = PaperTabs(Tab.allCases.map(\.rawValue)) { [weak self] in self?.select(Tab.allCases[$0]) }
+    private lazy var tabs = PaperTabs(Tab.allCases.map(\.title)) { [weak self] in self?.select(Tab.allCases[$0]) }
 
     /// `makeSecrets` gets a closure that takes the page's add action, or nil while nothing can be added.
     init(signIns: UnifiedSignInsPage, tab: Tab = .signIns,

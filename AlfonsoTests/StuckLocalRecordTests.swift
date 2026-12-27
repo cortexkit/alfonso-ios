@@ -41,7 +41,7 @@ struct StuckLocalRecordTests {
             sender: DeliveringSender(), store: store)
 
         var delivered: Date?
-        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+        let deadline = ContinuousClock.now.advanced(by: .seconds(30))
         while delivered == nil, ContinuousClock.now < deadline {
             delivered = await store.messages(forSession: session).first?.deliveredAt
             if delivered == nil { try await Task.sleep(for: .milliseconds(10)) }

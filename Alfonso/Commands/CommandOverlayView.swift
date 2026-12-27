@@ -157,7 +157,7 @@ final class CommandOverlayView: UIView {
             let height = preview.loadingHeight(reserving: previous, cardWidth: cardWidth)
             guard height > 0 else { break }
             let holder = UIView()
-            let label = Self.label("Loading the preview…", font: m.sentenceFont, color: AgentPagePalette.UIColors.inkSoft)
+            let label = Self.label(String(localized: .Commands.commandReading), font: m.sentenceFont, color: AgentPagePalette.UIColors.inkSoft)
             holder.addSubview(label)
             label.translatesAutoresizingMaskIntoConstraints = false
             NSLayoutConstraint.activate([
@@ -220,7 +220,7 @@ final class CommandOverlayView: UIView {
 
     private func tableToggle(expanded: Bool) -> UIView {
         let button = UIButton(type: .custom)
-        let title = expanded ? "Hide details" : "Show details"
+        let title = expanded ? String(localized: .Commands.commandHide) : String(localized: .Commands.commandShow)
         var configuration = UIButton.Configuration.plain()
         configuration.contentInsets = .zero
         configuration.imagePlacement = .trailing
@@ -267,7 +267,7 @@ final class CommandOverlayView: UIView {
         configuration.baseForegroundColor = AgentPagePalette.UIColors.inkSoft
         configuration.contentInsets = .zero
         dismiss.configuration = configuration
-        dismiss.accessibilityLabel = "Dismiss"
+        dismiss.accessibilityLabel = String(localized: .Commands.commandDismiss)
         dismiss.accessibilityIdentifier = "command-result-dismiss"
         dismiss.addAction(UIAction { [weak self] _ in self?.onDismiss?() }, for: .touchUpInside)
         dismiss.widthAnchor.constraint(equalToConstant: 28).isActive = true
@@ -554,7 +554,7 @@ final class CommandArgumentRow: UIView, UITextFieldDelegate {
     private let arg: UserCommand.Arg
     private let onEdit: (CommandArgumentInput) -> Void
     private let names = UIStackView()
-    private let refused = CommandOverlayView.label("This isn't a value it takes", font: CommandOverlayMetrics.noticeFont,
+    private let refused = CommandOverlayView.label(String(localized: .Commands.commandSettingRefused), font: CommandOverlayMetrics.noticeFont,
                                                    color: PaperPalette.brick)
     private var control: UIControl?
     private var settings: CommandArgumentSettings?

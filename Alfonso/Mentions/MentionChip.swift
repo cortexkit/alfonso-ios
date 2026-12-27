@@ -49,10 +49,10 @@ struct MentionTarget: Equatable {
 enum MentionWording {
     /// The name that reaches every member of a room.
     static let everyoneName = "all"
-    static let everyone = "Everyone in this room"
-    static let member = "Member of this room"
-    static let outsidersHeading = "Not in this room"
-    static let outsider = "Not woken by this post"
+    static let everyone = String(localized: .Mentions.writingEverybody)
+    static let member = String(localized: .Mentions.mentionMember)
+    static let outsidersHeading = String(localized: .Mentions.mentionOutsidersTitle)
+    static let outsider = String(localized: .Mentions.mentionOutsider)
 }
 
 /// The colours of a chip. An agent's chip takes its creature's hue, the same

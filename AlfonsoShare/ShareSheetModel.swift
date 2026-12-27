@@ -84,7 +84,7 @@ final class ShareSheetModel {
     }
 
     var sendTitle: String {
-        isFinished ? "Done" : "Send"
+        isFinished ? String(localized: .AlfonsoShare.doneCommand) : String(localized: .AlfonsoShare.shareSend)
     }
 
     /// Whether the message is over `textLimit`, so it can't be sent.
@@ -101,9 +101,10 @@ final class ShareSheetModel {
             return AttachmentRefusal.tooLarge(limitBytes: limit).message
         }
         if content.attachmentCount > SharePhoto.maximumCount {
-            return content.includesFiles ? "A share can carry up to four items." : "A share can carry up to four photos."
+            return content.includesFiles ? String(localized: .AlfonsoShare.shareTooMany)
+                : String(localized: .AlfonsoShare.shareTooManyPhotos)
         }
-        if content.files.contains(where: { $0.source == nil }) { return "A shared file couldn't be read." }
+        if content.files.contains(where: { $0.source == nil }) { return String(localized: .AlfonsoShare.shareFileUnreadable) }
         return fileError ?? photoError
     }
 
@@ -234,8 +235,8 @@ final class ShareSheetModel {
             plannedFileSources = shares.first?.item.files
             return shares
         case let .failure(error):
-            if error as? AttachmentCopyError == .file { fileError = "A shared file couldn't be read." }
-            else { photoError = "A shared photo couldn't be read." }
+            if error as? AttachmentCopyError == .file { fileError = String(localized: .AlfonsoShare.shareFileUnreadable) }
+            else { photoError = String(localized: .AlfonsoShare.sharePhotoUnreadable) }
         }
         return []
     }
@@ -270,8 +271,13 @@ final class ShareSheetModel {
     func sendingFailed() { isSending = false }
 
     var sendingLine: String {
-        let recipient = successTargets.count == 1 ? (successTargets.first?.name ?? "1 Fonso") : "\(picked.count) destinations"
-        return content.attachmentCount == 0 ? "Sending to \(recipient)…" : "Sending \(content.attachmentSummary) to \(recipient)…"
+        let what = content.attachmentCount == 0 ? nil : content.attachmentSummary
+        if successTargets.count == 1, let name = successTargets.first?.name {
+            return what.map { String(localized: .AlfonsoShare.shareSendingWhat(what: $0, name: name)) }
+                ?? String(localized: .AlfonsoShare.shareSending(name: name))
+        }
+        return what.map { String(localized: .AlfonsoShare.shareSendingWhatDestinations(what: $0, count: picked.count)) }
+            ?? String(localized: .AlfonsoShare.shareSendingDestinations(count: picked.count))
     }
 
     /// Records what became of each share, by share id, against its target.
@@ -291,7 +297,7 @@ final class ShareSheetModel {
     /// The line shown under a target after Send, or nil before.
     func resultLine(for targetID: String) -> String? {
         guard let result = results[targetID] else { return nil }
-        return result == .willSend ? "Sends when you open Alfonso" : result.line
+        return result == .willSend ? String(localized: .AlfonsoShare.shareLineSendsLater) : result.line
     }
 
     /// A missing or uncertain result must stay on screen for the person to read.
@@ -318,17 +324,25 @@ final class ShareSheetModel {
     }
 
     var successLine: String {
-        let group = successTargets.allSatisfy { $0.agentID != nil } ? "Fonsos" : "destinations"
-        let recipient = picked.count == 1 ? (successTargets.first?.name ?? "1 Fonso")
-            : "\(picked.count) \(group)"
+        let count = picked.count
+        let allFonsos = successTargets.allSatisfy { $0.agentID != nil }
         if picked.allSatisfy({ results[$0] == .willSend }) {
-            return "Alfonso will send it to \(recipient) when you open it"
+            if count == 1, let name = successTargets.first?.name {
+                return String(localized: .AlfonsoShare.shareWillSend(name: name))
+            }
+            return allFonsos ? String(localized: .AlfonsoShare.shareWillSendFonsos(count: count))
+                : String(localized: .AlfonsoShare.shareWillSendDestinations(count: count))
         }
-        // Some shares arrived and others are saved to send when Alfonso opens.
+        // Some shares arrived and others are saved to send when Alfonso opens, so there are at least two.
         if picked.contains(where: { results[$0] == .willSend }) {
-            return "Sent or saved for \(recipient)"
+            return allFonsos ? String(localized: .AlfonsoShare.shareSavedFonsos(count: count))
+                : String(localized: .AlfonsoShare.shareSavedDestinations(count: count))
         }
-        return "Sent to \(recipient)"
+        if count == 1, let name = successTargets.first?.name {
+            return String(localized: .AlfonsoShare.shareSent(name: name))
+        }
+        return allFonsos ? String(localized: .AlfonsoShare.shareSentFonsos(count: count))
+            : String(localized: .AlfonsoShare.shareSentDestinations(count: count))
     }
 
     @ObservationIgnored private var confirmationCompleted = false

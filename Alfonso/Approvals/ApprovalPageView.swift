@@ -1,0 +1,904 @@
+import SignedKit
+import UIKit
+
+/// The page of one approval. It draws what the shared rules say, and tells them what was tapped and on which version of the page. What a tap
+/// may do, when a yes counts and every sentence are theirs, so there's one page for all requests that this phone answers without a vault.
+///
+/// Every part of the page is a block. A block whose words haven't changed keeps its view, so a new page neither closes the keyboard nor moves
+/// VoiceOver.
+final class ApprovalPageView: UIScrollView {
+    typealias Rules = ApprovalMachine
+    typealias Palette = AgentPagePalette.UIColors
+
+    /// What the page can't do itself.
+    struct Actions {
+        var tell: (Rules.Event) -> Void
+        var openRequest: (_ id: String) -> Void = { _ in }
+        var openPermissions: () -> Void = {}
+        /// Shows everything that this answer allows, with the answer at its end.
+        var showRows: (_ option: String) -> Void = { _ in }
+    }
+
+    /// Most of the time a whole request. A list that's too long for the page stands on a sheet, with the answer below it.
+    enum Part: Equatable { case request, rows(option: String) }
+
+    private let part: Part
+    private let actions: Actions
+    private let now: () -> Rules.Now
+    private let directory: AgentCreatureDirectory
+    private let fieldEntry: SealedTextEntry
+    private let ownerCheck: DeviceOwnerCheck
+
+    private let column = AskPageColumn(padding: .init(top: 6, left: 18, bottom: 48, right: 18))
+    private var showing = ApprovalDriver.Showing()
+    private var kept: [String: (says: [String], view: UIView)] = [:]
+    /// The lines with a countdown, each with what it says at a moment.
+    private var clockLines: [(line: ApprovalClockLine, text: (ApprovalText) -> String)] = []
+    private var ticking: Task<Void, Never>?
+    private var expanded: Set<String> = []
+    /// The field, the views that stay around it as long as it's the same one, and what they stand in.
+    private var field: (version: UInt64, view: SealedTextSecureField, head: [UIView], box: AskPageColumn, question: AskPageColumn, card: UIView)?
+    /// The ends that have to be on the screen before a yes counts, and those that have been.
+    private var ends: [End: UIView] = [:]
+    private var seen: Set<End> = []
+
+    private enum End: Hashable { case text(UInt64), rows(UInt64) }
+
+    init(part: Part = .request, actions: Actions, now: @escaping () -> Rules.Now, directory: AgentCreatureDirectory = .shared,
+         fieldEntry: SealedTextEntry = SealedTextEntry(), ownerCheck: DeviceOwnerCheck = .current(), factsExpanded: Bool = false,
+         notifications: NotificationCenter = .default) {
+        self.part = part
+        self.actions = actions
+        self.now = now
+        self.directory = directory
+        self.fieldEntry = fieldEntry
+        self.ownerCheck = ownerCheck
+        if factsExpanded { expanded.insert("facts") }
+        super.init(frame: .zero)
+        contentInsetAdjustmentBehavior = .never
+        showsVerticalScrollIndicator = false
+        accessibilityElements = [column]
+        addSubview(column)
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (view: Self, _) in
+            view.kept = [:]
+            view.refresh()
+        }
+        for name in [UIScene.willDeactivateNotification, UIScene.didEnterBackgroundNotification, UIScene.didActivateNotification] {
+            notifications.addObserver(self, selector: #selector(sceneChanged), name: name, object: nil)
+        }
+    }
+
+    /// Whether the text to read is out of sight. iOS takes its picture for the app switcher as soon as these notifications have been handled, so the
+    /// rules, which drop the text in the background, would be too late.
+    private var isTextCovered = false
+
+    @objc private func sceneChanged(_ notification: Notification) {
+        guard let window, notification.object as? UIScene === window.windowScene else { return }
+        isTextCovered = notification.name != UIScene.didActivateNotification
+        privateText?.isHidden = isTextCovered
+    }
+
+    private weak var privateText: UIView?
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("Not used") }
+
+    func show(_ showing: ApprovalDriver.Showing) {
+        if let shown = self.showing.page?.id, showing.page?.id != shown { (kept, expanded, seen) = ([:], [], []) }
+        let before = self.showing.page
+        self.showing = showing
+        refresh()
+        // Changed terms can't stay out of sight above the buttons. The rules say so in this line, and a new reading of the same card isn't one.
+        if let before, let page = showing.page, before.version != page.version, before.state.isOpen, page.state.isOpen, page.line?.isAboutNewTerms == true {
+            setContentOffset(CGPoint(x: contentOffset.x, y: -adjustedContentInset.top), animated: false)
+        }
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if let scene = window?.windowScene { isTextCovered = scene.activationState != .foregroundActive }
+        privateText?.isHidden = isTextCovered
+        ticking?.cancel()
+        ticking = nil
+        guard window != nil else { return }
+        ticking = Task { [weak self] in
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(1)) } catch { return }
+                self?.tick()
+            }
+        }
+        setNeedsLayout()
+    }
+
+    private func tick() {
+        let text = ApprovalText(now: now())
+        for (line, says) in clockLines where line.show(says(text)) { remeasure(around: line) }
+        noticeEnds()
+    }
+
+    private func remeasure(around view: UIView) {
+        var above = view.superview
+        while let one = above, one !== self {
+            (one as? AskPageColumn)?.invalidateMeasurements()
+            above = one.superview
+        }
+        setNeedsLayout()
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let width = max(0, bounds.width - safeAreaInsets.left - safeAreaInsets.right)
+        let size = column.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
+        column.frame = CGRect(x: safeAreaInsets.left, y: 0, width: width, height: size.height)
+        let whole = CGSize(width: bounds.width, height: size.height)
+        if contentSize != whole { contentSize = whole }
+        column.layoutIfNeeded()
+        // Scrolling lays out, too, so this also runs while the person reads.
+        noticeEnds()
+    }
+
+    // MARK: What has been read
+
+    /// Whether the person can see the page: it's in the front window, and nothing stands over it.
+    var isInSight: () -> Bool = { true }
+
+    /// Says that the end of a text or list has been on the screen. The rules count only what's said here, so it's said only while the person
+    /// can really see it.
+    private func noticeEnds() {
+        guard window != nil, isInSight() else { return }
+        for (end, view) in ends where !seen.contains(end) && view.isDescendant(of: self) {
+            let last = view.convert(view.bounds, to: self)
+            let visible = bounds.inset(by: adjustedContentInset)
+            guard last.height > 0, visible.maxY >= last.maxY - 1, visible.minY <= last.maxY else { continue }
+            seen.insert(end)
+            switch end {
+            case let .text(number): actions.tell(.textWasRead(number: number))
+            case let .rows(number): actions.tell(.rowsWereRead(number: number))
+            }
+        }
+    }
+
+    // MARK: The blocks
+
+    private struct Block {
+        let id: String
+        /// Everything that the block draws and what its buttons say to the rules. While it's the same, the view stays.
+        let says: [String]
+        let make: () -> UIView
+    }
+
+    private func refresh() {
+        // A request that ends takes its field along, and what stood in it must not outlive that.
+        if let old = field, showing.page?.what?.field == nil {
+            old.view.valueDidChange = nil
+            fieldEntry.wipe()
+            field = nil
+        }
+        let before = kept
+        clockLines.removeAll { line, _ in !before.values.contains { line.isDescendant(of: $0.view) } }
+        ends = [:]
+        let blocks = showing.page.map { page in showing.words.map { self.blocks(page, $0) } ?? [] } ?? []
+        kept = [:]
+        for block in blocks {
+            if let old = before[block.id], old.says == block.says { kept[block.id] = old } else { kept[block.id] = (block.says, block.make()) }
+        }
+        clockLines.removeAll { line, _ in !kept.values.contains { line.isDescendant(of: $0.view) } }
+        findEnds()
+        column.setRows(AskPageUI.rows(blocks.compactMap { kept[$0.id]?.view }, gap: 22))
+        setNeedsLayout()
+    }
+
+    private func blocks(_ page: Rules.Page, _ words: ApprovalWords.Page) -> [Block] {
+        if case let .rows(option) = part { return rowBlocks(page, words, option: option) }
+        var blocks = [placeBlock(words)]
+        if let state = stateBlock(page, words) { blocks.append(state) }
+        blocks += [questionBlock(page, words)]
+        if let line = words.line { blocks.append(noteBlock("news", line, color: Palette.amber)) }
+        if let what = page.what { blocks += whatBlocks(what, words, isOver: page.state.isSettled) }
+        if let text = textBlock(page, words) { blocks.append(text) }
+        if let programs = programsBlock(page, words) { blocks.append(programs) }
+        blocks += zip(page.sections, words.sections).map { sectionBlock($0, $1, page: page) }
+        if let ticks = ticksBlock(page, words) { blocks.append(ticks) }
+        blocks += answerBlocks(page, words)
+        return blocks
+    }
+
+    private func plain(_ sentence: ApprovalWords.Sentence) -> String { ApprovalText(now: now()).plain(sentence) }
+
+    private func text(_ sentence: ApprovalWords.Sentence, _ font: UIFont = AskPageFonts.body, _ color: UIColor = Palette.ink) -> UIView {
+        ApprovalUI.text(plain(sentence), font, color)
+    }
+
+    private func noteBlock(_ id: String, _ sentence: ApprovalWords.Sentence, color: UIColor) -> Block {
+        let says = plain(sentence)
+        return Block(id: id, says: [says]) {
+            ApprovalUI.padded(AskPageUI.caption(says, symbol: "exclamationmark.triangle", font: AskPageFonts.body, color: color), horizontally: 4)
+        }
+    }
+
+    /// Where the answer counts, what a worker works on, and what the request calls itself.
+    private func placeBlock(_ words: ApprovalWords.Page) -> Block {
+        let head = words.head
+        let lines = [head.place, head.askedOn, head.work].compactMap { $0.map(plain) }
+        let itself = head.callsItself.map(plain)
+        return Block(id: "place", says: lines + [itself ?? ""]) {
+            ApprovalUI.column(lines.map { ApprovalUI.text($0, AskPageFonts.meta, Palette.inkSoft) }
+                + (itself.map { [ApprovalUI.text($0, AskPageFonts.meta, Palette.amber)] } ?? []), gap: 4)
+        }
+    }
+
+    // MARK: How it stands
+
+    private func stateBlock(_ page: Rules.Page, _ words: ApprovalWords.Page) -> Block? {
+        guard let state = words.state else { return nil }
+        let isUnderWay = page.state.isUnderWay
+        var symbol: String?, lasting: [ChoiceGrants.Line] = [], newer: String?
+        if case let .settled(settled) = page.state {
+            (symbol, lasting, newer) = (settled.symbol, settled.lasting, settled.replacedBy)
+        }
+        let title = plain(state.title), line = state.line.map(plain)
+        let always = words.settled?.alwaysAllowed.map(plain), at = words.settled?.at.map(plain), replaced = words.settled?.replaced.map(plain)
+        let buttons = [words.settled?.openNewer.flatMap { sentence in newer.map { (plain(sentence), Go.request($0)) } },
+                       words.tryAgain.map { (plain($0), Go.again) }, words.openPermissions.map { (plain($0), Go.permissions) }].compactMap { $0 }
+        let says = [title, line, always, at, replaced, symbol, "\(isUnderWay)"].map { $0 ?? "" } + lasting.map(\.text) + buttons.map { "\($0)" }
+        return Block(id: "state", says: says) { [unowned self] in
+            var rows: [UIView] = [isUnderWay ? ApprovalUI.progress(title) : ApprovalUI.text(title, AskPageFonts.option)]
+            if let line {
+                rows.append(symbol.map { AskPageUI.caption(line, symbol: $0, font: AskPageFonts.body, color: Palette.ink) }
+                    ?? ApprovalUI.text(line, AskPageFonts.body, Palette.inkSoft))
+            }
+            if let always { rows.append(ApprovalUI.column([ApprovalUI.text(always, AskPageFonts.action)] + lasting.map { ApprovalUI.text($0.text) }, gap: 4)) }
+            rows += [replaced, at].compactMap { $0 }.map { ApprovalUI.text($0, AskPageFonts.meta, Palette.inkSoft) }
+            rows += buttons.map { title, go in
+                AskPageColumn([.init(view: ApprovalUI.capsule(title, traits: traitCollection, compact: true) { [weak self] in self?.go(go) }, fillsWidth: false)])
+            }
+            return ApprovalUI.block(nil, rows)
+        }
+    }
+
+    private enum Go { case request(String), again, permissions }
+
+    private func go(_ go: Go) {
+        switch go {
+        case let .request(id): actions.openRequest(id)
+        case .again: actions.tell(.lookAgain)
+        case .permissions: actions.openPermissions()
+        }
+    }
+
+    // MARK: The question
+
+    /// The question, what it's about, what is odd about it, the field, and how long there is.
+    private func questionBlock(_ page: Rules.Page, _ words: ApprovalWords.Page) -> Block {
+        let what = page.what
+        let own = words.question.map { (plain($0.title), $0.line.map(plain), $0.spoken.map(plain)) }
+        let title = what?.title?.text, prompt = what?.prompt?.text
+        let warnings = what?.warnings.map(\.text) ?? []
+        let isOpen = page.state.isOpen
+        let ends = isOpen ? [words.continueUntil.map { ($0, "pause.circle.fill") }, words.end.map { ($0, "clock") }].compactMap { $0 } : []
+        let still = ends.filter { !ApprovalText.counts($0.0) }.map { plain($0.0) }
+        let field = what?.field, fieldWords = words.field
+        let spenders = words.spendsFor.map { SpendingCardScope.Line(title: plain($0.title), mark: spender(of: $0)) }
+        let named = [own?.0, own?.1, title, prompt, what?.target?.label.text, what?.target?.kind].map { $0 ?? "" } + spenders.map(\.title)
+        let says = named + warnings + still
+            + ends.map { "\(ApprovalText.countsTo($0.0) ?? 0) \($0.1)" } + ["\(field?.version ?? 0)", "\(field?.state.rawValue ?? "")", fieldWords?.note.map(plain) ?? ""]
+        return Block(id: "question", says: says) { [unowned self] in
+            var rows: [UIView] = []
+            if let own {
+                let heading = ApprovalUI.title(own.0, traits: traitCollection)
+                heading.accessibilityTraits.insert(.header)
+                if let spoken = own.2 { heading.accessibilityLabel = spoken }
+                rows.append(heading)
+                if let line = own.1 { rows.append(ApprovalUI.text(line)) }
+            } else if let prompt {
+                rows.append(ApprovalPrompt(ApprovalQuestion(prompt: prompt, title: title == prompt ? nil : title, isStructured: what?.isStructured == true,
+                                                            isSealed: field != nil), traits: traitCollection,
+                                           showsTitleAsSection: what?.isStructured == true))
+            } else if let title {
+                rows.append(ApprovalUI.title(title, traits: traitCollection))
+            }
+            if let spenders = SpendingCardScope.view(spenders) { rows.append(spenders) }
+            if let target = what?.target { rows.append(ApprovalUI.target(kind: target.kind, label: target.label.text)) }
+            rows += warnings.map { AskPageUI.caption($0, symbol: "exclamationmark.triangle", font: AskPageFonts.body, color: Palette.amber) }
+            if let field, let fieldWords { rows.append(fieldBox(field, fieldWords)) }
+            if !ends.isEmpty { rows.append(ApprovalUI.column(ends.map { clockLine($0.0, symbol: $0.1) }, gap: 6)) }
+            guard field != nil, let kept = self.field else { return ApprovalUI.header(rows) }
+            kept.question.setRows(AskPageUI.rows(rows, gap: ApprovalUI.headerGap))
+            return kept.card
+        }
+    }
+
+    private func clockLine(_ sentence: ApprovalWords.Sentence, symbol: String) -> UIView {
+        let color = symbol == "clock" ? Palette.amber : Palette.brick
+        let line = ApprovalClockLine(plain(sentence)) { AskPageUI.caption($0, symbol: symbol, font: AskPageFonts.action, color: color) }
+        if ApprovalText.counts(sentence) { clockLines.append((line, { $0.plain(sentence) })) }
+        return line
+    }
+
+    // MARK: The field
+
+    /// The same field for as long as the rules mean the same one, so what stands in it survives a new page, and nothing survives a new field.
+    /// It never leaves its place meanwhile, not even for a moment, because it would lose the keyboard.
+    private func fieldBox(_ field: Rules.Field, _ words: ApprovalWords.Field) -> UIView {
+        let input: SealedTextSecureField
+        if let old = self.field, old.version == field.version {
+            input = old.view
+        } else {
+            // The rules know already that the old field is gone, so emptying it is no news to them.
+            self.field?.view.valueDidChange = nil
+            fieldEntry.wipe()
+            input = SealedTextSecureField(title: field.label.text, entry: fieldEntry)
+            input.placeholder = plain(words.hint)
+            input.valueDidChange = { [weak self, weak input] in
+                self?.actions.tell(.fieldChanged(version: field.version, bytes: UInt(input?.text?.utf8.count ?? 0)))
+            }
+            let box = AskPageCard(AskPageColumn([.init(view: input)], padding: .init(top: 12, left: 14, bottom: 12, right: 14)), radius: 16, inset: 0)
+            let question = AskPageColumn([])
+            self.field = (field.version, input, [ApprovalUI.text(field.label.text, AskPageFonts.action), box], AskPageColumn([]),
+                          question, ApprovalUI.header(question))
+        }
+        if field.cleared, input.text?.isEmpty == false { fieldEntry.wipe() }
+        guard let kept = self.field else { return input }
+        let lines = [words.sealed, words.note].compactMap { $0 }.map { text($0, AskPageFonts.meta, Palette.inkSoft) }
+        kept.box.setRows(AskPageUI.rows(kept.head + lines, gap: 6))
+        return kept.box
+    }
+
+    // MARK: What it's about
+
+    /// As long as there can be an answer, everything that a yes allows stands here unfolded: what isn't seen because it's folded up would be
+    /// allowed by nobody.
+    private func whatBlocks(_ what: Rules.What, _ words: ApprovalWords.Page, isOver: Bool) -> [Block] {
+        var blocks: [Block] = []
+        if let command = what.command { blocks.append(commandBlock(command, words)) }
+        if let media = words.media { blocks += mediaBlocks(media) }
+        if let comparison = what.comparison, let said = words.details.comparison { blocks.append(comparisonBlock(comparison, said)) }
+        if !what.capabilities.isEmpty { blocks.append(factsBlock("capabilities", words.details.capabilities.map(plain), what.capabilities)) }
+        if let changes = what.changes { blocks.append(labeledBlock("changes", changes)) }
+        if let explanation = what.explanation, !isOver { blocks.append(labeledBlock("explanation", explanation)) }
+        if let explanation = what.explanation, isOver {
+            blocks.append(Block(id: "explanation", says: [explanation.label.text, explanation.text.text]) { [unowned self] in
+                ApprovalUI.block(explanation.label.text, [ApprovalExplanation(explanation.text.text, expanded: expanded.contains("explanation"),
+                    didToggle: { [weak self] in self?.keep("explanation", open: $0) }, relayout: { [weak self] in self?.remeasure(around: $0) })])
+            })
+        }
+        if let preview = what.preview { blocks.append(labeledBlock("preview", preview)) }
+        if let trial = what.dryRun { blocks.append(trialBlock(trial, title: words.details.trial.map(plain))) }
+        if let source = what.source {
+            let title = words.details.source.map(plain) ?? source.language
+            let body = { ApprovalHorizontalSource(source.text.text) }
+            blocks.append(isOver ? foldedBlock("source", title, says: [source.text.text], body: body)
+                : Block(id: "source", says: [title, source.text.text]) { ApprovalUI.block(title, [body()]) })
+        }
+        if let leftOut = leftOutBlock(what, title: words.details.inTheirWords.map(plain)) { blocks.append(leftOut) }
+        if !what.facts.isEmpty {
+            blocks.append(isOver ? foldedFacts(what.facts) : factsBlock("facts", String(localized: .Approvals.details), what.facts))
+        }
+        if let signIn = words.details.signIn { blocks.append(signInBlock(signIn)) }
+        if let part = words.head.filedBy {
+            let line = plain(part)
+            blocks.append(Block(id: "filed-by", says: [line]) { ApprovalUI.text(line, AskPageFonts.meta, Palette.inkSoft) })
+        }
+        return blocks
+    }
+
+    /// The facts nearly always name what a tool wants to do and what a Fonso has written to a request that it passed on. Whatever they leave out
+    /// stands here, because a yes would allow it unseen.
+    private func leftOutBlock(_ what: Rules.What, title: String?) -> Block? {
+        let said = what.facts.map(\.value.text)
+        // A folder's path also stands in that of every file in it, so only a whole line names it.
+        let lines = Set(said.flatMap { $0.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) } })
+        let tool = [what.tool?.command, what.tool?.covers].compactMap { $0?.text }.filter { !said.contains($0) }
+            + (what.tool?.paths ?? []).map(\.text).filter { !lines.contains($0) }
+        let note = what.note.map(\.text).flatMap { said.contains($0) ? nil : $0 }
+        guard !tool.isEmpty || note != nil else { return nil }
+        return Block(id: "left-out", says: tool + ["|", title ?? "", note ?? ""]) { [unowned self] in
+            var rows = tool.isEmpty ? [] : [ApprovalUI.block(nil, tool.map { ApprovalUI.selectable($0, valueFont) }, gap: 6)]
+            if let note { rows.append(ApprovalUI.block(title, [ApprovalUI.selectable(note)])) }
+            return ApprovalUI.column(rows, gap: 18)
+        }
+    }
+
+    private func labeledBlock(_ id: String, _ one: Rules.Labeled) -> Block {
+        Block(id: id, says: [one.label.text, one.text.text]) { ApprovalUI.block(one.label.text, [ApprovalUI.selectable(one.text.text)]) }
+    }
+
+    private func factRow(_ label: String, _ value: String) -> UIView {
+        ApprovalUI.column([ApprovalUI.text(label, noteFont, Palette.inkSoft), ApprovalUI.selectable(value, valueFont)], gap: 2)
+    }
+
+    private func factsBlock(_ id: String, _ title: String?, _ facts: [Rules.Fact]) -> Block {
+        let rows = facts.map { ($0.label.text, $0.value.text) }
+        return Block(id: id, says: [title ?? ""] + rows.flatMap { [$0, $1] }) { [unowned self] in ApprovalUI.block(title, rows.map(factRow)) }
+    }
+
+    private func foldedFacts(_ facts: [Rules.Fact]) -> Block {
+        let rows = facts.map { ($0.label.text, $0.value.text) }
+        return foldedBlock("facts", String(localized: .Approvals.details), says: rows.flatMap { [$0, $1] }) { [unowned self] in ApprovalUI.column(rows.map(factRow)) }
+    }
+
+    private func foldedBlock(_ id: String, _ title: String, says: [String], body: @escaping () -> UIView) -> Block {
+        Block(id: id, says: [title] + says) { [unowned self] in
+            ApprovalUI.block(nil, [ApprovalUI.disclosure(title, expanded: expanded.contains(id), gap: 8, makeBody: { $0 ? body() : nil },
+                didToggle: { [weak self] in self?.keep(id, open: $0) }, relayout: { [weak self] in self?.remeasure(around: $0) })])
+        }
+    }
+
+    private func keep(_ id: String, open: Bool) { if open { expanded.insert(id) } else { expanded.remove(id) } }
+
+    private func comparisonBlock(_ comparison: Rules.Comparison, _ words: ApprovalWords.Comparison) -> Block {
+        let title = plain(words.title), rest = plain(words.rest), spoken = words.rows.map { $0.map(plain) }, drawn = comparison.rows.map(\.drawn)
+        return Block(id: "comparison", says: [title, rest, comparison.note?.text ?? ""] + drawn.map { "\($0)" }) {
+            var rows: [UIView] = comparison.note.map { [ApprovalUI.selectable($0.text)] } ?? []
+            rows += zip(drawn, spoken).map { ElicitationComparisonRow.view($0, spoken: $1 ?? $0.accessibilityLabel) }
+            rows.append(ApprovalUI.selectable(rest))
+            return ApprovalUI.block(title, rows)
+        }
+    }
+
+    private func trialBlock(_ trial: Rules.DryRun, title: String?) -> Block {
+        let (would, problems) = (trial.would.map(\.text), trial.problems.map(\.text))
+        return Block(id: "trial", says: [title ?? "", trial.summary.text] + would + ["!"] + problems) {
+            var rows: [UIView] = [ApprovalUI.text(trial.summary.text)]
+            rows += would.map { AskPageUI.caption($0, symbol: "arrow.turn.down.right", font: AskPageFonts.body, color: Palette.inkSoft) }
+            rows += problems.map { AskPageUI.caption($0, symbol: "exclamationmark.triangle.fill", font: AskPageFonts.body, color: Palette.amber) }
+            return ApprovalUI.block(title, rows)
+        }
+    }
+
+    private func signInBlock(_ words: ApprovalWords.Heading) -> Block {
+        let title = plain(words.title), line = words.line.map(plain)
+        return Block(id: "sign-in", says: [title, line ?? ""]) { [unowned self] in
+            let icon = AskPageUI.symbol("desktopcomputer", font: valueFont, color: Palette.ink)
+            let lines = [ApprovalUI.text(title, valueFont)] + (line.map { [ApprovalUI.text($0, noteFont, Palette.inkSoft)] } ?? [])
+            let row = ApprovalIconRow(icon, content: ApprovalUI.column(lines, gap: 2), width: icon.image?.size.width ?? valueFont.pointSize, gap: 8,
+                                      iconHeight: valueFont.lineHeight)
+            let group = ApprovalAXGroup(row, spoken: [title, line].compactMap { $0 }.joined(separator: ". "))
+            group.accessibilityTraits = .staticText
+            return ApprovalUI.block(nil, [group])
+        }
+    }
+
+    private func mediaBlocks(_ media: ApprovalWords.Media) -> [Block] {
+        let rows = [media.model, media.cost, media.project, media.askedBy].compactMap { $0 }.map { (plain($0.label), plain($0.value)) }
+        let kind = plain(media.kind)
+        var blocks = [Block(id: "media", says: [kind] + rows.flatMap { [$0, $1] }) { [unowned self] in
+            ApprovalUI.block(nil, [ApprovalUI.text(kind, AskPageFonts.option)] + rows.map(factRow))
+        }]
+        if let title = media.crossedTitle.map(plain) {
+            let crossed = media.crossed.map { SpendingMediaCardWords.Row(name: plain($0.title), detail: plain($0.amounts), artwork: artwork(of: $0.covers)) }
+            blocks.append(Block(id: "crossed", says: [title] + crossed.flatMap { [$0.name, $0.detail] }) { [unowned self] in
+                ApprovalUI.column([ApprovalUI.padded(ApprovalUI.text(title, valueFont, Palette.amber), horizontally: 2), SpendingMediaRowsView(crossed)], gap: 10)
+            })
+        }
+        return blocks
+    }
+
+    // MARK: A command
+
+    private func commandBlock(_ command: Rules.Command, _ words: ApprovalWords.Page) -> Block {
+        let details = words.details
+        let lines = command.marked.lines.map(SandboxEscapeCard.CodeText.init), folder = SandboxEscapeCard.CodeText(command.marked.folder)
+        let shell = SandboxEscapeCard.CodeText(command.marked.shell)
+        let notes = [command.note?.text, words.lookalikes.map(plain), details.keepsRunning.map(plain)].map { $0 ?? "" }
+        let theirs = details.inTheirWords.map(plain) ?? ""
+        return Block(id: "command", says: lines.map(\.string) + ["|", folder.string, shell.string, theirs, command.reason.text] + notes) { [unowned self] in
+            var first: [UIView] = [captioned(SandboxEscapeCard.commandLabel, ApprovalUI.block(nil, [SandboxEscapeCodeRow.lines(lines)]))]
+            first += notes.prefix(2).filter { !$0.isEmpty }.map { ApprovalUI.text($0, AskPageFonts.body, Palette.inkSoft) }
+            var rows: [UIView] = [ApprovalUI.column(first, gap: 8),
+                ApprovalUI.block(nil, [captioned(SandboxEscapeCard.folderLabel, SandboxEscapeCodeText(text: folder, speaksValue: true)),
+                                       captioned(SandboxEscapeCard.shellLabel, SandboxEscapeCodeText(text: shell, speaksValue: true))], gap: 12)]
+            if !notes[2].isEmpty { rows.append(ApprovalUI.text(notes[2])) }
+            if !command.reason.text.isEmpty { rows.append(ApprovalUI.block(theirs.isEmpty ? nil : theirs, [ApprovalUI.text(command.reason.text)])) }
+            return ApprovalUI.column(rows, gap: 18)
+        }
+    }
+
+    private func captioned(_ title: String, _ content: UIView) -> UIView {
+        ApprovalUI.column([ApprovalUI.text(title, noteFont, Palette.inkSoft), content], gap: 6)
+    }
+
+    private func paths(_ paths: [Rules.Paragraph]) -> UIView {
+        let font = UIFontMetrics(forTextStyle: .body).scaledFont(for: SandboxEscapeCodeText.font, compatibleWith: traitCollection)
+        return ApprovalUI.column(paths.map { SandboxEscapeCodeText(text: .init($0), speaksValue: true, font: font, continuationIndent: 2) }, gap: 2)
+    }
+
+    /// The programs that a yes can allow for good, with the box for the project's other folders.
+    private func programsBlock(_ page: Rules.Page, _ words: ApprovalWords.Page) -> Block? {
+        guard let programs = page.programs, let said = words.programs else { return nil }
+        let labels = [said.title, said.project, said.programs].map(plain), worktrees = said.worktrees.map(plain), note = said.note.map(plain)
+        let isOffered = programs.are == .offered, version = page.version
+        let says = labels + [worktrees ?? "", note ?? "", "\(programs.worktrees?.isTicked == true)", "\(isOffered) \(version)"]
+            + [programs.project.text] + programs.programs.map(\.text) + (programs.worktrees?.folders.map(\.text) ?? [])
+        return Block(id: "programs", says: says) { [unowned self] in
+            var rows: [UIView] = [captioned(labels[1], paths([programs.markedProject])), captioned(labels[2], paths(programs.markedPrograms))]
+            if let trees = programs.worktrees, let worktrees {
+                let list = paths(trees.markedFolders)
+                rows.append(isOffered ? ApprovalUI.column([tickRow(worktrees, isOn: trees.isTicked, isRound: false, enabled: page.state.isOpen) { [weak self] in
+                    self?.actions.tell(.worktrees(version: version, on: !trees.isTicked))
+                }, list], gap: 4) : captioned(worktrees, list))
+            }
+            if let note { rows.append(ApprovalUI.text(note, AskPageFonts.body, isOffered ? Palette.brick : Palette.inkSoft)) }
+            return ApprovalUI.block(labels[0], rows, gap: 12)
+        }
+    }
+
+    // MARK: A text that has to be read
+
+    private func textBlock(_ page: Rules.Page, _ words: ApprovalWords.Page) -> Block? {
+        guard let toRead = page.text, let said = words.toRead else { return nil }
+        let label = plain(said.label), status = said.status.map(plain)
+        switch toRead.is {
+        case let .here(number, _):
+            guard let text = showing.text, text.number == number else { return nil }
+            let whole = text.paragraphs.map(\.string).joined(separator: "\n")
+            return Block(id: "text", says: [label, "\(number)"]) { [unowned self] in
+                let view = TransientPreviewTextView(whole, font: TransientPreviewTextView.font(traitCollection), ink: Palette.ink)
+                view.isHidden = isTextCovered
+                privateText = view
+                return TransientPreviewBlock(label: label, text: view)
+            }
+        case .opening: return Block(id: "text", says: [label, "opening"]) { ApprovalUI.block(label, [ApprovalUI.progress(status ?? "")]) }
+        case .failed, .notOnThisPhone: return Block(id: "text", says: [label, status ?? ""]) { ApprovalUI.block(label, [ApprovalUI.warning(status ?? "")]) }
+        }
+    }
+
+    // MARK: Lists to tick in
+
+    private func sectionBlock(_ choosing: Rules.Choosing, _ words: ApprovalWords.Section, page: Rules.Page) -> Block {
+        let section = choosing.section, limit = plain(words.limit), missing = words.missing.map(plain), full = words.full.map(plain)
+        let version = page.version, isOpen = page.state.isOpen
+        let wholes = Set(section.options.compactMap(\.within))
+        let things = zip(section.options, zip(choosing.rows, words.rows)).map { thing, row in
+            PickRow(thing: thing, ticked: row.0, lines: [thing.detail?.text, row.1.staysOut.map(plain), row.1.more.map(plain), row.1.noLongerFollows.map(plain)].compactMap { $0 },
+                    unfolds: wholes.contains(thing.id) ? expanded.contains(Self.pickKey(section, thing.id)) : nil)
+        }
+        // What lies in another thing shows only while that one is unfolded.
+        let shown = things.filter { row in row.thing.within.map { expanded.contains(Self.pickKey(section, $0)) } ?? true }
+        let says = [section.label.text, limit, missing ?? "", full ?? "", "\(isOpen) \(version)"] + shown.map(\.says)
+        return Block(id: "section \(section.key)", says: says) { [unowned self] in
+            let title = ApprovalUI.text(section.label.text, AskPageFonts.option)
+            title.accessibilityTraits.insert(.header)
+            let hint = ApprovalUI.text(limit, AskPageFonts.meta, choosing.fits ? Palette.inkSoft : Palette.amber)
+            let heading: UIView = traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+                ? ApprovalUI.column([title, hint], gap: 2) : AskPageLine(body: title, trailing: hint, gap: 10, alignsTextBaseline: true)
+            let rows = shown.map { row in
+                pickRow(row, isRound: section.max == 1, enabled: isOpen && row.ticked.canChange, tick: { [weak self] in
+                    self?.actions.tell(.pick(version: version, section: section.key, thing: row.thing.id, on: !row.ticked.mark.isOn))
+                }, unfold: { [weak self] in
+                    guard let self else { return }
+                    keep(Self.pickKey(section, row.thing.id), open: row.unfolds == false)
+                    refresh()
+                    UIAccessibility.post(notification: .layoutChanged, argument: nil)
+                })
+            }
+            var all: [UIView] = [heading, ApprovalUI.column(rows, gap: 0)]
+            all += [full, missing].compactMap { $0 }.map { ApprovalUI.text($0, AskPageFonts.meta, Palette.inkSoft) }
+            return AskPageCard(ApprovalUI.column(all, gap: 2), radius: 18, inset: 12)
+        }
+    }
+
+    private static func pickKey(_ section: Rules.Section, _ id: String) -> String { "\(section.key)\u{1}\(id)" }
+
+    /// One thing to tick, such as a mail account or a mailbox in it.
+    private struct PickRow {
+        let thing: Rules.Thing
+        let ticked: Rules.Ticked
+        let lines: [String]
+        /// Whether the things in it show. Nil if there are none in it.
+        let unfolds: Bool?
+
+        var says: String {
+            ([thing.id, thing.title.text, ticked.mark.rawValue, "\(ticked.canChange)", unfolds.map { "\($0)" } ?? ""] + lines).joined(separator: "\u{1}")
+        }
+    }
+
+    /// The box ticks the thing with all that lies in it. The rest of the row unfolds it, or ticks it, too, if there's nothing in it.
+    private func pickRow(_ row: PickRow, isRound: Bool, enabled: Bool, tick: @escaping () -> Void, unfold: @escaping () -> Void) -> UIView {
+        let title = row.thing.title.text, mark = row.ticked.mark
+        guard row.thing.within != nil || row.unfolds != nil || !row.lines.isEmpty else {
+            return tickRow(title, isOn: mark.isOn, isRound: isRound, enabled: enabled, tap: tick)
+        }
+        let font = UIFontMetrics(forTextStyle: .body).scaledFont(for: AskPageFonts.body, compatibleWith: traitCollection)
+        let symbol = mark == .partly ? "minus.square.fill" : isRound ? (mark.isOn ? "largecircle.fill.circle" : "circle") : mark.isOn ? "checkmark.square.fill" : "square"
+        // Paler where the tick comes from the thing that this one lies in.
+        let color = mark == .off ? Palette.inkFaint : mark == .through ? Palette.ink.withAlphaComponent(0.45) : Palette.ink
+        let box = AskPageUI.symbol(symbol, font: font, color: color)
+        let words = ApprovalUI.column([ApprovalUI.text(title, font)] + row.lines.map { ApprovalUI.text($0, noteFont, Palette.inkSoft) }, gap: 2)
+        let side = max(ceil(font.pointSize), box.image?.size.width ?? 0), spoken = ([title] + row.lines).joined(separator: ", ")
+        guard let isUnfolded = row.unfolds else {
+            let content = ApprovalIconRow(box, content: words, width: side, gap: 8, iconHeight: ceil(font.lineHeight))
+            let button = AskPageButton(spoken, content: ApprovalOffsetRow(content, top: 8, bottom: 8), enabled: enabled, traits: mark.isOn ? .selected : [], action: tick)
+            return AskPageColumn([.init(view: button)], padding: .init(top: 0, left: row.thing.within == nil ? 0 : side + 8, bottom: 0, right: 0))
+        }
+        let ticks = AskPageButton(title, content: ApprovalOffsetRow(box, top: 8, bottom: 8), size: CGSize(width: max(44, side), height: 44), enabled: enabled,
+                                  traits: mark.isOn ? .selected : [], action: tick)
+        ticks.accessibilityValue = String(localized: mark == .partly ? .Approvals.tickPartly : mark.isOn ? .Approvals.tickOn : .Approvals.tickOff)
+        let arrow = AskPageUI.symbol(isUnfolded ? "chevron.down" : "chevron.right", font: noteFont, color: Palette.inkFaint)
+        let rest = AskPageButton(spoken, content: ApprovalOffsetRow(AskPageLine(body: words, trailing: arrow, gap: 8), top: 8, bottom: 8), action: unfold)
+        rest.accessibilityValue = String(localized: isUnfolded ? .Approvals.rowExpanded : .Approvals.rowCollapsed)
+        return ApprovalIconRow(ticks, content: rest, width: max(44, side), gap: 0, iconHeight: 44)
+    }
+
+    private func tickRow(_ label: String, isOn: Bool, isRound: Bool, enabled: Bool, tap: @escaping () -> Void) -> UIView {
+        let font = UIFontMetrics(forTextStyle: .body).scaledFont(for: AskPageFonts.body, compatibleWith: traitCollection)
+        let symbol = isRound ? (isOn ? "largecircle.fill.circle" : "circle") : (isOn ? "checkmark.square.fill" : "square")
+        let mark = AskPageUI.symbol(symbol, font: font, color: isOn ? Palette.ink : Palette.inkFaint)
+        let row = ApprovalIconRow(mark, content: ApprovalUI.text(label, font), width: max(ceil(font.pointSize), mark.image?.size.width ?? 0), gap: 8,
+                                  iconHeight: ceil(font.lineHeight), centered: true)
+        return AskPageButton(label, content: ApprovalOffsetRow(row, top: 8, bottom: 8), enabled: enabled, traits: isOn ? .selected : [], action: tap)
+    }
+
+    private var permissionLines: ChoicePermissionLines { .init(traits: traitCollection, names: nil, directory: directory) }
+
+    private func said(_ words: [ApprovalWords.Permission]) -> [(computers: String?, replaces: String?)] {
+        words.map { ($0.computers.map(plain), $0.replaces.map(plain)) }
+    }
+
+    /// What the ticks give for good.
+    private func ticksBlock(_ page: Rules.Page, _ words: ApprovalWords.Page) -> Block? {
+        guard let ticks = page.ticksAllow, let said = words.ticks else { return nil }
+        let title = said.title.map(plain), reason = said.reason.map(plain)
+        var permissions: [Rules.ForGood] = []
+        if case let .these(these) = ticks { permissions = these }
+        let isReading = if case .reading = ticks { true } else { false }
+        let ends = self.said(said.permissions)
+        let lines = permissions.isEmpty ? "" : permissionLines.spoken(permissions, limit: nil, said: ends)
+        return Block(id: "ticks", says: [title ?? "", reason ?? "", lines, "\(isReading)"]) { [unowned self] in
+            if isReading { return ApprovalUI.block(title, [ApprovalUI.progress(reason ?? "")]) }
+            return ApprovalUI.block(title, permissionLines.views(permissions, limit: nil, said: ends) + (reason.map { [ApprovalUI.text($0)] } ?? []))
+        }
+    }
+
+    // MARK: The answers
+
+    private func answerBlocks(_ page: Rules.Page, _ words: ApprovalWords.Page) -> [Block] {
+        var blocks: [Block] = []
+        if let only = words.onlyDecline { blocks.append(noteBlock("only-decline", only, color: Palette.inkSoft)) }
+        guard !page.options.isEmpty else { return blocks }
+        let offers = Array(zip(page.options, words.options))
+        let above = words.media?.mayCostMore.map(plain), below = [words.media?.onlyThisOne.map(plain), silence(page, words)].compactMap { $0 }
+        let regular = offers.filter { !$0.0.isDangerous }, danger = offers.filter(\.0.isDangerous)
+        blocks.append(Block(id: "answers", says: [above ?? ""] + below + ["|"] + regular.map { says($0, $1, page) }) { [unowned self] in
+            var rows: [UIView] = above.map { [ApprovalUI.padded(ApprovalUI.text($0, valueFont), horizontally: 4)] } ?? []
+            rows += regular.map { optionButton($0, $1, page) }
+            rows += below.map { ApprovalUI.padded(ApprovalUI.text($0, noteFont, Palette.inkSoft), horizontally: 4) }
+            return ApprovalUI.column(rows, gap: 8)
+        })
+        if !danger.isEmpty, let heading = words.danger {
+            let title = plain(heading.title), line = heading.line.map(plain)
+            blocks.append(Block(id: "danger", says: [title, line ?? ""] + danger.map { says($0, $1, page) }) { [unowned self] in
+                // It stays open while one of its answers waits for the second tap or is on its way.
+                let isOpen = expanded.contains("danger") || danger.contains { $0.0.isArmed || page.state.isAbout($0.0.id) }
+                let fold = ApprovalUI.disclosure(title, expanded: isOpen, gap: 8, color: Palette.brick, symbol: "exclamationmark.triangle.fill",
+                    makeBody: { [unowned self] open in open ? ApprovalUI.column(danger.map { optionButton($0, $1, page) }, gap: 8) : nil },
+                    didToggle: { [weak self] in self?.keep("danger", open: $0); if !$0 { self?.actions.tell(.folded) } }, relayout: { [weak self] in self?.remeasure(around: $0) })
+                return ApprovalUI.column([fold] + (line.map { [ApprovalUI.text($0, AskPageFonts.meta, Palette.inkFaint)] } ?? []), gap: 8)
+            })
+        }
+        return blocks
+    }
+
+    /// What happens without an answer: the request's own words, or the app's.
+    private func silence(_ page: Rules.Page, _ words: ApprovalWords.Page) -> String? {
+        guard page.state.isOpen else { return nil }
+        if case let .words(text) = page.silence { return text.text }
+        return words.silence.map(plain)
+    }
+
+    private func says(_ offer: Rules.Offer, _ words: ApprovalWords.Option, _ page: Rules.Page) -> String {
+        let sentences = [words.title, words.hint, words.pale, words.thenATap, words.waits].map { $0.map(plain) ?? "" }
+        let signs = offer.signs?.choice.map { permissionLines.spoken([$0], limit: nil, said: words.permission.map { said([$0]) }) } ?? ""
+        return ([offer.id, offer.label.text, offer.detail?.text ?? "", signs] + sentences + ["\(page.version) \(page.choices)", "\(page.state.isOpen) \(offer.isReady)",
+            "\(offer.isArmed) \(offer.needsCheck)", "\(page.state.isAbout(offer.id)) \(offer.signs?.rows?.onASheet == true && offer.waitsForTheEnd)"]).joined(separator: "\u{1}")
+    }
+
+    private func optionButton(_ offer: Rules.Offer, _ words: ApprovalWords.Option, _ page: Rules.Page) -> UIView {
+        let title = words.title.map(plain) ?? offer.label.text
+        let opensSheet = offer.signs?.rows?.onASheet == true && offer.waitsForTheEnd && part == .request
+        let isDark = !offer.allows || offer.isDangerous
+        let ink = isDark ? Palette.brick : Palette.ink
+        let symbol = offer.isDangerous ? "exclamationmark.triangle" : offer.allows ? "checkmark.shield" : "xmark.circle"
+        let font = UIFontMetrics(forTextStyle: .body).scaledFont(for: offer.allows && !offer.isDangerous ? AskPageFonts.option : .systemFont(ofSize: 16),
+                                                               compatibleWith: traitCollection)
+        let shown = ApprovalUI.breakingLongAddresses(title, traits: traitCollection)
+        var rows: [UIView] = []
+        if !title.isEmpty {
+            let label = AskPageUI.caption(shown, symbol: symbol, font: font, color: ink)
+            rows.append(offer.needsCheck ? ApprovalUI.checkedChoice(label, check: ownerCheck, ink: ink, traits: traitCollection).view : label)
+        }
+        let own = offer.signs?.choice.map { [$0] } ?? [], ends = words.permission.map { said([$0]) }
+        rows += permissionLines.views(own, limit: nil, said: ends)
+        if let detail = offer.detail?.text { rows.append(ApprovalUI.text(detail, noteFont, Palette.inkSoft)) }
+        let hint = words.hint.map(plain)
+        if offer.isArmed, let hint { rows.append(AskPageUI.caption(hint, symbol: "hand.tap.fill", font: noteFont, color: Palette.amber)) }
+        let card = AskPageCard(ApprovalUI.column(rows, gap: 6), radius: 16, fill: offer.isArmed ? Palette.amberWash : Palette.card,
+            stroke: offer.isArmed ? Palette.amberLine : offer.isDangerous ? Palette.brick.withAlphaComponent(0.45) : Palette.hairline)
+        let check = offer.needsCheck && !offer.isArmed
+        let spoken = [check ? VerificationWords.after(title) : title, own.isEmpty ? nil : permissionLines.spoken(own, limit: nil, said: ends), offer.detail?.text, check ? nil : hint].compactMap { $0 }.filter { !$0.isEmpty }
+        let tap = Rules.Tap(version: page.version, choices: page.choices, option: offer.id)
+        let sendsField = page.what?.field != nil && offer.allows
+        let button = AskPageButton(spoken.joined(separator: ", "), content: card, enabled: page.state.isOpen && (offer.isReady || opensSheet), disabledOpacity: 0.5) { [weak self] in
+            guard let self else { return }
+            if opensSheet { actions.showRows(offer.id) } else { actions.tell(sendsField && !(offer.takesTwoTaps && !offer.isArmed) ? .send(tap) : .tap(tap)) }
+        }
+        let above = words.waits.map { [ApprovalUI.text(plain($0), noteFont, Palette.inkSoft)] } ?? []
+        let below = [words.pale, words.thenATap].compactMap { $0 }.map { text($0, noteFont, Palette.inkSoft) }
+        return above.isEmpty && below.isEmpty ? button : ApprovalUI.column((above + [button] + below).map { $0 === button ? $0 : ApprovalUI.padded($0, horizontally: 4) }, gap: 6)
+    }
+
+    // MARK: A list on a sheet
+
+    private func rowBlocks(_ page: Rules.Page, _ words: ApprovalWords.Page, option: String) -> [Block] {
+        guard let (offer, said) = zip(page.options, words.options).first(where: { $0.0.id == option }) else { return [] }
+        var permissions = offer.signs?.choice.map { [$0] } ?? []
+        var ends = self.said(permissions.isEmpty ? [] : said.permission.map { [$0] } ?? [.init(computers: nil, replaces: nil)])
+        if case let .these(these)? = page.ticksAllow {
+            permissions += these
+            ends += self.said(words.ticks?.permissions ?? [])
+        }
+        let lines = permissionLines.spoken(permissions, limit: nil, said: ends), title = words.ticks?.title.map(plain)
+        return [Block(id: "ticks", says: [title ?? "", lines]) { [unowned self] in ApprovalUI.block(title, permissionLines.views(permissions, limit: nil, said: ends)) },
+                Block(id: "answers", says: [says(offer, said, page)]) { [unowned self] in optionButton(offer, said, page) }]
+    }
+
+    private func findEnds() {
+        if let page = showing.page, let text = page.text, case let .here(number, _) = text.is, let view = kept["text"]?.view { ends[.text(number)] = view }
+        for offer in showing.page?.options ?? [] {
+            // A sheet shows what one answer allows, so its end says nothing about the others'.
+            if case let .rows(option) = part, offer.id != option { continue }
+            guard let rows = offer.signs?.rows, rows.onASheet == (part != .request), let view = kept["ticks"]?.view else { continue }
+            ends[.rows(rows.id)] = view
+        }
+    }
+
+    // MARK: Looks
+
+    private var valueFont: UIFont { UIFontMetrics(forTextStyle: .subheadline).scaledFont(for: AskPageFonts.body, compatibleWith: traitCollection) }
+    private var noteFont: UIFont { UIFontMetrics(forTextStyle: .caption1).scaledFont(for: AskPageFonts.meta, compatibleWith: traitCollection) }
+
+    private func spender(of line: ApprovalWords.SpendsFor) -> SpendingCardScope.Line.Mark {
+        switch line.covers {
+        case let .fonso(id): return .creature(directory.entry(agentID: id)?.creature)
+        case .signIn:
+            for case let .name(_, .service(id)) in line.title.parts { return .provider(id) }
+            return .folder
+        default: return .folder
+        }
+    }
+
+    private func artwork(of covers: ApprovalWords.Covers) -> SpendingMediaCardWords.Artwork {
+        switch covers {
+        case let .fonso(id): .creature(directory.entry(agentID: id)?.creature)
+        case .project: .symbol("folder")
+        case .workspace: .symbol("square.stack")
+        case .signIn: .symbol("key")
+        case .everyone: .symbol("person.2")
+        }
+    }
+}
+
+// MARK: What the page asks of the rules' own types
+
+private extension ApprovalMachine.Line {
+    var isAboutNewTerms: Bool {
+        switch self {
+        case .changed, .replaced: true
+        default: false
+        }
+    }
+}
+
+private extension ApprovalMachine.State {
+    var isOpen: Bool { if case .open = self { true } else { false } }
+    var isSettled: Bool { if case .settled = self { true } else { false } }
+
+    /// Something is going on, so a spinner stands beside the words.
+    var isUnderWay: Bool {
+        switch self {
+        case .looking, .sending, .signing: true
+        case let .atTheVault(stage): stage == .asking || stage == .telling
+        default: false
+        }
+    }
+
+    /// Whether this answer is the one that's being checked or sent.
+    func isAbout(_ option: String) -> Bool {
+        switch self {
+        case let .checking(about), let .sending(about): about == option
+        default: false
+        }
+    }
+}
+
+private extension ApprovalMachine.Settled {
+    var symbol: String {
+        switch how {
+        case .allowed, .accessAdded: "checkmark.circle"
+        case .declined, .withdrawn: "xmark.circle"
+        case .expired: "clock"
+        case .unclear: "questionmark.circle"
+        }
+    }
+}
+
+private extension ApprovalMachine.What {
+    /// Sections of their own stand below the question, so it isn't the only thing on the page.
+    var isStructured: Bool { !warnings.isEmpty || comparison != nil || !capabilities.isEmpty || changes != nil || explanation != nil || preview != nil }
+}
+
+private extension ApprovalMachine.Difference {
+    var drawn: ElicitationComparison.Row {
+        switch change {
+        case let .changed(before, after): .init(label: label.text, change: "changed", before: before?.text, after: after.text)
+        case let .added(text): .init(label: label.text, change: "added", before: nil, after: text.text)
+        case let .removed(text): .init(label: label.text, change: "removed", before: text.text, after: nil)
+        case let .other(texts): .init(label: label.text, change: "", before: nil, after: texts.map(\.text).joined(separator: " "))
+        }
+    }
+}
+
+extension ApprovalMachine.Paragraph {
+    var string: String {
+        parts.map { part in
+            switch part {
+            case let .words(text), let .code(text), let .lookalike(text): text
+            }
+        }.joined()
+    }
+}
+
+private extension SandboxEscapeCard.CodeText {
+    /// The line as the rules have marked it. What stands for a character that nobody could see stays in one piece, and so does what only
+    /// looks like plain letters.
+    init(_ line: ApprovalMachine.Paragraph) {
+        self.init(tokens: line.parts.flatMap { part -> [Token] in
+            switch part {
+            case let .words(text): text.map { Token(text: String($0), style: $0 == "\t" ? .tab : $0 == " " ? .space : .plain) }
+            case let .code(text): [Token(text: text, style: .marker)]
+            case let .lookalike(text): text.map { Token(text: String($0), style: .underline) }
+            }
+        })
+    }
+}
+
+/// A line whose words change with the time. It says whether its height has changed with them.
+final class ApprovalClockLine: UIView {
+    private let make: (String) -> UIView
+    private var says: String
+    private var content: UIView
+
+    init(_ says: String, make: @escaping (String) -> UIView) {
+        self.says = says
+        self.make = make
+        content = make(says)
+        super.init(frame: .zero)
+        addSubview(content)
+        isAccessibilityElement = true
+        accessibilityTraits = [.staticText, .updatesFrequently]
+        accessibilityLabel = says
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("Not used") }
+
+    func show(_ says: String) -> Bool {
+        guard self.says != says else { return false }
+        self.says = says
+        let next = make(says), size = CGSize(width: bounds.width, height: .greatestFiniteMagnitude)
+        let isTaller = next.sizeThatFits(size).height != content.sizeThatFits(size).height
+        content.removeFromSuperview()
+        content = next
+        addSubview(content)
+        accessibilityLabel = says
+        setNeedsLayout()
+        return isTaller
+    }
+
+    override func sizeThatFits(_ size: CGSize) -> CGSize { content.sizeThatFits(size) }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        content.frame = bounds
+    }
+}

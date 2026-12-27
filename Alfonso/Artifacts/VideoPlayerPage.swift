@@ -69,7 +69,7 @@ final class VideoPlayerModel {
         switch source {
         case let .local(asset, _):
             guard let asset, (try? await asset.load(.isPlayable)) == true else {
-                playback = .failed("The video stopped loading.")
+                playback = .failed(String(localized: .Artifacts.docVideoStopped))
                 return
             }
             guard !Task.isCancelled else { return }
@@ -81,21 +81,21 @@ final class VideoPlayerModel {
                                                               sha256: digest, title: title ?? "", directory: directory)
                 let asset = AVURLAsset(url: file.url)
                 guard try await asset.load(.isPlayable) else {
-                    if !Task.isCancelled { playback = .failed("The video stopped loading.") }
+                    if !Task.isCancelled { playback = .failed(String(localized: .Artifacts.docVideoStopped)) }
                     return
                 }
                 try Task.checkCancellation()
                 transcriptFile = file
                 start(asset)
             } catch {
-                if !Task.isCancelled { playback = .failed("The video stopped loading.") }
+                if !Task.isCancelled { playback = .failed(String(localized: .Artifacts.docVideoStopped)) }
             }
         }
     }
 
     private func loadRemote(address: ArtifactAddress, client: any ManagementClient) async {
         guard await client.isOperationAvailable(FedOperation.artifactReadRange.rawValue) else {
-            playback = .refused("\(computerName ?? "The computer") can't stream video to the phone yet. Updating it adds this.")
+            playback = .refused(String(localized: .Artifacts.videoNotStreamed(computer: computerName)))
             return
         }
         do {
@@ -138,14 +138,14 @@ final class VideoPlayerModel {
 
     private func itemFailed() {
         stop()
-        playback = .failed("The video stopped loading.")
+        playback = .failed(String(localized: .Artifacts.docVideoStopped))
     }
 
     static func playback(for error: ArtifactReadError, computerName: String? = nil) -> VideoPlayback {
         switch error {
         case .stillBeingWritten: .stillBeingWritten
         case let .refused(code, _) where error.isPermanent: .refused(ArtifactReadError.refusalSentence(code, computerName: computerName))
-        default: .failed(error.errorDescription ?? "The video didn't load.")
+        default: .failed(error.errorDescription ?? String(localized: .Artifacts.videoNotLoaded))
         }
     }
 
@@ -211,7 +211,7 @@ final class VideoPlayerPage: DocumentPageController {
         let retry = { [weak self] in self?.startLoad() ?? () }
         switch next.playback {
         case .checking:
-            show(AskAttachmentMessage(loading: "Fetching from \(model.computerName ?? "the computer")"))
+            show(AskAttachmentMessage(loading: String(localized: .Artifacts.videoFetching(computer: model.computerName))))
         case .playing:
             guard let player = next.player else { show(nil as UIView?); return }
             let systemPlayer = AVPlayerViewController()
@@ -219,13 +219,14 @@ final class VideoPlayerPage: DocumentPageController {
             systemPlayer.view.backgroundColor = .black
             show(systemPlayer, bottomColor: .black)
         case .stillBeingWritten:
-            show(AskAttachmentMessage(symbol: "hourglass", symbolLabel: "Duration", title: "This video is still being written.",
-                detail: "It plays once your Fonso has finished it.", retry: retry))
+            show(AskAttachmentMessage(symbol: "hourglass", symbolLabel: String(localized: .Artifacts.symbolWaiting),
+                title: String(localized: .Artifacts.videoStillWritten), detail: String(localized: .Artifacts.videoPlaysLater), retry: retry))
         case .refused(let message):
-            show(AskAttachmentMessage(symbol: "nosign", symbolLabel: "Stop", title: "This video can't be played here.", detail: message))
+            show(AskAttachmentMessage(symbol: "nosign", symbolLabel: String(localized: .Artifacts.symbolStop),
+                title: String(localized: .Artifacts.videoCannotPlay), detail: message))
         case .failed(let message):
-            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: "Warning",
-                title: "Couldn't play this video.", detail: message, retry: retry))
+            show(AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: String(localized: .Artifacts.symbolWarning),
+                title: String(localized: .Artifacts.videoFailed), detail: message, retry: retry))
         }
         if wasPlaying != (next.playback == .playing) {
             setNeedsStatusBarAppearanceUpdate()

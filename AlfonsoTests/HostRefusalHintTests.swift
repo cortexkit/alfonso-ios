@@ -15,13 +15,13 @@ import Testing
 struct HostRefusalHintTests {
 
     /// Producer vectors copied byte-for-byte from callosum's tag
-    /// `host-refusal-hint-vectors-v1.0` (commit b1c75bf),
+    /// `host-refusal-hint-vectors-v1.1`,
     /// `test-vectors/fed-wire/host-refusal-hint.jsonl` (fed-wire r6.4). The tag
     /// names the published revision this copy adopts; the digest proves the held
     /// copy was not edited here. A newer tag is adopted by copying its file and
     /// updating both values deliberately.
-    static let sourceTag = "host-refusal-hint-vectors-v1.0"
-    static let expectedSHA256 = "62ee5ad9f5306a730aa98f89ae429fbb1ec6e8d6fcfa8d7f3b4138c88273166e"
+    static let sourceTag = "host-refusal-hint-vectors-v1.1"
+    static let expectedSHA256 = "f41c9a2dc2f902021cbdc9b97de798f2e49ddd21844e6a7cb584bfa66a693f2e"
 
     struct Vector {
         let name: String
@@ -83,6 +83,7 @@ struct HostRefusalHintTests {
             "warming_required_capability_unprovided",
             "warming_unknown_reason",
             "not_a_route_open_refusal",
+            "restoring_from_a_backup",
         ], "the vector set changed shape; read the new file before adapting the expectations")
     }
 
@@ -115,6 +116,19 @@ struct HostRefusalHintTests {
         for secret in vector.absent {
             #expect(!reworded.message.contains(secret))
         }
+    }
+
+    /// Bringing a computer back can take hours, so neither the page nor a waiting message calls it unreachable.
+    @Test func aComputerThatIsBeingBroughtBackSaysSoAndKeepsTheMessage() throws {
+        let vector = try #require(try Self.loadVectors().first { $0.name == "restoring_from_a_backup" })
+        let failure = Self.failure(for: vector)
+        #expect(FedManagementClient.hostRefusalError(failure)?.message == "The computer is being brought back from a backup.")
+        let refused = try #require(FedManagementClient.hostRefusalError(failure, computerName: "Studio"))
+        #expect(refused.message == "Studio is being brought back from a backup." && !refused.isPermanent)
+        let problem = SendProblem.forError(refused, phoneIsOnline: true, at: Date(), computerName: "Studio")
+        #expect(problem.kind == .waiting && problem.title == "Studio is being brought back")
+        #expect(problem.explanation == "Your message goes out when that's done.")
+        for local in vector.absent { #expect(!refused.message.contains(local)) }
     }
 
     /// Without a hint the refusal keeps the wording it has today, so nothing
@@ -159,7 +173,7 @@ struct HostRefusalHintTests {
             "the rewording must catch the management call's failure, not something before it")
     }
 
-    /// Only the two passing states get their own sentence; the others are what
+    /// Only the passing states get their own sentence; the others, without a reason, are what
     /// "cannot reach the computer" already says.
     @Test func eachHostRefusalHasADeliberateWording() {
         #expect(FedManagementClient.hostRefusalSentence(

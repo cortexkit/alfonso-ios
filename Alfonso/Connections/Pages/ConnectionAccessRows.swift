@@ -11,7 +11,7 @@ struct ConnectionAccessRows {
         guard connection.missingPermissionLine != nil, let missing = connection.missingAccess else { return [] }
         var boxes: [MenuBox] = []
         if !missing.isEmpty {
-            boxes.append(layout.body("This sign-in doesn't allow \(connection.name) to:").inset(top: 8))
+            boxes.append(layout.body(String(localized: .Connections.connSignInLacks(connection: connection.name))).inset(top: 8))
             boxes += missing.map { words in
                 let mark = layout.body("•", width: 16)
                 return .line([mark, layout.body(words, width: layout.width - mark.size.width - 6)], gap: 6, centered: false)
@@ -19,7 +19,7 @@ struct ConnectionAccessRows {
             }
         }
         if let computer {
-            boxes.append(layout.body("Add \(missing.count > 1 ? "the permissions" : "the permission") in Alfonso on \(computer).",
+            boxes.append(layout.body(String(localized: .Connections.connAddPermission(computer: computer, permissions: max(1, missing.count))),
                                      color: PaperPalette.inkSoft).inset(top: 8))
         }
         return boxes
@@ -55,14 +55,15 @@ struct ConnectionAccessRows {
 }
 
 extension ConnectionPageCopy {
-    static let asksForAccess = "Ask me when a Fonso needs more access"
-    static let asksForNoAccess = "Fonsos see only the tools that this sign-in allows."
-    static let openCard = "Open the card"
+    static let asksForAccess = String(localized: .Connections.connAsksForAccess)
+    static let asksForNoAccess = String(localized: .Connections.connAsksForNoAccess)
+    static let openCard = String(localized: .Connections.openCard)
 
     /// The names come from the service, so what can't be seen in them shows as its code.
     static func waitingAccess(_ request: ConnectionWire.AccessRequest) -> String {
-        guard !request.scopes.isEmpty else { return "Waits for your answer" }
-        return "Waits for your answer: " + request.scopes.map(VisibleCodes.display).joined(separator: ", ")
+        guard !request.scopes.isEmpty else { return String(localized: .Connections.connAccessWaits) }
+        return String(localized: .Connections.connAccessWaitsFor(
+            scopes: request.scopes.map(VisibleCodes.display).joined(separator: ", ")))
     }
 }
 
@@ -74,7 +75,7 @@ extension ConnectionsWire.Connection {
         guard state == .active, missingAccess != nil, case .id(let id) = credential else { return nil }
         for (provider, name) in [("google-workspace", "Google"), ("slack", "Slack")]
         where id == "oauth:\(provider)" || id.hasPrefix("oauth:\(provider):") {
-            return "Needs permission at \(name)"
+            return String(localized: .Connections.connNeedsPermissionAt(provider: name))
         }
         return nil
     }

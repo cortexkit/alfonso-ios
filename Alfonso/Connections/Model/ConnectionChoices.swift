@@ -37,8 +37,8 @@ enum ConnectionDraftSwitch: Equatable {
     var message: String? {
         switch self {
         case .selected, .invalid: nil
-        case .clearAddress: "Clear the address first."
-        case .clearSite: "Clear the site first."
+        case .clearAddress: String(localized: .Connections.connClearAddress)
+        case .clearSite: String(localized: .Connections.connClearSite)
         }
     }
 }
@@ -108,12 +108,17 @@ extension ConnectionsModel {
 
     func holderName(_ holder: ConnectionWire.Holder) -> String {
         switch holder {
-        case .agent(let id): agent(id)?.agent.displayName ?? "A Fonso"
-        case .anyLocal: "Any Fonso"
-        case .module: "A module"
-        case .paired(let label): label ?? "Another computer"
-        case .unknown: "Unknown source"
+        case .agent(let id): agent(id)?.agent.displayName ?? String(localized: .Connections.aFonsoFirst)
+        case .anyLocal: String(localized: .Connections.connAnyFonso)
+        case .module: String(localized: .Connections.connWhoModule)
+        case .paired(let label): label ?? String(localized: .Connections.connWhoOtherComputer)
+        case .unknown: String(localized: .Connections.connUnknownSource)
         }
+    }
+
+    /// The names of the computer's Fonsos by their ids, for a reason that is about one of them.
+    var fonsoNames: [String: String] {
+        Dictionary((roster.value ?? []).compactMap { row in row.agent.displayName.map { (row.id, $0) } }, uniquingKeysWith: { first, _ in first })
     }
 
     func openRuleDraft(_ presentation: ConnectionPresentation) -> UUID? {
@@ -217,24 +222,20 @@ extension ConnectionsModel {
 
     func rulePreview(for id: UUID) -> String? {
         guard let request = addRequest(for: id), let policy = policyRow(for: request.action) else { return nil }
-        let who: String = switch request.holder {
-        case .agent(let id): holderName(.agent(id)) + (request.effect == .allow ? " may" : " may not")
-        case .anyLocal: request.effect == .allow ? "Any Fonso may" : "No Fonso may"
+        let who: ConnectionRuleSentence.Who = switch request.holder {
+        case .agent(let id):
+            request.effect == .allow ? .may(agent(id)?.agent.displayName) : .mayNot(agent(id)?.agent.displayName)
+        case .anyLocal: request.effect == .allow ? .anyFonso : .noFonso
         }
+        let sentence = ConnectionRuleSentence(who: who)
         if request.action == "*", let connection = selectedConnection {
-            if request.effect == .allow, policies.value?.showEmailException == true {
-                return "\(who) use every action on \(connection.name) except sending email."
-            }
-            return "\(who) use every action on \(connection.name)."
+            let sparesEmail = request.effect == .allow && policies.value?.showEmailException == true
+            return String(localized: sparesEmail ? sentence.everyActionExceptEmail(on: connection.name)
+                : sentence.everyAction(on: connection.name))
         }
-        guard let target = request.target else { return "\(who) use “\(policy.title)” every time." }
-        let value: String = switch (target.kind, target.scope) {
-        case (.email, .domain): "anyone at \(target.value)"
-        case (.webHost, .domain): "\(target.value) and its subdomains"
-        default: target.value
-        }
-        if let to = policy.words?.to, !to.isEmpty { return "\(who) \(to) \(value)." }
-        return "\(who) use “\(policy.title)” for \(value)."
+        guard let target = request.target else { return String(localized: sentence.everyTime(policy.title)) }
+        if let does = policy.words?.to, !does.isEmpty { return String(localized: sentence.does(does, to: target)) }
+        return String(localized: sentence.use(policy.title, for: target))
     }
 
     func hasWho(_ who: ConnectionWire.AddHolder) -> Bool {

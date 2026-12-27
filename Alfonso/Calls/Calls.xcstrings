@@ -1,0 +1,390 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "call_camera": {
+      "comment": "Name of the button that turns the phone's camera on or off during a call; it stands under the button and VoiceOver reads it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera"
+          }
+        }
+      }
+    },
+    "call_camera_back": {
+      "comment": "VoiceOver value of the Switch camera button: the camera on the rear side of the phone is in use. Not the way back to a page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "call_camera_denied": {
+      "comment": "Shown on the call screen after the person has refused the app the camera. Settings is the iPhone's own Settings app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To use the camera, allow access in Settings."
+          }
+        }
+      }
+    },
+    "call_camera_front": {
+      "comment": "VoiceOver value of the Switch camera button: the camera on the side of the screen is in use.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Front"
+          }
+        }
+      }
+    },
+    "call_camera_off": {
+      "comment": "VoiceOver value of the Camera button on the call screen: the camera is off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "call_camera_on": {
+      "comment": "VoiceOver value of the Camera button on the call screen: the camera is on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        }
+      }
+    },
+    "call_cannot_yet": {
+      "comment": "Status line on the call screen. The Fonso's setup doesn't support calls, and trying again won't help. agent: the Fonso's name, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(agent)@ can't take calls yet."
+          }
+        }
+      }
+    },
+    "call_cant_start": {
+      "comment": "Status line on the call screen when a call failed before it began and nobody knows why.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't start the call"
+          }
+        }
+      }
+    },
+    "call_cant_start_unchecked": {
+      "comment": "Status line on the call screen. CortexKit is the program on the computer that the calls run through; it can't verify at the moment which AI models it may use.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't start the call: CortexKit can't check its list of AI models right now. Try again in a moment."
+          }
+        }
+      }
+    },
+    "call_end": {
+      "comment": "Button on the call screen that hangs up.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End call"
+          }
+        }
+      }
+    },
+    "call_end_models": {
+      "comment": "Status line on the call screen after CortexKit, the program on the computer, broke off a running call. Its list of allowed AI models has been withdrawn.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The call ended: CortexKit no longer trusts its list of AI models."
+          }
+        }
+      }
+    },
+    "call_end_spend": {
+      "comment": "Status line on the call screen after a running call was broken off. The limit is an amount of money that the person has set.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The call ended: a spending limit was reached."
+          }
+        }
+      }
+    },
+    "call_end_stays_home": {
+      "comment": "Status line on the call screen after a running call was broken off. The person's own setting forbids sending recordings of their voice to a service on the internet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The call ended: a setting keeps your voice on your devices."
+          }
+        }
+      }
+    },
+    "call_ended": {
+      "comment": "Status line on the call screen after a call that ended in the ordinary way.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call ended"
+          }
+        }
+      }
+    },
+    "call_looking_up": {
+      "comment": "Status line on the call screen while the voice that speaks for the Fonso looks something up before it answers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking it up"
+          }
+        }
+      }
+    },
+    "call_mic_denied": {
+      "comment": "Status line on the call screen when the person has refused the app the microphone. Alfonso is the app's name; Settings is the iPhone's own Settings app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso needs the microphone for calls. Turn it on in Settings."
+          }
+        }
+      }
+    },
+    "call_mute": {
+      "comment": "Button on the call screen that turns the person's microphone off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mute"
+          }
+        }
+      }
+    },
+    "call_not_now": {
+      "comment": "Status line on the call screen when the computer refused the call. agent: the Fonso's name, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(agent)@ can't take calls right now."
+          }
+        }
+      }
+    },
+    "call_not_this_moment": {
+      "comment": "Status line on the call screen when the computer refused the call for a reason that passes. agent: the Fonso's name, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(agent)@ can't take calls right now. Try again in a moment."
+          }
+        }
+      }
+    },
+    "call_notice_connecting": {
+      "comment": "Status line on the call screen while the call is being connected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting…"
+          }
+        }
+      }
+    },
+    "call_passed_to": {
+      "comment": "Status line on the call screen once a request of the caller has been handed to the Fonso, who works on it after the call. agent: the Fonso's name, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passed to %(agent)@"
+          }
+        }
+      }
+    },
+    "call_running_line": {
+      "comment": "Line under the Fonso's name on the call screen while the call runs. time: how long it has lasted, in minutes and seconds, such as 03:25.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice call · %(time)@"
+          }
+        }
+      }
+    },
+    "call_screen_close": {
+      "comment": "VoiceOver label of the button with a cross that closes the call screen after a call that couldn't be started.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "call_speaker": {
+      "comment": "Button on the call screen that switches the sound to the phone's loudspeaker. The device, not a person who speaks.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speaker"
+          }
+        }
+      }
+    },
+    "call_start_models": {
+      "comment": "Status line on the call screen. CortexKit, the program on the computer, refused the call because its list of allowed AI models has been withdrawn.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't start the call: CortexKit no longer trusts its list of AI models."
+          }
+        }
+      }
+    },
+    "call_start_spend": {
+      "comment": "Status line on the call screen. The limit is an amount of money that the person has set.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't start the call: a spending limit was reached."
+          }
+        }
+      }
+    },
+    "call_start_spend_card": {
+      "comment": "Status line on the call screen. The card is a request to spend more than the limit, which waits in this app for the person's approval.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't start the call: a spending limit was reached. Approve the card, then call again."
+          }
+        }
+      }
+    },
+    "call_start_stays_home": {
+      "comment": "Status line on the call screen instead of a call. The person's own setting forbids sending their voice to a service on the internet, and calls need one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calls are off here: a setting keeps your voice on your devices."
+          }
+        }
+      }
+    },
+    "call_switch_camera": {
+      "comment": "VoiceOver label of the button on the caller's own picture that changes between the phone's front and back camera.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch camera"
+          }
+        }
+      }
+    },
+    "call_try_again": {
+      "comment": "Button on the call screen after a call that couldn't be started; it calls once more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "call_unmute": {
+      "comment": "Button on the call screen that turns the person's microphone on again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unmute"
+          }
+        }
+      }
+    },
+    "call_voice_call_label": {
+      "comment": "Line under the Fonso's name on the call screen while a voice call isn't connected yet or has ended.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice call"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

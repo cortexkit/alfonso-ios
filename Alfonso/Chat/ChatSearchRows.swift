@@ -181,7 +181,7 @@ final class ChatSearchAnchorScreen: ChatSidePage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        bar = PaperSheetBarView(title: agentName, leading: .init(title: "Back", symbol: "chevron.left", perform: back))
+        bar = PaperSheetBarView(title: agentName, leading: .init(title: String(localized: .Chat.searchBack), symbol: "chevron.left", perform: back))
         footer = ChatSearchFooter(openNewest: openNewest)
         topPadding = 20
         bottomPadding = 20
@@ -219,12 +219,12 @@ final class ChatSearchAnchorScreen: ChatSidePage {
     override func placeRows(width: CGFloat, category: UIContentSizeCategory, geometryChanged: Bool) {
         guard let content else { return }
         let inside = max(1, width - 40)
-        let before = content.hasBefore ? [ChatSearchRows.actionRow("Earlier messages", width: inside, category: category) { [reader] in
+        let before = content.hasBefore ? [ChatSearchRows.actionRow(String(localized: .Chat.searchEarlier), width: inside, category: category) { [reader] in
             Task { await reader.before() }
         }] : []
         var rows: [ChatSideRow] = []
         if content.hasAfter {
-            rows.append(ChatSearchRows.actionRow("Later messages", width: inside, category: category) { [reader] in Task { await reader.after() } })
+            rows.append(ChatSearchRows.actionRow(String(localized: .Chat.searchLater), width: inside, category: category) { [reader] in Task { await reader.after() } })
         }
         if content.loading {
             let side = DiagnosticsRowStyle.spinnerSide(category)
@@ -237,13 +237,13 @@ final class ChatSearchAnchorScreen: ChatSidePage {
             })
         }
         if content.failed {
-            let text = ChatSideText(text: "Couldn't read these messages.", font: PaperText.font(.body, category: category), color: AgentPagePalette.UIColors.inkSoft)
+            let text = ChatSideText(text: String(localized: .Chat.chatMessageFailed), font: PaperText.font(.body, category: category), color: AgentPagePalette.UIColors.inkSoft)
             rows.append(.init(id: "failure", height: text.size(inside).height) {
                 let view = UIView()
                 text.add(to: view, x: 20, y: 0, width: inside)
                 return view
             })
-            rows.append(ChatSearchRows.actionRow("Try again", width: inside, category: category) { [reader] in Task { await reader.retry() } })
+            rows.append(ChatSearchRows.actionRow(String(localized: .Chat.searchTryAgain), width: inside, category: category) { [reader] in Task { await reader.retry() } })
         }
         let start: RowStart? = centerPending ? content.foundRow.map { .row($0, at: list.bounds.midY - list.bounds.minY) } : nil
         let anchor = centerPending ? nil : list.firstViewportRow?.id ?? firstID
@@ -254,7 +254,7 @@ final class ChatSearchAnchorScreen: ChatSidePage {
         placeMeasuredRows(before: before, inputs: content.rows, after: rows, id: { $0.id }, estimate: 94, startingAt: start, keeping: anchor,
                           measurement: .batched { [agentName] input in
             let message = input.message
-            let author = ChatSideText(text: message.isFromUser ? "You" : agentName, font: authorFont)
+            let author = ChatSideText(text: message.isFromUser ? String(localized: .Chat.searchYou) : agentName, font: authorFont)
             let bodyHeight = AgentTurnBodyView.height(for: message.text, width: bodyWidth)
             return (author, author.size(bodyWidth, scale: scale).height, bodyHeight)
         }, draw: { input, measured in
@@ -286,7 +286,7 @@ final class ChatSearchAnchorScreen: ChatSidePage {
 }
 
 private final class ChatSearchFooter: UIView {
-    private static let title = "Back to newest messages"
+    private static let title = String(localized: .Chat.chatToNewest)
     private let button: PaperButton
 
     init(openNewest: @escaping () -> Void) {

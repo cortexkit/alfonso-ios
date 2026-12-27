@@ -14,9 +14,9 @@ enum ChatRunningTime {
     static func soFar(began: Int64, now: Int64) -> String? {
         guard let ms = passed(since: began, now: now), ms >= from else { return nil }
         func two(_ value: Int64) -> String { value < 10 ? "0\(value)" : "\(value)" }
-        if ms < minute { return "\(ms / second) s" }
-        if ms < hour { return "\(ms / minute) m \(two(ms % minute / second)) s" }
-        return "\(ms / hour) h \(two(ms % hour / minute)) m"
+        if ms < minute { return String(localized: .ChatLevels.runningSeconds(seconds: String(ms / second))) }
+        if ms < hour { return String(localized: .ChatLevels.runningMinutes(minutes: String(ms / minute), seconds: two(ms % minute / second))) }
+        return String(localized: .ChatLevels.runningHours(hours: String(ms / hour), minutes: two(ms % hour / minute)))
     }
 
     /// How long until `soFar` says something else. Nil when it never does.

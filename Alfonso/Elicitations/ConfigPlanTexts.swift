@@ -22,8 +22,6 @@ struct ConfigPlanTexts: Equatable, Sendable {
         var rows: [Row]
     }
 
-    static let loosens = "Loosens a protection"
-    static let exactValues = "Exact values"
     /// More than any setting is worth reading in a row. The exact values show it whole.
     private static let limit = 4_096
 

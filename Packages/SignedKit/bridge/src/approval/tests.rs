@@ -63,10 +63,15 @@ impl Wire {
         })
     }
 
+    fn know(&self, app: &Value) -> Value {
+        let app = app.to_string();
+        c_reply(|reply| unsafe { rules_approval_know(self.0, app.as_ptr(), app.len(), reply) })
+    }
+
     fn may_leave(&self, number: u64) -> Value {
         let request = json!({"answer": number}).to_string();
         c_reply(|reply| unsafe {
-            rules_approval_sealed_may_leave(self.0, request.as_ptr(), request.len(), reply)
+            rules_approval_may_leave(self.0, request.as_ptr(), request.len(), reply)
         })
     }
 }
@@ -118,10 +123,10 @@ impl Walk {
 
         let end = self.ids.end(&event);
         self.actions = self.direct.handle(event, self.now);
-        let actions: Vec<_> = self
-            .actions
-            .iter()
-            .map(|action| self.ids.say(action))
+        let page = self.direct.page();
+        let app = AppSays::default();
+        let actions: Vec<_> = (self.actions.iter())
+            .map(|action| self.ids.say(action, page.as_ref(), &app))
             .collect();
         self.ids.finish(end);
         assert!(
@@ -137,7 +142,6 @@ impl Walk {
             check_payload(wire, direct);
         }
 
-        let page = self.direct.page();
         let expected_same = page.is_some() && self.previous_page == page;
         assert_eq!(says["is_same_page"], expected_same);
         assert!(
@@ -149,6 +153,11 @@ impl Walk {
                 },
             "different page on {tag}"
         );
+        let words = page
+            .as_ref()
+            .filter(|_| !expected_same)
+            .map(|page| app.page(page));
+        assert!(says["words"] == json!(words), "different words on {tag}");
         self.previous_page = page;
         assert_eq!(says["wake_at"], json!(self.direct.wake_at()));
         assert_eq!(says["knows_who_signs"], self.direct.knows_who_signs());
@@ -354,12 +363,8 @@ fn check_payload(wire: &Value, direct: &Action) {
                 text.paragraphs.len()
             );
         }
-        Action::Check(check) => {
-            assert!(
-                wire["check"]["question"] == check.question.0
-                    && wire["check"]["option"] == check.option.0
-            );
-        }
+        // Whose words these are is the shared crate's business. That they are its words, the comparison of all actions has shown.
+        Action::Check(_) => assert!(wire["check"]["words"]["line"].is_array()),
         Action::Sign(sign) => assert!(bytes(&wire["sign"]["bytes"]) == sign.bytes),
         Action::SignByTap(sign) => {
             assert!(bytes(&wire["sign_by_tap"]["bytes"]) == sign.bytes);

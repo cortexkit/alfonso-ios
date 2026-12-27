@@ -220,11 +220,11 @@ enum RichComponentState: Equatable, Hashable, Sendable {
 /// a plain sentence, plus a second line only for the few codes that mean
 /// something to them.
 enum RichStateWording {
-    static let held = "Waiting for the tool"
-    static let unavailable = "Unavailable"
-    static let over = "Not shown"
-    static let loading = "Loading…"
-    static let replyShortened = "(reply shortened)"
+    static let held = String(localized: .RichUI.partHeld)
+    static let unavailable = String(localized: .RichUI.cardUnavailable)
+    static let over = String(localized: .RichUI.partNotShown)
+    static let loading = String(localized: .RichUI.partLoading)
+    static let replyShortened = String(localized: .RichUI.replyShortened)
     /// An inline error marker, without its diagnostic code.
     static let errorCell = "—"
 
@@ -239,18 +239,47 @@ enum RichStateWording {
         return words.lowercased()
     }
 
-    static func couldNotShow(_ component: String) -> String { "Couldn't show this \(noun(component))" }
+    /// A component that this app has no words for shows by its catalog name.
+    static func couldNotShow(_ component: String) -> String {
+        let words: LocalizedStringResource = switch component {
+        case "Badge": .RichUI.cantShowBadge
+        case "Callout": .RichUI.cantShowCallout
+        case "LinkCard": .RichUI.cantShowLinkCard
+        case "ReferenceChip": .RichUI.cantShowReference
+        case "Citation": .RichUI.cantShowCitation
+        case "Image": .RichUI.cantShowImage
+        case "ImageGroup": .RichUI.cantShowImageGroup
+        case "Map": .RichUI.cantShowMap
+        case "Chart": .RichUI.cantShowChart
+        default: .RichUI.cantShowOther(part: noun(component))
+        }
+        return String(localized: words)
+    }
 
     /// The text form of a component that couldn't be drawn.
-    static func couldNotShowText(_ component: String) -> String { "[\(noun(component)) couldn't be shown]" }
+    static func couldNotShowText(_ component: String) -> String {
+        let words: LocalizedStringResource = switch component {
+        case "Badge": .RichUI.textLostBadge
+        case "Callout": .RichUI.textLostCallout
+        case "LinkCard": .RichUI.textLostLinkCard
+        case "ReferenceChip": .RichUI.textLostReference
+        case "Citation": .RichUI.textLostCitation
+        case "Image": .RichUI.textLostImage
+        case "ImageGroup": .RichUI.textLostImageGroup
+        case "Map": .RichUI.textLostMap
+        case "Chart": .RichUI.textLostChart
+        default: .RichUI.textLostOther(part: noun(component))
+        }
+        return String(localized: words)
+    }
 
     /// A quiet second line for the codes a person can do something with or
     /// at least understand; nil for every other code, which gets only the
     /// generic sentence.
     static func explanation(code: String) -> String? {
         switch code {
-        case "E_RENDER_LIMIT", "E_DATA_LIMIT": "Too much data to show here"
-        case "E_JSON_SYNTAX", "E_CSV_SYNTAX", "E_DATA_ENCODING": "The tool's output couldn't be read"
+        case "E_RENDER_LIMIT", "E_DATA_LIMIT": String(localized: .RichUI.partTooMuch)
+        case "E_JSON_SYNTAX", "E_CSV_SYNTAX", "E_DATA_ENCODING": String(localized: .RichUI.partUnreadable)
         default: nil
         }
     }
@@ -322,13 +351,13 @@ enum RichComponent: Equatable, Sendable {
         case .linkCard(let href, let title, _): return "\(title) (\(href))"
         case .referenceChip(let label): return "[\(label)]"
         case .citation(let index): return "[\(index)]"
-        case .image(_, let alt, _): return "[image: \(alt ?? "")]"
-        case .imageGroup(let count, _, let caption): return "[\(count) images: \(caption ?? "")]"
+        case .image(_, let alt, _): return String(localized: .RichUI.textImage(alt: alt ?? ""))
+        case .imageGroup(let count, _, let caption): return String(localized: .RichUI.textImages(count: count, caption: caption ?? ""))
         // The phone never resolves a map's places, and an unreadable chart
         // list says nothing about its size: neither may read as zero.
-        case .map: return "[map: places not loaded]"
-        case .chart(let kind, _, let points?): return "[chart: \(kind), \(points) points]"
-        case .chart(let kind, _, nil): return "[chart: \(kind), points not loaded]"
+        case .map: return String(localized: .RichUI.textMap)
+        case .chart(let kind, _, let points?): return String(localized: .RichUI.textChart(kind: kind, number: String(points), count: points))
+        case .chart(let kind, _, nil): return String(localized: .RichUI.textChartUnread(kind: kind))
         case .errorCell(let component, _): return RichStateWording.couldNotShowText(component)
         case .replyShortened: return RichStateWording.replyShortened
         }

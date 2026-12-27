@@ -29,9 +29,3 @@ final class ElicitationDispatchCheck: @unchecked Sendable {
     }
 }
 
-@MainActor
-final class WeakSealedTextEntry {
-    weak var value: SealedTextEntry?
-    init(_ value: SealedTextEntry) { self.value = value }
-}
-

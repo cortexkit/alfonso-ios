@@ -114,7 +114,7 @@ final class ChatAttachmentFile: Sendable {
         var errorDescription: String? {
             switch self {
             case let .tooLarge(limit): AttachmentRefusal.tooLarge(limitBytes: limit).message
-            case .notEnoughSpace: "There isn't enough free space on this phone to send this file."
+            case .notEnoughSpace: String(localized: .Chat.attachmentPhoneFull)
             }
         }
     }
@@ -362,8 +362,8 @@ struct ChatAttachmentLimits: Decodable, Equatable, Sendable {
 
     func fullMessage(for mime: String) -> String {
         return mime.hasPrefix("image/")
-            ? "This message already has \(maxImages) photos."
-            : "This message already has \(maxFiles) files."
+            ? String(localized: .Chat.photosFull(count: maxImages))
+            : String(localized: .Chat.filesFull(count: maxFiles))
     }
 
     func fileBudgetRefusal(adding attachment: MessageAttachment, to staged: [MessageAttachment]) -> AttachmentFileBudgetRefusal? {
@@ -414,13 +414,13 @@ struct AttachmentCountRefusal: Equatable, Sendable {
     var message: String {
         var sentences: [String] = []
         if images > maxImages {
-            sentences.append("Too many photos for this model: it takes up to \(maxImages) in one message.")
+            sentences.append(String(localized: .Chat.photosTooMany(count: maxImages)))
         }
         if files > maxFiles {
-            sentences.append("Too many files for this model: it takes up to \(maxFiles) in one message.")
+            sentences.append(String(localized: .Chat.filesTooMany(count: maxFiles)))
         }
         return sentences.isEmpty
-            ? "This message has too many photos or files for this model. Remove some and send it again."
+            ? String(localized: .Chat.stopTooManyFilesText)
             : sentences.joined(separator: " ")
     }
 }
@@ -437,6 +437,6 @@ struct AttachmentFileBudgetRefusal {
 
     func message(modelName: String?) -> String {
         let size = ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
-        return "These files are more than \(modelName ?? "this model") can take in one message (\(size) together). Send them in separate messages."
+        return String(localized: .Chat.filesTooLarge(model: modelName, size: size))
     }
 }

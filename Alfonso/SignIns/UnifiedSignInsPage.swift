@@ -137,7 +137,7 @@ final class UnifiedSignInsPage: MenuScrollPage, UIScrollViewDelegate {
         let revision = model.revision
         let scope = model.scope
         guard !scope.sources.isEmpty else {
-            return [SignInsLayout.note("No computers are paired.", width: width, category: category)]
+            return [SignInsLayout.note(String(localized: .SignIns.connNoComputers), width: width, category: category)]
         }
         var boxes: [MenuBox] = []
         let services = model.projection.standaloneServices
@@ -344,7 +344,7 @@ final class UnifiedSignInsPage: MenuScrollPage, UIScrollViewDelegate {
     private func serviceRow(_ source: SignInsProjection.ServiceSource, revision: UUID) -> SignInsLayout.Fact {
         let name = source.computer.name
         let connection = source.connection
-        let status = connection.overviewStateLine(computer: name) ?? "Connected"
+        let status = connection.overviewStateLine(computer: name) ?? String(localized: .SignIns.signInsServiceConnected)
         let open: (() -> Void)? = if model.canOpenService(source) {
             { [weak self] in
                 guard let self, inView, foreground, let route = model.openService(source, revision: revision) else { return }
@@ -369,8 +369,8 @@ final class UnifiedSignInsPage: MenuScrollPage, UIScrollViewDelegate {
         if model.isLoading || model.isRefreshing {
             boxes.append(.spinner(category: category).inset(top: 24, width: width, centered: true))
         } else if model.canRetry {
-            boxes.append(MenuBox.text("Try again", SignInsLayout.labelFont(category), PaperPalette.info, width: width)
-                .action("Try again") { [weak self] in
+            boxes.append(MenuBox.text(String(localized: .SignIns.tryAgain), SignInsLayout.labelFont(category), PaperPalette.info, width: width)
+                .action(String(localized: .SignIns.tryAgain)) { [weak self] in
                     guard let self, inView, foreground else { return }
                     reload()
                 }.inset(top: 12))

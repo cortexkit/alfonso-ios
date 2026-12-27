@@ -1,0 +1,498 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "approval_needed": {
+      "comment": "Text of a notification on the lock screen. A request that waits for the person's approval in this app; what it is about may follow on a second line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approval needed"
+          }
+        }
+      }
+    },
+    "push_agent_in_room": {
+      "comment": "Title of a notification about a message in a room, a group conversation. agent: the name of the Fonso who wrote it. room: the room's title, such as Release planning.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(agent)@ in %(room)@"
+          }
+        }
+      }
+    },
+    "push_answer_on": {
+      "comment": "Text of a notification on the lock screen. A Fonso has answered something the person asked about its question. question: the Fonso's question. excerpt: the beginning of the answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On “%(question)@”: %(excerpt)@"
+          }
+        }
+      }
+    },
+    "push_came_again": {
+      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It came again, or after a newer one about the same thing."
+          }
+        }
+      }
+    },
+    "push_confirmation_waiting": {
+      "comment": "Text of a notification on the lock screen. It says no more, on purpose: something on a computer waits for the person to approve or decline it in this app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A confirmation is waiting"
+          }
+        }
+      }
+    },
+    "push_consent": {
+      "comment": "Text of a notification on the lock screen. A request that waits for the person's approval in this app; what it is about may follow on a second line. Only this phone can approve it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve on this phone"
+          }
+        }
+      }
+    },
+    "push_ended_early": {
+      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification. Nothing more is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening it ended early."
+          }
+        }
+      }
+    },
+    "push_flow_install": {
+      "comment": "Text of a notification on the lock screen. A request that waits for the person's approval in this app; what it is about may follow on a second line. A flow is an automation.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve a flow install"
+          }
+        }
+      }
+    },
+    "push_form_new_questions": {
+      "comment": "Text of a notification on the lock screen. Follows the title of a form from a Fonso after a middle dot, as in “Plan the release · 2 new questions”. The person has answered the earlier ones.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld new question"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld new questions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "push_form_questions": {
+      "comment": "Text of a notification on the lock screen. Follows the title of a form from a Fonso after a middle dot, as in “Plan the release · 6 questions”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld question"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld questions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "push_incomplete": {
+      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its contents weren’t complete, or didn’t match."
+          }
+        }
+      }
+    },
+    "push_newer_version": {
+      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It needs a newer version of the app."
+          }
+        }
+      }
+    },
+    "push_no_secret": {
+      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification. The secret is the key with which the computer locks its notifications.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone didn’t have the computer’s secret for it yet."
+          }
+        }
+      }
+    },
+    "push_not_sent_to": {
+      "comment": "Text of a notification on the lock screen. The app tried again in the background and gave up. name: the Fonso's name, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your message to %(name)@ couldn't be sent"
+          }
+        }
+      }
+    },
+    "push_not_sent_to__the_fonso": {
+      "comment": "Text of a notification on the lock screen. The app tried again in the background and gave up. Use this form when the Fonso's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your message couldn't be sent"
+          }
+        }
+      }
+    },
+    "push_note_answered": {
+      "comment": "Text of a notification on the lock screen. The title is the name of the Fonso who replied. The note is the person's remark on a file; there is only this one. file: the file's name, such as Plan.md.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replied to your note on %(file)@"
+          }
+        }
+      }
+    },
+    "push_notes_answered": {
+      "comment": "Text of a notification on the lock screen. The title is the name of the Fonso who replied. The notes are the person's remarks on a file; there are always at least two here. file: the file's name, such as Plan.md.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Replied to %(count)lld note on %(file)@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Replied to %(count)lld notes on %(file)@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "push_notices": {
+      "comment": "Text of a notification on the lock screen. Several short notices from Fonsos arrived together. Their senders have no names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notice."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notices."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "push_notices_from": {
+      "comment": "Text of a notification on the lock screen. Several short notices from Fonsos arrived together. name: the sender's name, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notice from %(name)@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notices from %(name)@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "push_notices_from_more": {
+      "comment": "Text of a notification on the lock screen. Several short notices from Fonsos arrived together. first, second: the names of two senders; there are more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notice from %(first)@, %(second)@ and others."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notices from %(first)@, %(second)@ and others."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "push_notices_from_two": {
+      "comment": "Text of a notification on the lock screen. Several short notices from Fonsos arrived together. first, second: the senders' names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notice from %(first)@ and %(second)@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notices from %(first)@ and %(second)@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "push_other_computer": {
+      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It named another computer than the one that sent it."
+          }
+        }
+      }
+    },
+    "push_other_key": {
+      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification. Locked: encrypted. Unlocked: the person hadn't entered the passcode.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was locked for another key, or this phone hadn’t been unlocked since its restart."
+          }
+        }
+      }
+    },
+    "push_repeat_unchecked": {
+      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone couldn’t check whether it was a repeat."
+          }
+        }
+      }
+    },
+    "push_sandbox": {
+      "comment": "Text of a notification on the lock screen. A program that a Fonso wants to run needs the person's approval. Sandbox: the closed area in which programs can't touch the rest of the computer. name: the Fonso's name, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ asks to run a command outside its sandbox"
+          }
+        }
+      }
+    },
+    "push_sandbox__a_fonso": {
+      "comment": "Text of a notification on the lock screen. A program that a Fonso wants to run needs the person's approval. Sandbox: the closed area in which programs can't touch the rest of the computer. Use this form when the Fonso's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso asks to run a command outside its sandbox"
+          }
+        }
+      }
+    },
+    "push_sandbox__a_worker": {
+      "comment": "Text of a notification on the lock screen. A program that a Fonso wants to run needs the person's approval. Sandbox: the closed area in which programs can't touch the rest of the computer. A worker is a helper to which a Fonso has given part of its work. Use this form when that Fonso's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A worker asks to run a command outside its sandbox"
+          }
+        }
+      }
+    },
+    "push_sandbox__worker_of": {
+      "comment": "Text of a notification on the lock screen. A program that a Fonso wants to run needs the person's approval. Sandbox: the closed area in which programs can't touch the rest of the computer. A worker is a helper to which a Fonso has given part of its work. name: the Fonso's name, such as Ada.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A worker of %(name)@ asks to run a command outside its sandbox"
+          }
+        }
+      }
+    },
+    "push_secret_use": {
+      "comment": "Text of a notification on the lock screen. A request that waits for the person's approval in this app; what it is about may follow on a second line. A Fonso wants to use a stored password or key.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve secret use"
+          }
+        }
+      }
+    },
+    "push_settings_change": {
+      "comment": "Text of a notification on the lock screen. A request that waits for the person's approval in this app. It says no more, on purpose.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve a settings change"
+          }
+        }
+      }
+    },
+    "push_too_slow": {
+      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening it took too long."
+          }
+        }
+      }
+    },
+    "push_unknown_computer": {
+      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It came from a computer that this phone didn’t know yet."
+          }
+        }
+      }
+    },
+    "push_unsigned": {
+      "comment": "On the page of notifications that couldn't be shown, under the time: why. “It” is the notification.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It didn’t prove which computer sent it."
+          }
+        }
+      }
+    },
+    "push_view": {
+      "comment": "Text of a notification on the lock screen. A request that waits for the person's approval in this app; what it is about may follow on a second line. A Fonso wants to show a page that it has made.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve a view"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

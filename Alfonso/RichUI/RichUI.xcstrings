@@ -1,0 +1,896 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "cant_show_badge": {
+      "comment": "In a small box in a Fonso’s reply, instead of a part that has an error. A badge: one or two words on a coloured ground. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't show this badge"
+          }
+        }
+      }
+    },
+    "cant_show_callout": {
+      "comment": "In a small box in a Fonso’s reply, instead of a part that has an error. A callout: a box that points something out. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't show this callout"
+          }
+        }
+      }
+    },
+    "cant_show_chart": {
+      "comment": "In a small box in a Fonso’s reply, instead of a part that has an error. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't show this chart"
+          }
+        }
+      }
+    },
+    "cant_show_citation": {
+      "comment": "In a small box in a Fonso’s reply, instead of a part that has an error. A citation: a small number that leads to a source. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't show this citation"
+          }
+        }
+      }
+    },
+    "cant_show_image": {
+      "comment": "In a small box in a Fonso’s reply, instead of a part that has an error. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't show this image"
+          }
+        }
+      }
+    },
+    "cant_show_image_group": {
+      "comment": "In a small box in a Fonso’s reply, instead of a part that has an error. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't show this image group"
+          }
+        }
+      }
+    },
+    "cant_show_link_card": {
+      "comment": "In a small box in a Fonso’s reply, instead of a part that has an error. A link card: a box with a link and its title. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't show this link card"
+          }
+        }
+      }
+    },
+    "cant_show_map": {
+      "comment": "In a small box in a Fonso’s reply, instead of a part that has an error. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't show this map"
+          }
+        }
+      }
+    },
+    "cant_show_other": {
+      "comment": "In a small box in a Fonso’s reply, instead of a part that has an error. part: the part’s technical name in English words, such as code block. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't show this %(part)@"
+          }
+        }
+      }
+    },
+    "cant_show_reference": {
+      "comment": "In a small box in a Fonso’s reply, instead of a part that has an error. A reference chip: a small button that names a file or a piece of work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't show this reference chip"
+          }
+        }
+      }
+    },
+    "card_error_output": {
+      "comment": "On the page of one step of a Fonso’s work. Heading: what a command wrote to its channel for errors. Also above that text when it is copied. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error output"
+          }
+        }
+      }
+    },
+    "card_more_lines": {
+      "comment": "On the page of one step of a Fonso’s work. Below a list of lines or changes that is cut. omitted: how many lines are missing, such as 40. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(omitted)@ %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "more lines not shown"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "more lines not shown"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "card_moved": {
+      "comment": "On the page of one step of a Fonso’s work. Below the name of a file that was moved or renamed. old: the file’s earlier place, such as Notes/Plan.md. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moved from %(old)@"
+          }
+        }
+      }
+    },
+    "card_no_lines": {
+      "comment": "On the page of one step of a Fonso’s work. Instead of the lines of a file. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No lines to show."
+          }
+        }
+      }
+    },
+    "card_no_output": {
+      "comment": "On the page of one step of a Fonso’s work. Instead of what a command wrote. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No output is held for this call."
+          }
+        }
+      }
+    },
+    "card_no_picture": {
+      "comment": "On the page of one step of a Fonso’s work. Instead of a picture. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No picture is available for this call."
+          }
+        }
+      }
+    },
+    "card_omitted": {
+      "comment": "On the page of one step of a Fonso’s work. Between the first and the last part of a long output: how much between them is left out. count: such as 40 lines · 512 bytes. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ omitted"
+          }
+        }
+      }
+    },
+    "card_output_omitted": {
+      "comment": "On the page of one step of a Fonso’s work. Between the first and the last part of a long output: the part between them is left out. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Output omitted"
+          }
+        }
+      }
+    },
+    "card_showing": {
+      "comment": "On the page of one step of a Fonso’s work. Below a list of matches of a search. shown: how many the page shows. total: how many there are. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing %(shown)@ of %(total)@"
+          }
+        }
+      }
+    },
+    "card_unavailable": {
+      "comment": "Instead of a part of a Fonso’s reply. It can’t be shown now. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unavailable"
+          }
+        }
+      }
+    },
+    "copied_said": {
+      "comment": "On the page of one step of a Fonso’s work. VoiceOver label of the button “Copy output”, after it copied. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied"
+          }
+        }
+      }
+    },
+    "copy_output": {
+      "comment": "On the page of one step of a Fonso’s work. VoiceOver label of a button that copies what a command wrote. A command. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy output"
+          }
+        }
+      }
+    },
+    "copy_part": {
+      "comment": "On the page of one step of a Fonso’s work. VoiceOver label of a button that copies a text. A command. part: the text’s heading in small letters, in English from the computer, such as command. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy %(part)@"
+          }
+        }
+      }
+    },
+    "diff_after": {
+      "comment": "On the page of one step of a Fonso’s work. Heading of the right column of two: a file’s text after the change. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After"
+          }
+        }
+      }
+    },
+    "diff_before": {
+      "comment": "On the page of one step of a Fonso’s work. Heading of the left column of two: a file’s text before the change. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before"
+          }
+        }
+      }
+    },
+    "document_source": {
+      "comment": "One of two choices above a text file: the bare text with its signs. The other one is “Formatted”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source"
+          }
+        }
+      }
+    },
+    "file_formatted": {
+      "comment": "One of two choices above a text file: headings, lists and links are drawn. The other one is “Source”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formatted"
+          }
+        }
+      }
+    },
+    "file_line_of": {
+      "comment": "Above the lines of a file that a Fonso read: which ones they are. line: its number. total: how many lines the file has. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Line %(line)@ of %(total)@"
+          }
+        }
+      }
+    },
+    "file_lines_of": {
+      "comment": "Above the lines of a file that a Fonso read: which ones they are. first, last: their numbers. total: how many lines the file has. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lines %(first)@–%(last)@ of %(total)@"
+          }
+        }
+      }
+    },
+    "more_lines": {
+      "comment": "On the page of one step of a Fonso’s work. Between the first and the last lines of a long text. number: how many lines are left out, such as 40. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)@ %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "more lines"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "more lines"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "part_held": {
+      "comment": "Instead of a part of a Fonso’s reply. It comes when the tool that makes it has answered. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the tool"
+          }
+        }
+      }
+    },
+    "part_loading": {
+      "comment": "VoiceOver, for a part of a page that is still being loaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading…"
+          }
+        }
+      }
+    },
+    "part_not_shown": {
+      "comment": "Instead of a part of a Fonso’s reply. There is no room for it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not shown"
+          }
+        }
+      }
+    },
+    "part_too_much": {
+      "comment": "Instead of a part of a Fonso’s reply. Second line: why it can’t be shown. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too much data to show here"
+          }
+        }
+      }
+    },
+    "part_unreadable": {
+      "comment": "Instead of a part of a Fonso’s reply. Second line: why it can’t be shown. A tool: a program that the Fonso used. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tool's output couldn't be read"
+          }
+        }
+      }
+    },
+    "picture": {
+      "comment": "On the page of one step of a Fonso’s work. VoiceOver label of a picture. A noun. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture"
+          }
+        }
+      }
+    },
+    "picture_unavailable": {
+      "comment": "On the page of one step of a Fonso’s work. VoiceOver label in place of a picture that couldn’t be loaded. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture unavailable"
+          }
+        }
+      }
+    },
+    "pictures_not_shown": {
+      "comment": "On the page of one step of a Fonso’s work. Below its first eight pictures. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld picture not shown."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld pictures not shown."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reply_shortened": {
+      "comment": "At the end of a Fonso’s reply that was too long; in round brackets. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(reply shortened)"
+          }
+        }
+      }
+    },
+    "shells_exit": {
+      "comment": "How a command ended: the number that it gave back, 0 if all went well. Exit is the technical term. code: such as 1.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit %(code)@"
+          }
+        }
+      }
+    },
+    "show_all": {
+      "comment": "On the page of one step of a Fonso’s work. Button below a text that is cut: it shows the whole text. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show all"
+          }
+        }
+      }
+    },
+    "show_less": {
+      "comment": "On the page of one step of a Fonso’s work. Button below a long text that shows whole: it folds the text again. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show less"
+          }
+        }
+      }
+    },
+    "size_bytes": {
+      "comment": "On the page of one step of a Fonso’s work. How much text is left out, before “omitted”. count: such as 512. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ %#@amount@"
+          },
+          "substitutions": {
+            "amount": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "byte"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "bytes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "step_lines": {
+      "comment": "On the page of one step of a Fonso’s work. How many lines of text, after a middle dot or before “omitted”. count: such as 12. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ %#@amount@"
+          },
+          "substitutions": {
+            "amount": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "line"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "lines"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "step_output": {
+      "comment": "On the page of one step of a Fonso’s work. Heading: what a command wrote. Other facts follow after middle dots, such as “Output · 12 lines · Exit 0”. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Output"
+          }
+        }
+      }
+    },
+    "step_read_line": {
+      "comment": "Above the lines of a file that a Fonso read: which ones they are. line: its number. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Line %(line)@"
+          }
+        }
+      }
+    },
+    "step_read_lines": {
+      "comment": "Above the lines of a file that a Fonso read: which ones they are. first, last: their numbers. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lines %(first)@–%(last)@"
+          }
+        }
+      }
+    },
+    "step_running": {
+      "comment": "On the page of one step of a Fonso’s work. State of a command, after a middle dot. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
+          }
+        }
+      }
+    },
+    "text_chart": {
+      "comment": "Stands for a part of a Fonso’s reply where the reply shows as plain text. Points: the values that the chart draws. kind: bar, line and so on, in English from the computer. number: how many points. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[chart: %(kind)@, %(number)@ %#@count@]"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "points"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "points"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "text_chart_unread": {
+      "comment": "Stands for a part of a Fonso’s reply where the reply shows as plain text. Points: the values that the chart draws. kind: bar, line and so on, in English from the computer. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[chart: %(kind)@, points not loaded]"
+          }
+        }
+      }
+    },
+    "text_image": {
+      "comment": "Stands for a part of a Fonso’s reply where the reply shows as plain text. alt: what the picture shows, in the Fonso’s words; may be empty. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[image: %(alt)@]"
+          }
+        }
+      }
+    },
+    "text_images": {
+      "comment": "Stands for a part of a Fonso’s reply where the reply shows as plain text. caption: the words below the pictures; may be empty. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "[%(count)lld images: %(caption)@]"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "[%(count)lld images: %(caption)@]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "text_lost_badge": {
+      "comment": "In square brackets, in a Fonso’s reply shown as plain text, instead of a part that has an error. A badge: one or two words on a coloured ground. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[badge couldn't be shown]"
+          }
+        }
+      }
+    },
+    "text_lost_callout": {
+      "comment": "In square brackets, in a Fonso’s reply shown as plain text, instead of a part that has an error. A callout: a box that points something out. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[callout couldn't be shown]"
+          }
+        }
+      }
+    },
+    "text_lost_chart": {
+      "comment": "In square brackets, in a Fonso’s reply shown as plain text, instead of a part that has an error. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[chart couldn't be shown]"
+          }
+        }
+      }
+    },
+    "text_lost_citation": {
+      "comment": "In square brackets, in a Fonso’s reply shown as plain text, instead of a part that has an error. A citation: a small number that leads to a source. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[citation couldn't be shown]"
+          }
+        }
+      }
+    },
+    "text_lost_image": {
+      "comment": "In square brackets, in a Fonso’s reply shown as plain text, instead of a part that has an error. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[image couldn't be shown]"
+          }
+        }
+      }
+    },
+    "text_lost_image_group": {
+      "comment": "In square brackets, in a Fonso’s reply shown as plain text, instead of a part that has an error. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[image group couldn't be shown]"
+          }
+        }
+      }
+    },
+    "text_lost_link_card": {
+      "comment": "In square brackets, in a Fonso’s reply shown as plain text, instead of a part that has an error. A link card: a box with a link and its title. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[link card couldn't be shown]"
+          }
+        }
+      }
+    },
+    "text_lost_map": {
+      "comment": "In square brackets, in a Fonso’s reply shown as plain text, instead of a part that has an error. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[map couldn't be shown]"
+          }
+        }
+      }
+    },
+    "text_lost_other": {
+      "comment": "In square brackets, in a Fonso’s reply shown as plain text, instead of a part that has an error. part: the part’s technical name in English words, such as code block. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[%(part)@ couldn't be shown]"
+          }
+        }
+      }
+    },
+    "text_lost_reference": {
+      "comment": "In square brackets, in a Fonso’s reply shown as plain text, instead of a part that has an error. A reference chip: a small button that names a file or a piece of work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[reference chip couldn't be shown]"
+          }
+        }
+      }
+    },
+    "text_map": {
+      "comment": "Stands for a part of a Fonso’s reply where the reply shows as plain text. Places: the marks on the map. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[map: places not loaded]"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

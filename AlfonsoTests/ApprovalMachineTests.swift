@@ -110,7 +110,7 @@ struct ApprovalMachineTests {
         #expect(throws: Machine.Failure.badRequest(part: "number")) {
             try machine.handle(.read(number: .max, end: .failed), now: now)
         }
-        #expect(try !machine.sealedMayLeave(answer: .max))
+        #expect(try !machine.mayLeave(answer: .max))
         #expect(try Machine.clientFeatures.contains("option-group"))
     }
 
@@ -154,8 +154,8 @@ struct ApprovalMachineTests {
             (.appProof(computer: "garden-computer", proof: .notProven), nil), (.appProof(computer: "garden-computer", proof: .notKnown), nil),
             (.signing(.init(about: try signsFor("null"), here: .ready(signer: .init(key: key, pairing: pairing, session: session)), clock: 12, second: .new(key: key))), nil),
             (.signing(.init(about: try signsFor(#"{"vault": "vault-1"}"#), here: .ready(signer: .init(key: key, pairing: nil, session: nil)), clock: nil, second: .known(key: key))), nil),
-            (.signed(id: no, end: .signature(bytes: Data([1, 2]))), "id"), (.signed(id: no, end: .cancelled), "id"),
-            (.signed(id: no, end: .notPossible(why: .noScreenLock)), "id"), (.signed(id: no, end: .keyGone), "id"),
+            (.signed(id: no, end: .signature(bytes: Data([1, 2])), at: 80), "id"), (.signed(id: no, end: .cancelled, at: 80), "id"),
+            (.signed(id: no, end: .notPossible(why: .noScreenLock), at: 80), "id"), (.signed(id: no, end: .keyGone, at: 80), "id"),
             (.introduced(id: no, end: .taken), "id"), (.introduced(id: no, end: .notTaken), "id"),
             (.handed(number: no, end: .kept), "number"), (.handed(number: no, end: .notSent), "number"), (.handed(number: no, end: .notKnown), "number"),
             (.checked(number: no, end: .verified, at: 80), "number"), (.checked(number: no, end: .cancelled, at: 80), "number"),

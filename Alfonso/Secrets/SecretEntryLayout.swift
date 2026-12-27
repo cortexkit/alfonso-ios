@@ -80,26 +80,27 @@ struct SecretEntryLayout {
     private var style: SecretLayout { SecretLayout(category: category) }
     private var enabled: Bool { !model.areFieldsFrozen }
     private var nameWidth: CGFloat { max(1, width - 4) }
-    private var sealed: String { "Sealed on this phone. Only \(model.computerLabel) can open it, and Fonsos never see it." }
+    private var sealed: String { String(localized: .Secrets.secretSealedOne(computer: model.computerLabel)) }
 
     func form() -> Piece {
-        var parts = [Piece(style.text("Add a secret", .title, width: width, header: true))]
-        let kinds = style.chips("Kind", choices: Model.Kind.allCases, selected: model.kind, title: {
-            $0 == .sudoPassword ? "Password for sudo on \(model.computerLabel)" : $0.label
+        var parts = [Piece(style.text(String(localized: .Secrets.secretAdd), .title, width: width, header: true))]
+        let kinds = style.chips(String(localized: .Secrets.secretKind), choices: Model.Kind.allCases, selected: model.kind, title: {
+            $0 == .sudoPassword ? String(localized: .Secrets.secretSudoTitle(computer: model.computerLabel)) : $0.label
         }, width: width, enabled: enabled) { kind in
             guard !model.areFieldsFrozen else { return }
             if model.kind != kind { Haptics.play(.selection) }
             model.kind = kind
         }
         parts.append(Piece(kinds))
-        parts.append(block("Name", invalid: [.name], fields: [input(.name, "Name, such as github", \.name)],
-            footers: [footer(.name, "Fonsos ask for it by this name.")]))
+        parts.append(block(String(localized: .Secrets.secretName), invalid: [.name],
+            fields: [input(.name, String(localized: .Secrets.secretNamePrompt), \.name)],
+            footers: [footer(.name, String(localized: .Secrets.secretNameHint))]))
         switch model.kind {
         case .apiKey: parts += apiKeySections()
         case .siteLogin: parts += loginSections()
         case .sudoPassword:
-            parts.append(block("Password for sudo on \(model.computerLabel)", invalid: [.password],
-                fields: [input(.password, "Password", \.password, secure: true, contentType: .password)],
+            parts.append(block(String(localized: .Secrets.secretSudoTitle(computer: model.computerLabel)), invalid: [.password],
+                fields: [input(.password, String(localized: .Secrets.secretPassword), \.password, secure: true, contentType: .password)],
                 footers: [footer(.password), caption(sealed)]))
         }
         if let status = status() { parts.append(Piece(status)) }
@@ -107,43 +108,44 @@ struct SecretEntryLayout {
     }
 
     private func apiKeySections() -> [Piece] {
-        var first = input(.host, "api.example.com or *.example.com", \.host)
+        var first = input(.host, String(localized: .Secrets.secretHostPrompt), \.host)
         first.leave = { model.tidyAddress() }
         var hosts = [hostEntry(host: first,
-                               path: input(.path, "Path prefix (optional), such as /v1", \.pathPrefix))]
+                               path: input(.path, String(localized: .Secrets.secretPathPrompt), \.pathPrefix))]
         for id in model.additionalHosts.map(\.id) {
-            let host = Field(id: .additionalHost(id), prompt: "api.example.com or *.example.com", read: {
+            let host = Field(id: .additionalHost(id), prompt: String(localized: .Secrets.secretHostPrompt), read: {
                 model.additionalHosts.first { $0.id == id }?.host ?? ""
             }, write: { value in
                 if let index = model.additionalHosts.firstIndex(where: { $0.id == id }) { model.additionalHosts[index].host = value }
             }, leave: { model.tidyAddress(of: id) })
-            let path = Field(id: .additionalPath(id), prompt: "Path prefix (optional), such as /v1", read: {
+            let path = Field(id: .additionalPath(id), prompt: String(localized: .Secrets.secretPathPrompt), read: {
                 model.additionalHosts.first { $0.id == id }?.pathPrefix ?? ""
             }, write: { value in
                 if let index = model.additionalHosts.firstIndex(where: { $0.id == id }) { model.additionalHosts[index].pathPrefix = value }
             })
             hosts.append(hostEntry(host: host, path: path) { model.additionalHosts.removeAll { $0.id == id } })
         }
-        var destination = [section("Where it's used"), Piece.column(hosts, gap: 12, width: width)]
+        var destination = [section(String(localized: .Secrets.secretUsedHeading)), Piece.column(hosts, gap: 12, width: width)]
         if model.additionalHosts.count < 7 {
-            destination.append(action("Add another host") { model.additionalHosts.append(.init()) }.inset(x: 2))
+            destination.append(action(String(localized: .Secrets.secretAddHost)) { model.additionalHosts.append(.init()) }.inset(x: 2))
         }
-        if let footer = footers([footer(.host), footer(.pathPrefix, "Leave the prefix empty to allow every path on the host.")]) {
+        if let footer = footers([footer(.host), footer(.pathPrefix, String(localized: .Secrets.secretPathHint))]) {
             destination.append(footer)
         }
-        var placement = [section("Where the key goes"), Piece(style.chips("Place", choices: Model.LocationChoice.allCases,
-            selected: model.locationChoice, title: \.label, width: width, enabled: enabled) { choice in
+        var placement = [section(String(localized: .Secrets.secretPlaceHeading)), Piece(style.chips(String(localized: .Secrets.secretPlace),
+            choices: Model.LocationChoice.allCases, selected: model.locationChoice, title: \.label, width: width, enabled: enabled) { choice in
                 guard !model.areFieldsFrozen else { return }
                 if model.locationChoice != choice { Haptics.play(.selection) }
                 model.locationChoice = choice
             })]
         if let prompt = model.locationChoice.valuePrompt {
-            if model.locationChoice == .basic { placement.append(section("Sign in as")) }
+            if model.locationChoice == .basic { placement.append(section(String(localized: .Secrets.secretSignInAs))) }
             placement.append(card([field(input(.location, prompt, \.locationValue))], invalid: [.location]).inset(top: 2))
         }
         placement.append(footers([footer(.location)]) ?? Piece(.empty(0)))
         return [.column(destination, gap: 8, width: width), .column(placement, gap: 8, width: width),
-                block("Key", invalid: [.key], fields: [input(.key, "Key", \.apiKey, secure: true)], footers: [footer(.key, sealed)])]
+                block(String(localized: .Secrets.secretKey), invalid: [.key],
+                      fields: [input(.key, String(localized: .Secrets.secretKey), \.apiKey, secure: true)], footers: [footer(.key, sealed)])]
     }
 
     private func loginSections() -> [Piece] {
@@ -156,18 +158,18 @@ struct SecretEntryLayout {
             })
             sites.append(card([fieldWithRemove(site) { model.additionalSites.removeAll { $0.id == id } }], invalid: [.origin]))
         }
-        var siteBlock = [section("Site"), Piece.column(sites, gap: 12, width: width)]
+        var siteBlock = [section(String(localized: .Secrets.secretSites)), Piece.column(sites, gap: 12, width: width)]
         if model.additionalSites.count < 3 {
-            siteBlock.append(action("Add another site") { model.additionalSites.append(.init()) }.inset(x: 2))
+            siteBlock.append(action(String(localized: .Secrets.secretAddSite)) { model.additionalSites.append(.init()) }.inset(x: 2))
         }
-        let hint = model.additionalSites.isEmpty ? "The login is used on this site only." : "The login is used on these sites only."
+        let hint = model.additionalSites.isEmpty ? String(localized: .Secrets.secretSitesOne) : String(localized: .Secrets.secretSitesMany)
         if let footer = footers([footer(.origin, hint)]) { siteBlock.append(footer) }
-        let signIn = block("Sign-in", invalid: [.username, .password, .otpauth],
-            fields: [input(.username, "Username", \.username, contentType: .username),
-                     input(.password, "Password", \.password, secure: true, contentType: .password),
-                     input(.code, "One-time code link (optional)", \.otpauth, secure: true)],
+        let signIn = block(String(localized: .Secrets.secretSignIn), invalid: [.username, .password, .otpauth],
+            fields: [input(.username, String(localized: .Secrets.secretUsername), \.username, contentType: .username),
+                     input(.password, String(localized: .Secrets.secretPassword), \.password, secure: true, contentType: .password),
+                     input(.code, String(localized: .Secrets.secretLink), \.otpauth, secure: true)],
             footers: [footer(.username), footer(.password),
-                      footer(.otpauth, "The link starts with otpauth://totp/. Only time-based codes work."), caption(sealed)])
+                      footer(.otpauth, String(localized: .Secrets.secretLinkNote)), caption(sealed)])
         return [.column(siteBlock, gap: 8, width: width), signIn]
     }
 
@@ -176,7 +178,7 @@ struct SecretEntryLayout {
         case .editing, .stored: return nil
         case .storing:
             let spinner = MenuBox.spinner(category: category)
-            let copy = style.text("Storing on \(model.computerLabel)…", .body, width: width - 40 - spinner.size.width)
+            let copy = style.text(String(localized: .Secrets.secretStoring(computer: model.computerLabel)), .body, width: width - 40 - spinner.size.width)
             return MenuBox.line([spinner, copy], gap: 12).inset(x: 14, top: 14, bottom: 14, width: width).card(.warm(radius: 16))
         case let .failed(line, canRetry):
             let inside = max(1, width - 32)
@@ -184,14 +186,14 @@ struct SecretEntryLayout {
             if let hold = model.vaultHold {
                 pieces = [RemotePairingVaultHoldNotice.box(hold, fingerprint: fingerprint, width: inside, category: category)]
             } else {
-                pieces = [style.warning(line, color: Palette.brick, width: inside, selectable: true)]
+                pieces = [style.noted("exclamationmark.triangle.fill", line, color: Palette.brick, width: inside)]
             }
             if canRetry, model.pending != nil {
                 let half = max(1, (inside - 10) / 2)
-                let retry = style.button("Try again", .primary, width: half, fullWidth: true, perform: store)
-                let reset = style.button("Start over", .destructive, width: half, fullWidth: true) { model.startOver() }
+                let retry = style.button(String(localized: .Secrets.tryAgain), .primary, width: half, fullWidth: true, perform: store)
+                let reset = style.button(String(localized: .Secrets.secretStartOver), .destructive, width: half, fullWidth: true) { model.startOver() }
                 pieces.append(.line([retry, reset], gap: 10))
-                pieces.append(style.text("Try again sends the same sealed secret. Start over to change anything; you'll type the secret again.",
+                pieces.append(style.text(String(localized: .Secrets.secretRetryNote),
                                         .detail, Palette.inkSoft, width: inside))
             }
             let edge = model.vaultHold == nil ? Palette.brick.withAlphaComponent(0.45) : Palette.hairline
@@ -255,7 +257,7 @@ struct SecretEntryLayout {
 
     private func fieldWithRemove(_ field: Field, _ remove: (() -> Void)? = nil) -> Piece {
         guard let remove else { return self.field(field) }
-        let button = action("Remove", compact: true, perform: remove)
+        let button = action(String(localized: .Secrets.secretRemove), compact: true, perform: remove)
         let rowWidth = max(29, width - button.size.width - 14)
         let input = Piece(field, width: rowWidth, category: category)
         let height = max(input.size.height, button.size.height)

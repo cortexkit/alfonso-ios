@@ -60,6 +60,10 @@ final class AnswerHistoryModel {
     private var ownFingerprint: String?
     /// The names the computers sent with their pages, for Fonsos that the fleet no longer lists.
     private var servedNames: [String: String] = [:]
+    /// Why a computer's history couldn't be read, from its latest answer.
+    private var unreadCauses: [String: Trouble.Causes] = [:]
+    /// Why a computer refused the last deletion.
+    private(set) var deletionCauses: Trouble.Causes?
     /// The round on screen; nil until the first question.
     private var shown: Round?
     /// A refresh reads beside the list on screen, which stays until each
@@ -113,24 +117,31 @@ final class AnswerHistoryModel {
 
     /// The only paired computer couldn't be read, so there is no list to
     /// speak of. The page then says so in the list's place.
-    var unreachable: String? {
+    var unreachable: TroubleNote? {
         guard computers.count == 1, answers.isEmpty, let timeline = shown?.timeline, timeline.hasFirstAnswers, !timeline.hasHistory,
               let absence = timeline.absences.first else { return nil }
-        return AnswerHistoryWords.unreachable(names.computer(absence.computerID), absence.reason)
+        return note(AnswerHistoryWords.unreachable(names.computer(absence.computerID), absence.reason), absence.computerID, absence.reason)
     }
 
     /// One line for each computer whose history isn't in the list.
-    var absences: [String] {
+    var absences: [TroubleNote] {
         let names = names
         if unreachable != nil { return [] }
-        if computers.count == 1, !unanswered.isEmpty { return [PermissionsViewModel.staleRefreshNotice] }
+        if computers.count == 1, !unanswered.isEmpty { return [TroubleNote(PermissionsViewModel.staleRefreshNotice)] }
         if !unanswered.isEmpty {
-            return unanswered.map { AnswerHistoryWords.absence(names.computer($0.computerID), $0.reason, isPartlyShown: true) }
+            return unanswered.map {
+                note(AnswerHistoryWords.absence(names.computer($0.computerID), $0.reason, isPartlyShown: true), $0.computerID, $0.reason)
+            }
         }
         guard let timeline = shown?.timeline, timeline.hasFirstAnswers else { return [] }
         return timeline.absences.map {
-            AnswerHistoryWords.absence(names.computer($0.computerID), $0.reason, isPartlyShown: $0.isPartlyShown)
+            note(AnswerHistoryWords.absence(names.computer($0.computerID), $0.reason, isPartlyShown: $0.isPartlyShown), $0.computerID, $0.reason)
         }
+    }
+
+    /// The sentence that names the missing history stays on the page, and the computer's reason follows it.
+    private func note(_ text: String, _ computerID: String, _ reason: AnswerHistoryTimeline.Absence) -> TroubleNote {
+        PermissionNotes.note(text, reason == .unreadable ? unreadCauses[computerID] : nil, after: text + " ", on: names.computer(computerID))
     }
 
     var fonsos: [Fonso] {
@@ -263,6 +274,7 @@ final class AnswerHistoryModel {
 
     private struct ReadFailure: Error {
         let reason: AnswerHistoryTimeline.Absence
+        var causes: Trouble.Causes? = nil
         static let noAnswer = ReadFailure(reason: .noAnswer)
     }
 
@@ -278,7 +290,7 @@ final class AnswerHistoryModel {
                 return .failure(.init(reason: .notOffered))
             }
             let isAnswer = error.managementCode != nil || (error as? ManagementCallError)?.malformedReply == true
-            return .failure(.init(reason: isAnswer ? .unreadable : .noAnswer))
+            return .failure(.init(reason: isAnswer ? .unreadable : .noAnswer, causes: Trouble.Causes(refusal: error)))
         }
     }
 
@@ -297,8 +309,10 @@ final class AnswerHistoryModel {
         switch result {
         case let .success(page):
             servedNames.merge(page.names) { _, new in new }
+            unreadCauses[computerID] = nil
             if isLate { round.timeline.receiveLate(page, from: computerID) } else { round.timeline.receive(page, from: computerID) }
         case let .failure(failure):
+            unreadCauses[computerID] = failure.causes
             round.timeline.leaveOut(computerID, because: failure.reason)
         }
         settle(round)
@@ -341,6 +355,7 @@ extension AnswerHistoryModel {
     /// place: none of the entries from before it is there any more. That is
     /// also looked at first when an earlier deletion is still open.
     func delete(on computer: PermissionsComputer) async -> Deletion {
+        deletionCauses = nil
         guard case let .success(page) = await Self.everything(on: computer) else {
             return undecided[computer.id] == nil ? .notSent : .unconfirmed
         }
@@ -356,7 +371,10 @@ extension AnswerHistoryModel {
         } catch {
             let error = (error as? ManagementTrackedCallError)?.underlying ?? error
             if error.provedNotSent { return .notSent }
-            if error.managementCode != nil { return .refused }
+            if error.managementCode != nil {
+                deletionCauses = Trouble.Causes(refusal: error)
+                return .refused
+            }
         }
         undecided[computer.id] = present
         if case let .success(page) = await Self.everything(on: computer), Self.isDeleted(present, present: Set(page.entries.map(\.id))) {

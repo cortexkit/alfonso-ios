@@ -1,6 +1,7 @@
 import Foundation
 
-extension RecoveryPasskeyPhoneCard {
+enum RecoveryPasskeyPhoneCard {
+    static let kind = "vault_recovery_passkey"
     static var feature: String { "vault-recovery-passkey" }
 
     static func statement(from card: [String: Any]) -> RecoveryPasskeyPhoneStatement? {

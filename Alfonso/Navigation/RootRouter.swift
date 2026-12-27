@@ -258,7 +258,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         homeHost = host
         environment.projects.elicitations.budgetNames = host.coordinator.budgetNames
         environment.projects.elicitations.budgetVault = { [weak environment] in environment?.secretsHome }
-        host.container.navigationItem.title = "Home"
+        host.container.navigationItem.title = String(localized: .Navigation.homeTitle)
         let stack: [UIViewController] = [host.container] + routes.compactMap { entry in
             entry.retained ?? makeController(for: entry.route, in: navigation)
         }
@@ -380,6 +380,11 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         let navigation = container ?? navigation
         guard let controller = makeController(for: route, in: navigation) else { return }
         navigation.pushViewController(controller, animated: true)
+    }
+
+    /// Settings with a stack of its own, for the pages before the first computer.
+    func makeSettingsSheet() -> SettingsSheet {
+        SettingsSheet { makeController(for: .settings(.settings), in: $0) }
     }
 
     func openBoardNote(_ note: BoardNoteZoomSource) {
@@ -633,7 +638,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
             controller = AppPermissionsPage(access: .live, sceneState: sceneState, onBack: navigator.close)
         case let .folderApprovals(route):
             let key = route.computerKey
-            let label = { [environment] in environment.computerDisplayNames.label(for: key) ?? "The computer" }
+            let label = { [environment] in environment.computerDisplayNames.label(for: key) ?? String(localized: .Navigation.theComputerFirst) }
             let binding = environment.catalogReviews.binding(accountID: catalogAccountID(), computerKey: key)
             let model = binding.map {
                 FolderApprovalModel(binding: $0, coordinator: environment.folderApprovals, computerLabel: label())
@@ -728,7 +733,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         } else { [] }
         let names = ComputerDisplayNames(names: Dictionary(uniqueKeysWithValues: sources.map { ($0.id, $0.name) }))
         return .init(account: account, accountVisit: ObjectIdentifier(connections.removals), sources: sources.map {
-            .init(computer: SignInsComputer(key: $0.id, name: names.label(for: $0.id) ?? "The computer"), client: $0.client)
+            .init(computer: SignInsComputer(key: $0.id, name: names.label(for: $0.id) ?? String(localized: .Navigation.theComputerFirst)), client: $0.client)
         })
     }
 
@@ -765,7 +770,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         if let cached = signInsModels.object(forKey: key as NSString), cached.isCurrent, cached.binding == binding {
             model = cached
         } else {
-            model = SignInsModel(computer: source?.computer ?? SignInsComputer(key: key, name: "The computer"),
+            model = SignInsModel(computer: source?.computer ?? SignInsComputer(key: key, name: String(localized: .Navigation.theComputerFirst)),
                                   paired: scope.sources.map(\.computer), client: source?.client ?? UnpairedSignInsClient(),
                                   binding: binding, isCurrent: { [weak self] in
                 guard let sourceIdentity, let current = self?.signInsScope(), current.identity.account == scopeIdentity.account,
@@ -939,7 +944,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                   binding.client === computer.client, binding.isLive else { return nil }
             let scope = FolderApprovalScope.project(fonsoID: Data(agent.utf8), projectID: Data(route.projectID.utf8))
             return FolderApprovalModel(binding: binding, coordinator: environment.folderApprovals,
-                                       computerLabel: computerName() ?? "Computer", scope: scope)
+                                       computerLabel: computerName() ?? String(localized: .Navigation.computerWithoutName), scope: scope)
         })
         if let agent = route.agentID { coordinator?.observeProjectHolder(of: agent, visit: model) }
         return CatalogProjectPage(route: route, model: model, computerName: computerName, creature: { [weak self] in
@@ -958,17 +963,20 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         func openCard(_ key: ConnectionKey) -> (String) -> Void {
             { navigator.open(.elicitation(ElicitationRoute(elicitationID: $0, verifiedComputerID: key.computerID))) }
         }
+        func page(_ key: ConnectionKey, listedAs listing: ConnectionListing? = nil) -> ConnectionPage {
+            let page = ConnectionPage(model: model, key: key, listedAs: listing,
+                openHistory: { navigator.open(.connections(.history($0))) },
+                openEntry: { navigator.open(.connections(.entry($0, $1))) }, openCard: openCard(key), close: navigator.close)
+            page.places = navigator.places()
+            return page
+        }
         switch route {
         case .overview:
             return ConnectionsPage(model: model, open: { navigator.open(.connections(.connection($0))) }, close: navigator.close)
         case let .connection(key):
-            return ConnectionPage(model: model, key: key,
-                openHistory: { navigator.open(.connections(.history($0))) },
-                openEntry: { navigator.open(.connections(.entry($0, $1))) }, openCard: openCard(key), close: navigator.close)
+            return page(key)
         case let .listedConnection(listing):
-            return ConnectionPage(model: model, key: listing.key, listedAs: listing,
-                openHistory: { navigator.open(.connections(.history($0))) },
-                openEntry: { navigator.open(.connections(.entry($0, $1))) }, openCard: openCard(listing.key), close: navigator.close)
+            return page(listing.key, listedAs: listing)
         case let .history(presentation):
             return ConnectionHistoryPage(model: model, presentation: presentation,
                 openEntry: { navigator.open(.connections(.entry($0, $1))) }, close: navigator.close)
@@ -1032,7 +1040,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         }
         guard !computers.isEmpty else {
             return [PermissionsComputer(id: environment.managementClient.computerID ?? "fixtures",
-                                        name: "the computer", client: environment.managementClient)]
+                                        name: String(localized: .Navigation.theComputer), client: environment.managementClient)]
         }
         return computers.filter { environment.connections.computerIDs.contains($0.id) }
     }

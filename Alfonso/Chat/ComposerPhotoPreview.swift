@@ -80,15 +80,15 @@ final class ComposerPhotoPreviewViewController: UIViewController, UIScrollViewDe
             shade.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(shade)
         }
-        configure(closeButton, symbol: "xmark", label: "Close", diameter: 44)
-        configure(markupButton, symbol: "pencil.tip.crop.circle", label: "Markup", diameter: 56)
-        configure(removeButton, symbol: "trash", label: "Remove", diameter: 56)
+        configure(closeButton, symbol: "xmark", label: String(localized: .Chat.photoClose), diameter: 44)
+        configure(markupButton, symbol: "pencil.tip.crop.circle", label: String(localized: .Chat.photoMarkup), diameter: 56)
+        configure(removeButton, symbol: "trash", label: String(localized: .Chat.photoTakeOut), diameter: 56)
         closeButton.addTarget(self, action: #selector(close), for: .touchUpInside)
         markupButton.addTarget(self, action: #selector(openMarkup), for: .touchUpInside)
         removeButton.addTarget(self, action: #selector(remove), for: .touchUpInside)
         view.addSubview(closeButton)
-        actions.addArrangedSubview(labelled(markupButton, "Markup"))
-        actions.addArrangedSubview(labelled(removeButton, "Remove"))
+        actions.addArrangedSubview(labelled(markupButton, String(localized: .Chat.photoMarkup)))
+        actions.addArrangedSubview(labelled(removeButton, String(localized: .Chat.photoTakeOut)))
         actions.spacing = 36
         actions.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(actions)
@@ -359,15 +359,15 @@ final class ComposerPhotoMarkupViewController: UIViewController, UIPopoverPresen
         canvas.toolPickerSelectedToolItemDidChange(toolPicker)
         toolPicker.addObserver(canvas)
         toolPicker.accessoryItem = insertItem
-        insertItem.accessibilityLabel = "Shapes and text"
+        insertItem.accessibilityLabel = String(localized: .Chat.markupShapes)
         insertButton.setImage(UIImage(systemName: "plus"), for: .normal)
-        insertButton.accessibilityLabel = "Shapes and text"
+        insertButton.accessibilityLabel = String(localized: .Chat.markupShapes)
         insertButton.addTarget(self, action: #selector(showShapes), for: .touchUpInside)
         insertButton.frame.size = CGSize(width: 44, height: 44)
 
-        setButton(cancelButton, symbol: "chevron.left", label: "Cancel markup")
-        setButton(undoButton, symbol: "arrow.uturn.backward", label: "Undo")
-        setButton(doneButton, symbol: "checkmark", label: "Done")
+        setButton(cancelButton, symbol: "chevron.left", label: String(localized: .Chat.markupCancel))
+        setButton(undoButton, symbol: "arrow.uturn.backward", label: String(localized: .Chat.noteUndo))
+        setButton(doneButton, symbol: "checkmark", label: String(localized: .Chat.markupDone))
         // Done is drawn in ink like its neighbours and stands out by a heavier
         // stroke, not by a coloured fill.
         doneButton.configuration?.image = UIImage(
@@ -411,8 +411,8 @@ final class ComposerPhotoMarkupViewController: UIViewController, UIPopoverPresen
         saveNotice.backgroundColor = AgentPagePalette.UIColors.card
         saveNotice.layer.cornerRadius = 18
         saveNotice.isHidden = true
-        for (text, style) in [("Couldn't save the markup", UIFont.TextStyle.headline),
-                              ("Your photo hasn't changed. Try again.", .subheadline)] {
+        for (text, style) in [(String(localized: .Chat.markupNotSaved), UIFont.TextStyle.headline),
+                              (String(localized: .Chat.markupPhotoSame), .subheadline)] {
             let label = UILabel()
             label.text = text
             label.font = .preferredFont(forTextStyle: style)
@@ -422,7 +422,7 @@ final class ComposerPhotoMarkupViewController: UIViewController, UIPopoverPresen
             saveNotice.addArrangedSubview(label)
         }
         saveNotice.isAccessibilityElement = true
-        saveNotice.accessibilityLabel = "Couldn't save the markup. Your photo hasn't changed. Try again."
+        saveNotice.accessibilityLabel = String(localized: .Chat.markupNotSavedSaid)
     }
 
     override func viewDidAppear(_ animated: Bool) {

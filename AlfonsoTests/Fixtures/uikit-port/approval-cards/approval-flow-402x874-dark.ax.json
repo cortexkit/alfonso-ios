@@ -41,7 +41,7 @@
     ],
     "frame" : [
       [
-        18.000000000000004,
+        18,
         130
       ],
       [
@@ -60,14 +60,14 @@
     "frame" : [
       [
         36,
-        184.33333333333331
+        184.33333333333334
       ],
       [
-        310,
-        55
+        269.3333333333333,
+        14.333333333333343
       ]
     ],
-    "label" : "Send a daily summary of the agent's board.",
+    "label" : "APPROVE MEADOW DIGEST VERSION 2",
     "readingOrder" : 3,
     "traits" : 64
   },
@@ -77,15 +77,15 @@
     ],
     "frame" : [
       [
-        37.5,
-        252.33333333333331
+        36,
+        210.66666666666669
       ],
       [
-        133,
-        18
+        310,
+        55
       ]
     ],
-    "label" : "Meadow Digest",
+    "label" : "Send a daily summary of the agent's board.",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -95,15 +95,15 @@
     ],
     "frame" : [
       [
-        36.93333333333333,
-        283.72333333333336
+        37.5,
+        278.6666666666667
       ],
       [
-        110.66666666666666,
-        14.333333333333314
+        133,
+        18
       ]
     ],
-    "label" : "Expires in 1 min",
+    "label" : "Meadow Digest",
     "readingOrder" : 5,
     "traits" : 64
   },
@@ -113,17 +113,17 @@
     ],
     "frame" : [
       [
-        20,
-        338.0566666666667
+        36,
+        308.9466666666667
       ],
       [
-        250.33333333333337,
-        14.333333333333314
+        330,
+        18
       ]
     ],
-    "label" : "WHAT THE AUTHOR SAYS CHANGED",
+    "label" : "Expires in 1 min",
     "readingOrder" : 6,
-    "traits" : 64
+    "traits" : 576
   },
   {
     "customActions" : [
@@ -131,15 +131,15 @@
     ],
     "frame" : [
       [
-        32,
-        374.39
+        20,
+        366.94666666666666
       ],
       [
-        317,
-        36
+        250.33333333333337,
+        14.333333333333314
       ]
     ],
-    "label" : "Version 2 groups open items by project.\nIt no longer sends a second evening summary.",
+    "label" : "WHAT THE AUTHOR SAYS CHANGED",
     "readingOrder" : 7,
     "traits" : 64
   },
@@ -149,15 +149,15 @@
     ],
     "frame" : [
       [
-        20,
-        446.39
+        32,
+        403.28
       ],
       [
-        300,
-        14.333333333333314
+        317,
+        36
       ]
     ],
-    "label" : "WHAT THE AUTHOR SAYS THIS FLOW DOES",
+    "label" : "Version 2 groups open items by project.\nIt no longer sends a second evening summary.",
     "readingOrder" : 8,
     "traits" : 64
   },
@@ -167,15 +167,15 @@
     ],
     "frame" : [
       [
-        32,
-        482.7233333333333
+        20,
+        475.28000000000003
       ],
       [
-        332,
-        71.66666666666669
+        300,
+        14.333333333333314
       ]
     ],
-    "label" : "Meadow Digest reads the agent's board each morning.\nIt sends a short summary to the inbox, including café notes.",
+    "label" : "WHAT THE AUTHOR SAYS THIS FLOW DOES",
     "readingOrder" : 9,
     "traits" : 64
   },
@@ -185,15 +185,15 @@
     ],
     "frame" : [
       [
-        20,
-        590.3899999999999
+        32,
+        511.61333333333334
       ],
       [
-        103.66666666666667,
-        14.333333333333371
+        332,
+        71.66666666666663
       ]
     ],
-    "label" : "YOUR ANSWER",
+    "label" : "Meadow Digest reads the agent's board each morning.\nIt sends a short summary to the inbox, including café notes.",
     "readingOrder" : 10,
     "traits" : 64
   },
@@ -204,7 +204,7 @@
     "frame" : [
       [
         18,
-        612.7233333333332
+        619.28
       ],
       [
         366,
@@ -222,7 +222,7 @@
     "frame" : [
       [
         18,
-        668.0566666666666
+        674.6133333333333
       ],
       [
         366,
@@ -240,14 +240,14 @@
     "frame" : [
       [
         22,
-        723.3899999999999
+        729.9466666666666
       ],
       [
-        161,
+        174,
         14.333333333333371
       ]
     ],
-    "label" : "If you don't answer: Not now",
+    "label" : "If you don’t answer: “Not now”",
     "readingOrder" : 13,
     "traits" : 64
   }

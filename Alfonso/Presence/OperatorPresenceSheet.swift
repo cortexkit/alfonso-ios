@@ -117,7 +117,8 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
 
     private func countdownText(_ seconds: Int) -> String {
         let part = seconds % 60
-        return "Expires in \(seconds / 60):\(part < 10 ? "0" : "")\(part)."
+        let time = "\(seconds / 60):\(part < 10 ? "0" : "")\(part)"
+        return String(localized: .Presence.verifyExpires(time: time))
     }
 
     private func configureReviewForm(in window: UIWindow?) -> Bool {
@@ -174,7 +175,7 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
         let approvalTitle = VerificationWords.approve
         let inset: CGFloat = roomy ? 14 : 12
         let heading = label(VerificationWords.title, titleFont, width: width, header: true)
-        let requester = label("\(VisibleCodes.display(request.askedBy)) on \(computer) asks:", body, width: width)
+        let requester = label(String(localized: .Presence.verifyAsks(service: VisibleCodes.display(request.askedBy), computer: computer)), body, width: width)
         let summaryBox = label(VisibleCodes.display(request.summary), supporting, width: max(1, width - 2 * inset))
             .inset(x: inset, top: roomy ? 14 : 9, bottom: roomy ? 14 : 9, width: width).card(.paper)
         let time = countdownText(seconds)
@@ -184,35 +185,37 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
         var rows = [heading, requester.inset(top: roomy ? 12 : 7), summaryBox.inset(top: roomy ? 14 : 9),
                     expires.inset(top: roomy ? 11 : 7)]
         if prompt.stage == .awaitingEnd {
-            rows.append(label("Your answer may have arrived. Closing won’t cancel it.", supporting, width: width)
+            rows.append(label(String(localized: .Presence.verifyMaybeArrived), supporting, width: width)
                 .inset(top: 12))
         } else if let refusal = prompt.refusal {
             rows.append(failure(refusal, width: width, category: category).inset(top: 12))
         } else if prompt.setup == .missing {
-            rows.append(label("This phone couldn't confirm approval setup on \(computer).", supporting, width: width)
+            rows.append(label(String(localized: .Presence.verifySetupUnconfirmed(computer: computer)), supporting, width: width)
                 .inset(top: roomy ? 12 : 7))
         }
         let approve = if prompt.stage == .authenticating || prompt.stage == .approving {
             approvingButton(width: width, category: category, style: primary, restingTitle: approvalTitle,
-                            title: prompt.stage == .authenticating ? VerificationWords.waiting : "Approving…", symbol: biometry.symbol)
+                            title: prompt.stage == .authenticating ? VerificationWords.waiting : String(localized: .Presence.verifyApproving),
+                            symbol: biometry.symbol)
         } else if prompt.setup == .missing {
-            button("Set up approvals", style: primary, width: width, category: category, enabled: enabled, action: .setUp)
+            button(String(localized: .Presence.approvalsSetUp), style: primary, width: width, category: category, enabled: enabled, action: .setUp)
         } else {
             button(approvalTitle, style: primary, symbol: biometry.symbol, width: width, category: category,
                    enabled: enabled && prompt.canSign, action: .approve)
         }
         rows.append(approve.inset(top: roomy ? 19 : 10))
-        rows.append(button("Decline", width: width, category: category, enabled: enabled, action: .decline)
+        rows.append(button(String(localized: .Presence.actDecline), width: width, category: category, enabled: enabled, action: .decline)
             .inset(top: roomy ? 9 : 6))
         if prompt.canClose {
-            let title = prompt.stage == .awaitingEnd ? "Close" : "Close without answering"
+            let title = prompt.stage == .awaitingEnd
+                ? String(localized: .Presence.verifyClose) : String(localized: .Presence.verifyCloseWithout)
             rows.append(button(title, width: width, category: category, enabled: true, action: .close)
                 .inset(top: roomy ? 9 : 6))
         }
         if prompt.stage != .awaitingEnd {
             let scope = prompt.request.isShared
-                ? "Declining ends the request on all devices. Closing it here leaves it open on the others."
-                : "Only this phone can answer this request."
+                ? String(localized: .Presence.verifyAllDevices)
+                : String(localized: .Presence.verifyOnlyHere)
             rows.append(label(scope, foot, width: width,
                               color: PaperPalette.inkSoft, alignment: .center).inset(top: roomy ? 12 : 8))
         }
@@ -231,7 +234,7 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
         let enabled = prompt.canAnswer
         var rows = [label(VerificationWords.title, PaperSheetStyle.titleFont(category), width: width, header: true)]
         if let askedBy = prompt.request.reviewAsker {
-            rows.append(label("\(askedBy) on \(computer) asks:", body, width: width).inset(top: roomy ? 12 : 7))
+            rows.append(label(String(localized: .Presence.verifyAsks(service: askedBy, computer: computer)), body, width: width).inset(top: roomy ? 12 : 7))
         }
         let cardTop: CGFloat = roomy ? 14 : 9
         if let request = prompt.request.review {
@@ -244,14 +247,16 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
                 rows.append(layout.box)
             }
             let code = request.checkCode
-            rows.append(label("Check code \(code)", foot, width: width, color: PaperPalette.inkSoft) { label in
-                let spoken = NSMutableAttributedString(string: "Check code ")
-                spoken.append(NSAttributedString(string: code, attributes: [.accessibilitySpeechSpellOut: true]))
+            let line = String(localized: .Presence.verifyCode(code: code))
+            rows.append(label(line, foot, width: width, color: PaperPalette.inkSoft) { label in
+                let spoken = NSMutableAttributedString(string: line)
+                let place = (line as NSString).range(of: code, options: .backwards)
+                if place.location != NSNotFound { spoken.addAttribute(.accessibilitySpeechSpellOut, value: true, range: place) }
                 label.accessibilityAttributedLabel = spoken
             }.inset(top: roomy ? 11 : 7))
         } else {
             let inset: CGFloat = roomy ? 14 : 12
-            let text = "This phone can't show this request. Approve it on \(computer)."
+            let text = String(localized: .Presence.verifyCannotShow(computer: computer))
             rows.append(label(text, supporting, width: max(1, width - 2 * inset))
                 .inset(x: inset, top: roomy ? 14 : 9, bottom: roomy ? 14 : 9, width: width)
                 .card(.paper).inset(top: cardTop))
@@ -260,7 +265,7 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
             self?.countdown = $0
         }.inset(top: roomy ? 11 : 7))
         if prompt.stage == .awaitingEnd {
-            rows.append(label("Your answer may have arrived. Closing won’t cancel it.", supporting, width: width)
+            rows.append(label(String(localized: .Presence.verifyMaybeArrived), supporting, width: width)
                 .inset(top: 12))
         } else if let refusal = prompt.refusal {
             rows.append(failure(refusal, width: width, category: category).inset(top: 12))
@@ -272,11 +277,12 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
             let symbol = DeviceOwnerCheck.current().symbol
             let title = VerificationWords.approve
             if pinned && !prompt.reviewEndSeen && seconds > 0 {
-                answers.append(label("Scroll to the end to approve.", foot, width: width, color: PaperPalette.inkSoft))
+                answers.append(label(String(localized: .Presence.verifyScrollToApprove), foot, width: width, color: PaperPalette.inkSoft))
             }
             let approve = if prompt.stage == .authenticating || prompt.stage == .approving {
                 approvingButton(width: width, category: category, style: primary, restingTitle: title,
-                                title: prompt.stage == .authenticating ? VerificationWords.waiting : "Approving…", symbol: symbol)
+                                title: prompt.stage == .authenticating ? VerificationWords.waiting : String(localized: .Presence.verifyApproving),
+                                symbol: symbol)
             } else {
                 button(title, style: primary, symbol: symbol, width: width, category: category,
                        enabled: enabled && prompt.canSign && (!pinned || prompt.reviewEndSeen), action: .approve)
@@ -284,7 +290,7 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
             answers.append(approve)
         }
         if prompt.reviewDeclineAvailable {
-            answers.append(button("Decline", width: width, category: category, enabled: enabled, action: .decline))
+            answers.append(button(String(localized: .Presence.actDecline), width: width, category: category, enabled: enabled, action: .decline))
         }
         if pinned {
             setReviewFooter(answers.isEmpty ? nil : MenuBox.column(answers, gap: 9, width: width)
@@ -296,14 +302,15 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
             }
         }
         if prompt.canClose {
-            let title = prompt.stage == .awaitingEnd ? "Close" : "Close without answering"
+            let title = prompt.stage == .awaitingEnd
+                ? String(localized: .Presence.verifyClose) : String(localized: .Presence.verifyCloseWithout)
             rows.append(button(title, width: width, category: category, enabled: true, action: .close)
                 .inset(top: roomy ? 19 : 6))
         }
         if let scope = prompt.request.reviewScope, prompt.stage != .awaitingEnd {
             let text = scope == .any
-                ? "Declining ends the request on all devices. Closing it here leaves it open on the others."
-                : "Only this phone can answer this request."
+                ? String(localized: .Presence.verifyAllDevices)
+                : String(localized: .Presence.verifyOnlyHere)
             rows.append(label(text, foot, width: width, color: PaperPalette.inkSoft, alignment: .center)
                 .inset(top: roomy ? 12 : 8))
         }

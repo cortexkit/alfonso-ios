@@ -5,7 +5,8 @@ import Testing
 @testable import Alfonso
 
 actor SealedSecurityClient: ManagementClient {
-    private let card: Data
+    private var card: Data
+    private var list = ConsentFixture.list([])
     private let reply: Data
     private var busyRemaining: Int
     private let retryAfterMs: UInt64
@@ -22,8 +23,12 @@ actor SealedSecurityClient: ManagementClient {
         reply = ConsentFixture.data(["ok": true, "elicitation": answered])
     }
 
+    /// What the computer says of the request from now on.
+    func serve(_ card: Data) { self.card = card }
+
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         if method == "consent.get" { return card }
+        if method == "consent.list_pending" { return list }
         return try await callTracked(method: method, params: params).body
     }
 

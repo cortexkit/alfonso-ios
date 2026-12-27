@@ -71,7 +71,6 @@ extension ConfigPlanCard {
     /// so a plan can leave it but never choose it.
     enum SafetyLevel: String, Equatable, Sendable {
         case open, balanced, careful, locked, custom
-        var words: String { rawValue.capitalized }
     }
 
     struct SafetyLevelChange: Equatable, Sendable {
@@ -353,7 +352,7 @@ extension ConfigPlanCard {
         return named.sorted { $0.0.lexicographicallyPrecedes($1.0) }.map { rawKey, key in
             let indistinguishable = ambiguous.contains(key)
             let shown = values(old: before[rawKey], new: after[rawKey]) { raw in
-                raw.map { indistinguishable ? .notShown : entryValue($0) } ?? absent
+                raw.map { indistinguishable ? .notShown : entryValue($0) } ?? notSet
             }
             return Entry(key: key, old: shown.old, new: shown.new)
         }
@@ -386,7 +385,7 @@ extension ConfigPlanCard {
                 let name = path + String(decoding: key, as: UTF16.self)
                 if let old = old as? NSDictionary, let new = new as? NSDictionary, old["redacted"] == nil, new["redacted"] == nil,
                    compare(old, new, under: name + ".") { continue }
-                let shown = values(old: old, new: new) { raw in raw.map(entryValue) ?? absent }
+                let shown = values(old: old, new: new) { raw in raw.map(entryValue) ?? notSet }
                 found.append(Entry(key: name, old: shown.old, new: shown.new))
             }
             return true
@@ -541,245 +540,5 @@ extension ConfigPlanCard {
         !plan.changes.isEmpty || !plan.sections.policyChanges.isEmpty
             || !plan.sections.launchManifests.isEmpty || !plan.sections.files.isEmpty
             || plan.sections.safetyLevel != nil || plan.sections.replaced != nil
-    }
-}
-
-// MARK: Words
-
-extension ConfigPlanCard {
-    /// One part of the card, under a small capital label.
-    struct Block: Equatable, Sendable {
-        let label: String
-        let rows: [Row]
-    }
-
-    /// One item in a block: a name, then its lines.
-    struct Row: Equatable, Sendable {
-        let title: String?
-        let lines: [Line]
-        var accessibilityText: String? = nil
-    }
-
-    struct Line: Equatable, Sendable {
-        enum Style: Equatable, Sendable {
-            case value, detail, code
-            case valuePair(old: Value, new: Value)
-        }
-        let text: String
-        let style: Style
-    }
-
-    /// What reaches further than single settings. The card shows it before
-    /// them.
-    static func leadingBlocks(_ sections: Sections, computer: String) -> [Block] {
-        var blocks: [Block] = []
-        if let replaced = sections.replaced {
-            let name = moduleName(replaced.moduleID)
-            let settings = name == ModuleNames.coreService ? "CortexKit's own settings" : "The settings of \(name)"
-            blocks.append(Block(label: "Settings that can't be read", rows: [Row(title: nil, lines: [
-                Line(text: "\(settings) on \(computer) can't be read. Approving replaces them completely.", style: .value),
-            ] + (replaced.path.map { [Line(text: isPlain($0, limit: folderLimit) ? $0 : hiddenText, style: .code)] } ?? []))]))
-        }
-        if let level = sections.safetyLevel {
-            blocks.append(Block(label: "Safety level", rows: [Row(title: nil, lines: [
-                Line(text: (level.old.map { "\($0.words) → " } ?? "") + level.new.words, style: .value),
-            ])]))
-        }
-        return blocks
-    }
-
-    private static func fileRow(_ file: SettingsFile, project: (String) -> String, workspace: (String) -> String?) -> Row {
-        let name = isPlain(file.file, limit: pathLimit) ? file.file : hiddenText
-        let folder = isPlain(file.folder, limit: folderLimit) ? file.folder : hiddenText
-        let place = switch file.scope {
-        case .workspace: workspace(file.scopeID).map { "Workspace: \($0)" } ?? "Workspace"
-        case .project: "Project: \(isPlain(file.scopeID, limit: idLimit) ? project(file.scopeID) : hiddenText)"
-        }
-        let text = switch file.operation {
-        case .write: "Changes \(name) in \(folder)"
-        case .adopt: "Accepts \(name) in \(folder) as it was changed by hand"
-        case .removed: "Accepts that \(name) is gone from \(folder)"
-        }
-        return Row(title: moduleName(file.moduleID), lines: [Line(text: place, style: .detail), Line(text: text, style: .value)])
-    }
-
-    /// The blocks for every other typed section the plan carries, in the order
-    /// the card shows them. `computer` names the computer; `project` gives a
-    /// project's name from its id, and `workspace` a workspace's when it is
-    /// known.
-    static func sectionBlocks(_ sections: Sections, computer: String,
-                              project: (String) -> String, workspace: (String) -> String? = { _ in nil }) -> [Block] {
-        var blocks: [Block] = []
-        if let apply = sections.apply, apply.rollbackTo != nil || !apply.modules.isEmpty || apply.reviewReconciles {
-            var rows: [Row] = []
-            if let revision = apply.rollbackTo {
-                rows.append(Row(title: nil, lines: [Line(text: "Rolls the settings back to revision \(revision).", style: .value)]))
-            }
-            for module in apply.modules {
-                var lines = [Line(text: transitionWords(module.transition, computer: computer), style: .value)]
-                if module.waitsForNextStart {
-                    lines.append(Line(text: "The module isn't running, so this waits until it starts.", style: .detail))
-                }
-                if module.waitsForDaemonRestart {
-                    lines.append(Line(text: "Waits until CortexKit restarts on \(computer).", style: .detail))
-                }
-                if module.wholeGeneration {
-                    lines.append(Line(text: "All of the module's new settings take effect together.", style: .detail))
-                }
-                if !module.deferredLiveFields.isEmpty {
-                    lines.append(Line(text: "Held until then: \(module.deferredLiveFields.map(shownText).joined(separator: ", "))",
-                                      style: .detail))
-                }
-                rows.append(Row(title: moduleName(module.moduleID), lines: lines))
-            }
-            if apply.reviewReconciles {
-                rows.append(Row(title: nil, lines: [Line(
-                    text: "Afterwards, the computer applies the new module settings. Modules may start, stop or restart to match them.",
-                    style: .detail)]))
-            }
-            blocks.append(Block(label: "How it applies", rows: rows))
-        }
-        if let programs = sections.apply?.rollbackPrograms, !programs.isEmpty {
-            blocks.append(Block(label: "Programs on rollback", rows: programs.map(rollbackProgramRow)))
-        }
-        if !sections.affectedProjects.isEmpty {
-            let names = sections.affectedProjects.map { isPlain($0, limit: idLimit) ? project($0) : hiddenText }
-            blocks.append(Block(label: "Projects affected",
-                                rows: [Row(title: nil, lines: [Line(text: names.joined(separator: ", "), style: .value)])]))
-        }
-        if !sections.files.isEmpty {
-            blocks.append(Block(label: "Settings files", rows: sections.files.map {
-                fileRow($0, project: project, workspace: workspace)
-            }))
-        }
-        if !sections.policyChanges.isEmpty {
-            blocks.append(Block(label: "Permissions and programs", rows: sections.policyChanges.map(policyRow)))
-        }
-        if !sections.launchManifests.isEmpty {
-            blocks.append(Block(label: "How modules start", rows: sections.launchManifests.map { manifest in
-                let origin = manifest.origin.flatMap(sourceWords).map { ", from \($0)" } ?? ""
-                var lines = manifest.programs.map { program in
-                    Line(text: "\(shownText(program.input)): \(launchWords(program.old)) → \(launchWords(program.new))",
-                         style: .code)
-                }
-                if manifest.programChangedSinceTarget {
-                    lines.append(Line(text: "Its program changed since that version. It restarts on the program now on disk.", style: .value))
-                }
-                if manifest.programChangedSinceActive {
-                    lines.append(Line(text: "It is running an older program. It restarts on this plan's program.", style: .value))
-                }
-                return Row(title: moduleName(manifest.moduleID) + origin, lines: lines)
-            }))
-        }
-        return blocks
-    }
-
-    static func transitionWords(_ transition: Transition, computer: String) -> String {
-        switch transition {
-        case .live: "Applies right away"
-        case .moduleRestart: "Restarts the module"
-        case .nextStart: "Applies the next time the module starts"
-        case .daemonRestart: "Restarts CortexKit on \(computer)"
-        case .routeRebind: "This module's open connections close and reopen under the new settings."
-        }
-    }
-
-    private static func rollbackProgramRow(_ row: RollbackProgram) -> Row {
-        let title = "\(moduleName(row.moduleID)): \(shownText(row.input))"
-        let approved = "Approved then: "
-        let current = "On disk now: "
-        var lines = [Line(text: approved + rollbackProgramWords(row.approvedThen), style: .code),
-                     Line(text: current + rollbackProgramWords(row.onDiskNow), style: .code)]
-        if case let .file(_, oldHash) = row.approvedThen, case let .file(_, newHash) = row.onDiskNow {
-            lines.append(Line(text: oldHash == newHash
-                              ? "The file on disk is the one approved then."
-                              : "The file on disk differs from the one approved then.", style: .detail))
-        }
-        let spoken = [title, approved + rollbackProgramWords(row.approvedThen, fullHash: true),
-                      current + rollbackProgramWords(row.onDiskNow, fullHash: true)]
-            + lines.dropFirst(2).map(\.text)
-        return Row(title: title, lines: lines, accessibilityText: spoken.joined(separator: "\n"))
-    }
-
-    private static func rollbackProgramWords(_ value: RollbackProgramValue, fullHash: Bool = false) -> String {
-        switch value {
-        case .absent: "not set"
-        case .notShown: hiddenText
-        case let .file(program, hash): "\(program) · \(fullHash ? hash : String(hash.prefix(12)))"
-        }
-    }
-
-    private static func policyRow(_ change: PolicyChange) -> Row {
-        switch change {
-        case let .declaration(module, entries):
-            return Row(title: "\(moduleName(module)) permissions", lines: entries.isEmpty
-                ? [Line(text: "No value in it changes.", style: .value)]
-                : entries.map { entryLine($0, keyLimit: shortTextLimit) })
-        case let .reviewedProgram(module, old, new):
-            return Row(title: "\(moduleName(module)) approved program", lines: [
-                Line(text: "\(old.map(shownText) ?? "none") → \(new.map(shownText) ?? "none")", style: .code),
-            ])
-        case let .layerFile(module, layer, old, new):
-            let layerName = isPlain(layer, limit: shortTextLimit) ? layer : hiddenText
-            return Row(title: "\(moduleName(module)) \(layerName) settings file", lines: [
-                Line(text: "\(fileWords(old, isNew: false)) → \(fileWords(new, isNew: true))", style: .value),
-                Line(text: "No setting changes.", style: .detail),
-            ])
-        case let .ownSettings(entries):
-            let title = "CortexKit's own settings"
-            guard let entries else {
-                return Row(title: title, lines: [
-                    Line(text: "Changes. Its contents are hidden, so they can't be shown here.", style: .value),
-                ])
-            }
-            guard !entries.isEmpty else {
-                return Row(title: title, lines: [Line(text: "Only comments changed.", style: .value)])
-            }
-            return Row(title: title, lines: entries.map(ownSettingLine)
-                + [Line(text: "Everything else in this file stays the same.", style: .detail)])
-        }
-    }
-
-    private static func ownSettingLine(_ entry: Entry) -> Line {
-        let key = isPlain(entry.key, limit: pathLimit) ? entry.key : hiddenText
-        if case .shown = entry.new, entry.old == absent { return Line(text: "\(key): added, \(words(entry.new))", style: .value) }
-        if case .shown = entry.old, entry.new == absent { return Line(text: "\(key): removed, was \(words(entry.old))", style: .value) }
-        return entryLine(entry, keyLimit: pathLimit)
-    }
-
-    /// The side of an entry that doesn't have the member. A text with these
-    /// words is drawn in quotes, so the two can't be confused.
-    private static let absent = Value.shown("not set")
-
-    private static func entryLine(_ entry: Entry, keyLimit: Int) -> Line {
-        let key = isPlain(entry.key, limit: keyLimit) ? entry.key : hiddenText
-        if entry.old.isBoxed || entry.new.isBoxed {
-            return Line(text: key, style: .valuePair(old: entry.old, new: entry.new))
-        }
-        return Line(text: "\(key): \(words(entry.old)) → \(words(entry.new))", style: .value)
-    }
-
-    private static func fileWords(_ state: FileState, isNew: Bool) -> String {
-        switch state {
-        case .absent: isNew ? "removed" : "not present"
-        case let .file(bytes, sha256): "\(bytes) \(bytes == 1 ? "byte" : "bytes") (\(sha256.prefix(8))…)"
-        }
-    }
-
-    private static func launchWords(_ launch: Launch?) -> String {
-        guard let launch else { return "not set" }
-        guard isToken(launch.program), launch.arguments.allSatisfy(isToken) else { return hiddenText }
-        return ([launch.program] + launch.arguments).joined(separator: " ")
-    }
-
-    /// A module's name as the app shows it, or the line for an id that
-    /// isn't plain.
-    static func moduleName(_ id: String) -> String {
-        isPlain(id, limit: idLimit) ? ModuleNames.name(for: id) : hiddenText
-    }
-
-    /// Text shown as it is when plain, else the hidden line.
-    private static func shownText(_ text: String) -> String {
-        isPlain(text, limit: pathLimit) ? text : hiddenText
     }
 }

@@ -8,7 +8,7 @@ struct ChatDiagram: Sendable {
     let light: MermaidDiagram
     let dark: MermaidDiagram
 
-    var label: String { (["Mermaid diagram"] + light.accessibilityLabels).joined(separator: ", ") }
+    var label: String { ([String(localized: .Chat.diagramSaid)] + light.accessibilityLabels).joined(separator: ", ") }
 
     func size(fitting columnWidth: CGFloat) -> CGSize {
         let natural = light.size
@@ -105,7 +105,7 @@ final class ChatDiagrams: Sendable, Equatable {
 
 @MainActor
 final class ChatDiagramView: UIControl {
-    static let openViewerHint = "Opens the diagram full screen."
+    static let openViewerHint = String(localized: .Chat.diagramHint)
 
     let diagram: ChatDiagram
     private let imageID = UUID()
@@ -194,14 +194,14 @@ final class ChatDiagramView: UIControl {
     }
 
     func openAction(number: Int? = nil) -> UIAccessibilityCustomAction {
-        let title = number.map { "Open diagram \($0)" } ?? "Open diagram"
+        let title = number.map { String(localized: .Chat.diagramOpenNumber(number: String($0))) } ?? String(localized: .Chat.diagramOpen)
         return UIAccessibilityCustomAction(name: title) { [weak self] _ in
             self?.accessibilityActivate() ?? false
         }
     }
 
     func copyAction(number: Int? = nil) -> UIAccessibilityCustomAction {
-        let title = number.map { "Copy code for diagram \($0)" } ?? "Copy diagram code"
+        let title = number.map { String(localized: .Chat.diagramCopyNumber(number: String($0))) } ?? String(localized: .Chat.diagramCopy)
         return UIAccessibilityCustomAction(name: title, target: self, selector: #selector(copySource))
     }
 
@@ -213,7 +213,7 @@ final class ChatDiagramView: UIControl {
     override func contextMenuInteraction(_ interaction: UIContextMenuInteraction,
                                          configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
         UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in
-            let copy = UIAction(title: "Copy code", image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in
+            let copy = UIAction(title: String(localized: .Chat.diagramCopyMenu), image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in
                 _ = self?.copySource()
             }
             return UIMenu(children: [copy])

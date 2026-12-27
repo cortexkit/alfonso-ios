@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 
 /// One entry a flow install asks for, read from its statement's bytes.
 struct FlowSecretsCardItem: Equatable, Sendable, Identifiable {
@@ -107,24 +108,24 @@ enum FlowSecretsCard {
 
     /// The card's heading: the flow by its signed id.
     static func heading(_ flow: SecretFlowIdentity?) -> String {
-        flow.map { "Install \($0.flowID)" } ?? "Install a flow"
+        String(localized: .Elicitations.flowInstall(flow: flow?.flowID))
     }
 
     /// The line under the heading: which version, and on which computer.
     static func versionLine(_ flow: SecretFlowIdentity, computer: String?) -> String {
-        let version = "Version \(flow.version)"
-        guard let computer else { return version }
-        return "\(version) on \(computer)"
+        let version = "\(flow.version)"
+        guard let computer else { return String(localized: .Elicitations.installVersion(number: version)) }
+        return String(localized: .Elicitations.installVersionOn(number: version, computer: computer))
     }
 
     /// What Allow does, said once for the whole card in place of a switch
     /// per secret.
     static let explanation =
-        "Allowing installs this version of the flow and lets it use every secret listed, until it's uninstalled or its version changes. To refuse a secret, decline the install."
+        String(localized: .Elicitations.flowInstallExplained)
 
     static let keyAccessCoverage =
-        "Approval covers all the key uses below. This version can run only after the vault allows them all."
-    static let keyAccessTitle = "Key access for this version"
+        String(localized: .Elicitations.flowKeyCoverage)
+    static let keyAccessTitle = String(localized: .Elicitations.flowKeyTitle)
 
     /// Two entries can have the same name in a flow. Only the signed ID
     /// distinguishes the saved keys. The vault's revision stays private.
@@ -135,10 +136,16 @@ enum FlowSecretsCard {
         case let .secret(secret):
             (secret.name, SecretPresentation.kindLabel(secret.kind), nil, nil)
         case let .credential(id, _, name):
-            (name, "Saved key", id, nil)
+            (name, String(localized: .Elicitations.subjectCredential), id, nil)
         case let .connect(_, name, provider):
-            (name, "Connection", nil, provider)
+            (name, String(localized: .Elicitations.subjectConnection), nil, provider)
         }
+    }
+
+    /// The secret's name and kind, in the same words a statement's line uses.
+    static func secretLine(_ item: FlowGrantsCardItem) -> (name: String, kind: String) {
+        if item.permission.says.rows.first?.subject.kind == .credential { return (item.secretName, String(localized: .Elicitations.subjectCredential)) }
+        return (item.secretName, SecretPresentation.kindLabel(item.secretKind))
     }
 
     /// Where the secret will be used, in the Secrets page's words, then the
@@ -187,49 +194,46 @@ enum FlowSecretsCard {
     /// "Only GET requests", "Only GET and POST requests", "Only GET, POST and
     /// PUT requests".
     static func methodsLine(_ methods: [String]) -> String {
-        let listed: String
-        if methods.count <= 1 {
-            listed = methods.first ?? ""
-        } else {
-            listed = methods.dropLast().joined(separator: ", ") + " and " + (methods.last ?? "")
+        guard methods.count > 1, let last = methods.last else {
+            return String(localized: .Elicitations.onlyMethods(methods: methods.first ?? ""))
         }
-        return "Only \(listed) requests"
+        return String(localized: .Elicitations.onlyMethodsSeveral(methods: methods.dropLast().joined(separator: ", "), last: last))
     }
 
     /// The line for one secret after the vault answered.
     static func resultLine(_ outcome: SecretItemResult.Outcome, computer: String? = nil) -> String {
         switch outcome {
         case .granted:
-            "Allowed for this version of the flow."
+            String(localized: .Elicitations.flowAllowed)
         case let .refused(code, refusal):
             // Read by its code, through the vault's own sentences; a code this
             // app doesn't know is still named, so one refusal can be told
             // from another.
-            "Not allowed. "
-                + ((refusal ?? code.map { SecretRefusal(code: $0) })?.sentence(computer: computer) ?? "The computer didn't make this grant.")
+            String(localized: .Elicitations.notAllowed(
+                why: (refusal ?? code.map { SecretRefusal(code: $0) })?.sentence(computer: computer)))
         case .unknownOutcome:
-            "The computer answered in a way this app doesn't know."
+            String(localized: .Elicitations.answerNotUnderstood)
         }
     }
 
     /// A secret the vault granted while it refused another, so the install
     /// didn't go ahead. Decline or expiry queues removal of the grant;
     /// neither confirms that the vault has removed it yet.
-    static let grantedButNotInstalledLine = "Accepted by the computer, but the flow wasn't installed."
+    static let grantedButNotInstalledLine = String(localized: .Elicitations.flowAcceptedNotInstalled)
 
     /// The vault answered and refused at least one secret, so the install
     /// wasn't allowed. Only Decline is offered after it.
     static let notAllAllowedLine =
-        "The computer didn't allow every secret, so the flow wasn't installed. You can decline the install."
+        String(localized: .Elicitations.flowNotAllAllowed)
 
-    static let unreadableLine = "This install can't be read here, so it can't be allowed."
-    static let unsupportedAnswerLine = "This request can't be answered on this phone."
-    static let unconfirmedAnswerLine = "The approval couldn't be confirmed."
+    static let unreadableLine = String(localized: .Elicitations.flowInstallUnreadable)
+    static let unsupportedAnswerLine = String(localized: .Elicitations.requestUnanswerable)
+    static let unconfirmedAnswerLine = String(localized: .Elicitations.flowAnswerUnconfirmed)
 
     static func connectionRefusalLine(code: String?, refusal: SecretRefusal?, computer: String? = nil) -> String {
         if (refusal?.code ?? code) == "mode_changed" { return unconfirmedAnswerLine }
         let known = refusal?.known ?? code.flatMap(SecretCode.init(rawValue:))
-        return known?.sentence(computer: computer) ?? "The computer refused the request."
+        return known?.sentence(computer: computer) ?? String(localized: .Elicitations.codeOther)
     }
 
     /// Why one envelope for all connections wasn't granted as a whole: the
@@ -243,8 +247,8 @@ enum FlowSecretsCard {
 
     /// Sends the same signed bytes to the vault again, after an answer that
     /// was lost twice.
-    static let checkAgainLabel = "Check again"
-    static let expiredLine = "This request has expired. The flow has to ask again."
+    static let checkAgainLabel = String(localized: .Elicitations.approvalCheckAgain)
+    static let expiredLine = String(localized: .Elicitations.flowRequestExpired)
     static let cancelledLine = SecretUseCard.cancelledLine
     static let notSentAfterAllLine = SecretUseCard.notSentAfterAllLine
 

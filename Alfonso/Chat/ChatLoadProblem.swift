@@ -93,36 +93,31 @@ enum ChatLoadProblem: Equatable, Sendable {
         }
     }
 
-    static func movedSentence(agentName: String, destination: String?) -> String {
-        "\(agentName) moved to \(destination ?? "another computer")."
-    }
 
     func sentence(computerName: String?) -> String {
-        let name = computerName ?? "the computer"
         switch self {
         case .agentMoved:
-            return Self.movedSentence(agentName: "The Fonso", destination: nil)
+            return SendProblem.moved(agentName: nil)
         case .chatNotReadable:
-            return "This chat can't be shown in the app."
+            return String(localized: .Chat.chatPrivate)
         case .unlockingAfterRestart:
-            return "This chat is still unlocking after a restart. It tries again by itself."
+            return String(localized: .Chat.chatUnlocking)
         case .notReachable:
-            return "\(computerName ?? "The computer") can't be reached right now, so this chat can't be read. It tries again by itself."
+            return String(localized: .Chat.chatUnreachable(computer: computerName))
         case .programAway(let runner):
-            let program = runner.flatMap(ModuleNames.knownName) ?? "The chat's program"
-            return "\(program) isn't running right now. The chat goes on when it's back."
+            return String(localized: .Chat.chatProgramOff(program: runner.flatMap(ModuleNames.knownName)))
         case .restoring(let restoring):
             return restoring.sentence(computerName: computerName)
         case .notBackedUp:
-            return "This chat's messages are missing on \(name), and the backup doesn't hold them."
+            return String(localized: .Chat.chatNoBackup(computer: computerName))
         case .unavailable:
-            return "This chat isn't available on \(name)."
+            return String(localized: .Chat.chatNotKept(computer: computerName))
         case .unsupported:
-            return "This chat can't be read from \(name) with this version of Alfonso."
+            return String(localized: .Chat.chatCantRead(computer: computerName))
         case .notAllowed:
-            return "\(computerName ?? "The computer") doesn't let this phone read this chat."
+            return String(localized: .Chat.chatNotAllowed(computer: computerName))
         case .other:
-            return "Couldn't read this conversation from \(name). It tries again by itself."
+            return String(localized: .Chat.chatFailed(computer: computerName))
         }
     }
 }

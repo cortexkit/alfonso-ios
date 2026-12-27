@@ -4,7 +4,7 @@ import UIKit
 /// Keeps each chat's gear in step with its wiring, including agent IDs that arrive after mounting.
 @MainActor
 final class ChatDetailGear {
-    static let accessibilityLabel = "Chat detail"
+    static let accessibilityLabel = String(localized: .ChatLevels.chatDetail)
     static let symbol = "gearshape"
 
     private weak var button: UIButton?

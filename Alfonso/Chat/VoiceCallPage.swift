@@ -20,7 +20,7 @@ final class VoiceCallPage: ChatSidePage {
     override func viewDidLoad() {
         super.viewDidLoad()
         let creature = route.agentID.flatMap { AgentCreatureDirectory.shared.entry(agentID: $0)?.creature }
-        bar = PaperPageTopBar(title: "Call with \(route.agentName)", titleImage: creature) { [weak self] in self?.close() }
+        bar = PaperPageTopBar(title: String(localized: .Chat.callWith(name: route.agentName)), titleImage: creature) { [weak self] in self?.close() }
         list.gap = 8
         topPadding = 4
         bottomPadding = 24
@@ -32,14 +32,14 @@ final class VoiceCallPage: ChatSidePage {
 
     /// "Today, 14:06 · 6 min · Camera on". Nothing about the camera when it
     /// was off or nobody knows.
-    static func facts(of call: VoiceCallRecord, now: Date) -> String {
-        let calendar = Calendar.current
+    static func facts(of call: VoiceCallRecord, now: Date, locale: Locale = .current) -> String {
+        let calendar = Calendar.current, values = SentenceValues(now: now, locale: locale)
         let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: call.startedAt),
                                            to: calendar.startOfDay(for: now)).day
-        let day = days == 0 ? "Today" : days == 1 ? "Yesterday"
-            : call.startedAt.formatted(.dateTime.day().month(.abbreviated).year())
-        let start = "\(day), \(call.startedAt.formatted(date: .omitted, time: .shortened))"
-        return ([start, call.length] + (call.camera == true ? ["Camera on"] : [])).joined(separator: " \u{b7} ")
+        let day = days == 0 ? String(localized: .Chat.callToday) : days == 1 ? String(localized: .Chat.callYesterday)
+            : values.day(call.startedAt, month: .abbreviated, year: .always)
+        let start = "\(day), \(values.time(call.startedAt))"
+        return ([start, call.length] + (call.camera == true ? [String(localized: .Chat.callCameraOn)] : [])).joined(separator: " \u{b7} ")
     }
 
     private struct Spoken: Sendable {
@@ -54,7 +54,7 @@ final class VoiceCallPage: ChatSidePage {
         let quiet = PaperText.font(.footnote, category: category)
         var before = [Self.note("facts", Self.facts(of: route.call, now: now), font: quiet, width: inner, alignment: .center, below: 10)]
         if route.call.omittedLines > 0 {
-            before.append(Self.note("beginning", "The start of this call isn\u{2019}t here. Only the last part of a long call is kept.",
+            before.append(Self.note("beginning", String(localized: .Chat.callBeginning),
                                     font: quiet, width: inner, alignment: .center, below: 8))
         }
         let lines = route.call.lines
@@ -73,7 +73,7 @@ final class VoiceCallPage: ChatSidePage {
                 drawn.frame = CGRect(x: Self.side + (spoken.line.isPersons ? inner - bubble.size.width : 0), y: above,
                                      width: bubble.size.width, height: bubble.size.height)
                 drawn.accessibilityContainerType = .semanticGroup
-                drawn.accessibilityLabel = spoken.line.isPersons ? "You" : name
+                drawn.accessibilityLabel = spoken.line.isPersons ? String(localized: .Chat.callYou) : name
                 view.addSubview(drawn)
                 return view
             }
@@ -112,13 +112,13 @@ final class VoiceCallPage: ChatSidePage {
     /// stand below the talk.
     private func passedOn(width: CGFloat, category: UIContentSizeCategory) -> [ChatSideRow] {
         guard !route.passedOn.isEmpty else { return [] }
-        let title = Self.note("passed-on", "Passed on to \(route.agentName)", font: PaperText.font(.footnote, category: category, weight: .semibold),
+        let title = Self.note("passed-on", String(localized: .Chat.callPassedOn(name: route.agentName)), font: PaperText.font(.footnote, category: category, weight: .semibold),
                               width: width, above: 16)
         let body = PaperText.font(.subheadline, category: category)
         let rows = route.passedOn.map { message in
-            MenuBox.text(message.words.map { "\u{ab}\($0)\u{bb}" } ?? "From your call", body, PaperPalette.ink, width: width - 32 - 24)
+            MenuBox.text(message.words.map { "\u{ab}\($0)\u{bb}" } ?? String(localized: .Chat.callFrom), body, PaperPalette.ink, width: width - 32 - 24)
                 .inset(top: 13, bottom: 13, width: width - 32)
-                .action(message.words ?? "From your call") { [weak self] in self?.show(message) }
+                .action(message.words ?? String(localized: .Chat.callFrom)) { [weak self] in self?.show(message) }
         }
         let card = MenuBox.scrollGroup(rows, width: width, top: 0, style: .paper)
         return [title, ChatSideRow(id: "passed-on-messages", height: card.size.height) {

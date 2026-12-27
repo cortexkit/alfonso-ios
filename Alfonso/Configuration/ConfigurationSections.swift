@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 extension ConfigurationPage {
@@ -50,19 +51,19 @@ extension ConfigurationPage {
     }
 
     private func tools(_ snapshot: Wire.Snapshot) -> [UIView] {
-        var groups = Self.grouped(snapshot.capabilities, outside: snapshot.other?.capabilities ?? [], need: \.need, other: "Other tools")
-        if groups.isEmpty { groups = [("Tools", [])] }
+        var groups = Self.grouped(snapshot.capabilities, outside: snapshot.other?.capabilities ?? [], need: \.need, other: String(localized: .Configuration.makeupOtherTools))
+        if groups.isEmpty { groups = [(String(localized: .Configuration.makeupTabTools), [])] }
         return groups.enumerated().map { index, group in
             let count = "\(group.items.count)"
             let rows = group.items.map(capability)
             guard index == 0 else { return V.group(group.title, count: count, rows: rows) }
-            let help = V.disclosure("How tools work", open: toolsHelpOpen) { [weak self] in self?.toggleToolsHelp() }
+            let help = V.disclosure(String(localized: .Configuration.makeupHelp), open: toolsHelpOpen) { [weak self] in self?.toggleToolsHelp() }
             return V.group(group.title, count: count, accessory: help, below: toolsHelpOpen ? [toolsHelp()] : [], rows: rows)
         }
     }
 
     private func toolsHelp() -> UIView {
-        let rows = Wire.Delivery.allCases.map { V.row($0.title, lines: [W.deliveryMeaning($0, name: displayName)]) }
+        let rows = Wire.Delivery.allCases.map { V.row($0.title, lines: [W.deliveryMeaning($0, name: fonsoName)]) }
         return V.card([V.stack(rows + [V.paragraph(W.notAPermission)])])
     }
 
@@ -103,30 +104,30 @@ extension ConfigurationPage {
 
     private func workers() -> UIView {
         let settings = [
-            ("prefrontal/worker.swe@1", "Masons", "Edit files in their own copies of the project."),
-            ("prefrontal/reader@1", "Sidekicks", "Look things up and review comments. They can’t change files."),
-            ("prefrontal/panelist@1", "Athena panel", "Several models give independent verdicts."),
+            ("prefrontal/worker.swe@1", String(localized: .Configuration.workMasons), String(localized: .Configuration.makeupMasonsDo)),
+            ("prefrontal/reader@1", String(localized: .Configuration.workSidekicks), String(localized: .Configuration.makeupSidekicksDo)),
+            ("prefrontal/panelist@1", String(localized: .Configuration.makeupPanel), String(localized: .Configuration.makeupPanelDoes)),
         ]
-        guard let roles = model.workers else { return V.group("Workers it starts", rows: [V.paragraph("Not read yet")]) }
+        guard let roles = model.workers else { return V.group(String(localized: .Configuration.makeupWorkers), rows: [V.paragraph(String(localized: .Configuration.makeupUnread))]) }
         let rows = settings.map { contract, title, about in
             let role = roles.first { $0.contract == contract }
             let source: String
             switch role?.source {
-            case "builtin": source = "Built in"
-            case "computer": source = "Picked for \(model.computer)"
-            case "persona": source = "From its persona"
-            default: source = "Not read yet"
+            case "builtin": source = String(localized: .Configuration.makeupBuiltIn)
+            case "computer": source = String(localized: .Configuration.makeupPickedFor(computer: model.computer))
+            case "persona": source = String(localized: .Configuration.makeupFromPersona)
+            default: source = String(localized: .Configuration.makeupUnread)
             }
             var detail = [about, source]
             if case let .catalog(package, version)? = role?.role {
                 detail.append("\(ConfigurationModel.pluginTitle(package)) \(version)")
             }
             if role?.state == "invalid", contract == "prefrontal/worker.swe@1" {
-                detail.append("This role failed its check, so no mason starts. Pick another role in the Catalog.")
+                detail.append(String(localized: .Configuration.makeupNoMason))
             }
             return V.row(title, lines: detail)
         }
-        return V.group("Workers it starts", count: "\(rows.count)", rows: rows)
+        return V.group(String(localized: .Configuration.makeupWorkers), count: "\(rows.count)", rows: rows)
     }
 
     private func memory() -> UIView {
@@ -135,21 +136,21 @@ extension ConfigurationPage {
         switch model.memoryState {
         case .pack(let pack): title = pack.title; lines = [pack.detail]
         case .builtIn:
-            title = "Built-in memory"
-            lines = ["Magic Context uses the built-in memory pack for software projects."]
-        case .unread: title = "Not read yet"; lines = []
-        case .failed: title = "The memory pack can't be read right now."; lines = []
+            title = String(localized: .Configuration.makeupBuiltInMemory)
+            lines = [String(localized: .Configuration.makeupBuiltInMemoryText)]
+        case .unread: title = String(localized: .Configuration.makeupUnread); lines = []
+        case .failed: title = String(localized: .Configuration.makeupMemoryNotRead); lines = []
         case .unresolved:
-            title = "No memory pack for this kind of project"
-            lines = ["Saved memories stay and can be searched. New ones are not saved until a pack for this kind of project is installed."]
-        case .notInUse: title = "No memory pack in use"; lines = []
-        case .noProject: title = "This Fonso has no project, so it has no project memory pack."; lines = []
+            title = String(localized: .Configuration.makeupNoPack)
+            lines = [String(localized: .Configuration.makeupNoPackText)]
+        case .notInUse: title = String(localized: .Configuration.makeupPackNotUsed); lines = []
+        case .noProject: title = String(localized: .Configuration.makeupNoProject); lines = []
         }
-        return V.group("Memory profile", rows: [V.row("From the project", lines: [title] + lines, checked: true, locked: true)])
+        return V.group(String(localized: .Configuration.makeupMemory), rows: [V.row(String(localized: .Configuration.makeupMemoryFrom), lines: [title] + lines, checked: true, locked: true)])
     }
 
     private func plugins() -> UIView {
-        guard let plugins = model.plugins else { return V.group("Plugins", rows: [V.paragraph("Not read yet")]) }
+        guard let plugins = model.plugins else { return V.group(String(localized: .Configuration.makeupTabPlugins), rows: [V.paragraph(String(localized: .Configuration.makeupUnread))]) }
         let computer = model.agent?.computer ?? HiringWords.unnamedComputer
         let rows = plugins.flatMap { item in
             let title = item.title ?? ConfigurationModel.pluginTitle(item.package)
@@ -158,16 +159,16 @@ extension ConfigurationPage {
             let on = model.draft.plugins[item.package] ?? (item.state == "granted")
             let known = Wire.AccessState(rawValue: item.state) != nil
             let enabled = model.pluginAvailable && known && model.takesEdits && !model.unreachable && model.canSwitchPlugin(item)
-            var lines = ["Reads – · Changes –"]
+            var lines = [String(localized: .Configuration.makeupPluginCountsUnknown)]
             if item.shared { lines.append(on ? W.onAllComputers : W.turnsOffEverywhere) }
             if model.isOnlyToSend(item.package) {
                 lines.append(W.pluginOnlyToSend)
             } else if model.draft.plugins[item.package] == true {
-                lines.append("Verify it’s you before \(computer) can use \(title).")
+                lines.append(String(localized: .Configuration.makeupPluginVerify(computer: computer, plugin: title)))
             }
             if !known { lines.append(W.pluginState(item.state)) }
             let state = model.pluginRemovals[item.package]?.line ?? model.pluginErrors[item.package]
-                ?? (!model.pluginAvailable ? "Service Connections isn’t running right now." : nil)
+                ?? (!model.pluginAvailable ? String(localized: .Configuration.makeupConnectionsNotRunning) : nil)
             var rows = [V.row(title, lines: lines, state: state, checked: known ? on : nil,
                               disabled: !enabled, muted: true, toggle: enabled ? { [weak model] in model?.switchPlugin(item) } : nil,
                               open: catalog.map { open in { open(item.package) } })]
@@ -178,23 +179,23 @@ extension ConfigurationPage {
             }
             return rows
         }
-        let empty = [V.paragraph("No plugin is installed on \(computer) yet. Plugins come from the Catalog.")]
-            + (openCatalog.map { open in [V.row("Open the Catalog", tint: PaperPalette.info, open: { open(nil) })] } ?? [])
+        let empty = [V.paragraph(String(localized: .Configuration.makeupNoPlugins(computer: computer)))]
+            + (openCatalog.map { open in [V.row(String(localized: .Configuration.makeupOpenCatalog), tint: PaperPalette.info, open: { open(nil) })] } ?? [])
         let count = plugins.filter { model.draft.plugins[$0.package] ?? ($0.state == "granted") }.count
-        return V.group("Plugins", count: "\(count) of \(plugins.count)", hint: W.plugins(displayName), rows: rows.isEmpty ? empty : rows)
+        return V.group(String(localized: .Configuration.makeupTabPlugins), count: String(localized: .Configuration.makeupPluginsOn(on: count, count: plugins.count)), hint: W.plugins(fonsoName), rows: rows.isEmpty ? empty : rows)
     }
 
     private func abilities() -> UIView {
         // Abilities run on the computer, never on the phone, so the heading names where.
-        let heading = "On \(model.computer)"
+        let heading = String(localized: .Configuration.connOnComputer(computer: model.computer))
         let abilities = model.abilities ?? []
         let count = abilities.filter(model.abilityOn).count
-        let header = V.group(heading, count: model.abilities == nil ? nil : "\(count) of \(abilities.count) on",
-                             hint: model.abilities == nil ? nil : W.abilities(displayName), rows: [])
+        let header = V.group(heading, count: model.abilities == nil ? nil : String(localized: .Configuration.makeupCountOn(on: count, count: abilities.count)),
+                             hint: model.abilities == nil ? nil : W.abilities(fonsoName), rows: [])
         var lists: [String: ConfigurationAbilityPickList] = [:]
         let rows = abilities.flatMap { ability($0, lists: &lists) }
         abilityPickLists = lists
-        let empty = model.abilities == nil ? "Not read yet" : "No ability is installed yet."
+        let empty = model.abilities == nil ? String(localized: .Configuration.makeupUnread) : String(localized: .Configuration.makeupNoAbilities)
         V.update(abilityCard, with: V.divided(rows.isEmpty ? [V.paragraph(empty)] : rows))
         V.update(abilityGroup, with: [header, abilityCard])
         return abilityGroup
@@ -208,7 +209,7 @@ extension ConfigurationPage {
         let toggleEnabled = enabled && model.recheckingAbility != id && (item.unavailable == nil || on)
         let edit = model.abilityEdits[id]
         let publisher = id.split(separator: "/").first.map(String.init)
-        var lines = [[publisher, "version \(item.version)", item.acts ? "It can read and make changes." : "It can read."]
+        var lines = [[publisher, String(localized: .Configuration.makeupAbilityVersion(version: item.version)), item.acts ? String(localized: .Configuration.makeupCanAct) : String(localized: .Configuration.makeupCanRead)]
             .compactMap { $0 }.joined(separator: " · ")]
         if !known { lines.append(W.plain(item.state)) }
         if item.state == "granted", on, let picks = model.savedPicks[id], let edit {
@@ -216,45 +217,47 @@ extension ConfigurationPage {
                 let selected = Set(picks[section.key, default: []])
                 return section.options.filter { selected.contains($0.id) }.map(\.label)
             }
-            lines.append(labels.isEmpty ? "Reads nothing now." : "Reads: \(labels.joined(separator: ", "))")
+            lines.append(labels.isEmpty ? String(localized: .Configuration.makeupReadsNothing) : String(localized: .Configuration.makeupReads(names: labels.joined(separator: ", "))))
         }
         if let reason = item.unavailable { lines += abilityUnavailableLines(reason) }
         let withdrawal = model.abilityWithdrawalLine(item)
-        let state = withdrawal ?? model.abilityErrors[id] ?? (!model.abilityAvailable ? "Browser and Computer Use isn’t running right now." : nil)
+        let state = withdrawal ?? model.abilityErrors[id] ?? (!model.abilityAvailable ? String(localized: .Configuration.makeupComputerUseNotRunning) : nil)
         var rows = [V.row(item.title, lines: lines, state: state, checked: known ? on : nil, disabled: !toggleEnabled, muted: true,
                           toggle: toggleEnabled ? { [weak model] in model?.switchAbility(item) } : nil,
                           open: enabled && item.unavailable == nil && on && item.state == "granted" ? { [weak model] in model?.openChoices(item) } : nil)]
         if withdrawal != nil {
-            rows.append(V.button("Check again", primary: false, enabled: enabled && model.recheckingAbility == nil) { [weak model] in
+            rows.append(V.button(String(localized: .Configuration.makeupCheckAgain), primary: false, enabled: enabled && model.recheckingAbility == nil) { [weak model] in
                 Task { await model?.recheckAbility(id) }
             })
         }
         guard model.showsChoices(id) else { return rows }
-        if model.choicesLoading == id { rows.append(V.paragraph("Reading what \(item.title) may reach…")); return rows }
+        if model.choicesLoading == id { rows.append(V.paragraph(String(localized: .Configuration.makeupReachReading(ability: item.title)))); return rows }
         if let edit {
             for section in edit.choices.sections {
-                let hint = section.max == section.min ? "Choose \(section.max)" : section.min <= 0
-                    ? "Choose up to \(section.max)" : "Choose \(section.min) to \(section.max)"
+                let hint = section.max == section.min ? String(localized: .Configuration.pickExactly(count: section.max)) : section.min <= 0
+                    ? String(localized: .Configuration.pickUpTo(max: section.max)) : String(localized: .Configuration.pickBetween(min: section.min, max: section.max))
                 rows.append(V.row(section.label, lines: [hint]))
-                let picked = Set(edit.picks[section.key, default: []])
+                let ticked = edit.picks[section.key, default: []]
+                let marks = section.ticks.state(ticked: ticked).rows
                 let toggle: (String) -> Void = { [weak model] in model?.togglePick($0, section: section, ability: id) }
                 let emptyLine = section.emptyLine
-                if section.searchable == true && emptyLine == nil
+                if section.searchable == true && emptyLine == nil || marks.contains(where: { $0.within != nil })
                     || section.options.count > ConfigurationAbilityPickList.visibleRowLimit {
                     let key = "\(id)/\(section.key)"
                     let list = abilityPickLists[key].flatMap { $0.section == section ? $0 : nil }
                         ?? ConfigurationAbilityPickList(section: section)
-                    list.configure(picked: picked, enabled: enabled, toggle: toggle)
+                    list.configure(ticked: ticked, enabled: enabled, toggle: toggle)
                     lists[key] = list
                     rows.append(list)
                 } else {
-                    for option in section.options {
-                        rows.append(ConfigurationAbilityPickList.row(option, picked: picked.contains(option.id),
+                    for (option, mark) in zip(section.options, marks.map(\.mark)) {
+                        rows.append(ConfigurationAbilityPickList.row(option, mark: mark,
                                                                      round: section.max == 1, enabled: enabled,
                                                                      toggle: { toggle(option.id) }))
                     }
                 }
                 if let emptyLine { rows.append(V.paragraph(emptyLine)) }
+                if let note = model.pickNote(id, section: section.key) { rows.append(V.paragraph(note)) }
             }
         }
         return rows
@@ -263,21 +266,21 @@ extension ConfigurationPage {
     private func abilityUnavailableLines(_ reason: String) -> [String] {
         switch reason {
         case "ability_changed":
-            ["This ability is being replaced or removed on \(model.computer). Try again in a moment."]
+            [String(localized: .Configuration.makeupGoneChanging(computer: model.computer))]
         case "ability_host_unavailable":
-            ["Installed abilities aren't available in this build of Browser and Computer Use.",
-             "Use a built-in ability, or update Browser and Computer Use."]
+            [String(localized: .Configuration.makeupGoneHost),
+             String(localized: .Configuration.makeupGoneHostText)]
         case "ability_version_revoked":
-            ["The publisher withdrew this version.",
-             "Remove it, or install a fixed version from the Catalog page."]
+            [String(localized: .Configuration.makeupGoneWithdrawn),
+             String(localized: .Configuration.makeupGoneWithdrawnText)]
         case "platform_unlisted":
-            ["The publisher doesn't list support for \(model.computer)'s platform.",
-             "Use this ability on a computer that it supports."]
+            [String(localized: .Configuration.makeupGonePlatform(computer: model.computer)),
+             String(localized: .Configuration.makeupGonePlatformText)]
         case "reach_unenforceable":
-            ["Browser and Computer Use can't enforce this ability's access limits on \(model.computer).",
-             "Use this ability on a computer where Browser and Computer Use can enforce its access limits."]
+            [String(localized: .Configuration.makeupGoneLimits(computer: model.computer)),
+             String(localized: .Configuration.makeupGoneLimitsText)]
         default:
-            ["This ability can't be used right now."]
+            [String(localized: .Configuration.makeupGoneOther)]
         }
     }
 }

@@ -182,7 +182,8 @@ import Testing
             await fixture.client.setPrepare(renamed)
             let first = fixture.visit()
             defer { first.stop() }
-            if handover == .afterLeaving { first.stop() }
+            // Both visits read the same scripted catalog, so the second one's answer must not go to the first.
+            if handover == .afterLeaving { first.stop() } else { _ = try await fixture.offer(in: first) }
             let model = try await fixture.open()
             let save = try fixture.child(model, binding: try await fixture.binding(model))
             var second: CatalogSessionModel?
@@ -1157,17 +1158,11 @@ extension CatalogKeySaveTests {
         /// The visit's offer for Studio, once its catalog and installed reads
         /// are done. Until Studio has answered, the offer can be for Office.
         func offer(in visit: CatalogSessionModel) async throws -> CatalogReviewOffer {
-            // Catalog starts both stubbed readers in tasks. Yield to those tasks
-            // until the offer is visible; no elapsed time proves a negative.
-            var candidate: CatalogReviewOffer?
-            for _ in 0..<20_000 {
-                candidate = visit.reviewOffer(for: link.package)
-                if candidate?.binding.computerKey == studio { break }
-                await Task.yield()
-            }
-            let offer = try #require(candidate)
-            try #require(offer.binding.computerKey == studio)
-            return offer
+            // Catalog starts both stubbed readers in tasks of their own.
+            let package = link.package
+            let isOffered = await WatchTestSupport.eventually { visit.reviewOffer(for: package)?.binding.computerKey == studio }
+            try #require(isOffered)
+            return try #require(visit.reviewOffer(for: package))
         }
 
         func open(in visit: CatalogSessionModel) async throws -> Decision {

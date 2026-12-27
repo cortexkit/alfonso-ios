@@ -82,6 +82,8 @@ enum ConnectionsFixture {
 actor ConnectionsFixtureClient: ManagementClient {
     enum Reply: Sendable {
         case queueFull
+        /// The whole recorded refusal, with its detail.
+        case refusal(Data)
         case body(Data), offline, malformedOverview, lost(String?), notSent, refused(String), lookupUnknown, lookupIndeterminate
 
         func read() throws -> Data {
@@ -96,6 +98,11 @@ actor ConnectionsFixtureClient: ManagementClient {
             case .refused(let code):
                 throw ManagementModuleSource(moduleID: "plexus", prefrontalModuleID: "prefrontal")
                     .attributing(FedFailure.moduleError(code: code, message: "not for display", detail: nil))
+            case .refusal(let data):
+                struct Frame: Decodable { let code: String, message: String?, detail: FedJSONValue? }
+                let frame = try JSONDecoder().decode(Frame.self, from: data)
+                throw ManagementModuleSource(moduleID: "plexus", prefrontalModuleID: "prefrontal")
+                    .attributing(FedFailure.moduleError(code: frame.code, message: frame.message, detail: frame.detail))
             case .lookupUnknown: throw FedSettledOutcomeError.timedOut
             case .lookupIndeterminate: throw FedSettledOutcomeError.unknownEffect
             }

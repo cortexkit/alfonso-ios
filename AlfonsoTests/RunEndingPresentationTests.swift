@@ -273,7 +273,7 @@ extension RunEndingPresentationTests {
 
     @Test func accountWaitRunEndSamplesUseProviderCodesAndPreserveMeasuredHeight() async throws {
         let samples = [
-            ("09-run-end-limit.json", "No answer: the Fonso's account is at its usage limit. It resets in 26721 days, on Fri at 00:00."),
+            ("09-run-end-limit.json", "No answer: the Fonso's account is at its usage limit. It resets in \(26_721.formatted()) days, on Fri at 00:00."),
             ("10-run-end-selection.json", "No answer yet: no account could take this turn."),
             ("11-run-end-no-timing.json", "No answer: the Fonso's account is at its usage limit."),
             ("12-run-end-final.json", "No answer: none of the Fonso's accounts can take this turn."),
@@ -301,6 +301,14 @@ extension RunEndingPresentationTests {
         #expect(try words("spending_placement_changed")
             == "No answer: the spending check was for a different key or cost. Send a new message to check the current cost.")
         #expect(try words("something_new") == "No answer: none of the Fonso's accounts can take this turn.")
+    }
+
+    /// The message had arrived, so the line under the reply doesn't say that it wasn't sent.
+    @Test func aTurnWhoseMessageCouldNotBeCheckedSaysSo() throws {
+        let run = try #require(AgentTranscriptDecoder.lastRun(from: [
+            "state": "error", "runId": "run-1", "error": ["class": "permanent", "providerCode": "pre_user_unavailable"]]))
+        #expect(run.reportingText(now: Self.now, calendar: Self.calendar, locale: Self.locale)
+            == "No answer: a part of CortexKit couldn't check your message.")
     }
 
     @Test func taggedRunEndLimitsKeepTheirWindowAndExplainWhenItResets() throws {
@@ -367,6 +375,8 @@ extension RunEndingPresentationTests {
             #expect(run.reportingText(now: now, calendar: Self.calendar, locale: Self.locale)
                 == "No answer: the Fonso's account is at its usage limit. \(suffix)")
         }
+        #expect(run.reportingText(now: reset.addingTimeInterval(-259_200), calendar: Self.calendar, locale: Locale(identifier: "en_US"))
+            == "No answer: the Fonso's account is at its usage limit. It resets in 3 days, on Sat at 2:30\u{202F}PM.")
     }
 
     @Test func accountRunEndCountdownTicksOnTheMinuteWithoutChangingHeight() async throws {
@@ -487,9 +497,10 @@ extension RunEndingPresentationTests {
             "access_terminated_error", "output_ceiling", "response_deadline", "context_overflow",
         ]
         let stoppedWithoutProviderRefusal = [
-            "host_policy_refused", "routing_decision_refused", "pre_user_unavailable", "account_changed",
+            "host_policy_refused", "routing_decision_refused", "account_changed",
         ]
         let ownWords = [
+            ("pre_user_unavailable", "No answer: a part of CortexKit couldn't check your message."),
             ("account_limit_exhausted", "No answer: the Fonso's account is at its usage limit."),
             ("account_selection_refused", "No answer yet: no account could take this turn."),
             ("account_selection_final", "No answer: none of the Fonso's accounts can take this turn."),
@@ -633,8 +644,8 @@ extension RunEndingPresentationTests {
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appendingPathComponent("Fixtures/phone-reader-spend-limit-v1")
         let pausedAt = Date(timeIntervalSince1970: 1_900_000_235) // 65 s before the limit resets.
-        let limit = "Paused: the next step could cost more than the project's US$0.20 daily spending limit has left. "
-            + "US$0.19 is spent or held back today."
+        let limit = "Paused: the next step could cost more than the project's $0.20 daily spending limit has left. "
+            + "$0.19 is spent or held back today."
         let room = "by itself when there is room: after other work has finished, after you raise the limit, or when it resets"
         let samples: [(String, String?, String?)] = [
             ("01-last-run-paused-card-open.json", "example-card",
@@ -665,43 +676,43 @@ extension RunEndingPresentationTests {
         let cases: [(TranscriptLastRun, String)] = [
             (paused(.init(scope: "alfonso", id: "agent-a", period: "month", limitNanos: 5_000_000_000,
                           spentNanos: 4_820_000_000, resetsAtMs: resets)),
-             "Paused: the Fonso's next step could cost more than its US$5.00 monthly spending limit has left. "
-                + "US$4.82 is spent or held back this month. \(withRoom)"),
+             "Paused: the Fonso's next step could cost more than its $5.00 monthly spending limit has left. "
+                + "$4.82 is spent or held back this month. \(withRoom)"),
             (paused(.init(scope: "alfonso", id: "agent-a", period: "month", limitNanos: 5_000_000_000,
                           spentNanos: 5_120_000_000, resetsAtMs: resets)),
-             "Paused: the Fonso reached its US$5.00 monthly spending limit. US$5.12 spent this month. \(goesOn)"),
+             "Paused: the Fonso reached its $5.00 monthly spending limit. $5.12 spent this month. \(goesOn)"),
             (paused(.init(scope: "overall", period: "day", limitNanos: 5_000_000_000, spentNanos: 5_000_000_000, resetsAtMs: resets)),
-             "Paused: your US$5.00 daily spending limit is reached. \(goesOn)"),
+             "Paused: your $5.00 daily spending limit is reached. \(goesOn)"),
             (paused(.init(scope: "overall", period: "day", limitNanos: 5_000_000_000, spentNanos: 2_800_000_000, resetsAtMs: resets)),
-             "Paused: the next step could cost more than your US$5.00 daily spending limit has left. "
-                + "US$2.80 is spent or held back today. \(withRoom)"),
+             "Paused: the next step could cost more than your $5.00 daily spending limit has left. "
+                + "$2.80 is spent or held back today. \(withRoom)"),
             (paused(.init(scope: "sign_in", id: "key-1", period: "day", limitNanos: 2_000_000_000,
                           spentNanos: 1_500_000_000, resetsAtMs: resets)),
-             "Paused: the next step could cost more than the US$2.00 daily spending limit of the Fonso's sign-in has left. "
-                + "US$1.50 is spent or held back today. \(withRoom)"),
+             "Paused: the next step could cost more than the $2.00 daily spending limit of the Fonso's sign-in has left. "
+                + "$1.50 is spent or held back today. \(withRoom)"),
             (paused(.init(scope: "overall", period: "month", limitNanos: 50_000_000_000, resetsAtMs: resets)),
-             "Paused: your US$50.00 monthly spending limit is reached. \(goesOn)"),
+             "Paused: your $50.00 monthly spending limit is reached. \(goesOn)"),
             // A scope added later still names the amount; a period added later doesn't.
             (paused(.init(scope: "team", period: "day", limitNanos: 1_000_000_000, resetsAtMs: resets)),
-             "Paused: a US$1.00 daily spending limit was reached. \(goesOn)"),
+             "Paused: a $1.00 daily spending limit was reached. \(goesOn)"),
             (paused(.init(scope: "project", period: "week", limitNanos: 1_000_000_000, resetsAtMs: resets)),
              "Paused: a spending limit was reached. \(goesOn)"),
             // No reset time: the line names the limit alone.
             (paused(.init(scope: "project", period: "day", limitNanos: 1_000_000_000)),
-             "Paused: the project reached its US$1.00 daily spending limit."),
+             "Paused: the project reached its $1.00 daily spending limit."),
             (paused(nil), "Paused: a spending limit was reached."),
             // An older runner's pause with no wait still shows.
             (paused(.init(scope: "project", period: "day", limitNanos: 1_000_000_000, resetsAtMs: resets),
                     awaiting: false),
-             "Paused: the project reached its US$1.00 daily spending limit. \(goesOn)"),
+             "Paused: the project reached its $1.00 daily spending limit. \(goesOn)"),
         ]
         for (run, sentence) in cases {
             #expect(run.reportingText(now: Self.now, calendar: Self.calendar, locale: Self.locale) == sentence)
         }
         let after = Self.now.addingTimeInterval(3 * 3_600)
         #expect(cases[0].0.reportingText(now: after, calendar: Self.calendar, locale: Self.locale)
-            == "Paused: the Fonso's next step could cost more than its US$5.00 monthly spending limit has left. "
-            + "US$4.82 is spent or held back this month. The limit reset at 14:14.")
+            == "Paused: the Fonso's next step could cost more than its $5.00 monthly spending limit has left. "
+            + "$4.82 is spent or held back this month. The limit reset at 14:14.")
     }
 
     /// The limit may not be reached at all, and then no words may say so.

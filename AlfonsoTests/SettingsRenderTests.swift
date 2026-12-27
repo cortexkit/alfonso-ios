@@ -26,6 +26,27 @@ struct SettingsRenderTests {
         }
     }
 
+    /// As the gear below the setup pages opens it: with the ways off the account, and without what is kept on a computer.
+    @Test func settingsBeforeTheFirstComputerLeaveOutWhatNeedsOne() throws {
+        let screen = DeviceApprovalScreenModel(center: DeviceApprovalHarness.center(
+            service: FakeDeviceApprovalService(), signer: try SoftwareDeviceApprovalSigner.vectors()))
+        func page(hasComputer: Bool) -> SettingsPage {
+            SettingsPage(content: .init(email: "robin@example.com", phoneName: "Robin's iPhone", build: "Alfonso 1.1 (47)", storageTotal: "412 MB"),
+                         phoneRemoval: RemoveThisPhoneRow(screen: screen, style: .settingsCard), showsDeletionRequest: true, hasComputer: hasComputer)
+        }
+        func labels(_ page: SettingsPage) -> [String] {
+            func all(_ view: UIView) -> [UIView] { [view] + view.subviews.flatMap(all) }
+            return page.render(width: width, category: .large).flatMap { all($0.make()) }.compactMap(\.accessibilityLabel)
+        }
+        let needAComputer = [String(localized: .Settings.profileTitle), String(localized: .Settings.vaultRecoveryRow)]
+        let before = labels(page(hasComputer: false)), after = labels(page(hasComputer: true))
+        #expect(needAComputer.allSatisfy { after.contains($0) && !before.contains($0) })
+        #expect(before.contains(String(localized: .Settings.setDelete)) && before.contains(DeviceApprovalRemovePhonePresentation.rowTitle))
+        #expect(before.contains(String(localized: .Settings.setDiagnostics)))
+        guard folder != nil else { return }
+        try renderNative("settings-before-the-first-computer", height: 852) { page(hasComputer: false) }
+    }
+
     @Test func theComputerPage() throws {
         guard folder != nil else { return }
         try renderNative("computer", height: 852) {

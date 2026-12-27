@@ -83,7 +83,7 @@ import UIKit
         #expect(button.frame == CGRect(x: 298, y: 4, width: 88, height: 44))
         let page = try Self.source("Alfonso/Chat/PeerThreadPage.swift")
         #expect(page.contains(#"PaperPageTopBar(title: "\(ownName) ⇄ \(otherName)""#))
-        #expect(page.contains(#"title: otherCreature == nil ? otherName : "Open \(otherName)", image: otherCreature"#))
+        #expect(page.contains("title: otherCreature == nil ? otherName : String(localized: .Chat.threadOpen(name: otherName)), image: otherCreature"))
     }
 
     private func layout(_ bar: PaperPageTopBar) {

@@ -74,9 +74,7 @@ enum SecretHome {
         var displayName: String { computerName ?? memberID }
 
         /// The page's one quiet line under its title: "Kept on home-mac".
-        var keptLine: String { Self.keptPrefix + displayName }
-
-        static let keptPrefix = "Kept on "
+        var keptLine: String { String(localized: .Secrets.secretsKeptOn(computer: displayName)) }
     }
 
     /// Where the secrets are, or why that can't be said.
@@ -99,8 +97,11 @@ enum SecretHome {
     struct Line: Equatable, Sendable {
         let computerName: String
         let sentence: String
+        /// Why the computer couldn't say where the secrets are.
+        var reason: TroubleNote.Reason? = nil
 
         var text: String { "\(computerName): \(sentence)" }
+        var note: TroubleNote { TroubleNote(text, reason) }
     }
 
     /// What is remembered between checks: the home the phone resolved.
@@ -121,15 +122,17 @@ enum SecretHome {
     // MARK: Words
 
     /// The page's sentences. All fixed, so no computer's text reaches the page
-    /// through one. Computers use their saved name when available, otherwise
-    /// the home's member id or, in report lines, the paired computer's key.
-    static let noVaultLine = "No paired computer keeps secrets yet."
+    /// through one. A computer's reason comes as a code, and the shared words
+    /// have the sentence for it. Computers use their saved name when available,
+    /// otherwise the home's member id or, in report lines, the paired
+    /// computer's key.
+    static let noVaultLine = String(localized: .Secrets.secretsNowhere)
     static let disagreementHeading =
-        "The computers don't agree on where the secrets are, so nothing here can be changed."
+        String(localized: .Secrets.secretsDisagree)
     static let incompleteHeading =
-        "Some computers couldn't be asked where the secrets are, so nothing here can be changed."
+        String(localized: .Secrets.secretsSomeNotAsked)
     /// What the list says when it is read before any home is known.
-    static let noHomeLine = "This phone hasn't found the computer that keeps the secrets yet."
+    static let noHomeLine = String(localized: .Secrets.secretsNotFound)
 
     // MARK: Resolving
 
@@ -169,7 +172,8 @@ enum SecretHome {
         for report in reports {
             switch report.result {
             case let .refused(refusal):
-                lines.append(Line(computerName: label(report), sentence: refusalSentence(refusal, computer: report.computerName)))
+                lines.append(Line(computerName: label(report), sentence: refusalSentence(refusal, computer: report.computerName),
+                                  reason: refusalReason(refusal, label: label(report), computer: report.computerName)))
             case let .answer(answer):
                 if answer.isHome {
                     if let memberID = report.memberID, answer.memberID(of: memberID) == memberID {
@@ -181,20 +185,20 @@ enum SecretHome {
                     } else {
                         lines.append(Line(
                             computerName: label(report),
-                            sentence: "says it keeps the secrets, but this phone doesn't know its member id."))
+                            sentence: String(localized: .Secrets.secretsLineIdUnknown)))
                     }
                 } else if let target = answer.namedMemberID {
                     pointers.append((report, target))
                 } else {
                     lines.append(Line(
                         computerName: label(report),
-                        sentence: "says the secrets are kept on another computer, but doesn't say which."))
+                        sentence: String(localized: .Secrets.secretsLineElsewhere)))
                 }
             }
         }
 
         let dropoutLines = unasked.map {
-            Line(computerName: name($0.computerName, $0.computerKey), sentence: "couldn't be asked.")
+            Line(computerName: name($0.computerName, $0.computerKey), sentence: String(localized: .Secrets.secretsLineNotAsked))
         }
         let home: Claim
         // The member ids a forwarding vault may name without disagreeing.
@@ -205,7 +209,7 @@ enum SecretHome {
             for other in homes {
                 lines.append(Line(
                     computerName: name(other.name, other.key),
-                    sentence: "says it keeps the secrets, and so does another computer."))
+                    sentence: String(localized: .Secrets.secretsLineTwoKeep)))
             }
             home = pick
             agreeing = Set(fleet.map { $0.memberID })
@@ -214,7 +218,7 @@ enum SecretHome {
                 for claim in homes {
                     lines.append(Line(
                         computerName: name(claim.name, claim.key),
-                        sentence: "says it keeps the secrets, and so does another computer."))
+                        sentence: String(localized: .Secrets.secretsLineTwoKeep)))
                 }
                 return .disagreement(sorted(lines + dropoutLines))
             }
@@ -242,15 +246,17 @@ enum SecretHome {
         guard let homeIndex = pairedMemberIDs.computer(named: home.memberID), homeIndex >= 0 else {
             lines.append(Line(
                 computerName: name(home.name, home.key),
-                sentence: "says it keeps the secrets, but this phone can't match it to a paired computer."))
+                sentence: String(localized: .Secrets.secretsLineUnmatched)))
             return .disagreement(sorted(lines + dropoutLines))
         }
         for pointer in pointers where !agreeing.contains(pointer.target) {
-            let target = memberName(pointer.target, reports: reports, paired: pairedMemberIDs)
-                ?? "a computer that isn't paired with this phone"
-            lines.append(Line(
-                computerName: label(pointer.report),
-                sentence: "says the secrets are kept on \(target), not on \(name(home.name, home.key))."))
+            let kept = name(home.name, home.key)
+            let sentence = switch member(pointer.target, reports: reports, paired: pairedMemberIDs) {
+            case let .named(target): String(localized: .Secrets.secretsLineOther(computer: target, home: kept))
+            case .paired: String(localized: .Secrets.secretsLineOtherAnotherPaired(home: kept))
+            case .unpaired: String(localized: .Secrets.secretsLineOtherUnpaired(home: kept))
+            }
+            lines.append(Line(computerName: label(pointer.report), sentence: sentence))
         }
         guard lines.isEmpty else { return .disagreement(sorted(lines + dropoutLines)) }
         return .found(Home(
@@ -304,15 +310,22 @@ enum SecretHome {
         name(report.computerName, report.computerKey)
     }
 
-    /// How the page names the computer a member id stands for. A member id is
-    /// never shown: it's the computer's saved name when that computer answered,
-    /// "another paired computer" when it's paired but didn't, and nil when no
-    /// paired computer has that id.
-    private static func memberName(
+    /// What the page can say about the computer a member id stands for. A
+    /// member id is never shown.
+    private enum Member {
+        /// It answered, so its saved name stands in the sentence.
+        case named(String)
+        /// It's paired but didn't answer.
+        case paired
+        /// No paired computer has that id.
+        case unpaired
+    }
+
+    private static func member(
         _ memberID: String, reports: [Report], paired: SecretVaultMembers
-    ) -> String? {
-        if let report = reports.first(where: { $0.memberID == memberID }) { return label(report) }
-        return paired.computer(named: memberID) == nil ? nil : "another paired computer"
+    ) -> Member {
+        if let report = reports.first(where: { $0.memberID == memberID }) { return .named(label(report)) }
+        return paired.computer(named: memberID) == nil ? .unpaired : .paired
     }
 
     /// What a refusal means for the page, said without the computer's own
@@ -320,9 +333,18 @@ enum SecretHome {
     static func refusalSentence(_ refusal: SecretRefusal, computer: String? = nil) -> String {
         switch refusal.known {
         case .secretHomeElsewhere, .remoteSetupIncomplete:
-            return "can't tell which computer keeps the secrets."
+            return String(localized: .Secrets.secretsLineCantTell)
         default:
             return refusal.sentence(computer: computer)
+        }
+    }
+
+    /// Why the vault refused. Nil when it gave no reason, and for the two codes whose sentence here says where the secrets are or what
+    /// the person has to finish first.
+    private static func refusalReason(_ refusal: SecretRefusal, label: String, computer: String?) -> TroubleNote.Reason? {
+        switch refusal.known {
+        case .secretHomeElsewhere, .remoteSetupIncomplete: nil
+        default: refusal.note("", after: "\(label):", changes: false, on: computer).reason
         }
     }
 
@@ -332,15 +354,12 @@ enum SecretHome {
         _ pointers: [(report: Report, target: String)], reports: [Report], paired: SecretVaultMembers
     ) -> [Line] {
         pointers.map { pointer in
-            guard let target = memberName(pointer.target, reports: reports, paired: paired) else {
-                return Line(
-                    computerName: label(pointer.report),
-                    sentence: "says the secrets are kept on a computer that isn't paired with this phone.")
+            let sentence = switch member(pointer.target, reports: reports, paired: paired) {
+            case let .named(target): String(localized: .Secrets.secretsLineSilent(computer: target))
+            case .paired: String(localized: .Secrets.secretsLineSilentAnotherPaired)
+            case .unpaired: String(localized: .Secrets.secretsLineUnpaired)
             }
-            return Line(
-                computerName: label(pointer.report),
-                sentence: "says the secrets are kept on \(target), but that computer "
-                    + "doesn't say it keeps them.")
+            return Line(computerName: label(pointer.report), sentence: sentence)
         }
     }
 

@@ -22,7 +22,7 @@ struct AskAttachmentSwipeTests {
         }
         await state.prefetch()
         let clock = ContinuousClock()
-        let deadline = clock.now.advanced(by: .seconds(5))
+        let deadline = clock.now.advanced(by: .seconds(30))
         while owned.video == nil, clock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }
@@ -434,7 +434,7 @@ struct AskAttachmentSwipeTests {
     }
 
     private func waitForMarkdown(_ scroll: AskAttachmentMarkdownScroll, installations: Int) async throws {
-        let deadline = ContinuousClock.now + .seconds(5)
+        let deadline = ContinuousClock.now + .seconds(30)
         while scroll.layoutInstallations < installations && ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }

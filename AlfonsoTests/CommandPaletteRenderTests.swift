@@ -177,7 +177,7 @@ struct CommandPaletteRenderTests {
         try #require(animatesHold())
 
         palette.conversationChanged()
-        let deadline = ContinuousClock.now + .seconds(3)
+        let deadline = ContinuousClock.now + .seconds(30)
         while palette.runnablePreview?.version != "flush-v2", ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }

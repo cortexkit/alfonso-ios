@@ -22,11 +22,10 @@ import UIKit
         let allRows = card.rows
         let isBatch = card.permissions.count > 1
         if isBatch || card.keepsExisting {
-            let explanation = isBatch ? "Review all \(Self.numberWord(allRows.count)) before you approve."
-                : "These permissions move together. Check what each Fonso can do before you approve."
+            let explanation = isBatch ? Self.reviewAll(allRows.count) : String(localized: .Elicitations.permissionsMoveTogether)
             sections.append(.init(view: text(explanation, style: .body), before: 12, inset: 4))
         }
-        let count = allRows.count == 1 ? "1 permission" : "\(allRows.count) permissions"
+        let count = String(localized: .Elicitations.permCount(count: allRows.count))
         let showsExpiry = Self.sharedExpiry(card.permissions) != nil
         let countLabel = text(count + (usesStackedFields || !showsExpiry ? "" : " ·"), style: .footnote, weight: .semibold, soft: true)
         let summary: UIView = usesStackedFields ? ApprovalUI.column([countLabel, expiry], gap: 4)
@@ -53,7 +52,7 @@ import UIKit
         // The records of a batch can apply on different computers, which each
         // row then names itself. One list for all of them would say too much.
         if !isBatch, let listed = card.permissions.first?.says.computers {
-            let computerCount = listed.count == 1 ? "On 1 computer" : "On \(listed.count) computers"
+            let computerCount = String(localized: .Elicitations.onComputers(count: listed.count))
             sections.append(.init(view: text(computerCount, style: .footnote, weight: .semibold, soft: true), before: 16, inset: 6))
             let computers = listed.map { computer in
                 AskPageUI.caption(computerName(computer), symbol: "desktopcomputer",
@@ -67,9 +66,21 @@ import UIKit
         return sections
     }
 
-    private static func numberWord(_ count: Int) -> String {
-        let words = ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
-        return words.indices.contains(count - 2) ? words[count - 2] : "\(count)"
+    /// The numbers up to ten are written as words.
+    private static func reviewAll(_ count: Int) -> String {
+        let line: LocalizedStringResource = switch count {
+        case 2: .Elicitations.reviewAllTwo
+        case 3: .Elicitations.reviewAllThree
+        case 4: .Elicitations.reviewAllFour
+        case 5: .Elicitations.reviewAllFive
+        case 6: .Elicitations.reviewAllSix
+        case 7: .Elicitations.reviewAllSeven
+        case 8: .Elicitations.reviewAllEight
+        case 9: .Elicitations.reviewAllNine
+        case 10: .Elicitations.reviewAllTen
+        default: .Elicitations.reviewAll(count: count)
+        }
+        return String(localized: line)
     }
 
     /// One Fonso can have many repositories. Only different identities under
@@ -94,8 +105,8 @@ import UIKit
     private func permissionRow(_ row: SignedCard.Row, position: String, appliesOn: [String], ends: Int64??,
                                showHolderID: Bool, showSubjectID: Bool) -> UIView {
         let holder = switch row.holder {
-        case .fonso(let name, workers: true): "\(name.shown) and its workers"
-        case .fonso(let name, workers: false): "\(name.shown) only"
+        case .fonso(let name, workers: true): String(localized: .Elicitations.holderWithWorkers(name: name.shown))
+        case .fonso(let name, workers: false): String(localized: .Elicitations.holderOnly(name: name.shown))
         default: row.holder.shownName
         }
         let heading = text("\(holder) · \(row.subject.shownName)", weight: .semibold)
@@ -105,22 +116,22 @@ import UIKit
         var lines: [AskPageColumn.Row] = [.init(view: title)]
         if showHolderID {
             let caption = switch row.holder {
-            case .fonso: "Fonso ID"
-            case .project: "Project folder"
-            case .package: "Package ID"
-            case .computer: "Computer ID"
-            case .automation: "Flow ID"
+            case .fonso: String(localized: .Elicitations.idFonso)
+            case .project: String(localized: .Elicitations.idProjectFolder)
+            case .package: String(localized: .Elicitations.idPackage)
+            case .computer: String(localized: .Elicitations.idComputer)
+            case .automation: String(localized: .Elicitations.idFlow)
             }
             lines.append(.init(view: literalField(caption, [row.holder.id]), before: 6))
         }
         if showSubjectID {
             let caption = switch row.subject.kind {
-            case .bot: "App ID"
-            case .connection: "Connection ID"
-            case .package: "Package ID"
-            case .ability: "Ability ID"
-            case .credential: "Credential ID"
-            case .secret: "Secret name"
+            case .bot: String(localized: .Elicitations.idApp)
+            case .connection: String(localized: .Elicitations.idConnection)
+            case .package: String(localized: .Elicitations.idPackage)
+            case .ability: String(localized: .Elicitations.idAbility)
+            case .credential: String(localized: .Elicitations.idCredential)
+            case .secret: String(localized: .Elicitations.idSecret)
             }
             lines.append(.init(view: literalField(caption, [row.subject.name.id]), before: 6))
         }
@@ -139,10 +150,10 @@ import UIKit
             let version = text("\(flow.version) · \(flow.installID)")
             // An installation ID has no spaces to break at, so let it wrap anywhere.
             version.lineBreakMode = .byCharWrapping
-            appendFact(field("Version", value: version))
-            appendFact(field("Runs on", labels: [computer.label]))
+            appendFact(field(String(localized: .Elicitations.flowVersionLabel), value: version))
+            appendFact(field(String(localized: .Elicitations.flowRunsOn), labels: [computer.label]))
             if !row.methods.isEmpty {
-                appendFact(field("Methods", labels: [row.methods.joined(separator: " · ")]))
+                appendFact(field(String(localized: .Elicitations.fieldMethods), labels: [row.methods.joined(separator: " · ")]))
             }
         }
         destinationFields(row).forEach(appendFact)
@@ -150,14 +161,14 @@ import UIKit
         // A grant that covers the whole subject shows no scope line.
         if let resource = row.resource {
             let caption: String = switch resource.kind {
-            case .repository: "Repository"
-            case .account: "Account"
-            case .host: "Host"
-            case .folder: "Folder"
-            case .target: "Target"
-            case .mailDomain: "Mail domain"
-            case .email: "Email"
-            case .website: "Website"
+            case .repository: String(localized: .Elicitations.resourceRepository)
+            case .account: String(localized: .Elicitations.resourceAccount)
+            case .host: String(localized: .Elicitations.resourceHost)
+            case .folder: String(localized: .Elicitations.resourceFolder)
+            case .target: String(localized: .Elicitations.resourceTarget)
+            case .mailDomain: String(localized: .Elicitations.resourceMailDomain)
+            case .email: String(localized: .Elicitations.permissionForEmail)
+            case .website: String(localized: .Elicitations.permissionForWebsite)
             }
             let label = text(resource.label, weight: .semibold)
             // A friendly label need not identify the exact resource. The
@@ -174,12 +185,12 @@ import UIKit
         let groups = row.sets
         let byEffect = effects.map { effect in groups.filter { $0.effect == effect } }
         let simple = !groups.isEmpty && zip(effects, byEffect).allSatisfy { effect, matches in
-            matches.count <= 1 && matches.allSatisfy { $0.label == effectWord(effect) }
+            matches.count <= 1 && matches.allSatisfy { $0.label == standardLabel(effect) }
         }
         if simple {
             let words = byEffect.flatMap { $0 }.map { text($0.label) }
             let flow = GrantReviewGroupWords(words, separatorFont: font(.subheadline))
-            appendFact(field("Action groups", value: flow))
+            appendFact(field(String(localized: .Elicitations.fieldGroups), value: flow))
         } else {
             for (effect, matches) in zip(effects, byEffect) where !matches.isEmpty {
                 appendFact(field(effectWord(effect), labels: matches.map(\.label)))
@@ -188,14 +199,14 @@ import UIKit
 
         for effect in effects {
             let actions = row.actions.filter { $0.effect == effect }.map(\.label)
-            if !actions.isEmpty { appendFact(field("Can \(effect.rawValue)", labels: actions)) }
+            if !actions.isEmpty { appendFact(field(actionsCaption(effect), labels: actions)) }
         }
         if let ends {
             let end = ends.map { Date(timeIntervalSince1970: Double($0) / 1_000).formatted(date: .long, time: .shortened) }
-            appendFact(field("Lasts until", labels: [end ?? "Revoked"]))
+            appendFact(field(String(localized: .Elicitations.fieldLastsUntil), labels: [end ?? String(localized: .Elicitations.lastsUntilTakenBack)]))
         }
         // Last, so the access and its limits are read before where they apply.
-        appendFact(field("Applies on", labels: appliesOn))
+        appendFact(field(String(localized: .Elicitations.fieldAppliesOn), labels: appliesOn))
         let content = AskPageColumn(lines)
         content.accessibilityIdentifier = "grantReview.permission.\(position)"
         return content
@@ -206,17 +217,26 @@ import UIKit
     private func destinationFields(_ row: SignedCard.Row) -> [UIView] {
         switch row.subject.destination {
         case let .key(rules, _):
-            [field("Send only to", labels: rules.map(\.text))]
+            [field(String(localized: .Elicitations.fieldSendOnly), labels: rules.map(\.text))]
         case let .login(origins):
-            [field("Send only to", labels: origins)]
+            [field(String(localized: .Elicitations.fieldSendOnly), labels: origins)]
         case let .sudo(users, computer):
             // A local program's destination is the program and the computer it runs on.
-            [field("Use with", labels: ["sudo as " + users.joined(separator: ", ")]), field("Used on", labels: [computer.label])]
+            [field(String(localized: .Elicitations.fieldUseWith), labels: [String(localized: .Elicitations.sudoAs(users: users.joined(separator: ", ")))]), field(String(localized: .Elicitations.fieldUsedOn), labels: [computer.label])]
         case nil: []
         }
     }
 
     private func effectWord(_ effect: SignedCard.Ability.Effect) -> String {
+        switch effect {
+        case .read: String(localized: .Elicitations.effectRead)
+        case .change: String(localized: .Elicitations.effectChange)
+        case .send: String(localized: .Elicitations.effectSend)
+        }
+    }
+
+    /// The label that the standard group of an effect has on a card. It's signed, in English, and the page shows it as it is.
+    private func standardLabel(_ effect: SignedCard.Ability.Effect) -> String {
         switch effect {
         case .read: "Read"
         case .change: "Change"
@@ -224,11 +244,19 @@ import UIKit
         }
     }
 
+    private func actionsCaption(_ effect: SignedCard.Ability.Effect) -> String {
+        switch effect {
+        case .read: String(localized: .Elicitations.canRead)
+        case .change: String(localized: .Elicitations.canChange)
+        case .send: String(localized: .Elicitations.canSend)
+        }
+    }
+
     private func computerName(_ computer: SignedCard.Computer) -> String {
         switch pairedDisplayNames?.match(machineID: computer.machineID) {
         case .paired(let key):
             if let label = pairedDisplayNames?.label(for: key) { return DisplayLiteral.text(label) }
-        case .ambiguous: return "Computer"
+        case .ambiguous: return String(localized: .Elicitations.computerAmbiguous)
         case .unpaired, nil: break
         }
         return computer.label
@@ -255,12 +283,12 @@ import UIKit
 
     private func detailCard(_ card: PermissionCard, expanded: Bool, didToggle: @escaping (Bool) -> Void,
                             relayout: @escaping () -> Void) -> UIView {
-        let title = text("Details", style: .body, weight: .semibold)
+        let title = text(String(localized: .Elicitations.details), style: .body, weight: .semibold)
         let chevron = AskPageDisclosureChevron("chevron.right", angle: .pi / 2, color: ApprovalUI.Palette.inkSoft)
         let mark = AskPageFixedView(chevron, width: 18, height: title.font.lineHeight)
         let line = AskPageLine(body: title, trailing: mark)
         let header = AskPageColumn([.init(view: line)], padding: .init(top: 10, left: 0, bottom: 10, right: 0))
-        let disclosure = AskPageDisclosure("Details", header: header, isOpen: expanded, gap: 4,
+        let disclosure = AskPageDisclosure(String(localized: .Elicitations.details), header: header, isOpen: expanded, gap: 4,
                                            updateHeader: { _, open in chevron.setOpen(open) },
                                            makeBody: { open in open ? details(card) : nil }, didToggle: didToggle,
                                            relayout: { _ in relayout() })
@@ -274,37 +302,38 @@ import UIKit
     private func detailFacts(_ permission: SignedPermission) -> [UIView] {
         let says = permission.says
         var metadata = [
-            literalField("Permission issuer", [says.issuer]),
+            literalField(String(localized: .Elicitations.detailPermissionIssuer), [says.issuer]),
             // SignedKit takes only a record with the same issuer as its permission.
-            literalField("Record issuer", [says.issuer]),
+            literalField(String(localized: .Elicitations.detailRecordIssuer), [says.issuer]),
         ]
         if !says.replaces.isEmpty {
-            metadata.append(literalField("Replaced grants", says.replaces))
+            metadata.append(literalField(String(localized: .Elicitations.detailReplacedGrants), says.replaces))
         }
         let expertRows = says.rows.map { row in
             var facts: [UIView] = [text(row.resource?.label ?? row.subject.shownName, weight: .semibold), literal(row.key)]
             // The payload is ordered by identifier. The visible list above
             // shows groups before actions, each in Read, Change, Send order.
-            for (kind, permissions) in [("Group", row.sets), ("Action", row.actions)] {
+            for (isGroup, permissions) in [(true, row.sets), (false, row.actions)] {
                 for effect in effects {
                     for entry in permissions where entry.effect == effect {
-                        facts.append(ApprovalUI.column([text("\(kind) · \(entry.label)", weight: .semibold),
+                        let kind: LocalizedStringResource = isGroup ? .Elicitations.detailGroup(name: entry.label) : .Elicitations.detailAction(name: entry.label)
+                        facts.append(ApprovalUI.column([text(String(localized: kind), weight: .semibold),
                                                         literal(entry.id), literal(entry.digest)], gap: 4))
                     }
                 }
             }
             // A row key encodes separator characters. Retain the component IDs
             // as recorded as well, so they can be selected without that encoding.
-            facts.append(literalField("Holder ID", [row.holder.id]))
-            facts.append(literalField("Subject ID", [row.subject.name.id]))
-            if let resource = row.resource { facts.append(literalField("Resource key", [resource.key])) }
+            facts.append(literalField(String(localized: .Elicitations.detailHolderId), [row.holder.id]))
+            facts.append(literalField(String(localized: .Elicitations.detailSubjectId), [row.subject.name.id]))
+            if let resource = row.resource { facts.append(literalField(String(localized: .Elicitations.detailResourceKey), [resource.key])) }
             return ApprovalUI.column(facts, gap: 8)
         }
         let record = ApprovalUI.column([
-            literalField("Grant ID", [permission.record.grantID]),
-            literalField("Fleet ID", [permission.record.fleet]),
-            literalField("Payload digest", [permission.served.payloadDigest]),
-            literalField("Computer IDs", says.computers.map(\.machineID)),
+            literalField(String(localized: .Elicitations.detailGrantId), [permission.record.grantID]),
+            literalField(String(localized: .Elicitations.detailFleetId), [permission.record.fleet]),
+            literalField(String(localized: .Elicitations.detailPayloadDigest), [permission.served.payloadDigest]),
+            literalField(String(localized: .Elicitations.detailComputerIds), says.computers.map(\.machineID)),
         ], gap: 8)
         return [ApprovalUI.column(metadata, gap: 8)] + expertRows + [record]
     }

@@ -30,13 +30,15 @@ struct ElicitationLocalSecretServedRenderTests {
                 let window = UIWindow(windowScene: scene)
                 window.frame = CGRect(x: 0, y: 0, width: 390, height: 1_900)
                 window.overrideUserInterfaceStyle = style
-                let host = ElicitationScreen(elicitationID: record.id, store: store, factsExpanded: true)
+                let host = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"], factsExpanded: true)
                 window.rootViewController = host
                 window.makeKeyAndVisible()
                 defer { window.isHidden = true }
                 try await Task.sleep(for: .milliseconds(400))
                 window.layoutIfNeeded()
                 if let input = record.sealedTextInput {
+                    let hasField = await WatchTestSupport.eventually { secureField(in: window) != nil }
+                    try #require(hasField, "\(UIKitComparison.visibleTexts(in: window))")
                     let field = try #require(secureField(in: window))
                     #expect(field.isSecureTextEntry)
                     #expect(field.accessibilityLabel == input.label)
@@ -76,7 +78,8 @@ struct ElicitationLocalSecretServedRenderTests {
         let window = UIWindow(windowScene: scene)
         window.frame = CGRect(x: 0, y: 0, width: 390, height: 1_300)
         window.overrideUserInterfaceStyle = style
-        let host = ApprovalCardTestHost(ElicitationCardView(store: store, record: record))
+        let phone = try ApprovalPageTests.Phone(record)
+        let host = ApprovalCardTestHost(phone.view)
         window.rootViewController = host
         window.makeKeyAndVisible()
         defer { window.isHidden = true }

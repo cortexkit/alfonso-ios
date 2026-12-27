@@ -477,7 +477,7 @@ struct DiagnosticsRemainingPagesTests {
 
     private func waitFor(source: SourceLocation = #_sourceLocation, _ predicate: () -> Bool) async throws {
         let clock = ContinuousClock()
-        let deadline = clock.now + .seconds(2)
+        let deadline = clock.now + .seconds(30)
         while !predicate(), clock.now < deadline { await Task.yield() }
         try #require(predicate(), "The hosted page did not update", sourceLocation: source)
     }

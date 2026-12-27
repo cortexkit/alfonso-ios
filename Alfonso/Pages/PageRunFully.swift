@@ -62,8 +62,8 @@ enum PageLockdown {
 
         var text: String {
             switch self {
-            case .offer: "Lockdown Mode · 3D and WebAssembly off"
-            case .phoneLockedDown: "Your phone is in Lockdown Mode, so 3D graphics and WebAssembly are off."
+            case .offer: String(localized: .Pages.pageLockdownOffer)
+            case .phoneLockedDown: String(localized: .Pages.pageLockdownPhone)
             }
         }
     }

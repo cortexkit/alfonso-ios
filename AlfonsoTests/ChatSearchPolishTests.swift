@@ -95,7 +95,7 @@ struct ChatSearchPolishTests {
         #expect(source.contains("body.render(text: message.text)"))
         #expect(source.contains("fill: message.isFromUser ? PaperPalette.bubble : PaperPalette.card"))
         #expect(source.contains("selected ? .init(width: 2, color: AgentPagePalette.UIColors.ink.withAlphaComponent(0.5)) : .hairline"))
-        let details = try String(contentsOf: root.appendingPathComponent("Alfonso/SessionDiagnostics/DetailsScreen.swift"), encoding: .utf8)
+        let details = try UserFacingCopyTests.sourceWithCatalogCopy(at: root.appendingPathComponent("Alfonso/SessionDiagnostics/DetailsScreen.swift"))
         #expect(details.contains("if !content.steps.isEmpty {\n                gap(22)\n                section(\"Steps\")"))
     }
 

@@ -30,7 +30,7 @@ final class StoragePage: MenuScrollPage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setBar("Storage")
+        setBar(String(localized: .Storage.setStorage))
         scroll.rowGap = 16
         countMissingRows()
     }
@@ -75,9 +75,9 @@ final class StoragePage: MenuScrollPage {
     private func confirmClearAll() {
         guard presentedViewController == nil, !sizes.isClearing else { return }
         let prompt = PaperConfirmationContent.Prompt(
-            title: "Clear all saved data?",
-            message: "Everything here except Waiting to send is removed from this phone. Chats, rooms and pictures load again from paired computers.",
-            confirmTitle: "Clear all")
+            title: String(localized: .Storage.storeAskAll),
+            message: String(localized: .Storage.storeAskAllText),
+            confirmTitle: String(localized: .Storage.storeClearAll))
         PaperConfirmationController(prompt, regularForm: Self.confirmationForm) { [weak self] in
             self?.clear(StorageRow.allCases)
         }.present(from: self)
@@ -93,14 +93,14 @@ final class StoragePage: MenuScrollPage {
         let button = PaperText.font(.footnote, category: category, weight: .semibold, design: .rounded)
         let total = MenuBox.column([
             .text(sizeText(sizes.total), totalFont, PaperPalette.ink, width: inner),
-            .text("Kept on this phone", body, PaperPalette.inkSoft, width: inner, bodyLeading: true),
+            .text(String(localized: .Storage.storeKept), body, PaperPalette.inkSoft, width: inner, bodyLeading: true),
         ], gap: 4).inset(x: inset, top: 16, bottom: 15, width: width).card(.warm(radius: 18))
 
         let rows = StorageRow.allCases.enumerated().map { index, row in
             storageRow(row, width: inner, category: category, separated: index > 0)
                 .inset(x: inset, width: width)
         }
-        let clearAll = MenuBox.capsule("Clear all", font: button, width: width, destructive: true,
+        let clearAll = MenuBox.capsule(String(localized: .Storage.storeClearAll), font: button, width: width, destructive: true,
                                        fullWidth: true, enabled: !sizes.isClearing) { [weak self] in
             self?.confirmClearAll()
         }
@@ -126,13 +126,13 @@ final class StoragePage: MenuScrollPage {
             content.append(.text(aftermath, detail, PaperPalette.inkSoft, width: width, bodyLeading: true))
         }
         if row.canClear {
-            let clear = MenuBox.capsule("Clear", font: button, width: width, compact: true,
+            let clear = MenuBox.capsule(String(localized: .Storage.storeClear), font: button, width: width, compact: true,
                                          destructive: true, enabled: !sizes.isClearing) { [weak self] in
                 self?.clear([row])
             }
             content.append(MenuBox(size: clear.size) {
                 let view = clear.make()
-                view.accessibilityLabel = "Clear \(row.title)"
+                view.accessibilityLabel = row.clearLabel
                 return view
             })
         }
@@ -147,43 +147,56 @@ final class StoragePage: MenuScrollPage {
     }
 
     private func sizeText(_ bytes: Int64?) -> String {
-        bytes.map(StorageUsage.format) ?? "Counting…"
+        bytes.map(StorageUsage.format) ?? String(localized: .Storage.storeCounting)
     }
 }
 
 private extension StorageRow {
     var title: String {
         switch self {
-        case .chats: "Saved chats"
-        case .sentPhotos: "Photos you sent"
-        case .previews: "Picture previews"
-        case .roomsAndBoards: "Rooms and boards"
-        case .creatures: "Creatures"
-        case .waiting: "Waiting to send"
-        case .logs: "Logs"
+        case .chats: String(localized: .Storage.storeChats)
+        case .sentPhotos: String(localized: .Storage.storeSentPhotos)
+        case .previews: String(localized: .Storage.storePreviews)
+        case .roomsAndBoards: String(localized: .Storage.storeRooms)
+        case .creatures: String(localized: .Storage.storeCreatures)
+        case .waiting: String(localized: .Storage.storeWaiting)
+        case .logs: String(localized: .Storage.storeLogs)
+        }
+    }
+
+    /// What VoiceOver calls the row's button. Waiting to send has none.
+    var clearLabel: String? {
+        switch self {
+        case .chats: String(localized: .Storage.storeChatsClear)
+        case .sentPhotos: String(localized: .Storage.storeSentPhotosClear)
+        case .previews: String(localized: .Storage.storePreviewsClear)
+        case .roomsAndBoards: String(localized: .Storage.storeRoomsClear)
+        case .creatures: String(localized: .Storage.storeCreaturesClear)
+        case .waiting: nil
+        case .logs: String(localized: .Storage.storeLogsClear)
         }
     }
 
     var detail: String {
         switch self {
-        case .chats: "Copies of your chats, so they open instantly"
-        case .sentPhotos: "Full-size copies of photos you sent (up to 300 MB)"
-        case .previews: "Small previews of pictures in chats (up to 64 MB)"
-        case .roomsAndBoards: "The last copy of each room and board"
-        case .creatures: "What draws each Fonso's creature"
-        case .waiting: "Messages, photos, files, voice messages and shares not yet sent"
-        case .logs: "The connection log and similar records"
+        case .chats: String(localized: .Storage.storeChatsDetail)
+        case .sentPhotos: String(localized: .Storage.storeSentPhotosDetail)
+        case .previews: String(localized: .Storage.storePreviewsDetail)
+        case .roomsAndBoards: String(localized: .Storage.storeRoomsDetail)
+        case .creatures: String(localized: .Storage.storeCreaturesDetail)
+        case .waiting: String(localized: .Storage.storeWaitingDetail)
+        case .logs: String(localized: .Storage.storeLogsText)
         }
     }
 
     var aftermath: String? {
         switch self {
-        case .chats: "Chats load again from paired computers when opened"
-        case .sentPhotos: "The chat shows the computer's copy instead"
-        case .previews: "They load again when shown"
-        case .roomsAndBoards: "They load again when opened"
-        case .creatures: "Loaded again from paired computers"
-        case .waiting: "Never cleared here: they stay until they are sent or you delete them in their chat"
+        case .chats: String(localized: .Storage.storeChatsAfter)
+        case .sentPhotos: String(localized: .Storage.storeSentPhotosAfter)
+        case .previews: String(localized: .Storage.storePreviewsAfter)
+        case .roomsAndBoards: String(localized: .Storage.storeRoomsAfter)
+        case .creatures: String(localized: .Storage.storeCreaturesAfter)
+        case .waiting: String(localized: .Storage.storeWaitingAfter)
         case .logs: nil
         }
     }

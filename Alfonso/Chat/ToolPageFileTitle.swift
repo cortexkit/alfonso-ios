@@ -42,7 +42,7 @@ struct ToolPageFileTitle: Equatable, Sendable {
         }
         guard let first = paths.first else { return nil }
         if paths.count == 1 { return fileTitle(first) }
-        return Self(name: "\(paths.count) files", folder: sharedFolder(paths))
+        return Self(name: String(localized: .Chat.stepFiles(count: paths.count)), folder: sharedFolder(paths))
     }
 
     private static func sharedFolder(_ paths: [String]) -> String? {

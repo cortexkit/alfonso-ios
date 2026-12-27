@@ -51,11 +51,11 @@ struct SheetRestyleTests {
         }
         let bar = try read(toolBar)
         #expect(bar.contains("done.addTarget(self, action: #selector(doneTapped), for: .touchUpInside)"))
-        let tool = try read(callPage)
+        let tool = try UserFacingCopyTests.sourceWithCatalogCopy(at: root.appendingPathComponent(callPage))
         #expect(tool.contains("isSelectable = true"))
         #expect(tool.contains("pageButton(symbol: \"xmark\", name: \"Close\", action: #selector(closePage))"),
                 "The call page closes from its own header")
-        let choices = try read(choicesPath)
+        let choices = try UserFacingCopyTests.sourceWithCatalogCopy(at: root.appendingPathComponent(choicesPath))
         #expect(choices.contains("view.accessibilityLabel = \"Show\""))
         #expect(choices.contains("config.cornerStyle = .capsule"))
         #expect(choices.contains("[.button, .selected]"))

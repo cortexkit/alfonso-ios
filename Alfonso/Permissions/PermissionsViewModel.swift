@@ -36,7 +36,8 @@ struct PermissionSection: Equatable, Identifiable {
 /// A module whose grants could not be shown, as one line at the end of the page.
 struct UnreadablePermissionModule: Equatable, Identifiable {
     let module: String
-    let text: String
+    let note: TroubleNote
+    var text: String { note.text }
     var id: String { module }
 }
 
@@ -77,12 +78,14 @@ final class PermissionsViewModel {
     private(set) var isShowingStaleList = false
     /// Why the first read failed, when no list has ever loaded.
     private(set) var loadFailure: String?
+    /// The computer's own reasons for ``loadFailure``.
+    private(set) var loadCauses: Trouble.Causes?
     private(set) var isLoading = false
     /// Grants whose revoke has been sent and whose follow-up reload has not
     /// finished yet.
     private(set) var revoking: Set<PermissionGrantKey> = []
     private struct RevokeNotice {
-        let text: String
+        let note: TroubleNote
         let isRule: Bool
         let pending: PermissionGrantKey?
         var sawPendingRow = false
@@ -142,12 +145,12 @@ final class PermissionsViewModel {
 
     var canRevoke: Bool { !ruleRemoval.isRetired && availability == .available(canRevoke: true) && checkedAt != nil && !isShowingStaleList }
 
-    var revokeNotice: String? { revokeNotices.first }
+    var revokeNotice: TroubleNote? { revokeNotices.first }
 
-    var revokeNotices: [String] {
-        var notices: [String] = []
+    var revokeNotices: [TroubleNote] {
+        var notices: [TroubleNote] = []
         if let latestRevokeNotice, !latestRevokeNotice.isRule || !ruleRemoval.isRetired {
-            notices.append(latestRevokeNotice.text)
+            notices.append(latestRevokeNotice.note)
         }
         if let ruleSource {
             let visibleRuleIDs = Set((modules ?? []).flatMap(\.grants).filter(\.isRecognizedPlexusRule).map(\.id))
@@ -273,12 +276,14 @@ final class PermissionsViewModel {
             finishedReads += 1
             if !hasRead { hasRead = true }
             loadFailure = nil
+            loadCauses = nil
         } catch {
             guard !ruleRemoval.isRetired else { return }
             if modules != nil {
                 isShowingStaleList = true
             } else {
                 loadFailure = Self.loadFailureText(for: error)
+                loadCauses = Trouble.Causes(refusal: error)
             }
             return
         }
@@ -347,16 +352,17 @@ final class PermissionsViewModel {
         latestRevokeNotice = nil
         defer { revoking.remove(grant.key) }
 
+        var causes: Trouble.Causes?
         do {
             let attempt = await client.sendPermissionRevoke(module: grant.module, id: grant.id, scope: scope,
                 dispatchAllowed: { fence.withLock { $0 } })
+            causes = attempt.causes
             let outcome = try attempt.result.get()
-            setRevokeNotice(notice(for: outcome, module: grant.module), pending: outcome.isPending ? grant.key : nil)
+            setRevokeNotice(note(for: outcome, attempt.causes, module: grant.module), pending: outcome.isPending ? grant.key : nil)
         } catch where scope != nil && error.unwrappingUndispatched is ManagementDispatchVeto {
             setRevokeNotice(PermissionRevokeWords.changed)
         } catch {
-            setRevokeNotice(Self.notice(forRevokeError: error, computerName: computerName,
-                                        includeComputerName: includeComputerName))
+            setRevokeNotice(note(failed: error, causes))
         }
         removalReviews.removeValue(forKey: grant.key)
         // After a revoke, reload once whatever the outcome, and never send the
@@ -375,7 +381,7 @@ final class PermissionsViewModel {
         return ruleRemoval.isPending(computerID: ruleSource.id, module: grant.module, ruleID: grant.id)
     }
 
-    func ruleRemovalStatusLine(for grant: PermissionGrant) -> String? {
+    func ruleRemovalStatusLine(for grant: PermissionGrant) -> TroubleNote? {
         guard let ruleSource else { return nil }
         return ruleRemoval.statusLine(for: grant, computerID: ruleSource.id)
     }
@@ -452,10 +458,9 @@ final class PermissionsViewModel {
         case let .attempt(attempt, receipt):
             switch attempt.result {
             case .success(.refused(let code)):
-                setRevokeNotice(notice(for: .refused(code: code)), isRule: true)
+                setRevokeNotice(note(for: .refused(code: code), attempt.causes), isRule: true)
             case let .failure(error) where SendFailureDisposition(error) == .notEnqueued:
-                setRevokeNotice(Self.notice(forRevokeError: error, computerName: computerName,
-                                            includeComputerName: includeComputerName), isRule: true)
+                setRevokeNotice(note(failed: error, attempt.causes), isRule: true)
             default: break
             }
             await ruleRemoval.reconcileStandaloneRemoval(receipt, on: ruleSource)
@@ -496,28 +501,32 @@ final class PermissionsViewModel {
         case let .attempt(attempt, receipt):
             switch attempt.result {
             case let .success(outcome):
-                setRevokeNotice(notice(for: outcome, module: grant.module),
+                setRevokeNotice(note(for: outcome, attempt.causes, module: grant.module),
                                 pending: outcome.isPending ? grant.key : nil)
             case let .failure(error):
-                setRevokeNotice(Self.notice(forRevokeError: error, computerName: computerName,
-                                            includeComputerName: includeComputerName))
+                setRevokeNotice(note(failed: error, attempt.causes))
             }
             await ruleRemoval.reconcileStandaloneRemoval(receipt, on: ruleSource)
-            if case .failure = attempt.result, let message = ruleRemoval.pendingMessage(for: grant, computerID: ruleSource.id) {
-                setRevokeNotice(message, pending: grant.key)
+            if case .failure = attempt.result, let note = ruleRemoval.pendingNote(for: grant, computerID: ruleSource.id) {
+                setRevokeNotice(note, pending: grant.key)
             }
             await reload(recheckRuleEffects: false)
         }
     }
 
-    private func notice(for outcome: PermissionRevokeOutcome, module: String? = nil) -> String? {
-        if case let .refused(code) = outcome, let line = PermissionRevokeWords.refusal(code, on: computerName) { return line }
-        return Self.notice(for: outcome, module: module, computerName: presentedComputerName)
+    private func note(for outcome: PermissionRevokeOutcome, _ causes: Trouble.Causes?, module: String? = nil) -> TroubleNote? {
+        PermissionNotes.removal(outcome, causes, module: module, named: presentedComputerName, on: computerName)
     }
 
-    private func setRevokeNotice(_ text: String?, isRule: Bool = false, pending: PermissionGrantKey? = nil) {
-        latestRevokeNotice = text.map { RevokeNotice(text: $0, isRule: isRule, pending: pending) }
+    private func note(failed error: any Error, _ causes: Trouble.Causes?) -> TroubleNote {
+        PermissionNotes.removal(failed: error, causes, named: presentedComputerName, on: computerName)
     }
+
+    private func setRevokeNotice(_ note: TroubleNote?, isRule: Bool = false, pending: PermissionGrantKey? = nil) {
+        latestRevokeNotice = note.map { RevokeNotice(note: $0, isRule: isRule, pending: pending) }
+    }
+
+    private func setRevokeNotice(_ text: String, isRule: Bool = false) { setRevokeNotice(TroubleNote(text), isRule: isRule) }
 
     private func reconcilePendingNotice(_ key: PermissionGrantKey, in modules: [PermissionModuleReading]) {
         let provider = modules.filter { $0.module == key.module }
@@ -556,24 +565,27 @@ final class PermissionsViewModel {
         (modules ?? []).compactMap { reading in
             switch reading.state {
             case let .unreadable(reason):
-                return UnreadablePermissionModule(
-                    module: reading.module, text: Self.text(for: reason, module: reading.module,
-                                                          computerName: presentedComputerName))
+                let text = Self.text(for: reason, module: reading.module, computerName: presentedComputerName)
+                return UnreadablePermissionModule(module: reading.module, note: PermissionNotes.note(
+                    text, reading.causes, after: PermissionNotes.lead(presentedComputerName), on: computerName))
             case .listed where !reading.isComplete, .lastRead where !reading.isComplete:
                 let name = ModuleNames.name(for: reading.module)
                 // A saved list with no usable version omits sensitive rows by
                 // design. Only a fresh read can tell us what failed to decode.
                 if version == nil {
                     return UnreadablePermissionModule(module: reading.module,
-                        text: String(localized: .Permissions.permSavedIncomplete(module: name, computer: presentedComputerName)))
+                        note: TroubleNote(String(localized: .Permissions.permSavedIncomplete(module: name, computer: presentedComputerName))))
                 }
                 return UnreadablePermissionModule(
                     module: reading.module,
-                    text: String(localized: .Permissions.permRowsUnread(module: name, computer: presentedComputerName)))
+                    note: TroubleNote(String(localized: .Permissions.permRowsUnread(module: name, computer: presentedComputerName))))
             case .listed, .lastRead:
                 guard reading.mayMissRows else { return nil }
-                return UnreadablePermissionModule(module: reading.module,
-                    text: String(localized: .Permissions.permModuleIncomplete(module: ModuleNames.name(for: reading.module), computer: presentedComputerName)))
+                let text = String(localized: .Permissions.permModuleIncomplete(module: ModuleNames.name(for: reading.module), computer: presentedComputerName))
+                // The reason of a module that is off stands beside its last read rows.
+                let causes = reading.lastReadAt == nil ? reading.causes : nil
+                return UnreadablePermissionModule(module: reading.module, note: PermissionNotes.note(
+                    text, causes, after: text + " ", on: computerName))
             }
         }
     }
@@ -585,13 +597,15 @@ final class PermissionsViewModel {
 
     /// One note per module that is off and whose last read rows are shown,
     /// for all of them or for those in `shown`.
-    func lastReadNotes(for shown: Set<String>? = nil) -> [String] {
+    func lastReadNotes(for shown: Set<String>? = nil) -> [TroubleNote] {
         (modules ?? []).compactMap { reading in
             guard let date = reading.lastReadAt, shown?.contains(reading.module) ?? true else { return nil }
             let hadNone = reading.grants.isEmpty && reading.isComplete
             let off = String(localized: .Permissions.permModuleOff(module: ModuleNames.name(for: reading.module), computer: presentedComputerName))
-            return [off, PermissionsPresentation.lastRead(date, hadNone: hadNone, now: currentDate()),
-                    canRevoke && !hadNone ? String(localized: .Permissions.permOffRevoke) : nil].compactMap(\.self).joined(separator: " ")
+            let text = [off, PermissionsPresentation.lastRead(date, hadNone: hadNone, now: currentDate()),
+                        canRevoke && !hadNone ? String(localized: .Permissions.permOffRevoke) : nil].compactMap(\.self).joined(separator: " ")
+            // What the rows are and what a removal does now stays true beside any reason.
+            return PermissionNotes.note(text, reading.causes, after: text + " ", on: computerName)
         }
     }
 

@@ -3,8 +3,9 @@ import Foundation
 enum ConnectionMutationFeedback: Equatable {
     case saving, checking, unconfirmed
     case saved, savedRefreshUnavailable, unchanged
-    case declined, checkUnavailable, failed(code: String?, field: ConnectionWire.Refusal.Field?)
-    case removalUnverifiable, removalChanged, removalPending(PermissionGrant, message: String? = nil)
+    /// The causes only say why. What the app does goes by the code and the field.
+    case declined, checkUnavailable, failed(code: String?, field: ConnectionWire.Refusal.Field?, causes: Trouble.Causes? = nil)
+    case removalUnverifiable, removalChanged, removalPending(PermissionGrant, PermissionPendingAnswer = .init())
     /// The tools on the screen are no longer the ones that wait, so none was approved.
     case toolsChanged
     /// The answer to an approval was lost, and the list still has its tools.
@@ -297,7 +298,7 @@ extension ConnectionsModel {
                 return
             }
             let resolution: ConnectionMutationFeedback = refusal?.code == "operator_confirmation_unavailable" ? .checkUnavailable
-                : .failed(code: refusal?.code, field: refusal?.field)
+                : .failed(code: refusal?.code, field: refusal?.field, causes: Trouble.Causes(refusal: error))
             if case .approve = mutation.edit {
                 approvalWasRefused(resolution, key: key, id: id)
                 return
@@ -320,7 +321,8 @@ extension ConnectionsModel {
                 default: startReadback(.uncertain, key: key)
                 }
             case .remove(let review):
-                concludeRemoval(try? PermissionsReplyParser.revokeOutcome(from: body), review: review, id: id)
+                concludeRemoval(try? PermissionsReplyParser.revokeOutcome(from: body), PermissionsReplyParser.revokeCauses(from: body),
+                                review: review, id: id)
             case .approve(let tools):
                 switch try? JSONDecoder().decode(ConnectionWire.ToolApprovalOutcome.self, from: body) {
                 case .approved(let names) where names == Set(tools.map { Data($0.name.utf8) }):

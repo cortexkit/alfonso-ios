@@ -88,12 +88,12 @@ final class VoiceCallCard: UIControl {
         icon.setContentCompressionResistancePriority(.required, for: .horizontal)
 
         let title = UILabel()
-        title.text = "Call \u{b7} \(call.length)"
+        title.text = "\(String(localized: .Chat.callTitle)) \u{b7} \(call.length)"
         title.font = .systemFont(ofSize: 15, weight: .semibold)
         title.textColor = AgentPagePalette.UIColors.ink
 
-        let time = call.startedAt.formatted(date: .omitted, time: .shortened)
-        let offer = call.wasKept ? "Read the whole conversation" : "What was said on this call wasn\u{2019}t kept."
+        let time = SentenceValues().time(call.startedAt)
+        let offer = call.wasKept ? String(localized: .Chat.callRead) : String(localized: .Chat.callNotKept)
         let detail = UILabel()
         detail.text = "\(time) \u{b7} \(offer)"
         detail.font = .systemFont(ofSize: 12)
@@ -124,7 +124,7 @@ final class VoiceCallCard: UIControl {
 
         isAccessibilityElement = true
         accessibilityIdentifier = Self.accessibilityID
-        accessibilityLabel = "Call, \(call.length), \(time). \(offer)"
+        accessibilityLabel = "\(String(localized: .Chat.callTitle)), \(call.length), \(time). \(offer)"
         accessibilityTraits = call.wasKept ? .button : .staticText
         addTarget(self, action: #selector(open), for: .touchUpInside)
     }

@@ -4,7 +4,7 @@ import UIKit
 /// what became of it.
 final class DeleteHistorySheet: MenuScrollPage {
     private enum Stage: Equatable {
-        case asking(notice: String?)
+        case asking(notice: TroubleNote?)
         case verifying, deleting
     }
 
@@ -66,7 +66,9 @@ final class DeleteHistorySheet: MenuScrollPage {
                 .inset(top: 12),
         ]
         if case let .asking(notice?) = stage {
-            result.append(MenuBox.text(notice, strong, PaperPalette.brick, width: width).inset(top: 12))
+            result.append(notice.box(.subheadline, PaperPalette.brick, weight: .semibold, width: width, category: category) {
+                .text($0, strong, PaperPalette.brick, width: width)
+            }.inset(top: 12))
         }
         let waits: Bool = if case .asking = stage { false } else { true }
         isModalInPresentation = waits
@@ -106,7 +108,7 @@ final class DeleteHistorySheet: MenuScrollPage {
         guard case .asking = stage else { return }
         show(.verifying)
         guard await confirmOwner(String(localized: .Permissions.answersDeleteReason(computer: name))) else {
-            show(.asking(notice: String(localized: .Permissions.answersNotDeleted(why: VerificationWords.incomplete))))
+            show(.asking(notice: TroubleNote(String(localized: .Permissions.answersNotDeleted(why: VerificationWords.incomplete)))))
             return
         }
         show(.deleting)
@@ -114,11 +116,13 @@ final class DeleteHistorySheet: MenuScrollPage {
         case .deleted:
             dismiss(animated: true)
         case .refused:
-            show(.asking(notice: String(localized: .Permissions.answersDeleteRefused(computer: name))))
+            show(.asking(notice: PermissionNotes.note(
+                String(localized: .Permissions.answersDeleteRefused(computer: name)), history.deletionCauses,
+                after: String(localized: .Permissions.answersDeletionRefused) + " ", changes: true, on: name)))
         case .notSent:
-            show(.asking(notice: String(localized: .Permissions.answersDeleteNotSent(computer: name))))
+            show(.asking(notice: TroubleNote(String(localized: .Permissions.answersDeleteNotSent(computer: name)))))
         case .unconfirmed:
-            show(.asking(notice: String(localized: .Permissions.answersDeleteUnsure(computer: name))))
+            show(.asking(notice: TroubleNote(String(localized: .Permissions.answersDeleteUnsure(computer: name)))))
         }
     }
 }

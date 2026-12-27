@@ -171,9 +171,9 @@ final class SecretEntryScreen: UIViewController, UIAdaptivePresentationControlle
     private func mountBar(width: CGFloat, category: UIContentSizeCategory) -> CGFloat {
         bar.subviews.forEach { $0.removeFromSuperview() }
         let style = SecretLayout(category: category)
-        let cancel = style.text("Cancel", .action, Palette.inkSoft, width: width / 2)
-            .inset(top: 8, bottom: 8).secretAction("Cancel", enabled: !model.isBusy) { [weak self] in self?.cancel() }
-        let commit = style.button(model.pending != nil ? "Try again" : "Store", .primary,
+        let cancel = style.text(String(localized: .Secrets.cancel), .action, Palette.inkSoft, width: width / 2)
+            .inset(top: 8, bottom: 8).secretAction(String(localized: .Secrets.cancel), enabled: !model.isBusy) { [weak self] in self?.cancel() }
+        let commit = style.button(model.pending != nil ? String(localized: .Secrets.tryAgain) : String(localized: .Secrets.secretStore), .primary,
                                   width: width / 2, compact: true,
                                   enabled: !model.isBusy && (model.pending != nil || model.unsupportedAddress == nil)) { [weak self] in self?.store() }
         let height = max(cancel.size.height, commit.size.height)

@@ -78,13 +78,18 @@ enum QuotasPresentation {
     }
 
     /// "claude-console" reads "Claude Console", "kimi-for-coding" reads
-    /// "Kimi For Coding", as `ck quota` names them. Where the maker writes the same letters in its own way, as in
-    /// "DeepSeek", that counts.
+    /// "Kimi For Coding", as `ck quota` names them. Where the maker writes the same letters in its own way, that counts, for the whole name
+    /// as in "OpenCode Go" (`opencodego`) and for a word of it as in "OpenAI Platform".
     static func providerName(_ provider: String) -> String {
-        func letters(_ name: String) -> String { name.lowercased().filter { $0.isLetter || $0.isNumber } }
-        if let own = ProviderNames.byID[provider], letters(own) == letters(provider) { return own }
-        return provider.split(separator: "-").map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
+        makersSpelling[letters(provider)] ?? provider.split(separator: "-")
+            .map { makersSpelling[letters(String($0))] ?? $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
     }
+
+    private static func letters(_ name: String) -> String { name.lowercased().filter { $0.isLetter || $0.isNumber } }
+
+    /// The makers' names by their letters alone. Of several with the same letters, the one with the shortest id counts.
+    private static let makersSpelling = Dictionary(
+        ProviderNames.byID.sorted { ($0.key.count, $0.key) < ($1.key.count, $1.key) }.map { (letters($0.value), $0.value) }, uniquingKeysWith: { first, _ in first })
 
     /// The name on an entry's row: its account's, or for a stored key the provider's with the person's own word for the key.
     static func rowName(_ entry: QuotaEntry) -> String {
@@ -308,15 +313,16 @@ enum QuotasPresentation {
         return String(localized: .Quotas.ageDAgo(days: hours / 24))
     }
 
-    /// "$192.19", "55,598.24 credits", "1,200 tokens": two decimals at most,
-    /// grouped, in the reader's locale.
+    /// "$192.19", "55,598.24 credits", "1,200 tokens": two decimals at most, grouped.
     static func amount(_ amount: QuotaAmount, locale: Locale = .current) -> String {
         let value = amount.value
         switch amount.unit.uppercased() {
-        case "USD", "EUR", "GBP", "JPY", "CNY", "CHF", "CAD", "AUD":
-            return value.formatted(.currency(code: amount.unit.uppercased()).locale(locale))
+        case "USD":
+            return SentenceValues(locale: locale).dollars(value)
+        case "EUR", "GBP", "JPY", "CNY", "CHF", "CAD", "AUD":
+            return value.formatted(.currency(code: amount.unit.uppercased()).locale(SentenceValues(locale: locale).numbers))
         default:
-            let number = value.formatted(.number.precision(.fractionLength(0...2)).locale(locale))
+            let number = SentenceValues(locale: locale).number(NSDecimalNumber(decimal: value).doubleValue, decimals: 0...2)
             let unit = amount.unit.lowercased()
             return value == 1 ? "\(number) \(unit)" : "\(number) \(unit.hasSuffix("s") ? unit : unit + "s")"
         }

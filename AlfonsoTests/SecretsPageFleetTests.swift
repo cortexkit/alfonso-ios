@@ -263,8 +263,8 @@ struct SecretsPageFleetTests {
         await model.reload()
         #expect(model.entries.isEmpty)
         #expect(model.fleetPage == nil)
-        #expect(model.phase == .failed(SecretsViewModel.readFailureLine(
-            .transport(SecretReplyFault.malformed("mode").sentence), computer: "Studio")))
+        #expect(model.phase == .failed(TroubleNote(SecretsViewModel.readFailureLine(
+            .transport(SecretReplyFault.malformed("mode").sentence), computer: "Studio"))))
     }
 
     @Test func anUnknownStateDrawsWithoutAStateLine() throws {

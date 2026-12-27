@@ -356,7 +356,7 @@ final class SignInPage: SignInSourcePage {
                     link = (SignInsWords.chooseVersion, { [weak self] in self?.withCurrent(row) { $0.presentChooser() } })
                 }
             }
-            return SignInsLayout.note(note.line, width: width, category: category, link: link).inset(top: 10)
+            return SignInsLayout.note(note.words, width: width, category: category, link: link).inset(top: 10)
         }
     }
 
@@ -475,7 +475,7 @@ final class SignInAccessPage: SignInSourcePage {
     required init?(coder: NSCoder) { nil }
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let feedback = notes(at: .access(grantID)).map {
-            SignInsLayout.note($0.line, width: width, category: category).inset(top: 10)
+            SignInsLayout.note($0.words, width: width, category: category).inset(top: 10)
         }
         let access = model.row(rowID).flatMap { row -> (SignInRow, String)? in
             let matches = row.permissions.filter { $0.id.utf8.elementsEqual(grantID.utf8) }

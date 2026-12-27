@@ -329,7 +329,7 @@ pub(super) fn request(bytes: &[u8], ids: &Ids, page: Option<&Page>) -> Result<(N
 fn event_from(raw: &RawValue, ids: &Ids, page: Option<&Page>) -> Result<Event> {
     let (name, value) = Object::read(raw, "event")?.variant()?;
     let bad = Refusal::BadRequest;
-    // The last page owns the tap, choices, editor and row numbers until a changed page or a close replaces it.
+    // The last page owns the tap, editor and row numbers until a changed page or a close replaces it.
     let page_version = |number: u64| {
         page.map(|page| page.version)
             .filter(|version| version.0 == number)
@@ -348,15 +348,10 @@ fn event_from(raw: &RawValue, ids: &Ids, page: Option<&Page>) -> Result<Event> {
     };
     let tap = |part| {
         fields!(value, part; version, choices, option);
-        let choices: u64 = choices;
-        let version = page_version(version)?;
-        let choices = page
-            .map(|page| page.choices)
-            .filter(|id| id.0 == choices)
-            .ok_or(bad("choices"))?;
+        // A tick can change right before the tap. Which answers still count then is for the rules to say: a no may, a yes doesn't.
         Ok(Tap {
-            version,
-            choices,
+            version: page_version(version)?,
+            choices: ChoicesVersion(choices),
             option,
         })
     };
@@ -367,6 +362,10 @@ fn event_from(raw: &RawValue, ids: &Ids, page: Option<&Page>) -> Result<Event> {
             Event::Close
         }
         "tap" => Event::Tap(tap("tap")?),
+        "folded" => {
+            fields!(value, "folded";);
+            Event::Folded
+        }
         "field_changed" => {
             fields!(value, "field_changed"; version, bytes);
             Event::FieldChanged {
@@ -470,8 +469,8 @@ fn event_from(raw: &RawValue, ids: &Ids, page: Option<&Page>) -> Result<Event> {
         }
         "signing" => Event::Signing(Signing::read(value, "signing")?),
         "signed" => {
-            fields!(value, "signed"; id, end);
-            Event::Signed(ids.signed(id).ok_or(bad("id"))?, end)
+            fields!(value, "signed"; id, end, at);
+            Event::Signed(ids.signed(id).ok_or(bad("id"))?, end, at)
         }
         "introduced" => {
             fields!(value, "introduced"; id, end);

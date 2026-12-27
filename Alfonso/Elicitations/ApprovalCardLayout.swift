@@ -125,9 +125,23 @@ struct ApprovalQuestion: Equatable {
     init(_ record: ElicitationRecord) {
         prompt = record.prompt
         title = record.ownTitle
-        asksInTitle = title?.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("?") == true && !record.prompt.contains("?")
+        asksInTitle = Self.asksInTitle(prompt: prompt, title: title)
         structured = record.hasStructuredSections
         sealed = record.sealedTextInput != nil && !structured
+    }
+
+    /// For a request whose page the shared rules write.
+    init(prompt: String, title: String?, isStructured: Bool, isSealed: Bool) {
+        (self.prompt, self.title) = (prompt, title)
+        asksInTitle = Self.asksInTitle(prompt: prompt, title: title)
+        (structured, sealed) = (isStructured, isSealed && !isStructured)
+    }
+
+    /// The title is the headline however short the prompt is: above a field, it says what to type.
+    var alwaysShowsTitle: Bool { sealed || asksInTitle || prompt.contains(where: \.isNewline) }
+
+    private static func asksInTitle(prompt: String, title: String?) -> Bool {
+        title?.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("?") == true && !prompt.contains("?")
     }
 
     @MainActor static func font(_ traits: UITraitCollection) -> UIFont {
@@ -141,7 +155,7 @@ struct ApprovalQuestion: Equatable {
 
     @MainActor func headline(cardWidth: CGFloat, traits: UITraitCollection) -> String {
         guard let title else { return prompt }
-        guard !sealed, !asksInTitle, !prompt.contains(where: \.isNewline) else { return title }
+        guard !alwaysShowsTitle else { return title }
         let font = Self.font(traits)
         let headline = ApprovalUI.text(prompt, font)
         let limited = ApprovalUI.text(prompt, font)
@@ -159,19 +173,22 @@ final class ApprovalPrompt: UIView {
     private let titleThenPrompt: AskPageColumn?
     private var displayed: AskPageColumn?
 
-    init(_ record: ElicitationRecord, traits: UITraitCollection, showsTitleAsSection: Bool = false) {
-        let question = ApprovalQuestion(record)
+    convenience init(_ record: ElicitationRecord, traits: UITraitCollection, showsTitleAsSection: Bool = false) {
+        self.init(ApprovalQuestion(record), traits: traits, showsTitleAsSection: showsTitleAsSection)
+    }
+
+    init(_ question: ApprovalQuestion, traits: UITraitCollection, showsTitleAsSection: Bool = false) {
         let headlineFont = ApprovalQuestion.font(traits)
-        let headline = ApprovalUI.text(record.prompt, headlineFont)
+        let headline = ApprovalUI.text(question.prompt, headlineFont)
         self.headline = headline
         if let title = question.title {
             let bodyFont = UIFontMetrics(forTextStyle: .body).scaledFont(for: AskPageFonts.body, compatibleWith: traits)
-            titleThenPrompt = ApprovalUI.column([ApprovalUI.text(title, headlineFont), ApprovalUI.text(record.prompt, bodyFont)], gap: 12)
+            titleThenPrompt = ApprovalUI.column([ApprovalUI.text(title, headlineFont), ApprovalUI.text(question.prompt, bodyFont)], gap: 12)
             promptAsHeadline = ApprovalUI.column(showsTitleAsSection ? [AskPageUI.section(title), headline] : [headline], gap: 12)
-            if question.asksInTitle || record.prompt.contains(where: \.isNewline) {
+            if question.alwaysShowsTitle {
                 twoLineHeadline = nil
             } else {
-                let limited = ApprovalUI.text(record.prompt, headlineFont)
+                let limited = ApprovalUI.text(question.prompt, headlineFont)
                 limited.numberOfLines = 2
                 twoLineHeadline = limited
             }
@@ -232,9 +249,13 @@ final class ApprovalPrompt: UIView {
         AskPageUI.caption(text, symbol: "exclamationmark.triangle", font: AskPageFonts.body, color: Palette.brick)
     }
 
-    static func header(_ views: [UIView]) -> AskPageCard {
-        AskPageCard(column(views, gap: 12), radius: 22, fill: Palette.amberWash, stroke: Palette.amberLine, inset: headerInset)
+    static func header(_ views: [UIView]) -> AskPageCard { header(column(views, gap: headerGap)) }
+
+    static func header(_ column: AskPageColumn) -> AskPageCard {
+        AskPageCard(column, radius: 22, fill: Palette.amberWash, stroke: Palette.amberLine, inset: headerInset)
     }
+
+    static let headerGap: CGFloat = 12
 
     static let headerInset: CGFloat = 18
 
@@ -249,10 +270,12 @@ final class ApprovalPrompt: UIView {
         ApprovalOffsetRow(AskPageUI.caption(value, symbol: "clock", color: Palette.amber), top: 0.44, spokenClock: value)
     }
 
-    static func target(_ target: ElicitationRecord.Target) -> UIView {
-        let icon = ElicitationCardPresentation.targetIcon(kind: target.kind)
-        let caption = AskPageUI.caption(target.label, symbol: icon, font: AskPageFonts.body, color: Palette.inkSoft)
-        return target.kind == "site" ? caption : ApprovalOffsetRow(caption, top: 1, bottom: 0.28)
+    static func target(_ target: ElicitationRecord.Target) -> UIView { Self.target(kind: target.kind, label: target.label) }
+
+    static func target(kind: String, label: String) -> UIView {
+        let icon = ElicitationCardPresentation.targetIcon(kind: kind)
+        let caption = AskPageUI.caption(label, symbol: icon, font: AskPageFonts.body, color: Palette.inkSoft)
+        return kind == "site" ? caption : ApprovalOffsetRow(caption, top: 1, bottom: 0.28)
     }
 
     static func selectable(_ value: String, _ font: UIFont = AskPageFonts.body, _ color: UIColor = Palette.ink,
@@ -350,7 +373,7 @@ final class ApprovalPrompt: UIView {
 
     static func choiceLabel(_ title: String, check: DeviceOwnerCheck?, inline: Bool) -> String {
         guard check != nil else { return title }
-        if inline && (title == "Approve" || title == "Allow") { return VerificationWords.approve }
+        if inline && (title == String(localized: .Elicitations.actApprove) || title == String(localized: .Elicitations.actAllow)) { return VerificationWords.approve }
         return VerificationWords.after(title)
     }
 
@@ -386,11 +409,11 @@ final class ApprovalPrompt: UIView {
 
     static func textDisclosure(expanded: Bool, color: UIColor = Palette.ink, makeBody: @escaping (Bool) -> UIView?,
                                didToggle: @escaping (Bool) -> Void, relayout: @escaping (AskPageDisclosure) -> Void) -> UIView {
-        let title = expanded ? "Show less" : "Show all"
+        let title = String(localized: expanded ? .Elicitations.showLess : .Elicitations.showAll)
         let label = text(title, AskPageFonts.action, color)
         return AskPageDisclosure(title, header: label, isOpen: expanded, gap: 10, bodyFirst: true,
             updateHeader: { button, open in
-                let title = open ? "Show less" : "Show all"
+                let title = String(localized: open ? .Elicitations.showLess : .Elicitations.showAll)
                 label.text = title
                 button.accessibilityLabel = title
             }, makeBody: makeBody, didToggle: didToggle, relayout: relayout)
@@ -557,38 +580,6 @@ final class ApprovalLiteralText: UITextView {
             return UIAccessibility.convertToScreenCoordinates(frame, in: self)
         }
         set { super.accessibilityFrame = newValue }
-    }
-}
-
-final class ApprovalSideBySide: UIView {
-    private let image: UIImageView
-    private let label: UILabel
-    private let side: CGFloat
-
-    init(image: UIImage, label: UILabel, size: CGFloat) {
-        self.image = UIImageView(image: image.withRenderingMode(.alwaysOriginal))
-        self.image.contentMode = .scaleAspectFit
-        self.image.isAccessibilityElement = false
-        self.label = label
-        side = size
-        super.init(frame: .zero)
-        addSubview(self.image)
-        addSubview(label)
-    }
-
-    @available(*, unavailable)
-    required init?(coder: NSCoder) { fatalError("Not used") }
-
-    override func sizeThatFits(_ size: CGSize) -> CGSize {
-        let fit = label.sizeThatFits(CGSize(width: max(0, size.width - side - 10), height: size.height))
-        return CGSize(width: side + 10 + fit.width, height: max(side, fit.height))
-    }
-
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        image.frame = CGRect(x: 0, y: (bounds.height - side) / 2, width: side, height: side)
-        let fit = label.sizeThatFits(CGSize(width: max(0, bounds.width - side - 10), height: .greatestFiniteMagnitude))
-        label.frame = CGRect(x: side + 10, y: (bounds.height - fit.height) / 2, width: fit.width, height: fit.height)
     }
 }
 

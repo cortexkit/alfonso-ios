@@ -110,6 +110,9 @@ struct QuotaEntry: Decodable, Equatable, Sendable {
     /// people. Nil for an entry that names its account or sign-in, whose error
     /// text is a technical one.
     var advice: String? = nil
+    /// Why the entry has no reading or an old one, as insula has sent it. Nil from an older insula. It only says something: what the
+    /// app does goes by ``errorClass`` and ``stale``.
+    var causes: Trouble.Causes? = nil
     /// Whether the entry carries a `usage` object, even an empty one: what
     /// `ck quota` calls a connected account. A credit-only provider is
     /// connected with no limits; an account insula can't read is not.
@@ -162,10 +165,17 @@ struct QuotaEntry: Decodable, Equatable, Sendable {
         if errorClass != nil, account == nil, !container.contains(.credentialRef) {
             advice = try container.decodeIfPresent(String.self, forKey: .error).flatMap { PushPayloadReader.displayText($0, limit: 300) }
         }
+        causes = try? container.decodeIfPresent(Trouble.Causes.self, forKey: .causes)
+        causes?.message = try? container.decodeIfPresent(String.self, forKey: .error)
     }
+
+    var hasFigures: Bool { !windows.isEmpty || !unmeteredPools.isEmpty || !pools.isEmpty }
 
     /// A key or sign-in that nobody has matched to an account. Two of them can belong to one, so they're never added up.
     var isWithoutAccount: Bool { account == nil && credentialRef != nil }
+
+    /// Why there's no reading or an old one, in words. `computer` is what this phone calls the computer that has sent the entry.
+    func trouble(on computer: String?) -> Trouble? { Trouble(causes, module: Trouble.usageLimits, on: computer) }
 
     struct Identity: Hashable {
         let provider: Data
@@ -186,7 +196,7 @@ struct QuotaEntry: Decodable, Equatable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case provider, account, personId, accountInfo, fetchedAt, usage, spend, savedResets, stale, errorClass, error, credentialRef, label, sameKey
+        case provider, account, personId, accountInfo, fetchedAt, usage, spend, savedResets, stale, errorClass, error, credentialRef, label, sameKey, causes
     }
 
     private struct AccountInfo: Decodable {
@@ -450,6 +460,11 @@ enum QuotaTime {
         }
         return try? Date(trimmed, strategy: Date.ISO8601FormatStyle())
     }
+}
+
+extension Trouble {
+    /// The id of the part of CortexKit that reads quotas and uses saved resets.
+    static let usageLimits = "insula"
 }
 
 extension ManagementClient {

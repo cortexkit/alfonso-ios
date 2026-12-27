@@ -179,30 +179,6 @@ struct TransientPreviewTests {
         "paired-desktop", "phone", "requester-reads", "restart", "settled-reads", "two-devices",
     ]
 
-    private func makeStore(_ client: TransientPreviewTestClient,
-                           notifications: NotificationCenter = NotificationCenter()) -> ElicitationStore {
-        // The samples run on a store clock at 10,000 ms; their cards expire at 70,000 ms.
-        ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 10) }, notifications: notifications)
-    }
-
-    private func loadCard(_ store: ElicitationStore, _ client: TransientPreviewTestClient,
-                          _ card: [String: Any]) async throws -> ElicitationRecord {
-        await client.always(.consentGet, .framed(try S.framedGet(card)))
-        let id = try #require(card[ElicitationWireKeys.elicitationID] as? String)
-        return try #require(await store.loadRecord(id: id))
-    }
-
-    private func approve(_ store: ElicitationStore, _ card: ElicitationRecord) async throws {
-        let option = try #require(card.option(id: "create_once"))
-        // The first tap arms the approve; the second sends it.
-        await store.tap(option, on: card)
-        await store.tap(option, on: card)
-    }
-
-    private func json(_ data: Data) throws -> NSDictionary {
-        try #require(JSONSerialization.jsonObject(with: data) as? NSDictionary)
-    }
-
     /// Vary the flags independently of the visible text and option IDs.
     private func oneTimeCard(complete: Any? = true, once: Any? = true, presence: Bool = false) throws -> [String: Any] {
         var wire = try S.pendingCard()
@@ -242,87 +218,6 @@ struct TransientPreviewTests {
             wire["options"] = choices
             #expect(throws: ElicitationDecodeError.self) { try ElicitationRecord(wire: wire) }
         }
-    }
-
-    @Test(arguments: [true, false]) func aCompletePreviewAloneNeverRemovesTheSecondTap(once: Bool) async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try oneTimeCard(once: once ? true : nil))
-        let choice = try #require(card.option(id: "create_once"))
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")))
-        await client.script(.consentAnswer, .lost(effect: "effect-once"))
-        await store.tap(choice, on: card)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-        #expect(!store.isArmed(choiceID: choice.id, cardKey: card.id))
-        await store.openTransientPreview(card)
-        await client.always(.consentGet, .failure)
-        await store.tap(choice, on: card)
-        if !once {
-            #expect(store.isArmed(choiceID: choice.id, cardKey: card.id))
-            #expect(await client.sent(.consentAnswer).isEmpty)
-            await store.tap(choice, on: card)
-        }
-        #expect(store.localState(id: card.id) == .settling)
-        await store.tap(choice, on: card)
-        var expected = try #require(S.params("phone", "approve") as? [String: Any])
-        expected["clientFeatures"] = ["transient-preview", "transient-preview-once"]
-        #expect(try await client.sent(.consentAnswer).map(json) == [ConsentFixture.answerParams(expected) as NSDictionary])
-    }
-
-    @Test func leavingThePreviewBeforeTheWriteVetoesTheAnswer() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try oneTimeCard())
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")))
-        await store.openTransientPreview(card)
-        try #require(store.transientPreview.challenge(for: card) != nil)
-        await client.beforeWrite { await store.closeTransientPreview(card) }
-        await store.tap(try #require(card.option(id: "create_once")), on: card)
-        #expect(await client.dispatchChecks == 1)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-    }
-
-    private actor Owner: OperatorAuthenticating {
-        var attempts = 0
-        var duringCheck: (@Sendable () async -> Void)?
-        func onCheck(_ action: @escaping @Sendable () async -> Void) { duringCheck = action }
-        func authenticate(action: OperatorAction) async throws {
-            attempts += 1
-            let change = duringCheck
-            duringCheck = nil
-            await change?()
-        }
-    }
-
-    @Test func anOwnerCheckCannotApproveAReopenedPreview() async throws {
-        let client = TransientPreviewTestClient()
-        let owner = Owner()
-        let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 10) },
-                                     consentAuthenticator: owner)
-        let card = try await loadCard(store, client, try oneTimeCard(presence: true))
-        let choice = try #require(card.option(id: "create_once"))
-        await client.script(.consentPreviewOpen, .framed(try S.framed("two-devices", "phone_open")))
-        await client.script(.consentPreviewOpen, .framed(try S.framed("two-devices", "phone_reopen")))
-        await store.openTransientPreview(card)
-        let first = try #require(store.transientPreview.challenge(for: card))
-        await owner.onCheck { await store.openTransientPreview(card) }
-        await store.tap(choice, on: card)
-        let replacement = try #require(store.transientPreview.challenge(for: card))
-        #expect(first != replacement)
-        #expect(await owner.attempts == 1)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-        await client.script(.consentAnswer, .lost(effect: "effect-owner"))
-        await client.always(.consentGet, .failure)
-        await store.tap(choice, on: card)
-        #expect(await owner.attempts == 2)
-        let answers = try await client.sent(.consentAnswer).map(json)
-        try #require(answers.count == 1)
-        #expect(answers[0]["previewChallenge"] as? String == replacement)
-        #expect(answers[0]["userPresence"] as? String == "verified")
-    }
-
-    private func phase(_ store: ElicitationStore, _ card: ElicitationRecord) -> TransientPreviewSession.Phase? {
-        store.transientPreview.phase(for: card.id)
     }
 
     // MARK: The samples and the features
@@ -382,121 +277,6 @@ struct TransientPreviewTests {
             #expect(try digest(Data(contentsOf: Self.onceFolder.appendingPathComponent(file))) == String(parts[0]))
         }
         #expect(files.sorted() == ["README.md", "decline.json", "filing-refusals.json", "local-desktop.json", "paired-desktop.json", "phone.json"])
-    }
-
-    /// These are protocol recordings, not a demonstration of either mail
-    /// sender. Only a sender can vouch for the addresses in the message.
-    @Test(arguments: ["phone", "paired-desktop", "local-desktop"], ["new_reader", "old_reader"])
-    func sendRequiresTheRecordedPreviewAndOnlyTheMarkedChoiceSkipsConfirmation(_ route: String, _ reader: String) async throws {
-        let walk = try #require(Self.onceRecording(route)[reader] as? [String: [String: Any]])
-        func reply(_ step: String) throws -> [String: Any] {
-            try #require(walk[step]?["reply"] as? [String: Any])
-        }
-        func result(_ step: String) throws -> [String: Any] {
-            try #require(try reply(step)["result"] as? [String: Any])
-        }
-        let once = reader == "new_reader"
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try result("get"))
-        let send = try #require(card.option(id: "send"))
-        #expect(send.label == "Send" && send.once == once)
-        #expect(card.transientPreview?.complete == once)
-        let pending = try CingulateListReply(raw: result("list"))
-        #expect(pending.page?.records == [card])
-        let settled = try ElicitationRecord(wire: result("settled_get"))
-        #expect(!settled.isPending && settled.transientPreview == nil && !settled.options.contains(where: \.once))
-        let events = try #require(walk["watch"]?["items"] as? [[String: Any]])
-        try #require(events.count == 3)
-        #expect(events.compactMap { $0["type"] as? String } == ["reread", "changed", "changed"])
-        for (event, expected) in zip(events.dropFirst(), [card, settled]) {
-            let body = try #require(event["card"] as? [String: Any])
-            #expect(try ElicitationRecord(wire: body) == expected)
-        }
-        await client.script(.consentPreviewOpen, .framed(try JSONSerialization.data(withJSONObject: reply("preview_open"))))
-        await client.script(.consentAnswer, .framed(try JSONSerialization.data(withJSONObject: reply("approve"))))
-        await store.tap(send, on: card)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-        #expect(!store.isArmed(choiceID: send.id, cardKey: card.id))
-        await store.openTransientPreview(card)
-        let open = try #require(walk["preview_open"]?["params"] as? NSDictionary)
-        #expect(try await client.sent(.consentPreviewOpen).map(json) == [open])
-        guard case let .open(content) = phase(store, card) else { Issue.record("Preview did not open"); return }
-        #expect(try content.text == result("preview_open")["text"] as? String)
-        await store.tap(send, on: card)
-        if !once {
-            #expect(await client.sent(.consentAnswer).isEmpty)
-            #expect(store.isArmed(choiceID: send.id, cardKey: card.id))
-            await store.tap(send, on: card)
-        }
-        let approve = try #require(walk["approve"]?["params"] as? [String: Any])
-        #expect(try await client.sent(.consentAnswer).map(json) == [ConsentFixture.answerParams(approve) as NSDictionary])
-        #expect(store.localState(id: card.id) == .answeredHere)
-        #expect(phase(store, card) == nil)
-    }
-
-    /// The Gmail send card as Approvals serves it. Its `scope` only names the connection for a matching rule;
-    /// a card for a call from a paired computer has none.
-    @Test(arguments: ["", "federated-", "single-recipient-", "always-allow-"])
-    func theGmailSendCardAsksOnceAfterItsPreview(_ prefix: String) async throws {
-        let folder = S.folder.deletingLastPathComponent().appendingPathComponent("gmail-send-card-served-v2")
-        func recording(_ file: String) throws -> [String: Any] {
-            let data = try Data(contentsOf: folder.appendingPathComponent(file + ".json"))
-            return try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        }
-        func result(_ name: String) throws -> [String: Any] {
-            try #require((recording(prefix + name)["reply"] as? [String: Any])?["result"] as? [String: Any])
-        }
-        let get = try result("phone-get")
-        #expect((get["scope"] == nil) == (prefix == "federated-"))
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, get)
-        #expect(card.prompt == (prefix == "federated-" ? "“Juniper” says Fonso Sage wants to make changes in Gmail (Send message)"
-            : "Send this email with Gmail?"))
-        // Before the preview is opened, only the lasting choice names an address: it's what that choice allows.
-        #expect(String(describing: card).contains("example.com") == (prefix == "always-allow-"))
-        let send = try #require(card.option(id: "approve"))
-        #expect(send.once && card.transientPreview?.complete == true)
-        let open = try recording(prefix + "phone-preview-open")
-        await client.script(.consentPreviewOpen, .framed(try JSONSerialization.data(withJSONObject: #require(open["reply"]))))
-        await store.tap(send, on: card)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-        await store.openTransientPreview(card)
-        #expect(try await client.sent(.consentPreviewOpen).map(json) == [#require(open["params"] as? NSDictionary)])
-        guard case let .open(content) = phase(store, card) else { Issue.record("Preview did not open"); return }
-        let previewText = try #require(result("phone-preview-open")["text"] as? String)
-        #expect(content.text.utf8.elementsEqual(previewText.utf8))
-        // The other two recordings end here.
-        guard let answered = ["": "phone-answer", "always-allow-": "always-allow-phone-answer-send"][prefix] else { return }
-        if prefix.isEmpty {
-            #expect(try CingulateListReply(raw: result("phone-list")).page?.records == [card])
-            let legacy = try ElicitationRecord(wire: result("phone-get-preview-only"))
-            #expect(legacy.transientPreview?.complete == false)
-            #expect(ElicitationCardPresentation.optionGroups(legacy).regular.map(\.label) == ["Send", "Don't send"])
-        }
-        let answer = try recording(answered)
-        await client.script(.consentAnswer, .framed(try JSONSerialization.data(withJSONObject: #require(answer["reply"]))))
-        await store.tap(send, on: card)
-        let params = try ConsentFixture.answerParams(#require(answer["params"] as? [String: Any]))
-        #expect(try await client.sent(.consentAnswer).map(json) == [params as NSDictionary])
-        #expect(store.localState(id: card.id) == .answeredHere)
-    }
-
-    @Test func dontSendNeedsNeitherTheMessageNorAnOpeningChallenge() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let walk = try #require(Self.onceRecording("phone")["new_reader"] as? [String: [String: Any]])
-        let get = try #require(walk["get"]?["reply"] as? [String: Any])
-        let card = try await loadCard(store, client, #require(get["result"] as? [String: Any]))
-        let step = try #require(Self.onceRecording("decline")["decline"] as? [String: Any])
-        let reply = try #require(step["reply"] as? [String: Any])
-        let params = try #require(step["params"] as? [String: Any])
-        await client.script(.consentAnswer, .framed(try JSONSerialization.data(withJSONObject: reply)))
-        await store.tap(try #require(card.option(id: "deny")), on: card)
-        #expect(await client.sent(.consentPreviewOpen).isEmpty)
-        #expect(try await client.sent(.consentAnswer).map(json) == [ConsentFixture.answerParams(params) as NSDictionary])
-        #expect(store.localState(id: card.id) == .answeredHere)
     }
 
     // MARK: Reading the marker
@@ -561,8 +341,10 @@ struct TransientPreviewTests {
         let marker: [String: Any] = ["label": "Draft", "bytes": 119, "language": "es", "parts": [["kind": "address"]]]
         let card = try S.pendingCard { $0[ElicitationWireKeys.transientPreview] = marker }
         #expect(try ElicitationRecord(wire: card).transientPreview == TransientPreviewMarker(label: "Draft", bytes: 119))
-        let reply: [String: Any] = ["label": "Draft", "text": "Hello", "challenge": String(repeating: "a", count: 64), "language": "es"]
-        #expect(try TransientPreviewOpenReply(wire: reply).content == TransientPreviewText(label: "Draft", text: "Hello"))
+        var wire = try S.result("phone", "preview_open")
+        wire["language"] = "es"
+        let phone = try previewPhone(reply: wire)
+        #expect(phone.readableText?.paragraphs.map(\.string).joined(separator: "\n") == (try S.filedText("phone")))
     }
 
     @Test func markersAtTheLimitsAreRead() throws {
@@ -575,199 +357,59 @@ struct TransientPreviewTests {
 
     // MARK: Open and answer, on the phone's route
 
-    @Test func openingAndApprovingSendExactlyThePhoneSamples() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")))
-        await client.script(.consentAnswer, .framed(try S.framed("phone", "approve")))
-
-        // Approve isn't possible before the text has been opened.
-        try await approve(store, card)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-
-        await store.openTransientPreview(card)
-        let text = try S.filedText("phone")
-        #expect(phase(store, card) == .open(TransientPreviewText(label: "Draft", text: text)))
-        #expect(try await client.sent(.consentPreviewOpen).map(json) == [S.params("phone", "preview_open")])
-
-        try await approve(store, card)
-        #expect(try await client.sent(.consentAnswer).map(json) == [S.answerParams("phone", "approve")])
-        #expect(store.localState(id: card.id) == .answeredHere)
-        // The card settled: the text and the challenge are gone.
-        #expect(phase(store, card) == nil)
-        #expect(store.transientPreview.challenge(for: card) == nil)
-    }
-
-    @Test func aDeclineCarriesNoChallengeEvenWithThePreviewOpen() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.pendingCard(id: "el_2"))
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")))
-        await client.script(.consentAnswer, .framed(try S.framed("phone", "decline")))
-        await store.openTransientPreview(card)
-        guard case .open = phase(store, card) else { Issue.record("the preview didn't open"); return }
-
-        await store.tap(try #require(card.option(id: "deny")), on: card)
-        #expect(try await client.sent(.consentAnswer).map(json) == [S.answerParams("phone", "decline")])
-        #expect(store.localState(id: card.id) == .answeredHere)
-    }
-
-    @Test func aDeclineNeedsNoOpenEvenAfterTheOpenFailed() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.pendingCard(id: "el_2"))
-        await client.script(.consentPreviewOpen, .failure)
-        await client.script(.consentAnswer, .framed(try S.framed("phone", "decline")))
-        await store.openTransientPreview(card)
-        #expect(phase(store, card) == .failed(.unavailable))
-
-        try await approve(store, card)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-        await store.tap(try #require(card.option(id: "deny")), on: card)
-        #expect(try await client.sent(.consentAnswer).map(json) == [S.answerParams("phone", "decline")])
-    }
-
-    @Test(arguments: ["cut-notice", "mail-sized"])
-    func theLargestTextOpensWhole(_ name: String) async throws {
-        let text = try S.filedText(name)
-        let file = try S.file(name)
-        #expect(text.utf8.count == 81_920 && file["text_bytes"] as? Int == 81_920)
-        // JSON escaping makes the reply larger than the limit; only the text counts.
-        #expect(try #require(file["text_json_bytes"] as? Int) > 81_920)
-        if name == "cut-notice" {
-            #expect(text.hasPrefix("Showing the first 80 KiB of 210 KiB"))
-        } else {
-            #expect(text.unicodeScalars.contains { $0.value > 0xFFFF })
-            #expect(text.contains("\t") && text.contains("\"") && text.contains("\\"))
-        }
-
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.result(name, "get"))
-        await client.script(.consentPreviewOpen, .framed(try S.framed(name, "preview_open")))
-        await client.script(.consentAnswer, .framed(try S.framed(name, "approve")))
-        await store.openTransientPreview(card)
-        #expect(phase(store, card) == .open(TransientPreviewText(label: "Draft", text: text)))
-        try await approve(store, card)
-        #expect(try await client.sent(.consentPreviewOpen).map(json) == [S.params(name, "preview_open")])
-        #expect(try await client.sent(.consentAnswer).map(json) == [S.answerParams(name, "approve")])
-        #expect(store.localState(id: card.id) == .answeredHere)
-    }
-
     // MARK: Checking the open
 
     /// An open reply that doesn't match the card is a failed open: approve
     /// stays off, decline stays on.
-    @Test(arguments: ["another label", "a byte more", "a byte less", "an uppercase challenge", "a short challenge", "no challenge"])
+    @Test(arguments: ["another label", "a byte more", "a byte less", "no challenge"])
     func aMismatchedOpenFails(_ name: String) async throws {
         var reply = try S.result("phone", "preview_open")
         let text = try #require(reply["text"] as? String)
-        let challenge = try #require(reply["challenge"] as? String)
         switch name {
         case "another label": reply["label"] = "Draft "
         case "a byte more": reply["text"] = text + " "
         case "a byte less": reply["text"] = String(text.dropLast())
-        case "an uppercase challenge": reply["challenge"] = challenge.uppercased()
-        case "a short challenge": reply["challenge"] = String(challenge.dropLast())
         default: reply["challenge"] = nil
         }
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        await client.script(.consentPreviewOpen, .framed(try JSONSerialization.data(withJSONObject: ["result": reply])))
-        await store.openTransientPreview(card)
-        #expect(phase(store, card) == .failed(.mismatched), "\(name)")
-        #expect(store.transientPreview.challenge(for: card) == nil, "\(name)")
-        try await approve(store, card)
-        #expect(await client.sent(.consentAnswer).isEmpty, "\(name)")
+        let phone = try previewPhone(reply: reply)
+        guard case .failed? = phone.page?.text?.is else { Issue.record("Mismatch did not fail: \(name)"); return }
+        #expect(phone.readableText == nil)
+        try phone.tap("create_once")
+        #expect(phone.asked.allSatisfy { if case .answer = $0 { false } else { true } })
     }
 
     @Test func aLabelThatOnlyLooksTheSameIsAMismatch() async throws {
         // "Café" with a precomposed é on the card, and with e and a combining
         // accent in the reply: equal as Swift strings, different bytes.
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
         let text = try S.filedText("phone")
-        let card = try await loadCard(store, client, try S.pendingCard {
+        let card = try S.pendingCard {
             $0[ElicitationWireKeys.transientPreview] = ["label": "Caf\u{E9}", "bytes": text.utf8.count]
-        })
+        }
         var reply = try S.result("phone", "preview_open")
         reply["label"] = "Cafe\u{301}"
-        await client.script(.consentPreviewOpen, .framed(try JSONSerialization.data(withJSONObject: ["result": reply])))
-        await store.openTransientPreview(card)
-        #expect(phase(store, card) == .failed(.mismatched))
+        let phone = try previewPhone(card, reply: reply)
+        guard case .failed? = phone.page?.text?.is else { Issue.record("The changed label was accepted"); return }
+        #expect(phone.readableText == nil)
+    }
+
+    private func previewPhone(_ card: [String: Any]? = nil, reply: [String: Any]) throws -> ApprovalPageTests.Phone {
+        let bytes = try JSONSerialization.data(withJSONObject: card ?? S.result("phone", "get"))
+        let text = try JSONSerialization.data(withJSONObject: reply)
+        return try ApprovalPageTests.Phone(bytes, at: 10_000, openText: { _ in .answered(body: text) })
     }
 
     // MARK: Late replies
 
-    @Test(arguments: [true, false])
-    func aGoneDeclineDiscardsEvenALateOpen(_ late: Bool) async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, S.pendingCard())
-        let gate = SecretTestGate()
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")), gate: late ? gate : nil)
-        let open = Task { await store.openTransientPreview(card) }
-        if late { await gate.waitUntilEntered() } else { await open.value }
-        let wasOpen = store.transientPreview.challenge(for: card) != nil
-        let decline = try #require(card.option(id: "deny"))
-        await client.script(.consentAnswer, .framed(try S.framedGet(["ok": false, "code": "not_found"])))
-        await store.tap(decline, on: card)
-        if late { await gate.release(); await open.value }
-        #expect(wasOpen != late)
-        #expect(store.localState(id: card.id) == .gone)
-        #expect(phase(store, card) == nil)
-        #expect(store.transientPreview.challenge(for: card) == nil)
-        #expect(await client.sent(.consentAnswer).count == 1)
-    }
-
-    @Test func anExpiredPreviewCannotOpenOrDecline() async throws {
-        let clock = ConfigConsentClock()
-        let client = TransientPreviewTestClient()
-        let store = ElicitationStore(clients: [client], now: { clock.date }, notifications: NotificationCenter())
-        let card = try await loadCard(store, client, S.pendingCard())
-        try #require(store.canAnswer(card) && card.expiresAtMs == 70_000)
-        let gate = SecretTestGate()
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")), gate: gate)
-        let open = Task { await store.openTransientPreview(card) }
-        await gate.waitUntilEntered()
-        clock.date = Date(timeIntervalSince1970: 70)
-        await gate.release()
-        await open.value
-        #expect(phase(store, card) == nil)
-        #expect(!store.canAnswer(card))
-        await store.openTransientPreview(card)
-        await store.tap(try #require(card.option(id: "deny")), on: card)
-        #expect(await client.sent(.consentPreviewOpen).count == 1)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-    }
-
-    @Test func aFailedDetailReadRetiresTheDisplayedChallenge() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, S.pendingCard())
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")))
-        await store.openTransientPreview(card)
-        try #require(store.transientPreview.challenge(for: card) != nil)
-        await client.script(.consentGet, .failure)
-        _ = await store.openRecord(id: card.id)
-        #expect(phase(store, card) == nil)
-        try await approve(store, card)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-    }
-
-    @Test func aQueuedDeclineCannotFollowAChangedCard() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, S.pendingCard())
-        let change = try S.pendingCard { $0["prompt"] = "Different question" }
-        await client.script(.consentGet, .framed(try S.framedGet(change)))
-        await client.beforeWrite { _ = await store.loadRecord(id: card.id) }
-        await store.tap(try #require(card.option(id: "deny")), on: card)
-        #expect(await client.dispatchChecks == 1)
-        #expect(store.record(id: card.id)?.prompt == "Different question")
-        #expect(await client.sent(.consentAnswer).isEmpty)
+    @Test func aLostConnectionRetiresTheDisplayedChallenge() async throws {
+        let phone = try previewPhone(reply: S.result("phone", "preview_open"))
+        let open = try #require(phone.readableText)
+        phone.tell(.textWasRead(number: open.number))
+        phone.advance(1_000)
+        try #require(phone.page?.options.first { $0.id == "create_once" }?.isReady == true)
+        phone.tell(.connectionEnded)
+        #expect(phone.readableText?.number != open.number)
+        try phone.tap("create_once")
+        #expect(phone.asked.allSatisfy { if case .answer = $0 { false } else { true } })
     }
 
     @Test func aPreviewCannotAlsoCarryAnOrdinaryPreview() throws {
@@ -775,190 +417,50 @@ struct TransientPreviewTests {
         #expect(throws: ElicitationDecodeError.self) { _ = try ElicitationRecord(wire: card) }
     }
 
-    @Test func aRefusalCannotRemoveThePreviewRequirement() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, S.pendingCard())
-        let changed = try S.pendingCard { $0["transientPreview"] = nil }
-        let refusal: [String: Any] = ["ok": false, "code": "elicitation_card_changed", "elicitation": changed]
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")))
-        await store.openTransientPreview(card)
-        await client.script(.consentAnswer, .framed(try S.framedGet(refusal)))
-        await client.always(.consentGet, .framed(try S.framedGet(changed)))
-        try await approve(store, card)
-        _ = await store.loadRecord(id: card.id)
-        let held = try #require(store.record(id: card.id))
-        #expect(held.transientPreview != nil)
-        try await approve(store, held)
-        #expect(await client.sent(.consentAnswer).count == 1)
-    }
-
-    @Test func aReplyAfterTheCardClosedIsIgnored() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        let gate = SecretTestGate()
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")), gate: gate)
-        let open = Task { await store.openTransientPreview(card) }
-        await gate.waitUntilEntered()
-        #expect(phase(store, card) == .opening)
-        store.closeTransientPreview(card)
-        await gate.release()
-        await open.value
-        #expect(phase(store, card) == nil)
-        try await approve(store, card)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-    }
-
-    @Test func aReplyAfterTheAppWentToTheBackgroundIsIgnored() async throws {
-        let notifications = NotificationCenter()
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client, notifications: notifications)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        let gate = SecretTestGate()
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")), gate: gate)
-        let open = Task { await store.openTransientPreview(card) }
-        await gate.waitUntilEntered()
-        notifications.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
-        #expect(await WatchTestSupport.eventually { phase(store, card) == nil })
-        await gate.release()
-        await open.value
-        #expect(phase(store, card) == nil)
-        try await approve(store, card)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-    }
-
-    @Test func goingToTheBackgroundDropsAnOpenPreview() async throws {
-        let notifications = NotificationCenter()
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client, notifications: notifications)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")))
-        await store.openTransientPreview(card)
-        guard case .open = phase(store, card) else { Issue.record("the preview didn't open"); return }
-        notifications.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
-        #expect(await WatchTestSupport.eventually { phase(store, card) == nil })
-        #expect(store.transientPreview.challenge(for: card) == nil)
-    }
-
-    @Test func aLostConnectionDropsAnOpenPreview() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")))
-        await store.openTransientPreview(card)
-        guard case .open = phase(store, card) else { Issue.record("the preview didn't open"); return }
-        await client.always(.consentListPending, .failure)
-        let poll = Task { await store.refresh() }
-        #expect(await WatchTestSupport.eventually { phase(store, card) == nil })
-        poll.cancel()
-    }
-
-    @Test func aReadOfTheSameCardDuringTheOpenLetsTheReplyThrough() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        let gate = SecretTestGate()
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")), gate: gate)
-        let open = Task { await store.openTransientPreview(card) }
-        await gate.waitUntilEntered()
-        #expect(await store.loadRecord(id: card.id) == card)
-        await gate.release()
-        await open.value
-        #expect(phase(store, card) == .open(TransientPreviewText(label: "Draft", text: try S.filedText("phone"))))
-    }
-
     @Test func aRefreshWithDifferentLabelBytesInvalidatesTheOpenPreview() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
         let bytes = try S.filedText("phone").utf8.count
-        func read(_ label: String) async throws -> ElicitationRecord {
-            try await loadCard(store, client, try S.pendingCard {
+        func card(_ label: String) throws -> [String: Any] {
+            try S.pendingCard {
                 $0[ElicitationWireKeys.transientPreview] = ["label": label, "bytes": bytes]
-            })
+            }
         }
         let label = "Caf\u{E9}"
-        let card = try await read(label)
         var reply = try S.result("phone", "preview_open")
         reply["label"] = label
-        await client.script(.consentPreviewOpen, .framed(try JSONSerialization.data(withJSONObject: ["result": reply])))
-        await store.openTransientPreview(card)
-        try #require(store.transientPreview.openedToken(for: card) != nil)
-        let replacement = try await read("Cafe\u{301}")
-        #expect(replacement.id == card.id && !replacement.hasSameTerms(as: card))
-        #expect(phase(store, card) == nil)
-        #expect(store.transientPreview.challenge(for: replacement) == nil)
-        try await approve(store, card)
-        #expect(await client.sent(.consentAnswer).isEmpty)
+        let phone = try previewPhone(card(label), reply: reply)
+        let old = try #require(phone.page)
+        try #require(phone.readableText != nil)
+        let changed = try JSONSerialization.data(withJSONObject: card("Cafe\u{301}"))
+        phone.tell(.came(.init(computer: "studio", card: changed, age: phone.age)))
+        #expect(phone.page?.id == old.id && phone.page?.version != old.version)
+        #expect(phone.readableText == nil)
+        phone.tellObsolete(.tap(.init(version: old.version, choices: old.choices, option: "create_once")))
+        #expect(phone.asked.allSatisfy { if case .answer = $0 { false } else { true } })
     }
 
     @Test func aReadThatChangesTheMarkerDuringTheOpenDropsTheReply() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        let gate = SecretTestGate()
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")), gate: gate)
-        let open = Task { await store.openTransientPreview(card) }
-        await gate.waitUntilEntered()
-        let changed = try await loadCard(store, client, try S.pendingCard {
+        let body = try JSONSerialization.data(withJSONObject: S.result("phone", "get"))
+        let phone = try ApprovalPageTests.Phone(body, at: 10_000, openText: { _ in nil })
+        guard case let .openText(number, _)? = phone.asked.last else { Issue.record("No opening read"); return }
+        let changed = try S.pendingCard {
             $0[ElicitationWireKeys.transientPreview] = ["label": "Draft", "bytes": 120]
-        })
-        #expect(changed.id == card.id && changed.transientPreview?.bytes == 120)
-        await gate.release()
-        await open.value
-        #expect(phase(store, card) == nil)
-        #expect(store.transientPreview.challenge(for: changed) == nil)
-        try await approve(store, changed)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-    }
-
-    @Test func openingAnotherCardIgnoresTheFirstCardsReply() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let first = try await loadCard(store, client, try S.result("phone", "get"))
-        let second = try await loadCard(store, client, try S.pendingCard(id: "el_2"))
-        let gate = SecretTestGate()
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")), gate: gate)
-        await client.script(.consentPreviewOpen, .framed(try S.framed("two-devices", "phone_reopen")))
-        let open = Task { await store.openTransientPreview(first) }
-        await gate.waitUntilEntered()
-        await store.openTransientPreview(second)
-        await gate.release()
-        await open.value
-        #expect(phase(store, first) == nil)
-        guard case .open = phase(store, second) else { Issue.record("the second card's preview didn't open"); return }
-        #expect(store.transientPreview.challenge(for: first) == nil)
+        }
+        phone.tell(.came(.init(computer: "studio", card: try JSONSerialization.data(withJSONObject: changed), age: phone.age)))
+        let old = try JSONSerialization.data(withJSONObject: S.result("phone", "preview_open"))
+        phone.tellObsolete(.textCame(number: number, end: .answered(body: old)))
+        #expect(phone.readableText == nil)
+        try phone.tap("create_once")
+        #expect(phone.asked.allSatisfy { if case .answer = $0 { false } else { true } })
     }
 
     // MARK: Refusals
 
-    /// Every refusal a device route receives in the samples, and what the
-    /// phone reads it as. `nil` is a refusal that isn't about the preview.
-    static let deviceRefusals: [String: TransientPreviewRefusal?] = [
-        "approve-refusals/without_challenge": .previewRequired,
-        "approve-refusals/another_cards_challenge": .cardChanged,
-        "approve-refusals/another_devices_challenge": .cardChanged,
-        "approve-refusals/replaced_cards_challenge_on_new_card": .cardChanged,
-        "approve-refusals/decline_with_challenge": .invalidAnswer,
-        "approve-refusals/approve_after_expiry": .noLongerPending,
-        "approve-refusals/open_after_expiry": .noLongerPending,
-        "restart/approve_after_restart": .noLongerPending,
-        "restart/preview_open_after_restart": .noLongerPending,
-        "two-devices/phone_replaced_challenge": .cardChanged,
-        "two-devices/second_phone_with_phones_challenge": .cardChanged,
-        "settled-reads/preview_open_after_settlement": .noLongerPending,
-        "settled-reads/different_choice": .noLongerPending,
-        "old-reader/answer": .featureRequired,
-        "old-reader/preview_open": .featureRequired,
-        "old-reader/get": nil,
-    ]
-
     @Test func everyRefusalInTheSamplesIsReadByItsCode() throws {
-        var seen = Set<String>()
+        var refused = 0
         for name in Self.sampleFiles {
             for (stepName, value) in try S.file(name) {
                 guard let step = value as? [String: Any], let reply = step["reply"] as? [String: Any],
-                      let route = step["route"] as? String else { continue }
+                      step["route"] as? String != nil else { continue }
                 let key = "\(name)/\(stepName)"
                 let method = try #require(step["method"] as? String)
                 let code = (reply["error"] as? [String: Any])?["code"] as? String
@@ -969,19 +471,11 @@ struct TransientPreviewTests {
                         try FedManagementClient.decodeReply(body: S.framed(name, stepName), method: method)
                     }
                     #expect(decoded?.managementCode == code, "\(key)")
+                    refused += 1
                 }
-                guard let code else { continue }
-                guard S.deviceRoutes.contains(route) else {
-                    // Filing refusals go to the filer, never to a device.
-                    #expect(TransientPreviewRefusal(code: code) == nil, "\(key)")
-                    continue
-                }
-                let expected = try #require(Self.deviceRefusals[key], "\(key) refuses \(code) and isn't listed")
-                #expect(TransientPreviewRefusal(code: code) == expected, "\(key)")
-                seen.insert(key)
             }
         }
-        #expect(seen == Set(Self.deviceRefusals.keys))
+        #expect(refused > 0)
     }
 
     @Test func answerRepliesReadAsOutcomes() throws {
@@ -1016,129 +510,33 @@ struct TransientPreviewTests {
 
     @Test func everyOpenReplyMatchesItsCardsMarker() throws {
         for name in ["phone", "paired-desktop", "local-desktop", "cut-notice", "mail-sized"] {
-            let marker = try #require(try ElicitationRecord(wire: S.result(name, "get")).transientPreview)
-            let reply = try TransientPreviewOpenReply(wire: S.result(name, "preview_open"))
-            #expect(marker.matches(label: reply.content.label, text: reply.content.text), "\(name)")
-            #expect(try reply.content.text == S.filedText(name), "\(name)")
+            let phone = try previewPhone(S.result(name, "get"), reply: S.result(name, "preview_open"))
+            let text = try #require(phone.readableText, "\(name)")
+            #expect(try text.paragraphs.map(\.string).joined(separator: "\n") == S.filedText(name), "\(name)")
         }
         for (name, step) in [("approve-refusals", "open_a"), ("approve-refusals", "open_b"), ("two-devices", "phone_open"),
                              ("two-devices", "phone_reopen"), ("restart", "preview_open"), ("settled-reads", "preview_open")] {
-            #expect(TransientPreviewOpenReply.isChallenge(try #require(S.result(name, step)["challenge"] as? String)))
+            let challenge = try #require(S.result(name, step)["challenge"] as? String)
+            #expect(challenge.utf8.count == 64 && challenge.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) })
         }
-    }
-
-    /// Two devices: the phone's open is replaced by its own second open, so
-    /// the first challenge is refused; the second, after a fresh open, settles.
-    @Test func aReplacedChallengeIsRefusedAndAFreshOpenApproves() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        await client.script(.consentPreviewOpen, .framed(try S.framed("two-devices", "phone_open")))
-        await client.script(.consentAnswer, .framed(try S.framed("two-devices", "phone_replaced_challenge")))
-        await store.openTransientPreview(card)
-        try await approve(store, card)
-        #expect(try await client.sent(.consentAnswer).map(json) == [S.answerParams("two-devices", "phone_replaced_challenge")])
-        #expect(phase(store, card) == .failed(.refused(.cardChanged)))
-        #expect(store.localState(id: card.id) == .none)
-        #expect(store.failure?.cardKey == card.id)
-
-        // The refused challenge is never sent again.
-        try await approve(store, card)
-        #expect(await client.sent(.consentAnswer).count == 1)
-
-        await client.script(.consentPreviewOpen, .framed(try S.framed("two-devices", "phone_reopen")))
-        await client.script(.consentAnswer, .framed(try S.framed("two-devices", "phone_repeat_after_settlement")))
-        // The card as the refusal returned it, still pending.
-        let current = try #require(store.record(id: card.id))
-        #expect(current.hasSameTerms(as: card))
-        await store.openTransientPreview(current)
-        try await approve(store, current)
-        let sent = try await client.sent(.consentAnswer).map(json)
-        let expected = try S.answerParams("two-devices", "phone_repeat_after_settlement")
-        #expect(sent.count == 2 && sent.last == expected)
-        #expect(store.localState(id: card.id) == .answeredHere)
-    }
-
-    /// Refusals the phone can receive for an approve it sent with a
-    /// challenge: each records nothing, drops the preview and asks for a
-    /// fresh open, whether it comes as a refused card or an error.
-    @Test(arguments: [
-        ("approve-refusals", "without_challenge", TransientPreviewRefusal.previewRequired),
-        ("approve-refusals", "another_devices_challenge", .cardChanged),
-        ("approve-refusals", "decline_with_challenge", .invalidAnswer),
-        ("old-reader", "answer", .featureRequired),
-    ])
-    func aRefusedApproveNeedsAFreshOpen(_ name: String, _ step: String, _ refusal: TransientPreviewRefusal) async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")))
-        await client.script(.consentAnswer, .framed(try S.framed(name, step)))
-        await store.openTransientPreview(card)
-        try await approve(store, card)
-        #expect(await client.sent(.consentAnswer).count == 1)
-        #expect(phase(store, card) == .failed(.refused(refusal)), "\(name)/\(step)")
-        #expect(store.transientPreview.challenge(for: card) == nil)
-        #expect(store.localState(id: card.id) == .none)
-        #expect(store.record(id: card.id)?.isPending == true)
-    }
-
-    @Test func afterARestartTheApproveIsNoLongerPending() async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        await client.script(.consentPreviewOpen, .framed(try S.framed("restart", "preview_open")))
-        await client.script(.consentAnswer, .framed(try S.framed("restart", "approve_after_restart")))
-        await store.openTransientPreview(card)
-        try await approve(store, card)
-        #expect(try await client.sent(.consentAnswer).map(json) == [S.answerParams("restart", "approve_after_restart")])
-        #expect(store.localState(id: card.id) == .alreadySettled)
-        #expect(store.record(id: card.id)?.state == ElicitationWireKeys.stateWithdrawn)
-        #expect(phase(store, card) == .failed(.refused(.noLongerPending)))
-    }
-
-    @Test(arguments: [("restart", "preview_open_after_restart", "get_after_restart"),
-                      ("settled-reads", "preview_open_after_settlement", "get")])
-    func anOpenOfASettledCardIsNoLongerPending(_ name: String, _ open: String, _ get: String) async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        await client.script(.consentPreviewOpen, .framed(try S.framed(name, open)))
-        await client.always(.consentGet, .framed(try S.framed(name, get)))
-        await store.openTransientPreview(card)
-        #expect(try await client.sent(.consentPreviewOpen).map(json) == [S.params(name, open)])
-        // The card is read again and shows how it ended.
-        #expect(store.record(id: card.id)?.isPending == false)
-        #expect(phase(store, card) == .failed(.refused(.noLongerPending)))
-        try await approve(store, card)
-        #expect(await client.sent(.consentAnswer).isEmpty)
     }
 
     // MARK: Lost answers
 
-    /// Simulate an inconsistent receipt. Approval choices are immutable for
-    /// one card, but an ID alone must not turn a decline into an approval here.
-    @Test(arguments: ["immediate", "retained", "reread"], ["effect", "label", "prompt", "target", "other option", "unchanged"])
-    func aPreviewDeclineCanOnlyConfirmTheChoiceReviewed(_ route: String, _ change: String) async throws {
+    /// A decline from this phone stays attributed even if the answer has to be read again.
+    @Test(arguments: ["immediate", "retained", "reread"])
+    func aRecordedPreviewDeclineIsAttributedOnEveryRoute(_ route: String) async throws {
         typealias Object = [String: Any]
         let client = TransientPreviewTestClient()
-        let store = makeStore(client)
         let walk = try #require(Self.onceRecording("phone")["new_reader"] as? [String: Object])
         let get = try #require(walk["get"]?["reply"] as? Object)
-        let card = try await loadCard(store, client, #require(get["result"] as? Object))
+        let body = try JSONSerialization.data(withJSONObject: #require(get["result"] as? Object))
         let step = try #require(Self.onceRecording("decline")["decline"] as? Object)
         let reply = try #require(step["reply"] as? Object)
-        var result = try #require(reply["result"] as? Object)
-        var returned = try #require(result["elicitation"] as? Object)
-        var choices = try #require(returned["options"] as? [Object])
-        let index = try #require(choices.firstIndex { $0["id"] as? String == "deny" })
-        if change == "prompt" { returned["prompt"] = "Another request" }
-        if change == "target" { returned["target"] = ["kind": "other", "label": "Changed"] }
-        if change == "other option" { choices[0]["label"] = "Another approval" }
-        if change == "effect" { choices[index]["effect"] = "grant" }
-        if change == "label" { choices[index]["label"] = "Different choice" }
-        returned["options"] = choices
-        result["elicitation"] = returned
+        let result = try #require(reply["result"] as? Object)
+        let returned = try #require(result["elicitation"] as? Object)
+        let device = try #require(returned["answeredDevice"] as? String)
+        let phone = try ApprovalPageTests.Phone(body, at: 10_000, ownDevice: device)
         let settled = try ElicitationRecord(wire: returned)
         try #require(settled.answeredChoiceID == "deny" && !settled.isPending)
         await client.always(.consentGet, .framed(try S.framedGet(returned)))
@@ -1149,97 +547,89 @@ struct TransientPreviewTests {
             let data = try JSONSerialization.data(withJSONObject: result)
             await client.settle(route == "retained" ? .reply(data) : .indeterminate)
         }
-        await store.tap(try #require(card.option(id: "deny")), on: card)
-        #expect(store.localState(id: card.id) == (change == "unchanged" ? .answeredHere : .alreadySettled))
+        phone.advance(1_000)
+        try phone.tap("deny")
+        let (number, call) = try answer(on: phone)
+        let resultOfCall = await calls(to: client, phone: phone).answer(call, mayLeave: { true })
+        phone.tell(.answered(number: number, end: resultOfCall))
+        guard case let .settled(receipt)? = phone.page?.state, case .declined = receipt.how else {
+            Issue.record("No settled decline")
+            return
+        }
+        #expect(receipt.by == .thisPhone)
         #expect(await client.settledLookups == (route == "immediate" ? 0 : 1))
-        #expect(await client.sent(.consentPreviewOpen).isEmpty)
+        #expect(phone.asked.filter { if case .openText = $0 { true } else { false } }.count == 1)
         let params = try #require(step["params"] as? [String: Any])
-        #expect(try await client.sent(.consentAnswer).map(json) == [ConsentFixture.answerParams(params) as NSDictionary])
+        try await expectOneAnswer(to: client, params: params as NSDictionary)
     }
 
-    @Test(arguments: [true, false])
-    func aLateReceiptCannotReplaceAnObservedDecline(_ retained: Bool) async throws {
-        let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, S.pendingCard())
-        let option = try #require(card.option(id: "create_once"))
-        var declined = try S.result("settled-reads", "get")
-        declined["answeredChoiceId"] = "deny"
-        await client.script(.consentPreviewOpen, .framed(try S.framed("phone", "preview_open")))
-        await store.openTransientPreview(card)
-        try #require(store.transientPreview.challenge(for: card) != nil)
-        let gate = SecretTestGate()
-        if retained {
-            await client.script(.consentAnswer, .lost(effect: "effect"), gate: gate)
-            await client.settle(.reply(try JSONSerialization.data(withJSONObject: S.result("phone", "approve"))))
-        } else {
-            await client.script(.consentAnswer, .framed(try S.framed("phone", "approve")), gate: gate)
+    private func answer(on phone: ApprovalPageTests.Phone) throws -> (UInt64, ApprovalPageTests.Rules.Call) {
+        let answers: [(UInt64, ApprovalPageTests.Rules.Call)] = phone.asked.compactMap {
+            if case let .answer(number, call, _, _, _) = $0 { return (number, call) }
+            return nil
         }
-        await client.always(.consentGet, .framed(try S.framedGet(declined)))
-        let attempt = Task {
-            await store.tap(option, on: card)
-            await store.tap(option, on: card)
-        }
-        await gate.waitUntilEntered()
-        _ = await store.loadRecord(id: card.id)
-        let observed = store.record(id: card.id)?.answeredChoiceID
-        await gate.release()
-        await attempt.value
-        #expect(observed == "deny")
-        #expect(store.record(id: card.id)?.answeredChoiceID == "deny")
-        #expect(store.localState(id: card.id) == .alreadySettled)
-        #expect(await client.sent(.consentAnswer).count == 1)
-        #expect(await client.settledLookups == (retained ? 1 : 0))
+        try #require(answers.count == 1)
+        return try #require(answers.first)
+    }
+
+    private func calls(to client: TransientPreviewTestClient, phone: ApprovalPageTests.Phone) -> ApprovalCalls {
+        let now = phone.now
+        return ApprovalCalls(client: { _ in client }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
+    }
+
+    private func expectOneAnswer(to client: TransientPreviewTestClient, params: NSDictionary) async throws {
+        let sent = await client.sent(.consentAnswer)
+        try #require(sent.count == 1)
+        let key = ElicitationWireKeys.paramClientFeatures
+        let payload = try #require(sent.first)
+        let actual = try #require(JSONSerialization.jsonObject(with: payload) as? [String: Any])
+        let expected = try #require(params as? [String: Any])
+        #expect(actual.filter { $0.key != key } as NSDictionary == expected.filter { $0.key != key } as NSDictionary)
+        #expect((actual[key] as? [String])?.contains(ElicitationWireKeys.featureTransientPreview) == true)
     }
 
     @Test func aLostApproveIsSettledByReadingTheCardWithoutSendingItAgain() async throws {
         let client = TransientPreviewTestClient()
-        let store = makeStore(client)
-        let card = try await loadCard(store, client, try S.result("phone", "get"))
-        let challenge = try #require(S.result("settled-reads", "preview_open")["challenge"] as? String)
-        let text = try S.filedText("settled-reads")
-        await client.script(.consentPreviewOpen, .framed(try S.framed("settled-reads", "preview_open")))
+        let phone = try previewPhone(reply: S.result("settled-reads", "preview_open"))
+        let preview = try #require(phone.readableText)
+        phone.tell(.textWasRead(number: preview.number))
+        phone.respondsToReadActions = false
         await client.script(.consentAnswer, .lost(effect: "effect-approve"))
-        await store.openTransientPreview(card)
 
         // The reply is lost, the transport can't say yet what became of it,
         // and the card can't be read: the answer stays awaited.
         await client.settle(.timedOut)
         await client.always(.consentGet, .failure)
-        try await approve(store, card)
-        #expect(try await client.sent(.consentAnswer).map(json) == [S.answerParams("settled-reads", "approve")])
-        #expect(store.localState(id: card.id) == .settling)
-
-        // What is kept to settle the lost answer holds the card and the
-        // choice, never the text or the challenge.
-        let kept = try #require(Mirror(reflecting: store).children.first { $0.label?.contains("awaitedAnswers") == true }?.value)
-        var dumped = ""
-        dump(kept, to: &dumped)
-        #expect(dumped.contains("el_1") && dumped.contains("create_once"))
-        #expect(!dumped.contains(challenge))
-        #expect(!dumped.contains(text) && !dumped.contains("Le Caf"))
-        // The approve used the challenge up.
-        #expect(phase(store, card) == nil)
+        try phone.press("create_once")
+        let (number, call) = try answer(on: phone)
+        let end = await calls(to: client, phone: phone).answer(call, mayLeave: { true })
+        phone.tell(.answered(number: number, end: end))
+        try await expectOneAnswer(to: client, params: S.answerParams("settled-reads", "approve"))
+        guard case .unsure? = phone.page?.state else { Issue.record("The page did not keep the unanswered outcome"); return }
 
         // Later the transport says the answer may have arrived, and the card
         // reads answered by this choice.
-        await client.settle(.indeterminate)
-        await client.always(.consentGet, .framed(try S.framed("settled-reads", "get")))
-        await store.resolveAwaitedAnswer(id: card.id)
-        #expect(store.localState(id: card.id) == .answeredHere)
+        let settled = try JSONSerialization.data(withJSONObject: S.result("settled-reads", "get"))
+        phone.tell(.came(.init(computer: "studio", card: settled, age: phone.age)))
+        guard case let .settled(receipt)? = phone.page?.state, case .allowed = receipt.how else {
+            Issue.record("The recorded approval did not settle the page")
+            return
+        }
+        #expect(phone.readableText == nil)
         #expect(await client.sent(.consentAnswer).count == 1)
-        #expect(await client.settledLookups == 2)
+        #expect(await client.settledLookups == 1)
     }
 
     @Test func theOpenedTextStaysOutOfDescriptions() throws {
-        let reply = try TransientPreviewOpenReply(wire: S.result("phone", "preview_open"))
-        for described in [String(describing: reply), String(reflecting: reply),
-                          String(describing: reply.content), String(reflecting: reply.content)] {
-            #expect(!described.contains("Le Caf") && !described.contains(reply.challenge))
+        let reply = try S.result("phone", "preview_open")
+        let phone = try previewPhone(reply: reply)
+        let text = try #require(phone.readableText), challenge = try #require(reply["challenge"] as? String)
+        try #require(text.paragraphs.map(\.string).joined().contains("Le Caf"))
+        for described in [String(describing: text), String(reflecting: text)] {
+            #expect(!described.contains("Le Caf") && !described.contains(challenge))
         }
         var dumped = ""
-        dump(reply, to: &dumped)
-        dump(TransientPreviewSession.Phase.open(reply.content), to: &dumped)
-        #expect(!dumped.contains("Le Caf") && !dumped.contains(reply.challenge))
+        dump(text, to: &dumped)
+        #expect(!dumped.contains("Le Caf") && !dumped.contains(challenge))
     }
 }

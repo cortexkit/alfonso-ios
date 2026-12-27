@@ -191,17 +191,13 @@ struct ConsentCardExplanationTests {
 
     @Test func authorBlocksPrecedeSummaryAndKeepLiteralText() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        let card = try String(contentsOf: root.appendingPathComponent("Alfonso/Elicitations/ElicitationCardView.swift"), encoding: .utf8)
-        let markers = ["headerSection", "if let changes = record.changes", "if let explanation = record.explanation", "if let preview = record.preview"]
+        let card = try String(contentsOf: root.appendingPathComponent("Alfonso/Approvals/ApprovalPageView.swift"), encoding: .utf8)
+        let markers = ["private func whatBlocks", "if let changes = what.changes", "if let explanation = what.explanation", "if let preview = what.preview"]
         let positions = try markers.map { marker in try #require(card.range(of: marker)?.lowerBound) }
         #expect(positions == positions.sorted())
-        #expect(card.contains("ElicitationAuthorTextBlock.explanation(explanation, expanded: explanationExpanded"))
-        let previewStart = try #require(card.range(of: "private func previewSection")?.lowerBound)
-        let previewEnd = try #require(card.range(of: "private func dryRunSection")?.lowerBound)
-        let preview = String(card[previewStart..<previewEnd])
-        #expect(preview.contains("ApprovalUI.selectable(preview.text)"))
-        let structured = try String(contentsOf: root.appendingPathComponent("Alfonso/Elicitations/ElicitationStructuredSections.swift"), encoding: .utf8)
-        #expect(card.contains("ApprovalHorizontalSource(code.text)") && structured.contains(".monospacedSystemFont(ofSize: 13, weight: .regular)"), "source stays monospaced")
+        #expect(card.contains("ApprovalExplanation(explanation.text.text, expanded: expanded.contains(\"explanation\")"))
+        #expect(card.contains("labeledBlock(\"preview\", preview)") && card.contains("ApprovalUI.selectable(one.text.text)"))
+        #expect(card.contains("ApprovalHorizontalSource(source.text.text)"), "source has its monospaced rendering")
         let block = try String(contentsOf: root.appendingPathComponent("Alfonso/Elicitations/ElicitationAuthorTextBlock.swift"), encoding: .utf8)
         #expect(block.contains("ApprovalUI.block(block.label, [ApprovalUI.selectable(block.text)])"))
         #expect(!block.contains("lineLimit"))

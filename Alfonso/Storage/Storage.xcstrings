@@ -1,0 +1,402 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "set_storage": {
+      "comment": "Title of the page that lists what the app keeps on the phone and how much room it takes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage"
+          }
+        }
+      }
+    },
+    "store_ask_all": {
+      "comment": "Question after the button Clear all on the page Storage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear all saved data?"
+          }
+        }
+      }
+    },
+    "store_ask_all_text": {
+      "comment": "Below “Clear all saved data?” “Waiting to send” is the title of one row of the list, so use the same words as there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything here except Waiting to send is removed from this phone. Chats, rooms and pictures load again from paired computers."
+          }
+        }
+      }
+    },
+    "store_chats": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Title of a row.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved chats"
+          }
+        }
+      }
+    },
+    "store_chats_after": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Second grey line under “Saved chats”: what happens after it was cleared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chats load again from paired computers when opened"
+          }
+        }
+      }
+    },
+    "store_chats_clear": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. VoiceOver label of the button Clear beside “Saved chats”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Saved chats"
+          }
+        }
+      }
+    },
+    "store_chats_detail": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Grey line under “Saved chats”: what that is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies of your chats, so they open instantly"
+          }
+        }
+      }
+    },
+    "store_clear": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Button beside each kind of data; it deletes the copies from the phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        }
+      }
+    },
+    "store_clear_all": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Button below the list, and in the question that follows; it deletes all copies from the phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear all"
+          }
+        }
+      }
+    },
+    "store_counting": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. In place of a size that is still being worked out.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counting…"
+          }
+        }
+      }
+    },
+    "store_creatures": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Title of a row. Each Fonso has a drawn creature as its picture.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creatures"
+          }
+        }
+      }
+    },
+    "store_creatures_after": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Second grey line under “Creatures”: what happens after it was cleared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loaded again from paired computers"
+          }
+        }
+      }
+    },
+    "store_creatures_clear": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. VoiceOver label of the button Clear beside “Creatures”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Creatures"
+          }
+        }
+      }
+    },
+    "store_creatures_detail": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Grey line under “Creatures”: what that is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What draws each Fonso's creature"
+          }
+        }
+      }
+    },
+    "store_kept": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Below the total size, in large digits.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kept on this phone"
+          }
+        }
+      }
+    },
+    "store_logs": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Title of a row.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logs"
+          }
+        }
+      }
+    },
+    "store_logs_clear": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. VoiceOver label of the button Clear beside “Logs”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Logs"
+          }
+        }
+      }
+    },
+    "store_logs_text": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Grey line under “Logs”: what that is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection log and similar records"
+          }
+        }
+      }
+    },
+    "store_previews": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Title of a row.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture previews"
+          }
+        }
+      }
+    },
+    "store_previews_after": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Second grey line under “Picture previews”: what happens after it was cleared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They load again when shown"
+          }
+        }
+      }
+    },
+    "store_previews_clear": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. VoiceOver label of the button Clear beside “Picture previews”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Picture previews"
+          }
+        }
+      }
+    },
+    "store_previews_detail": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Grey line under “Picture previews”: what that is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small previews of pictures in chats (up to 64 MB)"
+          }
+        }
+      }
+    },
+    "store_rooms": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Title of a row. Rooms are group conversations; boards are the Fonsos' lists of work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rooms and boards"
+          }
+        }
+      }
+    },
+    "store_rooms_after": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Second grey line under “Rooms and boards”: what happens after it was cleared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They load again when opened"
+          }
+        }
+      }
+    },
+    "store_rooms_clear": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. VoiceOver label of the button Clear beside “Rooms and boards”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Rooms and boards"
+          }
+        }
+      }
+    },
+    "store_rooms_detail": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Grey line under “Rooms and boards”: what that is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last copy of each room and board"
+          }
+        }
+      }
+    },
+    "store_sent_photos": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Title of a row.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos you sent"
+          }
+        }
+      }
+    },
+    "store_sent_photos_after": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Second grey line under “Photos you sent”: what happens after it was cleared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The chat shows the computer's copy instead"
+          }
+        }
+      }
+    },
+    "store_sent_photos_clear": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. VoiceOver label of the button Clear beside “Photos you sent”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Photos you sent"
+          }
+        }
+      }
+    },
+    "store_sent_photos_detail": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Grey line under “Photos you sent”: what that is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full-size copies of photos you sent (up to 300 MB)"
+          }
+        }
+      }
+    },
+    "store_waiting": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Title of a row.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting to send"
+          }
+        }
+      }
+    },
+    "store_waiting_after": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Second grey line under “Waiting to send”: what happens after it was cleared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Never cleared here: they stay until they are sent or you delete them in their chat"
+          }
+        }
+      }
+    },
+    "store_waiting_detail": {
+      "comment": "On the page Storage, which lists what the app keeps on the phone. Grey line under “Waiting to send”: what that is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages, photos, files, voice messages and shares not yet sent"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

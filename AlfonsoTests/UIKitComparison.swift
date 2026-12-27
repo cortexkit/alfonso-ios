@@ -503,12 +503,14 @@ enum UIKitComparison {
         return texts.compactMap { $0 } + view.subviews.flatMap { visibleTexts(in: $0) }
     }
 
-    /// Opens what a card folds away under "Details".
-    static func openDetails(in window: UIWindow) throws {
-        func button(_ view: UIView) -> UIView? { view is UIControl && view.accessibilityLabel == "Details" ? view : view.subviews.lazy.compactMap(button).first }
-        let details = try #require(button(window))
-        try #require(details.accessibilityActivate())
-        window.layoutIfNeeded()
+    /// An open approval draws its details as a heading, not a control the reader has to open.
+    static func waitForApprovalDetails(in window: UIWindow) async throws {
+        try #require(await WatchTestSupport.eventually {
+            window.layoutIfNeeded()
+            return accessibility(in: window).contains {
+                $0.label?.caseInsensitiveCompare("Details") == .orderedSame && $0.traits & UIAccessibilityTraits.button.rawValue == 0
+            }
+        })
     }
 
     static func accessibility(in window: UIWindow) -> [Element] {

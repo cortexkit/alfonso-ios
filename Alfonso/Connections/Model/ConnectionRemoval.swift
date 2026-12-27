@@ -13,12 +13,12 @@ struct ConnectionRemovalReview {
 }
 
 enum ConnectionRemovalAvailability {
-    case available(ConnectionRemovalReview), unverifiable, pending(PermissionGrant, message: String?), checking(String), disabled
+    case available(ConnectionRemovalReview), unverifiable, pending(PermissionGrant, PermissionPendingAnswer, computer: String), checking(TroubleNote), disabled
 
-    var reason: String? {
+    var reason: TroubleNote? {
         switch self {
-        case .unverifiable: PermissionRuleRemovalCopy.unverifiable
-        case .pending(let grant, let message): message ?? PermissionRuleRemovalCopy.pending(for: grant)
+        case .unverifiable: TroubleNote(PermissionRuleRemovalCopy.unverifiable)
+        case .pending(let grant, let answer, let computer): answer.note(for: grant, on: computer)
         case .checking(let line): line
         case .available, .disabled: nil
         }
@@ -29,7 +29,9 @@ extension ConnectionsModel {
     func removal(of rule: ConnectionWire.Rule, in presentation: ConnectionPresentation) -> ConnectionRemovalAvailability {
         guard accepts(presentation), policyRuleMatches(rule), let grants = inventory.value,
               let grant = rule.joinedGrant(in: grants), let source = source(for: presentation.key) else { return .unverifiable }
-        if grant.revokePending { return .pending(grant, message: removals.pendingMessage(for: grant, computerID: source.id)) }
+        if grant.revokePending {
+            return .pending(grant, removals.pendingAnswer(for: grant, computerID: source.id) ?? .init(), computer: source.name)
+        }
         if let line = removals.statusLine(for: grant, computerID: source.id) { return .checking(line) }
         guard canEdit(.permissionsRevoke, in: presentation) else { return .disabled }
         return .available(.init(presentation: presentation, revision: decisionID, rule: rule, grant: grant, computerName: source.name))
@@ -52,7 +54,7 @@ extension ConnectionsModel {
             return begin(.remove(review), in: review.presentation)
         case .available: report(.removalChanged)
         case .unverifiable: report(.removalUnverifiable)
-        case .pending(let grant, let message): report(.removalPending(grant, message: message))
+        case .pending(let grant, let answer, _): report(.removalPending(grant, answer))
         case .disabled, .checking: break
         }
         return false
@@ -86,21 +88,21 @@ extension ConnectionsModel {
         case .attempt(let attempt, let receipt):
             pending[key]?.removalReceipt = receipt
             switch attempt.result {
-            case .success(let outcome): concludeRemoval(outcome, review: review, id: id)
+            case .success(let outcome): concludeRemoval(outcome, attempt.causes, review: review, id: id)
             case .failure(let error): mutationFailed(error, effect: attempt.effect, key: key, id: id)
             }
         }
     }
 
-    func concludeRemoval(_ outcome: PermissionRevokeOutcome?, review: ConnectionRemovalReview, id: UUID) {
+    func concludeRemoval(_ outcome: PermissionRevokeOutcome?, _ causes: Trouble.Causes?, review: ConnectionRemovalReview, id: UUID) {
         let key = review.presentation.key
         switch outcome {
         case .revoked, .stopping, .revokedMore, .alreadyGone:
             startReadback(.confirmed(ruleID: nil, unchanged: false), key: key)
         case .pending(let message):
             refreshAfterMutation(for: key)
-            finish(.removalPending(review.grant, message: message), key: key, id: id)
-        case .refused(let code): finish(.failed(code: code, field: nil), key: key, id: id)
+            finish(.removalPending(review.grant, .init(message: message, causes: causes)), key: key, id: id)
+        case .refused(let code): finish(.failed(code: code, field: nil, causes: causes), key: key, id: id)
         case .moduleUnreachable, .unknown, nil:
             startReadback(.uncertain, key: key)
         }

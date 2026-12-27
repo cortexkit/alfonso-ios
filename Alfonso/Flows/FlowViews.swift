@@ -83,7 +83,8 @@ final class FlowSheet: MenuScrollPage {
         let keyNeedsVisible: [FlowKeyNeed]
         let keyBindingIsLive: Bool
         let loadFailed: Bool
-        let outcome: String?
+        let loadCauses: Trouble.Causes?
+        let outcome: FlowUninstallOutcome?
         let manifestOpen: Bool
         let ages: [String]
         let zone: String?
@@ -106,6 +107,8 @@ final class FlowSheet: MenuScrollPage {
     private let uninstall: (() async -> FlowUninstallOutcome)?
     private var details: FlowDetails?
     private var loadFailed = false
+    /// Why the details couldn't be read, if the computer has said it.
+    private var loadCauses: Trouble.Causes?
     private var uninstalling = false
     private var outcome: FlowUninstallOutcome?
     private var manifestOpen = false
@@ -128,6 +131,8 @@ final class FlowSheet: MenuScrollPage {
     /// can only uninstall.
     var controls: FlowControls? { didSet { seenRow = controls?.row() } }
     var onDismiss: (() -> Void)?
+    /// Opens a place where the person can do something about a reason. It has to close this sheet first.
+    var openPlace: ((TroublePlace) -> Void)?
     var configurationTarget: ((FlowSummary) -> (ConfigurationClient, ConfigurationModel.Agent)?)?
 
     init(flow: FlowSummary, audience: String, computerName: String? = nil, showsComputer: Bool = true,
@@ -257,7 +262,7 @@ final class FlowSheet: MenuScrollPage {
         return MenuRenderToken(RenderToken(summary: summary, details: details, buttons: shownButtons, underway: underway,
             switchNotice: controls?.notice, keyNotice: keyNotice, keyNeedsVisible: visibleKeyNeeds,
             keyBindingIsLive: keyRoute?.bindingIsLive == true, loadFailed: loadFailed,
-            outcome: outcome?.message(computerName: computerName), manifestOpen: manifestOpen,
+            loadCauses: loadCauses, outcome: outcome, manifestOpen: manifestOpen,
             ages: times.map { FlowPresentation.age(of: $0, now: now) }, zone: zoneID(), minute: floor(now.timeIntervalSince1970 / 60),
             creatures: named.map { $0.flatMap(creature).map(ObjectIdentifier.init) }))
     }
@@ -328,7 +333,9 @@ final class FlowSheet: MenuScrollPage {
         if let hold = value.installHold {
             items.append(.text(FlowPresentation.holdDetail(hold, computerName: computerName), FlowRow.meta, PaperPalette.inkSoft, width: width))
         }
-        if let moved = AgentNameLine.writeIfAny(agentName: agentName, { names in
+        if let trouble = value.trouble(on: computerName) {
+            items.append(reason(trouble, PaperPalette.inkSoft, width: width, category: layout.category))
+        } else if let moved = AgentNameLine.writeIfAny(agentName: agentName, { names in
             FlowPresentation.movedDetail(value, computerName: computerName, agentName: names.name)
         }) { items.append(layout.meta(moved, width: width, creature: creature)) }
         if let purpose = FlowRow.trimmed(FlowPresentation.purposeBelowTitle(value)) {
@@ -368,6 +375,11 @@ final class FlowSheet: MenuScrollPage {
 }
 
 private extension FlowSheet {
+    /// Why something is as it is. Most of this page keeps its size at every text size, and a reason between such texts does, too.
+    func reason(_ trouble: Trouble, _ color: UIColor, width: CGFloat, category: UIContentSizeCategory = .large) -> MenuBox {
+        TroubleView.box(trouble, look: .line(.footnote, color), width: width, category: category, text: CauseText(now: now), open: openPlace)
+    }
+
     func keyRows(_ layout: FlowBrowserLayout) -> MenuBox? {
         guard let route = keyRoute else { return nil }
         var boxes: [MenuBox] = []
@@ -454,7 +466,8 @@ private extension FlowSheet {
         } else if loadFailed {
             let retry = MenuBox.text(String(localized: .Flows.tryAgain), PaperText.font(15, weight: .semibold, design: .rounded), PaperPalette.ink, width: width)
                 .action(String(localized: .Flows.tryAgain)) { [weak self] in self?.load() }
-            rows.append(.column([note(String(localized: .Flows.flowDetailsUnread), width), retry], gap: 8))
+            let why = Trouble(automations: loadCauses, on: computerName).map { reason($0, PaperPalette.inkSoft, width: width - 4).inset(x: 2) }
+            rows.append(.column([why ?? note(String(localized: .Flows.flowDetailsUnread), width), retry], gap: 8))
         } else {
             rows.append(MenuBox.line([.spinner(), .text(String(localized: .Flows.flowDetailsReading), FlowRow.meta, PaperPalette.inkSoft, width: width - 30)], gap: 8).inset(x: 2))
         }
@@ -478,10 +491,20 @@ private extension FlowSheet {
             pieces.append(.text(trigger, PaperText.font(12, design: .monospaced), PaperPalette.inkSoft, width: visibleWidth, lines: 1))
             copy.append(trigger)
         }
-        if let error = FlowPresentation.runError(run.error) {
-            pieces.append(.text(error, PaperText.font(13), run.outcome == "failed" ? PaperPalette.brick : PaperPalette.inkSoft,
-                                width: visibleWidth, lines: 3))
-            copy.append(error)
+        let trouble = run.trouble(on: computerName)
+        let errorColor = run.outcome == "failed" ? PaperPalette.brick : PaperPalette.inkSoft
+        let error = run.errorLine(hasReason: trouble != nil).map {
+            ($0, MenuBox.text($0, PaperText.font(13), errorColor, width: visibleWidth, lines: 3))
+        }
+        if let trouble {
+            // The reason can have a button, so the row can't be one element for VoiceOver.
+            let facts = MenuBox.column(pieces, gap: 4).combined(copy.joined(separator: ", "))
+            let parts = [facts, reason(trouble, errorColor, width: visibleWidth), error?.1].compactMap { $0 }
+            return MenuBox.column(parts, gap: 4).inset(x: 16, top: 12, bottom: 12, width: width)
+        }
+        if let (words, box) = error {
+            pieces.append(box)
+            copy.append(words)
         }
         return MenuBox.column(pieces, gap: 4).inset(x: 16, top: 12, bottom: 12, width: width).combined(copy.joined(separator: ", "))
     }
@@ -562,13 +585,16 @@ private extension FlowSheet {
             return .column([button, silent.inset(x: 2, bottom: 6)], gap: 8)
         }
         if let notice = controls?.notice {
-            let text = MenuBox.text(notice.message(computerName: computerName), PaperText.font(14), PaperPalette.brick, width: width - 4)
+            let text = notice.trouble(on: computerName).map { reason($0, PaperPalette.brick, width: width - 4) }
+                ?? MenuBox.text(notice.message(computerName: computerName), PaperText.font(14), PaperPalette.brick, width: width - 4)
             // It is about Pause or Resume, which stand first.
             rows.insert(text.inset(x: 2, bottom: 6), at: shown.first.map { $0 == .uninstall ? 0 : 1 } ?? 0)
         }
         if let outcome {
-            rows.append(MenuBox.text(outcome.message(computerName: computerName), PaperText.font(14),
-                outcome.changedTheList ? PaperPalette.inkSoft : PaperPalette.brick, width: width - 4).inset(x: 2))
+            let text = outcome.trouble(on: computerName).map { reason($0, PaperPalette.brick, width: width - 4) }
+                ?? MenuBox.text(outcome.message(computerName: computerName), PaperText.font(14),
+                    outcome.changedTheList ? PaperPalette.inkSoft : PaperPalette.brick, width: width - 4)
+            rows.append(text.inset(x: 2))
         }
         return rows.isEmpty ? nil : .column(rows, gap: 10)
     }
@@ -601,6 +627,7 @@ private extension FlowSheet {
     func load() {
         guard read == nil else { return }
         loadFailed = false
+        loadCauses = nil
         refresh()
         let loadDetails = loadDetails
         let keyRoute = keyRoute
@@ -627,7 +654,10 @@ private extension FlowSheet {
                 self?.keyStatusMissing = result == nil
             } catch is CancellationError {
             } catch {
-                if !Task.isCancelled { self?.loadFailed = true }
+                if !Task.isCancelled {
+                    self?.loadFailed = true
+                    self?.loadCauses = Trouble.Causes(refusal: error)
+                }
             }
             guard !Task.isCancelled else { return }
             self?.read = nil
@@ -666,6 +696,6 @@ extension FlowSheet {
     }
 
     static func date(_ epochMs: Int64) -> String {
-        Date(timeIntervalSince1970: Double(epochMs) / 1_000).formatted(date: .abbreviated, time: .shortened)
+        SentenceValues().dayAndTime(Date(timeIntervalSince1970: Double(epochMs) / 1_000), year: .always)
     }
 }

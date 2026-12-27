@@ -234,7 +234,7 @@ extension ProcessPasteboardTests {
             // HEIC-to-JPEG transcoding overran it twice in one day when concurrent
             // test suites saturated the CPU, failing runs whose behaviour was
             // correct but slow.
-            let deadline = ContinuousClock.now.advanced(by: .seconds(10))
+            let deadline = ContinuousClock.now.advanced(by: .seconds(30))
             while ContinuousClock.now < deadline {
                 if await predicate() { return true }
                 try? await Task.sleep(for: .milliseconds(5))

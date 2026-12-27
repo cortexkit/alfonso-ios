@@ -272,7 +272,7 @@ extension ConfigurationModel {
         if !saved { saved = await turnOnPlugin(id, planned: draft.pluginRows[id], .init(), client, agent) }
         guard pendingCheck == nil else { return }
         if outdatedPlugins[id] != nil { saved = await signOutdatedPlugins(isRestSaved: false, client, agent) == true }
-        if saved, targetIsCurrent(), draft.count == 0, pluginRemovals.isEmpty { status = "Saved" }
+        if saved, targetIsCurrent(), draft.count == 0, pluginRemovals.isEmpty { status = String(localized: .Configuration.makeupSaved) }
     }
 }
 

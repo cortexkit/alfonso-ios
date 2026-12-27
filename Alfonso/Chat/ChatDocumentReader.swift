@@ -70,11 +70,11 @@ final class ChatDocumentReaderModel {
         }
     }
 
-    /// The word the reader page's notices use for the document, as in
+    /// Whether the reader page's notices call the document a file, as in
     /// "Couldn't fetch this file."
-    var noun: String {
-        if case .file = document { return "file" }
-        return "document"
+    var isFile: Bool {
+        if case .file = document { return true }
+        return false
     }
 
     /// Fetches the document. For a file this conversation has read before,
@@ -151,8 +151,8 @@ final class ChatDocumentReaderModel {
         } catch let stop as DocumentRead.Stop {
             switch stop {
             case let .tooLarge(size): reading = .refused(Self.tooLarge(size))
-            case .keptChanging: reading = .failed("The file kept changing while it was read.")
-            case .stalled: reading = .failed("\(scope.computerName ?? "The computer") stopped sending it partway.")
+            case .keptChanging: reading = .failed(String(localized: .Chat.documentKeptChanging))
+            case .stalled: reading = .failed(String(localized: .Chat.documentStalled(computer: scope.computerName)))
             }
         } catch let error as ManagementCallError where error.code != nil {
             reading = Self.refusal(error, computerName: scope.computerName) ?? .failed(nil)
@@ -193,20 +193,20 @@ final class ChatDocumentReaderModel {
     /// code this build doesn't know, which is shown as a failure to retry.
     static func refusal(_ error: ManagementCallError, computerName: String? = nil) -> DocumentReading? {
         switch error.code {
-        case "file_missing": .refused("The file isn't there anymore.")
-        case "not_a_regular_file": .refused("This isn't a file.")
-        case "path_denied": .refused("\(computerName ?? "The computer") doesn't let the phone open this file.")
-        case "file_too_large": .refused("It's too large to open on the phone.")
-        case "caller_not_phone": .refused("Only a paired phone can open files from \(computerName ?? "the computer").")
-        case "artifact_not_byte_backed": .refused("It's a link, with no file to show.")
-        case "artifact_unknown": .refused("\(computerName ?? "The computer") doesn't have it anymore.")
-        case "artifact_foreign_project": .refused("\(computerName ?? "The computer") doesn't share it with the phone.")
+        case "file_missing": .refused(String(localized: .Chat.documentMissing))
+        case "not_a_regular_file": .refused(String(localized: .Chat.documentNotFile))
+        case "path_denied": .refused(String(localized: .Chat.documentDenied(computer: computerName)))
+        case "file_too_large": .refused(String(localized: .Chat.documentTooLarge))
+        case "caller_not_phone": .refused(String(localized: .Chat.documentPairedOnly(computer: computerName)))
+        case "artifact_not_byte_backed": .refused(String(localized: .Chat.documentLink))
+        case "artifact_unknown": .refused(String(localized: .Chat.documentGone(computer: computerName)))
+        case "artifact_foreign_project": .refused(String(localized: .Chat.docNotOffered(computer: computerName)))
         default: nil
         }
     }
 
     private static func tooLarge(_ size: Int) -> String {
-        "At \(AskDetailView.byteCountText(size)), it's too large to open on the phone."
+        String(localized: .Chat.docTooLargeAt(size: AskDetailView.byteCountText(size)))
     }
 
     /// A path's folder, with the home folder written as `~`. A Windows folder

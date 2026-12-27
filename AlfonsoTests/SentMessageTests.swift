@@ -202,7 +202,7 @@ struct SentMessageLabelTests {
         let now = Date()
         let label = TranscriptRowView.sentLabel(for: now, now: now, calendar: calendar)
         #expect(label.hasPrefix("Sent "))
-        #expect(label.contains(now.formatted(date: .omitted, time: .shortened)))
+        #expect(label.contains(SentenceValues().time(now)))
     }
 
     /// Older messages must NOT show a bare clock time: "Sent 09:41" on a

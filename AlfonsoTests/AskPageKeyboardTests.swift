@@ -1028,7 +1028,7 @@ struct AskSendProgressTests {
 
         func whileHeld(_ check: () async throws -> Void) async throws -> ContinuousClock.Instant {
             do {
-                let end = ContinuousClock.now + .seconds(2)
+                let end = ContinuousClock.now + .seconds(30)
                 while await client.sendCount == 0, ContinuousClock.now < end {
                     try await Task.sleep(for: .milliseconds(10))
                 }

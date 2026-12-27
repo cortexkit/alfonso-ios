@@ -176,6 +176,8 @@ final class QuotasModel {
         let kind: String?
         let outcome: SavedResetOutcome
         let requestID: String?
+        /// The computer's reason for ``outcome``, only to say it.
+        var causes: Trouble.Causes? = nil
     }
 
     func useSavedReset(for account: QuotaAccounts.Account, kind: String? = nil) async -> SavedResetReply {
@@ -184,17 +186,18 @@ final class QuotasModel {
         guard !target.inFlight, target.offersHold, kind.map(target.allowedKinds.contains) ?? true else {
             return .init(computerID: target.computerID, kind: kind, outcome: .notSent, requestID: target.openRequestID)
         }
-        let outcome = await useSavedReset(target.entry, computerID: target.computerID, kind: kind, at: time)
+        let answer = await answerToSavedReset(target.entry, computerID: target.computerID, kind: kind, at: time), outcome = answer.outcome
         let requestID = outcome.settlesRequest ? nil : openRequest(target.entry, computerID: target.computerID, at: time)?.id
-        return .init(computerID: target.computerID, kind: kind, outcome: outcome, requestID: requestID)
+        return .init(computerID: target.computerID, kind: kind, outcome: outcome, requestID: requestID, causes: answer.causes)
     }
 
     func checkSavedReset(for account: QuotaAccounts.Account) async -> SavedResetReply? {
         let time = now()
         let target = savedResetTarget(for: account, at: time)
-        guard !target.inFlight, let outcome = await checkSavedReset(target.entry, computerID: target.computerID, at: time)
+        guard !target.inFlight, let answer = await answerToSavedResetCheck(target.entry, computerID: target.computerID, at: time)
         else { return nil }
-        return .init(computerID: target.computerID, kind: target.openKind, outcome: outcome, requestID: target.openRequestID)
+        return .init(computerID: target.computerID, kind: target.openKind, outcome: answer.outcome, requestID: target.openRequestID,
+                     causes: answer.causes)
     }
 
     private func openRequest(_ entry: QuotaEntry, computerID: String, at time: Date) -> SavedResetRequests.Request? {
@@ -252,39 +255,43 @@ final class QuotasModel {
     /// A hold repeats a still-open request's ID (`SavedResetRequests`), instead
     /// of using a second reset.
     func useSavedReset(_ entry: QuotaEntry, computerID: String, kind: String? = nil, at date: Date? = nil) async -> SavedResetOutcome {
+        await answerToSavedReset(entry, computerID: computerID, kind: kind, at: date).outcome
+    }
+
+    private func answerToSavedReset(_ entry: QuotaEntry, computerID: String, kind: String?, at date: Date?) async -> SavedResetAnswer {
         let sentAt = date ?? now()
         let route = savedResetRoute(entry, readingComputerID: computerID, at: sentAt)
         guard let computer = computers.first(where: { $0.id == computerID }),
               let account = entry.account, route.id == computerID, !route.inFlight
-        else { return .notSent }
+        else { return .init(.notSent) }
         let key = savedResetKey(entry, account: account, computerID: computerID)
         if entry.provider == "claude" {
-            guard let kind, canUseSavedReset(entry, computerID: computerID, kind: kind, at: sentAt) else { return .notSent }
-        } else if entry.provider != "codex" || kind != nil { return .notSent }
+            guard let kind, canUseSavedReset(entry, computerID: computerID, kind: kind, at: sentAt) else { return .init(.notSent) }
+        } else if entry.provider != "codex" || kind != nil { return .init(.notSent) }
         guard seatsAwaitingRead[computerID]?.contains(key) != true,
               let request = resetRequests.request(for: key, kind: kind, sendingAt: sentAt)
-        else { return .notSent }
+        else { return .init(.notSent) }
         resetsInFlight[key] = ResetFlight(kind: kind)
         resetRevision += 1
         defer { resetsInFlight[key] = nil }
-        let outcome: SavedResetOutcome
+        let answer: SavedResetAnswer
         do {
             let reply = try await computer.client.callTracked(
                 method: FedOperation.usageUseSavedReset.rawValue,
                  params: request.params(provider: entry.provider, account: account, personId: entry.personId))
-            outcome = SavedResetOutcome(reply: reply.body, sentAt: sentAt, expectedPersonId: entry.personId)
+            answer = SavedResetAnswer(reply: reply.body, sentAt: sentAt, expectedPersonId: entry.personId)
         } catch let tracked as ManagementTrackedCallError {
             if let effect = tracked.lostReplyEffect {
                 resetRequests.rememberEffect(effect, for: key)
-                outcome = await savedResetRecord(effect: effect, computer: computer, sentAt: sentAt, personId: entry.personId)
+                answer = await savedResetRecord(effect: effect, computer: computer, sentAt: sentAt, personId: entry.personId)
             } else {
-                outcome = SavedResetOutcome(failure: tracked.underlying)
+                answer = SavedResetAnswer(failure: tracked.underlying)
             }
         } catch {
-            outcome = SavedResetOutcome(failure: error)
+            answer = SavedResetAnswer(failure: error)
         }
-        await finishSavedReset(outcome, key: key, computer: computer, entry: entry)
-        return outcome
+        await finishSavedReset(answer.outcome, key: key, computer: computer, entry: entry)
+        return answer
     }
 
     func hasSavedResetToCheck(_ entry: QuotaEntry, computerID: String, at date: Date? = nil) -> Bool {
@@ -294,6 +301,10 @@ final class QuotasModel {
     }
 
     func checkSavedReset(_ entry: QuotaEntry, computerID: String, at date: Date? = nil) async -> SavedResetOutcome? {
+        await answerToSavedResetCheck(entry, computerID: computerID, at: date)?.outcome
+    }
+
+    private func answerToSavedResetCheck(_ entry: QuotaEntry, computerID: String, at date: Date?) async -> SavedResetAnswer? {
         let time = date ?? now()
         let route = savedResetRoute(entry, readingComputerID: computerID, at: time)
         guard let computer = computers.first(where: { $0.id == computerID }),
@@ -302,10 +313,10 @@ final class QuotasModel {
         guard let request = resetRequests.openRequest(for: key, at: time), let effect = resetRequests.effect(for: key, at: time) else { return nil }
         resetsInFlight[key] = ResetFlight(kind: request.kind)
         defer { resetsInFlight[key] = nil }
-        let outcome = await savedResetRecord(effect: effect, computer: computer,
+        let answer = await savedResetRecord(effect: effect, computer: computer,
                                             sentAt: request.sentAt, personId: entry.personId)
-        await finishSavedReset(outcome, key: key, computer: computer, entry: entry)
-        return outcome
+        await finishSavedReset(answer.outcome, key: key, computer: computer, entry: entry)
+        return answer
     }
 
     private func savedResetKey(_ entry: QuotaEntry, account: String, computerID: String) -> String {
@@ -316,13 +327,13 @@ final class QuotasModel {
         return (fields + [personId]).map { Data($0.utf8).base64EncodedString() }.joined(separator: ":")
     }
 
-    private func savedResetRecord(effect: String, computer: Computer, sentAt: Date?, personId: String?) async -> SavedResetOutcome {
+    private func savedResetRecord(effect: String, computer: Computer, sentAt: Date?, personId: String?) async -> SavedResetAnswer {
         // Read the transport's record so a lost reply doesn't require pressing the reset button again.
         switch await computer.client.settledMutation(effect: effect, method: FedOperation.usageUseSavedReset.rawValue) {
-        case let .reply(data): return SavedResetOutcome(reply: data, sentAt: sentAt, expectedPersonId: personId)
-        case let .refused(error): return SavedResetOutcome(failure: error)
-        case .notSent: return .notSent
-        case .indeterminate, .unknown: return .unconfirmed
+        case let .reply(data): return SavedResetAnswer(reply: data, sentAt: sentAt, expectedPersonId: personId)
+        case let .refused(error): return SavedResetAnswer(failure: error)
+        case .notSent: return .init(.notSent)
+        case .indeterminate, .unknown: return .init(.unconfirmed)
         }
     }
 

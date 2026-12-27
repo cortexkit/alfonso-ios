@@ -131,25 +131,20 @@ struct FlowCardStructureTests {
 
     @Test func legacyLayoutAndAllProducerFactsRemainAvailable() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        let card = try String(contentsOf: root.appendingPathComponent("Alfonso/Elicitations/ElicitationCardView.swift"), encoding: .utf8)
-        let legacy = try #require(card.range(of: "if !record.hasStructuredSections {")?.lowerBound)
-        let structured = try #require(card.range(of: "structured.rows(record, traits:")?.lowerBound)
-        let oldLayout = String(card[legacy..<structured])
-        let markers = ["headerSection", "if let changes = record.changes", "if let explanation = record.explanation",
-                       "outcomeSection", "if let preview = record.preview", "if let dryRun = record.dryRun",
-                       "if let code = record.sourceCode", "factsSection"]
-        let positions = try markers.map { try #require(oldLayout.range(of: $0)?.lowerBound) }
+        let card = try String(contentsOf: root.appendingPathComponent("Alfonso/Approvals/ApprovalPageView.swift"), encoding: .utf8)
+        let blocks = try #require(card.range(of: "private func whatBlocks")?.lowerBound)
+        let end = try #require(card.range(of: "private func labeledBlock")?.lowerBound)
+        let details = String(card[blocks..<end])
+        let markers = ["if let changes = what.changes", "if let explanation = what.explanation",
+                       "if let preview = what.preview", "if let trial = what.dryRun", "if let source = what.source", "foldedFacts(what.facts)"]
+        let positions = try markers.map { try #require(details.range(of: $0)?.lowerBound) }
         #expect(positions == positions.sorted())
-        let safety = try #require(card.range(of: "let safety = safetyRows(seconds)")?.lowerBound)
-        let answers = try #require(card.range(of: "optionsSection")?.lowerBound)
+        let safety = try #require(card.range(of: "blocks += whatBlocks(what, words, isOver:")?.lowerBound)
+        let answers = try #require(card.range(of: "blocks += answerBlocks(page, words)")?.lowerBound)
         #expect(safety < answers)
-        let sections = try String(contentsOf: root.appendingPathComponent("Alfonso/Elicitations/ElicitationStructuredSections.swift"), encoding: .utf8)
-        #expect(sections.contains("record.facts.map(Self.factRow)"))
-        #expect(sections.contains("if let preview = record.preview"))
-        #expect(sections.contains("if let dryRun = record.dryRun"))
-        #expect(sections.contains("if let target = record.target"))
-        #expect(sections.contains("ElicitationCardPresentation.moduleLine(record)"))
-        #expect(!sections.contains("manifestJSON"), "The phone must not invent an explanation from a manifest")
+        #expect(card.contains("facts.map { ($0.label.text, $0.value.text) }"))
+        #expect(card.contains("if let target = what?.target"))
+        #expect(!card.contains("manifestJSON"), "The phone must not invent an explanation from a manifest")
     }
 
     @Test(arguments: ["consent", "flow_decision", "secret_use", "config_plan", "future_kind"])

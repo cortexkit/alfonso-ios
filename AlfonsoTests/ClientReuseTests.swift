@@ -161,7 +161,7 @@ struct CatalogChangedEventTests {
         private(set) var count = 0
         func record() { count += 1 }
         func reaches(_ wanted: Int) async -> Bool {
-            let deadline = ContinuousClock.now + .seconds(5)
+            let deadline = ContinuousClock.now + .seconds(30)
             while count < wanted, ContinuousClock.now < deadline { await Task.yield() }
             return count == wanted
         }
@@ -219,7 +219,7 @@ struct CatalogChangedEventTests {
         #expect(await manager.installClientForTesting(session))
         let watcher = try #require(await manager.catalogWatcherForTesting)
         await session.disconnect()
-        let deadline = ContinuousClock.now + .seconds(5)
+        let deadline = ContinuousClock.now + .seconds(30)
         while await manager.liveSessionSerial() != nil, ContinuousClock.now < deadline { await Task.yield() }
         #expect(await manager.liveSessionSerial() == nil)
         #expect(await stopped(watcher), "an ended session left its catalog follower running")

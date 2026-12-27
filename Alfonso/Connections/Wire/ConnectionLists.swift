@@ -86,6 +86,8 @@ extension ConnectionsWire {
         /// The computer's own sentence about why the service can't be reached,
         /// with what to do about it: this computer's proxy, or a certificate.
         let problem: String?
+        /// The reasons for the same, which the app puts into words.
+        let problemCauses: Trouble.Causes?
         /// Whether Fonsos may ask the person for more access at the service.
         /// Nil where a sign-in there can't be given more.
         var asksForAccess: Bool?
@@ -98,7 +100,7 @@ extension ConnectionsWire {
 
         fileprivate enum Keys: String, CodingKey {
             case id = "connection_id", appKey = "app_key"
-            case name, purpose, account, kind, server, plugin, url, origin, owner, state, credential, tools, problem, change
+            case name, purpose, account, kind, server, plugin, url, origin, owner, state, credential, tools, problem, causes, change
             case startError = "start_error", asksForAccess = "ask_for_access"
             case accessRequest = "needs_access", missingAccess = "missing_access"
         }
@@ -132,6 +134,7 @@ extension ConnectionsWire {
             self.state = State(rawValue: state) ?? .unknown
             let words = self.state == .degraded ? (try? fields.decode(Problem.self, forKey: .problem))?.text : nil
             problem = words.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+            problemCauses = self.state == .degraded ? try? fields.decode(Trouble.Causes.self, forKey: .causes) : nil
             asksForAccess = try? fields.decode(Bool.self, forKey: .asksForAccess)
             accessRequest = try? fields.decode(AccessRequest.self, forKey: .accessRequest)
             let missing = (try? fields.decode([Missing].self, forKey: .missingAccess)) ?? []

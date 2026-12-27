@@ -136,7 +136,7 @@ final class BudgetsPage: MenuScrollPage {
         }
 
         if let failure = model.failure {
-            let lastTime = fleet.map { $0.dateText($0.reading.readAt, format: "HH:mm") }
+            let lastTime = fleet.map { $0.clock($0.reading.readAt) }
             let words = BudgetsPresentation.unavailable(failure, computerCount: model.computers.count, lastTime: lastTime)
             if fleet == nil { return [layout.paragraph(words).inset(x: 2, top: 16, bottom: 4, width: width)] }
             append(layout.note(words).inset(x: 2, top: 12, width: width))
@@ -147,7 +147,7 @@ final class BudgetsPage: MenuScrollPage {
             append(layout.note(String(localized: .Budgets.budgetsNoLimits(computer: computer)))
                 .inset(x: 2, top: 12, width: width))
         }
-        append(layout.paragraph(String(localized: .Budgets.budgetsAbout))
+        append(layout.paragraph(String(localized: fleet.reading.status.countsPaidExtras ? .Budgets.budgetsAboutExtras : .Budgets.budgetsAbout))
             .inset(x: 2, top: 12, width: width))
         append(layout.paragraph("\(String(localized: .Budgets.budgetsApplyOn(computer: computer))) \(fleet.zoneSentence)")
             .inset(x: 2, top: 8, width: width))

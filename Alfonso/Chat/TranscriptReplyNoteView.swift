@@ -3,7 +3,7 @@ import UIKit
 /// A quiet reply note that wraps its words beside a first-line warning icon.
 @MainActor
 final class TranscriptReplyNoteView: UIView {
-    static let unfinishedText = "This reply never finished."
+    static let unfinishedText = String(localized: .Chat.replyUnfinished)
     private static let font = UIFont.systemFont(ofSize: 12)
     private static let iconSide: CGFloat = 12
     private static let spacing: CGFloat = 4

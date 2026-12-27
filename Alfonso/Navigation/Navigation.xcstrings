@@ -1,0 +1,102 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "account_deleted_next": {
+      "comment": "Below “This account was deleted.” The data is what the app has saved on the phone, such as chats.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone keeps its data. Sign in to start a new account."
+          }
+        }
+      }
+    },
+    "account_deleted_sign_in": {
+      "comment": "Button below “This account was deleted.”; it starts a new account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in"
+          }
+        }
+      }
+    },
+    "computer_without_name": {
+      "comment": "Stands where the name of a computer belongs on the page of a project's folders, when the computer has none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer"
+          }
+        }
+      }
+    },
+    "home_title": {
+      "comment": "Name of the app's first page, which lists the Fonsos. iOS shows it as the way back in a list of earlier pages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        }
+      }
+    },
+    "phone_is_new": {
+      "comment": "Heading of a page with the button Sign in, after the app was restored from a backup of another phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a new phone."
+          }
+        }
+      }
+    },
+    "refusal_deleted": {
+      "comment": "Heading of the page that stays after the person, or another of their devices, has deleted the account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account was deleted."
+          }
+        }
+      }
+    },
+    "the_computer": {
+      "comment": "Stands where the name of a computer belongs in the middle of a sentence, when the computer has none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the computer"
+          }
+        }
+      }
+    },
+    "the_computer_first": {
+      "comment": "Stands where the name of a computer belongs, at the beginning of a sentence or alone, when the computer has none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

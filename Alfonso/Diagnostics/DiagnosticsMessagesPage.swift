@@ -11,14 +11,14 @@ final class DiagnosticsMessagesPage: DiagnosticsLocalSnapshotPage<DiagnosticsMes
         let menu = DiagnosticsMenu(width: width, category: category)
         let message = menu.section(String(localized: .Diagnostics.lastMessage), [
             menu.value(String(localized: .Diagnostics.timeToAppear), reading(snapshot?.timeToAppearMilliseconds) {
-                String(localized: .Diagnostics.millisecondsShort(value: $0.formatted(.number.precision(.fractionLength(0...1)))))
+                String(localized: .Diagnostics.millisecondsShort(value: SentenceValues().number($0, decimals: 0...1)))
             }),
             menu.value(String(localized: .Diagnostics.sendHistorySize), reading(snapshot?.sendHistoryBytes) {
                 ByteCountFormatter.string(fromByteCount: Int64($0), countStyle: .file)
             }),
         ])
         let attachments = snapshot?.attachmentRefusals.map {
-            menu.value($0.diagnosticsTitle, $0.count.formatted())
+            menu.value($0.diagnosticsTitle, SentenceValues().count($0.count))
         } ?? []
         let attachmentRows = attachments.isEmpty
             ? [menu.value(snapshot == nil ? DiagnosticsStatus.notChecked.title : String(localized: .Diagnostics.noFailures))]

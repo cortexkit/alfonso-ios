@@ -116,7 +116,7 @@ enum ComputerMoveCard: Equatable {
         } else if waitsForComputer {
             current = (.waiting, ComputerMoveWords.waitsUntilConnected(name))
         } else if let hold = move.hold, !move.abortRequested {
-            current = (.waiting, ComputerMoveWords.hold(hold, line: line ?? 0))
+            current = (.waiting, ComputerMoveWords.hold(hold, line: line ?? 0, to: to))
         } else {
             current = (.running, nil)
         }

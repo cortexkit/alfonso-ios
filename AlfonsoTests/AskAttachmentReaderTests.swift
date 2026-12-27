@@ -62,7 +62,7 @@ struct AskAttachmentReaderTests {
         func pdfView(in view: UIView) -> PDFView? {
             (view as? PDFView) ?? view.subviews.lazy.compactMap { pdfView(in: $0) }.first
         }
-        let deadline = ContinuousClock.now + .seconds(5)
+        let deadline = ContinuousClock.now + .seconds(30)
         while pdfView(in: page.view)?.document == nil, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }

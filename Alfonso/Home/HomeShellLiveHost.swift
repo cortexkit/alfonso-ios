@@ -180,11 +180,13 @@ final class HomeShellLiveController {
                         page.configurationTarget = { [weak coordinator] id, computer in
                             coordinator?.configurationTarget(for: id, relativeTo: computer)
                         }
+                        page.openPlace = { [weak self] in self?.openPlace($0) }
                         flowsPage = page
                         return page
                     case .quotas:
                         let page = QuotasPage(model: environment.quotas, sceneState: sceneState)
                         page.openBudgets = { [weak self] in self?.openMenuDestination(.budgets) }
+                        page.openPlace = { [weak self] in self?.openPlace($0) }
                         quotasPage = page
                         return page
                     case .rooms:
@@ -207,6 +209,15 @@ final class HomeShellLiveController {
         coordinator.watchAgentMessageLinks(agentMessageLink)
         coordinator.watchAgentCalls(agentCallLink, revealHome: revealCallHome)
         return container
+    }
+
+    /// Where a button beside a reason leads.
+    private func openPlace(_ place: TroublePlace) {
+        switch place {
+        case .signIns: openMenuDestination(.signIns)
+        case .permissions: openMenuDestination(.permissions)
+        case .approvals: attentionList.open()
+        }
     }
 
     func setSceneState(_ state: UIScene.ActivationState) {
@@ -3387,7 +3398,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             let card = AgentWorkCard(entryID: entry.id, entryKind: entry.kind, model: source.details, tint: source.tint,
                                      loadSessionDetails: loadDetails, openTranscript: { entry in
                 openTranscript(entry).map { action in { dismissAndOpen(action) } }
-            })
+            }, names: source.workerNames)
             chat.present(card, animated: true)
         }, toast: { [weak chat, weak toasts] text in
             if chat?.isInView == true { toasts?.show(text) }
@@ -3697,6 +3708,13 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             route.runner = binding.magicContextRunner
             route.requestedTab = tab
             pushDetails(route)
+        }
+        controller.openPlace = { [weak self] place in
+            switch place {
+            case .signIns: self?.openMenuDestination(.signIns)
+            case .permissions: self?.openMenuDestination(.permissions)
+            case .approvals: self?.attentionList.open()
+            }
         }
         controller.openAgentDetails = { openDetails(nil) }
         controller.openAgentContext = { openDetails(.context) }

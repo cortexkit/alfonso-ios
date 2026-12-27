@@ -11,8 +11,8 @@ extension TranscriptSpokenMessage.Media {
     var chip: (title: String, icon: String)? {
         let title = title.flatMap { $0.isEmpty ? nil : $0 }
         switch kind {
-        case "video": return (title ?? "Video", "play.rectangle")
-        case "file": return (name ?? "File", "doc")
+        case "video": return (title ?? String(localized: .Chat.messageVideo), "play.rectangle")
+        case "file": return (name ?? String(localized: .Chat.fileUnnamed), "doc")
         case "link":
             guard let host = webURL?.host else { return nil }
             return (title ?? host, "link")
@@ -24,7 +24,7 @@ extension TranscriptSpokenMessage.Media {
     }
 
     var videoName: String {
-        [name, title].compactMap { $0 }.first { !$0.isEmpty } ?? "Video"
+        [name, title].compactMap { $0 }.first { !$0.isEmpty } ?? String(localized: .Chat.messageVideo)
     }
 
     @MainActor func height(at width: CGFloat) -> CGFloat? {
@@ -45,13 +45,13 @@ extension TranscriptSpokenMessage.Media {
 extension TranscriptSpokenMessage.Diff {
     var title: String {
         switch changes {
-        case let .pullRequest(number, _): "Pull request #\(number) · \(repository.displayName)"
-        case let .commit(sha): "Commit \(sha.prefix(7)) · \(repository.displayName)"
-        case .range: "Changes in \(repository.displayName)"
+        case let .pullRequest(number, _): "\(String(localized: .Chat.diffPullRequest(number: String(number)))) · \(repository.displayName)"
+        case let .commit(sha): "\(String(localized: .Chat.diffCommit(commit: String(sha.prefix(7))))) · \(repository.displayName)"
+        case .range: String(localized: .Chat.diffInRepository(repository: repository.displayName))
         }
     }
 
-    private var fileCount: String { "\(files.count) \(files.count == 1 ? "file" : "files")" }
+    private var fileCount: String { String(localized: .Chat.diffFiles(number: String(files.count), count: files.count)) }
 
     var subtitle: String {
         let counts = [added.map { "+\($0)" }, removed.map { "−\($0)" }].compactMap { $0 }
@@ -61,14 +61,13 @@ extension TranscriptSpokenMessage.Diff {
     var spokenLabel: String {
         let identity: String
         switch changes {
-        case let .pullRequest(number, _): identity = "Pull request \(number) in \(repository.displayName)"
-        case let .commit(sha): identity = "Commit \(sha.prefix(7)) in \(repository.displayName)"
+        case let .pullRequest(number, _): identity = String(localized: .Chat.diffPullRequestIn(number: String(number), repository: repository.displayName))
+        case let .commit(sha): identity = String(localized: .Chat.diffCommitIn(commit: String(sha.prefix(7)), repository: repository.displayName))
         case .range: identity = title
         }
-        return ([identity, fileCount] + [
-            added.map { "\($0) \($0 == 1 ? "line" : "lines") added" },
-            removed.map { "\($0) removed" },
-        ].compactMap { $0 }).joined(separator: ", ") + ". Opens the changes."
+        let facts = [identity, fileCount, added.map { String(localized: .Chat.diffAdded(number: String($0), count: $0)) },
+                     removed.map { String(localized: .Chat.diffRemoved(number: String($0), count: $0)) }]
+        return "\(facts.compactMap { $0 }.joined(separator: ", ")). \(String(localized: .Chat.diffOpens))"
     }
 }
 
@@ -416,7 +415,7 @@ final class TranscriptSpokenImageView: UIButton {
         addSubview(pictureView)
         isAccessibilityElement = true
         accessibilityTraits = .button
-        accessibilityLabel = title ?? "Image attachment"
+        accessibilityLabel = title ?? String(localized: .Chat.messagePicture)
         accessibilityIdentifier = "transcript-message-image"
         isEnabled = false
         addAction(UIAction { [weak self] _ in

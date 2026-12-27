@@ -33,7 +33,7 @@ struct BudgetsPresentation {
         }
 
         static func money(_ nanos: Decimal) -> String {
-            (nanos / 1_000_000_000).formatted(.currency(code: "USD").locale(Locale(identifier: "en_US")))
+            SentenceValues().dollars(nanos / 1_000_000_000)
         }
     }
 
@@ -78,6 +78,7 @@ struct BudgetsPresentation {
     let machineIDs: [String: String]
     let now: Date
     var calendar = Calendar.current
+    var locale = Locale.current
 
     private var status: BudgetStatus { reading.status }
     var asksFirst: Bool { status.atLimit == "card" }
@@ -262,8 +263,8 @@ struct BudgetsPresentation {
             let date = Self.date(event.atMs)
             let day = calendar.isDate(date, inSameDayAs: now) ? String(localized: .Budgets.dayToday)
                 : calendar.date(byAdding: .day, value: -1, to: now).map { calendar.isDate(date, inSameDayAs: $0) } == true
-                    ? String(localized: .Budgets.dayYesterday) : dateText(date, format: "d MMM")
-            return EventRow(title: title, detail: "\(day) \(dateText(date, format: "HH:mm")) · \(disposition)", cardID: card)
+                    ? String(localized: .Budgets.dayYesterday) : values.day(date, month: .abbreviated, year: .never)
+            return EventRow(title: title, detail: "\(day) \(clock(date)) · \(disposition)", cardID: card)
         }
     }
 
@@ -293,19 +294,13 @@ struct BudgetsPresentation {
     }
 
     private func reportTime(_ date: Date) -> String {
-        let time = dateText(date, format: "HH:mm")
+        let time = clock(date)
         return calendar.isDate(date, inSameDayAs: now) ? String(localized: .Budgets.budgetReportToday(time: time))
-            : String(localized: .Budgets.budgetReportDay(day: dateText(date, format: "d MMM"), time: time))
+            : String(localized: .Budgets.budgetReportDay(day: values.day(date, month: .abbreviated, year: .never), time: time))
     }
 
-    func dateText(_ date: Date, format: String) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.calendar = calendar
-        formatter.timeZone = calendar.timeZone
-        formatter.dateFormat = format
-        return formatter.string(from: date)
-    }
+    func clock(_ date: Date) -> String { values.time(date) }
+    private var values: SentenceValues { SentenceValues(now: now, locale: locale, calendar: calendar) }
 
     static func date(_ ms: Int64) -> Date { Date(timeIntervalSince1970: Double(ms) / 1_000) }
 

@@ -180,16 +180,16 @@ samplePins:
     tagObject: 358dc2515cc9049ecaa29b72448068ed7fe242dd
     directory: test-vectors/awaited-work-approvals-v1.1
     fixtures: awaited-work-approvals-v1.1
-  email-send-v1.4:
+  email-send-v1.6:
     repository: plexus
-    commit: 648b2e84c55f6cd23ff3f764b563d05d87daf917
-    tagObject: 6ebead0e25aaa9efae16d6ad11155c716cfc1a50
+    commit: 8c2877d45a63c60bdf8348da9c3ea0acc0b7b98d
+    tagObject: 8c2877d45a63c60bdf8348da9c3ea0acc0b7b98d
     directory: crates/plexus-module/tests/fixtures/email-send-v1
     fixtures: email-send-v1
-  plugin-access-v1.12:
+  plugin-access-v1.13:
     repository: plexus
-    commit: 8ce6288f2eecb5dcc648715afb9bb311c39dcde2
-    tagObject: 55efb2e721cac034ae9bff3b0f401b59c2c059d3
+    commit: 8c2877d45a63c60bdf8348da9c3ea0acc0b7b98d
+    tagObject: 8c2877d45a63c60bdf8348da9c3ea0acc0b7b98d
     directory: crates/plexus-module/tests/fixtures/plugin-access-v1
     fixtures: plugin-access-v1
   plugin-review-v2.6:
@@ -264,6 +264,18 @@ samplePins:
     tagObject: 5a2470a4fcb922465b3b339548d6051f1e52a47c
     directory: test-vectors/agent-sessions-v1
     fixtures: agent-sessions-v1
+  agent-move-v1.5:
+    repository: entorhinal
+    commit: ee4bd754a5f036c5066cc398ae71722e4d3ed620
+    tagObject: 0d6142be190db4668fa6263687c6bcc7e9fd8b6a
+    directory: test-vectors/agent-move-v1
+    fixtures: agent-move-v1
+  aft-provider-views-read-picture-v1:
+    repository: aft
+    commit: 5877b16845df5092338eee6409d373856ed6ce4f
+    tagObject: fce4ba5bf4c1e4dddd117c90ba63f400647e4a37
+    directory: crates/aft/tests/fixtures/tool_views/aft-provider-views-read-picture-v1
+    fixtures: aft-provider-views-read-picture-v1
   fleet-watch-v1.3:
     repository: entorhinal
     commit: d81923a090525c80c98721bfb69e578ce7866221
@@ -646,10 +658,10 @@ samplePins:
     tagObject: 175afba3683452932be487e1057101b32a447308
     directory: test-vectors/consent-card-no-answer-v1
     fixtures: consent-card-no-answer-v1
-  session-cards-v1.1:
+  session-cards-v1.4:
     repository: cingulate
-    commit: 84439fed3c7e22d69a09b8f32229f2dba81530ee
-    tagObject: 5ac736e78223ce58103f9905355cceef3bfa767b
+    commit: fe0e0051b37932ad862ef761a809f709be35c575
+    tagObject: 2f5020e220f251a06d4a541fbdd8a335a0bec804
     directory: test-vectors/session-cards-v1
     fixtures: session-cards-v1
   consent-card-applies-to-v1:
@@ -671,12 +683,42 @@ samplePins:
     tagObject: 845d565a6a87709c6352199e8f888f11d3994d6e
     directory: test-vectors/consent-sign-in-v2
     fixtures: consent-sign-in-v2
-  card-check-setting-v1.1:
+  card-check-setting-v1.3:
     repository: cingulate
-    commit: 84439fed3c7e22d69a09b8f32229f2dba81530ee
-    tagObject: 5e233b60b91d0e6ff61ee88fc3f83b8a445e75e8
+    commit: fe0e0051b37932ad862ef761a809f709be35c575
+    tagObject: b5199405c4872faf06772e72c2a8498693e77486
     directory: test-vectors/card-check-setting-v1
     fixtures: card-check-setting-v1
+  windows-paths-v1.4:
+    repository: cingulate
+    commit: fe0e0051b37932ad862ef761a809f709be35c575
+    tagObject: 3d6476e02f1839eed0e3187a483a66880b3d9611
+    directory: test-vectors/windows-paths-v1
+    fixtures: windows-paths-v1
+  causes-cingulate-v1:
+    repository: cingulate
+    commit: fe0e0051b37932ad862ef761a809f709be35c575
+    tagObject: 17f6d5b94b60d278db375a1e30cbf5c007c4157f
+    directory: test-vectors/causes-cingulate-v1
+    fixtures: causes-cingulate-v1
+  card-words-v1:
+    repository: cingulate
+    commit: fe0e0051b37932ad862ef761a809f709be35c575
+    tagObject: 4314e78488bb59a192bcb807d7c7336881f62b20
+    directory: test-vectors/card-words-v1
+    fixtures: card-words-v1
+  consent-requester-astrocyte-run-v1:
+    repository: cingulate
+    commit: fe0e0051b37932ad862ef761a809f709be35c575
+    tagObject: 6b5333a5e9b88196d450c4e9cb1993bb33121c4e
+    directory: test-vectors/consent-requester-astrocyte-run-v1
+    fixtures: consent-requester-astrocyte-run-v1
+  config-plan-authors-v1:
+    repository: cingulate
+    commit: fe0e0051b37932ad862ef761a809f709be35c575
+    tagObject: cff9a59a9be7bd35181b563d7660a367dd2ecca5
+    directory: test-vectors/config-plan-authors-v1
+    fixtures: config-plan-authors-v1
   secret-rule-port-v1:
     repository: cingulate
     commit: 84439fed3c7e22d69a09b8f32229f2dba81530ee
@@ -701,6 +743,12 @@ samplePins:
     tagObject: b0dd6b6e1dbd227920e59156dc901d0051bedd08
     directory: test-vectors/secret-sign-in-v1
     fixtures: secret-sign-in-v1
+  secret-delete-elsewhere-v1:
+    repository: claustrum
+    commit: 23970ee4d945e2befd44ac4b0751150447a9cf18
+    tagObject: 23970ee4d945e2befd44ac4b0751150447a9cf18
+    directory: crates/credentials-module/tests/fixtures/secret-delete-elsewhere-v1
+    fixtures: secret-delete-elsewhere-v1
   push-secret-v1:
     repository: claustrum
     commit: a32b9b83c805e680e5b9556222e58fdf739724dc
@@ -990,10 +1038,10 @@ samplePins:
     tagObject: 689513f4923ad75509637bfc0bd02e6cdac09528
     directory: test-vectors/local-secret-cards-served-v1.3
     fixtures: local-secret-cards-served-v1.3
-  sandbox-escape-v1.4:
+  sandbox-escape-v1.5:
     repository: cingulate
-    commit: 86eec652e6bbe7d048edac495ea3ec3e0d8e426d
-    tagObject: 65671a540dfabe767f881d65057c65b1de51cd6f
+    commit: fe0e0051b37932ad862ef761a809f709be35c575
+    tagObject: f78d1f97a4219bcfcd857bf287a29bedcf4ae7b5
     directory: test-vectors/sandbox-escape-v1
     fixtures: sandbox-escape-v1
   local-secret-cards-served-v1:
@@ -1354,6 +1402,18 @@ samplePins:
     tagObject: 32814d53a97ad61bc51cb47e0b5f3ac4182c72d4
     directory: test-vectors/quota-wire-v5
     fixtures: quota-wire-v5
+  quota-wire-v6:
+    repository: insula
+    commit: 1d9f14a94995c51ff398fd827160c68d8bbf7503
+    tagObject: 1d9f14a94995c51ff398fd827160c68d8bbf7503
+    directory: test-vectors/quota-wire-v6
+    fixtures: quota-wire-v6
+  quota-wire-v7:
+    repository: insula
+    commit: 1d9f14a94995c51ff398fd827160c68d8bbf7503
+    tagObject: 1d9f14a94995c51ff398fd827160c68d8bbf7503
+    directory: test-vectors/quota-wire-v7
+    fixtures: quota-wire-v7
   phone-reader-out-of-credit-v1:
     repository: occipital
     commit: b80228ab0656fac48a50498046879c768b908299
@@ -1596,6 +1656,12 @@ samplePins:
     tagObject: cddcb19e7acc5796e257d100d84bd484334206d6
     directory: test-vectors/consent-card-picks-v2
     fixtures: consent-card-picks-v2
+  consent-card-picks-v3:
+    repository: cingulate
+    commit: fe0e0051b37932ad862ef761a809f709be35c575
+    tagObject: e4224a08dca66f5923ba638c405b4317de36f92d
+    directory: test-vectors/consent-card-picks-v3
+    fixtures: consent-card-picks-v3
   consent-requester-engram-v1:
     repository: cingulate
     commit: 3c32f8ca3fc423674e1d88637c62d7e28c77e412
@@ -1742,10 +1808,10 @@ samplePins:
     tagObject: bad31d570319f94009b5dc0aed29ac10118367f4
     directory: crates/plexus-module/tests/fixtures/permissions-v1
     fixtures: PlexusModuleSearch
-  connections-app-v1.24:
+  connections-app-v1.25:
     repository: plexus
-    commit: 8ce6288f2eecb5dcc648715afb9bb311c39dcde2
-    tagObject: 3b77424e9b1aa6b374381e23415d0a531ca57e76
+    commit: 8c2877d45a63c60bdf8348da9c3ea0acc0b7b98d
+    tagObject: 8c2877d45a63c60bdf8348da9c3ea0acc0b7b98d
     directory: crates/plexus-module/tests/fixtures/connections-app-v1
     fixtures: connections-app-v1
   connections-missing-scopes-v1:
@@ -1760,16 +1826,16 @@ samplePins:
     tagObject: 9b8bf45fe918b49f5a65ad996b4aaa8083c19ac6
     directory: crates/plexus-module/tests/fixtures/plugin-more-access-v1
     fixtures: plugin-more-access-v1
-  person-action-rules-v1.11:
+  person-action-rules-v1.12:
     repository: plexus
-    commit: 8ce6288f2eecb5dcc648715afb9bb311c39dcde2
-    tagObject: 894810f7ae0a29d02a3d72190421cbfa88d0c7b6
+    commit: 8c2877d45a63c60bdf8348da9c3ea0acc0b7b98d
+    tagObject: 8c2877d45a63c60bdf8348da9c3ea0acc0b7b98d
     directory: crates/plexus-module/tests/fixtures/person-action-rules-v1
     fixtures: person-action-rules-v1
-  connections-local-mcp-v1.5:
+  connections-local-mcp-v1.6:
     repository: plexus
-    commit: 8ce6288f2eecb5dcc648715afb9bb311c39dcde2
-    tagObject: 8b4fe215fd51bdff0b184e0cdde2e8ce147c3949
+    commit: 8c2877d45a63c60bdf8348da9c3ea0acc0b7b98d
+    tagObject: 8c2877d45a63c60bdf8348da9c3ea0acc0b7b98d
     directory: crates/plexus-module/tests/fixtures/connections-local-mcp-v1
     fixtures: connections-local-mcp-v1
   keep-permissions-v1:
@@ -1778,10 +1844,10 @@ samplePins:
     tagObject: ad8715dc58325ca7f210df974c1af09fc1f11679
     directory: crates/plexus-module/tests/fixtures/keep-permissions-v1
     fixtures: keep-permissions-v1
-  shared-permissions-writing-v1.1:
+  shared-permissions-writing-v1.2:
     repository: plexus
-    commit: 8ce6288f2eecb5dcc648715afb9bb311c39dcde2
-    tagObject: c0a9e8649e57c848d75f91f420b612ebf03120cc
+    commit: 8c2877d45a63c60bdf8348da9c3ea0acc0b7b98d
+    tagObject: 8c2877d45a63c60bdf8348da9c3ea0acc0b7b98d
     directory: crates/plexus-module/tests/fixtures/shared-permissions-writing-v1
     fixtures: shared-permissions-writing-v1
   room-verified-words-vectors-v1.1:
@@ -2626,10 +2692,10 @@ samplePins:
     tagObject: a6adaee9e3a5f07686da833a70a356a7515ebfa6
     directory: test-vectors/flow-install-grants-v2
     fixtures: flow-install-grants-v2
-  phone-ordinary-cards-v1.2:
+  phone-ordinary-cards-v1.6:
     repository: cingulate
-    commit: 84439fed3c7e22d69a09b8f32229f2dba81530ee
-    tagObject: e3d5f89c27c42df31cea2bf270477c4e56297e80
+    commit: fe0e0051b37932ad862ef761a809f709be35c575
+    tagObject: 0b4e7d619086b4d6397007c4151bf639b1f8c15b
     directory: test-vectors/phone-ordinary-cards-v1
     fixtures: phone-ordinary-cards-v1
   served-time-v1:
@@ -2872,6 +2938,8 @@ targets:
       - path: AlfonsoShare/ShareFormView.swift
       - path: AlfonsoShare/SharePickerViews.swift
       - path: AlfonsoShare/ShareSuccessPanel.swift
+      # The words of these files. Text is read from the catalog of the process that shows it, so the app has it, too.
+      - path: AlfonsoShare/AlfonsoShare.xcstrings
     dependencies:
       - package: MermaidKit
         product: MermaidKit
@@ -3093,6 +3161,8 @@ targets:
       - path: Alfonso/Keychain/KeychainCalls.swift
       - path: Alfonso/Push/PushTapAuthentication.swift
       - path: Alfonso/Push/PushPayloadKeys.swift
+      - path: Alfonso/Push/PushWording.swift
+      - path: Alfonso/Push/Push.xcstrings
       - path: Alfonso/Push/PushNotice.swift
       - path: Alfonso/Push/NotificationPicture.swift
       - path: Alfonso/AppGroup.swift
@@ -3133,6 +3203,8 @@ targets:
         # command-line value applies to every target and a profile can only
         # match one bundle id.
         PROVISIONING_PROFILE_SPECIFIER: Alfonso Notifications App Store
+        STRING_CATALOG_GENERATE_SYMBOLS: YES
+        SWIFT_EMIT_LOC_STRINGS: NO
         SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
         # No aps-environment here on purpose: that entitlement belongs to the
         # process that REGISTERS for notifications, which is the app. This one is
@@ -3166,6 +3238,8 @@ targets:
       - path: Alfonso/Share/ShareExchange.swift
       - path: Alfonso/Share/ShareFile.swift
       - path: Alfonso/Share/AttachmentRefusal.swift
+      - path: Alfonso/Share/ShareWording.swift
+      - path: Alfonso/Share/Share.xcstrings
       - path: Alfonso/Share/ShareSending.swift
       - path: Alfonso/Share/SharePhotoUpload.swift
       - path: Alfonso/Share/ShareDeliveredPhotos.swift
@@ -3214,6 +3288,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: io.cortexkit.alfonso.share
         TARGETED_DEVICE_FAMILY: "1,2"
         PROVISIONING_PROFILE_SPECIFIER: Alfonso Share App Store
+        STRING_CATALOG_GENERATE_SYMBOLS: YES
+        SWIFT_EMIT_LOC_STRINGS: NO
         SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
     entitlements:
       path: AlfonsoShare/AlfonsoShare.entitlements
@@ -3244,16 +3320,17 @@ targets:
           - Fixtures/fed-share-v1/**
           - Fixtures/push-seal-v3/**
           - Fixtures/local-speech-v1-pretag/**
-          - Fixtures/consent-requester-astrocyte-run-v1-pretag/**
-          - Fixtures/quota-wire-v6-pretag2/**
-          - Fixtures/flow-decision-phone-v1.6-pretag/**
-          - Fixtures/basal-flow-install-cards-v1.14-pretag/**
+          - Fixtures/consent-requester-astrocyte-run-v1/**
+          - Fixtures/quota-wire-v6/**
+          - Fixtures/flow-decision-phone-v1.6-pretag2/**
+          - Fixtures/basal-flow-install-cards-v1.14-pretag2/**
           - Fixtures/flows-phone-v1-instance-titles-pretag/**
           - Fixtures/budget-fleet-v1.6-pretag/**
+          - Fixtures/paid-extras-v1-pretag/**
           - Fixtures/secret-card-day-v1/**
           - Fixtures/secret-list-other-computers-v1/**
           # Read from the source folder until the vault tags secret-delete-elsewhere-v1.
-          - Fixtures/secret-delete-elsewhere-v1-pretag/**
+          - Fixtures/secret-delete-elsewhere-v1/**
           - Fixtures/flows-phone-v1-moved/**
           - Fixtures/secret-hour-v1/**
           - Fixtures/secret-sign-in-v1/**
@@ -3316,7 +3393,7 @@ targets:
           - Fixtures/bot-grants-served-v1/**
           - Fixtures/harness-switch-targets-v2-1224-pretag/**
           - Fixtures/harness-switch-app-v2/**
-          - Fixtures/agent-move-v1.4-pretag/**
+          - Fixtures/agent-move-v1/**
           - Fixtures/agent-move-waiting-v1/**
           - Fixtures/permissions-last-read-v1/**
           - Fixtures/permissions-incomplete-v1/**
@@ -3326,9 +3403,10 @@ targets:
           # Read from the source folder until Agent Coordination tags ask-recipient-v1.
           - Fixtures/ask-recipient-v1-pretag/**
           # The same, until Agent Foundational Toolkit tags aft-provider-views-read-picture-v1.
-          - Fixtures/aft-provider-views-read-picture-v1-pretag/**
+          - Fixtures/aft-provider-views-read-picture-v1/**
           # The same, until Chat Views tags them.
           - Fixtures/chat-list-asleep-v1/**
+          - Fixtures/ability-access-layers-v1/**
           - Fixtures/chat-list-account-wait-v1/**
           - Fixtures/chat-list-holds-v1/**
           - Fixtures/chat-list-kept-ends-v1/**
@@ -3358,7 +3436,8 @@ targets:
           - Fixtures/mc-app-read-waiting-v1/**
           - Fixtures/mc-app-read-summarizer-cause-v2-pretag/**
           - Fixtures/mc-causes-v1-pretag/**
-          - Fixtures/causes-cingulate-v1-pretag/**
+          - Fixtures/causes-cingulate-v1/**
+          - Fixtures/reasons-v1.1-pretag/**
           # Copied before the vault and Approvals tagged these samples; the third is in no release of its own.
           - Fixtures/secret-rule-port-vault-v1/**
           - Fixtures/secret-rule-port-v1/**
@@ -3545,6 +3624,7 @@ targets:
           - Fixtures/consent-card-explanations-v1/**
           - Fixtures/consent-card-picks-v1/**
           - Fixtures/consent-card-picks-v2/**
+          - Fixtures/consent-card-picks-v3/**
           - Fixtures/consent-requester-engram-v1/**
           # Read from source paths; shared fixture names collide in the flat bundle.
           - Fixtures/flow-card-structure-v1/**
@@ -3629,9 +3709,15 @@ targets:
           - Fixtures/budget-screen-v1-pretag/**
           - Fixtures/catalog-causes-v1-pretag/**
           - Fixtures/flows-causes-v1-pretag2/**
-          - Fixtures/quota-wire-v7-pretag/**
+          - Fixtures/quota-wire-v7/**
           - Fixtures/vault-causes-v1-pretag2/**
           - Fixtures/voice-causes-v1-pretag/**
+          - Fixtures/voice-failures-v1-pretag/**
+          - Fixtures/route-open-causes-v1-preview/**
+          - Fixtures/route-picker-causes-v1-pretag/**
+          - Fixtures/card-words-v1/**
+          - Fixtures/config-plan-authors-v1/**
+          - Fixtures/notice-words-v1-pretag/**
           - Fixtures/budget-media-v1.6/**
           - Fixtures/budget-unknown-payer-v1/**
           # Cingulate's card watch samples are read from their source path too.
@@ -3907,6 +3993,7 @@ targets:
           - Fixtures/flow-install-grants-v2/**
           - Fixtures/secret-approve-digests-v1/**
           - Fixtures/windows-paths-v1/**
+          - Fixtures/approvals-history-removals-v1-pretag/**
           - Fixtures/secret-fleet-readers-v1/**
           - Fixtures/secret-fleet-readers-v1.1/**
           - Fixtures/flow-approval-grant-replies-v1.1/**

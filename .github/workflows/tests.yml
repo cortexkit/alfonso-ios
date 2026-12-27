@@ -104,6 +104,7 @@ jobs:
           path: |
             alfonso-ios/DerivedData/suite-logs/*.log
             alfonso-ios/DerivedData/suite-logs/changed-pages
+            alfonso-ios/DerivedData/suite-logs/crashes
           retention-days: 5
 
   # One result to wait for, whatever the number of parts.

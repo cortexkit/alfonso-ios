@@ -20,9 +20,14 @@ struct PermissionsLayout {
         .section(title, width: width, category: category, scales: true, header: true)
     }
 
-    func notices(_ messages: [String]) -> MenuBox {
-        .column(messages.map { note($0, width: inside) }, gap: 8)
+    func notices(_ messages: [TroubleNote], places: [TroublePlace: () -> Void] = [:]) -> MenuBox {
+        .column(messages.map { noted($0, width: inside, places: places) }, gap: 8)
             .inset(x: 16, top: 16, bottom: 16, width: width).card(.paper)
+    }
+
+    /// The same quiet text as ``note(_:width:color:)``, with a reason in its place if there is one.
+    private func noted(_ note: TroubleNote, width: CGFloat, places: [TroublePlace: () -> Void] = [:]) -> MenuBox {
+        note.box(.caption1, PaperPalette.inkSoft, width: width, category: category, places: places) { self.note($0, width: width) }
     }
 
     /// A computer's permissions are from an older day. `dismiss` ends that on every device; it changes no permission.
@@ -153,8 +158,9 @@ struct PermissionsLayout {
         if row.revoking { facts.append(note(String(localized: .Permissions.permRevoking), width: labelsWidth)) }
         let grant = row.located.grant
         let providerPending = row.revokePending && (!grant.isPlexusRule || !(grant.grantsAccess || grant.effect == "deny"))
-        let pending = row.rulePendingLine ?? (providerPending ? Self.revokePendingLabel : nil)
-        if let pending { facts.append(note(pending, width: labelsWidth)) }
+        let pending = row.rulePendingLine ?? (providerPending ? TroubleNote(Self.revokePendingLabel) : nil)
+        // In a list of results the row leads to the page that has the whole reason.
+        if let pending { facts.append(open == nil ? noted(pending, width: labelsWidth) : note(pending.short, width: labelsWidth)) }
         let body = MenuBox.column(facts, gap: 4)
         let content: MenuBox
         if let button, sideBySide {
@@ -171,7 +177,7 @@ struct PermissionsLayout {
         let whole = row.problem.map { MenuBox.column([content, line, problem($0)], gap: 12, width: inside) } ?? content
         let padded = whole.inset(x: 16, top: padding, bottom: padding, width: width)
         if let open {
-            let states = row.warnings + [row.problem?.spoken, row.hold, row.sent, row.stale, pending].compactMap { $0 }
+            let states = row.warnings + [row.problem?.spoken, row.hold, row.sent, row.stale, pending?.short].compactMap { $0 }
             return ruled(padded, divider: divider).action(row.subject, value: (row.details + states)
                 .joined(separator: ", "), perform: open)
         }

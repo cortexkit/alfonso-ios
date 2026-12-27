@@ -1,0 +1,330 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "stage_choice_mixed": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Choice of what to draw: many creatures of different kinds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mixed"
+          }
+        }
+      }
+    },
+    "stage_choice_plaza": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Choice of what to draw: many robots together, as on a town square.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plaza"
+          }
+        }
+      }
+    },
+    "stage_choice_stage": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Choice of what to draw: one robot alone, as on a theatre stage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage"
+          }
+        }
+      }
+    },
+    "stage_choice_wild": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Choice of what to draw: one creature of the kind that is called Wild.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wild"
+          }
+        }
+      }
+    },
+    "stage_creatures": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Among the numbers: how many creatures are drawn.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld creature"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld creatures"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "stage_failed": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Shown in place of the numbers. The stage is the area where the creatures move.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The 3D stage couldn't start on this device."
+          }
+        }
+      }
+    },
+    "stage_fps": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Among the numbers: at most this many pictures a second are drawn. fps: frames per second.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lld fps cap"
+          }
+        }
+      }
+    },
+    "stage_fps_because": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Among the numbers: at most this many pictures a second are drawn. fps: frames per second. reasons: Low Power, heat, or both with a comma.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lld fps cap (%(reasons)@)"
+          }
+        }
+      }
+    },
+    "stage_limit_heat": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. In brackets after the frame rate: why it is lower. The phone is warm.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "heat"
+          }
+        }
+      }
+    },
+    "stage_limit_low_power": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. In brackets after the frame rate: why it is lower. Low Power Mode is the name of the iPhone's own setting that saves battery.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low Power"
+          }
+        }
+      }
+    },
+    "stage_no_fonsos": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Among the numbers, in place of how many creatures are drawn: the app hasn't read the list of Fonsos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonsos loaded yet."
+          }
+        }
+      }
+    },
+    "stage_note": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. The robots are examples. Each Fonso has a creature as its picture, but none of them is a robot yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test robots: no Fonsos have robot creatures yet."
+          }
+        }
+      }
+    },
+    "stage_numbers": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. The numbers, in three lines. CPU and GPU are the parts of the phone that compute and draw; cpu and gpu: a time such as 3.20 ms. dropped: how many pictures came too late and were left out. memory: such as 48.10 MB. limit: such as 60 fps cap. creatures: such as 12 robots · 0 skipped.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU %(cpu)@ · GPU %(gpu)@\nDropped %(dropped)@ · GPU memory %(memory)@\n%(limit)@ · %(creatures)@"
+          }
+        }
+      }
+    },
+    "stage_paused": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Among the numbers: drawing pauses.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        }
+      }
+    },
+    "stage_paused_heat": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Among the numbers: drawing pauses because the phone is too warm.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused (heat)"
+          }
+        }
+      }
+    },
+    "stage_react_ask": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Button that lets the robot act out a moment: it has a question.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask"
+          }
+        }
+      }
+    },
+    "stage_react_blocked": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Button that lets the robot act out a moment: it can't go on with its work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocked"
+          }
+        }
+      }
+    },
+    "stage_react_done": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Button that lets the robot act out a moment: it has finished its work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "stage_react_hello": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Button that lets the robot act out a moment: it greets.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hello"
+          }
+        }
+      }
+    },
+    "stage_react_poke": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Button that lets the robot act out a moment: somebody pokes it with a finger.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poke"
+          }
+        }
+      }
+    },
+    "stage_robots": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Among the numbers: how many robots are drawn.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld robot"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld robots"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "stage_share": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Button that shares the measured numbers as text. Stats: statistics.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share stats"
+          }
+        }
+      }
+    },
+    "stage_skipped": {
+      "comment": "On the page “3D robots”, where testers measure how well the phone draws moving creatures. Among the numbers. creatures: how many are drawn, such as 12 robots. count: how many the phone couldn't draw.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(creatures)@ · %(count)lld skipped"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(creatures)@ · %(count)lld skipped"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "stage_title": {
+      "comment": "Title of a page for testers. It shows moving three-dimensional creatures and measures how well the phone draws them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D robots"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

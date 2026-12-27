@@ -225,7 +225,7 @@ extension ChatFold {
         if live {
             if values.hidesStretches {
                 let doing = isWriting ? nil : running.map { doing($0, library: libraryWords(for: $0)) } ?? lastDoing
-                rows.append(.now(.doing(doing ?? thinkingLabel ?? "Thinking")))
+                rows.append(.now(.doing(doing ?? thinkingLabel ?? String(localized: .ChatLevels.doingThink))))
             } else {
                 rows.append(.now(.working))
             }
@@ -251,9 +251,8 @@ extension ChatFold {
         if let title = library?.movingTitle { return title }
         let name = call.source.name, input = ChatToolKinds.input(for: call.source)
         // A command has no title before it's written.
-        if name == "bash", input.isEmpty, call.source.phase == .running { return "Writing a command\u{2026}" }
-        return ChatToolKinds.doing(tool: name, row: ChatToolKinds.rowText(tool: name, input: input),
-                                   tally: ChatToolKinds.tally(tool: name, input: input))
+        if name == "bash", input.isEmpty, call.source.phase == .running { return String(localized: .ChatLevels.doingWriteCommand) }
+        return ChatToolKinds.doing(tool: name, input: input)
     }
 
     /// Whether every call already folded would be worded the same from
@@ -412,11 +411,7 @@ extension ChatFold {
             var unnamed = 0
 
             var phrase: String {
-                let n = things.count + unnamed
-                if let noun = tally.noun {
-                    return "\(tally.verb) \(n) \(n == 1 ? noun.singular : noun.plural)"
-                }
-                return n > 1 && !tally.once ? "\(tally.verb) \(n) times" : tally.verb
+                tally.phrase(things.count + unnamed)
             }
         }
 
@@ -433,9 +428,9 @@ extension ChatFold {
             switch item {
             case .reasoning: thought = true
             case .arrivals(_, let items): arrived += items.count
-            case .sent: count(.init(verb: "Sent", noun: .init(singular: "PM", plural: "PMs")))
+            case .sent: count(ChatToolKinds.Counted.sentMessages.tally)
             case .call(let call):
-                count(tally ?? .init(verb: "Made", noun: .init(singular: "call", plural: "calls")))
+                count(tally ?? ChatToolKinds.Counted.madeCalls.tally)
                 if call.source.hasFailed { failed += 1 }
                 if let at = call.source.startedAtMs, at != 0 { first = min(first ?? at, at) }
                 if let end = call.source.finishedAtMs, end != 0 { last = max(last ?? end, end) }
@@ -468,10 +463,10 @@ extension ChatFold {
         var result: Summary {
             let namedLimit = 4
             var phrases = done.prefix(namedLimit).map(\.phrase)
-            if arrived > 0, phrases.count < namedLimit { phrases.append("\(arrived) arrived") }
-            if phrases.isEmpty, thought { phrases.append("Thought") }
+            if arrived > 0, phrases.count < namedLimit { phrases.append(String(localized: .ChatLevels.tallyArrived(count: arrived))) }
+            if phrases.isEmpty, thought { phrases.append(String(localized: .ChatLevels.tallyThought)) }
             let more = done.count + (arrived > 0 ? 1 : 0) - namedLimit
-            if more > 0 { phrases.append("and \(more) more") }
+            if more > 0 { phrases.append(String(localized: .ChatLevels.tallyAndMore(count: more))) }
 
             var long: Summary.Span?
             var took = ""
@@ -488,15 +483,17 @@ extension ChatFold {
     static func lasted(_ ms: Int64) -> String {
         func rounded(_ unit: Int64) -> Int64 { ms / unit + (ms % unit >= unit / 2 ? 1 : 0) }
         func padded(_ n: Int64) -> String { n < 10 ? "0\(n)" : "\(n)" }
-        if ms < 1_000 { return "\(ms) ms" }
-        if ms < 10_000 { return String(format: "%.1f s", Double(ms) / 1_000) }
-        if ms < 60_000 { return String(format: "%.0f s", Double(ms) / 1_000) }
+        if ms < 1_000 { return String(localized: .ChatLevels.runningMilliseconds(count: String(ms))) }
+        if ms < 60_000 {
+            let seconds = String(format: ms < 10_000 ? "%.1f" : "%.0f", Double(ms) / 1_000)
+            return String(localized: .ChatLevels.runningSeconds(seconds: seconds))
+        }
         if ms < 3_600_000 {
             let seconds = rounded(1_000)
-            return "\(seconds / 60) m \(padded(seconds % 60)) s"
+            return String(localized: .ChatLevels.runningMinutes(minutes: String(seconds / 60), seconds: padded(seconds % 60)))
         }
         let minutes = rounded(60_000)
-        return "\(minutes / 60) h \(padded(minutes % 60)) m"
+        return String(localized: .ChatLevels.runningHours(hours: String(minutes / 60), minutes: padded(minutes % 60)))
     }
 
     static func thousands(_ n: UInt64) -> String {

@@ -161,6 +161,28 @@ import UIKit
         #expect(known.computers?.allSatisfy { $0.timeZone != nil } == true)
     }
 
+    /// What was bought on top of a plan is in the day's amount already, so only the sentence about what counts changes.
+    @Test(arguments: ["budget-status", "fleet-budget-status"])
+    func whatIsBoughtOnTopOfAPlanCountsOnce(_ name: String) throws {
+        let exchange = try #require(JSONSerialization.jsonObject(with: Self.sample("paid-extras-v1-pretag", name)) as? [String: Any])
+        var reply = try #require(exchange["reply"] as? [String: Any])
+        func read() throws -> BudgetStatus {
+            try BudgetWire.decode(BudgetStatus.self, from: JSONSerialization.data(withJSONObject: reply))
+        }
+        let status = try read()
+        #expect(status.countsPaidExtras)
+        #expect(status.overall.day.spend.total == Decimal(status.overall.day.spend.pricedNanos + status.overall.day.spend.estimatedNanos))
+
+        var result = try #require(reply["result"] as? [String: Any])
+        var overall = try #require(result["overall"] as? [String: [String: Any]])
+        for period in overall.keys { overall[period]?["paid_extras"] = nil }
+        result["overall"] = overall
+        reply["result"] = result
+        let without = try read()
+        #expect(!without.countsPaidExtras && without.overall.day.spend.total == status.overall.day.spend.total)
+        #expect(try !Self.status("status-limits-differ").countsPaidExtras)
+    }
+
     @Test func aMissingShareDrawsADashButACountedZeroDrawsMoney() throws {
         let status = try Self.status("status-stale-rollover")
         let rows = presentation(status, at: BudgetsPresentation.date(1767398400000)).computerRows
@@ -196,6 +218,22 @@ import UIKit
         #expect(expired[1].notes.contains("This total includes the last amount reported."))
         let local = try Self.status("status-local")
         #expect(presentation(local, at: written, single: true).computerRows.isEmpty)
+    }
+
+    @Test func timesFollowTheIPhonesClock() throws {
+        let status = try Self.status("status-in-period")
+        let written = BudgetsPresentation.date(1767340800000)
+        var page = presentation(status, at: written.addingTimeInterval(300))
+        page.calendar.timeZone = .gmt
+        page.locale = Locale(identifier: "en_US")
+        #expect(page.clock(written) == "8:00\u{202F}AM")
+        #expect(page.computerRows[1].row.detail == "Reported today at 8:00\u{202F}AM")
+        page.locale = Locale(identifier: "de_DE")
+        #expect(page.computerRows[1].row.detail == "Reported today at 08:00")
+        var tomorrow = presentation(status, at: written.addingTimeInterval(86_400))
+        tomorrow.calendar.timeZone = .gmt
+        tomorrow.locale = Locale(identifier: "en_US")
+        #expect(tomorrow.computerRows[1].row.detail == "Out of date · Last report Jan 2 at 8:00\u{202F}AM")
     }
 
     @Test func foldFollowsMonthlySpendAndKeepsOwnLimitsVisible() throws {

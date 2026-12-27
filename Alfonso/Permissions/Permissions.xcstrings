@@ -541,6 +541,18 @@
         }
       }
     },
+    "answers_deletion_refused": {
+      "comment": "Red line on the sheet that deletes the history of the person’s answers, after nothing was deleted. The reason follows as a sentence of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not deleted."
+          }
+        }
+      }
+    },
     "answers_device_removed": {
       "comment": "Where an answer came from: a phone or tablet that is no longer connected to the computer. name: its name, such as Zoe’s old phone.",
       "extractionState": "manual",
@@ -2649,6 +2661,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "This changed in the meantime, so nothing was revoked."
+          }
+        }
+      }
+    },
+    "perm_revoke_failed": {
+      "comment": "After the person took back a permission and nothing was taken back. The reason follows as a sentence of its own. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't revoke on %(computer)@."
+          }
+        }
+      }
+    },
+    "perm_revoke_failed__no_computer": {
+      "comment": "After the person took back a permission and nothing was taken back. The reason follows as a sentence of its own. computer: a name, such as Studio. Use this form when the phone has only one computer, so the sentence names none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't revoke."
           }
         }
       }

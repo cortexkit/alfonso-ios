@@ -7,7 +7,7 @@ import Testing
 /// The recorded calls of a move, by the name of each case.
 enum MoveSamples {
     static let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-        .appendingPathComponent("Fixtures/agent-move-v1.4-pretag", isDirectory: true)
+        .appendingPathComponent("Fixtures/agent-move-v1", isDirectory: true)
     static let waitingFolder = folder.deletingLastPathComponent().appendingPathComponent("agent-move-waiting-v1", isDirectory: true)
     static let agentID = "agent_0000000000000042"
     static let a = String(repeating: "a", count: 32), b = String(repeating: "b", count: 32)

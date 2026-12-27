@@ -33,7 +33,7 @@ final class CreaturePanelModel {
     private let client: any ManagementClient
     private let harness: String
     private let session: String
-    private let computer: String
+    private let computer: String?
     /// Magic Context's name for the runner the chat runs on, once the chat
     /// has confirmed it; nil until then, which leaves the context unread.
     private let runner: @MainActor () -> String?
@@ -61,6 +61,8 @@ final class CreaturePanelModel {
     /// picker opens on it while a fresh one is read.
     private(set) var choices: [HeadModelChoice] = []
     private(set) var choicesStatus = ChoicesStatus.notRead
+    /// Why the last read was refused, while there is no list to show.
+    private var refusedModels: RefusedModelList?
     private(set) var status = PickStatus.idle
     /// Called on the main actor whenever anything the panel shows changes.
     var onChange: (() -> Void)?
@@ -81,7 +83,7 @@ final class CreaturePanelModel {
         self.agentID = agentID
         self.harness = harness
         self.session = session
-        computer = computerName ?? HiringWords.unnamedComputer
+        computer = computerName
         self.runner = runner
         self.modelNames = modelNames
         self.choicesStore = choicesStore ?? HeadModelChoicesStore(client: client)
@@ -106,7 +108,8 @@ final class CreaturePanelModel {
             note: note,
             tiles: tiles,
             modelCaption: modelCaption(topRow),
-            defaultVariant: displayedDefaultVariant)
+            defaultVariant: displayedDefaultVariant,
+            refusedModels: choicesStatus == .failed ? refusedModels : nil)
     }
 
     /// The page can name the vendor's default, but the panel's head details
@@ -143,7 +146,7 @@ final class CreaturePanelModel {
     var note: String? {
         switch status {
         case .idle: nil
-        case .saving: "Changing the model\u{2026}"
+        case .saving: String(localized: .Composer.panelChanging)
         case .checking: HeadModelFailure.checking
         case let .failed(sentence): sentence
         }
@@ -245,7 +248,7 @@ final class CreaturePanelModel {
             return
         }
         guard head?.key != nil else {
-            if choices.isEmpty { choicesStatus = .failed }
+            if choices.isEmpty { (choicesStatus, refusedModels) = (.failed, nil) }
             changed()
             return
         }
@@ -266,7 +269,10 @@ final class CreaturePanelModel {
             choices = fresh
             choicesStatus = .read
         } catch {
-            if !error.isCancellation, choices.isEmpty { choicesStatus = .failed }
+            if !error.isCancellation, choices.isEmpty {
+                choicesStatus = .failed
+                refusedModels = RefusedModelList(error, computer: computer)
+            }
         }
         changed()
     }

@@ -56,16 +56,18 @@ final class SessionContextCard: UIView {
         private let providerTotal: Int64?
         private let providerTotalIsEstimate: Bool
         private let summarizer: SummarizerProgress?
+        private let reason: Trouble?
         private let measureText: TextMeasure
         private var measured: Measurement?
 
         init(breakdown: SessionContextReads.Breakdown, providerTotal: Int64?, providerTotalIsEstimate: Bool = false,
-             summarizer: SummarizerProgress? = nil,
+             summarizer: SummarizerProgress? = nil, reason: Trouble? = nil,
              measureText: @escaping TextMeasure = { $0.size($1) }) {
             self.breakdown = breakdown
             self.providerTotal = providerTotal
             self.providerTotalIsEstimate = providerTotalIsEstimate
             self.summarizer = summarizer
+            self.reason = reason
             self.measureText = measureText
         }
 
@@ -73,7 +75,7 @@ final class SessionContextCard: UIView {
             if let measured, measured.width == width { return measured }
             let result = SessionContextCard.measure(breakdown, providerTotal: providerTotal,
                                                     providerTotalIsEstimate: providerTotalIsEstimate, summarizer: summarizer,
-                                                   width: width, measureText: measureText)
+                                                   reason: reason, width: width, measureText: measureText)
             measured = result
             return result
         }
@@ -134,6 +136,7 @@ final class SessionContextCard: UIView {
         case track(CGRect, [ContextHeaderSummary.Segment])
         case loading(CGRect, y: CGFloat, ChatSideText, CGSize)
         case summarizer(CGPoint, SummarizerProgressView.Layout)
+        case box(CGPoint, MenuBox)
 
         @MainActor func add(to view: UIView) {
             switch self {
@@ -169,6 +172,10 @@ final class SessionContextCard: UIView {
                 rule.backgroundColor = PaperPalette.hairline
                 view.addSubview(rule)
                 view.addSubview(progress)
+            case let .box(origin, box):
+                let made = box.make()
+                made.frame = CGRect(origin: origin, size: box.size)
+                view.addSubview(made)
             }
         }
     }
@@ -180,7 +187,7 @@ final class SessionContextCard: UIView {
     }
 
     private static func measure(_ breakdown: SessionContextReads.Breakdown, providerTotal: Int64?, providerTotalIsEstimate: Bool,
-                                summarizer: SummarizerProgress?, width: CGFloat, measureText: TextMeasure) -> Measurement {
+                                summarizer: SummarizerProgress?, reason: Trouble?, width: CGFloat, measureText: TextMeasure) -> Measurement {
         let inset: CGFloat = 16
         let inside = max(1, width - 2 * inset)
         let palette = AgentPagePalette.UIColors.self
@@ -191,6 +198,14 @@ final class SessionContextCard: UIView {
             let textSize = measureText(text, inside)
             elements.append(.text(text, textSize, x: inset, y: y, width: inside, alignment: .left))
             y += textSize.height
+        }
+        /// Why there's no breakdown: Magic Context's own reason, or without one the app's sentence.
+        func missing(_ sentence: String) {
+            guard let reason else { return line(sentence, size: 14, color: palette.inkSoft) }
+            // The words of this card have a fixed size, 14 points, which is what this style has at this text size.
+            let box = TroubleView.box(reason, look: .line(.subheadline, palette.inkSoft), width: inside, category: .medium)
+            elements.append(.box(CGPoint(x: inset, y: y), box))
+            y += box.size.height
         }
         func total(_ value: String, trailing: String, percent: String? = nil) {
             let main = ChatSideText(text: value, font: PaperText.font(30, weight: .semibold, design: .rounded))
@@ -211,7 +226,7 @@ final class SessionContextCard: UIView {
         }
         func legend(_ color: UIColor, _ name: String, _ value: String?, faint: Bool, trailingGap: Bool) {
             let title = ChatSideText(text: name, font: .systemFont(ofSize: 14), color: faint ? palette.inkFaint : palette.ink)
-            let count = ChatSideText(text: value ?? "not counted", font: DiagnosticsRowStyle.meta, color: value == nil ? palette.inkFaint : palette.inkSoft)
+            let count = ChatSideText(text: value ?? String(localized: .SessionDiagnostics.contextNotCounted), font: DiagnosticsRowStyle.meta, color: value == nil ? palette.inkFaint : palette.inkSoft)
             let countSize = measureText(count, inside)
             let nameWidth = max(1, inside - 38 - countSize.width)
             let titleSize = measureText(title, nameWidth)
@@ -227,17 +242,17 @@ final class SessionContextCard: UIView {
             let frame = CGRect(x: inset, y: 0, width: inside, height: inset + DiagnosticsRowStyle.spinnerHeight)
             elements.append(.loading(frame, y: y, text, measureText(text, inside - 30)))
             y += DiagnosticsRowStyle.spinnerHeight
-        case .unavailable: line(ContextHeaderSummary.unavailableLine, size: 14, color: palette.inkSoft)
-        case .waitsForNextMessage: line(ContextHeaderSummary.waitsForNextMessageLine, size: 14, color: palette.inkSoft)
-        case .failed: line(ContextHeaderSummary.failedLine, size: 14, color: palette.inkSoft)
+        case .unavailable: missing(ContextHeaderSummary.unavailableLine)
+        case .waitsForNextMessage: missing(ContextHeaderSummary.waitsForNextMessageLine)
+        case .failed: missing(ContextHeaderSummary.failedLine)
         case .unmanaged:
             if let providerTotal {
                 total(SessionDiagnosticsPresentation.tokens(providerTotal, estimate: providerTotalIsEstimate),
-                      trailing: "tokens in the last prompt")
+                      trailing: String(localized: .SessionDiagnostics.contextInPrompt))
                 y += 14
             }
             line(providerTotal == nil ? ContextHeaderSummary.unmanagedLine
-                 : "Magic Context doesn't manage this chat, so this is the provider's total alone.", size: 14, color: palette.inkSoft)
+                 : String(localized: .SessionDiagnostics.contextProviderAlone), size: 14, color: palette.inkSoft)
         case let .managed(row):
             let summary = ContextHeaderSummary(row)
             total(summary.total, trailing: summary.trailing, percent: summary.percent)
@@ -258,7 +273,7 @@ final class SessionContextCard: UIView {
                        faint: part.tokens == nil, trailingGap: index < row.parts.count - 1 || unattributed != nil)
             }
             if let unattributed {
-                legend(unattributedColor, "Unattributed", SessionDiagnosticsPresentation.tokens(unattributed,
+                legend(unattributedColor, String(localized: .SessionDiagnostics.contextUnattributed), SessionDiagnosticsPresentation.tokens(unattributed,
                     estimate: SessionDiagnosticsPresentation.totalIsEstimate(row)), faint: true, trailingGap: false)
             }
         }
@@ -298,7 +313,7 @@ final class SessionCacheSummary: UIView {
         let palette = AgentPagePalette.UIColors.self
         let busts = SessionDiagnosticsPresentation.busts(steps)
         let values = [SessionDiagnosticsPresentation.hitRate(steps).map(SessionDiagnosticsPresentation.percent) ?? "–", "\(busts)", "\(steps.count)"]
-        let names = ["Read from cache", busts == 1 ? "Bust" : "Busts", steps.count == 1 ? "Step" : "Steps"]
+        let names = [String(localized: .SessionDiagnostics.contextReadFromCache), String(localized: .SessionDiagnostics.contextBustCount(count: busts)), String(localized: .SessionDiagnostics.contextStepCount(count: steps.count))]
         let width = bounds.width / 3
         for (index, value) in values.enumerated() {
             let text = ChatSideText(text: value, font: Self.valueFont, color: index == 1 && busts > 0 ? palette.brick : palette.ink)
@@ -338,7 +353,7 @@ final class SessionStepRow: UIView {
                 lines.append(.init(text: note, font: .systemFont(ofSize: 12), color: palette.inkFaint))
             }
             if step.promptDropped {
-                lines.append(.init(text: "Prompt got smaller", font: .systemFont(ofSize: 13, weight: .medium), color: palette.amber))
+                lines.append(.init(text: String(localized: .SessionDiagnostics.contextSmaller), font: .systemFont(ofSize: 13, weight: .medium), color: palette.amber))
             }
             if let cause = SessionDiagnosticsPresentation.cacheCause(step) {
                 lines.append(.init(text: cause, font: .systemFont(ofSize: 13), color: palette.inkSoft))
@@ -349,7 +364,7 @@ final class SessionStepRow: UIView {
             self.lines = lines
             var spokenLines = lines.map(\.text)
             if !figures.isEmpty {
-                spokenLines[0] = figures.replacingOccurrences(of: "≈", with: "about ")
+                spokenLines[0] = SessionDiagnosticsPresentation.figures(step, spoken: true)
             }
             accessibilityLabel = ([verdict.label, time] + (retention.map { [$0] } ?? []) + spokenLines).joined(separator: ", ")
         }

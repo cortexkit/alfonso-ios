@@ -103,8 +103,9 @@ private final class QuotaRing: UIView {
 
 @MainActor
 enum QuotaProviderCard {
+    /// `computers` are the names of the computers that the entries come from.
     static func box(_ group: QuotasPresentation.ProviderGroup, now: Date, width: CGFloat,
-                    computerLines: [String?]? = nil, open: @escaping (Int) -> Void) -> MenuBox {
+                    computerLines: [String?]? = nil, computers: [String?]? = nil, open: @escaping (Int) -> Void) -> MenuBox {
         let inside = width - 32
         let font = MenuFurnitureLayout.rounded(19, .semibold)
         let title = MenuBox.text(QuotasPresentation.providerName(group.provider), font, PaperPalette.ink, width: inside)
@@ -123,7 +124,8 @@ enum QuotaProviderCard {
             let divider = MenuFurnitureLayout.rule(width - leading).inset(x: leading, width: width)
             let account = QuotaAccountBlock.box(entry, now: now, width: width,
                 showsName: group.entries.count > 1 || QuotasPresentation.accountName(entry) != nil,
-                personLine: personLine, computerLine: computerLines?[index]) { open(index) }
+                personLine: personLine, computerLine: computerLines?[index],
+                trouble: entry.trouble(on: computers?[index])) { open(index) }
             rows.append(.column([divider, account], gap: 0, width: width))
         }
         return .scrollGroup(rows, width: width, top: 0, style: .warm(radius: 22))
@@ -131,7 +133,7 @@ enum QuotaProviderCard {
 
     private static func pooledRow(_ pooled: QuotasPresentation.Pooled, width: CGFloat) -> MenuBox {
         let font = MenuFurnitureLayout.rounded(13, .semibold)
-        let amount = String(localized: .Quotas.quotaOfLeft(left: pooled.left.formatted(.number.precision(.fractionLength(0...1))), accounts: pooled.accounts))
+        let amount = String(localized: .Quotas.quotaOfLeft(left: SentenceValues().number(pooled.left, decimals: 0...1), accounts: pooled.accounts))
         let left = MenuBox.text(pooled.name, font, PaperPalette.inkSoft, width: width, lines: 1)
         let right = MenuBox.text(amount, MenuFurnitureLayout.meta, pooled.tone == .plenty ? PaperPalette.inkSoft : pooled.tone.text,
                                  width: width, lines: 1)
@@ -146,7 +148,7 @@ enum QuotaProviderCard {
 @MainActor
 private enum QuotaAccountBlock {
     static func box(_ entry: QuotaEntry, now: Date, width: CGFloat, showsName: Bool,
-                    personLine: String?, computerLine: String?, open: @escaping () -> Void) -> MenuBox {
+                    personLine: String?, computerLine: String?, trouble: Trouble?, open: @escaping () -> Void) -> MenuBox {
         let inside = width - 32
         var rows: [MenuBox] = []
         var labels: [String] = []
@@ -177,10 +179,11 @@ private enum QuotaAccountBlock {
                 labels.append(line)
             }
         }
-        if let line = freshness(entry, now: now) {
+        let troubleLine = trouble.map { TroubleLine($0, after: lead(entry, now: now), text: CauseText(now: now)) }
+        if let line = troubleLine?.text ?? freshness(entry, now: now) {
             let warning = MenuBox.icon("exclamationmark.arrow.triangle.2.circlepath", size: 12, color: PaperPalette.amber)
             rows.append(.line([warning, .text(line, MenuFurnitureLayout.meta, PaperPalette.amber,
-                                             width: inside - warning.size.width - 5, lines: entry.advice == nil ? 2 : 0)], gap: 5))
+                                             width: inside - warning.size.width - 5, lines: troubleLine == nil && entry.advice == nil ? 2 : 0)], gap: 5))
             labels.append(line)
         }
         for window in entry.windows {
@@ -200,17 +203,38 @@ private enum QuotaAccountBlock {
         return MenuBox(size: action.size) {
             let view = action.make()
             view.accessibilityHint = String(localized: .Quotas.quotaAccountHint)
+            if let troubleLine { view.accessibilityAttributedLabel = Self.spoken(labels, troubleLine) }
             return view
         }
     }
 
+    /// The row's label with the language of the reason, which can be another one than the app's.
+    private static func spoken(_ labels: [String], _ line: TroubleLine) -> NSAttributedString {
+        let label = NSMutableAttributedString()
+        for (index, part) in labels.enumerated() {
+            if index > 0 { label.append(NSAttributedString(string: ", ")) }
+            label.append(part == line.text ? line.spoken : NSAttributedString(string: part))
+        }
+        return label
+    }
+
+    /// What stands before the reason. A reason beside a fresh reading, which isn't about its age, stands alone.
+    private static func lead(_ entry: QuotaEntry, now: Date) -> String? {
+        if entry.stale != nil { return lastReading(entry, now: now) }
+        return entry.hasFigures ? nil : String(localized: .Quotas.quotaNoReadingYet)
+    }
+
+    private static func lastReading(_ entry: QuotaEntry, now: Date) -> String {
+        entry.fetchedAt.map { String(localized: .Quotas.quotaLastReading(age: QuotasPresentation.age(of: $0, now: now))) } ?? String(localized: .Quotas.quotaRefreshFailing)
+    }
+
     private static func freshness(_ entry: QuotaEntry, now: Date) -> String? {
         if let stale = entry.stale {
-            var line = entry.fetchedAt.map { String(localized: .Quotas.quotaLastReading(age: QuotasPresentation.age(of: $0, now: now))) } ?? String(localized: .Quotas.quotaRefreshFailing)
+            var line = lastReading(entry, now: now)
             if let reason = QuotasPresentation.staleReason(stale.reason) { line += " · \(reason)" }
             return line
         }
-        if let error = entry.errorClass, entry.windows.isEmpty, entry.unmeteredPools.isEmpty, entry.pools.isEmpty {
+        if let error = entry.errorClass, !entry.hasFigures {
             return entry.advice ?? QuotasPresentation.noReading(error)
         }
         return nil
@@ -253,7 +277,7 @@ enum QuotaWindowRow {
     static func row(_ window: QuotaWindow, now: Date, width: CGFloat) -> QuotaRow {
         let tone = QuotasPresentation.tone(usedPercent: window.usedPercent)
         let name = QuotasPresentation.windowName(window)
-        let amount = tone == .usedUp ? String(localized: .Quotas.quotaUsedUp) : window.usedPercent.formatted(.number.precision(.fractionLength(0...1))) + "%"
+        let amount = tone == .usedUp ? String(localized: .Quotas.quotaUsedUp) : SentenceValues().number(window.usedPercent, decimals: 0...1) + "%"
         let amountFont = PaperText.font(13, weight: .semibold, design: .rounded, monoDigits: true)
         let value = MenuBox.text(amount, amountFont, tone == .plenty ? PaperPalette.ink : tone.text, width: width, lines: 1)
         let figures: MenuBox

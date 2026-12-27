@@ -31,7 +31,8 @@ struct CingulateListReply: Sendable {
     let continuation: [String: any Sendable]?
 
     /// `vault` is as in `ElicitationRecord.init(wire:vault:)`.
-    init(raw: Any, hidingKinds: Set<String> = CingulateClientFeatures.hiddenKinds, vault: String? = nil) throws {
+    init(raw: Any, hidingKinds: Set<String> = CingulateClientFeatures.hiddenKinds, vault: String? = nil,
+         asked: ContinuousClock.Instant = .now) throws {
         guard let object = raw as? [String: Any], let revision = object["revision"] as? String else {
             throw ManagementCallError(message: "consent list reply had no revision")
         }
@@ -43,7 +44,7 @@ struct CingulateListReply: Sendable {
             page = nil
             continuation = nil
         } else {
-            page = try ElicitationReplyParser.page(from: raw, hidingKinds: hidingKinds, vault: vault)
+            page = try ElicitationReplyParser.page(from: raw, hidingKinds: hidingKinds, vault: vault, asked: asked)
             if let cursor = object["continuation"] {
                 guard let cursor = cursor as? [String: Any] else {
                     throw ManagementCallError(message: "consent continuation was not an object")
@@ -129,17 +130,17 @@ extension ManagementClient {
         ]
         if let ifRevision { params["if_revision"] = ifRevision }
         if let continuation { params["continuation"] = continuation }
-        let sent = clock?.moment()
+        let sent = clock?.moment(), asked = ContinuousClock.now
         let data = try await call(method: FedOperation.consentListPending.rawValue, params: params)
         let raw = try JSONSerialization.jsonObject(with: data)
         if let clock, let sent {
             clock.set(from: (raw as? [String: Any])?[ElicitationWireKeys.listRows] as? [Any] ?? [], at: sent)
         }
-        return try CingulateListReply(raw: raw, vault: vaultMemberID)
+        return try CingulateListReply(raw: raw, vault: vaultMemberID, asked: asked)
     }
 
     func elicitation(id: String, clock: ServedClock? = nil) async throws -> ElicitationRecord? {
-        let sent = clock?.moment()
+        let sent = clock?.moment(), asked = ContinuousClock.now
         do {
             let data = try await call(method: FedOperation.consentGet.rawValue, params: [
                 ElicitationWireKeys.paramElicitationID: id,
@@ -150,7 +151,7 @@ extension ManagementClient {
             if let object = raw as? [String: Any], !ElicitationRecord.hasGrantBatchMarker(object),
                object[ElicitationWireKeys.kind] as? String == RecoveryPasskeyPhoneCard.kind,
                CingulateClientFeatures.hiddenKinds.contains(RecoveryPasskeyPhoneCard.kind) { return nil }
-            return try ElicitationRecord(wire: raw, vault: vaultMemberID)
+            return try ElicitationRecord(wire: raw, vault: vaultMemberID, asked: asked)
         } catch where error.managementCode == "elicitation_not_found" {
             return nil
         }
@@ -160,10 +161,7 @@ extension ManagementClient {
     /// bytes already accepted by the vault. A fleet-mode `secret_use` allow
     /// carries the envelope this phone signed and its `signature`, which
     /// Cingulate keeps for the vault to read. A settings-change approval
-    /// carries its signed statement and signature, exactly as signed. A yes to
-    /// an ordinary card with a permission behind it carries `approval`.
-    /// An approve of a card with a temporary preview carries `previewChallenge`,
-    /// the challenge this device's open of its text returned.
+    /// carries its signed statement and signature, exactly as signed.
     ///
     /// Sent as a tracked call: a failed call throws
     /// `ManagementTrackedCallError`, which carries the transport's effect id
@@ -173,45 +171,22 @@ extension ManagementClient {
     func answerElicitation(
         id: String, choiceID: String, envelope: Data? = nil, signature: Data? = nil,
         signed: ConfigConsentSignedAnswer? = nil, expectedRound: UInt64? = nil, features: [String]? = nil,
-        inputs: [SealedTextAnswer]? = nil,
-        presenceVerified: Bool = false, includeWorktrees: Bool? = nil, picks: ElicitationPicksAnswer? = nil,
-        previewChallenge: String? = nil, approval: ChoiceApproval? = nil,
-        clock: ServedClock? = nil, dispatchAllowed: (@Sendable () -> Bool)? = nil
+        presenceVerified: Bool = false, clock: ServedClock? = nil, dispatchAllowed: (@Sendable () -> Bool)? = nil
     ) async throws -> ElicitationAnswerOutcome {
-        // What a signature on an ordinary card adds. The answer's own members always win.
-        var params: [String: any Sendable] = approval?.members ?? [:]
-        params.merge([
+        var params: [String: any Sendable] = [
             ElicitationWireKeys.paramElicitationID: id,
             ElicitationWireKeys.paramChoiceID: choiceID,
-        ]) { $1 }
+        ]
         if let features { params[ElicitationWireKeys.paramClientFeatures] = features }
         if let envelope { params[ElicitationWireKeys.paramEnvelope] = Base64URL.encode(envelope) }
         if let signature { params[ElicitationWireKeys.paramSignature] = Base64URL.encode(signature) }
         if let expectedRound { params[ElicitationWireKeys.paramExpectedRound] = expectedRound }
-        if let inputs { params["inputs"] = inputs.map(\.wire) }
-        if let picks {
-            params["selections"] = picks.selections
-            params[ElicitationWireKeys.picksDigest] = picks.digest
-        }
         if presenceVerified { params[ElicitationWireKeys.paramUserPresence] = "verified" }
-        if let includeWorktrees { params[ElicitationWireKeys.paramIncludeWorktrees] = includeWorktrees }
-        if let previewChallenge { params[ElicitationWireKeys.paramPreviewChallenge] = previewChallenge }
         if let signed {
             params["statement"] = Base64URL.encode(signed.statement)
             params["signature_b64url"] = Base64URL.encode(signed.signature)
         }
         return try await submitAnswer(params, clock: clock, dispatchAllowed: dispatchAllowed)
-    }
-
-    /// What stands behind these ticks (`consent.picked_grants`). The computer checks them as it checks those of an answer,
-    /// and stores nothing. Returns the reply as it came, for SignedKit.
-    func pickedGrants(id: String, picks: ElicitationPicksAnswer) async throws -> Data {
-        try await call(method: FedOperation.consentPickedGrants.rawValue, params: [
-            ElicitationWireKeys.paramElicitationID: id,
-            ElicitationWireKeys.picksDigest: picks.digest,
-            "selections": picks.selections,
-            ElicitationWireKeys.paramClientFeatures: CingulateClientFeatures.answer(adding: [ElicitationWireKeys.featureOptionGrant]),
-        ])
     }
 
     /// Approvals accepts only the choice, card ID, features and, on Approve,

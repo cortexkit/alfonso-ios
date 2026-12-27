@@ -41,7 +41,7 @@
     ],
     "frame" : [
       [
-        18.000000000000004,
+        18,
         130
       ],
       [
@@ -113,17 +113,17 @@
     ],
     "frame" : [
       [
-        37.5,
+        36,
         302
       ],
       [
-        279,
+        330,
         18
       ]
     ],
     "label" : "Answer within 1 min to continue now",
     "readingOrder" : 6,
-    "traits" : 64
+    "traits" : 576
   },
   {
     "customActions" : [
@@ -131,17 +131,17 @@
     ],
     "frame" : [
       [
-        36.93333333333333,
-        326.44000000000005
+        36,
+        326
       ],
       [
-        118.66666666666666,
-        14.333333333333314
+        330,
+        18
       ]
     ],
     "label" : "Expires in 10 min",
     "readingOrder" : 7,
-    "traits" : 64
+    "traits" : 576
   },
   {
     "customActions" : [
@@ -150,7 +150,7 @@
     "frame" : [
       [
         20,
-        380.7733333333333
+        384
       ],
       [
         144,
@@ -168,7 +168,7 @@
     "frame" : [
       [
         32,
-        417.1066666666666
+        420.3333333333333
       ],
       [
         338,
@@ -185,17 +185,17 @@
     ],
     "frame" : [
       [
-        32,
-        521.1066666666667
+        20,
+        510.33333333333337
       ],
       [
-        338,
-        27.33333333333337
+        58.66666666666666,
+        14.333333333333371
       ]
     ],
-    "label" : "Details",
+    "label" : "DETAILS",
     "readingOrder" : 10,
-    "traits" : 1
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -203,15 +203,15 @@
     ],
     "frame" : [
       [
-        20,
-        584.4399999999999
+        32,
+        546.6666666666667
       ],
       [
-        103.66666666666667,
+        41,
         14.333333333333371
       ]
     ],
-    "label" : "YOUR ANSWER",
+    "label" : "Origins",
     "readingOrder" : 11,
     "traits" : 64
   },
@@ -221,8 +221,134 @@
     ],
     "frame" : [
       [
+        32,
+        563
+      ],
+      [
+        283.6666666666667,
+        18
+      ]
+    ],
+    "label" : "https://github.com, https://api.github.com",
+    "readingOrder" : 12,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        591
+      ],
+      [
+        46.66666666666666,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Browser",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        607.3333333333334
+      ],
+      [
+        145.33333333333334,
+        18
+      ]
+    ],
+    "label" : "Chrome, profile Work",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        635.3333333333334
+      ],
+      [
+        47.33333333333334,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Account",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        651.6666666666667
+      ],
+      [
+        139.33333333333334,
+        18
+      ]
+    ],
+    "label" : "robin@example.com",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        679.6666666666667
+      ],
+      [
+        26.33333333333333,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Kept",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        696
+      ],
+      [
+        139.66666666666666,
+        18
+      ]
+    ],
+    "label" : "For this session only",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
         18,
-        606.7733333333333
+        750
       ],
       [
         366,
@@ -230,7 +356,7 @@
       ]
     ],
     "label" : "Allow, Copy the login from Chrome once",
-    "readingOrder" : 12,
+    "readingOrder" : 19,
     "traits" : 1
   },
   {
@@ -240,25 +366,7 @@
     "frame" : [
       [
         18,
-        682.4399999999999
-      ],
-      [
-        366,
-        47.33333333333337
-      ]
-    ],
-    "label" : "I'll sign in myself",
-    "readingOrder" : 13,
-    "traits" : 1
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        18,
-        737.7733333333333
+        825.6666666666666
       ],
       [
         366,
@@ -266,7 +374,7 @@
       ]
     ],
     "label" : "Don't allow",
-    "readingOrder" : 14,
+    "readingOrder" : 20,
     "traits" : 1
   },
   {
@@ -276,15 +384,15 @@
     "frame" : [
       [
         22,
-        793.1066666666666
+        881
       ],
       [
-        176.66666666666666,
+        189.66666666666666,
         14.333333333333371
       ]
     ],
-    "label" : "If you don't answer: Don't allow",
-    "readingOrder" : 15,
+    "label" : "If you don’t answer: “Don't allow”",
+    "readingOrder" : 21,
     "traits" : 64
   }
 ]

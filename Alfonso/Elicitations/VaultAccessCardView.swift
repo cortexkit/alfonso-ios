@@ -110,7 +110,7 @@ final class VaultAccessCardView: ApprovalCardBody {
         if let statement {
             rows.append(header(statement, stage: stage, now: now, expired: timing.expired))
             if stage == .approved {
-                rows.append(ApprovalUI.block("Outcome", [ApprovalUI.text(Copy.approved(statement.kind), font(.body, weight: .semibold))]))
+                rows.append(ApprovalUI.block(String(localized: .Elicitations.askOutcome), [ApprovalUI.text(Copy.approved(statement.kind), font(.body, weight: .semibold))]))
             }
             rows.append(grants(statement))
         } else {
@@ -144,7 +144,6 @@ final class VaultAccessCardView: ApprovalCardBody {
         let computer = statement.computer.flatMap { store.secretVaultMembers.computer(named: $0) }
             .flatMap { names.indices.contains($0) && !names[$0].isEmpty ? names[$0] : nil }
             .map { VaultAccessLiteral(value: $0, monospaced: false).spelling(expanded: false) }
-            ?? HiringWords.unnamedComputer
         var rows = [heading] + Copy.names(statement, computer: computer).enumerated().map {
             words($0.element, font: font(.body), color: Palette.inkSoft, place: .name($0.offset))
         }
@@ -183,7 +182,7 @@ final class VaultAccessCardView: ApprovalCardBody {
     private func status(_ stage: Stage, statement: VaultAccessStatement?) -> UIView? {
         let message: UIView
         switch stage {
-        case .checkingDecline: return ApprovalUI.progress("Checking…")
+        case .checkingDecline: return ApprovalUI.progress(String(localized: .Elicitations.approvalChecking))
         case .waiting:
             let indicator = UIActivityIndicatorView(style: .medium)
             indicator.startAnimating()
@@ -200,7 +199,7 @@ final class VaultAccessCardView: ApprovalCardBody {
             } else { return nil }
         case .ready, .refused:
             let computer = computerNames.indices.contains(record.computer)
-                ? VaultAccessLiteral(value: computerNames[record.computer]).spelling(expanded: false) : "the computer"
+                ? VaultAccessLiteral(value: computerNames[record.computer]).spelling(expanded: false) : nil
             guard let outcome, let statement,
                    let copy = Copy.outcome(outcome, statement: statement, computer: computer) else { return nil }
             message = warning(copy)
@@ -244,8 +243,16 @@ final class VaultAccessCardView: ApprovalCardBody {
         return ApprovalUI.scaledFont(style, traitCollection, rounded: true, weight: weight)
     }
 
-    private enum Action: String {
-        case approve = "Approve", decline = "Decline", check = "Check again"
+    private enum Action {
+        case approve, decline, check
+
+        var title: String {
+            switch self {
+            case .approve: String(localized: .Elicitations.actApprove)
+            case .decline: String(localized: .Elicitations.actDecline)
+            case .check: String(localized: .Elicitations.approvalCheckAgain)
+            }
+        }
     }
 
     private func actions(_ stage: Stage, expired: Bool) -> [Action] {
@@ -270,7 +277,7 @@ final class VaultAccessCardView: ApprovalCardBody {
         case .decline: "xmark.circle"
         case .check: "arrow.clockwise"
         }
-        return ApprovalUI.capsule(action.rawValue, symbol: symbol, ownerCheck: action == .approve ? ownerCheck : nil,
+        return ApprovalUI.capsule(action.title, symbol: symbol, ownerCheck: action == .approve ? ownerCheck : nil,
             traits: traitCollection, kind: primary ? .primary : .secondary) {
             [weak self, record] in self?.perform(action, on: record)
         }
@@ -288,7 +295,7 @@ final class VaultAccessCardView: ApprovalCardBody {
         operation = Task { [weak self, store] in
             if !Task.isCancelled {
                 switch action {
-                case .approve: _ = await store.approveVaultAccess(presented, reason: "Approve this request for your vault.")
+                case .approve: _ = await store.approveVaultAccess(presented, reason: String(localized: .Elicitations.promptVaultRequest))
                 case .check: _ = await store.checkVaultAccess(presented)
                 case .decline: await store.declineVaultAccess(presented)
                 }

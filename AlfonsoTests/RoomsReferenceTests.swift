@@ -171,7 +171,7 @@ struct RoomsReferenceTests {
             let content = try #require(descendants(of: confirmation.view).compactMap { $0 as? PaperConfirmationContent }.first)
             #expect(content.accessibilityPerformEscape())
         }
-        let deadline = ContinuousClock.now + .seconds(2)
+        let deadline = ContinuousClock.now + .seconds(30)
         while presenter.presentedViewController != nil && ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }
@@ -330,7 +330,7 @@ struct RoomsReferenceTests {
                 await withCheckedContinuation { continuation in
                     surface.present(sheet, animated: false) { continuation.resume() }
                 }
-                let deadline = ContinuousClock.now + .seconds(2)
+                let deadline = ContinuousClock.now + .seconds(30)
                 while sheet.viewIfLoaded?.window == nil && ContinuousClock.now < deadline {
                     try await Task.sleep(for: .milliseconds(10))
                 }

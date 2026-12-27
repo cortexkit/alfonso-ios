@@ -58,6 +58,8 @@ enum GeminiCallWire {
         let refusalClass: RefusalClass?
         let reason: String?
         let cardID: String?
+        /// The computer's own reason, only to be said. What the app does goes by the code.
+        var told: RefusalReason? = nil
 
         var serviceCause: VoiceServiceCause? {
             VoiceServiceCause.read(code: code, reason: reason, hasApprovalCard: cardID != nil)
@@ -231,7 +233,8 @@ enum GeminiCallWire {
         case nil: nil
         }
         return Refusal(code: code, refusalClass: refusalClass, reason: string(members?["reason"]),
-                       cardID: code == VoiceRefusal.spendingLimitCode ? string(members?["card_id"]) : nil)
+                       cardID: code == VoiceRefusal.spendingLimitCode ? string(members?["card_id"]) : nil,
+                       told: RefusalReason(underlying, from: VoiceWire.mediaModule))
     }
 
     private static func terminalFailure(_ object: FedJSONObject) -> VoiceRefusal? {

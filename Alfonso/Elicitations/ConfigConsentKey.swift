@@ -326,6 +326,9 @@ final class ConfigConsentKeyRegistry {
     /// False on simulator builds, which never make, register or sign.
     let isEnabled: Bool
     private(set) var registrations: [String: Registration] = [:]
+    /// The computers for which the newest try ended without a registration. For any other one without it, the try is still under way or
+    /// waits for a session.
+    private(set) var stopped = Set<String>()
     @ObservationIgnored private var registrationValidities: [String: RegistrationValidity] = [:]
     /// Counts the reads started, and the sessions ended, for each computer,
     /// so a read that a newer read or an ended session overtook can't store
@@ -403,6 +406,7 @@ final class ConfigConsentKeyRegistry {
     /// a network change, a new credential, new settings or unpairing).
     func sessionEnded(computerID: String) {
         reads[computerID, default: 0] += 1
+        stopped.remove(computerID)
         replaceRegistration(nil, computerID: computerID)
         tapKeys?.sessionEnded(computerID: computerID)
     }
@@ -474,6 +478,7 @@ final class ConfigConsentKeyRegistry {
         guard isEnabled, !Task.isCancelled else { return }
         let read = reads[computerID, default: 0] + 1
         reads[computerID] = read
+        stopped.remove(computerID)
         replaceRegistration(nil, computerID: computerID)
         guard let sessions = client as? any ConfigConsentSessions,
               let session = await sessions.liveSessionSerial(), !Task.isCancelled else { return }
@@ -519,6 +524,7 @@ final class ConfigConsentKeyRegistry {
     }
 
     private func note(_ step: ConnectionLog.ApprovalKeyStep, computerID: String, reason: String? = nil) {
+        if step != .held, step != .registered { stopped.insert(computerID) }
         log.record(.approvalKey(computer: computerName(computerID), step: step, reason: reason))
     }
 

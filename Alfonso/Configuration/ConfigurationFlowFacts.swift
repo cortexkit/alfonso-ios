@@ -162,7 +162,7 @@ struct ConfigurationFlowFacts: Equatable {
     private static func copy(_ flow: FlowSummary, active: Bool, _ input: Input) -> Copy {
         let template = flow.displayTemplateKey.flatMap { input.templates[$0] }
         // A missing name reads as "a Fonso", never a raw id.
-        let named: (String) -> String? = { input.agentName($0) ?? "a Fonso" }
+        let named: (String) -> String? = { input.agentName($0) ?? String(localized: .Configuration.makeupAFonso) }
         let state: AgentNameLine?
         let tone: FlowPresentation.Tone
         if active {
@@ -196,21 +196,26 @@ struct ConfigurationFlowFacts: Equatable {
     /// Where the copy came from, naming only a recorded maker. A persona flow is named only when its persona's
     /// title is known: from the copy itself, or because it is this Alfonso's own persona.
     private static func origin(_ flow: FlowSummary, template: FlowTemplate?, _ input: Input) -> AgentNameLine? {
-        func byMaker(_ words: String) -> AgentNameLine? {
+        func byMaker(you: LocalizedStringResource, fonso: @escaping (String) -> LocalizedStringResource) -> AgentNameLine? {
             AgentNameLine.writeIfAny(agentName: input.agentName) { names in
-                let maker: String? = switch flow.madeBy?.kind {
-                case "operator": "you"
-                case "agent": flow.madeBy?.agentID.flatMap(names.name)
+                let line: LocalizedStringResource? = switch flow.madeBy?.kind {
+                case "operator": you
+                case "agent": flow.madeBy?.agentID.flatMap(names.name).map(fonso)
                 default: nil
                 }
-                return maker.map { "\(words) by \($0)" }
+                return line.map { String(localized: $0) }
             }
         }
-        if FlowPresentation.isReminder(flow) { return byMaker("Reminder set") ?? AgentNameLine("Reminder") }
-        if flow.persona == nil && flow.template == nil { return byMaker("Custom flow") }
+        if FlowPresentation.isReminder(flow) {
+            return byMaker(you: .Configuration.makeupReminderByYou, fonso: { .Configuration.makeupReminderBy(name: $0) })
+                ?? AgentNameLine(String(localized: .Configuration.makeupReminder))
+        }
+        if flow.persona == nil && flow.template == nil {
+            return byMaker(you: .Configuration.makeupCustomFlowByYou, fonso: { .Configuration.makeupCustomFlowBy(name: $0) })
+        }
         let own = flow.persona?.id == input.snapshot?.persona.id ? input.personaTitle : nil
         if let persona = flow.persona, FlowPresentation.displayText(persona.title) == nil, own == nil { return nil }
-        return AgentNameLine.writeIfAny(agentName: { input.agentName($0) ?? "a Fonso" }) { names in
+        return AgentNameLine.writeIfAny(agentName: { input.agentName($0) ?? String(localized: .Configuration.makeupAFonso) }) { names in
             FlowPresentation.cameFrom(flow, template: template, personaName: { _ in own ?? "" },
                                       agentName: names.name, dates: input.dates)
         }

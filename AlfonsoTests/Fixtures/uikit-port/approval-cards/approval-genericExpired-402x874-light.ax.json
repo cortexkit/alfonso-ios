@@ -41,7 +41,7 @@
     ],
     "frame" : [
       [
-        18.000000000000004,
+        18,
         130
       ],
       [
@@ -59,15 +59,15 @@
     ],
     "frame" : [
       [
-        36,
-        184.33333333333334
+        32,
+        180.33333333333334
       ],
       [
-        133,
-        27.666666666666657
+        195.66666666666666,
+        19.333333333333343
       ]
     ],
-    "label" : "Copy a login",
+    "label" : "Expired without an answer",
     "readingOrder" : 3,
     "traits" : 64
   },
@@ -78,14 +78,14 @@
     "frame" : [
       [
         36,
-        224
+        253.66666666666666
       ],
       [
-        328,
-        36
+        133,
+        27.666666666666657
       ]
     ],
-    "label" : "PLEX wants to copy your github.com login from a browser on this computer",
+    "label" : "Copy a login",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -95,15 +95,15 @@
     ],
     "frame" : [
       [
-        37.5,
-        272
+        36,
+        293.3333333333333
       ],
       [
-        210.66666666666666,
-        18
+        328,
+        36
       ]
     ],
-    "label" : "github.com, api.github.com",
+    "label" : "PLEX wants to copy your github.com login from a browser on this computer",
     "readingOrder" : 5,
     "traits" : 64
   },
@@ -113,15 +113,15 @@
     ],
     "frame" : [
       [
-        20,
-        330.00000000000006
+        37.5,
+        341.3333333333333
       ],
       [
-        70.66666666666667,
-        14.333333333333314
+        210.66666666666666,
+        18
       ]
     ],
-    "label" : "OUTCOME",
+    "label" : "github.com, api.github.com",
     "readingOrder" : 6,
     "traits" : 64
   },
@@ -131,15 +131,15 @@
     ],
     "frame" : [
       [
-        32,
-        366.33333333333337
+        20,
+        399.33333333333337
       ],
       [
-        195.66666666666666,
-        19.333333333333314
+        144,
+        14.333333333333314
       ]
     ],
-    "label" : "Expired without an answer",
+    "label" : "WHAT PLEX WILL DO",
     "readingOrder" : 7,
     "traits" : 64
   },
@@ -149,15 +149,15 @@
     ],
     "frame" : [
       [
-        20,
-        421.6666666666667
+        32,
+        435.6666666666667
       ],
       [
-        144,
-        14.333333333333314
+        338,
+        54
       ]
     ],
-    "label" : "WHAT PLEX WILL DO",
+    "label" : "Copy the github.com session cookie from Chrome into the Fonso's own browser, then open the pull request it was asked to review.",
     "readingOrder" : 8,
     "traits" : 64
   },
@@ -168,25 +168,7 @@
     "frame" : [
       [
         32,
-        458
-      ],
-      [
-        338,
-        54
-      ]
-    ],
-    "label" : "Copy the github.com session cookie from Chrome into the Fonso's own browser, then open the pull request it was asked to review.",
-    "readingOrder" : 9,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        32,
-        562
+        539.6666666666667
       ],
       [
         338,
@@ -194,7 +176,7 @@
       ]
     ],
     "label" : "Details",
-    "readingOrder" : 10,
+    "readingOrder" : 9,
     "traits" : 1
   }
 ]

@@ -186,6 +186,8 @@ struct AgentWorkEntry: Decodable, Equatable, Sendable, Identifiable {
     }
 
     struct Execution: Decodable, Equatable, Sendable {
+        /// What pausing, resuming and stopping name. An older computer doesn't send it.
+        var executionId: String? = nil
         let runner: String
         let session: String?
         let rawSession: String
@@ -367,7 +369,10 @@ final class AgentDetailsModel {
     /// an empty list means "still reading", not "no work of this kind".
     private(set) var switchingWorkKinds = false
 
-    @ObservationIgnored private var client: any ManagementClient
+    /// Reaches the computer that the agent is on.
+    @ObservationIgnored private(set) var client: any ManagementClient
+    /// How often `client` was replaced by that of another computer.
+    @ObservationIgnored private(set) var clientChanges = 0
     var computerID: String? { client.computerID }
     /// Invalidates in-flight replies after changing computer or work filter.
     @ObservationIgnored private var generation = 0
@@ -410,6 +415,7 @@ final class AgentDetailsModel {
     func setClient(_ client: any ManagementClient) {
         guard (client as AnyObject) !== (self.client as AnyObject) else { return }
         self.client = client
+        clientChanges += 1
         generation += 1
         phase = .unread
         work = []
@@ -484,6 +490,12 @@ final class AgentDetailsModel {
     /// offers the read, so a computer without it costs no failed call.
     func refresh() async {
         _ = await refreshResult()
+    }
+
+    /// Reads again after a change. A read that was already under way may have been answered before the change, so it doesn't count.
+    func refreshAfterChange() async {
+        if refreshWaiters[generation] != nil { _ = await refreshResult() }
+        await refresh()
     }
 
     /// The work card can join the details page's read without starting another one.

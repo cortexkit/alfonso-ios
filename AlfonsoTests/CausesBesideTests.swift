@@ -9,11 +9,11 @@ struct CausesBesideTests {
     private static let fixtures = SignedSample.fixtures
 
     private static func json(_ file: String) throws -> Any { try JSONSerialization.jsonObject(with: Data(contentsOf: fixtures.appendingPathComponent(file))) }
-    private static func object(_ file: String) throws -> [String: Any] { try #require(try json(file) as? [String: Any], "\(file)") }
-    private static func data(_ value: Any) throws -> Data { try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys, .fragmentsAllowed]) }
+    static func object(_ file: String) throws -> [String: Any] { try #require(try json(file) as? [String: Any], "\(file)") }
+    static func data(_ value: Any) throws -> Data { try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys, .fragmentsAllowed]) }
 
     /// The same answer as an older module gives it. A `detail` that held nothing but causes wasn't there.
-    private static func withoutCauses(_ value: Any) -> Any {
+    static func withoutCauses(_ value: Any) -> Any {
         if let list = value as? [Any] { return list.map(withoutCauses) }
         guard let object = value as? [String: Any] else { return value }
         var kept = object.filter { $0.key != "causes" }.mapValues(withoutCauses)
@@ -29,7 +29,7 @@ struct CausesBesideTests {
         return text
     }
 
-    /// How the app understands an answer of Automations to a read, a refusal included.
+    /// How the app understands an answer of Automations to a read, a refusal included. The causes that it keeps to say them are left out.
     private enum FlowsAnswer: Equatable { case overview(FlowOverview), details(FlowDetails), refused(FlowCallFailure) }
 
     private static func flows(_ name: String, _ answer: Any) throws -> FlowsAnswer {
@@ -38,10 +38,25 @@ struct CausesBesideTests {
         let body = whole?["error"] != nil || whole?["result"] != nil ? answer : ["result": answer]
         do {
             let reply = try FedManagementClient.decodeReply(body: data(body), method: method.rawValue)
-            return try isOverview ? .overview(JSONDecoder().decode(FlowOverview.self, from: reply)) : .details(FlowDetails(reply: reply))
+            if isOverview { return try .overview(JSONDecoder().decode(FlowOverview.self, from: reply).mapRows(unsaid)) }
+            let details = try FlowDetails(reply: reply)
+            return .details(FlowDetails(flow: unsaid(details.flow), manifest: details.manifest, installs: details.installs,
+                                        runs: details.runs.map { run in
+                                            var run = run
+                                            run.causes = nil
+                                            return run
+                                        }))
         } catch let error where error.managementCode != nil {
-            return .refused(FlowCallFailure(error))
+            guard case let .refused(code, _) = FlowCallFailure(error) else { return .refused(FlowCallFailure(error)) }
+            return .refused(.refused(code: code))
         }
+    }
+
+    static func unsaid(_ flow: FlowSummary) -> FlowSummary {
+        var flow = flow
+        flow.causes = nil
+        flow.disabled?.causes = nil
+        return flow
     }
 
     @Test(arguments: ["phone", "phone-moved", "phone-extra", "catalog-keys", "catalog-connect"])
@@ -93,26 +108,31 @@ struct CausesBesideTests {
 
     @Test func usageReadsTheSame() throws {
         func entries(_ value: Any) throws -> String {
-            try Self.said(JSONDecoder().decode(QuotaReading.self, from: QuotaPersonSamples.served(Self.data(value))).entries)
+            // The entry keeps its causes to say them, and everything else in it is the same.
+            try Self.said(JSONDecoder().decode(QuotaReading.self, from: QuotaPersonSamples.served(Self.data(value))).entries.map { entry in
+                var entry = entry
+                entry.causes = nil
+                return entry
+            })
         }
-        let answer = try Self.json("quota-wire-v7-pretag/usage-get.json")
+        let answer = try Self.json("quota-wire-v7/usage-get.json")
         #expect(try Self.data(answer) != Self.data(Self.withoutCauses(answer)))
         #expect(try entries(answer) == entries(Self.withoutCauses(answer)))
     }
 
-    @Test(arguments: ["error-kind_needed", "error-reset_answer_missing", "error-reset_refused"])
+    @Test(arguments: ["error-kind_needed", "error-reset_answer_missing", "error-reset_not_on_plan", "error-reset_refused"])
     func aRefusedResetReadsTheSame(_ file: String) throws {
         struct Refusal: Decodable { let code: String, message: String, detail: FedJSONValue? }
         func outcome(_ value: Any) throws -> SavedResetOutcome {
             let refusal = try JSONDecoder().decode(Refusal.self, from: Self.data(value))
             return SavedResetOutcome(failure: FedFailure.moduleError(code: refusal.code, message: refusal.message, detail: refusal.detail))
         }
-        let answer = try Self.json("quota-wire-v7-pretag/\(file).json")
+        let answer = try Self.json("quota-wire-v7/\(file).json")
         #expect(try outcome(answer) == outcome(Self.withoutCauses(answer)))
     }
 
     @Test func nothingToResetReadsTheSame() throws {
-        let answer = try #require(try Self.object("quota-wire-v7-pretag/nothing-to-reset.json")["result"])
+        let answer = try #require(try Self.object("quota-wire-v7/nothing-to-reset.json")["result"])
         #expect(try SavedResetOutcome(reply: Self.data(answer)) == .nothingToReset)
     }
 
@@ -135,7 +155,10 @@ struct CausesBesideTests {
             let result = try #require(reply["result"])
             return SecretRefusal(reply: try Self.data(result))
         }
-        let now = try #require(try refusal("next"))
+        var now = try #require(try refusal("next"))
+        #expect(now.causes != nil)
+        // The page says the reason. All that the app decides by is the same without it.
+        now.causes = nil
         #expect(try now == refusal("0.7.0"))
     }
 
@@ -189,14 +212,82 @@ struct CausesBesideTests {
             _ = try FedManagementClient.decodeReply(body: data(["error": answer]), method: method)
             throw FixtureError.notRefused
         } catch let error where error.managementCode != nil {
-            return said([VoiceTranscriber.refusal(from: error) as Any, RealtimeRefusal.from(error) as Any, RealtimeRefusal.decode(answer) as Any,
-                         VoiceRefusal.decode(answer) as Any])
+            // Each refusal keeps its reason to say it, and everything else in it is the same.
+            var voices = [VoiceTranscriber.refusal(from: error), VoiceRefusal.decode(answer)]
+            var calls = [RealtimeRefusal.from(error), RealtimeRefusal.decode(answer)]
+            for index in voices.indices { voices[index]?.told = nil }
+            for index in calls.indices { calls[index]?.told = nil }
+            return said([voices as Any, calls as Any])
+        }
+    }
+
+    /// A settings card that says who changed what, and what its two answers do. This app has its own words for both answers, so nothing changes.
+    @Test func aSettingsCardWithItsAuthorsReadsTheSame() throws {
+        var compared = 0
+        for file in ["two-changes", "a-change-without-authors"] {
+            let reads = try #require(try Self.object("config-plan-authors-v1/\(file).json")["operator_reads"] as? [[String: Any]])
+            for read in reads where read["route"] as? String == "phone" {
+                let result = (read["reply"] as? [String: Any])?["result"] as? [String: Any]
+                let card = try #require((result?["records"] as? [[String: Any]])?.first ?? result ?? (read["item"] as? [String: Any])?["card"] as? [String: Any])
+                #expect(card["changedBy"] != nil)
+                let new = try ElicitationRecord(wire: card), old = try ElicitationRecord(wire: card.filter { !["changedBy", "answerNote"].contains($0.key) })
+                #expect(new == old && new.isConfigPlan)
+                compared += 1
+            }
+        }
+        #expect(compared == 6)
+    }
+
+    /// Routing's reason beside an empty model list, and in a refusal that says when to ask again.
+    @Test func routingReadsTheSame() throws {
+        let folder = "route-open-causes-v1-preview"
+        for file in ["05-picker-withheld", "06-picker-pending", "07-picker-login", "08-picker-settings"] {
+            let sides = try ["old", "new"].map { side in
+                try HeadChoicesReply.decode(Self.data(#require(Self.object("\(folder)/\(file).\(side).json")["result"])))
+            }
+            #expect(sides[0] == sides[1] && sides[0].models.isEmpty && sides[0].empty != nil, "\(file)")
+        }
+        let sides = try ["old", "new"].map { side in
+            let refusal = try Self.object("\(folder)/09-media-start.\(side).json")
+            var read = try #require(VoiceRefusal.decode(refusal))
+            read.told = nil
+            return read
+        }
+        #expect(sides[0] == sides[1] && sides[0].code == "routing_not_ready" && sides[0].retryAfterMs == 1_000)
+    }
+
+    /// A voice message that fails after it was taken, and a call that the computer ends. What the app does with it stays the same, and only the
+    /// message bar has more to say.
+    @Test func whatFailsLaterInVoiceAndMediaReadsTheSame() throws {
+        let folder = "voice-failures-v1-pretag"
+        for file in ["phone-voice-message/status_failed", "desktop-voice-message/status_failed", "local-speech-v1/status_language_not_supported",
+                     "local-speech-v1/status_model_not_installed"] {
+            let sides = try ["before", "after"].map { side in
+                let answer = try #require(try Self.object("\(folder)/\(side)/samples/\(file).json")["answer"] as? [String: Any])
+                return try VoiceWire.jobStatus(Self.data(#require(answer["result"])))
+            }
+            guard case let .failed(code, reason, language, nothing) = sides[0], case let .failed(newCode, newReason, newLanguage, told) = sides[1] else {
+                Issue.record("\(file) isn't a failure")
+                continue
+            }
+            #expect(code == newCode && reason == newReason && language == newLanguage && nothing == nil, "\(file)")
+            #expect(told?.module == VoiceWire.mediaModule, "\(file)")
+        }
+        for file in ["phone-gemini-live-v1/watch_ended_spend_limit_reached", "catalog-trust-v1/gemini-call-ended", "catalog-trust-v1/gpt-live-call-ended",
+                     "spend-limit-v1.1/call-ended"] {
+            let sides = try ["before", "after"].map { side in
+                let sample = try Self.object("\(folder)/\(side)/samples/\(file).json")
+                let event = try #require(sample["event"] as? [String: Any] ?? sample["answer"] as? [String: Any]), call = try #require(event["call_id"] as? String)
+                #expect((event["causes"] != nil) == (side == "after"), "\(file)")
+                return try Self.said([GeminiCallWire.watchEvent(Self.data(event), callID: call) as Any, CallWire.watchEvent(Self.data(event), callID: call) as Any])
+            }
+            #expect(sides[0] == sides[1], "\(file)")
         }
     }
 
     /// Approvals passes a module's own reasons on beside the outcome of a removal, and beside the state of a list that it couldn't read.
     @Test func removalsAndListsOfPermissionsReadTheSame() throws {
-        let folder = "causes-cingulate-v1-pretag", cases = try #require(try Self.json("\(folder)/module-removals.json") as? [[String: Any]])
+        let folder = "causes-cingulate-v1", cases = try #require(try Self.json("\(folder)/module-removals.json") as? [[String: Any]])
         let read: [String: PermissionRevokeOutcome] = [
             "refused": .refused(code: "store_error"), "refused_and_stored": .pending(message: nil),
             "save_unconfirmed": .pending(message: "An email is already with Apple Mail."), "revoked": .revoked,
@@ -224,7 +315,7 @@ struct CausesBesideTests {
     @Test(arguments: ["app_too_old", "database_damaged", "database_foreign", "database_in_use", "database_newer", "database_unavailable", "disk_full",
                       "modules_unknown", "not_verified", "permission_too_large", "too_many_permissions"])
     func refusalsOfApprovalsKeepTheirCode(_ file: String) throws {
-        let refusal = try Self.object("causes-cingulate-v1-pretag/\(file).json")
+        let refusal = try Self.object("causes-cingulate-v1/\(file).json")
         #expect((refusal["detail"] as? [String: Any])?["causes"] != nil)
         do {
             _ = try FedManagementClient.decodeReply(body: Self.data(["error": refusal]), method: FedOperation.permissionsListAll.rawValue)

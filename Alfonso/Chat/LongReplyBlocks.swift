@@ -107,7 +107,7 @@ final class LongCodePage: DocumentPageController {
         scroll = AskAttachmentLiteralScroll(text: code, kind: .columnar, layout: .chat, language: language)
         weak var page: LongCodePage?
         let lines = code.utf8.count(where: { $0 == UInt8(ascii: "\n") }) + 1
-        super.init(title: language ?? "Code", mime: "text/plain", digest: "\(lines.formatted()) lines") {
+        super.init(title: language ?? String(localized: .Chat.codePageTitle), mime: "text/plain", digest: String(localized: .Chat.codeLines(count: lines))) {
             page?.dismiss(animated: true)
         }
         page = self
@@ -150,7 +150,7 @@ final class LongTablePage: DocumentPageController, UITableViewDataSource, UITabl
             pointSize: Self.pointSize, lineSpacing: Self.lineSpacing)
         width = widths.reduce(0, +) + AgentTableBlockScrollView.columnSpacing * CGFloat(max(widths.count - 1, 0))
         weak var page: LongTablePage?
-        super.init(title: "Table", mime: "text/plain", digest: "\(table.rows.count.formatted()) rows") {
+        super.init(title: String(localized: .Chat.tablePageTitle), mime: "text/plain", digest: String(localized: .Chat.tableRows(count: table.rows.count))) {
             page?.dismiss(animated: true)
         }
         page = self

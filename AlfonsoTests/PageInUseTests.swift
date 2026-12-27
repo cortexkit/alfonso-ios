@@ -38,7 +38,7 @@ struct PageInUseTests {
         page.view.frame = window.bounds
         root.view.addSubview(page.view)
         defer { page.stop(); window.isHidden = true; window.rootViewController = nil }
-        try #require(await WatchTestSupport.eventually { !page.view.isLoading && page.view.title == "Report" })
+        try #require(await WatchTestSupport.eventually(seconds: 60) { !page.view.isLoading && page.view.title == "Report" })
         try await body(page, window)
     }
 

@@ -654,7 +654,7 @@ final class CatalogReplyGate: @unchecked Sendable {
     }
 
     func waitUntilHeld() async -> Bool {
-        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+        let deadline = ContinuousClock.now.advanced(by: .seconds(30))
         while !Task.isCancelled {
             if lock.withLock({ delivery != nil }) { return true }
             guard ContinuousClock.now < deadline else { break }

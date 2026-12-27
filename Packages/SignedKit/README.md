@@ -6,7 +6,7 @@ The reader is the Rust crate `phone-signed` from [cortexkit/alfonso-rules](https
 
 ## The approval machine
 
-`ApprovalMachine` wraps the stateful `phone-approval` crate. The app does not use it yet. One actor owns the handle and gives it every event in order. The machine returns the next actions, any changed page, and the steady time at which it needs a tick. The bridge never runs an action or sends a call itself. The caller must pass `ApprovalMachine.clientFeatures` on every approval call, including the list and its watch. A queued sealed answer must pass `sealedMayLeave(answer:)` in addition to its deadline check before dispatch.
+`ApprovalMachine` wraps the stateful `phone-approval` crate. The app does not use it yet. One actor owns the handle and gives it every event in order. The machine returns the next actions, any changed page, and the steady time at which it needs a tick. The bridge never runs an action or sends a call itself. The caller must pass `ApprovalMachine.clientFeatures` on every approval call, including the list and its watch. A queued sealed answer must pass `mayLeave(answer:)` in addition to its deadline check before dispatch.
 
 The C requests spell fields and variants as `snake_case`. Each event has one variant key; even an empty variant has an object. Nullable fields are present as `null`. Byte fields use padded standard base64, including a card's exact UTF-8 bytes. `Call.params` is already serialized JSON text and must be sent unchanged. Keep numbers with the handle that issued them. An invalid request is refused without advancing the machine, and a panic ends the handle. Requests and replies must not be logged.
 
@@ -22,6 +22,16 @@ The C requests spell fields and variants as `snake_case`. Each event has one var
 ## Links
 
 `LinkWords.misled` is the crate `link-words`: whether the words of a link in a Fonso's text name another site than the one it leads to. `ChatLinks` asks it before it opens a web page. Its list of the endings under which sites are registered is part of the library.
+
+`CauseWords` is the crate `cause-words`: what went wrong in a part of CortexKit, in the person's language, from the causes that the part has sent. It's never used beside a button that allows something. The words of every language are part of the library.
+
+`TickList` is the crate `tick-list`: what a tap does in a list of things to tick, also where a mailbox lies in its account. The list of an ability in Configuration uses it.
+
+## Pausing, resuming and stopping a worker
+
+`WorkerRules` is the crate `phone-worker`: what can be pressed on the card of a Fonso's worker, what a stop would lose, and which answers still count. There's one for each open card. It takes one event at a time and gives back the orders to carry out, what to draw, and the time at which it wants to be asked again. The computer's answers go in as their own bytes. A request that can't be read changes nothing, and a panic ends the rules of that card; in both cases nothing can be pressed.
+
+`bridge/fixtures/worker-control-v1` is a copy, byte for byte, of the recorded answers in that crate, which come from the service itself. Don't edit them: copy newer ones.
 
 ## Names
 

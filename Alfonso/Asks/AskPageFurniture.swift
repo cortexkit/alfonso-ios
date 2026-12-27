@@ -462,7 +462,9 @@ final class AskPageButton: UIControl {
     }
 
     static func symbol(_ name: String, font: UIFont, color: UIColor) -> UIImageView {
-        let image = UIImageView(image: UIImage(systemName: name, withConfiguration: UIImage.SymbolConfiguration(font: font)))
+        // A font that grows with the person's text size makes the symbol grow once more when it is drawn, over the words beside it.
+        let fixed = UIFont(descriptor: font.fontDescriptor, size: font.pointSize)
+        let image = UIImageView(image: UIImage(systemName: name, withConfiguration: UIImage.SymbolConfiguration(font: fixed)))
         image.tintColor = color
         image.contentMode = .center
         image.isAccessibilityElement = false

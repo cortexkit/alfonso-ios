@@ -22,6 +22,9 @@ final class CallSession {
 
     private(set) var phase: Phase = .idle
     private(set) var serviceCause: VoiceServiceCause?
+    /// The computer's own reason why the call couldn't start. The screen only says it; the phase and the causes here come from the
+    /// refusal's code.
+    private(set) var told: RefusalReason?
     /// The `detail.reason` of the refusal that made the agent unavailable,
     /// such as `fork_refused`, so the screen can say what the person can do.
     private(set) var unavailableReason: String?
@@ -103,6 +106,7 @@ final class CallSession {
         unavailableReason = nil
         unavailableCause = nil
         serviceCause = nil
+        told = nil
         callID = nil
         isGemini = false
         isGPTLive = false
@@ -167,6 +171,7 @@ final class CallSession {
                 }
                 let refusal = RealtimeRefusal.from(error)
                 self.serviceCause = refusal?.serviceCause
+                self.told = refusal?.told
                 let unavailable = refusal?.code == "front_unavailable"
                     || refusal?.code == "voice_front_unavailable"
                     || refusal?.code == "no_route"
@@ -220,6 +225,7 @@ final class CallSession {
             onChange?()
         case let .failure(failure):
             guard self.companion === companion else { return }
+            if case let .refused(refusal) = failure { told = refusal.told }
             switch failure {
             case .ended:
                 return
@@ -282,6 +288,7 @@ final class CallSession {
             onChange?()
         case let .failure(failure):
             guard gptLiveCall === call else { return }
+            if case let .refused(refusal) = failure { told = refusal.told }
             switch failure {
             case .ended:
                 return

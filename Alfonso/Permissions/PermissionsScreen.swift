@@ -211,11 +211,11 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
         var rows: [PermissionRowPresentation] = []
         var workers = 0
         var hasWorkerRows = false
-        var lastRead: [String] = []
+        var lastRead: [TroubleNote] = []
         /// What the page of a holder without permissions says, with what couldn't be read.
-        var nothing: [String] = []
+        var nothing: [TroubleNote] = []
         var confirmable: [PermissionsFleetViewModel.Waiting] = []
-        var notices: [String] = []
+        var notices: [TroubleNote] = []
         var wentBack: [PermissionsFleetViewModel.WentBack] = []
         var hasParts = false
         var history: AnswerHistoryList?
@@ -272,7 +272,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
                     next.entries.append(Entry(id: id, title: id.listTitle, creature: nil, count: 0))
                 }
                 next.lastRead = model.lastReadNotes
-                next.notices += model.computerNotices + model.emptyLines + model.unreadableModules
+                next.notices += model.computerNotices + model.emptyLines.map { TroubleNote($0) } + model.unreadableModules
                 next.showNoticesFirst = sections.isEmpty
             }
         case let .holder(id), let .workers(id), let .row(id, _):
@@ -298,7 +298,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
                 next.confirmable = model.waiting(among: grants)
             }
             if next.rows.isEmpty, !next.hasWorkerRows, next.lastRead.isEmpty, !next.loading, !next.waiting {
-                next.nothing = [String(localized: .Permissions.permNoneHeld)] + model.computerNotices + model.unreadableModules
+                next.nothing = [TroubleNote(String(localized: .Permissions.permNoneHeld))] + model.computerNotices + model.unreadableModules
             }
         }
         snapshot = next
@@ -307,6 +307,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let layout = PermissionsLayout(width: width, category: category)
+        let places = navigator?.places(besides: .permissions) ?? [:]
         var result: [MenuBox] = []
         if let history { more.show(snapshot.deletable, among: history.computers, on: view) }
         if snapshot.hasParts {
@@ -352,9 +353,9 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
             result.append(MenuBox(size: CGSize(width: width, height: PaperSearchRow.height(category)), make: { [search] in search })
                 .retainingView(for: "permissions-search"))
             if snapshot.loading { result.append(reading(width: width, category: category).inset(top: 28)) }
-            if !snapshot.lastRead.isEmpty { result.append(layout.notices(snapshot.lastRead).inset(top: 16)) }
+            if !snapshot.lastRead.isEmpty { result.append(layout.notices(snapshot.lastRead, places: places).inset(top: 16)) }
             if snapshot.showNoticesFirst, !snapshot.notices.isEmpty {
-                result.append(layout.notices(snapshot.notices).inset(top: 16))
+                result.append(layout.notices(snapshot.notices, places: places).inset(top: 16))
             }
             if PermissionSearch(query).isEmpty {
                 result += roster(layout: layout)
@@ -363,14 +364,14 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
             }
         case let .holder(id), let .workers(id), let .row(id, _):
             if snapshot.loading { result.append(reading(width: width, category: category).inset(top: 12)) }
-            if !snapshot.lastRead.isEmpty { result.append(layout.notices(snapshot.lastRead).inset(bottom: snapshot.rows.isEmpty ? 0 : 10)) }
+            if !snapshot.lastRead.isEmpty { result.append(layout.notices(snapshot.lastRead, places: places).inset(bottom: snapshot.rows.isEmpty ? 0 : 10)) }
             for waiting in snapshot.confirmable {
                 result.append(layout.waiting(PermissionSigningWords.needConfirmation(waiting.rows.count, on: waiting.computerName),
                                              button: PermissionSigningWords.confirm(waiting.covered, of: waiting.rows.count)) { [weak self] in
                     self?.sign(.confirm, waiting.taken, among: waiting.rows)
                 }.inset(bottom: 10))
             }
-            if !snapshot.nothing.isEmpty { result.append(layout.notices(snapshot.nothing)) }
+            if !snapshot.nothing.isEmpty { result.append(layout.notices(snapshot.nothing, places: places)) }
             grantTops = [:]
             var top = topPadding + result.map(\.size.height).reduce(0, +)
             func add(_ box: MenuBox) {
@@ -393,7 +394,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
             }
         }
         if !snapshot.showNoticesFirst, !snapshot.notices.isEmpty {
-            result.append(layout.notices(snapshot.notices).inset(top: 16))
+            result.append(layout.notices(snapshot.notices, places: places).inset(top: 16))
         }
         return result
     }

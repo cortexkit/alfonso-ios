@@ -1,0 +1,2158 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "command_account": {
+      "comment": "Title: summarizing waits because the accounts with the AI model’s provider have used up their limit. When that ends isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for an account's limit to reset."
+          }
+        }
+      }
+    },
+    "command_account_until": {
+      "comment": "Title: summarizing waits because the account with the AI model’s provider has used up its limit. time: when it is free again, such as 14:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the account until %(time)@"
+          }
+        }
+      }
+    },
+    "command_account_until_text": {
+      "comment": "Below “Waiting for the account until 14:05”. “Then” is that time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing goes on then by itself."
+          }
+        }
+      }
+    },
+    "command_closing": {
+      "comment": "Note on the sheet that shows a chat being summarized: the work goes on if the person closes the sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closing this doesn't stop it."
+          }
+        }
+      }
+    },
+    "command_joins": {
+      "comment": "Title of a note before the person starts a summary. Magic Context is a product’s name. It keeps a chat’s memory by summarizing older messages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context is already summarizing this chat"
+          }
+        }
+      }
+    },
+    "command_joins_text": {
+      "comment": "Below “Magic Context is already summarizing this chat”. A run is one pass of summarizing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A run you start now joins the one in progress."
+          }
+        }
+      }
+    },
+    "command_model": {
+      "comment": "Title: summarizing waits because all AI models that may do it are busy. “Free” means not busy, not without cost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for a model to be free."
+          }
+        }
+      }
+    },
+    "command_paused": {
+      "comment": "Title: the summarizing of a chat’s older messages has paused and goes on later. On a sheet about this work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing is paused."
+          }
+        }
+      }
+    },
+    "command_run_again": {
+      "comment": "Below “A summary run failed”. Magic Context is a product’s name. time: such as 14:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context tries again at %(time)@."
+          }
+        }
+      }
+    },
+    "command_run_failed": {
+      "comment": "Title: one pass of summarizing a chat didn’t work. The app tries again by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A summary run failed"
+          }
+        }
+      }
+    },
+    "command_runs": {
+      "comment": "Beside “History summarized”: how many passes it took. A noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld run"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld runs"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "command_sign_in": {
+      "comment": "Title: summarizing waits until somebody signs in again to an account with an AI model’s provider.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for an account to be signed in again."
+          }
+        }
+      }
+    },
+    "command_stopped": {
+      "comment": "Title: the summarizing of a chat’s older messages has ended before it was finished. On a sheet about this work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing stopped"
+          }
+        }
+      }
+    },
+    "command_stopped_at": {
+      "comment": "Title: the summarizing of a chat’s older messages has ended before it was finished. On a sheet about this work. time: such as 14:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing stopped at %(time)@"
+          }
+        }
+      }
+    },
+    "command_summarized": {
+      "comment": "Title: the older messages of a chat have been summarized. “History” means the messages so far. messages: how many, such as “240 messages”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History summarized: %(messages)@"
+          }
+        }
+      }
+    },
+    "command_summarizing": {
+      "comment": "Title on the sheet that shows a chat being summarized. count: how many messages, such as 240.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Summarizing %(count)lld messages"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Summarizing %(count)lld messages"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "command_summary_from_to": {
+      "comment": "Below “History summarized”: from when to when it was done, then a whole sentence. start, end: times such as 14:05. text: “The summaries replace those messages at the Fonso’s next request.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(start)@ to %(end)@. %(text)@"
+          }
+        }
+      }
+    },
+    "command_summary_guidance": {
+      "comment": "On the sheet that shows a chat being summarized. Magic Context is a product’s name. A model run is one use of an AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context writes the summaries over several model runs, a few minutes in all."
+          }
+        }
+      }
+    },
+    "command_summary_messages": {
+      "comment": "How many messages of a chat were summarized. Stands alone beside a title, or after the colon in “History summarized: 240 messages”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld message"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld messages"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "command_summary_replaces": {
+      "comment": "Below “History summarized: 240 messages”: from its next request to the AI model on, the Fonso reads the summaries instead. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The summaries replace those messages at the Fonso's next request."
+          }
+        }
+      }
+    },
+    "command_summary_run": {
+      "comment": "On the sheet that shows a chat being summarized: which pass this is, then the sentence that explains it. number: such as 2. guidance: “Magic Context writes the summaries over several model runs, a few minutes in all.” “Run” is a noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run %(number)@. %(guidance)@"
+          }
+        }
+      }
+    },
+    "context_as_of": {
+      "comment": "Part of the small line under the figures of the context, between middle dots: when they were measured. time: a time such as 14:05, with the day before it if it isn’t today.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As of %(time)@"
+          }
+        }
+      }
+    },
+    "context_built": {
+      "comment": "Ends a sentence. sentence: one of the sentences that begin with “Magic Context built the history”, without its full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(sentence)@."
+          }
+        }
+      }
+    },
+    "context_built_cache": {
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. The prompt cache is the part of a request that the provider keeps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context built the history because the prompt cache was lost"
+          }
+        }
+      }
+    },
+    "context_built_changed": {
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. Something in the earlier messages was changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context built the history because the conversation history changed"
+          }
+        }
+      }
+    },
+    "context_built_emergency": {
+      "comment": "Ends a sentence and adds that it was done in a hurry, because the next request wouldn’t have fitted otherwise. sentence: one of the sentences that begin with “Magic Context built the history”, without its full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(sentence)@, in an emergency pass."
+          }
+        }
+      }
+    },
+    "context_built_flush": {
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. A flush is a command that applies all waiting changes at once.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context built the history because a flush was requested"
+          }
+        }
+      }
+    },
+    "context_built_full": {
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. The context is what the AI model can read in one go.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context built the history because the context was full"
+          }
+        }
+      }
+    },
+    "context_built_other": {
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. The computer named a reason that this app doesn’t know.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context built the history for another reason"
+          }
+        }
+      }
+    },
+    "context_built_own": {
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. “Its” means Magic Context’s own changes, such as new summaries.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context built the history to apply its changes"
+          }
+        }
+      }
+    },
+    "context_built_refresh": {
+      "comment": "A whole sentence without its full stop, which another entry adds. Under a step that lost its cache: why a chat’s history was built anew. Magic Context is a product’s name. “History” means the messages so far. “It” is the history.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context built the history to refresh it"
+          }
+        }
+      }
+    },
+    "context_bust": {
+      "comment": "Judgement on a step: much of the cache was lost, though it should have been kept. A noun, as in “cache bust”. A step is one call to the AI model; its judgement stands above its figures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bust"
+          }
+        }
+      }
+    },
+    "context_bust_count": {
+      "comment": "Below a number that stands on a line of its own: how many steps lost the cache that they should have kept. A noun, as in “cache bust”. The number isn’t part of this text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Bust"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Busts"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "context_cache": {
+      "comment": "Heading above the figures about the prompt cache: the part of a request that the AI model’s provider keeps, so that it costs less the next time. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache"
+          }
+        }
+      }
+    },
+    "context_cache_window": {
+      "comment": "Below the figures about the prompt cache, such as how much was read from it: how many steps they cover. A step is one call to the AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "in the last %(count)lld step"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "in the last %(count)lld steps"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "context_cannot": {
+      "comment": "On the context card, instead of its parts. Magic Context is a product’s name. “Break down” means to show which part takes how much; “here” means on this computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context can't break this chat's context down here."
+          }
+        }
+      }
+    },
+    "context_cannot_filter": {
+      "comment": "In place of the list of steps: the computer’s version of Alfonso can’t give out the steps of a single chat. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ can't read one chat's steps on its own yet."
+          }
+        }
+      }
+    },
+    "context_changed": {
+      "comment": "Follows the sentence why a chat’s history was built anew: what had changed. list: such as “system prompt, tools”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changed: %(list)@."
+          }
+        }
+      }
+    },
+    "context_changed_model": {
+      "comment": "After “Changed: ”, in a list with commas: the AI model was changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "model"
+          }
+        }
+      }
+    },
+    "context_changed_model_between": {
+      "comment": "After “Changed: ”, in a list with commas: the AI model was changed. before, after: the ids of the two models, such as anthropic/claude-opus-5-5.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "model %(before)@ → %(after)@"
+          }
+        }
+      }
+    },
+    "context_changed_model_new": {
+      "comment": "After “Changed: ”, in a list with commas: the AI model was changed, and only the new one is known. after: its id, such as anthropic/claude-opus-5-5.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "model → %(after)@"
+          }
+        }
+      }
+    },
+    "context_changed_prompt": {
+      "comment": "After “Changed: ”, in a list with commas: the fixed instructions for the AI model were changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "system prompt"
+          }
+        }
+      }
+    },
+    "context_changed_tools": {
+      "comment": "After “Changed: ”, in a list with commas: the tools that the AI model may use were changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tools"
+          }
+        }
+      }
+    },
+    "context_cold_start": {
+      "comment": "Judgement on a step: its first request, so there was nothing in the cache yet. A step is one call to the AI model; its judgement stands above its figures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cold start"
+          }
+        }
+      }
+    },
+    "context_dropped": {
+      "comment": "Follows the sentence why a chat’s history was built anew: how many messages were left out of it. count: the number, such as 4; “message” or “messages” belongs to it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropped %(count)@ %#@messages@."
+          },
+          "substitutions": {
+            "messages": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "message"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "messages"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "context_dropped_tokens": {
+      "comment": "Follows the sentence why a chat’s history was built anew: how many messages were left out of it. count: the number, such as 4; “message” or “messages” belongs to it. tokens: how long they were, such as 12k. Tokens are the pieces of words that an AI model counts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropped %(count)@ %#@messages@ (%(tokens)@ tokens)."
+          },
+          "substitutions": {
+            "messages": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "message"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "messages"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "context_earlier_not_read": {
+      "comment": "Error below the list of steps: older ones couldn’t be fetched. The button “Try again” stands below it. A step is one call to the AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read earlier steps."
+          }
+        }
+      }
+    },
+    "context_earlier_reading": {
+      "comment": "Below the list of steps, while older ones are fetched. A step is one call to the AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading earlier steps…"
+          }
+        }
+      }
+    },
+    "context_estimates": {
+      "comment": "Part of the small line under the figures of the context, between middle dots. The sign ≈ stands before numbers that are estimated. Magic Context is a product’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ marks Magic Context's estimates"
+          }
+        }
+      }
+    },
+    "context_from_answer": {
+      "comment": "Note under the figures of a step whose answer broke off: they are estimated from the part of the answer that had arrived.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated from what streamed before the reply stopped."
+          }
+        }
+      }
+    },
+    "context_from_request": {
+      "comment": "Note under the figures of a step: they are estimated from what was sent to the AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated from the request that was sent."
+          }
+        }
+      }
+    },
+    "context_full_bust": {
+      "comment": "Judgement on a step: the whole cache was lost, though it should have been kept. A noun, as in “cache bust”. A step is one call to the AI model; its judgement stands above its figures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full bust"
+          }
+        }
+      }
+    },
+    "context_heading": {
+      "comment": "Heading above the card that shows how much the AI model has to read before it answers, and what that is made of. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Context"
+          }
+        }
+      }
+    },
+    "context_in_context": {
+      "comment": "Stands right after a large number, such as “598k”: how many tokens the AI model reads before it answers. Tokens are the pieces of words that it counts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tokens in context"
+          }
+        }
+      }
+    },
+    "context_in_prompt": {
+      "comment": "Stands right after a large number, such as “598k”. The prompt is what was sent to the AI model last. Tokens are the pieces of words that it counts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tokens in the last prompt"
+          }
+        }
+      }
+    },
+    "context_last_message": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: what the person wrote last.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your last message"
+          }
+        }
+      }
+    },
+    "context_memory": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: what is remembered from earlier work, not the memory of a device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory"
+          }
+        }
+      }
+    },
+    "context_new": {
+      "comment": "Part of the line of figures under a step, between middle dots: how many tokens were sent that weren’t in the cache. count: such as 18.2k, with the sign ≈ before it if it is estimated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New %(count)@"
+          }
+        }
+      }
+    },
+    "context_new_about": {
+      "comment": "VoiceOver reads it for one of the figures under a step, where the page shows the sign ≈: how many tokens were sent that weren’t in the cache. count: an estimate, such as 18.2k.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New about %(count)@"
+          }
+        }
+      }
+    },
+    "context_not_counted": {
+      "comment": "In place of a number, beside a part of the context: the computer didn’t count its tokens.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not counted"
+          }
+        }
+      }
+    },
+    "context_not_kept": {
+      "comment": "In place of the list of steps: the computer doesn’t record them. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't keep cache steps."
+          }
+        }
+      }
+    },
+    "context_not_managed": {
+      "comment": "On the context card, instead of its figures. Magic Context is a product’s name. It keeps the memory of a chat.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context doesn't manage this chat."
+          }
+        }
+      }
+    },
+    "context_not_paired": {
+      "comment": "In place of a chat’s cache steps. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn't paired with this phone any more."
+          }
+        }
+      }
+    },
+    "context_not_read_yet": {
+      "comment": "Error on the context card. The app asks again by itself after the AI model’s next step. A step is one call to the model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read what fills the context. It's read again with the next step."
+          }
+        }
+      }
+    },
+    "context_not_shared": {
+      "comment": "In place of the list of steps: the computer doesn’t let this phone read them. A step is one call to the AI model; its cache figures say how much of the request the provider still had. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't share cache steps with this phone."
+          }
+        }
+      }
+    },
+    "context_notices": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: short messages that the system puts into the chat.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notices"
+          }
+        }
+      }
+    },
+    "context_of_usable": {
+      "comment": "Stands right after a large number, such as “598k”: how much of the context is used. window: a short number, such as 872k. Tokens are the pieces of words that an AI model counts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of %(window)@ usable tokens"
+          }
+        }
+      }
+    },
+    "context_opens_details": {
+      "comment": "VoiceOver hint on the small summary of how full a chat’s context is: what a tap does. Details is the page about the chat; the word is that page’s title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens Details."
+          }
+        }
+      }
+    },
+    "context_out": {
+      "comment": "Part of the line of figures under a step, between middle dots: how many tokens the AI model wrote as its answer: its output. count: such as 18.2k, with the sign ≈ before it if it is estimated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Out %(count)@"
+          }
+        }
+      }
+    },
+    "context_out_about": {
+      "comment": "VoiceOver reads it for one of the figures under a step, where the page shows the sign ≈: how many tokens the AI model wrote as its answer: its output. count: an estimate, such as 18.2k.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Out about %(count)@"
+          }
+        }
+      }
+    },
+    "context_past": {
+      "comment": "Warning on the card that shows how much the AI model has to read. The usable window is the most it can read in one go, and this chat is past it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past the usable window, so the next reply may be cut short."
+          }
+        }
+      }
+    },
+    "context_project_docs": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: the documents of the project.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project docs"
+          }
+        }
+      }
+    },
+    "context_provider_alone": {
+      "comment": "Below the number of tokens in the last prompt. Magic Context is a product’s name. It would know the parts; the provider of the AI model tells only the total.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context doesn't manage this chat, so this is the provider's total alone."
+          }
+        }
+      }
+    },
+    "context_read": {
+      "comment": "Part of the line of figures under a step, between middle dots: how many tokens the AI model’s provider read from its cache. Past tense. count: such as 18.2k, with the sign ≈ before it if it is estimated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read %(count)@"
+          }
+        }
+      }
+    },
+    "context_read_about": {
+      "comment": "VoiceOver reads it for one of the figures under a step, where the page shows the sign ≈: how many tokens the AI model’s provider read from its cache. Past tense. count: an estimate, such as 18.2k.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read about %(count)@"
+          }
+        }
+      }
+    },
+    "context_read_from_cache": {
+      "comment": "Below a share such as 98%: how much of the requests came from the cache of the AI model’s provider. “Read” is past tense.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read from cache"
+          }
+        }
+      }
+    },
+    "context_reading": {
+      "comment": "While the phone fetches what a chat’s context is made of. The context is everything the AI model reads before it answers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading what fills the context…"
+          }
+        }
+      }
+    },
+    "context_reasoning": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: what the model thought on the way to earlier answers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reasoning"
+          }
+        }
+      }
+    },
+    "context_rebuilt_refused": {
+      "comment": "Follows the sentence why a chat’s history was built anew. The program that runs the chat didn’t accept it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rebuilt history was refused."
+          }
+        }
+      }
+    },
+    "context_rebuilt_undelivered": {
+      "comment": "Follows the sentence why a chat’s history was built anew. It didn’t reach the program that runs the chat.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rebuilt history wasn’t delivered."
+          }
+        }
+      }
+    },
+    "context_recent": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: the newest messages in full.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent messages"
+          }
+        }
+      }
+    },
+    "context_runner_notes": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: notes from the runner, the program that runs the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runner notes"
+          }
+        }
+      }
+    },
+    "context_smaller": {
+      "comment": "Under the figures of a step: less was sent to the AI model than in the step before.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt got smaller"
+          }
+        }
+      }
+    },
+    "context_stable": {
+      "comment": "Judgement on a step: nearly all of its request came from the cache. A step is one call to the AI model; its judgement stands above its figures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stable"
+          }
+        }
+      }
+    },
+    "context_step_count": {
+      "comment": "Below a number that stands on a line of its own: how many steps the figures cover. A step is one call to the AI model. The number isn’t part of this text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Step"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Steps"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "context_steps": {
+      "comment": "Heading above the list of the steps of a chat. A step is one call to the AI model. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steps"
+          }
+        }
+      }
+    },
+    "context_steps_not_read": {
+      "comment": "Error in place of the steps of a chat. A step is one call to the AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read this chat's steps."
+          }
+        }
+      }
+    },
+    "context_steps_reading": {
+      "comment": "While the phone fetches the steps of a chat. A step is one call to the AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading this chat's steps…"
+          }
+        }
+      }
+    },
+    "context_summaries": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: the summaries of older messages. “History” means the messages so far.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History summaries"
+          }
+        }
+      }
+    },
+    "context_summarized": {
+      "comment": "Title: the older messages of a chat have been summarized. “History” means the messages so far. The app doesn’t know how many, or when.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History summarized"
+          }
+        }
+      }
+    },
+    "context_summarized_at": {
+      "comment": "Title: when the older messages of a chat were summarized. “History” means the messages so far. time: such as 14:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History summarized at %(time)@"
+          }
+        }
+      }
+    },
+    "context_summarized_means": {
+      "comment": "Below “History summarized at 14:05”, with the number of messages beside it: “them” are those messages. A request is one call to the AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The summaries replace them at the next request."
+          }
+        }
+      }
+    },
+    "context_summarizing": {
+      "comment": "Title of a piece of work that is going on: the older messages of a chat are being summarized. “History” means the messages so far.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing history"
+          }
+        }
+      }
+    },
+    "context_summary_account": {
+      "comment": "Title: what goes on, and after the middle dot why it waits: the accounts with the AI model’s provider have used up their limit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing history · waits for an account's limit"
+          }
+        }
+      }
+    },
+    "context_summary_again": {
+      "comment": "Below the reason why summarizing has paused: when it goes on by itself. time: such as 14:05. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tries again at %(time)@"
+          }
+        }
+      }
+    },
+    "context_summary_began": {
+      "comment": "Below “Summarizing history”: when it began; “run 2” can follow after a middle dot. time: such as 14:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started %(time)@"
+          }
+        }
+      }
+    },
+    "context_summary_changed": {
+      "comment": "Why the summarizing of a chat has stopped; “it” is the summarizing. “History” means the messages so far.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The chat's history changed while it ran."
+          }
+        }
+      }
+    },
+    "context_summary_failed": {
+      "comment": "Title: one pass of summarizing the older messages of a chat didn’t work, and the next one comes later.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing history paused after a failed run"
+          }
+        }
+      }
+    },
+    "context_summary_goes_on": {
+      "comment": "Below the reason why summarizing has paused; “it” is the summarizing. time: such as 14:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It goes on after %(time)@."
+          }
+        }
+      }
+    },
+    "context_summary_model": {
+      "comment": "Title: what goes on, and after the middle dot why it waits: all AI models that may do it are busy. “Free” means not busy, not without cost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing history · waits for a model to be free"
+          }
+        }
+      }
+    },
+    "context_summary_next": {
+      "comment": "Below “Summarizing is paused.”: the summarizing goes on when the next message is written in the chat.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It carries on with the next message."
+          }
+        }
+      }
+    },
+    "context_summary_no_model": {
+      "comment": "Why the summaries of a chat have paused: no AI model may write them. AI Model Routing is a product’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a model for summaries in the settings of AI Model Routing."
+          }
+        }
+      }
+    },
+    "context_summary_paused": {
+      "comment": "Title: the summarizing of a chat’s older messages has paused and goes on later. On the page about a chat. “History” means the messages so far.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing history is paused."
+          }
+        }
+      }
+    },
+    "context_summary_progress": {
+      "comment": "Beside “Summarizing history” or its bar: how many messages are done, and how many there are, such as “120 of 240”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(done)lld of %(total)lld"
+          }
+        }
+      }
+    },
+    "context_summary_run": {
+      "comment": "Below “Summarizing history”, after the time it began and a middle dot: which pass this is. A noun. number: such as 2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "run %(number)@"
+          }
+        }
+      }
+    },
+    "context_summary_sign_in": {
+      "comment": "Title: what goes on, and after the middle dot why it waits: somebody has to sign in again to an account with an AI model’s provider.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing history · waits for an account sign-in"
+          }
+        }
+      }
+    },
+    "context_summary_spending": {
+      "comment": "Why the summaries of a chat have paused. The person had allowed what a summary costs, and that no longer fits; the next summary asks for permission again and names the cost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The spending approval no longer covers this summary. The next one asks for the current cost."
+          }
+        }
+      }
+    },
+    "context_summary_stopped": {
+      "comment": "Title: the summarizing of a chat’s older messages has ended before it was finished. On the page about a chat.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing history stopped"
+          }
+        }
+      }
+    },
+    "context_summary_stopped_at": {
+      "comment": "Title: the summarizing of a chat’s older messages has ended before it was finished. On the page about a chat. time: such as 14:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing history stopped at %(time)@"
+          }
+        }
+      }
+    },
+    "context_summary_until": {
+      "comment": "Title: the account with the AI model’s provider has used up its limit. “History” means the messages so far. time: such as 14:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing history waits until %(time)@"
+          }
+        }
+      }
+    },
+    "context_summary_waiting": {
+      "comment": "Beside “Summarizing history”: how many messages of a chat still wait to be summarized. count: such as 120.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld waiting"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld waiting"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "context_summary_waits": {
+      "comment": "Title: what goes on, and after the middle dot that it waits. The reason isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing history · waiting"
+          }
+        }
+      }
+    },
+    "context_system_prompt": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: the fixed instructions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System prompt"
+          }
+        }
+      }
+    },
+    "context_tool_calls": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: what it did with its tools, and what came back.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tool calls and results"
+          }
+        }
+      }
+    },
+    "context_tool_definitions": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: the descriptions of the tools that it may use.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tool definitions"
+          }
+        }
+      }
+    },
+    "context_unattributed": {
+      "comment": "Last in the list of what the AI model reads: tokens that belong to none of the parts above.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unattributed"
+          }
+        }
+      }
+    },
+    "context_unknown": {
+      "comment": "Judgement on a step: the computer can’t tell what happened to the cache. A step is one call to the AI model; its judgement stands above its figures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        }
+      }
+    },
+    "context_user_profile": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: what is known about the person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User profile"
+          }
+        }
+      }
+    },
+    "context_warning": {
+      "comment": "Judgement on a step: some of the cache was lost. A step is one call to the AI model; its judgement stands above its figures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning"
+          }
+        }
+      }
+    },
+    "context_why_expired": {
+      "comment": "Under a step that lost its cache: why. A step is one call to the AI model. The provider keeps it only for some minutes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cache expired after a pause."
+          }
+        }
+      }
+    },
+    "context_why_model": {
+      "comment": "Under a step that lost its cache: why. A step is one call to the AI model. A cache belongs to one account and one model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The account or model changed."
+          }
+        }
+      }
+    },
+    "context_why_other": {
+      "comment": "Under a step that lost its cache: why. A step is one call to the AI model. The computer named a reason that this app doesn’t know.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other reason."
+          }
+        }
+      }
+    },
+    "context_why_reasoning": {
+      "comment": "Under a step that lost its cache: why. A step is one call to the AI model. Reasoning is what the model thought on the way to an answer; a turn is one message and its answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model’s saved reasoning from earlier turns had to be rebuilt."
+          }
+        }
+      }
+    },
+    "context_why_rebuilt": {
+      "comment": "Under a step that lost its cache: why. A step is one call to the AI model. Magic Context is a product’s name. “History” means the messages so far.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context rebuilt the history."
+          }
+        }
+      }
+    },
+    "context_why_tools": {
+      "comment": "Under a step that lost its cache: why. A step is one call to the AI model. The system prompt is the fixed instructions for the AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tools or system prompt changed."
+          }
+        }
+      }
+    },
+    "context_why_unknown": {
+      "comment": "Under a step that lost its cache: why. A step is one call to the AI model. The computer couldn’t tell.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reason isn’t known."
+          }
+        }
+      }
+    },
+    "context_window": {
+      "comment": "Part of the small line under the figures of the context, between middle dots: where the size of the usable window comes from. source: one of the two texts “a lower limit learned from a refused request” and “reported as …”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Window: %(source)@"
+          }
+        }
+      }
+    },
+    "context_window_lower_limit": {
+      "comment": "After “Window: ”: where the size of the usable window comes from. The provider of the AI model refused a request that was too long, so the limit must be lower than thought.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a lower limit learned from a refused request"
+          }
+        }
+      }
+    },
+    "context_window_reported": {
+      "comment": "After “Window: ”: where the size of the usable window comes from. source: a word from the computer that this app doesn’t know, such as “provider hint”; it isn’t translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reported as %(source)@"
+          }
+        }
+      }
+    },
+    "context_with_next_message": {
+      "comment": "On the context card of a chat that has just begun. Magic Context is a product’s name. It starts to keep the chat’s memory once the person writes again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context takes over with your next message."
+          }
+        }
+      }
+    },
+    "context_wrote": {
+      "comment": "Part of the line of figures under a step, between middle dots: how many tokens the AI model’s provider wrote to its cache. Past tense. count: such as 18.2k, with the sign ≈ before it if it is estimated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrote %(count)@"
+          }
+        }
+      }
+    },
+    "context_wrote_about": {
+      "comment": "VoiceOver reads it for one of the figures under a step, where the page shows the sign ≈: how many tokens the AI model’s provider wrote to its cache. Past tense. count: an estimate, such as 18.2k.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrote about %(count)@"
+          }
+        }
+      }
+    },
+    "context_your_messages": {
+      "comment": "Name of a part of the context, in the list of what the AI model reads before it answers: what the person has written.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your messages"
+          }
+        }
+      }
+    },
+    "details": {
+      "comment": "Title of the page about a chat: the team and the setup of its Fonso, and what fills the AI model’s context. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        }
+      }
+    },
+    "hire_made_of": {
+      "comment": "Name of the row that opens what a Fonso is made of: its skills, plugins, connections and memory. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made of"
+          }
+        }
+      }
+    },
+    "hire_persona": {
+      "comment": "Label above the name of a Fonso’s persona: the set of behaviour and settings from which it was made. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persona"
+          }
+        }
+      }
+    },
+    "hire_runs_on": {
+      "comment": "Heading above the computer, the program and the AI model on which a Fonso runs. A Fonso is one of the person’s AI partners. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runs on"
+          }
+        }
+      }
+    },
+    "percent": {
+      "comment": "A share. percent: a number such as 99.9. The two signs %% print one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(percent)@%%"
+          }
+        }
+      }
+    },
+    "runs_on_harness": {
+      "comment": "Label before the name of the program that runs a Fonso, such as OpenCode or Claude Code. A Fonso is one of the person’s AI partners. A term for such programs; keep the word if your language uses it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harness"
+          }
+        }
+      }
+    },
+    "runs_on_model": {
+      "comment": "Label before the name of the AI model that a Fonso uses, such as Claude Opus 5.5. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        }
+      }
+    },
+    "setup_change_on": {
+      "comment": "Note below the card “Reports to”: the phone can’t change to whom a Fonso reports. A Fonso is one of the person’s AI partners. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change it on %(computer)@."
+          }
+        }
+      }
+    },
+    "setup_change_on_its": {
+      "comment": "Note below the card “Reports to”: the phone can’t change to whom a Fonso reports. “Its” means the Fonso’s; the computer’s name isn’t known. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change it on its computer."
+          }
+        }
+      }
+    },
+    "setup_computer_away": {
+      "comment": "Error on the card that says what a Fonso is made of: the phone can’t reach the computer. A Fonso is one of the person’s AI partners. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn't answering."
+          }
+        }
+      }
+    },
+    "setup_computer_away__the_computer": {
+      "comment": "Error on the card that says what a Fonso is made of: the phone can’t reach the computer, whose name isn’t known. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer isn't answering."
+          }
+        }
+      }
+    },
+    "setup_in_project": {
+      "comment": "Heading above the list of the Fonsos who work in the same project. A Fonso is one of the person’s AI partners. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsos in this project"
+          }
+        }
+      }
+    },
+    "setup_made_of": {
+      "comment": "Under “Made of”, on the row that opens what a Fonso is made of. A Fonso is one of the person’s AI partners. counts: a list of what it has, such as “12 skills, 3 plugins, 2 connections”. “Its” means the Fonso’s; the memory profile says how it remembers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(counts)@, its memory profile"
+          }
+        }
+      }
+    },
+    "setup_memory": {
+      "comment": "Small label above the row “Workspace memory”: what a Fonso remembers, not the memory of a device. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory"
+          }
+        }
+      }
+    },
+    "setup_project": {
+      "comment": "Name of the row that opens the project of a Fonso; the project’s name stands below it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project"
+          }
+        }
+      }
+    },
+    "setup_purpose": {
+      "comment": "Small label above the sentence that says what a Fonso is for. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purpose"
+          }
+        }
+      }
+    },
+    "setup_read_refused": {
+      "comment": "Error on the card that says what a Fonso is made of: the computer didn’t let the phone read it. A Fonso is one of the person’s AI partners. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ refused this read."
+          }
+        }
+      }
+    },
+    "setup_read_refused__the_computer": {
+      "comment": "Error on the card that says what a Fonso is made of, for a computer whose name isn’t known: it didn’t let the phone read it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused this read."
+          }
+        }
+      }
+    },
+    "setup_reply_unreadable": {
+      "comment": "Error on the card that says what a Fonso is made of: the computer answered, but the app doesn’t understand the answer. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer's reply couldn't be read."
+          }
+        }
+      }
+    },
+    "setup_reports": {
+      "comment": "Heading above the Fonsos who report to this one: its people, not documents. A Fonso is one of the person’s AI partners. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports"
+          }
+        }
+      }
+    },
+    "setup_role_head_of_workspace": {
+      "comment": "Below a Fonso’s name: its role. The workspace head leads all projects of a workspace. A Fonso is one of the person’s AI partners. workspace: the workspace’s name, such as Research.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workspace head of the %(workspace)@ workspace"
+          }
+        }
+      }
+    },
+    "setup_workspace_memory_label": {
+      "comment": "Name of a row: what is remembered for all projects of a workspace together.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workspace memory"
+          }
+        }
+      }
+    },
+    "setup_workspace_memory_text": {
+      "comment": "Below “Workspace memory”; “it” is that memory. Magic Context is a product’s name. workspace: the workspace’s name, such as Research.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context keeps it for the %(workspace)@ workspace"
+          }
+        }
+      }
+    },
+    "tab_context": {
+      "comment": "Tab on the page about a chat: how much the AI model has to read before it answers, and what that is made of.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Context"
+          }
+        }
+      }
+    },
+    "tab_setup": {
+      "comment": "Tab on the page about a chat: on what its Fonso runs, and what it is made of. A noun. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setup"
+          }
+        }
+      }
+    },
+    "tab_team": {
+      "comment": "Tab on the page about a chat: with whom its Fonso works. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team"
+          }
+        }
+      }
+    },
+    "team_head": {
+      "comment": "Below a Fonso’s name: its role. It leads the other Fonsos in this project. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head"
+          }
+        }
+      }
+    },
+    "team_head_of": {
+      "comment": "Below a Fonso’s name: its role. The head of a project leads the other Fonsos in it. A Fonso is one of the person’s AI partners. project: the project’s name, such as Website.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head of %(project)@"
+          }
+        }
+      }
+    },
+    "team_reports_to": {
+      "comment": "Small label above the Fonso, or the person, to whom this Fonso reports. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports to"
+          }
+        }
+      }
+    },
+    "team_reports_to_you": {
+      "comment": "Below the label “Reports to”: this Fonso reports to the person who uses the app. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
+          }
+        }
+      }
+    },
+    "team_workspace_head": {
+      "comment": "Below a Fonso’s name: its role. The workspace head leads all projects of a workspace. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workspace head"
+          }
+        }
+      }
+    },
+    "tokens_millions": {
+      "comment": "A short number of millions of tokens, the pieces of words that an AI model counts. count: such as 1.24.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@M"
+          }
+        }
+      }
+    },
+    "tokens_thousands": {
+      "comment": "A short number of thousands of tokens, the pieces of words that an AI model counts. count: such as 18.2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@k"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button that asks the computer again for what couldn’t be read. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

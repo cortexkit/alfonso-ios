@@ -2258,27 +2258,28 @@ final class TranscriptRowView: UIView {
     /// reader is asking WHEN this happened, and "Tue 09:41" answers a different,
     /// vaguer question. Empty when the harness recorded no time, which reads as
     /// a menu with no header rather than a guessed date.
-    static func menuStamp(for createdAtMs: Int64?, now: Date = Date()) -> String {
+    static func menuStamp(for createdAtMs: Int64?, now: Date = Date(), locale: Locale = .current) -> String {
         guard let createdAtMs, createdAtMs > 0 else { return "" }
         let sent = Date(timeIntervalSince1970: Double(createdAtMs) / 1000)
-        return sent.formatted(.dateTime.month(.abbreviated).day().hour().minute())
+        return SentenceValues(now: now, locale: locale).dayAndTime(sent, year: .never)
     }
 
     /// "Sent 09:41" for today, "Sent Fri 09:41" within the week, then a date.
     /// A bare clock time on a days-old message reads as recent, which is the
     /// misreading a timestamp exists to prevent.
     static func sentLabel(
-        for date: Date, now: Date = Date(), calendar: Calendar = .current
+        for date: Date, now: Date = Date(), calendar: Calendar = .current, locale: Locale = .current
     ) -> String {
-        let time = date.formatted(date: .omitted, time: .shortened)
+        let values = SentenceValues(now: now, locale: locale, calendar: calendar)
+        let time = values.time(date)
         if calendar.isDate(date, inSameDayAs: now) {
             return String(localized: .Projects.chatSentAt(time: time))
         }
         let days = calendar.dateComponents([.day], from: date, to: now).day ?? 0
         if days < 7 {
-            return String(localized: .Projects.chatSentAt(time: "\(date.formatted(.dateTime.weekday(.abbreviated))) \(time)"))
+            return String(localized: .Projects.chatSentAt(time: "\(values.weekday(date)) \(time)"))
         }
-        return String(localized: .Projects.chatSentAt(time: "\(date.formatted(.dateTime.day().month(.abbreviated))) \(time)"))
+        return String(localized: .Projects.chatSentAt(time: "\(values.day(date, month: .abbreviated, year: .never)) \(time)"))
     }
 }
 

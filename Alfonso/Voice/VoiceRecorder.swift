@@ -92,7 +92,7 @@ final class VoiceRecorder {
 enum VoicePermissions {
     enum State: Equatable { case granted, denied, undetermined }
 
-    static let microphoneSentence = "Microphone access is off for Alfonso. You can turn it on in Settings."
+    static let microphoneSentence = String(localized: .Voice.voiceMicrophoneOff)
 
     static var microphone: State {
         switch AVAudioApplication.shared.recordPermission {

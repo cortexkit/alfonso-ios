@@ -18,11 +18,13 @@ struct FlowQuestionWordsTests {
         store.apply(page: ElicitationListPage(records: [record], unreadable: []))
         #expect(store.canAnswer(record))
         let screen = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"], clock: { now }, sceneState: .foregroundInactive)
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: height))
+        let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        window.frame = CGRect(x: 0, y: 0, width: 402, height: height)
         try await AppearanceProbe().show(screen, in: window)
-        try UIKitComparison.openDetails(in: window)
+        try await UIKitComparison.waitForApprovalDetails(in: window)
         if let folder = try TestRenders.folder("flow-questions") {
-            try UIKitComparison.capture(window).png.write(to: folder.appendingPathComponent("\(picture).png"))
+            // A window much taller than the screen can't always be drawn, and the words don't depend on the picture.
+            try (try? UIKitComparison.capture(window))?.png.write(to: folder.appendingPathComponent("\(picture).png"))
         }
         return (window, UIKitComparison.visibleTexts(in: window))
     }
@@ -35,7 +37,7 @@ struct FlowQuestionWordsTests {
     /// For whom an automation works, whom it writes to and why the person is asked.
     @Test(arguments: ["works-for-agent", "works-for-workspace", "works-for-everyone", "operator-recipient", "moved"])
     func aNewAutomationSaysForWhomItWorks(_ name: String) async throws {
-        let asks = try #require(try Self.asks("basal-flow-install-cards-v1.14-pretag/\(name).json")["params"] as? [String: Any])
+        let asks = try #require(try Self.asks("basal-flow-install-cards-v1.14-pretag2/\(name).json")["params"] as? [String: Any])
         let record = try ElicitationRecord(wire: FiledRequest.card(asks, module: "basal", name: "Automations"))
         #expect(!record.inputsUnreadable && !record.optionsIncomplete)
         let (window, texts) = try await Self.drawn(record, height: 3_000, picture: name)
@@ -47,14 +49,14 @@ struct FlowQuestionWordsTests {
             #expect(texts.contains { $0.contains(text) }, "\(text)")
         }
         let enabled = Self.enabled(in: window)
-        #expect(enabled.contains("Approve") && enabled.contains("Decline"))
+        #expect(enabled.contains { $0.hasPrefix("Approve") } && enabled.contains("Decline"))
     }
 
     /// Whether a Fonso may start an automation again that the person has removed. It's a decision like the one about an automation that
     /// ran too often, but it has none of that one's limits, and its settings can hold a long note.
     @Test(arguments: ["file", "file-changed-condition", "git-long-note", "github"])
     func everySettingCanBeReadAndBothAnswersWork(_ name: String) async throws {
-        let asks = try Self.asks("flow-decision-phone-v1.6-pretag/decision-resume-\(name)-request.json")
+        let asks = try Self.asks("flow-decision-phone-v1.6-pretag2/decision-resume-\(name)-request.json")
         let record = try ElicitationRecord(wire: FiledRequest.card(asks, module: "basal", name: "Automations"))
         #expect(!record.inputsUnreadable && !record.optionsIncomplete)
         #expect(record.options.map(\.id) == ["reenable", "keep"] && record.options.map(\.label) == ["Resume", "Keep it off"])

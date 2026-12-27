@@ -111,6 +111,7 @@ final class CreaturePanelPresenter {
             if done { closePicker(animated: true) }
         }
         panel.configure(content)
+        picker.refused = content.refusedModels
     }
 
     /// Replaces what the panel shows, for a panel already open or not.
@@ -119,6 +120,7 @@ final class CreaturePanelPresenter {
         self.choices = choices
         panel.configure(content)
         if state == .panel { settleGrownPanel() }
+        picker.refused = content.refusedModels
         if state == .picker {
             picker.configure(choices: choices, current: currentPick, names: content.names)
             fitPickerHeight()

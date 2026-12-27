@@ -721,7 +721,7 @@ extension AgentDetailsRowPreparer {
                 rows.append(heading)
                 previous = day
             }
-            let time = Date(timeIntervalSince1970: Double(entry.atMs) / 1_000).formatted(date: .omitted, time: .shortened)
+            let time = SentenceValues().time(Date(timeIntervalSince1970: Double(entry.atMs) / 1_000))
             let text: Piece
             let detail: String
             let mark: Piece

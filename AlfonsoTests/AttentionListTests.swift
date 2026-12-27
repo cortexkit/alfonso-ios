@@ -145,7 +145,7 @@ struct AttentionListTests {
     }
 
     @Test(arguments: [false, true])
-    func anAgentApprovalNamesTheTargetEvenWhenAnotherComputerAsked(worker: Bool) throws {
+    func anAgentApprovalNamesTheTargetEvenWhenAnotherComputerAsked(worker: Bool) async throws {
         var wire = ConsentFixture.record()
         wire[K.subject] = [K.subjectHeadAgentID: "agt_alf", K.subjectLabel: "ALF", K.subjectViaWorker: worker]
         wire[K.prompt] = "A program on Studio asks to use this app."
@@ -160,20 +160,18 @@ struct AttentionListTests {
             store.apply(page: ElicitationListPage(records: [record], unreadable: []))
             let directory = ChoicePhone.directory(["agt_alf": "ALF"])
             let screen = ElicitationScreen(elicitationID: record.id, store: store, computerNames: names, directory: directory)
-            screen.loadViewIfNeeded()
-            let header = try #require(screen.view.subviews.compactMap { $0 as? AskPageHeader }.first)
-            let body = try #require(screen.view.subviews.compactMap { $0 as? ElicitationCardView }.first)
-            body.refreshContent()
             let items = AgentPagePresentation.attentionApprovals(
                 consents: [record], unreadable: [], directory: directory, computerNames: names)
             let all = scope == "every_computer"
-            #expect(SecretUseSamples.accessibilityLabels(in: header).contains(requester))
-            #expect(SecretUseSamples.accessibilityLabels(in: body).contains(all ? "On every computer" : "On Test VM"))
+            try await withApproval(screen, store: store) { header, body in
+                #expect(SecretUseSamples.accessibilityLabels(in: header).contains(requester.replacingOccurrences(of: "'", with: "’")))
+                #expect(SecretUseSamples.accessibilityLabels(in: body).contains(all ? "On every computer" : "On Test VM"))
+            }
             #expect(items.first?.byline == (all ? requester : "\(requester) · Test VM"))
         }
     }
 
-    @Test func aPlainModuleCardKeepsALongComputerNameOutOfTheOneLineHeader() throws {
+    @Test func aPlainModuleCardKeepsALongComputerNameOutOfTheOneLineHeader() async throws {
         var wire = ConsentFixture.record(head: nil)
         wire[K.requesterName] = "Service Connections"
         var record = try ElicitationRecord(wire: wire)
@@ -184,20 +182,17 @@ struct AttentionListTests {
         let store = ElicitationStore(clients: [client, client])
         store.apply(page: ElicitationListPage(records: [record], unreadable: []))
         let screen = ElicitationScreen(elicitationID: record.id, store: store, computerNames: names)
-        screen.loadViewIfNeeded()
-        screen.view.frame = CGRect(x: 0, y: 0, width: 320, height: 640)
-        screen.view.layoutIfNeeded()
-        let header = try #require(screen.view.subviews.compactMap { $0 as? AskPageHeader }.first)
-        let body = try #require(screen.view.subviews.compactMap { $0 as? ElicitationCardView }.first)
-        body.refreshContent()
-        body.layoutIfNeeded()
-        #expect(SecretUseSamples.accessibilityLabels(in: header).contains("Service Connections asks"))
-        let column = try #require(body.subviews.compactMap { $0 as? AskPageColumn }.first)
-        let line = try #require(column.subviews.compactMap { $0 as? UILabel }.first { $0.text == "On \(target)" })
-        #expect(line.numberOfLines == 0)
-        #expect(line.frame.width > 0)
-        #expect(line.bounds.height >= line.font.lineHeight * 2)
-        #expect(line.bounds.height >= line.sizeThatFits(CGSize(width: line.bounds.width, height: .greatestFiniteMagnitude)).height)
+        try await withApproval(screen, store: store) { header, body in
+            #expect(SecretUseSamples.accessibilityLabels(in: header).contains("Service Connections asks"))
+            func labels(_ view: UIView) -> [UILabel] {
+                ((view as? UILabel).map { [$0] } ?? []) + view.subviews.flatMap(labels)
+            }
+            let line = try #require(labels(body).first { $0.text == "On \(target)" })
+            #expect(line.numberOfLines == 0)
+            #expect(line.frame.width > 0)
+            #expect(line.bounds.height >= line.font.lineHeight * 2)
+            #expect(line.bounds.height >= line.sizeThatFits(CGSize(width: line.bounds.width, height: .greatestFiniteMagnitude)).height)
+        }
     }
 
     @Test func structuredModuleCardAndItsApprovalRowSpeakTheSameComputerName() async throws {
@@ -210,13 +205,11 @@ struct AttentionListTests {
         store.apply(page: ElicitationListPage(records: [record], unreadable: []))
         let directory = AgentCreatureDirectory()
         let screen = ElicitationScreen(elicitationID: record.id, store: store, computerNames: names, directory: directory)
-        screen.loadViewIfNeeded()
-        let bar = try #require(screen.view.subviews.compactMap { $0 as? AskPageHeader }.first)
-        let body = try #require(screen.view.subviews.compactMap { $0 as? ElicitationCardView }.first)
-        body.refreshContent()
         let expected = "Automations on Test VM asks"
-        #expect(SecretUseSamples.accessibilityLabels(in: bar).contains(expected))
-        #expect(SecretUseSamples.accessibilityLabels(in: body).contains(expected))
+        try await withApproval(screen, store: store) { bar, body in
+            #expect(SecretUseSamples.accessibilityLabels(in: bar).contains("Automations asks"))
+            #expect(SecretUseSamples.accessibilityLabels(in: body).contains("On Test VM"))
+        }
 
         let items = AgentPagePresentation.attentionApprovals(
             consents: [record], unreadable: [], directory: directory, computerNames: names)
@@ -224,6 +217,21 @@ struct AttentionListTests {
         let row = NeedsYouNoteView(approvalStyle: true)
         row.configure(.init(item: item, question: NSAttributedString(string: item.question)), width: 360) { _ in }
         #expect(row.accessibilityLabel?.hasPrefix("\(expected), \(item.question)") == true)
+    }
+
+    private func withApproval(_ screen: ElicitationScreen, store: ElicitationStore,
+                              check: @MainActor (AskPageHeader, ApprovalPageView) throws -> Void) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let previous = scene.keyWindow, window = UIWindow(windowScene: scene)
+        window.frame = .init(x: 0, y: 0, width: 320, height: 640)
+        defer { window.isHidden = true; previous?.makeKey() }
+        try await AppearanceProbe().show(screen, in: window)
+        let body = try #require(screen.view.subviews.compactMap { $0 as? ApprovalPageView }.first)
+        try #require(await WatchTestSupport.eventually {
+            window.layoutIfNeeded()
+            return store.desk.showing.words != nil && !SecretUseSamples.accessibilityLabels(in: body).isEmpty
+        })
+        try check(#require(screen.view.subviews.compactMap { $0 as? AskPageHeader }.first), body)
     }
 
     /// "Other requests" holds the asks no agent's page shows, readable or

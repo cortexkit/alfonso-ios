@@ -111,7 +111,7 @@ actor AttachmentRefusalLog {
     /// from an absence of complaints.
     func summary() -> String {
         load()
-        guard !entries.isEmpty else { return "No attachment has been refused." }
+        guard !entries.isEmpty else { return String(localized: .Chat.attachmentsNoneRefused) }
         var counts: [String: Int] = [:]
         for entry in entries { counts["\(entry.reason) · \(entry.mime)", default: 0] += 1 }
         return counts

@@ -61,7 +61,7 @@ final class ConnectionsPage: ConnectionsPaperPage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setBar("Connections")
+        setBar(String(localized: .Connections.connTitleAll))
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -73,7 +73,7 @@ final class ConnectionsPage: ConnectionsPaperPage {
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let layout = ConnectionPageLayout(width: width, category: category)
-        guard !model.computerIDs.isEmpty else { return [layout.note("No computers are paired.")] }
+        guard !model.computerIDs.isEmpty else { return [layout.note(String(localized: .Connections.connNoComputers))] }
         let multiple = model.computerIDs.count > 1
         let rows = model.rows
         var boxes: [MenuBox] = []
@@ -96,7 +96,7 @@ final class ConnectionsPage: ConnectionsPaperPage {
             }))
         }
         if model.isEmpty {
-            boxes.append(layout.note("No connections yet. Add one in Alfonso on the computer."))
+            boxes.append(layout.note(String(localized: .Connections.connNone)))
         }
         var reading = false
         var retry = false
@@ -117,7 +117,7 @@ final class ConnectionsPage: ConnectionsPaperPage {
         }
         if reading { boxes.append(layout.spinner().inset(top: boxes.isEmpty ? 0 : 12)) }
         if retry {
-            boxes.append(layout.link("Try again", id: "connections-retry") { [weak self] in self?.model.refresh() }.inset(top: 10))
+            boxes.append(layout.link(String(localized: .Connections.tryAgain), id: "connections-retry") { [weak self] in self?.model.refresh() }.inset(top: 10))
         }
         return boxes
     }
@@ -125,11 +125,11 @@ final class ConnectionsPage: ConnectionsPaperPage {
 
 extension ConnectionPageCopy {
     static func overviewOffline(_ computer: String) -> String {
-        "\(computer) isn't answering. Its connections aren't shown."
+        String(localized: .Connections.connNoteOffline(computer: computer))
     }
 
     static func overviewUnreadable(_ computer: String) -> String {
-        "Couldn't read the connections on \(computer)."
+        String(localized: .Connections.connNoteCantRead(computer: computer))
     }
 }
 
@@ -159,19 +159,19 @@ extension ConnectionsWire.Connection {
 
     func overviewStateLine(computer: String?) -> String? {
         switch state {
-        case .authRequired: computer.map { "Needs sign-in again on \($0)" } ?? "Needs sign-in again"
-        case .disabled: "Switched off"
-        case .unknown: "Status unknown"
+        case .authRequired: computer.map { String(localized: .Connections.connNeedsSigninOn(computer: $0)) } ?? String(localized: .Connections.connNeedsSignin)
+        case .disabled: String(localized: .Connections.connStateOff)
+        case .unknown: String(localized: .Connections.connStatusUnknown)
         case .degraded, .pending, .active: stateLine(computer: computer)
         }
     }
 
     func stateLine(computer: String?) -> String? {
         switch state {
-        case .authRequired: computer.map { "Needs signing in on \($0)" }
-        case .degraded: "Not working right now"
-        case .pending: "Being set up"
-        case .disabled: "Off"
+        case .authRequired: computer.map { String(localized: .Connections.connPageNeedsSignin(computer: $0)) }
+        case .degraded: String(localized: .Connections.connStateNotWorking)
+        case .pending: String(localized: .Connections.connStateSettingUp)
+        case .disabled: String(localized: .Connections.connPageOff)
         case .active, .unknown: nil
         }
     }

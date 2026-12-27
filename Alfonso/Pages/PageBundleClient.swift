@@ -168,45 +168,43 @@ enum PageBundleRefusal: Error, Equatable, Sendable, LocalizedError {
     /// The refusal in the reader's words, never prefrontal's code, naming the
     /// computer that refused when its name is known.
     func sentence(computer name: String?) -> String {
-        let computer = name ?? "the computer"
-        let Computer = name ?? "The computer"
-        return switch self {
+        switch self {
         case .sessionUnknown:
-            "\(Computer) doesn't know this Fonso's session anymore."
+            String(localized: .Pages.pageSessionUnknown(computer: name))
         case .noPageProvider:
-            "This Fonso can't share its pages with the phone."
+            String(localized: .Pages.webNotOffered)
         case .entryUnreadable:
-            "The Fonso can't read this page."
+            String(localized: .Pages.webNotReadable)
         case .entryTooLarge:
-            "This page is too large to open on the phone."
+            String(localized: .Pages.webTooLarge)
         case .entryNotHTML:
-            "This file isn't a web page."
+            String(localized: .Pages.webNotAPage)
         case .sessionNotBound:
-            "This Fonso isn't connected right now, so its page can't be read."
+            String(localized: .Pages.webNotConnected)
         case .sessionRouteAmbiguous:
-            "\(Computer) couldn't tell which of this Fonso's sessions should read the page."
+            String(localized: .Pages.pageSessionUnclear(computer: name))
         case .busy:
-            "\(Computer) is busy preparing other pages."
+            String(localized: .Pages.webBusy(computer: name))
         case .collectMismatch:
-            "Some of the page's files couldn't be read while it was being prepared."
+            String(localized: .Pages.webFilesUnreadable)
         case .snapshotUnavailable:
-            "\(Computer) couldn't keep a copy of this page to prepare it."
+            String(localized: .Pages.webNoCopy(computer: name))
         case .invalidRequest:
-            "\(Computer) didn't understand the phone's request for this page."
+            String(localized: .Pages.webNotUnderstood(computer: name))
         case .pageCallerRefused:
-            "The Fonso's file reader refused \(computer)'s request for this page."
+            String(localized: .Pages.webReaderRefused(computer: name))
         case .operatorCarrierRequired, .operatorRequired:
-            "\(Computer) only prepares pages for the phone paired with it."
+            String(localized: .Pages.webNotPaired(computer: name))
         case .askNotFound:
-            "This question isn't available anymore."
+            String(localized: .Pages.webQuestionGone)
         case .artifactNotFound:
-            "\(Computer) doesn't have this file anymore."
+            String(localized: .Pages.webArtifactGone(computer: name))
         case .artifactNotByteBacked:
-            "This attachment is a link, with no page to show."
+            String(localized: .Pages.webLinkAttached)
         case .artifactNotOnAsk:
-            "This attachment isn't part of this question."
+            String(localized: .Pages.webNotOnQuestion)
         case .other:
-            "\(Computer) couldn't prepare this page."
+            String(localized: .Pages.webFailed(computer: name))
         }
     }
 
@@ -218,7 +216,7 @@ enum PageBundleRefusal: Error, Equatable, Sendable, LocalizedError {
     func listedSentence(computer name: String?) -> String {
         switch self {
         case .artifactNotByteBacked:
-            "This is a link, with no page to show."
+            String(localized: .Pages.webLink)
         default:
             sentence(computer: name)
         }

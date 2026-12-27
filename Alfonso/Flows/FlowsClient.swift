@@ -124,6 +124,8 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
     var state: String
     /// The recorded disable, which can stand beside `removed`.
     var disabled: FlowDisable?
+    /// Why the flow waits or needs the person, only to say it. A disable has its own.
+    var causes: Trouble.Causes?
     /// What the computer lets an app offer for this flow, without the words
     /// this build doesn't know. Null when the member is missing, as an older
     /// basal sends it.
@@ -172,7 +174,7 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
          params: [String: JSONValue]? = nil, madeBy: FlowMaker? = nil, managedBy: FlowManagedBy? = nil,
          updatePending: FlowPendingUpdate? = nil, when: FlowTrigger? = nil, ends: String? = nil,
           projected: Bool? = nil, waitingOn: String? = nil, installDeclineReason: String? = nil,
-          connectNeeded: [FlowKeyNeed]? = nil, allowedActions: Set<FlowAction>? = nil) {
+          connectNeeded: [FlowKeyNeed]? = nil, allowedActions: Set<FlowAction>? = nil, causes: Trouble.Causes? = nil) {
         self.flowId = flowId
         self.title = title ?? flowId
         self.purpose = purpose
@@ -186,6 +188,7 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
         self.audience = audience
         self.state = state
         self.disabled = disabled
+        self.causes = causes
         self.installHold = installHold
         self.trigger = trigger
         self.when = when
@@ -218,6 +221,7 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
         audience = try container.decodeIfPresent(FlowAudience.self, forKey: .audience)
         state = try container.decode(String.self, forKey: .state)
         disabled = try container.decodeIfPresent(FlowDisable.self, forKey: .disabled)
+        causes = try? container.decodeIfPresent(Trouble.Causes.self, forKey: .causes)
         installHold = try container.decodeIfPresent(FlowInstallHold.self, forKey: .installHold)
         trigger = try container.decodeIfPresent(String.self, forKey: .trigger)
         // A new trigger format must not hide an installed flow or its controls.
@@ -240,7 +244,7 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case flowId = "flow_id", title, purpose, version, owner, audience, state, disabled, trigger
+        case flowId = "flow_id", title, purpose, version, owner, audience, state, disabled, causes, trigger
         case when, ends
         case updatePending = "update_pending"
         case projected, waitingOn = "waiting_on", installDeclineReason = "install_decline_reason"
@@ -480,11 +484,14 @@ struct FlowDisable: Decodable, Equatable, Sendable {
     let reason: String?
     /// Why a flow that came along with a move doesn't run.
     let code: String?
+    /// The same for the shared words, only to say it. An older basal sends none.
+    var causes: Trouble.Causes?
 
-    init(by: String, reason: String? = nil, code: String? = nil) {
+    init(by: String, reason: String? = nil, code: String? = nil, causes: Trouble.Causes? = nil) {
         self.by = by
         self.reason = reason
         self.code = code
+        self.causes = causes
     }
 }
 
@@ -614,11 +621,13 @@ struct FlowRun: Decodable, Equatable, Sendable, Identifiable {
     let errorKind: String?
     /// One plain line of at most 200 UTF-8 bytes.
     let error: String?
+    /// Why the run ended as it did, only to say it.
+    var causes: Trouble.Causes?
 
     var id: String { runId }
 
     init(runId: String, trigger: String? = nil, admittedAtMs: Int64? = nil, endedAtMs: Int64? = nil,
-         outcome: String? = nil, errorKind: String? = nil, error: String? = nil) {
+         outcome: String? = nil, errorKind: String? = nil, error: String? = nil, causes: Trouble.Causes? = nil) {
         self.runId = runId
         self.trigger = trigger
         self.admittedAtMs = admittedAtMs
@@ -626,11 +635,12 @@ struct FlowRun: Decodable, Equatable, Sendable, Identifiable {
         self.outcome = outcome
         self.errorKind = errorKind
         self.error = error
+        self.causes = causes
     }
 
     private enum CodingKeys: String, CodingKey {
         case runId = "run_id", trigger, admittedAtMs = "admitted_at_ms", endedAtMs = "ended_at_ms"
-        case outcome, errorKind = "error_kind", error
+        case outcome, errorKind = "error_kind", error, causes
     }
 }
 

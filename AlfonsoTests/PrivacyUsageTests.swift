@@ -22,4 +22,21 @@ struct PrivacyUsageTests {
             #expect(!reason.isEmpty, "\(key) is empty")
         }
     }
+
+    /// iOS takes the translations of these texts and of the app's name from a catalog in the target that asks, and
+    /// Apple's review reads the English that project.yml puts into the Info.plist. `scripts/words.py check` compares
+    /// the files; this looks at what the app and its share extension were built with.
+    @Test func theAppAndItsShareExtensionCarryTheseTextsForTranslation() throws {
+        let plugIns = try #require(Bundle.main.builtInPlugInsURL)
+        let share = try #require(Bundle(url: plugIns.appendingPathComponent("AlfonsoShare.appex")))
+        for (bundle, count) in [(Bundle.main, 7), (share, 2)] {
+            let plist = try #require(bundle.infoDictionary)
+            let file = try #require(bundle.url(forResource: "InfoPlist", withExtension: "strings", subdirectory: nil,
+                                               localization: "en"), "\(bundle.bundlePath) has no InfoPlist.strings")
+            let english = try #require(NSDictionary(contentsOf: file) as? [String: String])
+            let shown = plist.filter { $0.key.hasSuffix("UsageDescription") || $0.key == "CFBundleDisplayName" }
+            #expect(shown.count == count)
+            for (key, text) in shown { #expect(english[key] == text as? String, "\(bundle.bundlePath): \(key)") }
+        }
+    }
 }

@@ -10,7 +10,7 @@ struct SummarizerProgress: Equatable {
     var fraction: Double? = nil
 
     var isActive: Bool { tone == .running || tone == .waiting || tone == .needsPerson || tone == .paused }
-    static let closingLine = "Closing this doesn't stop it."
+    static let closingLine = String(localized: .SessionDiagnostics.commandClosing)
 }
 
 struct SummarizerPresentation {
@@ -20,7 +20,7 @@ struct SummarizerPresentation {
 
     init(value: SummarizerState, now: Date = Date(), calendar: Calendar = .current) {
         self.init(value: value) {
-            SessionDiagnosticsPresentation.time(ms: $0, now: now, calendar: calendar, precision: .shortened)
+            SessionDiagnosticsPresentation.time(ms: $0, now: now, calendar: calendar, withSeconds: false)
         }
     }
 
@@ -36,8 +36,8 @@ struct SummarizerPresentation {
         if value.hasNoModel { return noModel(in: .card, count: nil, fraction: nil) }
         switch value.state {
         case "running", "waiting", "paused":
-            return .init(tone: .running, title: "Magic Context is already summarizing this chat",
-                         detail: "A run you start now joins the one in progress.")
+            return .init(tone: .running, title: String(localized: .SessionDiagnostics.commandJoins),
+                         detail: String(localized: .SessionDiagnostics.commandJoinsText))
         default:
             return nil
         }
@@ -47,29 +47,29 @@ struct SummarizerPresentation {
         let run = value.wrapup
         let activeRun = run?.ended == nil ? run : nil
         let count = Count(activeRun)
-        let detailsCount = activeRun == nil ? value.unsummarizedMessages.map { "\($0.formatted()) waiting" } : count.text
+        let detailsCount = activeRun == nil ? value.unsummarizedMessages.map { String(localized: .SessionDiagnostics.contextSummaryWaiting(count: $0)) } : count.text
         if value.hasNoModel {
             return noModel(in: place, count: place == .card ? count.text : detailsCount, fraction: count.fraction)
         }
         switch value.state {
         case "running":
-            let runNumber: String? = activeRun?.runsDone.flatMap { $0 < Int.max ? ($0 + 1).formatted() : nil }
+            let runNumber: String? = activeRun?.runsDone.flatMap { $0 < Int.max ? SentenceValues().count($0 + 1) : nil }
             let title: String
             var detail: String?
             switch place {
             case .card:
-                let guidance = "Magic Context writes the summaries over several model runs, a few minutes in all."
+                let guidance = String(localized: .SessionDiagnostics.commandSummaryGuidance)
                 if let total = activeRun?.totalMessages {
-                    title = "Summarizing \(total.formatted()) messages"
-                    detail = (runNumber.map { "Run \($0). " } ?? "") + guidance
+                    title = String(localized: .SessionDiagnostics.commandSummarizing(count: total))
+                    detail = runNumber.map { String(localized: .SessionDiagnostics.commandSummaryRun(number: $0, guidance: guidance)) } ?? guidance
                 } else {
-                    title = "Summarizing history"
+                    title = String(localized: .SessionDiagnostics.contextSummarizing)
                     detail = guidance
                 }
             case .details:
-                title = "Summarizing history"
-                detail = [activeRun?.startedMS.map { "Started \(formatTime($0))" },
-                          runNumber.map { "run \($0)" }].compactMap { $0 }.joined(separator: " · ")
+                title = String(localized: .SessionDiagnostics.contextSummarizing)
+                detail = [activeRun?.startedMS.map { String(localized: .SessionDiagnostics.contextSummaryBegan(time: formatTime($0))) },
+                          runNumber.map { String(localized: .SessionDiagnostics.contextSummaryRun(number: $0)) }].compactMap { $0 }.joined(separator: " · ")
                 if detail == "" { detail = nil }
             }
             let shownCount = place == .card ? count.text : detailsCount
@@ -90,9 +90,9 @@ struct SummarizerPresentation {
 
     /// A pause that doesn't pass by itself, so its reason stands below the title.
     private func noModel(in place: Place, count: String?, fraction: Double?) -> SummarizerProgress {
-        let reason = value.cause?.message ?? "Choose a model for summaries in the settings of AI Model Routing."
-        let next = value.untilMS.map { "Tries again at \(formatTime($0))" }
-        return .init(tone: .needsPerson, title: place == .card ? "Summarizing is paused." : "Summarizing history is paused.",
+        let reason = value.cause?.message ?? String(localized: .SessionDiagnostics.contextSummaryNoModel)
+        let next = value.untilMS.map { String(localized: .SessionDiagnostics.contextSummaryAgain(time: formatTime($0))) }
+        return .init(tone: .needsPerson, title: place == .card ? String(localized: .SessionDiagnostics.commandPaused) : String(localized: .SessionDiagnostics.contextSummaryPaused),
                      count: count,
                      detail: [reason, next].compactMap { $0 }.joined(separator: "\n"), fraction: fraction)
     }
@@ -103,29 +103,29 @@ struct SummarizerPresentation {
     /// so that pause has the quiet waiting look and no failure words.
     private func paused(in place: Place, count: Count, detailsCount: String?) -> SummarizerProgress {
         if let reason = value.pauseReason {
-            let next = value.untilMS.map { "It goes on after \(formatTime($0))." }
-            return .init(tone: .waiting, title: place == .card ? "Summarizing is paused." : "Summarizing history is paused.",
+            let next = value.untilMS.map { String(localized: .SessionDiagnostics.contextSummaryGoesOn(time: formatTime($0))) }
+            return .init(tone: .waiting, title: place == .card ? String(localized: .SessionDiagnostics.commandPaused) : String(localized: .SessionDiagnostics.contextSummaryPaused),
                          count: place == .card ? count.text : detailsCount,
                          detail: [reason, next].compactMap { $0 }.joined(separator: "\n"), fraction: count.fraction)
         }
         guard let until = value.untilMS.map(formatTime) else {
-            let next = "It carries on with the next message."
+            let next = String(localized: .SessionDiagnostics.contextSummaryNext)
             switch place {
             case .card:
-                return .init(tone: .waiting, title: "Summarizing is paused.", count: count.text,
+                return .init(tone: .waiting, title: String(localized: .SessionDiagnostics.commandPaused), count: count.text,
                              detail: next, fraction: count.fraction)
             case .details:
-                return .init(tone: .waiting, title: "Summarizing history is paused.", count: detailsCount,
+                return .init(tone: .waiting, title: String(localized: .SessionDiagnostics.contextSummaryPaused), count: detailsCount,
                              detail: next, fraction: count.fraction)
             }
         }
         switch place {
         case .card:
-            return .init(tone: .paused, title: "A summary run failed", count: count.text,
-                         detail: "Magic Context tries again at \(until).", fraction: count.fraction)
+            return .init(tone: .paused, title: String(localized: .SessionDiagnostics.commandRunFailed), count: count.text,
+                         detail: String(localized: .SessionDiagnostics.commandRunAgain(time: until)), fraction: count.fraction)
         case .details:
-            return .init(tone: .paused, title: "Summarizing history paused after a failed run", count: detailsCount,
-                         detail: "Tries again at \(until)", fraction: count.fraction)
+            return .init(tone: .paused, title: String(localized: .SessionDiagnostics.contextSummaryFailed), count: detailsCount,
+                         detail: String(localized: .SessionDiagnostics.contextSummaryAgain(time: until)), fraction: count.fraction)
         }
     }
 
@@ -135,16 +135,16 @@ struct SummarizerPresentation {
         let until = value.untilMS.map(formatTime)
         switch (place, value.on) {
         case (.card, "account"):
-            title = until.map { "Waiting for the account until \($0)" } ?? "Waiting for an account's limit to reset."
-            if until != nil { detail = "Summarizing goes on then by itself." }
+            title = until.map { String(localized: .SessionDiagnostics.commandAccountUntil(time: $0)) } ?? String(localized: .SessionDiagnostics.commandAccount)
+            if until != nil { detail = String(localized: .SessionDiagnostics.commandAccountUntilText) }
         case (.details, "account"):
-            title = until.map { "Summarizing history waits until \($0)" }
-                ?? "Summarizing history · waits for an account's limit"
-        case (.card, "person"): title = "Waiting for an account to be signed in again."
-        case (.details, "person"): title = "Summarizing history · waits for an account sign-in"
-        case (.card, "capacity"): title = "Waiting for a model to be free."
-        case (.details, "capacity"): title = "Summarizing history · waits for a model to be free"
-        default: title = "Summarizing history · waiting"
+            title = until.map { String(localized: .SessionDiagnostics.contextSummaryUntil(time: $0)) }
+                ?? String(localized: .SessionDiagnostics.contextSummaryAccount)
+        case (.card, "person"): title = String(localized: .SessionDiagnostics.commandSignIn)
+        case (.details, "person"): title = String(localized: .SessionDiagnostics.contextSummarySignIn)
+        case (.card, "capacity"): title = String(localized: .SessionDiagnostics.commandModel)
+        case (.details, "capacity"): title = String(localized: .SessionDiagnostics.contextSummaryModel)
+        default: title = String(localized: .SessionDiagnostics.contextSummaryWaits)
         }
         let shownCount = place == .card ? count.text : detailsCount
         return .init(tone: .waiting, title: title, count: shownCount,
@@ -152,25 +152,36 @@ struct SummarizerPresentation {
     }
 
     private func finished(_ run: SummarizerState.Wrapup, in place: Place) -> SummarizerProgress {
-        let messages = run.doneMessages.map { $0 == 1 ? "1 message" : "\($0.formatted()) messages" }
+        let messages = run.doneMessages.map { String(localized: .SessionDiagnostics.commandSummaryMessages(count: $0)) }
         if place == .card {
-            let span = run.startedMS.flatMap { start in run.endedMS.map { "\(formatTime(start)) to \(formatTime($0)). " } }
-            return .init(tone: .finished, title: "History summarized" + (messages.map { ": " + $0 } ?? ""),
-                         count: run.runsDone.map { $0 == 1 ? "1 run" : "\($0.formatted()) runs" },
-                         detail: (span ?? "") + "The summaries replace those messages at the Fonso's next request.")
+            let span = run.startedMS.flatMap { start in run.endedMS.map { (start: formatTime(start), end: formatTime($0)) } }
+            let replaces = String(localized: .SessionDiagnostics.commandSummaryReplaces)
+            return .init(tone: .finished,
+                         title: messages.map { String(localized: .SessionDiagnostics.commandSummarized(messages: $0)) }
+                            ?? String(localized: .SessionDiagnostics.contextSummarized),
+                         count: run.runsDone.map { String(localized: .SessionDiagnostics.commandRuns(count: $0)) },
+                         detail: span.map {
+                             String(localized: .SessionDiagnostics.commandSummaryFromTo(start: $0.start, end: $0.end, text: replaces))
+                         } ?? replaces)
         }
         return .init(tone: .finished,
-                     title: "History summarized" + (run.endedMS.map { " at \(formatTime($0))" } ?? ""),
+                     title: run.endedMS.map { String(localized: .SessionDiagnostics.contextSummarizedAt(time: formatTime($0))) }
+                        ?? String(localized: .SessionDiagnostics.contextSummarized),
                      count: messages,
-                     detail: "The summaries replace them at the next request.")
+                     detail: String(localized: .SessionDiagnostics.contextSummarizedMeans))
     }
 
     private func stopped(_ run: SummarizerState.Wrapup, in place: Place, knownEnd: Bool) -> SummarizerProgress {
-        let title = place == .card ? "Summarizing stopped" : "Summarizing history stopped"
+        let title: LocalizedStringResource = switch (place, run.endedMS.map(formatTime)) {
+        case let (.card, time?): .SessionDiagnostics.commandStoppedAt(time: time)
+        case (.card, nil): .SessionDiagnostics.commandStopped
+        case let (.details, time?): .SessionDiagnostics.contextSummaryStoppedAt(time: time)
+        case (.details, nil): .SessionDiagnostics.contextSummaryStopped
+        }
         let count = Count(run)
-        return .init(tone: .stopped, title: title + (run.endedMS.map { " at \(formatTime($0))" } ?? ""),
+        return .init(tone: .stopped, title: String(localized: title),
                      count: count.text, detail: knownEnd && run.reason == "history_changed"
-                        ? "The chat's history changed while it ran." : nil, fraction: count.fraction)
+                        ? String(localized: .SessionDiagnostics.contextSummaryChanged) : nil, fraction: count.fraction)
     }
 
     private struct Count {
@@ -179,12 +190,21 @@ struct SummarizerPresentation {
 
         init(_ run: SummarizerState.Wrapup?) {
             if let total = run?.totalMessages, let done = run?.doneMessages, total >= 0, done >= 0 {
-                text = "\(done.formatted()) of \(total.formatted())"
+                text = String(localized: .SessionDiagnostics.contextSummaryProgress(done: done, total: total))
                 fraction = total == 0 ? nil : min(1, Double(done) / Double(total))
             } else {
                 text = nil
                 fraction = nil
             }
         }
+    }
+}
+
+extension SummarizerState {
+    /// Why a pause came that passes by itself. Nothing failed then, although the pause has an end as after a failed run.
+    var pauseReason: String? {
+        guard state == "paused", let cause else { return nil }
+        return cause.code == "spending_placement_changed"
+            ? String(localized: .SessionDiagnostics.contextSummarySpending) : cause.message
     }
 }

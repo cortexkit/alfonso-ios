@@ -30,6 +30,15 @@ symbol names, logs and untranslated product names where they are. Accessibility
   pass `String(total)`. Keep preformatted dates, times and lists intact when moving
   an existing screen; don't switch formatters as part of moving the words.
 
+## Times, days and amounts
+
+`SentenceValues` (`Alfonso/Shared/SentenceValues.swift`) writes every time and day that a page shows: `time` reads like the clock at the
+top of the iPhone, “13:33” or “1:33 PM”, `day` is in the app's language, and `dayAndTime` joins both as that language does. A sentence has
+the places `time` and `day` for them, never a time written out. Don't use `dateFormat`, and not `time: .shortened` either: it writes
+“1:05” where the iPhone's clock says “01:05”. A template such as `EEEjmm` is fine. `FixedTimePatternScanTests` fails on a new pattern and lists the exceptions, such as logs and durations.
+
+`dollars` writes “$5.00” with a plain “$” in every language. `numbers` is the locale for another number in a sentence.
+
 ## Names and stand-ins
 
 Never interpolate text like “the computer” into a place meant for a name. The
@@ -52,6 +61,36 @@ can stand on their own.
   order, and describe each missing name in the translator comment. Where a
   name needs styling, carry its mark in the place value; the code rendering
   `AgentNameLine` removes that mark and styles the name at the resulting offset.
+- `SentenceAround` cuts a sentence at the place of one value and gives the text
+  on both sides, for a value that a page draws in letters of its own, such as a
+  command. Don't write the text before and after it as two entries.
+
+## The lowest part of the app
+
+The app will be cut into parts. The lowest part of the app, whose files import no
+page, has one catalog, `Alfonso/Shared/Shared.xcstrings`, for all its files in
+every folder. Only those files may name `.Shared.…`: a page takes such a word from
+what the lowest part declares, as `PaperPageTopBar.backLabel`, or has an entry of
+its own. Words that a page can hand in stay out of it: types and wire code of the
+lowest part hold no sentences, and an extension in a wording file beside the page
+has them, as in `Alfonso/Push/PushWording.swift`.
+
+A file that an extension compiles, too, needs its catalog in that target. Add both
+to the target's `sources` in `project.yml`. Without the catalog the target doesn't
+compile, because Xcode makes the symbols for each target that lists the catalog, and
+they read the bundle of the process they run in. The share sheet has a catalog of its
+own, `AlfonsoShare/AlfonsoShare.xcstrings`, and the app lists it, too, because the
+tests run the sheet's pages inside the app.
+
+## Texts that iOS shows itself
+
+iOS shows the reasons for a permission (`NS…UsageDescription`) and the app's name
+(`CFBundleDisplayName`) itself. Their English stands in `project.yml`, where Apple's
+review reads it, and once more in a catalog of the target, where the translations go:
+`Alfonso/Resources/InfoPlist.xcstrings` and `AlfonsoShare/InfoPlist.xcstrings`. Its
+keys are those of the Info.plist. If you change such a text or add one, change both
+places. `check` finds a missing entry and different English. The notification
+extension's name appears on no page, so that target has no such catalog.
 
 ## Moving an area
 
@@ -73,16 +112,36 @@ include that catalog and enable symbol generation.
 
 `scripts/prepush.sh --fast` checks catalog keys, generated sisters, and copy
 left in Swift. Add exact entries to `scripts/words-kept.json` only for text that
-belongs in Swift, and give the reason and occurrence count. To verify a hand
-rewrite against a base commit, add a `composed` record in the same file. Its
-`file` and `literal` identify the exact old Swift spelling. Its `forms` map
-lists the new catalog keys and, for each key, what replaced the old
-interpolations in order. The `#one` and `#other` suffixes name plural forms in
-that record, not catalog keys. Set `fragment` to `true` when an old literal
-was only part of the new sentence. Set `prefix` or `suffix` to a separator that
-Swift still adds before or after the sentence, such as a space or a line break. If
-Swift joins several values into one place, `fills` maps that place to the joined
-text. Words that an old literal had written out where the entry has a place go into
-`filled`, as in `{"count": "1"}`. If Swift joins two sentences with a space, name both
-keys in one form, as in `perm_revoke_on perm_will_ask_again`. Compare all hand-written branches against
-their old output, and keep the screen tests' English expectations unchanged.
+belongs in Swift, and give the reason and occurrence count. A file named
+`….generated.swift` can have one entry without a `literal` for all of it.
+
+`check` reads every folder of the app and of both extensions. In a folder without a
+catalog, such as `Alfonso/Fed`, each literal that looks like copy needs its entry in
+`words-kept.json`, and the script names the folder if one is missing. A sentence that
+left such a folder must stand in one of the other catalogs. `unchecked` in the same
+file lists the folders that the check leaves out for now; it prints them each time.
+
+To verify a hand rewrite against a base commit, add a `composed` record in the same
+file. Its `file` and `literal` identify the exact old Swift spelling. Its `forms` map
+lists the new catalog keys and, for each key, what replaced the old interpolations in
+order. The `#one` and `#other` suffixes name plural forms in that record, not catalog
+keys. Set `fragment` to `true` when an old literal was only part of the new sentence.
+Set `prefix` or `suffix` to a separator that Swift still adds before or after the
+sentence, such as a space or a line break. If Swift joins several values into one place,
+`fills` maps that place to the joined text. Words that an old literal had written out
+where the entry has a place go into `filled`, as in `{"count": "1"}`. If Swift joins two
+sentences with a space, name both keys in one form, as in `perm_revoke_on
+perm_will_ask_again`. Compare all hand-written branches against their old output, and
+keep the screen tests' English expectations unchanged.
+
+## Other languages
+
+Turkish, German, Spanish, French and Simplified Chinese follow. A language comes into the catalogs only after somebody who speaks it has read
+it, because iOS offers every language that a catalog has.
+
+- `scripts/translations.py export <folder>` writes the English of each catalog for translators, with the comments as notes. A place is written
+  `{computer}` there, and a sentence whose number isn't shown has a whole sentence for each form.
+- `scripts/translations.py import <folder> <language>` takes the translations back. It takes only those whose English is still the same, says
+  how many are missing, and removes the ones that are gone. A missing one shows in English.
+- The folder is shared with the Android app, which has many of the same sentences under the same keys. They're translated once.
+- The folder's `check.py` says whether a translation keeps its values, has all forms of the language and uses the words that are always the same.

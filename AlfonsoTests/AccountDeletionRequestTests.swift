@@ -297,6 +297,18 @@ struct AccountDeletionRequestTests {
         #expect(EnrollFlowStub.sent(host).count == 1)
     }
 
+    /// Someone who signed in with a passkey, or with an Apple account that shares no address, can delete the account, too.
+    @Test(arguments: ["person@example.com", ""])
+    func settingsOfferItWithAndWithoutAnAddress(_ email: String) throws {
+        let page = try AccountDeletionRenderTests().settings(AccountDeletionRenderTests.approvalScreen(), showsDeletionRequest: true, email: email)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: 3_000))
+        defer { window.isHidden = true }
+        window.rootViewController = page
+        window.isHidden = false
+        window.layoutIfNeeded()
+        #expect(UIKitComparison.visibleTexts(in: window).contains("Delete account"))
+    }
+
     @Test func rendersTheRequestScreens() async throws {
         guard let folder = try TestRenders.folder("") else { return }
         let render = AccountDeletionRenderTests()

@@ -65,7 +65,7 @@ struct FlowPauseSampleTests {
             ("refusal-resume-operator-carrier-required.json", .flowEnable, "studio" + vouched),
         ]
         for (file, method, sentence) in recorded {
-            guard case let .refused(code) = FlowCallFailure(try FlowSamples.refusal(file, method: method, in: FlowSamples.next)) else {
+            guard case let .refused(code, _) = FlowCallFailure(try FlowSamples.refusal(file, method: method, in: FlowSamples.next)) else {
                 Issue.record("\(file) lost its code")
                 continue
             }

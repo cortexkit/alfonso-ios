@@ -29,6 +29,8 @@ struct CreaturePanelContent {
     /// The New plan row's status, or nil to leave the row out.
     /// Separate from the model line and its pending-model note.
     var nextPlan: String? = nil
+    /// Why the picker has no models to list, if the computer refused to list them.
+    var refusedModels: RefusedModelList? = nil
 }
 
 /// One of the panel's ways to add something to the message.
@@ -37,10 +39,10 @@ enum CreaturePanelTile: CaseIterable, Equatable {
 
     var title: String {
         switch self {
-        case .photo: "Photo"
-        case .camera: "Camera"
-        case .file: "File"
-        case .draw: "Draw"
+        case .photo: String(localized: .Composer.writingPhoto)
+        case .camera: String(localized: .Composer.panelCamera)
+        case .file: String(localized: .Composer.panelFile)
+        case .draw: String(localized: .Composer.panelDraw)
         }
     }
 
@@ -118,7 +120,7 @@ final class CreaturePanelView: UIView {
         creatureSlot.translatesAutoresizingMaskIntoConstraints = false
         creatureSlot.accessibilityIdentifier = "creature-panel-creature"
         creatureSlot.isAccessibilityElement = true
-        creatureSlot.accessibilityLabel = "Close"
+        creatureSlot.accessibilityLabel = String(localized: .Composer.panelClose)
         creatureSlot.accessibilityTraits = .button
         creatureSlot.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(creatureTapped)))
         addSubview(creatureSlot)
@@ -335,7 +337,7 @@ final class CreaturePanelView: UIView {
         modelButton.accessibilityLabel = [modelLabel.text, captionLabel.text, content.fallbackLine]
             .compactMap { $0?.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }.joined(separator: ", ")
         modelButton.accessibilityTraits = switchable ? .button : .staticText
-        modelButton.accessibilityHint = switchable ? "Opens the list of models." : nil
+        modelButton.accessibilityHint = switchable ? String(localized: .Composer.panelOpensModels) : nil
 
         let note = content.note ?? (content.pendingChange ? HeadModelPresentation.pendingLine : nil)
         pendingLabel.text = note

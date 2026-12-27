@@ -112,7 +112,7 @@ extension AlfonChatViewController {
     private func presentPeerSend(from sender: String, to recipient: PeerSendRecipient) -> Bool {
         guard let push = pushPeerThread else { return false }
         let route = PeerThreadRoute(computerKey: client.computerID, agentID: sender, otherAgentID: recipient.agentID,
-                                    agentName: agentLabel, otherName: recipient.name)
+                                    agentName: agentLabel, otherName: recipient.knownName)
         toolPagePresent(.route(.peer(agentID: recipient.agentID), action: { push(route) }))
         return true
     }

@@ -661,6 +661,18 @@
         }
       }
     },
+    "look_dark": {
+      "comment": "Choice on the page Look & Feel: the app always has dark colours.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        }
+      }
+    },
     "look_haptics": {
       "comment": "Name of a switch: whether the phone gives a short tap to the hand. Use Apple’s word.",
       "extractionState": "manual",
@@ -693,6 +705,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "The icon couldn’t be changed. Try again."
+          }
+        }
+      }
+    },
+    "look_light": {
+      "comment": "Choice on the page Look & Feel: the app always has light colours. Not the opposite of heavy.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        }
+      }
+    },
+    "look_system": {
+      "comment": "Choice on the page Look & Feel: the app is light or dark as the iPhone itself is set.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
           }
         }
       }

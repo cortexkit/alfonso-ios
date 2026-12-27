@@ -1,0 +1,30 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "The app’s name, below its icon in the sheet that iOS opens when somebody shares something from another app. A name: it stays as it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "comment": "iOS shows it in its own question, below “Alfonso would like to …”, with the buttons to allow and to refuse. Alfonso is this app’s name. The reason for asking to find and connect to devices on the network, when somebody shares something from another app. A room is a group conversation of several Fonsos. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso connects to the computer running the Fonso or room you pick, to send what you share."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

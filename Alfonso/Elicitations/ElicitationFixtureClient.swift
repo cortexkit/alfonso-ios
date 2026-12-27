@@ -19,7 +19,7 @@ actor ElicitationFixtureClient: ManagementClient {
     static let flowInstallID = "eli_fixture_flow_install"
     static let appControlID = "eli_fixture_app_control"
 
-    init() {
+    init(answeredCardID: String? = nil) {
         let now = Int64(Date().timeIntervalSince1970 * 1_000)
         typealias K = ElicitationWireKeys
         let login: [String: Any] = [
@@ -51,10 +51,6 @@ actor ElicitationFixtureClient: ManagementClient {
                     K.optionID: "transfer:chrome", K.optionLabel: "Allow",
                     K.optionEffect: K.effectGrant,
                     K.optionDetail: "Copy the login from Chrome once",
-                ],
-                [
-                    K.optionID: "hand_off", K.optionLabel: "I'll sign in myself",
-                    K.optionEffect: "hand_off",
                 ],
                 [K.optionID: "deny", K.optionLabel: "Don't allow", K.optionEffect: K.effectDecline],
             ],
@@ -144,6 +140,16 @@ actor ElicitationFixtureClient: ManagementClient {
         ]
         records = [Self.githubLoginID: login, Self.flowInstallID: flow, Self.appControlID: app]
         order = [Self.githubLoginID, Self.flowInstallID, Self.appControlID]
+        if let id = answeredCardID, var card = records[id],
+           let options = card[K.options] as? [[String: String]],
+           let choice = options.first(where: { $0[K.optionEffect] == K.effectGrant })?[K.optionID] {
+            card[K.state] = K.stateAnswered
+            card[K.answeredChoiceID] = choice
+            card[K.answeredAtMs] = now
+            card[K.execution] = K.executionExecuted
+            card.removeValue(forKey: K.blockUntilMs)
+            records[id] = card
+        }
     }
 
     func isOperationAvailable(_ method: String) async -> Bool {
@@ -205,16 +211,13 @@ actor ElicitationFixtureClient: ManagementClient {
 }
 
 /// Launch-only host for the consent card: `-consent-card-fixture` with
-/// `-consent-card-state pending|armed|answered` draws the card in that state,
-/// driven through the same store and taps a reader would use. Adding
+/// `-consent-card-state pending|answered` draws the card in that state. Adding
 /// `-consent-card-kind flow` draws the flow install card instead of the login
-/// card, and `-consent-card-kind danger` the app card with its danger zone,
-/// where `-consent-card-state armed-danger` arms its first danger option.
+/// card, and `-consent-card-kind danger` the app card with its danger zone.
 @MainActor
 final class ElicitationFixtureHost: UIViewController {
     static let argument = "-consent-card-fixture"
-    private let store = ElicitationStore(client: ElicitationFixtureClient())
-    private let requestedState: String
+    private let store: ElicitationStore
     private let cardID: String
     private var sceneState: UIScene.ActivationState
     private var started = false
@@ -226,12 +229,13 @@ final class ElicitationFixtureHost: UIViewController {
             guard let index = arguments.firstIndex(of: key), arguments.indices.contains(index + 1) else { return nil }
             return arguments[index + 1]
         }
-        requestedState = value("-consent-card-state") ?? "pending"
-        cardID = switch value("-consent-card-kind") {
+        let id = switch value("-consent-card-kind") {
         case "flow": ElicitationFixtureClient.flowInstallID
         case "danger": ElicitationFixtureClient.appControlID
         default: ElicitationFixtureClient.githubLoginID
         }
+        cardID = id
+        store = ElicitationStore(client: ElicitationFixtureClient(answeredCardID: value("-consent-card-state") == "answered" ? id : nil))
         self.sceneState = sceneState
         super.init(nibName: nil, bundle: nil)
     }
@@ -263,22 +267,6 @@ final class ElicitationFixtureHost: UIViewController {
         started = true
         Task {
             await store.refresh()
-            if let record = store.record(id: cardID),
-               let grant = record.options.first(where: { $0.effect.isGrant }) {
-                switch requestedState {
-                case "armed":
-                    await store.tap(grant, on: record)
-                case "answered":
-                    await store.tap(grant, on: record)
-                    await store.tap(grant, on: record)
-                case "armed-danger":
-                    if let danger = record.options.first(where: \.isDanger) {
-                        await store.tap(danger, on: record)
-                    }
-                default:
-                    break
-                }
-            }
             let page = ElicitationScreen(elicitationID: cardID, store: store, sceneState: sceneState)
             self.page = page
             addChild(page)

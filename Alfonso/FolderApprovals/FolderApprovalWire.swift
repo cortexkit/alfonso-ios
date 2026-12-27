@@ -141,25 +141,3 @@ enum FolderApprovalWire {
         return receipt
     }
 }
-
-/// Fixed, content-free presentation for the outcome of a confirmed approval.
-enum FolderApprovalRefusal {
-    static let stale = "The folder changed. Check it again."
-    static let declined = "The folder approval was declined or expired."
-    static let confirmationUnavailable = "Confirmation isn’t available right now."
-    static let refused = "The computer refused the folder approval."
-    static let outdated = "The computer needs a newer CortexKit for this. Update it there, then try again."
-    static let unconfirmed = "Couldn’t confirm the folder approval."
-
-    static func message(for error: any Error) -> String {
-        let cause = (error as? ManagementTrackedCallError)?.underlying ?? error
-        guard let code = cause.managementCode else { return unconfirmed }
-        return switch code {
-        case "operator_approval_stale": stale
-        case "operator_declined": declined
-        case "operator_presence_unavailable", "operator_confirmation_busy": confirmationUnavailable
-        case "invalid_params": outdated
-        default: refused
-        }
-    }
-}

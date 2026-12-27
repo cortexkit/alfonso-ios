@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 
 struct ConfigurationDraft {
     typealias Wire = ConfigurationWire
@@ -11,7 +12,7 @@ struct ConfigurationDraft {
     var count: Int { items.count + plugins.count + abilities.count }
     var needsCheck: Bool { abilities.values.contains(where: \.on) }
     var hasSkillEdits: Bool { items.keys.contains { $0.kind == .skill } }
-    func saveTitle() -> String { needsCheck ? VerificationWords.save : "Save" }
+    func saveTitle() -> String { needsCheck ? VerificationWords.save : String(localized: .Configuration.makeupSave) }
 
     mutating func set(_ key: Wire.ItemKey, in snapshot: Wire.Snapshot, _ edit: (inout Wire.Change) -> Void) {
         var change = items[key] ?? .init()
@@ -105,9 +106,10 @@ struct ConfigurationNameClash: Equatable {
     let keys: Set<ConfigurationWire.ItemKey>
 
     var detail: String {
-        "\(firstModule)’s \(name) and \(secondModule)’s \(name) (\(secondTitle)) can’t both be in the tool list. Uncheck one."
+        String(localized: .Configuration.makeupTwoSameNames(
+            first: firstModule, name: name, second: secondModule, again: name, title: secondTitle))
     }
-    var instruction: String { "Uncheck one \(name) first" }
+    var instruction: String { String(localized: .Configuration.makeupUncheckFirst(name: name)) }
 
     static func find(in snapshot: ConfigurationWire.Snapshot, draft: ConfigurationDraft) -> Self? {
         var byName: [String: (ConfigurationWire.Capability, String)] = [:]
@@ -148,33 +150,31 @@ struct ConfigurationAbilityEdit {
             // Don't guess which access was intended if a reply contains conflicting or too many picks.
             let exclusive = Set(section.exclusive ?? [])
             let conflict = selected.count > 1 && selected.contains(where: exclusive.contains)
-            picks[section.key] = conflict || selected.count > section.max ? [] : selected
+            let settled = section.ticks.state(ticked: selected).ticked
+            picks[section.key] = conflict || settled.count > section.max ? [] : settled
         }
     }
 
     var incomplete: String? {
         let sections = choices.sections
         if let missing = sections.first(where: { (picks[$0.key]?.count ?? 0) < $0.min }) {
-            return "Choose at least \(missing.min == 1 ? "one" : String(missing.min)) \(missing.item_noun)\(missing.min == 1 ? "" : "s") first."
+            return String(localized: missing.min == 1
+                ? .Configuration.pickFirstSome(noun: missing.item_noun)
+                : .Configuration.makeupChooseAtLeast(count: missing.min, noun: ConfigurationWords.plural(missing.item_noun)))
         }
         if let first = sections.first, picks.values.allSatisfy(\.isEmpty) {
-            return "Choose at least one \(first.item_noun) first."
+            return String(localized: .Configuration.pickFirstSome(noun: first.item_noun))
         }
         return nil
     }
 
-    mutating func pick(_ id: String, in key: String) {
-        guard let section = choices.sections.first(where: { $0.key == key }),
-              section.options.contains(where: { $0.id == id }), section.max > 0 else { return }
-        let exclusive = Set(section.exclusive ?? [])
-        var values = picks[section.key, default: []]
-        if values.contains(id) { values.removeAll { $0 == id } }
-        else if section.max == 1 || exclusive.contains(id) { values = [id] }
-        else {
-            values.removeAll(where: exclusive.contains)
-            if values.count < section.max { values.append(id) }
-        }
-        picks[section.key] = values
+    /// A tap on an option. The list's state afterwards also says what the tap couldn't do.
+    @discardableResult
+    mutating func pick(_ id: String, in key: String) -> TickList.State? {
+        guard let section = choices.sections.first(where: { $0.key == key }) else { return nil }
+        let state = section.ticks.tapping(id, ticked: picks[section.key, default: []])
+        picks[section.key] = state.ticked
+        return state
     }
 
     var change: ConfigurationClient.AbilityChange {
@@ -183,6 +183,13 @@ struct ConfigurationAbilityEdit {
 }
 
 extension ConfigurationWire.Choices.Section {
+    var ticks: TickList {
+        let exclusive = Set(exclusive ?? [])
+        return TickList(options.map {
+            .init(id: $0.id, within: $0.within, staysOut: $0.stays_out == true, standsAlone: exclusive.contains($0.id))
+        }, max: max)
+    }
+
     /// `empty` while the section offers nothing but the picks that cover everything, such as "All chats".
     var emptyLine: String? {
         let covering = Set(exclusive ?? [])

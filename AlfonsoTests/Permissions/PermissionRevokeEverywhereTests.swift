@@ -144,7 +144,7 @@ struct PermissionRevokeEverywhereTests {
         await phone.studio.script(.permissionsRevoke, .body(ConfigConsentSamples.envelope(reply)))
         try await phone.list(Self.list(), on: phone.studio)
         await phone.page.revoke(question.choices[choice])
-        #expect(phone.page.revokeNotices == [line])
+        #expect(phone.page.revokeNotices == [TroubleNote(line)])
         #expect(await phone.revokes(phone.studio).count == 1)
         #expect(await phone.studio.calls(.permissionsListAll).count == 2)
         #expect(try phone.page.canRevoke(phone.row()))

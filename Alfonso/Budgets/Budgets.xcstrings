@@ -1439,6 +1439,18 @@
         }
       }
     },
+    "budgets_about_extras": {
+      "comment": "At the top of the page Budgets: what it counts. An API key is a secret with which a program reaches a service; a gateway sells access to several services; a call is one request. This form is for somebody who also buys credit or extra usage on top of a plan.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limits on money that is really charged: API keys, gateways, prepaid credit, paid media and paid searches. A call on a subscription counts as $0, because the plan's fee is fixed. What you use beyond the plan and pay for counts."
+          }
+        }
+      }
+    },
     "budgets_another_computer": {
       "comment": "In place of the name of a computer that isn’t known, as a row’s title.",
       "extractionState": "manual",

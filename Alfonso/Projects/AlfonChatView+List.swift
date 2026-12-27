@@ -432,7 +432,7 @@ extension AlfonChatViewController {
 
     private func waitingPresentation(of entry: ChatListEntry, record: SentMessage) -> HeldSendPresentation? {
         if takeBack.isAwaited(entry.name) { return .takingBack }
-        if let problem = record.outboxStanding?.problem, problem.isHostRefused { return .hostRefused(problem) }
+        if let problem = record.outboxStanding?.problem, problem.isHostRefused { return .hostRefused(problem.worded(on: computerName)) }
         guard let queued = entry.queued else { return nil }
         var presentation = TranscriptQueuedSends(entries: [queued]).presentation(
             for: record, agentName: agentLabel, computerName: computerName, storedIDs: [], retried: outbox.heldSendRetries,
@@ -470,7 +470,9 @@ extension AlfonChatViewController {
             let shown = withOutboxStanding(record)
             guard shown.outboxStanding != nil || sentHere.contains(record.id)
                 || (record.awaitsList && !list.hasAnswered) else { return nil }
-            if let problem = shown.outboxStanding?.problem, problem.isHostRefused { return .heldSend(shown, .hostRefused(problem)) }
+            if let problem = shown.outboxStanding?.problem, problem.isHostRefused {
+                return .heldSend(shown, .hostRefused(problem.worded(on: computerName)))
+            }
             return .sent(shown)
         }
     }
@@ -577,11 +579,20 @@ extension AlfonChatViewController {
 
     /// Why the chat can't be read, in words, or nil.
     var readProblem: String? {
-        if readsHaveMoved { return ChatLoadProblem.movedSentence(agentName: agentLabel, destination: movedReadDestination) }
+        if readsHaveMoved { return SendProblem.moved(agentName: agentLabel, to: movedReadDestination) }
         let problem = (list.drawing.refused ?? list.drawing.trouble).map { ChatLoadProblem($0) }
             ?? (troubleLasts.isVisible ? seenState?.trouble : nil)
         return problem?.sentence(computerName: computerName)
     }
+
+    /// The computer's own reason for ``readProblem``, or nil where the app's sentence stands.
+    var readReason: Trouble? {
+        guard !readsHaveMoved, !routeIsRetrying, !routeIsUnavailable else { return nil }
+        return (list.drawing.refused ?? list.drawing.trouble).flatMap { RefusalReason($0) }?.trouble(on: computerName)
+    }
+
+    /// ``readProblem`` for the one line above messages that are already there: of a reason only its short sentence.
+    var lineAboveMessages: String? { readReason.map { TroubleLine($0).text } ?? readProblem }
 
     /// A call with everything it was given and everything it answered. The list
     /// carries its line only.
@@ -683,6 +694,14 @@ private extension SentMessage {
                       SentAttachment(filename: $0.filename ?? "", mime: $0.mime ?? "", encodedByteCount: $0.byteCount ?? 0, thumbnail: nil)
                   })
         deliveredAt = sentAt
+    }
+}
+
+private extension RefusalReason {
+    init?(_ trouble: ChatListFollower.Trouble) {
+        guard case let .refused(_, message, detail) = trouble,
+              let causes = Trouble.Causes(detail: detail, message: message) else { return nil }
+        self.init(causes: causes, module: ChatRouting.readerModule)
     }
 }
 

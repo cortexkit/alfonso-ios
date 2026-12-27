@@ -1,0 +1,644 @@
+{
+  "schema": "cortexkit.causes/v1",
+  "owner": "cingulate",
+  "causes": [
+    {
+      "code": "app_too_old",
+      "group": "update",
+      "about": "The app does not understand this request. Update the app and try again."
+    },
+    {
+      "code": "approvals_unavailable",
+      "group": "disk",
+      "about": "Approvals cannot use its database, so nothing can be approved. The entry behind it says why, and what helps."
+    },
+    {
+      "code": "database_open_to_others",
+      "group": "other",
+      "about": "Other accounts on this computer can read the folder with the Approvals database. Take that right away from them.",
+      "values": [
+        {
+          "name": "folder",
+          "type": "name",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "modules_unknown",
+      "group": "wait",
+      "about": "Approvals could not get the list of services on this computer. Try again in a moment."
+    },
+    {
+      "code": "never_started",
+      "group": "other",
+      "about": "Approvals has not started on this computer yet, so there is nothing to check. There is nothing to do."
+    },
+    {
+      "code": "not_verified",
+      "group": "permission",
+      "about": "The check that it was you did not finish, so nothing was changed. Try again and complete the check."
+    },
+    {
+      "code": "permission_too_large",
+      "group": "limit",
+      "about": "A permission is too long to be confirmed, or it took the place of too many earlier ones. Remove it and allow it again, with less in it if you can."
+    },
+    {
+      "code": "permissions_expired",
+      "group": "connection",
+      "about": "Permissions for other computers expired before they could be sent. Make sure those computers are online, and allow it again when asked.",
+      "values": [
+        {
+          "name": "count",
+          "type": "count"
+        }
+      ]
+    },
+    {
+      "code": "removals_waiting",
+      "group": "connection",
+      "about": "A module has not confirmed a removal of permissions for more than six days, so it may still use them. Start it, or restart it if it runs. If it was uninstalled, there is nothing to do.",
+      "values": [
+        {
+          "name": "count",
+          "type": "count"
+        },
+        {
+          "name": "module",
+          "type": "thing",
+          "of": "module"
+        }
+      ]
+    },
+    {
+      "code": "settings_unreadable",
+      "group": "settings",
+      "about": "Approvals could not read its settings and will ask you to verify it is you for everyday approvals. Check that the settings file can be read."
+    },
+    {
+      "code": "too_many_permissions",
+      "group": "limit",
+      "about": "There are too many permissions to confirm at once. Choose fewer and try again."
+    }
+  ],
+  "phrases": [
+    {
+      "code": "action",
+      "as": "label",
+      "about": "Label of a fact: what is to be done, such as \"Reads files\"."
+    },
+    {
+      "code": "allow_changes_covered_for_worker",
+      "as": "button",
+      "about": "Allows it until this worker has finished its task, not longer."
+    },
+    {
+      "code": "allow_changes_for_worker",
+      "as": "button",
+      "about": "Allows it until this worker has finished its task, not longer.",
+      "values": [
+        {
+          "name": "file",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "allow_changes_in_for_worker",
+      "as": "button",
+      "about": "Allows it until this worker has finished its task, not longer.",
+      "values": [
+        {
+          "name": "folder",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "allow_commands_in_for_worker",
+      "as": "button",
+      "about": "Allows it until this worker has finished its task, not longer.",
+      "values": [
+        {
+          "name": "folder",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "allow_commands_like_for_worker",
+      "as": "button",
+      "about": "Allows it until this worker has finished its task, not longer.",
+      "values": [
+        {
+          "name": "pattern",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "allow_every_command_for_worker",
+      "as": "button",
+      "about": "Allows it until this worker has finished its task, not longer."
+    },
+    {
+      "code": "allow_once",
+      "as": "button",
+      "about": "Allows this one request."
+    },
+    {
+      "code": "allow_reading_covered_for_worker",
+      "as": "button",
+      "about": "Allows it until this worker has finished its task, not longer."
+    },
+    {
+      "code": "allow_reading_for_worker",
+      "as": "button",
+      "about": "Allows it until this worker has finished its task, not longer.",
+      "values": [
+        {
+          "name": "file",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "allow_reading_in_for_worker",
+      "as": "button",
+      "about": "Allows it until this worker has finished its task, not longer.",
+      "values": [
+        {
+          "name": "folder",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "allow_this_command_for_worker",
+      "as": "button",
+      "about": "Allows it until this worker has finished its task, not longer."
+    },
+    {
+      "code": "always_allow_changes",
+      "as": "button",
+      "about": "Allows it until the person takes it back.",
+      "values": [
+        {
+          "name": "file",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "always_allow_changes_covered",
+      "as": "button",
+      "about": "Allows it until the person takes it back."
+    },
+    {
+      "code": "always_allow_changes_in",
+      "as": "button",
+      "about": "Allows it until the person takes it back.",
+      "values": [
+        {
+          "name": "folder",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "always_allow_commands_in",
+      "as": "button",
+      "about": "Allows it until the person takes it back.",
+      "values": [
+        {
+          "name": "folder",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "always_allow_commands_like",
+      "as": "button",
+      "about": "Allows it until the person takes it back.",
+      "values": [
+        {
+          "name": "pattern",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "always_allow_every_command",
+      "as": "button",
+      "about": "Allows it until the person takes it back."
+    },
+    {
+      "code": "always_allow_programs",
+      "as": "button",
+      "about": "Lets the programs shown on the card run outside the sandbox in this project, until the person takes it back."
+    },
+    {
+      "code": "always_allow_reading",
+      "as": "button",
+      "about": "Allows it until the person takes it back.",
+      "values": [
+        {
+          "name": "file",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "always_allow_reading_covered",
+      "as": "button",
+      "about": "Allows it until the person takes it back."
+    },
+    {
+      "code": "always_allow_reading_in",
+      "as": "button",
+      "about": "Allows it until the person takes it back.",
+      "values": [
+        {
+          "name": "folder",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "always_allow_this_command",
+      "as": "button",
+      "about": "Allows it until the person takes it back."
+    },
+    {
+      "code": "changes_files",
+      "as": "value",
+      "about": "Beside the label Action."
+    },
+    {
+      "code": "command",
+      "as": "label",
+      "about": "Label of a fact: a command."
+    },
+    {
+      "code": "command_not_read_in_full",
+      "as": "sentence",
+      "about": "A note under the command. AFT is the part of CortexKit that runs commands (Agent Foundational Toolkit)."
+    },
+    {
+      "code": "covers",
+      "as": "label",
+      "about": "Label of a fact: what the lasting answer allows. Some buttons name this label in quotation marks."
+    },
+    {
+      "code": "do_not_allow",
+      "as": "button",
+      "about": "Allows nothing."
+    },
+    {
+      "code": "do_not_run",
+      "as": "button",
+      "about": "The command does not run."
+    },
+    {
+      "code": "folder",
+      "as": "label",
+      "about": "Label of a fact: a folder."
+    },
+    {
+      "code": "folder_and_everything",
+      "as": "value",
+      "about": "Beside the label Covers: the folder with all files and folders in it.",
+      "values": [
+        {
+          "name": "folder",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "fonso_note",
+      "as": "label",
+      "about": "Label of a fact: what the Fonso that leads the worker wrote about the request."
+    },
+    {
+      "code": "fonso_permission",
+      "as": "title",
+      "about": "Title of the card on which a Fonso asks to use a file or to run a command."
+    },
+    {
+      "code": "macos_permission",
+      "as": "title",
+      "about": "Title of the card about a folder that macOS keeps closed for a program."
+    },
+    {
+      "code": "paths",
+      "as": "label",
+      "about": "Label of a fact: one or more files or folders."
+    },
+    {
+      "code": "program_needs_folder",
+      "as": "sentence",
+      "about": "The question on the card about a folder that macOS keeps closed.",
+      "values": [
+        {
+          "name": "folder",
+          "type": "name"
+        },
+        {
+          "name": "program",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "reads_files",
+      "as": "value",
+      "about": "Beside the label Action."
+    },
+    {
+      "code": "reason",
+      "as": "label",
+      "about": "Label of a fact: why it is asked, or what helps."
+    },
+    {
+      "code": "run_once",
+      "as": "button",
+      "about": "Runs this command once outside the sandbox."
+    },
+    {
+      "code": "run_one_command_outside_sandbox",
+      "as": "title",
+      "about": "Title of the card about one command that would run without the limits for commands."
+    },
+    {
+      "code": "runs_command",
+      "as": "value",
+      "about": "Beside the label Action."
+    },
+    {
+      "code": "runs_outside_sandbox",
+      "as": "sentence",
+      "about": "What it means when a command runs without the limits. level is the name of the limits that would count otherwise.",
+      "values": [
+        {
+          "name": "level",
+          "type": "choice",
+          "options": [
+            "credentials",
+            "standard",
+            "strict"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "session_permission",
+      "as": "title",
+      "about": "Title of the same card when a quick session asks, a chat without a Fonso."
+    },
+    {
+      "code": "shell_command",
+      "as": "label",
+      "about": "What the card outside the sandbox is about."
+    },
+    {
+      "code": "wants_to_change",
+      "as": "sentence",
+      "about": "The question on the card: somebody wants to change this file or folder. With who = named, asker is its name.",
+      "values": [
+        {
+          "name": "asker",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "path",
+          "type": "name"
+        },
+        {
+          "name": "who",
+          "type": "choice",
+          "options": [
+            "named",
+            "unnamed",
+            "session"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "wants_to_change_in",
+      "as": "sentence",
+      "about": "The question when several files or folders in one folder are to be changed. count is 2 or more. With who = named, asker is its name.",
+      "values": [
+        {
+          "name": "asker",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "count",
+          "type": "count"
+        },
+        {
+          "name": "folder",
+          "type": "name"
+        },
+        {
+          "name": "who",
+          "type": "choice",
+          "options": [
+            "named",
+            "unnamed",
+            "session"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "wants_to_change_these",
+      "as": "sentence",
+      "about": "The question when the files or folders are in different places. paths has all of them, count is how many. With who = named, asker is its name.",
+      "values": [
+        {
+          "name": "asker",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "count",
+          "type": "count"
+        },
+        {
+          "name": "paths",
+          "type": "names"
+        },
+        {
+          "name": "who",
+          "type": "choice",
+          "options": [
+            "named",
+            "unnamed",
+            "session"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "wants_to_change_unknown",
+      "as": "sentence",
+      "about": "The question when the request names no file. With who = named, asker is its name.",
+      "values": [
+        {
+          "name": "asker",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "who",
+          "type": "choice",
+          "options": [
+            "named",
+            "unnamed",
+            "session"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "wants_to_read",
+      "as": "sentence",
+      "about": "The question on the card: somebody wants to read this file or folder. With who = named, asker is its name.",
+      "values": [
+        {
+          "name": "asker",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "path",
+          "type": "name"
+        },
+        {
+          "name": "who",
+          "type": "choice",
+          "options": [
+            "named",
+            "unnamed",
+            "session"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "wants_to_read_in",
+      "as": "sentence",
+      "about": "The question when several files or folders in one folder are to be read. count is 2 or more. With who = named, asker is its name.",
+      "values": [
+        {
+          "name": "asker",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "count",
+          "type": "count"
+        },
+        {
+          "name": "folder",
+          "type": "name"
+        },
+        {
+          "name": "who",
+          "type": "choice",
+          "options": [
+            "named",
+            "unnamed",
+            "session"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "wants_to_read_these",
+      "as": "sentence",
+      "about": "The question when the files or folders are in different places. paths has all of them, count is how many. With who = named, asker is its name.",
+      "values": [
+        {
+          "name": "asker",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "count",
+          "type": "count"
+        },
+        {
+          "name": "paths",
+          "type": "names"
+        },
+        {
+          "name": "who",
+          "type": "choice",
+          "options": [
+            "named",
+            "unnamed",
+            "session"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "wants_to_read_unknown",
+      "as": "sentence",
+      "about": "The question when the request names no file. With who = named, asker is its name.",
+      "values": [
+        {
+          "name": "asker",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "who",
+          "type": "choice",
+          "options": [
+            "named",
+            "unnamed",
+            "session"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "wants_to_run",
+      "as": "sentence",
+      "about": "The question about a command. command stands exactly as it would run. With who = named, asker is its name.",
+      "values": [
+        {
+          "name": "asker",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "command",
+          "type": "name"
+        },
+        {
+          "name": "who",
+          "type": "choice",
+          "options": [
+            "named",
+            "unnamed",
+            "session"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "worker_permission",
+      "as": "title",
+      "about": "Title of the same card when a worker of a Fonso asks."
+    }
+  ]
+}

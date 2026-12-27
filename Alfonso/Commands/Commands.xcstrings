@@ -1,0 +1,534 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "command_approval_busy": {
+      "comment": "Result of a command that needs an approval on the computer. Only one question at a time can be open there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another approval is waiting, or one was just declined. Nothing ran. Try again in a minute."
+          }
+        }
+      }
+    },
+    "command_approval_late": {
+      "comment": "Result of a command that needed an approval on the computer: nobody gave it in time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The approval wasn't given in time, so nothing ran."
+          }
+        }
+      }
+    },
+    "command_approval_unavailable": {
+      "comment": "Result of a command that needs an approval on the computer: no question could be shown there, or nobody answered it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't ask, or nobody answered. Nothing ran."
+          }
+        }
+      }
+    },
+    "command_cant_run": {
+      "comment": "Why a command can’t run now, in its card above the message field, if the computer’s reason isn’t known to the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This command can't run right now."
+          }
+        }
+      }
+    },
+    "command_changed": {
+      "comment": "Result of a command that didn’t run, because the chat changed after its preview was shown. The preview says what the command would do. Run is the button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Things changed since the preview. Check it and run again."
+          }
+        }
+      }
+    },
+    "command_chosen": {
+      "comment": "VoiceOver label of the chosen command above the message field. A command is an action that a program offers in a chat. title: its name, such as “Flush”; it comes from the computer in English.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Command: %(title)@"
+          }
+        }
+      }
+    },
+    "command_confirm_reason": {
+      "comment": "Why the phone asks for Face ID or the passcode, in the system’s own dialog. title: the name of the command that will run, such as “Flush”; it comes from the computer in English.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run %(title)@"
+          }
+        }
+      }
+    },
+    "command_declined": {
+      "comment": "Result of a command that needed an approval on the computer: somebody said no.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The approval was declined, so nothing ran."
+          }
+        }
+      }
+    },
+    "command_dismiss": {
+      "comment": "VoiceOver label of the cross that closes the card with a command’s result.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss"
+          }
+        }
+      }
+    },
+    "command_done": {
+      "comment": "Result of a command: it did what it should.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done."
+          }
+        }
+      }
+    },
+    "command_hide": {
+      "comment": "Button below the first rows of a command’s table: shows fewer details again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide details"
+          }
+        }
+      }
+    },
+    "command_hold": {
+      "comment": "In a command’s card after a short tap on Run, a button that must be held down, so that nobody starts the command by accident.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold Run for a second and a half to run it."
+          }
+        }
+      }
+    },
+    "command_hold_hint": {
+      "comment": "VoiceOver hint of the button “Run Flush” of a command that must be held down, so that nobody starts it by accident.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold for a second and a half to run."
+          }
+        }
+      }
+    },
+    "command_needs_proof": {
+      "comment": "Result of a command that needs a kind of approval that this version of the app doesn’t have.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This command needs approval this phone can't give yet, so nothing ran."
+          }
+        }
+      }
+    },
+    "command_next_request": {
+      "comment": "Result of a command. A request: the next time the Fonso sends something to its AI model. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takes effect on the Fonso's next request."
+          }
+        }
+      }
+    },
+    "command_no_flush_recent": {
+      "comment": "Why the command “Flush” can’t run now, in its card above the message field. Drops: old parts of the chat that are marked to leave what the AI model reads; to flush is to take them out now. Drops from the latest work stay. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The queued drops are all in the Fonso's recent work, so nothing can be flushed yet."
+          }
+        }
+      }
+    },
+    "command_no_land": {
+      "comment": "Why a command can’t run now, in its card above the message field. The command makes prepared changes to a chat’s context take effect (land); there are none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is waiting to land yet."
+          }
+        }
+      }
+    },
+    "command_not_from_phone": {
+      "comment": "Error in a command’s card above the message field. A command is an action that a program offers in a chat. computer: such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone isn't allowed to run commands on %(computer)@."
+          }
+        }
+      }
+    },
+    "command_not_from_phone__the_computer": {
+      "comment": "Error in a command’s card above the message field. A command is an action that a program offers in a chat. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone isn't allowed to run commands on the computer."
+          }
+        }
+      }
+    },
+    "command_not_managed": {
+      "comment": "Why a command can’t run now, in its card above the message field. module: a part of CortexKit, such as Magic Context.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ doesn't manage this chat."
+          }
+        }
+      }
+    },
+    "command_not_ready": {
+      "comment": "Result of a command that didn’t run, because the program behind it hasn’t read the chat yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not ready yet. Try again in a moment."
+          }
+        }
+      }
+    },
+    "command_not_run": {
+      "comment": "In a command’s card, after Face ID or the passcode wasn’t given. The sentence “Verifying it’s you didn’t complete.” follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The command didn’t run."
+          }
+        }
+      }
+    },
+    "command_not_working_here": {
+      "comment": "Why a command can’t run now, in its card above the message field. module: a part of CortexKit, such as Agent Foundational Toolkit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ isn't working in this chat yet."
+          }
+        }
+      }
+    },
+    "command_open_artifact": {
+      "comment": "Button in the card with a command’s result. An artifact is a page or file that a Fonso made. A command. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the artifact"
+          }
+        }
+      }
+    },
+    "command_open_question": {
+      "comment": "Button in the card with a command’s result. An ask is a question that a Fonso puts to the person. A command. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the ask"
+          }
+        }
+      }
+    },
+    "command_preview_failed": {
+      "comment": "Error in a command’s card above the message field. The preview says what the command would do.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load the preview."
+          }
+        }
+      }
+    },
+    "command_reading": {
+      "comment": "In a command’s card above the message field, while the computer works out what the command would do.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading the preview…"
+          }
+        }
+      }
+    },
+    "command_refused": {
+      "comment": "Error in a command’s card above the message field: the computer said no.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The command was refused."
+          }
+        }
+      }
+    },
+    "command_remove": {
+      "comment": "VoiceOver label of the cross that takes the chosen command away from the message field. A command is an action that a program offers in a chat, such as “Flush”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove command"
+          }
+        }
+      }
+    },
+    "command_run": {
+      "comment": "Title and VoiceOver label of the button that runs a chosen command. title: the command’s name, such as “Flush”; it comes from the computer in English.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run %(title)@"
+          }
+        }
+      }
+    },
+    "command_run_conflict": {
+      "comment": "Result of a command: the request to run it had the number of an earlier one, but other settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This run didn't match an earlier one, so nothing ran."
+          }
+        }
+      }
+    },
+    "command_run_uncertain": {
+      "comment": "Result of a command whose answer got lost: it may or may not have run. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't confirm whether the command ran. Check the Fonso before running it again."
+          }
+        }
+      }
+    },
+    "command_running": {
+      "comment": "Title of the button that runs a chosen command, while it runs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running…"
+          }
+        }
+      }
+    },
+    "command_setting_refused": {
+      "comment": "In red below a setting in a command’s card above the message field: the command can’t take the value that the person put in (it: the setting).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This isn't a value it takes"
+          }
+        }
+      }
+    },
+    "command_setting_unsupported": {
+      "comment": "In a command’s card above the message field: a setting of the command that this version of the app has no control for. label: the setting’s name, such as “Mode”; it comes from the computer in English.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(label)@ can't be set from this app yet"
+          }
+        }
+      }
+    },
+    "command_show": {
+      "comment": "Button below the first rows of a command’s table: shows all the details.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show details"
+          }
+        }
+      }
+    },
+    "command_started": {
+      "comment": "Result of a command that goes on in the background: it began.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started."
+          }
+        }
+      }
+    },
+    "command_summary_running": {
+      "comment": "Why a command can’t run now, in its card above the message field. The summary is of older parts of the chat.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A summary is being written. Try again when it's done."
+          }
+        }
+      }
+    },
+    "command_thinking": {
+      "comment": "Why a command can’t run now, in its card above the message field. A thinking step: the AI model thinks before it answers. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso is in the middle of a thinking step. Try again when it finishes."
+          }
+        }
+      }
+    },
+    "command_unknown_answer": {
+      "comment": "Result of a command, if the computer’s answer isn’t known to the app. It: the command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It ended with an answer this app doesn't know."
+          }
+        }
+      }
+    },
+    "command_unreachable": {
+      "comment": "Error in a command’s card above the message field. module: a part of CortexKit, such as Magic Context. computer: such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach %(module)@ on %(computer)@. Try again."
+          }
+        }
+      }
+    },
+    "command_unreachable__the_computer": {
+      "comment": "Error in a command’s card above the message field. module: a part of CortexKit, such as Magic Context. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach %(module)@ on the computer. Try again."
+          }
+        }
+      }
+    },
+    "command_waits_for_approval": {
+      "comment": "In a command’s card above the message field, while somebody has to approve the command on the computer or on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for approval"
+          }
+        }
+      }
+    },
+    "command_was": {
+      "comment": "A number in a command’s preview that the command would change. now: the new one, such as 61%. was: the one before, such as 78%.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(now)@ (was %(was)@)"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

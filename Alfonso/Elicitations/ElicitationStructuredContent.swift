@@ -10,17 +10,6 @@ struct ElicitationComparison: Equatable, Sendable {
         let change: String
         let before: String?
         let after: String?
-
-        var accessibilityLabel: String {
-            switch change {
-            case "changed":
-                if let before { return "\(label): was \(before), now \(after ?? "")" }
-                return "\(label): \(after ?? "")"
-            case "added": return "\(label): added \(after ?? "")"
-            case "removed": return "\(label): removed \(before ?? "")"
-            default: return "\(label): " + [before, after].compactMap { $0 }.joined(separator: ", ")
-            }
-        }
     }
 }
 

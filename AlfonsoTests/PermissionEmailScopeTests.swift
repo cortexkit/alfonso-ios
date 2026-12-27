@@ -549,7 +549,7 @@ struct PermissionEmailScopeTests {
         #expect(calls.allSatisfy { $0.params["clientFeatures"] as? [String] == ["email-scope", "email-scope-replies", "last-read-permissions", "incomplete-permissions", PermissionsWentBack.feature] })
         #expect(calls[0].params["since_version"] == nil)
         #expect(calls[1].params["since_version"] as? String == "0524547dd3b94199c774b2292af0b2e1dad66a1f6dab905748397e0cd4103dd0")
-        #expect(model.revokeNotices.contains(PermissionRuleRemovalCopy.changed))
+        #expect(model.revokeNotices.map(\.text).contains(PermissionRuleRemovalCopy.changed))
     }
 
     @MainActor
@@ -648,7 +648,7 @@ struct PermissionEmailScopeTests {
         try #require(current.grant.emailScope?.account.address == "Work@example.test")
         try #require(old.grant.emailScope?.account.address == "Personal@example.test")
         await model.revoke(old)
-        #expect(model.revokeNotices.contains(PermissionRuleRemovalCopy.changed))
+        #expect(model.revokeNotices.map(\.text).contains(PermissionRuleRemovalCopy.changed))
         #expect(await client.calls.map(\.method) == ["permissions.list_all", "permissions.list_all"])
     }
 
@@ -987,7 +987,7 @@ struct PermissionEmailRemovalTests {
         await removal.value
 
         #expect(await client.writes.isEmpty)
-        #expect(model.revokeNotices == (change == "retired" ? [] : [PermissionRuleRemovalCopy.changed]))
+        #expect(model.revokeNotices.map(\.text) == (change == "retired" ? [] : [PermissionRuleRemovalCopy.changed]))
     }
 
     @Test(arguments: ["plexus", "cerebellum"])
@@ -1003,7 +1003,7 @@ struct PermissionEmailRemovalTests {
         await model.revoke(row)
         #expect(await client.writes.count == 1)
         #expect(await client.checkedEffects == ["lost-effect-1"])
-        #expect(model.revokeNotices == [PermissionsViewModel.unconfirmedRevokeNotice])
+        #expect(model.revokeNotices.map(\.text) == [PermissionsViewModel.unconfirmedRevokeNotice])
         let unsettled = try self.row(module, id: row.grant.id, in: model)
         #expect(!model.canRevoke(unsettled))
 

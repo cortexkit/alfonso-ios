@@ -549,7 +549,7 @@ struct PermissionsPageTests {
         await revoke.value
         #expect(grantIDs(model).contains("hire-1"), "the row left without a reload dropping it")
         #expect(model.revoking.isEmpty)
-        #expect(model.revokeNotice == PermissionsViewModel.unconfirmedRevokeNotice)
+        #expect(model.revokeNotice?.text == PermissionsViewModel.unconfirmedRevokeNotice)
 
         // The next read no longer lists it: only now does the row go.
         let cerebellumOnly = try PermissionsCorpus.vector("served-list-two-providers")
@@ -579,7 +579,7 @@ struct PermissionsPageTests {
 
         #expect(await client.count(.permissionsRevoke) == 1)
         #expect(await client.count(.permissionsListAll) == 2)
-        #expect(model.revokeNotice == PermissionsViewModel.unconfirmedRevokeNotice)
+        #expect(model.revokeNotice?.text == PermissionsViewModel.unconfirmedRevokeNotice)
     }
 
     /// A revoke Cingulate saved for a module that hasn't applied it yet says
@@ -629,7 +629,7 @@ struct PermissionsPageTests {
         await model.revoke(grant)
 
         let fallback = "Revoke pending. Browser and Computer Use applies it as soon as it can."
-        #expect(model.revokeNotice == (sample == "valid" ? line : fallback))
+        #expect(model.revokeNotice?.text == (sample == "valid" ? line : fallback))
         #expect(model.sections.flatMap(\.grants).first { $0.id == grant.id }?.revokePending == true)
         #expect(await client.count(.permissionsRevoke) == 1)
     }
@@ -809,11 +809,11 @@ struct PermissionsPageTests {
             await client.enqueue(.permissionsRevoke, reply)
             try await client.enqueue(.permissionsListAll, vector: "served-list-two-providers")
             await model.revoke(grant)
-            #expect(model.revokeNotice == notice, "\(reply)")
+            #expect(model.revokeNotice?.text == notice, "\(reply)")
             #expect(await client.count(.permissionsRevoke) == 1)
             #expect(await client.count(.permissionsListAll) == 2)
             // No raw refusal code reaches the reader.
-            #expect(model.revokeNotice?.contains("grant_locked") != true)
+            #expect(model.revokeNotice?.text.contains("grant_locked") != true)
         }
     }
 
@@ -1016,7 +1016,7 @@ struct PermissionsFleetTests {
         await client.enqueue(.permissionsRevoke, .dropped)
         try await client.enqueue(.permissionsListAll, unchangedEnvelope(echoing: "list-all-unreachable"))
         await page.revoke(row)
-        #expect(page.revokeNotices == [PermissionsViewModel.unconfirmedRevokeNotice])
+        #expect(page.revokeNotices.map(\.text) == [PermissionsViewModel.unconfirmedRevokeNotice])
     }
 }
 
@@ -1206,7 +1206,7 @@ extension PermissionsFleetTests {
             await second.enqueue(.permissionsRevoke, reply)
             try await second.enqueue(.permissionsListAll, unchangedEnvelope(echoing: "served-list-two-providers"))
             await page.revoke(row)
-            #expect(page.revokeNotices == [expected])
+            #expect(page.revokeNotices.map(\.text) == [expected])
             #expect(await second.count(.permissionsRevoke) == 1)
             #expect(await first.count(.permissionsRevoke) == 0)
         }

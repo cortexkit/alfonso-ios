@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 use phone_approval::*;
 use serde_json::Value;
 
-use super::say::Binary;
+use super::{say::Binary, words::AppSays};
 use crate::say::{Say, members, object};
 
 #[derive(Default)]
@@ -100,12 +100,13 @@ impl Ids {
             Event::Checked(id, _, _) => End::Check(id),
             Event::Answered(id, _) => End::Answer(id),
             Event::Handed(id, _) => End::Handed(id),
-            Event::Signed(id, _) => End::Signed(id),
+            Event::Signed(id, _, _) => End::Signed(id),
             Event::Introduced(id, end) => End::Introduced(id, end),
             Event::TextCame(id, _) => End::Text(id),
             Event::Open(_)
             | Event::Close
             | Event::Tap(_)
+            | Event::Folded
             | Event::FieldChanged {
                 version: _,
                 bytes: _,
@@ -177,7 +178,8 @@ impl Ids {
         }
     }
 
-    pub fn say(&mut self, action: &Action) -> Value {
+    /// `page` is the page after this turn. A check says for what it asks, and that stands on the page.
+    pub fn say(&mut self, action: &Action, page: Option<&Page>, app: &AppSays) -> Value {
         macro_rules! action {
             ($tag:literal: $($field:ident),* $(,)?) => { object(&[($tag, &members!($($field),*))]) };
         }
@@ -209,16 +211,12 @@ impl Ids {
                 let OpenedText { number, paragraphs } = &**text;
                 action!("show_text": number, paragraphs)
             }
-            Action::Check(Check {
-                number,
-                question,
-                who,
-                place,
-                option,
-                about,
-            }) => {
-                let number = &name(&mut self.last, &mut self.checks, *number);
-                action!("check": number, question, who, place, option, about)
+            Action::Check(check) => {
+                let number = &name(&mut self.last, &mut self.checks, check.number);
+                let words = &app.with(|app| {
+                    approval_words::check(check, page.and_then(|page| page.what.as_deref()), app)
+                });
+                action!("check": number, words)
             }
             Action::EndCheck(id) => {
                 let number = &self
@@ -233,6 +231,7 @@ impl Ids {
                 let Sign { id, words, bytes } = &**sign;
                 let id = &self.sign_name(*id, Phase::Signing);
                 let bytes = &Binary(bytes);
+                let words = &app.with(|app| approval_words::sign(words, app));
                 action!("sign": id, words, bytes)
             }
             Action::SignByTap(sign) => {

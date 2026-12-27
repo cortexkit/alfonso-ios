@@ -287,10 +287,13 @@ struct ShellsTabModelTests {
         let client = ShellsStubClient(listReplies: [reply])
         let model = ShellsTabModel(agentID: "agent-alf", client: client, sleep: { _ in await Task.yield() })
         let follow = Task { await model.follow() }
-        for _ in 0..<500 where !model.state.hasList { await Task.yield() }
+        let hasBoth = await WatchTestSupport.eventually {
+            let asked = await client.requests
+            return model.state.hasList && asked.contains { $0.hasPrefix("shells.watch ") }
+        }
         follow.cancel()
         await follow.value
-        #expect(model.state.hasList)
+        #expect(hasBoth)
         #expect(model.rows.count == 6)
         #expect(!model.rows.contains { $0.holder.kind == "unattributed" })
         let requests = await client.requests
@@ -477,7 +480,7 @@ struct ShellsBehaviourTests {
             switch result {
             case "stopped":
                 let stopped = try #require(sample.reply.row)
-                let time = ShellsWording.date(try #require(stopped.endedAtMs)).formatted(date: .omitted, time: .shortened)
+                let time = SentenceValues().time(ShellsWording.date(try #require(stopped.endedAtMs)))
                 try await shows("Stopped by you · \(time)", in: window)
                 #expect(list.rows.first?.stoppedBy == "person")
                 #expect(ShellsWording.mark(try #require(list.rows.first), now: .now).text == "Stopped by you")

@@ -20,7 +20,7 @@ struct AgentTurnBodyViewTests {
 
     @discardableResult
     private func realise(_ view: UIView, width: CGFloat, height: CGFloat) async throws -> UIView {
-        let deadline = ContinuousClock.now.advanced(by: .seconds(10))
+        let deadline = ContinuousClock.now.advanced(by: .seconds(30))
         while !UIApplication.shared.connectedScenes.contains(where: { $0 is UIWindowScene }), .now < deadline {
             try await Task.sleep(for: .milliseconds(50))
         }

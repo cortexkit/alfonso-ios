@@ -15,6 +15,16 @@ struct WindowsPathPlacesTests {
 
     private static func json(_ value: Any) throws -> Data { try JSONSerialization.data(withJSONObject: value) }
 
+    /// The value with another path in each text that has the recorded one.
+    private static func replacing(_ recorded: String, with path: String, in value: Any) -> Any {
+        switch value {
+        case let text as String: text.replacingOccurrences(of: recorded, with: path)
+        case let list as [Any]: list.map { replacing(recorded, with: path, in: $0) }
+        case let members as [String: Any]: members.mapValues { replacing(recorded, with: path, in: $0) }
+        default: value
+        }
+    }
+
     // MARK: Permission cards
 
     @Test(arguments: [file, shared])
@@ -28,22 +38,17 @@ struct WindowsPathPlacesTests {
         })
         var card = try #require((step["reply"] as? [String: Any])?["result"] as? [String: Any])
         let recorded = try #require((card["paths"] as? [String])?.first)
-        card["paths"] = [path]
-        card["pattern"] = path
-        card["prompt"] = try #require(card["prompt"] as? String).replacingOccurrences(of: recorded, with: path)
-        card["facts"] = try #require(card["facts"] as? [[String: Any]]).map { fact in
-            fact.merging(["value": fact["value"] as? String == recorded ? path : fact["value"] as Any]) { _, new in new }
-        }
+        card = try #require(Self.replacing(recorded, with: path, in: card) as? [String: Any])
         let record = try ElicitationRecord(wire: card)
         #expect(record.options.count { $0.effect.isGrant } == 2)
-        let view = ElicitationCardView(store: ElicitationStore(clients: [LinkComputer()]), record: record, factsExpanded: true)
+        let approval = try ApprovalPageTests.Phone(record, factsExpanded: true)
+        let view = try #require(approval.view)
         // The question gets its form when it knows its width.
         view.frame = CGRect(x: 0, y: 0, width: 390, height: 1_200)
-        view.refreshContent()
         view.layoutIfNeeded()
         let words = UIKitComparison.visibleTexts(in: view)
         #expect(words.contains(path))
-        #expect(words.contains { $0.contains("wants to read 1 path: \(path)") })
+        #expect(words.contains { $0.contains("wants to read \(path)") })
     }
 
     /// The cards of a Windows computer as Approvals recorded them for a phone.
@@ -61,54 +66,67 @@ struct WindowsPathPlacesTests {
         let answered = try #require((phone["answer"] as? [String: Any])?["params"] as? [String: Any])
         #expect(record.options.contains { $0.id == answered["choiceId"] as? String })
 
+        let approval = try ApprovalPageTests.Phone(record, factsExpanded: true)
+        let view = try #require(approval.view)
+        view.frame = .init(x: 0, y: 0, width: 390, height: 1_200)
+        view.layoutIfNeeded()
         guard file == "sandbox-escape" else {
-            let view = ElicitationCardView(store: ElicitationStore(clients: [LinkComputer()]), record: record, factsExpanded: true)
-            view.refreshContent()
             let words = UIKitComparison.visibleTexts(in: view)
             for path in try #require(wire["paths"] as? [String]) {
                 #expect(words.contains { $0.contains(path) }, "\(path) isn't on the card")
             }
             return
         }
-        let request = try #require(record.sandboxEscape)
+        let request = try #require(approval.page?.what?.command)
         let recorded = try #require(wire["sandboxEscape"] as? [String: Any])
-        #expect(request.isFaithful && request.alwaysPrograms?.refusalNote == nil)
-        #expect(request.codeFolder.string == recorded["cwd"] as? String)
-        #expect(request.codeShell.string == recorded["shell"] as? String)
-        #expect(SandboxEscapeCard.choices(record, nowMs: 10_000) == [.runOnce, .alwaysPrograms, .decline])
+        let programs = try #require(approval.page?.programs)
+        #expect(programs.are == .offered)
+        #expect(request.folder.text == recorded["cwd"] as? String)
+        #expect(request.shell.text == recorded["shell"] as? String)
+        #expect(try #require(approval.page).options.contains { $0.id == answered["choiceId"] as? String })
     }
 
     @Test func aSandboxCardWithWindowsPathsIsReadableAndOffersBothChoices() throws {
+        // Use the path to one project, never the root of a drive or network share.
         for project in [#"C:\Users\zoe\orchard"#, #"\\server\share\orchard"#] {
-            let record = try Self.sandboxCard(project: project, programs: [#"C:\Program Files\Git\bin\git.exe"#, "D:/tools/gh.exe"],
+            let record = try Self.sandboxCard(project: project, programs: [#"C:\Program Files\Git\bin\git.exe"#, #"D:\tools\gh.exe"#],
                                               worktrees: [project + "-review"])
-            let request = try #require(record.sandboxEscape)
-            #expect(request.isFaithful)
-            #expect(request.codeFolder.string == project)
-            #expect(request.codeShell.string == #"C:\Program Files\Git\bin\bash.exe"#)
-            #expect(request.alwaysPrograms?.refusalNote == nil)
-            #expect(SandboxEscapeCard.choices(record, nowMs: SandboxEscapeSamples.nowMs) == [.runOnce, .alwaysPrograms, .decline])
+            let approval = try ApprovalPageTests.Phone(record)
+            let request = try #require(approval.page?.what?.command)
+            #expect(request.folder.text == project)
+            #expect(request.shell.text == #"C:\Program Files\Git\bin\bash.exe"#)
+            #expect(approval.page?.programs?.are == .offered)
+            #expect(try #require(approval.page).options.count(where: \.allows) == 2)
         }
     }
 
-    @Test(arguments: [#"C:\"#, #"\\server\share"#, #"C:\work\"#, #"C:\work\\app"#, #"C:\work\..\app"#, #"C:\work\.\app"#,
+    @Test(arguments: [#"C:\"#, "D:/tools/gh.exe", #"C:\work\"#, #"C:\work\\app"#, #"C:\work\..\app"#, #"C:\work\.\app"#,
                       #"\\server\share\..\app"#, #"C:work"#, #"work\app"#, #"\\?\C:\work"#, #"\\server"#])
     func aWindowsPathThatIsntPlainCantAlwaysBeAllowed(_ project: String) throws {
         let record = try Self.sandboxCard(project: project, programs: [#"C:\bin\git.exe"#], worktrees: [#"C:\other"#])
-        #expect(record.sandboxEscape?.alwaysPrograms?.refusalNote == SandboxEscapeCard.notPlainAlwaysPaths)
-        #expect(!SandboxEscapeCard.choices(record, nowMs: SandboxEscapeSamples.nowMs).contains(.alwaysPrograms))
+        let approval = try ApprovalPageTests.Phone(record)
+        #expect(approval.page?.programs?.are == .notPlain)
+        #expect(try #require(approval.page).options.count(where: \.allows) <= 1)
     }
 
     @Test func aHiddenCharacterInAWindowsPathIsRefusedAsBefore() throws {
-        let record = try Self.sandboxCard(project: "C:\\work\\\u{202E}app", programs: [#"C:\bin\git.exe"#], worktrees: [#"C:\other"#])
-        #expect(record.sandboxEscape?.isFaithful == false)
-        #expect(record.sandboxEscape?.alwaysPrograms?.refusalNote == SandboxEscapeCard.cannotShowAlwaysPrograms)
+        let project = "C:\\work\\\u{202E}app"
+        let programs = [#"C:\bin\git.exe"#], worktrees = [#"C:\other"#]
+        // A hidden character in the lasting permission does not prevent one visible command from running.
+        let grant = try ApprovalPageTests.Phone(Self.sandboxCard(project: project, programs: programs, worktrees: worktrees, cwd: #"C:\work"#))
+        #expect(grant.page?.programs?.are == .notVisible)
+        #expect(try #require(grant.page).options.count(where: \.allows) == 1)
+
+        // If the command's own folder cannot be read, neither yes can be offered.
+        let command = try ApprovalPageTests.Phone(Self.sandboxCard(project: project, programs: programs, worktrees: worktrees))
+        #expect(command.page?.programs == nil)
+        #expect(try #require(command.page).options.allSatisfy { !$0.allows })
     }
 
-    private static func sandboxCard(project: String, programs: [String], worktrees: [String]) throws -> ElicitationRecord {
+    private static func sandboxCard(project: String, programs: [String], worktrees: [String], cwd: String? = nil) throws -> ElicitationRecord {
         var wire = try SandboxEscapeSamples.pendingAlways()
         var body = try #require(wire["sandboxEscape"] as? [String: Any])
-        body["cwd"] = project
+        body["cwd"] = cwd ?? project
         body["shell"] = #"C:\Program Files\Git\bin\bash.exe"#
         body["always_programs"] = ["project_root": project, "programs": programs, "worktrees": worktrees]
         wire["sandboxEscape"] = body

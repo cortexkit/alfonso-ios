@@ -56,26 +56,8 @@ struct FolderApprovalRow: Sendable, Equatable {
     let target: FolderApprovalTarget?
     let status: Status
 
-    /// Display copy: a title that is the folder path marks the spaces at the
-    /// edges of its folder names (see `VisibleCodes.folderPath(_:)`).
-    var displayTitle: String {
-        if let displayName { return displayName }
-        return displayPath.map(VisibleCodes.folderPath) ?? FolderApprovalRow.unverifiedMessage
-    }
-
-    var accessibilityDescription: String {
-        var parts = [kind == .project ? "Project folder" : "Workspace folder"]
-        if let displayName { parts.append(displayName) }
-        if let displayPath, displayPath != displayName { parts.append(VisibleCodes.spokenFolderPath(displayPath)) }
-        if status == .unverified { parts.append(Self.unverifiedMessage) }
-        return parts.joined(separator: ", ")
-    }
-
     var isEligibleForApproval: Bool { status == .unapproved && target != nil }
     var showsApproved: Bool { status == .approved && target != nil }
-    var verificationMessage: String? { status == .unverified ? Self.unverifiedMessage : nil }
-
-    static let unverifiedMessage = "Can’t verify this folder."
 }
 
 enum FolderApprovalObservedState: Sendable, Equatable {

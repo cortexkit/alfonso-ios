@@ -331,7 +331,7 @@ actor ToolRowPreparer {
         }
         if case let more = pictures.count - added.count, more > 0 {
             added.append(.object([("c", .string(ToolPageBlock.Kind.hint.rawValue)),
-                ("p", .object([("text", .string("\(more) \(more == 1 ? "picture" : "pictures") not shown."))])), ("k", .array([]))]))
+                ("p", .object([("text", .string(String(localized: .RichUI.picturesNotShown(count: more))))])), ("k", .array([]))]))
         }
         var children = tree["k"]?.array ?? []
         let output = children.firstIndex { ["CodeBlock", "FileContent"].contains($0["c"]?.string ?? "") }

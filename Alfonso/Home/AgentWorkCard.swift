@@ -1,4 +1,5 @@
 import Observation
+import SignedKit
 import UIKit
 
 /// Opens the same work card as the Work tab, using the current agent's history.
@@ -59,12 +60,34 @@ final class AgentWorkCard: UIViewController {
     private var appeared = false
     private var read: Task<Void, Never>?
     private var clock: Task<Void, Never>?
+    private let names: WorkerControlWords.Names
+    private let timing: WorkerControl.Timing
+    private let announce: (String) -> Void
+    /// Pausing, resuming and stopping this work, while the card shows. Nil for work that can't be controlled.
+    private(set) var control: WorkerControl?
+    private var controlledClient = 0
+    /// Whether the computer has offered such controls since the card opened.
+    private var isControlled = false
+    private var spokenState: String?
+    private var spokenNotice: String?
+    private var question: WorkerStopQuestion?
+    private lazy var buttons: WorkerCardButtonsView = {
+        let buttons = WorkerCardButtonsView(tint: tint.accentColor) { [timing] in timing.now() }
+        buttons.openTranscript = { [weak self] in
+            guard let self, let entry else { return }
+            openTranscript(entry)?()
+        }
+        buttons.press = { [weak self] action, mark in self?.control?.press(action, drawnFor: mark) }
+        return buttons
+    }()
 
     static let detailsRefresh: Duration = .seconds(30)
 
     init(entryID: String, entryKind: String? = nil, model: AgentDetailsModel, tint: CreatureTint,
          loadSessionDetails: @escaping (AgentWorkEntry) -> WorkSessionDetailsLoader? = { _ in nil },
          openTranscript: @escaping (AgentWorkEntry) -> (() -> Void)? = { _ in nil },
+         names: WorkerControlWords.Names = .init(), timing: WorkerControl.Timing = .steady,
+         announce: @escaping (String) -> Void = { UIAccessibility.post(notification: .announcement, argument: $0) },
          now: @escaping () -> Date = Date.init,
          sleep: @escaping @MainActor (Duration) async -> Void = { try? await Task.sleep(for: $0) }) {
         self.entryID = entryID
@@ -73,6 +96,9 @@ final class AgentWorkCard: UIViewController {
         self.tint = tint
         self.loadSessionDetails = loadSessionDetails
         self.openTranscript = openTranscript
+        self.names = names
+        self.timing = timing
+        self.announce = announce
         self.now = now
         self.sleep = sleep
         super.init(nibName: nil, bundle: nil)
@@ -91,7 +117,7 @@ final class AgentWorkCard: UIViewController {
         scroll.delaysContentTouches = false
         registerForTraitChanges([UITraitPreferredContentSizeCategory.self, UITraitDisplayScale.self]) { (view: Self, _) in
             view.rendered = nil
-            view.refresh()
+            view.refresh(buttonsAfresh: true)
         }
         column.spacing = 22
         column.axis = .vertical
@@ -122,6 +148,7 @@ final class AgentWorkCard: UIViewController {
         super.viewWillAppear(animated)
         guard !appeared else { return }
         appeared = true
+        followControl()
         observe()
         refresh()
         read = Task { [weak self, sleep] in
@@ -155,6 +182,24 @@ final class AgentWorkCard: UIViewController {
         read = nil
         clock?.cancel()
         clock = nil
+        control?.close()
+        control = nil
+        question = nil
+    }
+
+    /// Follows what can be done with the worker, on the computer that the Fonso is on now.
+    private func followControl() {
+        guard appeared else { return }
+        if control != nil, controlledClient != model.clientChanges {
+            control?.close()
+            control = nil
+        }
+        if control == nil, entry?.kind == "mason" {
+            controlledClient = model.clientChanges
+            control = WorkerControl(client: model.client, timing: timing) { [model] in await model.refreshAfterChange() }
+            control?.open()
+        }
+        control?.show(entry)
     }
 
     private var entry: AgentWorkEntry? { model.entry(id: entryID, kind: entryKind) }
@@ -176,10 +221,13 @@ final class AgentWorkCard: UIViewController {
         observationArmed = true
         withObservationTracking {
             if let entry { _ = model.receivedAt[entry.key]; _ = openTranscript(entry) }
+            _ = control?.view
+            _ = control?.reading
         } onChange: { [weak self] in
             Task { @MainActor in
                 guard let self else { return }
                 self.observationArmed = false
+                self.followControl()
                 self.observe()
                 if self.appeared { self.refresh() }
             }
@@ -190,34 +238,42 @@ final class AgentWorkCard: UIViewController {
         let entry: AgentWorkEntry?
         let details: WorkSessionDetails?
         let detailsUnreadable: Bool
-        let hasTranscript: Bool
+        let hasButtons: Bool
+        let state: WorkerControlWords.State?
+        let pausedReason: String?
         let expanded: Bool
         let times: [String]
     }
 
-    private func refresh() {
+    private func refresh(buttonsAfresh: Bool = false) {
         let entry = entry
+        let control = control?.view ?? WorkerRules.View()
         let open = entry.flatMap(openTranscript)
         let times = entry.map { timeRows($0, now: now()) } ?? []
-        let content = Content(entry: entry, details: details, detailsUnreadable: detailsUnreadable,
-                              hasTranscript: open != nil, expanded: expanded, times: times.flatMap { [$0.0, $0.1] })
+        let state = entry.map { WorkerControlWords.state(of: $0, control: control.state, names: names) }
+        let running = entry.map(AgentHistoryPresentation.isRunning) ?? false
+        let choice = WorkerCardButtons(
+            view: control, isAnswered: self.control?.reading == .answered, isPaused: state?.tone == .paused,
+            opening: open == nil ? nil : entry.map { AgentHistoryPresentation.opening(of: $0, running: running || $0.status == "paused") },
+            notice: control.notice.map { WorkerControlWords.notice($0, names: names) })
+        buttons.show(choice, afresh: buttonsAfresh)
+        showQuestion(control.question)
+        speak(state?.word, notice: choice.notice)
+        let content = Content(entry: entry, details: details, detailsUnreadable: detailsUnreadable, hasButtons: !choice.isEmpty,
+                              state: state, pausedReason: entry.flatMap { WorkerControlWords.pausedReason($0, control: control.state) },
+                              expanded: expanded, times: times.flatMap { [$0.0, $0.1] })
         guard content != rendered else { return }
         rendered = content
         for row in column.arrangedSubviews { row.removeFromSuperview() }
         missing.isHidden = entry != nil
         scroll.isHidden = entry == nil
-        guard let entry else { return }
-        let running = AgentHistoryPresentation.isRunning(entry)
-        // Open work whose run is paused shows the pause mark, not the live dot.
-        column.addArrangedSubview(header(entry, running: running && AgentHistoryPresentation.activity(of: entry) != .paused))
+        guard let entry, let state else { return }
+        column.addArrangedSubview(header(entry, state: state))
         column.addArrangedSubview(selectable(AgentHistoryPresentation.title(of: entry),
                                              font: .systemFont(ofSize: 21, weight: .semibold)))
-        if open != nil {
-            let opening = AgentHistoryPresentation.opening(of: entry, running: running || entry.status == "paused")
-            column.addArrangedSubview(transcript(opening))
-        }
+        if content.hasButtons { column.addArrangedSubview(buttons) }
         if let brief = AgentHistoryPresentation.prompt(of: entry) { column.addArrangedSubview(prompt(brief)) }
-        if let reason = AgentHistoryPresentation.pausedReason(entry) {
+        if let reason = content.pausedReason {
             let label = text(reason, font: Self.meta, color: AgentPagePalette.UIColors.inkSoft)
             label.numberOfLines = 2
             column.addArrangedSubview(stack(.vertical, spacing: 0, alignment: .leading, [label]))
@@ -237,10 +293,51 @@ final class AgentWorkCard: UIViewController {
                                              color: AgentPagePalette.UIColors.inkFaint))
     }
 
+    /// The question stands over the card for as long as the rules have one.
+    private func showQuestion(_ asked: WorkerRules.Question?) {
+        if let asked {
+            if let question {
+                question.show(asked)
+            } else {
+                let sheet = WorkerStopQuestion(asked, fonso: names.fonso, onStop: { [weak self] shown in self?.control?.confirm(shown) },
+                                               onClose: { [weak self] in self?.control?.dismissQuestion() })
+                question = sheet
+                present(sheet, animated: true)
+            }
+        } else if let question {
+            self.question = nil
+            if question.presentingViewController != nil { question.dismiss(animated: true) }
+        }
+    }
+
+    /// Tells VoiceOver once when the state or the notice is another one. While the computer is being asked again, the state can still
+    /// become more exact ("Paused", then "Paused by you"), so it waits for that answer.
+    private func speak(_ state: String?, notice: String?) {
+        guard let control else { return }
+        if control.view.reserves { isControlled = true }
+        let isSettled = control.reading != .asked
+        guard isControlled, let before = spokenState else {
+            spokenState = state
+            return
+        }
+        var news: [String] = []
+        if isSettled, let state, state != before {
+            spokenState = state
+            news.append(state)
+        }
+        if notice != spokenNotice {
+            spokenNotice = notice
+            if let notice { news.append(notice) }
+        }
+        if !news.isEmpty { announce(news.joined(separator: ". ")) }
+    }
+
     private static let meta = PaperText.font(12, weight: .medium, design: .rounded, monoDigits: true)
     private typealias Palette = AgentPagePalette.UIColors
 
-    private func header(_ entry: AgentWorkEntry, running: Bool) -> UIView {
+    private func header(_ entry: AgentWorkEntry, state: WorkerControlWords.State) -> UIView {
+        // Open work whose run is paused shows the pause mark, not the live dot.
+        let running = state.tone == .running
         let kind = AgentHistoryPresentation.kindName(entry.kind)
         let badge = UIView()
         let image = UIImageView(image: UIImage(systemName: AgentHistoryPresentation.kindSymbol(entry.kind),
@@ -258,7 +355,7 @@ final class AgentWorkCard: UIViewController {
         badge.widthAnchor.constraint(equalToConstant: 46).isActive = true
         badge.heightAnchor.constraint(equalToConstant: 46).isActive = true
 
-        let tone = AgentHistoryPresentation.tone(of: entry)
+        let tone = state.tone
         let color: UIColor = switch tone {
         case .running: tint.accentColor
         case .failed: Palette.brick
@@ -292,7 +389,7 @@ final class AgentWorkCard: UIViewController {
             mark = icon
         }
         let result = stack(.horizontal, spacing: running ? 6 : 4, alignment: .center, [
-            mark, text(AgentHistoryPresentation.status(of: entry), font: Self.meta, color: color),
+            mark, text(state.word, font: Self.meta, color: color),
         ])
         let summary = stack(.vertical, spacing: 4, alignment: .leading, [
             text(kind, font: PaperText.font(13, weight: .semibold, design: .rounded), color: Palette.inkSoft), result,
@@ -314,37 +411,6 @@ final class AgentWorkCard: UIViewController {
             row.addArrangedSubview(scoreView)
         }
         return row
-    }
-
-    private func transcript(_ opening: AgentHistoryPresentation.Opening) -> UIButton {
-        let font = PaperText.font(15, weight: .semibold, design: .rounded)
-        let symbol = UIImageView(image: UIImage(systemName: opening.symbol,
-                                                withConfiguration: UIImage.SymbolConfiguration(font: font)))
-        symbol.tintColor = Palette.onAmber
-        let label = text(opening.title, font: font, color: Palette.onAmber)
-        let line = stack(.horizontal, spacing: 6, alignment: .center, [symbol, label])
-        let button = UIButton(type: .custom)
-        button.addAction(UIAction { [weak self] _ in
-            guard let self, let entry else { return }
-            openTranscript(entry)?()
-        }, for: .touchUpInside)
-        button.accessibilityLabel = opening.title
-        button.backgroundColor = tint.accentColor
-        // Fit the symbol, which extends a little beyond the text's line box.
-        let height = PaperText.drawingWidth(42.6, scale: traitCollection.displayScale)
-        button.layer.cornerRadius = height / 2
-        line.isUserInteractionEnabled = false
-        button.addSubview(line)
-        line.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            line.centerXAnchor.constraint(equalTo: button.centerXAnchor),
-            line.topAnchor.constraint(equalTo: button.topAnchor, constant: 12),
-            line.bottomAnchor.constraint(equalTo: button.bottomAnchor, constant: -12),
-            line.leadingAnchor.constraint(greaterThanOrEqualTo: button.leadingAnchor, constant: 12),
-            line.trailingAnchor.constraint(lessThanOrEqualTo: button.trailingAnchor, constant: -12),
-            button.heightAnchor.constraint(greaterThanOrEqualToConstant: height),
-        ])
-        return button
     }
 
     private func prompt(_ brief: String) -> UIView {

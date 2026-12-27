@@ -73,6 +73,8 @@ final class TapKeyRegistry {
     /// The last line without a call behind it, so that a computer whose
     /// catalog changes often doesn't fill the log with the same one.
     @ObservationIgnored private var quietLines: [String: (validity: ApprovalValidity, step: ConnectionLog.TapKeyStep)] = [:]
+    /// A key that the consent key hasn't signed for yet, only in memory until it has.
+    @ObservationIgnored private var candidate: (keyData: Data, publicKey: Data)?
     /// Counts the deletions, so a key whose making one overtook isn't stored.
     @ObservationIgnored private var deletions: UInt64 = 0
 
@@ -138,6 +140,38 @@ final class TapKeyRegistry {
         } catch { throw Self.failure(error) }
     }
 
+    /// The public half of a key that the consent key could introduce with the person's next signature: a new one, while this phone has none
+    /// and `client`'s computer would take it.
+    func keyToIntroduce(to client: any ManagementClient) async -> Data? {
+        guard isEnabled, await client.isOperationAvailable(FedOperation.tapKeyRegister.rawValue) else { return nil }
+        do {
+            guard try keys.load() == nil else { return nil }
+            if candidate == nil { candidate = try keys.maker.makeKey() }
+            return candidate?.publicKey
+        } catch { return nil }
+    }
+
+    /// Stores the key from `keyToIntroduce` with what the consent key has signed for it, and brings it to the computer. False when either
+    /// fails: a key that is stored by then goes there with the next session.
+    func introduce(_ publicKey: Data, statement: Data, signature: Data, to computerID: String, client: any ManagementClient) async -> Bool {
+        guard isEnabled, let candidate, candidate.publicKey == publicKey,
+              let approvalKey = try? keys.approvalPublicKey(), let says = TapKeyStatement(bytes: statement), says.tapPublicKey == publicKey,
+              says.approvalKeyFingerprint == ConfigConsentKeyStore.fingerprint(publicKey: approvalKey),
+              SecretSignature.isValid(signature, for: statement, publicKey: approvalKey),
+              let key = try? keys.add(keyData: candidate.keyData, publicKey: publicKey, statement: statement, signature: signature)
+        else { return false }
+        self.candidate = nil
+        guard key.signer.publicKey == publicKey else { return false }
+        await sessionReady(computerID: computerID, client: client)
+        return await current(computerID: computerID, client: client)?.keyFingerprint == key.fingerprint
+    }
+
+    /// The stored key whose public half is `publicKey`.
+    func signer(publicKey: Data) -> TapKeySigner? {
+        guard isEnabled, let key = try? keys.load(), key.signer.publicKey == publicKey else { return nil }
+        return key.signer
+    }
+
     private static func failure(_ error: any Error) -> TapKeyCreationFailure {
         if let failure = error as? TapKeyCreationFailure { return failure }
         return .key(error as? SecretFault ?? .signingKeyUnavailable(.corruptStoredKey))
@@ -146,6 +180,7 @@ final class TapKeyRegistry {
     /// Deletes the key with its statement and signature, on every build.
     func forget() throws(SecretFault) {
         deletions += 1
+        candidate = nil
         held.removeAll()
         attempts.removeAll()
         try keys.delete()

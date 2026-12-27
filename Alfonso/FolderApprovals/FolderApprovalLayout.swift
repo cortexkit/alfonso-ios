@@ -2,13 +2,13 @@ import UIKit
 
 @MainActor
 struct FolderApprovalLayout {
-    static let title = "Folder approvals"
-    static let warning = "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
-    static let approveLabel = "Approve…"
-    static let approvedLabel = "Approved"
-    static let readingLabel = "Checking…"
-    static let unresolved = "Couldn’t confirm the folder approval."
-    static let checkStatus = "Check status"
+    static let title = String(localized: .FolderApprovals.folderApprovalsTitle)
+    static let warning = String(localized: .FolderApprovals.foldersWarning)
+    static let approveLabel = String(localized: .FolderApprovals.foldersApprove)
+    static let approvedLabel = String(localized: .FolderApprovals.foldersApproved)
+    static let readingLabel = String(localized: .FolderApprovals.foldersChecking)
+    static let unresolved = String(localized: .FolderApprovals.foldersUnconfirmed)
+    static let checkStatus = String(localized: .FolderApprovals.projectCheckStatus)
 
     enum Placement { case trailing, belowPath }
 
@@ -64,7 +64,7 @@ struct FolderApprovalLayout {
         let icon = MenuBox.icon("folder", size: 20)
         let chevron = MenuBox.icon("chevron.forward", size: 11, weight: .semibold)
         let wordsWidth = max(1, layout.inner - icon.size.width - chevron.size.width - 22)
-        let subtitle = "Projects and workspaces"
+        let subtitle = String(localized: .FolderApprovals.foldersTitle)
         let words = MenuBox.column([
             .text(title, layout.bold, PaperPalette.ink, width: wordsWidth),
             .text(subtitle, layout.detail, PaperPalette.inkSoft, width: wordsWidth),
@@ -114,7 +114,7 @@ struct FolderApprovalLayout {
             case .settled(.refused(let text)): text
             case .waiting, .checking: FolderApprovalModel.waitingMessage
             }
-            let kind = status.kind == .project ? "Project folder" : "Workspace folder"
+            let kind = status.kind.title
             let description = [kind, computer, VisibleCodes.spokenFolderPath(status.path.value)].joined(separator: ", ")
             var boxes = [wrapping(VisibleCodes.folderPath(status.path.value), isPath: true, font: bold, color: PaperPalette.ink, width: inner)
                 .combined(description), MenuBox.text(note, detail, PaperPalette.inkSoft, width: inner)]
@@ -138,7 +138,7 @@ struct FolderApprovalLayout {
         let titleIsPath = row.displayPath.map { title?.utf8.elementsEqual($0.utf8) == true } ?? false
         let shownTitle = titleIsPath ? title.map(VisibleCodes.folderPath) : title
         let spokenTitle = titleIsPath ? title.map(VisibleCodes.spokenFolderPath) : title
-        let context = ([row.kind == .project ? "Project folder" : "Workspace folder", computer]
+        let context = ([row.kind.title, computer]
             + [spokenTitle, path.map(VisibleCodes.spokenFolderPath)].compactMap { $0 }).joined(separator: ", ")
 
         let showApprove: Bool = switch entry.action {

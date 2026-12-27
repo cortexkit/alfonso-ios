@@ -58,7 +58,7 @@ final class GrantReviewView: UIView, UIScrollViewDelegate {
     private var renderedCountdown: String?
     private var renderedStatus: Status?
     private var resultAtTop = false
-    static let timeElapsed = "The time to answer has passed."
+    static let timeElapsed = String(localized: .Elicitations.answerTimePassed)
 
     init(clock: @escaping () -> Int64, ownerCheck: DeviceOwnerCheck = .current()) {
         self.clock = clock
@@ -213,12 +213,12 @@ final class GrantReviewView: UIView, UIScrollViewDelegate {
         if let card = presentation?.card, let deadline = card.permissions.map(\.record.deliverUntilMs).min() {
             // Permissions that end at different times each show their own end in the list.
             let expiry = GrantReviewBody.sharedExpiry(card.permissions).map { shared in
-                timingLabel(shared.map { "Permission expires \(Self.dateText($0))" } ?? "Until revoked")
+                timingLabel(shared.map { String(localized: .Elicitations.permissionExpires(date: Self.dateText($0))) } ?? String(localized: .Elicitations.secretUntilRevoked))
             }
             permissionExpiryView.setRows(expiry.map { [.init(view: $0)] } ?? [])
-            let recipient = Set(card.permissions.flatMap { $0.says.computers.map(\.machineID) }).count == 1 ? "The computer" : "Each computer"
-            let delivery = "\(recipient) must receive this approval by \(Self.dateText(deadline))."
-            deliveryDeadlineView.setRows([.init(view: timingLabel(delivery))])
+            let isOneComputer = Set(card.permissions.flatMap { $0.says.computers.map(\.machineID) }).count == 1, date = Self.dateText(deadline)
+            let delivery: LocalizedStringResource = isOneComputer ? .Elicitations.deliveryDeadline(date: date) : .Elicitations.deliveryDeadlineEach(date: date)
+            deliveryDeadlineView.setRows([.init(view: timingLabel(String(localized: delivery)))])
             renderBody(card)
         } else {
             permissionExpiryView.setRows([])
@@ -280,7 +280,7 @@ final class GrantReviewView: UIView, UIScrollViewDelegate {
                 if let question, !traitCollection.preferredContentSizeCategory.isAccessibilityCategory {
                     title = ApprovalUI.text(question, ApprovalUI.scaledFont(.title3, traitCollection, rounded: true, weight: .semibold))
                 } else {
-                    title = ApprovalUI.title(question ?? "The phone can't read this request.", traits: traitCollection)
+                    title = ApprovalUI.title(question ?? String(localized: .Elicitations.requestUnreadable), traits: traitCollection)
                 }
                 title.accessibilityTraits.insert(.header)
                 let timing = countdown.map {
@@ -313,12 +313,12 @@ final class GrantReviewView: UIView, UIScrollViewDelegate {
             case .approve:
                 guard let card = presentation?.card else { return nil }
                 let keeps = card.keepsExisting
-                let label = keeps ? "Keep all \(card.rows.count) permissions" : "Allow"
+                let label = String(localized: keeps ? .Elicitations.keepAll(count: card.rows.count) : .Elicitations.actAllow)
                 let button = ApprovalUI.capsule(label, ownerCheck: ownerCheck, traits: traitCollection,
                                                 kind: .primary, longLabel: keeps, action: tap)
                 return .init(view: button)
             case .decline:
-                let button = ApprovalUI.capsule("Decline", symbol: "xmark.circle", traits: traitCollection,
+                let button = ApprovalUI.capsule(String(localized: .Elicitations.actDecline), symbol: "xmark.circle", traits: traitCollection,
                                                 longLabel: true, action: tap)
                 return .init(view: button, before: choices.contains(.approve) ? 8 : 0)
             }
@@ -365,7 +365,7 @@ final class GrantReviewView: UIView, UIScrollViewDelegate {
             return reviewIsOpen(nowMs: nowMs) ? nil : .note(Self.timeElapsed)
         case let .declineOnly(text), let .deadlinePassed(text), let .retry(text):
             return .note(reviewIsOpen(nowMs: nowMs) ? text : Self.timeElapsed)
-        case .busy: return .progress("Checking your answer…")
+        case .busy: return .progress(String(localized: .Elicitations.answerChecking))
         case let .disabled(text), let .outcome(text), let .error(text): return .note(text)
         }
     }
@@ -376,7 +376,7 @@ final class GrantReviewView: UIView, UIScrollViewDelegate {
         let (remaining, overflow) = reviewExpiresAtMs.subtractingReportingOverflow(nowMs)
         // This line is drawn again once a minute, so it never counts seconds.
         let shown = max(60_000, overflow ? Int64.max - 1_000 : remaining)
-        return "Request expires in \(ElicitationCardPresentation.countdown(remainingMs: shown))"
+        return String(localized: .Elicitations.requestExpiresIn(time: ElicitationCardPresentation.countdown(remainingMs: shown)))
     }
 
     private func timingLabel(_ text: String) -> UILabel {

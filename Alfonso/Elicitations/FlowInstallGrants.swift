@@ -187,12 +187,6 @@ extension FlowSecretsCard {
         guard body.connections.allSatisfy(\.statement.isFleetEntry) else { return unsupportedAnswerLine }
         return record.signatureList ? nil : SignatureList.updateLine(computer: computer)
     }
-
-    /// The secret's name and kind, in the same words a statement's line uses.
-    static func secretLine(_ item: FlowGrantsCardItem) -> (name: String, kind: String) {
-        if item.permission.says.rows.first?.subject.kind == .credential { return (item.secretName, "Saved key") }
-        return (item.secretName, SecretPresentation.kindLabel(item.secretKind))
-    }
 }
 
 /// The answer that approves a flow install card whose entries are the

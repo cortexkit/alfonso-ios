@@ -7,7 +7,7 @@ import UIKit
 /// the Tracker's own words, so the page must show them as they are and add none about one step.
 @MainActor @Suite(.serialized)
 struct SpendingRunCardTests {
-    private static let folder = SignedSample.fixtures.appendingPathComponent("consent-requester-astrocyte-run-v1-pretag")
+    private static let folder = SignedSample.fixtures.appendingPathComponent("consent-requester-astrocyte-run-v1")
 
     private static func result(_ name: String) throws -> [String: Any] {
         let reply = try JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent("\(name).json"))) as? [String: Any]
@@ -54,7 +54,7 @@ struct SpendingRunCardTests {
         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: 1_600))
         try await AppearanceProbe().show(screen, in: window)
         defer { window.isHidden = true }
-        try UIKitComparison.openDetails(in: window)
+        try await UIKitComparison.waitForApprovalDetails(in: window)
         let texts = UIKitComparison.visibleTexts(in: window)
         func says(_ text: String) -> Bool { texts.contains { $0.contains(text) } }
         let title = try #require(wire["title"] as? String), prompt = try #require(wire["prompt"] as? String)

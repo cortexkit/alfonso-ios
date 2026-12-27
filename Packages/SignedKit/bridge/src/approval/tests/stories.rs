@@ -296,9 +296,10 @@ fn sign_end(walk: &mut Walk, request: &Value, tag: &str, key: &SigningKey) -> Va
     let bytes = STANDARD.decode(sign["bytes"].as_str().unwrap()).unwrap();
     let signature: Signature = key.sign(&bytes);
     let der = signature.to_der().as_bytes().to_vec();
+    let at = walk.now.steady;
     walk.step(
-        json!({"signed": {"id": number, "end": {"signature": {"bytes": STANDARD.encode(&der)}}}}),
-        Event::Signed(id, SignEnd::Signature(der)),
+        json!({"signed": {"id": number, "end": {"signature": {"bytes": STANDARD.encode(&der)}}, "at": at}}),
+        Event::Signed(id, SignEnd::Signature(der), at),
     )
 }
 
@@ -457,6 +458,7 @@ fn other_events() -> Vec<Value> {
         json!({"worktrees": {"version": version.0, "on": true}}),
         Event::Worktrees { version, on: true },
     );
+    walk.step_empty("folded", Event::Folded);
     let mut names = names(None);
     names.computer = "Allotment studio".into();
     walk.step(json!({"names": wire_names(&names)}), Event::Names(names));
@@ -590,4 +592,76 @@ fn shared_replies_match_fixture() {
             "bridge replies changed; review and regenerate with WRITE_APPROVAL_FIXTURES=1"
         );
     }
+}
+
+/// The person ticks something and taps the no before the page is drawn again, so the tap names the ticks from before.
+#[test]
+fn a_no_reaches_the_rules_right_after_a_tick() {
+    let sample = phone_signed_fakes::sample("option-grant-v1/tap.json");
+    let result =
+        &sample["sections_with_one_everyday"]["answer_with_tap_refused"]["reply"]["result"];
+    let card = [&result["records"][0], &result["elicitation"], result]
+        .into_iter()
+        .find(|card| card["elicitationId"].is_string())
+        .unwrap();
+    let mut walk = Walk::new(9_000);
+    let opened = walk.open(card, None);
+    walk.read_card(&opened, card);
+    walk.passes(1_000);
+    let before = walk.previous_page.clone().unwrap();
+    let section = &before.sections[0].section;
+    let (section, thing) = (section.key.clone(), section.options[0].id.clone());
+    let no = before.options.iter().find(|option| !option.allows).unwrap();
+    let version = before.version;
+    walk.step(
+        json!({"pick": {"version": version.0, "section": section, "thing": thing, "on": true}}),
+        Event::Pick {
+            version,
+            section,
+            thing,
+            on: true,
+        },
+    );
+    assert_ne!(walk.previous_page.as_ref().unwrap().choices, before.choices);
+    let sent = walk.step(
+        json!({"tap": {"version": version.0, "choices": before.choices.0, "option": no.id}}),
+        Event::Tap(Tap {
+            version,
+            choices: before.choices,
+            option: no.id.clone(),
+        }),
+    );
+    let call = &action(&sent, "answer")["call"];
+    assert!(call["params"].as_str().unwrap().contains(&no.id));
+}
+
+/// A media request names the project and the Fonso only by their ids, so its sentences come from what the app knows.
+#[test]
+fn the_names_come_from_the_app_and_never_an_id() {
+    let recorded = recorded("consent-requester-astrocyte-media-v1.3/rule-ask-phone-get-reply.json");
+    let card = &recorded["result"];
+    let mut walk = Walk::new(starts_at(card));
+    let opened = walk.open(card, None);
+    walk.read_card(&opened, card);
+    let app = |projects: Value| {
+        json!({"device": "iphone", "check": "face_id", "computers": {}, "fonsos": {}, "projects": projects, "workspaces": {},
+               "providers": {}, "saved": {}})
+    };
+    let project = card["scope"]["project_id"]
+        .as_str()
+        .expect("the recorded request has a project");
+    let nameless = walk.wire.know(&app(json!({})));
+    let named = walk.wire.know(&app(json!({project: "Orchard"})));
+    let value = |words: &Value| words["ok"]["media"]["project"]["value"].to_string();
+    assert!(value(&named).contains("Orchard") && !value(&nameless).contains("Orchard"));
+    assert!(!nameless.to_string().contains(project), "an id is no name");
+    assert_eq!(
+        walk.wire.know(&json!({"device": "iphone"})),
+        json!({"refused": {"bad_request": {"part": "app"}}})
+    );
+    assert_eq!(
+        walk.wire.know(&app(json!({})))["ok"],
+        nameless["ok"],
+        "the machine goes on after a wrong request"
+    );
 }

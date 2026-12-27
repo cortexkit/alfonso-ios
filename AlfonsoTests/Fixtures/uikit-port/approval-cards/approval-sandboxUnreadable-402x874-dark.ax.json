@@ -5,15 +5,15 @@
     ],
     "frame" : [
       [
-        61.99999999999999,
+        61.999999999999986,
         77.33333333333333
       ],
       [
-        70.33333333333331,
+        198.66666666666663,
         19.33333333333333
       ]
     ],
-    "label" : "Lark asks",
+    "label" : "One of Lark’s workers asks",
     "readingOrder" : 0,
     "traits" : 64
   },
@@ -41,8 +41,26 @@
     ],
     "frame" : [
       [
+        18,
+        130
+      ],
+      [
+        56.33333333333334,
+        14.333333333333343
+      ]
+    ],
+    "label" : "On Studio",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
         36,
-        148
+        184.33333333333334
       ],
       [
         271,
@@ -50,7 +68,7 @@
       ]
     ],
     "label" : "Run one command outside the sandbox?",
-    "readingOrder" : 2,
+    "readingOrder" : 3,
     "traits" : 65600
   },
   {
@@ -60,32 +78,14 @@
     "frame" : [
       [
         36,
-        214.33333333333334
+        250.66666666666669
       ],
       [
-        109.33333333333331,
-        18
+        312.3333333333333,
+        36
       ]
     ],
-    "label" : "A worker asked.",
-    "readingOrder" : 3,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        36,
-        244.33333333333334
-      ],
-      [
-        307.3333333333333,
-        36.00000000000003
-      ]
-    ],
-    "label" : "Runs outside the standard sandbox, with full access to your logins and files.",
+    "label" : "Runs outside the sandbox, with full access to your logins and files.",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -95,15 +95,15 @@
     ],
     "frame" : [
       [
-        18,
-        316.3333333333333
+        37.5,
+        299.6666666666667
       ],
       [
-        58.33333333333334,
-        14.333333333333314
+        132,
+        18
       ]
     ],
-    "label" : "Command",
+    "label" : "Shell command",
     "readingOrder" : 5,
     "traits" : 64
   },
@@ -113,17 +113,17 @@
     ],
     "frame" : [
       [
-        32,
-        350.66666666666663
+        36,
+        329.9466666666667
       ],
       [
-        338,
+        330,
         18
       ]
     ],
-    "label" : "1: echo 'Mark⟨U+200B⟩down'",
+    "label" : "Expires in 10 min",
     "readingOrder" : 6,
-    "traits" : 0
+    "traits" : 576
   },
   {
     "customActions" : [
@@ -131,15 +131,15 @@
     ],
     "frame" : [
       [
-        32,
-        414.6666666666667
+        18,
+        387.9466666666667
       ],
       [
-        36,
+        58.33333333333334,
         14.333333333333314
       ]
     ],
-    "label" : "Folder",
+    "label" : "Command",
     "readingOrder" : 7,
     "traits" : 64
   },
@@ -150,16 +150,16 @@
     "frame" : [
       [
         32,
-        435
+        422.28000000000003
       ],
       [
-        148.359375,
-        17.900390625
+        338,
+        18
       ]
     ],
+    "label" : "1: echo 'Mark\\u200bdown'",
     "readingOrder" : 8,
-    "traits" : 64,
-    "value" : "/example/orchard"
+    "traits" : 0
   },
   {
     "customActions" : [
@@ -168,14 +168,14 @@
     "frame" : [
       [
         32,
-        465
+        486.2800000000001
       ],
       [
-        28.33333333333333,
+        36,
         14.333333333333314
       ]
     ],
-    "label" : "Shell",
+    "label" : "Folder",
     "readingOrder" : 9,
     "traits" : 64
   },
@@ -186,16 +186,16 @@
     "frame" : [
       [
         32,
-        485.33333333333337
+        506.6133333333334
       ],
       [
-        139.0869140625,
-        17.900390625
+        148.359375,
+        17.900390625000057
       ]
     ],
     "readingOrder" : 10,
     "traits" : 64,
-    "value" : "/example/bin/sh"
+    "value" : "/example/orchard"
   },
   {
     "customActions" : [
@@ -203,15 +203,15 @@
     ],
     "frame" : [
       [
-        18,
-        535.3333333333334
+        32,
+        536.6133333333335
       ],
       [
-        219.33333333333334,
-        18
+        28.33333333333333,
+        14.333333333333371
       ]
     ],
-    "label" : "Keeps running after you answer.",
+    "label" : "Shell",
     "readingOrder" : 11,
     "traits" : 64
   },
@@ -222,16 +222,16 @@
     "frame" : [
       [
         32,
-        585.3333333333334
+        556.9466666666667
       ],
       [
-        81.33333333333333,
-        14.333333333333371
+        139.0869140625,
+        17.900390625
       ]
     ],
-    "label" : "Fonso's words",
     "readingOrder" : 12,
-    "traits" : 64
+    "traits" : 64,
+    "value" : "/example/bin/sh"
   },
   {
     "customActions" : [
@@ -239,15 +239,15 @@
     ],
     "frame" : [
       [
-        32,
-        605.6666666666667
+        18,
+        606.9466666666667
       ],
       [
-        327.6666666666667,
+        219.33333333333334,
         18
       ]
     ],
-    "label" : "Show the inventory report in the example folder.",
+    "label" : "Keeps running after you answer.",
     "readingOrder" : 13,
     "traits" : 64
   },
@@ -257,15 +257,15 @@
     ],
     "frame" : [
       [
-        19.43333333333333,
-        655.6666666666667
+        20,
+        642.9466666666667
       ],
       [
-        118.33333333333334,
+        166.33333333333334,
         14.333333333333371
       ]
     ],
-    "label" : "Expires at 09:10.",
+    "label" : "WHY, IN LARK’S WORDS",
     "readingOrder" : 14,
     "traits" : 64
   },
@@ -275,15 +275,15 @@
     ],
     "frame" : [
       [
-        18,
-        688.0000000000001
+        32,
+        679.28
       ],
       [
-        364.6666666666667,
-        36
+        327.6666666666667,
+        18
       ]
     ],
-    "label" : "This command has characters the phone can't show, so it can't be run from here.",
+    "label" : "Show the inventory report in the example folder.",
     "readingOrder" : 15,
     "traits" : 64
   },
@@ -293,16 +293,52 @@
     ],
     "frame" : [
       [
+        23.5,
+        733.2800000000001
+      ],
+      [
+        356.5,
+        54
+      ]
+    ],
+    "label" : "This request has characters this iPhone can’t show, so it can’t be allowed from here. You can still decline it.",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
         18,
-        742.0000000000001
+        809.2800000000001
       ],
       [
         366,
-        42
+        47.33333333333337
       ]
     ],
     "label" : "Don't run",
-    "readingOrder" : 16,
+    "readingOrder" : 17,
     "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        864.6133333333335
+      ],
+      [
+        178.33333333333334,
+        14.333333333333371
+      ]
+    ],
+    "label" : "If you don’t answer: “Don't run”",
+    "readingOrder" : 18,
+    "traits" : 64
   }
 ]

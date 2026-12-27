@@ -34,6 +34,9 @@ struct SignInNote: Equatable, Sendable {
     let rowID: String?
     let place: Place
     let line: String
+    /// Why the computer refused the change. It stands in the place of ``line``.
+    var reason: TroubleNote.Reason? = nil
+    var words: TroubleNote { TroubleNote(line, reason) }
     /// The paired computer that keeps a copy, offered as "Open on {computer}".
     var openOn: SignInsComputer? = nil
     /// Whether "Choose a version…" follows the sentence.
@@ -64,7 +67,7 @@ final class SignInsModel {
     @ObservationIgnored private let client: SignInsClient
     private(set) var list: SignInList?
     /// Why the list couldn't be read, when the last read failed.
-    private(set) var problem: String?
+    private(set) var problem: TroubleNote?
     private(set) var offered: Set<FedOperation> = []
     private(set) var offersChecked = false
     /// Whether the computer's catalog offers Model Catalog's plans.
@@ -75,6 +78,8 @@ final class SignInsModel {
     /// again every minute, so without this it would repeat a read that can't
     /// succeed. Only this model remembers it: a page opened later asks once more.
     @ObservationIgnored private var refusedProviders: Set<String> = []
+    /// Why Model Catalog refused the last read of the plans, if it did.
+    @ObservationIgnored private var priceCauses: Trouble.Causes?
     /// The change waiting for the vault's answer, while one is.
     private(set) var sending: SignInChange?
     private var changeNote: SignInNote?
@@ -201,16 +206,16 @@ final class SignInsModel {
             guard read == reads, isCurrent, !Task.isCancelled else { return }
             self.list = list
             noteKept(list)
-            problem = list.unreadable > 0 ? SignInsWords.listUnreadable : nil
+            problem = list.unreadable > 0 ? TroubleNote(SignInsWords.listUnreadable) : nil
             if list.unreadable == 0 { receipt = nil }
             settleUnanswered(list)
         } catch let refusal as SignInRefusal {
             guard read == reads, isCurrent, !Task.isCancelled else { return }
-            problem = SignInsWords.refusal(refusal, name: SignInsWords.title, computer: computer.name, home: nil,
-                                           reviewedSet: false)
+            problem = refusal.note(SignInsWords.refusal(refusal, name: nil, computer: computer.name, home: nil, reviewedSet: false),
+                                   isChange: false, on: computer.name)
         } catch {
             guard read == reads, isCurrent, !Task.isCancelled, !error.isCancellation else { return }
-            problem = SignInsWords.problem(SignInReadProblem(error)) + "."
+            problem = TroubleNote(SignInsWords.problem(SignInReadProblem(error)))
         }
         guard problem == nil else { return }
         let offered = await client.offeredChanges()
@@ -235,6 +240,7 @@ final class SignInsModel {
 
     private func readPrices(_ provider: String) async {
         let read = prices.begin()
+        priceCauses = nil
         do {
             let reply = try await client.planPrices(providerID: provider)
             guard isCurrent, !Task.isCancelled else { return }
@@ -244,6 +250,7 @@ final class SignInsModel {
             refusedProviders.remove(provider)
         } catch {
             guard isCurrent, let code = error.managementCode else { return }
+            priceCauses = Trouble.Causes(refusal: error)
             // A withdrawal counts even after the page that asked has closed.
             if code == PlanPrices.withdrawnCode { prices.withdraw(read: read) }
             if PlanPrices.lastingRefusals.contains(code) { refusedProviders.insert(provider) }
@@ -298,13 +305,17 @@ final class SignInsModel {
 
     /// Why the plan in `change` can't be saved from `draft`, or nil when a
     /// read sent just now returned the same plans under the same trust id.
-    private func priceProblem(_ change: SignInChange, draft: PlanPriceDraft, row: SignInRow) async -> String? {
+    private func priceProblem(_ change: SignInChange, draft: PlanPriceDraft, row: SignInRow) async -> TroubleNote? {
         guard draft.providerID == row.providerID, case let .setPlan(_, _, tier?, _) = change,
-              draft.plans.contains(where: { $0.tier == tier }), prices.holds(draft) else { return SignInsWords.pricesChanged }
+              draft.plans.contains(where: { $0.tier == tier }), prices.holds(draft) else { return TroubleNote(SignInsWords.pricesChanged) }
         let sent = prices.started
         await readPrices(draft.providerID)
-        guard prices.holds(draft) else { return SignInsWords.pricesChanged }
-        return prices.wasRead(draft.providerID, after: sent) ? nil : SignInsWords.pricesUnchecked
+        guard prices.holds(draft) else { return TroubleNote(SignInsWords.pricesChanged) }
+        guard !prices.wasRead(draft.providerID, after: sent) else { return nil }
+        // The reason follows, because only the app knows that nothing was changed.
+        return TroubleNote(SignInsWords.pricesUnchecked, priceCauses.map {
+            .init(causes: $0, module: SignInsWire.catalogModuleID, computer: computer.name, lead: SignInsWords.pricesUnchecked + " ")
+        })
     }
 
     /// Sends `change` to this computer, shows any refusal under `place`, and
@@ -315,7 +326,7 @@ final class SignInsModel {
                  draft: PlanPriceDraft? = nil) async {
         guard sending == nil else { return }
         let current = rowID.flatMap { row($0) }
-        let name = reviewed?.name ?? current?.name ?? SignInsWords.title
+        let name = reviewed?.name ?? current?.name
         func staleNote() -> SignInNote {
             if !isCurrent { return SignInNote(rowID: rowID, place: place, line: SignInsWords.noLongerAvailable) }
             return noteFor(.init(code: .rowChanged), change: change, name: name, hasConflict: false, rowID: rowID, place: place)
@@ -363,7 +374,7 @@ final class SignInsModel {
             }
             if let problem {
                 // The page already says when the list was withdrawn.
-                actionWarning = prices.isWithdrawn ? nil : SignInNote(rowID: rowID, place: place, line: problem)
+                actionWarning = prices.isWithdrawn ? nil : SignInNote(rowID: rowID, place: place, line: problem.text, reason: problem.reason)
                 return
             }
         }
@@ -383,7 +394,7 @@ final class SignInsModel {
                 changeNote = staleNote()
             }
         case let .notSent(problem):
-            changeNote = SignInNote(rowID: rowID, place: place, line: SignInsWords.problem(problem) + ".")
+            changeNote = SignInNote(rowID: rowID, place: place, line: SignInsWords.problem(problem))
         case .failed:
             changeNote = SignInNote(rowID: rowID, place: place, line: SignInsWords.unconfirmedChange)
         }
@@ -396,14 +407,14 @@ final class SignInsModel {
     func clearWarning() { actionWarning = nil }
     func clearNote() { changeNote = nil; receipt = nil; actionWarning = nil }
 
-    private func noteFor(_ refusal: SignInRefusal, change: SignInChange, name: String, hasConflict: Bool,
+    private func noteFor(_ refusal: SignInRefusal, change: SignInChange, name: String?, hasConflict: Bool,
                          rowID: String?, place: SignInNote.Place) -> SignInNote {
         var home: SignInsComputer?
         if case let .homeElsewhere(memberID) = refusal.code { home = paired(memberID: memberID) }
         let line = change.sharingOnly == nil
             ? SignInsWords.refusal(refusal, name: name, computer: computer.name, home: home?.name, reviewedSet: change.namesVersions)
             : SignInsWords.oneComputerRefusal(refusal, name: name, computer: computer.name, home: home?.name)
-        var note = SignInNote(rowID: rowID, place: place, line: line)
+        var note = SignInNote(rowID: rowID, place: place, line: line, reason: refusal.reason(isChange: true, on: computer.name))
         if let home, home.key != computer.key { note.openOn = home }
         note.offersChooser = refusal.code == .syncConflictUnresolved && hasConflict && offers(.manageSyncResolve)
         return note

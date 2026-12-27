@@ -13,16 +13,16 @@ struct ChatArrival: Equatable, Sendable {
 
         var name: String {
             switch self {
-            case .message: "Message"
-            case .rooms: "Rooms"
-            case .worker: "Work delivered"
-            case .workerAsks: "Worker asks"
-            case .sidekick: "Sidekick"
-            case .approval: "Approval"
-            case .flow: "Flow"
-            case .ask: "Your ask"
-            case .command: "Command"
-            case .notice: "Notice"
+            case .message: String(localized: .ChatLevels.arrivalMessage)
+            case .rooms: String(localized: .ChatLevels.menuRooms)
+            case .worker: String(localized: .ChatLevels.arrivalWorkDelivered)
+            case .workerAsks: String(localized: .ChatLevels.arrivalWorkerAsks)
+            case .sidekick: String(localized: .ChatLevels.workSidekick)
+            case .approval: String(localized: .ChatLevels.arrivalApproval)
+            case .flow: String(localized: .ChatLevels.arrivalFlow)
+            case .ask: String(localized: .ChatLevels.arrivalYourAsk)
+            case .command: String(localized: .ChatLevels.arrivalCommand)
+            case .notice: String(localized: .ChatLevels.arrivalNotice)
             }
         }
 
@@ -143,16 +143,16 @@ extension AlfonChatEntry {
 }
 
 extension ChatArrival {
-    static let withAResult = "with a result"
 
     /// When something arrived, as the chat's rows say it: the time today,
     /// with the day before that.
-    static func clock(_ ms: Int64, now: Date = Date()) -> String {
+    static func clock(_ ms: Int64, now: Date = Date(), locale: Locale = .current) -> String {
+        let values = SentenceValues(now: now, locale: locale)
         let date = Date(timeIntervalSince1970: Double(ms) / 1000)
         if isToday(ms, now: now) {
-            return date.formatted(.dateTime.hour().minute())
+            return values.time(date)
         }
-        return date.formatted(.dateTime.month(.abbreviated).day().hour().minute())
+        return values.dayAndTime(date, year: .never)
     }
 
     private static func isToday(_ ms: Int64, now: Date = Date()) -> Bool {
@@ -162,10 +162,28 @@ extension ChatArrival {
     /// The line over arrivals that came together: how they came, and how
     /// many. `woken` is a wake; `withResult` came with a call's result.
     static func caption(woken: Bool, withResult: Bool, at ms: Int64?, count: Int) -> String {
-        // Without a time the line says only how they came.
-        let at = ms.map { " \(isToday($0) ? "at" : "on") \(clock($0))" } ?? ""
-        let how = woken ? "Woken\(at)" : withResult ? "Arrived\(at) \(withAResult)" : "Arrived\(at)"
-        return "\(how) \u{b7} \(count == 1 ? "1 item" : "\(count) items")"
+        let how = switch (woken, withResult) {
+        case (true, _): wokenWords(at: ms)
+        case (_, true): arrivedWithResultWords(at: ms)
+        default: arrivedWords(at: ms)
+        }
+        return "\(String(localized: how)) \u{b7} \(String(localized: .ChatLevels.arrivalItems(count: count)))"
+    }
+
+    // Without a time these say only how things came. The time of another day starts with its date.
+    private static func wokenWords(at ms: Int64?) -> LocalizedStringResource {
+        guard let ms else { return .ChatLevels.arrivalWoken }
+        return isToday(ms) ? .ChatLevels.arrivalWokenAt(time: clock(ms)) : .ChatLevels.arrivalWokenOn(day: clock(ms))
+    }
+
+    private static func arrivedWords(at ms: Int64?) -> LocalizedStringResource {
+        guard let ms else { return .ChatLevels.arrivalArrived }
+        return isToday(ms) ? .ChatLevels.arrivalArrivedAt(time: clock(ms)) : .ChatLevels.arrivalArrivedOn(day: clock(ms))
+    }
+
+    private static func arrivedWithResultWords(at ms: Int64?) -> LocalizedStringResource {
+        guard let ms else { return .ChatLevels.arrivalWithResult }
+        return isToday(ms) ? .ChatLevels.arrivalWithResultAt(time: clock(ms)) : .ChatLevels.arrivalWithResultOn(day: clock(ms))
     }
 
     /// Keep the entire opening. An arrow and a colon can be part of the
@@ -197,7 +215,7 @@ extension ChatArrival {
                               time: clock(item.at))
         switch item.kind {
         case "peer_message":
-            let from = item.from.map { $0.displayName ?? $0.id } ?? "Unknown"
+            let from = item.from.map { $0.displayName ?? $0.id } ?? String(localized: .ChatLevels.arrivalUnknownSender)
             row.from = .alfonso(name: from, id: item.from?.id)
             row.to = item.to.map { .alfonso(name: $0.displayName ?? $0.id, id: $0.id) } ?? .alfonso(name: addressee, id: nil)
             row.text = preview(item.excerpt)
@@ -216,7 +234,8 @@ extension ChatArrival {
             }
             row.from = .mark(.rooms)
             row.subject = subject
-            row.lead = posts > 1 ? "\(posts) posts" : who
+            row.lead = posts > 1
+                ? String(localized: .ChatLevels.arrivalPosts(number: String(posts), count: Int(clamping: posts))) : who
             row.text = preview(said)
             if let room = string("room") {
                 row.opens = .room(RoomRoute(roomID: room, postSeq: integer("first_seq").map { UInt64(max(1, $0)) }))
@@ -262,7 +281,8 @@ extension ChatArrival {
                 }
             } else {
                 // Some notices are titled "Notice", which the mark says already.
-                row.subject = [subject, string("title")].compactMap(\.self).first { $0 != Mark.notice.name }
+                // Computers write that title in English whatever the phone's language is.
+                row.subject = [subject, string("title")].compactMap(\.self).first { $0 != "Notice" }
             }
         default:
             break
@@ -296,16 +316,16 @@ extension ChatArrival {
         let running = record.view.contains("still_running") || string("kind") == "still_running"
             || string("status") == "running"
         let took = (integer("duration_ms") ?? integer("elapsed_ms")).map { ms in
-            running ? "\(ChatFold.lasted(ms)) so far" : ChatFold.lasted(ms)
+            running ? String(localized: .ChatLevels.arrivalSoFar(time: ChatFold.lasted(ms))) : ChatFold.lasted(ms)
         }
-        let printed = matched ? string("watch_match").map { "Printed \u{201c}\($0)\u{201d}" } : nil
+        let printed = matched ? string("watch_match").map { String(localized: .ChatLevels.arrivalPrinted(text: $0)) } : nil
         let about = command.description ?? ChatRowWords.plainLine(command.command)
         let said = [about, took, printed].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " \u{b7} ")
         let ended = integer("exit_code").map { code in
-            Note(text: "Exit \(code)", tone: code == 0 ? .success : .danger)
+            Note(text: String(localized: .ChatLevels.shellsExit(code: String(code))), tone: code == 0 ? .success : .danger)
         }
         return ChatArrival(id: id, from: .mark(.command),
-                           subject: matched ? "Watch matched" : running ? "Still running" : "Ended",
+                           subject: matched ? String(localized: .ChatLevels.commandWatchMatched) : running ? String(localized: .ChatLevels.commandStillRunning) : String(localized: .ChatLevels.commandEnded),
                            text: said, time: time, ended: ended, opens: .notice(source))
     }
 }

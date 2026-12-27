@@ -191,15 +191,15 @@ enum AgentArtifactMerge {
 
     /// "3 open notes" while any note is open; "Done · 2 notes" once none is.
     static func notesLine(notes: Int, open: Int) -> String {
-        if open > 0 { return "\(open) open \(open == 1 ? "note" : "notes")" }
-        if notes > 0 { return "Done · \(notes) \(notes == 1 ? "note" : "notes")" }
-        return "No notes"
+        if open > 0 { return String(localized: .Artifacts.notesOpenCount(count: open)) }
+        if notes > 0 { return String(localized: .Artifacts.artifactDone(notes: String(localized: .Artifacts.noteCount(count: notes)))) }
+        return String(localized: .Artifacts.notesNone)
     }
 
     /// A link's host, or a file's short type and size, such as "PNG · 412 KB".
     static func artifactLine(_ item: AgentArtifactItem, kind: AgentArtifactKind) -> String {
         if kind == .link {
-            return item.url.flatMap { URL(string: $0)?.host() } ?? "Link"
+            return item.url.flatMap { URL(string: $0)?.host() } ?? String(localized: .Artifacts.artifactLink)
         }
         let type = shortType(mime: item.mime, title: item.title, kind: kind)
         guard let size = item.byteCount else { return type }
@@ -213,8 +213,8 @@ enum AgentArtifactMerge {
         let type = (mime ?? "").lowercased().split(separator: ";").first
             .map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
         switch type {
-        case "text/markdown", "text/x-markdown": return "Markdown"
-        case "text/plain": return "Text"
+        case "text/markdown", "text/x-markdown": return String(localized: .Artifacts.artifactMarkdown)
+        case "text/plain": return String(localized: .Artifacts.docText)
         case "image/jpeg": return "JPEG"
         case "video/quicktime": return "MOV"
         default: break
@@ -226,14 +226,14 @@ enum AgentArtifactMerge {
         let ext = ((title ?? "") as NSString).pathExtension
         if (1...4).contains(ext.count) { return ext.uppercased() }
         switch kind {
-        case .markdown: return "Markdown"
-        case .text: return "Text"
-        case .image: return "Image"
+        case .markdown: return String(localized: .Artifacts.artifactMarkdown)
+        case .text: return String(localized: .Artifacts.docText)
+        case .image: return String(localized: .Artifacts.artifactImage)
         case .pdf: return "PDF"
-        case .video: return "Video"
-        case .codeChange: return "Diff"
-        case .link: return "Link"
-        case .other: return "File"
+        case .video: return String(localized: .Artifacts.docVideo)
+        case .codeChange: return String(localized: .Artifacts.artifactDiff)
+        case .link: return String(localized: .Artifacts.artifactLink)
+        case .other: return String(localized: .Artifacts.artifactFile)
         }
     }
 
@@ -241,11 +241,11 @@ enum AgentArtifactMerge {
     /// "3.4 MB". Written out rather than formatted by the locale, so the line
     /// reads the same everywhere.
     static func byteSize(_ bytes: Int) -> String {
-        if bytes < 1_000 { return bytes == 1 ? "1 byte" : "\(bytes) bytes" }
+        if bytes < 1_000 { return String(localized: .Artifacts.sizeBytes(count: bytes)) }
         let kilobytes = Int((Double(bytes) / 1_000).rounded())
-        if kilobytes < 1_000 { return "\(kilobytes) KB" }
-        if bytes < 1_000_000_000 { return "\(oneDecimal(Double(bytes) / 1_000_000)) MB" }
-        return "\(oneDecimal(Double(bytes) / 1_000_000_000)) GB"
+        if kilobytes < 1_000 { return String(localized: .Artifacts.sizeKb(count: kilobytes)) }
+        if bytes < 1_000_000_000 { return String(localized: .Artifacts.sizeMb(count: oneDecimal(Double(bytes) / 1_000_000))) }
+        return String(localized: .Artifacts.sizeGb(count: oneDecimal(Double(bytes) / 1_000_000_000)))
     }
 
     private static func oneDecimal(_ value: Double) -> String {

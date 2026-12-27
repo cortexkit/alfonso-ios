@@ -5,9 +5,9 @@ enum ToolCallPageTab: Int, CaseIterable {
 
     var title: String {
         switch self {
-        case .view: "View"
-        case .raw: "Raw"
-        case .tool: "Tool"
+        case .view: String(localized: .Chat.stepTabView)
+        case .raw: String(localized: .Chat.stepTabRaw)
+        case .tool: String(localized: .Chat.stepTabTool)
         }
     }
 
@@ -44,9 +44,10 @@ struct ToolCallPageRaw {
     }
 
     static func size(_ bytes: Int64?, locale: Locale = .current) -> String {
-        guard let bytes else { return "Not reported" }
-        if bytes < 1024 { return "\(bytes) B" }
-        return (Double(bytes) / 1024).formatted(.number.locale(locale).precision(.fractionLength(1))) + " KB"
+        guard let bytes else { return String(localized: .Chat.notReported) }
+        if bytes < 1024 { return String(localized: .Chat.sizeB(count: String(bytes))) }
+        return String(localized: .Chat.sizeKb(
+            count: SentenceValues(locale: locale).number(Double(bytes) / 1024, decimals: 1...1)))
     }
 }
 
@@ -100,9 +101,9 @@ struct ToolCallPageHistory: Sendable {
     func position(of call: AgentToolCall) -> Position {
         guard let index = index(of: call) else {
             // A row can come from the live display before it is in history.
-            return Position(label: "\(items.count + 1) of \(items.count + 1)", before: items.last, after: nil)
+            return Position(label: String(localized: .Chat.stepPlace(number: String(items.count + 1), count: String(items.count + 1))), before: items.last, after: nil)
         }
-        return Position(label: "\(index + 1) of \(items.count)", before: index > 0 ? items[index - 1] : nil,
+        return Position(label: String(localized: .Chat.stepPlace(number: String(index + 1), count: String(items.count))), before: index > 0 ? items[index - 1] : nil,
                         after: index + 1 < items.count ? items[index + 1] : nil)
     }
 }
@@ -113,12 +114,12 @@ struct ToolCallPageHeader {
 
         var label: String {
             switch self {
-            case .refused: "Refused"
-            case .interrupted: "Interrupted"
-            case .failed: "Failed"
-            case .unanswered: "No answer"
-            case .running: "Running"
-            case .done: "Done"
+            case .refused: String(localized: .Chat.stepSaidRefused)
+            case .interrupted: String(localized: .Chat.stepSaidInterrupted)
+            case .failed: String(localized: .Chat.stepSaidFailed)
+            case .unanswered: String(localized: .Chat.stepSaidUnanswered)
+            case .running: String(localized: .Chat.stepRunning)
+            case .done: String(localized: .Chat.stepSaidDone)
             }
         }
 
@@ -134,15 +135,12 @@ struct ToolCallPageHeader {
     let outcome: Outcome?
 
     init(call: AgentToolCall, title: String, subtitle: String?, author: String?,
-         now: Int64 = Int64(Date().timeIntervalSince1970 * 1000)) {
+         now: Int64 = Int64(Date().timeIntervalSince1970 * 1000), locale: Locale = .current) {
         self.title = title
         self.subtitle = subtitle
         self.author = author
-        clock = call.startedAtMs.flatMap {
-            let date = Date(timeIntervalSince1970: Double($0) / 1000)
-            let time = Calendar.current.dateComponents([.hour, .minute, .second], from: date)
-            guard let hour = time.hour, let minute = time.minute, let second = time.second else { return nil }
-            return String(format: "%02d:%02d:%02d", hour, minute, second)
+        clock = call.startedAtMs.map {
+            SentenceValues(locale: locale).timeWithSeconds(Date(timeIntervalSince1970: Double($0) / 1000))
         }
         outcome = Self.outcome(for: call)
         duration = Self.duration(start: call.startedAtMs, end: call.finishedAtMs)
@@ -167,10 +165,10 @@ struct ToolCallPageHeader {
         let (ms, overflow) = end.subtractingReportingOverflow(start)
         guard !overflow, ms >= 0 else { return nil }
         switch ms {
-        case 0..<1000: return "\(ms) ms"
-        case 1000..<10000: return String(format: "%.1f s", Double(ms) / 1000)
-        case 10000..<60000: return String(format: "%.0f s", Double(ms) / 1000)
-        default: return String(format: "%.0f min", Double(ms) / 60000)
+        case 0..<1000: return String(localized: .Chat.countdownMilliseconds(count: String(ms)))
+        case 1000..<10000: return String(localized: .Chat.countdownSeconds(count: String(format: "%.1f", Double(ms) / 1000)))
+        case 10000..<60000: return String(localized: .Chat.countdownSeconds(count: String(format: "%.0f", Double(ms) / 1000)))
+        default: return String(localized: .Chat.countdownMinutes(count: String(format: "%.0f", Double(ms) / 60000)))
         }
     }
 }

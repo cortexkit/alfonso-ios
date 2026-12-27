@@ -6,6 +6,8 @@ final class ConnectionPage: ConnectionsPaperPage {
     private let openHistory: (ConnectionPresentation) -> Void
     private let openEntry: (ConnectionPresentation, ConnectionWire.AuditEntry) -> Void
     var revealedRule: String?
+    /// The places of the app that a button below a reason can open from here.
+    var places: [TroublePlace: () -> Void] = [:]
     private var renderedPresentation: ConnectionPresentation?
     private var lastSettings: (ConnectionPresentation, ConnectionWire.PolicyList)?
     private let toolRows = ConnectionToolRowCache()
@@ -55,13 +57,13 @@ final class ConnectionPage: ConnectionsPaperPage {
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let layout = ConnectionPageLayout(width: width, category: category)
-        guard model.selectedKey == key else { setBar("Connections"); return [] }
+        guard model.selectedKey == key else { setBar(String(localized: .Connections.connTitleAll)); return [] }
         let computer = pairedComputerName()
         guard let presentation = model.presentation, let connection = model.selectedConnection else {
             lastSettings = nil
             renderedPresentation = nil
             revealedRule = nil
-            setBar("Connections")
+            setBar(String(localized: .Connections.connTitleAll))
             return unavailable(layout)
         }
         if renderedPresentation != presentation {
@@ -74,12 +76,14 @@ final class ConnectionPage: ConnectionsPaperPage {
             boxes.append(layout.body(connection.displayTitle, weight: .semibold).combined(connection.displayTitle, traits: .header))
         }
         if let computer {
-            boxes.append(layout.body("On \(computer)", color: PaperPalette.inkSoft))
+            boxes.append(layout.body(String(localized: .Connections.connOnComputer(computer: computer)), color: PaperPalette.inkSoft))
         }
         if let state = connection.stateLine(computer: computer) {
             boxes.append(layout.body(state, color: PaperPalette.warning))
         }
-        if let problem = connection.problem { boxes.append(layout.body(problem)) }
+        if let problem = connection.problemNote(on: computer) {
+            boxes.append(problem.box(.body, PaperPalette.ink, width: width, category: category, places: places) { layout.body($0) })
+        }
         if let missing = connection.missingPermissionLine { boxes.append(layout.body(missing, color: PaperPalette.warning)) }
         boxes += ConnectionAccessRows(layout: layout).missing(connection, computer: computer)
         boxes += asking(layout, on: connection, in: presentation)
@@ -91,13 +95,13 @@ final class ConnectionPage: ConnectionsPaperPage {
         boxes += waitingTools(layout, on: connection, in: presentation)
         boxes += settings(layout, in: presentation)
         boxes += rules(layout, in: presentation)
-        boxes.append(layout.heading("Done in your name"))
+        boxes.append(layout.heading(String(localized: .Connections.connDoneHeading)))
         boxes += ConnectionHistoryRows(layout: layout, model: model).recent(model.recent, open: { [weak self] entry in
             guard let self, self.model.accepts(presentation),
                   let current = self.model.recent.entries.first(where: { $0.id == entry.id }) else { return }
             self.openEntry(presentation, current)
         }, retry: { [weak self] in self?.model.retryRecentHistory(presentation) })
-        boxes.append(layout.link("See all", id: "connection-see-all", enabled: model.accepts(presentation)) { [weak self] in
+        boxes.append(layout.link(String(localized: .Connections.connSeeAll), id: "connection-see-all", enabled: model.accepts(presentation)) { [weak self] in
             guard let self, self.model.accepts(presentation) else { return }
             self.openHistory(presentation)
         }.inset(top: 8))
@@ -109,8 +113,8 @@ final class ConnectionPage: ConnectionsPaperPage {
     /// beside the tools instead.
     private func result(_ layout: ConnectionPageLayout) -> [MenuBox] {
         guard model.feedbackOperation != .connectionsToolsApprove, let feedback = model.feedback, let status = ConnectionPageCopy.feedback(
-            feedback, operation: model.feedbackOperation, computer: pairedComputerName() ?? "") else { return [] }
-        return layout.feedback(status, id: "connection", refresh: { [weak self] in self?.model.refresh() }).map { $0.inset(top: 8) }
+            feedback, operation: model.feedbackOperation, computer: pairedComputerName() ?? "", fonsos: model.fonsoNames) else { return [] }
+        return layout.feedback(status, id: "connection", places: places, refresh: { [weak self] in self?.model.refresh() }).map { $0.inset(top: 8) }
     }
 
     private func asking(_ layout: ConnectionPageLayout, on connection: ConnectionWire.Connection,
@@ -163,11 +167,11 @@ final class ConnectionPage: ConnectionsPaperPage {
     }
 
     private func retryRead(_ layout: ConnectionPageLayout) -> MenuBox {
-        layout.link("Try again", id: "connection-retry") { [weak self] in self?.model.refresh() }.inset(top: 8)
+        layout.link(String(localized: .Connections.tryAgain), id: "connection-retry") { [weak self] in self?.model.refresh() }.inset(top: 8)
     }
 
     private func settings(_ layout: ConnectionPageLayout, in presentation: ConnectionPresentation) -> [MenuBox] {
-        var boxes = [layout.heading("What Fonsos may do")]
+        var boxes = [layout.heading(String(localized: .Connections.connWhatFonsos))]
         switch model.policies {
         case .loading:
             if let (prior, list) = lastSettings, prior == presentation, model.pending[key] != nil, !list.orderedPolicies.isEmpty {
@@ -181,7 +185,7 @@ final class ConnectionPage: ConnectionsPaperPage {
         case .loaded(let list):
             lastSettings = (presentation, list)
             if !list.orderedPolicies.isEmpty { boxes.append(policyGroup(list, layout: layout, in: presentation)) }
-            if list.hasUnreadableRows { boxes.append(layout.note("Some settings and rules couldn't be read.").inset(top: 8)) }
+            if list.hasUnreadableRows { boxes.append(layout.note(String(localized: .Connections.connPoliciesPartial)).inset(top: 8)) }
             if !model.isCheckingEditOperations, !model.operations.contains(.policiesSet), let computer = model.computerNames[key.computerID] {
                 boxes.append(layout.note(ConnectionPageCopy.unavailable(computer, rules: false)).inset(top: 8))
             }
@@ -194,10 +198,11 @@ final class ConnectionPage: ConnectionsPaperPage {
     private func policyGroup(_ list: ConnectionWire.PolicyList, layout: ConnectionPageLayout,
                              in presentation: ConnectionPresentation) -> MenuBox {
         let rows = list.orderedPolicies
+        let unknown = String(localized: .Connections.connUnknown)
         return layout.group(rows.enumerated().map { index, policy in
             let origin = list.policyOrigin(policy)
-            let display = policy.action == "*" && origin == .unknown ? "Unknown" : policy.settingTitle
-            let saved = policy.available ? nil : "Unavailable · Saved setting: Allow"
+            let display = policy.action == "*" && origin == .unknown ? unknown : policy.settingTitle
+            let saved = policy.available ? nil : String(localized: .Connections.connUnavailableAllow)
             let enabled = model.canSet(policy.action, in: presentation)
             let owner = DeviceOwnerCheck.current()
             let choices = policy.settingChoices.map { effect in
@@ -220,7 +225,7 @@ final class ConnectionPage: ConnectionsPaperPage {
                                        width: max(44, status.size.width + 24), centered: true)
                 .card(.init(radius: 18, fill: PaperPalette.card,
                             border: .init(width: 1, color: PaperPalette.inkFaint.withAlphaComponent(0.6)), shadow: nil))
-                .action(policy.displayTitle, value: busy ? "Saving…" : saved ?? display, enabled: enabled, menu: UIMenu(children: choices))
+                .action(policy.displayTitle, value: busy ? String(localized: .Connections.connSaving) : saved ?? display, enabled: enabled, menu: UIMenu(children: choices))
             let button = layout.identify(control, "connection-setting-\(index)")
             // The spinner takes the choice's place inside its button, so that no row
             // grows. It lies above the button, whose own content fades while it waits.
@@ -230,11 +235,11 @@ final class ConnectionPage: ConnectionsPaperPage {
                                                  width: button.size.width, height: button.size.height) : button
             let row = layout.pair(trailing: tail) { width in
                 let originLabel: String? = switch origin {
-                case _ where policy.sendsEmail && policy.available: "Manage email rules in Permissions."
+                case _ where policy.sendsEmail && policy.available: String(localized: .Connections.connMailRules)
                 case .otherActions(let otherActionsEffect):
-                    policy.inForce == otherActionsEffect ? "Same as other actions" : nil
-                case .catalogDefault: policy.action == "*" ? nil : "Default"
-                case .unknown: policy.setting == .unknown || display == "Unknown" ? nil : "Unknown"
+                    policy.inForce == otherActionsEffect ? String(localized: .Connections.connSameOther) : nil
+                case .catalogDefault: policy.action == "*" ? nil : String(localized: .Connections.connDefault)
+                case .unknown: policy.setting == .unknown || display == unknown ? nil : unknown
                 case .own: saved
                 }
                 return .column([layout.body(policy.displayTitle, width: width, weight: .semibold)] +
@@ -245,24 +250,24 @@ final class ConnectionPage: ConnectionsPaperPage {
     }
 
     private func rules(_ layout: ConnectionPageLayout, in presentation: ConnectionPresentation) -> [MenuBox] {
-        var boxes = [layout.heading("Rules")]
+        var boxes = [layout.heading(String(localized: .Connections.connRulesHeading))]
         if let list = model.policies.value {
             if list.showEmailException {
-                boxes.append(layout.note("Allow doesn’t cover sending email. A rule that blocks every action also blocks sending email."))
+                boxes.append(layout.note(String(localized: .Connections.connMailApart)))
             } else if list.rules.isEmpty, list.isComplete {
-                boxes.append(layout.note("No rules. Every call follows the setting above."))
+                boxes.append(layout.note(String(localized: .Connections.connNoRules)))
             }
             for (index, rule) in list.rules.enumerated() {
                 let availability = model.removal(of: rule, in: presentation)
                 boxes.append(ruleRow(rule, index: index, availability: availability, layout: layout, in: presentation).inset(top: index == 0 ? 0 : 8))
             }
-            if (list.rulesOmitted ?? 0) > 0 { boxes.append(layout.note("Some rules aren't shown.").inset(top: 8)) }
+            if (list.rulesOmitted ?? 0) > 0 { boxes.append(layout.note(String(localized: .Connections.connRulesNotAll)).inset(top: 8)) }
             if !model.isCheckingEditOperations, !model.operations.contains(.rulesAdd), let computer = model.computerNames[key.computerID] {
                 boxes.append(layout.note(ConnectionPageCopy.unavailable(computer, rules: true)).inset(top: 8))
             }
         }
         if model.feedbackOperation != .policiesSet { boxes += result(layout) }
-        boxes.append(layout.link("Add a rule", symbol: "plus", id: "connection-add-rule",
+        boxes.append(layout.link(String(localized: .Connections.connOpenRuleSheet), symbol: "plus", id: "connection-add-rule",
                                  enabled: !model.addActions.isEmpty && model.canEdit(.rulesAdd, in: presentation)) { [weak self] in
             self?.showRuleDraft(in: presentation)
         }.inset(top: 10))

@@ -90,6 +90,8 @@ struct ClaudeSavedResetVectorTests {
         let cooldown = try SavedResetOutcome(failure: ClaudeResetSamples.refusal("error-recently_reset"))
         #expect(cooldown.message(locale: locale, timeZone: utc, provider: "claude")
                 == "Saved resets for this account are cooling down until 05:00.")
+        #expect(cooldown.message(locale: Locale(identifier: "en_US"), timeZone: utc, provider: "claude")
+                == "Saved resets for this account are cooling down until 5:00\u{202F}AM.")
         let tier = try SavedResetOutcome(failure: ClaudeResetSamples.refusal("error-provider_refused"))
         #expect(tier.message(locale: locale, timeZone: utc, provider: "claude")
                 == "Anthropic didn't allow this reset for this account's plan.")

@@ -76,7 +76,7 @@ struct HarnessMoveSealedTests {
         }
         #expect(try line("status-seal-pending") == "Moving to Claude Code: Preparing older messages")
         #expect(try line("status-seal-running")
-            == "Moving to Claude Code: Preparing older messages · \(41_000.formatted()) of \(64_000.formatted())")
+            == "Moving to Claude Code: Preparing older messages · 41,000 of 64,000")
         #expect(try line("status-sealed-hold") == "Moving to Claude Code: Pausing Lark")
         #expect(try line("status-sealed-export-without-summary") == "Moving to Claude Code: Collecting the current messages")
         #expect(try line("status-leave") == "Moving to Claude Code: Closing the old chat")

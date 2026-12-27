@@ -171,18 +171,6 @@ struct WakeAskAnswer: Equatable, Sendable {
     let question: String
     let answer: Answer
     let by: Source
-
-    var headline: String {
-        switch (by, answer) {
-        case let (.person, .option(option)): "You answered · \(option)"
-        case let (.person, .text(text)): "You wrote · \(text)"
-        case let (.person, .form(answered, total, false)): "You answered \(answered) of \(total) questions"
-        case let (.person, .form(answered, total, true)): "You answered \(answered) of \(total) follow-up questions"
-        case let (.default, .option(option)): "No answer · went ahead with \(option)"
-        case (.default, .form): "No answer · went ahead with the recommended answers"
-        case (.default, .text): "No answer · the default applied"
-        }
-    }
 }
 
 enum SessionWakeCard {
@@ -226,12 +214,6 @@ extension AgentTranscriptMessage {
 
     /// The voice call that ended here. It has a card in place of a note.
     var endedCall: VoiceCallRecord? { handOff ? wakeResolution?.call : nil }
-
-    var callHandOffNote: String? {
-        guard handOff, endedCall == nil else { return nil }
-        guard let words = wakeResolution?.handOffWords else { return "From your call" }
-        return "You said on the call: «\(words)»"
-    }
 
     var receivedPeerMessages: [ReceivedPeerMessage] {
         mayHaveWakeRecord ? wakeResolution?.record?.items.compactMap(\.receivedMessage) ?? [] : []

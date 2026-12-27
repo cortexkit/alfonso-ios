@@ -45,8 +45,8 @@ final class ToolCallDetailViewController: UIViewController {
     private let tabs = UISegmentedControl(items: ToolCallPageTab.allCases.map(\.title))
     let toolBody: ToolCallContextTab
     private let count = UILabel()
-    private lazy var previousButton = pageButton(symbol: "chevron.left", name: "Previous call", action: #selector(previousCall))
-    private lazy var nextButton = pageButton(symbol: "chevron.right", name: "Next call", action: #selector(nextCall))
+    private lazy var previousButton = pageButton(symbol: "chevron.left", name: String(localized: .Chat.stepBefore), action: #selector(previousCall))
+    private lazy var nextButton = pageButton(symbol: "chevron.right", name: String(localized: .Chat.stepNext), action: #selector(nextCall))
     private var noticeStack: UIStackView?
     private var noticesToDraw: [SessionNotice] = []
     private var noticeWidth: CGFloat = 0
@@ -220,13 +220,14 @@ final class ToolCallDetailViewController: UIViewController {
         showTitle(search?.title ?? pageTitle ?? header.title)
         let tokens: String?
         if details?.notSent == true {
-            tokens = "Not sent to the model"
+            tokens = String(localized: .Chat.stepNotSent)
         } else {
             tokens = details?.tokens.flatMap { $0 >= 0 ? $0 : nil }.map {
-                (details?.isEstimated == true ? "~" : "") + ChatFold.thousands(UInt64($0)) + " tokens"
+                String(localized: .Chat.stepTokens(
+                    number: (details?.isEstimated == true ? "~" : "") + ChatFold.thousands(UInt64($0)), count: Int(clamping: $0)))
             }
         }
-        facts.text = [header.clock, header.duration.map { "took \($0)" }, header.author, tokens]
+        facts.text = [header.clock, header.duration.map { String(localized: .Chat.stepDuration(duration: $0)) }, header.author, tokens]
             .compactMap { $0 }.joined(separator: " · ")
         facts.isHidden = facts.text?.isEmpty != false
         standing.text = header.outcome.flatMap { outcome in
@@ -367,7 +368,7 @@ final class ToolCallDetailViewController: UIViewController {
         }
         guard !notices.isEmpty else { return }
         let heading = UILabel()
-        heading.text = "Notices"
+        heading.text = String(localized: .Chat.stepNotices)
         heading.font = .preferredFont(forTextStyle: .subheadline)
         heading.textColor = AgentPagePalette.UIColors.inkSoft
         heading.accessibilityTraits = .header
@@ -386,7 +387,7 @@ final class ToolCallDetailViewController: UIViewController {
             card.backgroundColor = AgentPagePalette.UIColors.card
             card.layer.cornerRadius = 18
             let identity = notice.speaksFor.map { TranscriptAgentIdentity.resolve($0.agentId) }
-            for row: Row in [.caption(identity?.name ?? notice.senderName), .prose(TranscriptInjectedBlockFilter.unwrapNotice(notice.text))] {
+            for row: Row in [.caption(identity.map { $0.name ?? String(localized: .Chat.anotherFonso) } ?? notice.senderName), .prose(TranscriptInjectedBlockFilter.unwrapNotice(notice.text))] {
                 let detail = ToolCallDetailRowView()
                 detail.configure(row: row)
                 if case .caption = row, let identity {
@@ -411,7 +412,7 @@ final class ToolCallDetailViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = AgentPagePalette.UIColors.paper
 
-        let close = pageButton(symbol: "xmark", name: "Close", action: #selector(closePage))
+        let close = pageButton(symbol: "xmark", name: String(localized: .Chat.stepClose), action: #selector(closePage))
         close.accessibilityIdentifier = "call-page-close"
         configure(heading, style: .title2)
         heading.font = UIFontMetrics(forTextStyle: .title2).scaledFont(
@@ -436,9 +437,9 @@ final class ToolCallDetailViewController: UIViewController {
         let side = ceil(UIFont.preferredFont(forTextStyle: .footnote).lineHeight)
         mark.bounds = CGRect(x: 0, y: -side / 4, width: side, height: side)
         let drop = NSMutableAttributedString(attachment: mark)
-        drop.append(NSAttributedString(string: "  To be dropped"))
+        drop.append(NSAttributedString(string: "  \(String(localized: .Chat.chatDropped))"))
         seal.attributedText = drop
-        seal.accessibilityLabel = "To be dropped"
+        seal.accessibilityLabel = String(localized: .Chat.chatDropped)
         tabs.selectedSegmentIndex = selectedTab.rawValue
         tabs.accessibilityIdentifier = "call-page-tabs"
         tabs.addTarget(self, action: #selector(tabChanged), for: .valueChanged)
@@ -663,8 +664,8 @@ final class ToolCallDetailViewController: UIViewController {
     /// a plain line when it couldn't be read.
     private var wholeReadNote: [Section] {
         switch wholeRead {
-        case .reading: [Section(title: nil, rows: [.prose("Reading the whole call…")])]
-        case .failed: [Section(title: nil, rows: [.note("The whole call couldn't be read, so this shows what the chat holds.")])]
+        case .reading: [Section(title: nil, rows: [.prose(String(localized: .Chat.stepReading))])]
+        case .failed: [Section(title: nil, rows: [.note(String(localized: .Chat.stepWholeFailed))])]
         case .notAsked, .read: []
         }
     }
@@ -672,11 +673,11 @@ final class ToolCallDetailViewController: UIViewController {
     private func rawSections() -> [Section] {
         let raw = ToolCallPageRaw(row: call, exact: templatePage?.wholeCall ?? exact)
         var sections = wholeReadNote
-        sections.append(Section(title: "Input", rows: [.value(raw.input.isEmpty ? "No arguments recorded." : raw.input)]))
+        sections.append(Section(title: String(localized: .Chat.stepInput), rows: [.value(raw.input.isEmpty ? String(localized: .Chat.stepNoArguments) : raw.input)]))
         if let output = raw.output {
-            sections.append(Section(title: "Output", rows: [.value(output)]))
+            sections.append(Section(title: String(localized: .Chat.stepOutput), rows: [.value(output)]))
         } else if let bytes = raw.outputBytes {
-            sections.append(Section(title: "Output", rows: [.prose("\(ToolCallPageRaw.size(bytes)) kept on the computer")]))
+            sections.append(Section(title: String(localized: .Chat.stepOutput), rows: [.prose(String(localized: .Chat.stepKept(size: ToolCallPageRaw.size(bytes))))]))
         }
         if raw.shortened { sections.append(shortenedNote) }
         return sections
@@ -684,8 +685,7 @@ final class ToolCallDetailViewController: UIViewController {
 
     private var shortenedNote: Section {
         Section(title: nil, rows: [
-            .note("These arguments were shortened to travel to this device. "
-                + "The full call ran on the computer."),
+            .note(String(localized: .Chat.stepShortenedNote)),
         ])
     }
 
@@ -697,26 +697,26 @@ final class ToolCallDetailViewController: UIViewController {
         // The chat's own shortened call would only show for a moment until the whole one replaces it.
         if wholeRead == .reading { return wholeReadNote }
         let call = shownCall
-        var facts: [Row] = [.fact(caption: "Tool", value: search == nil ? call.name : ResumedSearch.fallback)]
+        var facts: [Row] = [.fact(caption: String(localized: .Chat.stepTool), value: search == nil ? call.name : ResumedSearch.fallback)]
         // Until the whole call has been read, only the output's size, which
         // the computer holds.
         let output = call.output
         if output == nil, let bytes = call.outputBytes {
             facts.append(.fact(
-                caption: "Output",
-                value: "\(AgentTranscriptDecoder.byteLabel(bytes)) kept on the computer"))
+                caption: String(localized: .Chat.stepOutput),
+                value: String(localized: .Chat.stepKept(size: AgentTranscriptDecoder.byteLabel(bytes)))))
         }
 
         var sections = wholeReadNote + [Section(title: nil, rows: facts)]
         if let search {
             if let terms = search.terms {
-                sections.append(Section(title: "Search terms", rows: [.prose(terms)]))
+                sections.append(Section(title: String(localized: .Chat.stepSearchTerms), rows: [.prose(terms)]))
             }
         } else {
             sections.append(Section(title: fieldSectionTitle, rows: argumentRows))
         }
         if let output {
-            sections.append(Section(title: "Output", rows: [.value(output.isEmpty ? "No output." : output)]))
+            sections.append(Section(title: String(localized: .Chat.stepOutput), rows: [.value(output.isEmpty ? String(localized: .Chat.stepNoOutput) : output)]))
         }
         if call.argumentsTruncated { sections.append(shortenedNote) }
         return sections
@@ -731,13 +731,13 @@ final class ToolCallDetailViewController: UIViewController {
             // text is the whole record of what ran, and a reader who opened
             // this screen came to see it.
             let arguments = call.argumentsJSON.isEmpty ? call.input ?? "" : call.argumentsJSON
-            return [.value(arguments.isEmpty ? "No arguments recorded." : arguments)]
+            return [.value(arguments.isEmpty ? String(localized: .Chat.stepNoArguments) : arguments)]
         }
         return fields.flatMap { [.caption($0.label), .value($0.value)] }
     }
 
     private var fieldSectionTitle: String {
-        shownCall.argumentsTruncated ? "Arguments (shortened)" : "Arguments"
+        shownCall.argumentsTruncated ? String(localized: .Chat.stepArgumentsShortened) : String(localized: .Chat.stepArguments)
     }
 
     /// One labelled argument.
@@ -838,19 +838,19 @@ final class ToolCallDetailViewController: UIViewController {
 
     static func label(for key: String) -> String {
         switch key {
-        case "filePath": return "File"
-        case "startLine": return "From line"
-        case "endLine": return "To line"
-        case "workdir": return "Working directory"
-        case "include": return "Include"
-        case "topK": return "Results"
-        case "includeTests": return "Include tests"
-        case "subagent_type": return "Worker"
-        case "session_id": return "Chat"
-        case "peer_name": return "Peer"
-        case "agent", "agent_id": return "To"
-        case "reply_to_pmid": return "Replying to"
-        case "contextLines": return "Context lines"
+        case "filePath": return String(localized: .Chat.argumentFile)
+        case "startLine": return String(localized: .Chat.argumentFromLine)
+        case "endLine": return String(localized: .Chat.argumentToLine)
+        case "workdir": return String(localized: .Chat.argumentFolder)
+        case "include": return String(localized: .Chat.argumentInclude)
+        case "topK": return String(localized: .Chat.argumentResults)
+        case "includeTests": return String(localized: .Chat.argumentIncludeTests)
+        case "subagent_type": return String(localized: .Chat.argumentWorker)
+        case "session_id": return String(localized: .Chat.argumentChat)
+        case "peer_name": return String(localized: .Chat.argumentPeer)
+        case "agent", "agent_id": return String(localized: .Chat.argumentTo)
+        case "reply_to_pmid": return String(localized: .Chat.argumentReplyingTo)
+        case "contextLines": return String(localized: .Chat.argumentContextLines)
         default: return key.prefix(1).uppercased() + key.dropFirst()
         }
     }

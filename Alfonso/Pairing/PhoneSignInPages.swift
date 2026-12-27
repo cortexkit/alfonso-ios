@@ -20,8 +20,8 @@ class PhoneSignInPage: MenuScrollPage {
     func setPageBar(_ title: String, hasBack: Bool) {
         navigationItem.title = title
         setBar(title)
-        if let bar = view.subviews.first(where: { $0 is PaperPageTopBar }) {
-            bar.subviews.first { $0.accessibilityLabel == "Back" }?.isHidden = !hasBack
+        if let bar = view.subviews.compactMap({ $0 as? PaperPageTopBar }).first {
+            bar.backIsHidden = !hasBack
             for label in bar.subviews.compactMap({ $0 as? UILabel }) { label.accessibilityTraits = .header }
         }
     }

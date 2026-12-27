@@ -79,7 +79,7 @@ struct ConsentCardExplanationRenderTests {
             let card: UIView = if record.isFlowInstallSecrets {
                 FlowSecretsCardView(store: store, record: record, computerName: "Studio")
             } else {
-                ElicitationCardView(store: store, record: record)
+                try #require(ApprovalPageTests.Phone(record).view)
             }
             let host = ApprovalCardTestHost(card)
             window.rootViewController = host

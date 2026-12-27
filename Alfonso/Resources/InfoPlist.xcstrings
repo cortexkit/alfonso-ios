@@ -1,0 +1,90 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "The app’s name, below its icon on the home screen and in iOS’s own questions. A name: it stays as it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "comment": "iOS shows it in its own question, below “Alfonso would like to …”, with the buttons to allow and to refuse. Alfonso is this app’s name. The reason for asking to use the camera. A pairing code is a square code on a computer’s screen that connects the phone with that computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso uses the camera to scan pairing codes, take photos for messages and share video when you turn on the camera during a call."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription": {
+      "comment": "iOS shows it in its own question, below “Alfonso would like to …”, with the buttons to allow and to refuse. Alfonso is this app’s name. The reason for asking to use Face ID, Apple’s name for unlocking with the face. An approval: the person says yes to something that an AI partner wants to do.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso uses Face ID to confirm approvals and other sensitive actions you take."
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "comment": "iOS shows it in its own question, below “Alfonso would like to …”, with the buttons to allow and to refuse. Alfonso is this app’s name. The reason for asking to find and connect to devices on the network at home or at work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso connects directly to paired computers on the local network to reach your Fonsos."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "comment": "iOS shows it in its own question, below “Alfonso would like to …”, with the buttons to allow and to refuse. Alfonso is this app’s name. The reason for asking to use the microphone. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso uses the microphone for voice messages and calls with your Fonsos."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "comment": "iOS shows it in its own question, below “Alfonso would like to …”, with the buttons to allow and to refuse. Alfonso is this app’s name. The reason for asking to read the photos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso shows your recent photos so you can attach them to a message."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "comment": "iOS shows it in its own question, below “Alfonso would like to …”, with the buttons to allow and to refuse. Alfonso is this app’s name. The reason for asking to recognize speech.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso turns your voice recordings into text on this phone, so you can check the message before you send it."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

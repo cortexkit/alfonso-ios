@@ -17,7 +17,7 @@ extension AgentTranscriptMessage {
 @MainActor
 final class SystemPromptRowView: UIControl {
     static let height: CGFloat = 56
-    static let title = "System prompt"
+    static let title = String(localized: .Chat.contextSystemPrompt)
     static let accessibilityID = "transcript-system-prompt"
 
     private let onOpen: () -> Void
@@ -71,7 +71,7 @@ final class SystemPromptRowView: UIControl {
         accessibilityIdentifier = Self.accessibilityID
         accessibilityLabel = "\(Self.title), \(Self.detail(for: message.text))"
         accessibilityTraits = .button
-        accessibilityHint = "Opens the whole prompt."
+        accessibilityHint = String(localized: .Chat.promptHint)
         addTarget(self, action: #selector(open), for: .touchUpInside)
     }
 
@@ -87,9 +87,8 @@ final class SystemPromptRowView: UIControl {
     /// The prompt's length in words, such as "1,842 words", or "Empty".
     nonisolated static func detail(for text: String) -> String {
         let words = text.split { $0.isWhitespace || $0.isNewline }.count
-        guard words > 0 else { return "Empty" }
-        let count = words.formatted(.number.grouping(.automatic))
-        return words == 1 ? "1 word" : "\(count) words"
+        guard words > 0 else { return String(localized: .Chat.promptEmpty) }
+        return String(localized: .Chat.promptWords(count: words))
     }
 }
 
@@ -100,7 +99,7 @@ final class SystemPromptReader: UIViewController {
     private let scroll = UIScrollView()
     private let prose = UIView()
     private lazy var bar = PaperSheetBarView(title: SystemPromptRowView.title,
-        trailing: .init(title: "Done", style: .init(kind: .primary)) { [weak self] in self?.dismiss(animated: true) },
+        trailing: .init(title: String(localized: .Chat.promptDone), style: .init(kind: .primary)) { [weak self] in self?.dismiss(animated: true) },
         trailingKeepsNaturalWidth: true)
 
     private static var base: ProseStyle { ProseStyle(font: .systemFont(ofSize: 17)) }

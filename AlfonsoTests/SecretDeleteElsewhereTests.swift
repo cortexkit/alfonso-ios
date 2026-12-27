@@ -9,9 +9,9 @@ import UIKit
 /// and one of another computer, which has two synced versions.
 enum DeleteElsewhereSamples {
     static let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-        .appendingPathComponent("Fixtures/secret-delete-elsewhere-v1-pretag")
+        .appendingPathComponent("Fixtures/secret-delete-elsewhere-v1")
     /// The SHA-256 of `SHA256SUMS` itself, which lists the other files.
-    static let sumsSHA256 = "7823446d89327631f4410bf81c13fadd396f70ddf01861cb2cf81790dd70218c"
+    static let sumsSHA256 = "6220d2e37b817b31052958af207a78ec4805cf193e14b7de29e88ad3bc4909bf"
 
     static let cedar = "fed-computer:00000000000000000000000000000011"
     static let issuedAt = Date(timeIntervalSince1970: 1_700_000_000)
@@ -189,7 +189,7 @@ struct SecretDeleteElsewhereTests {
         #expect(await rig.deletes.count == 2)
         let envelope = try #require(sample["envelope_utf8"] as? String)
         #expect(try await rig.envelope() == Data(envelope.utf8))
-        #expect(rig.page.notice == "Deleted sudo.")
+        #expect(rig.page.notice?.text == "Deleted sudo.")
         #expect(rig.page.programsElsewhere.isEmpty)
         #expect(rig.page.entries.map(\.name) == ["sudo"], "Cedar's own password stays")
     }
@@ -210,7 +210,7 @@ struct SecretDeleteElsewhereTests {
         #expect(await rig.page.reviewDelete(.elsewhere(password), on: rig.page.session) == nil)
         #expect(try await rig.deletes == [prepare.request()])
         #expect(rig.maker.signatures == 0)
-        #expect(rig.page.notice == "This changed in the meantime, so nothing was deleted.")
+        #expect(rig.page.notice?.text == "This changed in the meantime, so nothing was deleted.")
         #expect(try rig.password().items == [Samples.item("01", 1), Samples.item("02", isVersion ? 2 : 3)])
     }
 
@@ -226,7 +226,7 @@ struct SecretDeleteElsewhereTests {
         let envelope = try #require(sample["envelope_utf8"] as? String)
         #expect(try await rig.envelope() == Data(envelope.utf8))
         #expect(await rig.deletes.count == 2)
-        #expect(rig.page.notice == "This changed in the meantime, so nothing was deleted.")
+        #expect(rig.page.notice?.text == "This changed in the meantime, so nothing was deleted.")
         #expect(try rig.password().items.last == Samples.item("02", 3))
     }
 
@@ -239,7 +239,7 @@ struct SecretDeleteElsewhereTests {
         #expect(try await rig.review() == nil)
         #expect(try await rig.deletes == [prepare.request()])
         #expect(rig.maker.signatures == 0)
-        #expect(rig.page.notice == "The computer refused the request (sync_update_needed).")
+        #expect(rig.page.notice?.text == "The computer refused the request (sync_update_needed).")
         #expect(rig.page.programsElsewhere.count == 1)
     }
 
@@ -379,7 +379,7 @@ struct SecretDeleteElsewhereTests {
             let review = try #require(try await rig.review())
             try await rig.vault.always(.secretList, .body(later.text()))
             await rig.page.confirmDelete(review)
-            #expect(rig.page.notice == notice)
+            #expect(rig.page.notice?.text == notice)
             #expect(await rig.deletes.count == 2, "sent again")
             #expect(rig.maker.signatures == 1)
         }
@@ -457,7 +457,7 @@ struct SecretDeleteElsewhereTests {
             "items": [["item_id": String(repeating: "a", count: 32), "version": 1] as [String: Any]],
         ] as [String: Any])])
         #expect(await rig.laptop.changes.isEmpty)
-        #expect(rig.page.notice == "The computer refused the request (sync_update_needed).")
+        #expect(rig.page.notice?.text == "The computer refused the request (sync_update_needed).")
     }
 
     /// The vault's own `sudo` and another computer's are told apart while one of them is being deleted.

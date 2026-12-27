@@ -3,9 +3,7 @@ import Foundation
 /// Deliberately not an UndispatchedCallError or a coded daemon refusal: the
 /// request may have arrived, so the existing send-failure policy holds it.
 struct OperatorCallTimedOut: Error, LocalizedError {
-    var errorDescription: String? {
-        "The privileged action did not finish within 30 seconds. It may have arrived; check the computer before acting again."
-    }
+    var errorDescription: String? { Self.sentence }
 }
 
 /// The SDK can wait in admission/reconciliation after the app hands it a call.

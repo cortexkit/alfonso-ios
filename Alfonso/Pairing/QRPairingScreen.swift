@@ -188,7 +188,7 @@ final class QRPairingController: UIViewController {
         container.backgroundColor = PaperPalette.paper
         let bar = PaperPageTopBar(title: proofTitle ? String(localized: .Pairing.proveThisApp) : String(localized: .Pairing.addComputer)) {}
         bar.frame = CGRect(x: safe.minX, y: safe.minY, width: safe.width, height: barHeight)
-        bar.subviews.first { $0.accessibilityLabel == "Back" }?.isHidden = true
+        bar.backIsHidden = true
         bar.subviews.compactMap { $0 as? UILabel }.first?.accessibilityTraits = .header
         container.addSubview(bar)
         let line = MenuFurnitureLayout.rule(view.bounds.width)

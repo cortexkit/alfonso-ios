@@ -100,7 +100,7 @@ final class FolderApprovalCoordinator {
         var message: String {
             switch self {
             case .changed: FolderApprovalRefusal.stale
-            case .notSent: "The request didn’t reach the computer."
+            case .notSent: String(localized: .FolderApprovals.foldersRequestNotSent)
             case .refused(let text): text
             }
         }

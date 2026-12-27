@@ -380,6 +380,24 @@ struct AskPhotoRenderTests {
             capability: AttachmentCapability(acceptsAttachments: true, acceptedMimeTypes: ["image/jpeg"])))
     }
 
+    /// How many pixels of a picture have the strong blue and green of the test's photo.
+    private static func photoPixels(in image: UIImage) -> Int {
+        guard let cgImage = image.cgImage else { return 0 }
+        var pixels = [UInt8](repeating: 0, count: cgImage.width * cgImage.height * 4)
+        pixels.withUnsafeMutableBytes { bytes in
+            let context = CGContext(
+                data: bytes.baseAddress, width: cgImage.width, height: cgImage.height,
+                bitsPerComponent: 8, bytesPerRow: cgImage.width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue)
+            context?.draw(cgImage, in: CGRect(x: 0, y: 0, width: cgImage.width, height: cgImage.height))
+        }
+        return stride(from: 0, to: pixels.count, by: 4).filter { offset in
+            let red = Int(pixels[offset]), green = Int(pixels[offset + 1]), blue = Int(pixels[offset + 2])
+            return red > 30 && red < 190 && green > 50 && blue > 120
+                && max(red, green, blue) - min(red, green, blue) > 80
+        }.count
+    }
+
     private func export<V: View>(_ view: V, ask: AskRequest, name: String, scheme: ColorScheme) async throws {
         let tint = AskAsker.resolve(ask, in: .shared).tint
         let paper = AskPagePaper()
@@ -406,28 +424,21 @@ struct AskPhotoRenderTests {
         }
         host.view.frame = window.bounds
         host.view.layoutIfNeeded()
-        try await Task.sleep(for: .milliseconds(400))
         let format = UIGraphicsImageRendererFormat()
         format.scale = 3
-        let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
-            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        func draw() -> UIImage {
+            UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) }
+        }
+        // The photo comes a moment after the page, on a busy computer much later.
+        var image = draw(), photoPixels = 0
+        _ = await WatchTestSupport.eventually {
+            try? await Task.sleep(for: .milliseconds(200))
+            image = draw()
+            photoPixels = Self.photoPixels(in: image)
+            return photoPixels > 5_000
         }
         #expect(image.size.width == 393)
         #expect(image.cgImage?.width == 1179)
-        let cgImage = try #require(image.cgImage)
-        var pixels = [UInt8](repeating: 0, count: cgImage.width * cgImage.height * 4)
-        pixels.withUnsafeMutableBytes { bytes in
-            let context = CGContext(
-                data: bytes.baseAddress, width: cgImage.width, height: cgImage.height,
-                bitsPerComponent: 8, bytesPerRow: cgImage.width * 4, space: CGColorSpaceCreateDeviceRGB(),
-                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue)
-            context?.draw(cgImage, in: CGRect(x: 0, y: 0, width: cgImage.width, height: cgImage.height))
-        }
-        let photoPixels = stride(from: 0, to: pixels.count, by: 4).filter { offset in
-            let red = Int(pixels[offset]), green = Int(pixels[offset + 1]), blue = Int(pixels[offset + 2])
-            return red > 30 && red < 190 && green > 50 && blue > 120
-                && max(red, green, blue) - min(red, green, blue) > 80
-        }.count
         #expect(photoPixels > 5_000, "The render must contain the coloured photo, not just a picker button.")
         let data = try #require(image.pngData())
         let name = "\(name)-\(scheme == .dark ? "dark" : "light").png"

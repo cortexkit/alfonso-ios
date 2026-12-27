@@ -13,7 +13,7 @@ import UIKit
 }
 
 /// Measure at the card's actual width so a short explanation needs no button.
-private final class ApprovalExplanation: UIView {
+final class ApprovalExplanation: UIView {
     private let full: ApprovalLiteralText
     private let unbounded: UILabel
     private let excerpt: UILabel

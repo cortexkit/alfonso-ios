@@ -54,8 +54,8 @@ final class VoiceInputButton: UIButton {
         style.baseForegroundColor = AgentPagePalette.UIColors.ink
         style.contentInsets = .zero
         configuration = style
-        accessibilityLabel = "Microphone"
-        accessibilityHint = "Hold to record a voice message."
+        accessibilityLabel = String(localized: .Voice.voiceRecordButton)
+        accessibilityHint = String(localized: .Voice.voiceRecordButtonHint)
         accessibilityIdentifier = "voice-input-button"
         isHidden = true
 

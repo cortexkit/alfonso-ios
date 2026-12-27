@@ -1,0 +1,1014 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "cancel": {
+      "comment": "Button that closes the question without opening the address or running the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "document_cannot_open": {
+      "comment": "Heading in place of a document, after a refusal; the reason follows in a line of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This document can't be opened here."
+          }
+        }
+      }
+    },
+    "document_image_undecodable": {
+      "comment": "Heading in place of a picture that a Fonso made or shared, when it is damaged or of an unknown format.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This image document could not be decoded."
+          }
+        }
+      }
+    },
+    "document_not_fetched": {
+      "comment": "Heading in place of a document, after a failure; the reason follows in a line of its own, and a button tries again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't fetch this document."
+          }
+        }
+      }
+    },
+    "document_page": {
+      "comment": "Button above a document that shows it as a finished web page. The other button is Source.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page"
+          }
+        }
+      }
+    },
+    "document_show": {
+      "comment": "VoiceOver label of the two buttons Page and Source above a document: what the reader sees.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show"
+          }
+        }
+      }
+    },
+    "document_source": {
+      "comment": "Button above a document that shows the text of its file, the source code. The other button is Page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source"
+          }
+        }
+      }
+    },
+    "document_text_undecodable": {
+      "comment": "Heading in place of a document whose content isn't readable as text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This text document could not be decoded."
+          }
+        }
+      }
+    },
+    "file_cannot_open": {
+      "comment": "Heading in place of a file, after a refusal; the reason follows in a line of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file can't be opened here."
+          }
+        }
+      }
+    },
+    "file_image_undecodable": {
+      "comment": "Heading in place of a picture whose file is damaged or of an unknown format.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This image file could not be decoded."
+          }
+        }
+      }
+    },
+    "file_kind_not_shown": {
+      "comment": "Heading in place of a file of a type that the app has no reader for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This kind of file can't be shown here."
+          }
+        }
+      }
+    },
+    "file_not_fetched": {
+      "comment": "Heading in place of a file, after a failure; the reason follows in a line of its own, and a button tries again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't fetch this file."
+          }
+        }
+      }
+    },
+    "file_text_undecodable": {
+      "comment": "Heading in place of a file whose content isn't readable as text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This text file could not be decoded."
+          }
+        }
+      }
+    },
+    "left_denied": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name. “It” is the file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the Fonso isn't allowed to read it"
+          }
+        }
+      }
+    },
+    "left_missing": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not found"
+          }
+        }
+      }
+    },
+    "left_not_attached": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name. The page belongs to a question that a Fonso has asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not attached to this question"
+          }
+        }
+      }
+    },
+    "left_not_in_folder": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not a file in the page's folder"
+          }
+        }
+      }
+    },
+    "left_other": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name. Shown when the reason is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "left out"
+          }
+        }
+      }
+    },
+    "left_out_many": {
+      "comment": "Line under a web page made by a Fonso that is missing some of its parts. count: always more than one. files: up to three file names, each with the reason in brackets, such as style.css (not found), logo.png (too large).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ files were left out: %(files)@."
+          }
+        }
+      }
+    },
+    "left_out_more": {
+      "comment": "Line under a web page made by a Fonso that is missing some of its parts. count: always more than three. files: three file names, each with the reason in brackets. more: how many files the line doesn't name, such as 2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ files were left out: %(files)@, and %(more)@ more."
+          }
+        }
+      }
+    },
+    "left_page_too_large": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name. The other files together had reached the limit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the page was already too large"
+          }
+        }
+      }
+    },
+    "left_remote": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name. The file would have to be loaded from the internet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on the web, which this page can't reach"
+          }
+        }
+      }
+    },
+    "left_source_changed": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name. The page was saved as a copy. “It” is the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the page's original file has changed since it was saved"
+          }
+        }
+      }
+    },
+    "left_source_missing": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name. The page was saved as a copy; the file it was copied from is gone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the page's original file can't be found"
+          }
+        }
+      }
+    },
+    "left_source_unread": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the Fonso's files can't be read right now"
+          }
+        }
+      }
+    },
+    "left_too_deep": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name. A file that another file names, which another file names, and so on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "linked too deeply"
+          }
+        }
+      }
+    },
+    "left_too_large": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name. The file is too large.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too large"
+          }
+        }
+      }
+    },
+    "left_too_long": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "took too long to read"
+          }
+        }
+      }
+    },
+    "left_too_many": {
+      "comment": "Why a file is missing from a page: the end of a line such as “style.css was left out: too large.”, or in brackets after the file's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the page already had too many files"
+          }
+        }
+      }
+    },
+    "page_address_ask": {
+      "comment": "Heading of a question; the web address follows. A page made by a Fonso asked for it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open this address in your browser?"
+          }
+        }
+      }
+    },
+    "page_address_note": {
+      "comment": "Last line under “Open this address in your browser?” “It” is the web address. Sign-ins: the reader stays signed in to web sites in the browser.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The page asked to open it. Your browser opens it with your usual sign-ins."
+          }
+        }
+      }
+    },
+    "page_cannot_show": {
+      "comment": "Heading in place of a web page made by a Fonso, after a refusal; the reason follows in a line of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This page can't be shown."
+          }
+        }
+      }
+    },
+    "page_file_left_out": {
+      "comment": "Line under a web page made by a Fonso that is missing one of its parts. file: a file name, such as style.css. why: the reason, such as “too large” or “the Fonso isn't allowed to read it”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(file)@ was left out: %(why)@."
+          }
+        }
+      }
+    },
+    "page_link_ask": {
+      "comment": "Question before the app opens a link whose text names another web address than the one it leads to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open this link?"
+          }
+        }
+      }
+    },
+    "page_link_differs": {
+      "comment": "Line under “Open this link?” says: the web site that the link's text names, such as bank.com. leads: the web site that it opens, such as example.com.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This link says %(says)@, but it leads to %(leads)@."
+          }
+        }
+      }
+    },
+    "page_lockdown_offer": {
+      "comment": "Line under a web page made by a Fonso, beside the button Run fully. Lockdown Mode is the name of Apple's protected mode, as in the iPhone's Settings. WebAssembly is a technique for fast programs in web pages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lockdown Mode · 3D and WebAssembly off"
+          }
+        }
+      }
+    },
+    "page_lockdown_phone": {
+      "comment": "Line under a web page made by a Fonso. Lockdown Mode is the name of Apple's protected mode, as in the iPhone's Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your phone is in Lockdown Mode, so 3D graphics and WebAssembly are off."
+          }
+        }
+      }
+    },
+    "page_not_prepared": {
+      "comment": "Heading in place of a web page made by a Fonso, after a failure; the reason follows in a line of its own, and a button tries again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't prepare this page."
+          }
+        }
+      }
+    },
+    "page_open": {
+      "comment": "Button that opens a web address in the browser.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "page_open_site": {
+      "comment": "Button that opens a link after the app has warned that it leads elsewhere. site: the name of the web site, such as example.com.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open %(site)@"
+          }
+        }
+      }
+    },
+    "page_preparing": {
+      "comment": "Shown with a spinning wheel before a web page made by a Fonso opens; the computer collects its files. computer: the name of the paired computer that holds the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing the page on %(computer)@"
+          }
+        }
+      }
+    },
+    "page_preparing__the_computer": {
+      "comment": "Shown with a spinning wheel before a web page made by a Fonso opens; the computer collects its files. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing the page on the computer"
+          }
+        }
+      }
+    },
+    "page_run_ask": {
+      "comment": "Heading of the question after the button Run fully: whether to run a web page without the protection of Lockdown Mode.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run this page fully?"
+          }
+        }
+      }
+    },
+    "page_run_fully": {
+      "comment": "Button beside the line about Lockdown Mode under a web page, and in the question that follows: run the page without that protection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run fully"
+          }
+        }
+      }
+    },
+    "page_run_remembered": {
+      "comment": "Last line under “Run this page fully?” “It” is the phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The phone remembers this for this page. If the page changes, it asks again."
+          }
+        }
+      }
+    },
+    "page_run_risk": {
+      "comment": "Explanation under “Run this page fully?” WebAssembly is a technique for fast programs in web pages. “Run fully” is the button's title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This turns on 3D graphics, WebAssembly and faster scripts. These are the parts of the browser most often used to attack phones, so run fully only pages you trust."
+          }
+        }
+      }
+    },
+    "page_session_unclear": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. A session is one run of the Fonso's program; it has several. computer: the name of the paired computer that holds the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ couldn't tell which of this Fonso's sessions should read the page."
+          }
+        }
+      }
+    },
+    "page_session_unclear__the_computer": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. A session is one run of the Fonso's program; it has several. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't tell which of this Fonso's sessions should read the page."
+          }
+        }
+      }
+    },
+    "page_session_unknown": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. A session is one run of the Fonso's program. computer: the name of the paired computer that holds the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't know this Fonso's session anymore."
+          }
+        }
+      }
+    },
+    "page_session_unknown__the_computer": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. A session is one run of the Fonso's program. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't know this Fonso's session anymore."
+          }
+        }
+      }
+    },
+    "page_stopped": {
+      "comment": "Heading in place of a web page that iOS has ended, for example because memory ran out.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The page stopped."
+          }
+        }
+      }
+    },
+    "page_stopped_do": {
+      "comment": "Line under “The page stopped.” It means the button Try again below it. “It” is the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again to show it again."
+          }
+        }
+      }
+    },
+    "pdf_password": {
+      "comment": "Heading in place of a PDF file that is locked. The app can't ask for the password.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This PDF needs a password."
+          }
+        }
+      }
+    },
+    "pdf_unreadable": {
+      "comment": "Heading in place of a PDF file that is damaged.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This PDF couldn't be opened."
+          }
+        }
+      }
+    },
+    "symbol_document": {
+      "comment": "VoiceOver label of the picture of a sheet of paper above the notice that a file can't be shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document"
+          }
+        }
+      }
+    },
+    "symbol_locked": {
+      "comment": "VoiceOver label of the picture of a padlock above the notice that a PDF file needs a password.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked"
+          }
+        }
+      }
+    },
+    "symbol_stop": {
+      "comment": "VoiceOver label of the crossed circle above a refusal, as on a traffic sign. Not a button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "symbol_warning": {
+      "comment": "VoiceOver label of the triangle with an exclamation mark above a failure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning"
+          }
+        }
+      }
+    },
+    "web_artifact_gone": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. computer: the name of the paired computer that holds the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't have this file anymore."
+          }
+        }
+      }
+    },
+    "web_artifact_gone__the_computer": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't have this file anymore."
+          }
+        }
+      }
+    },
+    "web_busy": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. computer: the name of the paired computer that holds the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ is busy preparing other pages."
+          }
+        }
+      }
+    },
+    "web_busy__the_computer": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer is busy preparing other pages."
+          }
+        }
+      }
+    },
+    "web_failed": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. Shown when no better reason is known. computer: the name of the paired computer that holds the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ couldn't prepare this page."
+          }
+        }
+      }
+    },
+    "web_failed__the_computer": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. Shown when no better reason is known. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't prepare this page."
+          }
+        }
+      }
+    },
+    "web_files_unreadable": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. The files are parts of a web page, such as pictures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some of the page's files couldn't be read while it was being prepared."
+          }
+        }
+      }
+    },
+    "web_link": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. It was opened from a Fonso's list of files and is only a web address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a link, with no page to show."
+          }
+        }
+      }
+    },
+    "web_link_attached": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. It was attached to a question of a Fonso and is only a web address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This attachment is a link, with no page to show."
+          }
+        }
+      }
+    },
+    "web_no_copy": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. The computer's disk may be full. computer: the name of the paired computer that holds the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ couldn't keep a copy of this page to prepare it."
+          }
+        }
+      }
+    },
+    "web_no_copy__the_computer": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. The computer's disk may be full. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't keep a copy of this page to prepare it."
+          }
+        }
+      }
+    },
+    "web_not_a_page": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file isn't a web page."
+          }
+        }
+      }
+    },
+    "web_not_accepted": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. What arrived was damaged or not allowed. computer: the name of the paired computer that holds the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The page %(computer)@ sent didn't pass the phone's checks."
+          }
+        }
+      }
+    },
+    "web_not_accepted__the_computer": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. What arrived was damaged or not allowed. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The page the computer sent didn't pass the phone's checks."
+          }
+        }
+      }
+    },
+    "web_not_connected": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. The Fonso's program isn't running on its computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso isn't connected right now, so its page can't be read."
+          }
+        }
+      }
+    },
+    "web_not_offered": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. The Fonso's setup doesn't support it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso can't share its pages with the phone."
+          }
+        }
+      }
+    },
+    "web_not_on_question": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. The question that a Fonso asked no longer has this attachment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This attachment isn't part of this question."
+          }
+        }
+      }
+    },
+    "web_not_paired": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. computer: the name of the paired computer that holds the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ only prepares pages for the phone paired with it."
+          }
+        }
+      }
+    },
+    "web_not_paired__the_computer": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer only prepares pages for the phone paired with it."
+          }
+        }
+      }
+    },
+    "web_not_readable": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. The Fonso isn't allowed to open the file, or can't find it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso can't read this page."
+          }
+        }
+      }
+    },
+    "web_not_understood": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. The app and the programs on the computer may not fit together. computer: the name of the paired computer that holds the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't understand the phone's request for this page."
+          }
+        }
+      }
+    },
+    "web_not_understood__the_computer": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. The app and the programs on the computer may not fit together. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer didn't understand the phone's request for this page."
+          }
+        }
+      }
+    },
+    "web_question_gone": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. The page was attached to a question that a Fonso had asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This question isn't available anymore."
+          }
+        }
+      }
+    },
+    "web_reader_refused": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. The file reader is the program that opens files for the Fonso. computer: the name of the paired computer that holds the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso's file reader refused %(computer)@'s request for this page."
+          }
+        }
+      }
+    },
+    "web_reader_refused__the_computer": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown. The file reader is the program that opens files for the Fonso. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso's file reader refused the computer's request for this page."
+          }
+        }
+      }
+    },
+    "web_too_large": {
+      "comment": "Line under the notice that a web page made by a Fonso can't be shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This page is too large to open on the phone."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

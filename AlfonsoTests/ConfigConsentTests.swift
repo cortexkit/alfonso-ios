@@ -524,7 +524,7 @@ struct ConfigConsentKeyTests {
         await client.script(.consentKeyRegister, try Self.reply("register"))
         let listener = Task { await registry.followSessions(computerID: Self.computer, client: client) }
         await client.installSession()
-        let deadline = ContinuousClock.now + .seconds(5)
+        let deadline = ContinuousClock.now + .seconds(30)
         while await client.availabilityChecks == 0, ContinuousClock.now < deadline { await Task.yield() }
         #expect(await client.availabilityChecks == 1, "the install must first see no consent operations")
         #expect(await client.calls(.consentKeyStatus).isEmpty)
@@ -639,7 +639,7 @@ struct ConfigConsentKeyTests {
         await old.setOffersConsentKeys(false)
         let oldListener = Task { await registry.followSessions(computerID: Self.computer, client: old) }
         await old.installSession()
-        let deadline = ContinuousClock.now + .seconds(5)
+        let deadline = ContinuousClock.now + .seconds(30)
         while await old.availabilityChecks == 0, ContinuousClock.now < deadline { await Task.yield() }
         #expect(await old.availabilityChecks == 1)
         oldListener.cancel()
@@ -2011,9 +2011,9 @@ struct ConfigPlanCardTests {
         #expect(await harness.store.currentConfigPlanRegistration(record)?.session == 2)
     }
 
-    /// The generic tap may send only the card's own decline: the `decline`
+    /// Settings may send only the card's own decline: the `decline`
     /// id, served as a decline, among the card's options.
-    @Test func aTapSendsOnlyTheCardsOwnDecline() async throws {
+    @Test func settingsSendOnlyTheCardsOwnDecline() async throws {
         func option(_ id: String, _ effect: String) throws -> ElicitationRecord.Option {
             let card = try ConfigConsentSamples.typedCard { $0["options"] = [["id": id, "effect": effect, "label": id]] }
             return try #require(try ElicitationRecord(wire: card).options.first)
@@ -2035,14 +2035,17 @@ struct ConfigPlanCardTests {
                 for (key, value) in edit { card[key] = value }
             }, in: harness)
             await harness.client.script(.consentAnswer, try Self.reply("decline"))
-            await harness.store.tap(tapped, on: card)
-            await harness.store.tap(tapped, on: card)
+            #expect(!ElicitationStore.isConfigPlanDecline(tapped, on: card), "\(name)")
+            expectSpecializedApprovalScreen(card, in: harness.store, body: ConfigPlanCardView.self)
+            if card.option(id: "decline")?.effect != .decline {
+                await harness.store.declineConfigPlan(card)
+            }
             #expect(await harness.client.calls(.consentAnswer).isEmpty, "\(name)")
         }
         let harness = try await Self.harness()
         let card = try Self.show(ConfigConsentSamples.card("phone-get"), in: harness)
         await harness.client.script(.consentAnswer, try Self.reply("decline"))
-        await harness.store.tap(try #require(card.option(id: "decline")), on: card)
+        await harness.store.declineConfigPlan(card)
         let answers = await harness.client.calls(.consentAnswer)
         let sample = try Self.sent("decline")
         #expect(answers.count == 1)

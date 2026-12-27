@@ -47,10 +47,10 @@ struct SecretListCards {
     /// statement is being asked for, "Deleting…" while the signed delete is
     /// on its way, and the button's own words otherwise.
     static func deleteTitle(_ target: SecretDeleteTarget.ID, checking: SecretDeleteTarget.ID?, deleting: SecretDeleteTarget.ID?) -> String {
-        if checking == target { return "Checking…" }
-        if deleting == target { return "Deleting…" }
+        if checking == target { return String(localized: .Secrets.foldersChecking) }
+        if deleting == target { return String(localized: .Secrets.secretDeleting) }
         return switch target {
-        case let .own(name), let .elsewhere(_, name): "Delete \(name)"
+        case let .own(name), let .elsewhere(_, name): String(localized: .Secrets.secretDelete(name: name))
         }
     }
 
@@ -162,12 +162,14 @@ struct SecretListCards {
     /// listed it can delete it; without the button the card says no more about an unpaired computer than that it isn't paired.
     func program(_ card: SecretsOnOneComputer.ProgramCard) -> MenuBox {
         let program = card.program
-        let computer = switch card.place {
-        case let .paired(name): name
-        case let .unpaired(digits): card.deletable == nil ? SecretFleetPresentation.unpairedInLine : SecretFleetPresentation.unpairedWithDigits(digits)
+        let tag = switch card.place {
+        case let .paired(name): SignInsWords.onlyOn(name)
+        // The digits tell it apart from another computer where the person can delete the password.
+        case let .unpaired(digits):
+            String(localized: card.deletable == nil ? .Secrets.secretOnlyOnUnpaired : .Secrets.secretOnlyOnUnpairedId(digits: digits))
         }
         var rows = [name(program.name, kind: SecretPresentation.kindLabel(SecretModule.Kind.localProgram.rawValue),
-                         tag: SignInsWords.onlyOn(computer), header: true)]
+                         tag: tag, header: true)]
         if let scope = program.scope { rows.append(layout.scopedDetails(SecretPresentation.useDetails(.localProgram(scope)), width: inner)) }
         let id = SecretInventoryCards.ID.program(on: program.memberID, name: program.name)
         guard let deletable = card.deletable else {
@@ -179,7 +181,7 @@ struct SecretListCards {
     }
 
     func sshKey(_ key: SecretSSHKeySummary) -> MenuBox {
-        var rows = [name(key.credentialID, kind: "ssh key", header: false).inset(x: 16, width: width),
+        var rows = [name(key.credentialID, kind: String(localized: .Secrets.secretSshKey), header: false).inset(x: 16, width: width),
                     layout.text(key.fingerprint, .detail, width: inner, selectable: true).inset(x: 16, width: width)]
         if let fleet {
             for grant in fleet.catchUpComplete ? key.fleetGrants : [] {
@@ -318,9 +320,12 @@ struct SecretListCards {
         let stacked = layout.category.isAccessibilityCategory
         let chevron = layout.icon("chevron.right", size: SecretTypography.chip.font(layout.category).pointSize,
                                   color: Palette.ink, weight: .semibold)
-        let button = layout.button("Flow", .secondary, width: stacked ? inner : inner * 0.45, compact: true, enabled: loadingFlowID == nil,
+        let button = layout.button(String(localized: .Secrets.secretFlow), .secondary, width: stacked ? inner : inner * 0.45,
+                                   compact: true, enabled: loadingFlowID == nil,
                                    leading: loadingFlowID == grant.grantID ? SecretGrantRow.spinner(size: 12, color: Palette.inkSoft) : nil,
-                                   trailing: chevron, accessibilityLabel: "Open flow \(grant.flowID)", gap: 6) { openFlow(grant, secretName) }
+                                   trailing: chevron, accessibilityLabel: String(localized: .Secrets.secretOpenFlow(flow: grant.flowID)), gap: 6) {
+            openFlow(grant, secretName)
+        }
         let textWidth = stacked || !offersActions ? inner : max(1, inner - button.size.width - 32)
         var lines = [layout.text(SecretPresentation.flowHolder(grant), .row, width: textWidth),
                      layout.text(SecretPresentation.flowGrantDetails(grant, now: now), .meta, Palette.inkSoft, width: textWidth)]
@@ -395,8 +400,8 @@ struct SecretGrantRow {
         let faceWidth: CGFloat = agent == nil ? 0 : 42
         let wordsWidth = max(1, width - 32 - faceWidth)
         let button: MenuBox? = isRevoking ? MenuBox.line([Self.spinner(size: 12, color: Palette.inkSoft),
-            layout.text("Revoking…", .meta, Palette.inkSoft, width: max(1, width * 0.4 - 18))], gap: 6) :
-            offersRevoke ? layout.button("Revoke", .destructive, width: stacked ? wordsWidth : width * 0.42, compact: true,
+            layout.text(String(localized: .Secrets.permRevoking), .meta, Palette.inkSoft, width: max(1, width * 0.4 - 18))], gap: 6) :
+            offersRevoke ? layout.button(String(localized: .Secrets.secretRevoke), .destructive, width: stacked ? wordsWidth : width * 0.42, compact: true,
                                          perform: revoke) : nil
         let inner = stacked ? wordsWidth : max(1, wordsWidth - (button.map { 31 + $0.size.width } ?? 0))
         var words = [layout.text(accessibilityLabel, .row, width: inner)]

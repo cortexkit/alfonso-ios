@@ -1,0 +1,534 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "artifact_diff": {
+      "comment": "Kind of a file, in the grey line under its title in a Fonso's list of files; its size may follow after a middle dot, as in “Diff · 412 KB”. A file that lists changed lines of program code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diff"
+          }
+        }
+      }
+    },
+    "artifact_done": {
+      "comment": "Grey line under a file's title in a Fonso's list of files: every note on it has been dealt with. notes: how many there are, such as 2 notes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done · %(notes)@"
+          }
+        }
+      }
+    },
+    "artifact_file": {
+      "comment": "Kind of a file, in the grey line under its title in a Fonso's list of files; its size may follow after a middle dot, as in “File · 412 KB”. Shown when nothing better is known about it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        }
+      }
+    },
+    "artifact_image": {
+      "comment": "Kind of a file, in the grey line under its title in a Fonso's list of files; its size may follow after a middle dot, as in “Image · 412 KB”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image"
+          }
+        }
+      }
+    },
+    "artifact_link": {
+      "comment": "Kind of a file, in the grey line under its title in a Fonso's list of files; its size may follow after a middle dot, as in “Link · 412 KB”. Shown for a web address whose site the app can't name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link"
+          }
+        }
+      }
+    },
+    "artifact_markdown": {
+      "comment": "Kind of a file, in the grey line under its title in a Fonso's list of files; its size may follow after a middle dot, as in “Markdown · 412 KB”. The name of a text format; usually not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown"
+          }
+        }
+      }
+    },
+    "artifacts_tab": {
+      "comment": "Tab on a Fonso's page: the files, links and documents that it has made or shared.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artifacts"
+          }
+        }
+      }
+    },
+    "board_tab": {
+      "comment": "Tab on a Fonso's page: the list of its current work, like cards on a board.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Board"
+          }
+        }
+      }
+    },
+    "doc_damaged": {
+      "comment": "Why a file can't be opened: what arrived isn't what the computer holds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file changed on the way to the phone. Try again."
+          }
+        }
+      }
+    },
+    "doc_not_offered": {
+      "comment": "Line under the notice that a file can't be opened: this phone may not read it. “It” is the file. computer: the name of the paired computer that holds the file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't share it with the phone."
+          }
+        }
+      }
+    },
+    "doc_not_offered__the_computer": {
+      "comment": "Line under the notice that a file can't be opened: this phone may not read it. “It” is the file. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't share it with the phone."
+          }
+        }
+      }
+    },
+    "doc_refused": {
+      "comment": "Line under the notice that a file can't be opened. computer: the name of the paired computer that holds the file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ refused to send this file."
+          }
+        }
+      }
+    },
+    "doc_refused__the_computer": {
+      "comment": "Line under the notice that a file can't be opened. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer refused to send this file."
+          }
+        }
+      }
+    },
+    "doc_text": {
+      "comment": "Kind of a file, in the grey line under its title in a Fonso's list of files; its size may follow after a middle dot, as in “Text · 412 KB”. A plain text file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        }
+      }
+    },
+    "doc_video": {
+      "comment": "Kind of a file, in the grey line under its title in a Fonso's list of files; its size may follow after a middle dot, as in “Video · 412 KB”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        }
+      }
+    },
+    "doc_video_stopped": {
+      "comment": "Line under the notice that a video couldn't be played.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The video stopped loading."
+          }
+        }
+      }
+    },
+    "file_gone_there": {
+      "comment": "Line under the notice that a file can't be opened. “It” is the file. computer: the name of the paired computer that holds the file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't have it anymore."
+          }
+        }
+      }
+    },
+    "file_gone_there__the_computer": {
+      "comment": "Line under the notice that a file can't be opened. “It” is the file. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't have it anymore."
+          }
+        }
+      }
+    },
+    "file_is_link": {
+      "comment": "Line under the notice that an attachment can't be opened: it is only a web address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's a link, with no file to show."
+          }
+        }
+      }
+    },
+    "file_not_loaded": {
+      "comment": "Why a file can't be opened, when nothing more is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file didn't finish loading. Try again."
+          }
+        }
+      }
+    },
+    "file_still_written": {
+      "comment": "Why a file can't be opened: a Fonso is still saving it on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file is still being written. Try again once it has finished."
+          }
+        }
+      }
+    },
+    "file_too_large": {
+      "comment": "Why a file that is attached to a question or listed by a Fonso can't be opened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This attachment is too large to open on the phone."
+          }
+        }
+      }
+    },
+    "note_count": {
+      "comment": "How many notes the reader has written on a file. It fills the place in “Done · 2 notes”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld note"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld notes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes_none": {
+      "comment": "Grey line under the title of a file that is up for review, in a Fonso's list of files.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No notes"
+          }
+        }
+      }
+    },
+    "notes_open_count": {
+      "comment": "Grey line under a file's title in a Fonso's list of files: this many of the reader's notes on the file haven't been dealt with.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld open note"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld open notes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "size_bytes": {
+      "comment": "Size of a small file, as in “Text · 512 bytes”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld byte"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bytes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "size_gb": {
+      "comment": "Size of a file in gigabytes, as in “MP4 · 1.2 GB”. count: a number with at most one decimal, such as 1.2.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ GB"
+          }
+        }
+      }
+    },
+    "size_kb": {
+      "comment": "Size of a file in kilobytes, as in “PNG · 412 KB”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lld KB"
+          }
+        }
+      }
+    },
+    "size_mb": {
+      "comment": "Size of a file in megabytes, as in “PDF · 3.4 MB”. count: a number with at most one decimal, such as 3.4.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ MB"
+          }
+        }
+      }
+    },
+    "symbol_stop": {
+      "comment": "VoiceOver label of the crossed circle above a refusal, as on a traffic sign. Not a button.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "symbol_waiting": {
+      "comment": "VoiceOver label of the hourglass above the notice that a video isn't finished.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration"
+          }
+        }
+      }
+    },
+    "symbol_warning": {
+      "comment": "VoiceOver label of the triangle with an exclamation mark above a failure.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning"
+          }
+        }
+      }
+    },
+    "video_cannot_play": {
+      "comment": "Heading in place of a video that this phone can't show; the reason follows in a line of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This video can't be played here."
+          }
+        }
+      }
+    },
+    "video_failed": {
+      "comment": "Heading in place of a video after a failure; the reason follows in a line of its own, and a button tries again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't play this video."
+          }
+        }
+      }
+    },
+    "video_fetching": {
+      "comment": "Shown with a spinning wheel while a video is being prepared for playing. computer: the name of the paired computer that holds the file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fetching from %(computer)@"
+          }
+        }
+      }
+    },
+    "video_fetching__the_computer": {
+      "comment": "Shown with a spinning wheel while a video is being prepared for playing. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fetching from the computer"
+          }
+        }
+      }
+    },
+    "video_not_loaded": {
+      "comment": "Line under the notice that a video couldn't be played, when nothing more is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The video didn't load."
+          }
+        }
+      }
+    },
+    "video_not_streamed": {
+      "comment": "Line under the notice that a video can't be played. “It” is the computer, whose programs are too old. computer: the name of the paired computer that holds the file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ can't stream video to the phone yet. Updating it adds this."
+          }
+        }
+      }
+    },
+    "video_not_streamed__the_computer": {
+      "comment": "Line under the notice that a video can't be played. “It” is the computer, whose programs are too old. Use this form when the computer's name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer can't stream video to the phone yet. Updating it adds this."
+          }
+        }
+      }
+    },
+    "video_plays_later": {
+      "comment": "Line under the heading “This video is still being written.” “It” is the video.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It plays once your Fonso has finished it."
+          }
+        }
+      }
+    },
+    "video_still_written": {
+      "comment": "Heading in place of a video that a Fonso is still saving on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This video is still being written."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

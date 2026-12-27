@@ -261,13 +261,6 @@ struct GrantBatchReviewTests {
         #expect(!original.keepsGrantReviewOpen(with: changedBytes))
         #expect(!changedBytes.keepsGrantReviewOpen(with: original))
 
-        var consoleWire = fixtures.batch(entries)
-        consoleWire["atConsole"] = "console"
-        let console = try ElicitationRecord(wire: consoleWire)
-        #expect(console.permissionCard != nil)
-        #expect(original.sameGrantStatement(as: console) && console.sameGrantStatement(as: original))
-        #expect(!original.keepsGrantReviewOpen(with: console) && !console.keepsGrantReviewOpen(with: original))
-
         var answeredWire = fixtures.batch(entries)
         answeredWire["state"] = "answered"
         answeredWire["answeredChoiceId"] = "decline"

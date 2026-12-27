@@ -42,14 +42,6 @@ struct ChatApproval: Equatable, Sendable {
     let output: String
     let name: String
 
-    var title: String { kind == "transcription" ? "Transcribe \(output)" : "Make \(output)" }
-
-    var detail: String {
-        let who = row.from.kind == "worker" ? "\(name)’s worker" : name
-        let opened = Date(timeIntervalSince1970: Double(row.openedAtMs) / 1000)
-        return "\(who) · \(opened.formatted(date: .omitted, time: .shortened))"
-    }
-
     /// Jobs can be listed before their card, outlive it, and move between
     /// chats. Only the Approvals card ID links the two lists. A spending
     /// request ID or a job key can outlive that particular card.

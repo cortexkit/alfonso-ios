@@ -41,7 +41,7 @@
     ],
     "frame" : [
       [
-        18.000000000000004,
+        18,
         130
       ],
       [
@@ -60,7 +60,7 @@
     "frame" : [
       [
         36,
-        184.33333333333331
+        184.33333333333334
       ],
       [
         133,
@@ -117,31 +117,13 @@
         302
       ],
       [
-        316,
-        36
-      ]
-    ],
-    "label" : "This request can't be read here, so it can only be declined.",
-    "readingOrder" : 6,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        37.5,
-        350
-      ],
-      [
-        279,
+        330,
         18
       ]
     ],
     "label" : "Answer within 1 min to continue now",
-    "readingOrder" : 7,
-    "traits" : 64
+    "readingOrder" : 6,
+    "traits" : 576
   },
   {
     "customActions" : [
@@ -149,15 +131,33 @@
     ],
     "frame" : [
       [
-        36.93333333333333,
-        374.44
+        36,
+        326
       ],
       [
-        118.66666666666666,
-        14.333333333333314
+        330,
+        18
       ]
     ],
     "label" : "Expires in 10 min",
+    "readingOrder" : 7,
+    "traits" : 576
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        384
+      ],
+      [
+        144,
+        14.333333333333314
+      ]
+    ],
+    "label" : "WHAT PLEX WILL DO",
     "readingOrder" : 8,
     "traits" : 64
   },
@@ -167,15 +167,15 @@
     ],
     "frame" : [
       [
-        20,
-        428.77333333333337
+        32,
+        420.3333333333333
       ],
       [
-        144,
-        14.333333333333314
+        338,
+        54
       ]
     ],
-    "label" : "WHAT PLEX WILL DO",
+    "label" : "Copy the github.com session cookie from Chrome into the Fonso's own browser, then open the pull request it was asked to review.",
     "readingOrder" : 9,
     "traits" : 64
   },
@@ -185,15 +185,15 @@
     ],
     "frame" : [
       [
-        32,
-        465.1066666666667
+        20,
+        510.33333333333337
       ],
       [
-        338,
-        54
+        58.66666666666666,
+        14.333333333333371
       ]
     ],
-    "label" : "Copy the github.com session cookie from Chrome into the Fonso's own browser, then open the pull request it was asked to review.",
+    "label" : "DETAILS",
     "readingOrder" : 10,
     "traits" : 64
   },
@@ -204,16 +204,16 @@
     "frame" : [
       [
         32,
-        569.1066666666667
+        546.6666666666667
       ],
       [
-        338,
-        27.33333333333337
+        41,
+        14.333333333333371
       ]
     ],
-    "label" : "Details",
+    "label" : "Origins",
     "readingOrder" : 11,
-    "traits" : 1
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -221,15 +221,15 @@
     ],
     "frame" : [
       [
-        20,
-        632.44
+        32,
+        563
       ],
       [
-        103.66666666666667,
-        14.333333333333371
+        283.6666666666667,
+        18
       ]
     ],
-    "label" : "YOUR ANSWER",
+    "label" : "https://github.com, https://api.github.com",
     "readingOrder" : 12,
     "traits" : 64
   },
@@ -239,8 +239,134 @@
     ],
     "frame" : [
       [
+        32,
+        591
+      ],
+      [
+        46.66666666666666,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Browser",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        607.3333333333334
+      ],
+      [
+        145.33333333333334,
+        18
+      ]
+    ],
+    "label" : "Chrome, profile Work",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        635.3333333333334
+      ],
+      [
+        47.33333333333334,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Account",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        651.6666666666667
+      ],
+      [
+        139.33333333333334,
+        18
+      ]
+    ],
+    "label" : "robin@example.com",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        679.6666666666667
+      ],
+      [
+        26.33333333333333,
+        14.333333333333371
+      ]
+    ],
+    "label" : "Kept",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32,
+        696
+      ],
+      [
+        139.66666666666666,
+        18
+      ]
+    ],
+    "label" : "For this session only",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        23.5,
+        750
+      ],
+      [
+        356.5,
+        54
+      ]
+    ],
+    "label" : "Something has to be typed in for this, and this version of Alfonso can’t do that yet. You can still decline it.",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
         18,
-        654.7733333333333
+        826
       ],
       [
         366,
@@ -248,7 +374,25 @@
       ]
     ],
     "label" : "Don't allow",
-    "readingOrder" : 13,
+    "readingOrder" : 20,
     "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        22,
+        881.3333333333334
+      ],
+      [
+        189.66666666666666,
+        14.333333333333371
+      ]
+    ],
+    "label" : "If you don’t answer: “Don't allow”",
+    "readingOrder" : 21,
+    "traits" : 64
   }
 ]

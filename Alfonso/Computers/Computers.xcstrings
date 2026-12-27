@@ -1,6 +1,54 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "absent_account_away": {
+      "comment": "On the page of one computer, below “Not answering”: the app asks the account service for the computer's address on the internet, and got no answer. computer: the computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't ask for the way to %(computer)@. Your account can't be reached right now."
+          }
+        }
+      }
+    },
+    "absent_from_account": {
+      "comment": "In the row of a computer, in place of its state: it was one of the person's devices and no longer is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isn't in your account any more"
+          }
+        }
+      }
+    },
+    "absent_maybe_unpaired": {
+      "comment": "On the page of one computer, below “Not answering”: the computer turns each connection away, as it does with a phone it doesn't know. There: on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone may have been unpaired there."
+          }
+        }
+      }
+    },
+    "absent_remove": {
+      "comment": "On the page of a computer that is no longer in the person's account. “It” is the computer; a button that removes it stands below.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you don't use it any more, remove it below."
+          }
+        }
+      }
+    },
     "account_not_read": {
       "comment": "Error below the list of computers on the account.",
       "extractionState": "manual",
@@ -141,30 +189,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "When this is off, the bell never lists The computer, even while it isn't answering."
-          }
-        }
-      }
-    },
-    "computer_key_mark": {
-      "comment": "Stands after the name of a computer when two have the same name, such as “Studio · Key 4f2a91c0”. key: the first letters and digits of the computer’s code.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Key %(key)@"
-          }
-        }
-      }
-    },
-    "computer_without_name": {
-      "comment": "In the place of a computer’s name, when it has none.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Computer"
           }
         }
       }

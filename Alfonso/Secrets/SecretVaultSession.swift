@@ -230,19 +230,6 @@ enum SecretDeleteOutcome: Equatable, Sendable {
 /// Every request goes to the client of the computer the page was opened for,
 /// and each body is exactly the operation's own fields (`SecretRequest`).
 actor SecretVaultSession {
-    /// The fixed sentence the Face ID prompt shows for a delete. App text, never
-    /// text a computer sent.
-    static let deleteReason = "Delete this secret from the computer."
-
-    /// The fixed sentence the Face ID prompt shows when allowing an agent to
-    /// use a secret.
-    static let approveReason = "Let a Fonso use a secret on the computer."
-
-    /// The fixed sentence the Face ID prompt shows when allowing a flow being
-    /// installed to use secrets. App text, never the flow's name or anything
-    /// else a computer sent.
-    static let flowApproveReason = "Install a flow and let it use secrets on the computer."
-
     /// How many times a deposit is sent before the screen is told.
     static let depositAttempts = 3
 
@@ -498,7 +485,7 @@ actor SecretVaultSession {
     /// id when the answer is lost or the vault asks for another try. A resend
     /// whose first copy landed answers `already_stored`, which is success.
     func send(_ pending: SecretPendingDeposit) async -> SecretDepositOutcome {
-        var lastFailure = SecretCallFailure.transport("The computer didn't answer.")
+        var lastFailure = SecretCallFailure.transport(SecretCallFailure.noAnswerSentence)
         for _ in 0..<Self.depositAttempts {
             do {
                 let status = try await registered { () async throws(SecretCallFailure) -> SecretReply.DepositStatus in

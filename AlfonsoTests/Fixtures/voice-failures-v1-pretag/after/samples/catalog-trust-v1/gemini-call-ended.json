@@ -1,0 +1,24 @@
+{
+  "event": {
+    "at_ms": 1003,
+    "call_id": "invented-call",
+    "causes": [
+      {
+        "code": "model_list_withdrawn",
+        "group": "update",
+        "module": "colliculus",
+        "started": "yes"
+      }
+    ],
+    "failure": {
+      "class": "permanent",
+      "code": "engine_unavailable",
+      "detail": {
+        "reason": "catalog_withdrawn"
+      },
+      "message": "CortexKit stopped using its model list. Cloud engines are off until a verified list arrives."
+    },
+    "type": "ended"
+  },
+  "frame": "stream_data"
+}

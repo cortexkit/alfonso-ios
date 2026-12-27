@@ -210,7 +210,7 @@ enum VoiceWire {
         case "done": return .done
         case "failed":
             let failure = VoiceRefusal.terminalFailure(in: object)
-            return .failed(code: failure?.code ?? "failed", reason: failure?.reason, language: failure?.language)
+            return .failed(code: failure?.code ?? "failed", reason: failure?.reason, language: failure?.language, told: failure?.told)
         case "cancelled", "canceled": return .failed(code: "cancelled")
         default: throw VoiceWireError.malformed
         }
@@ -296,7 +296,7 @@ struct VoiceAudioFacts: Equatable, Sendable {
 
 enum VoiceJobStatus: Equatable {
     case queued, running, done
-    case failed(code: String, reason: String? = nil, language: String? = nil)
+    case failed(code: String, reason: String? = nil, language: String? = nil, told: RefusalReason? = nil)
 }
 
 struct VoiceTranscript: Equatable, Sendable {
@@ -350,6 +350,8 @@ struct VoiceRefusal: Error, Equatable {
     var language: String? = nil
     /// `detail.retry_after_ms`, when the same call can work again after it.
     var retryAfterMs: Int? = nil
+    /// The computer's own reason, only to be said. What the app does goes by the code.
+    var told: RefusalReason? = nil
 
     var serviceCause: VoiceServiceCause? {
         VoiceServiceCause.read(code: code, reason: reason, hasApprovalCard: cardID != nil)
@@ -362,7 +364,10 @@ struct VoiceRefusal: Error, Equatable {
     static func terminalFailure(in object: [String: Any]) -> Self? {
         guard let failure = object["failure"] as? [String: Any], let code = failure["code"] as? String else { return nil }
         let detail = failure["detail"] as? [String: Any]
-        return VoiceRefusal(code: code, reason: detail?["reason"] as? String, language: detail?["language"] as? String)
+        // What failed later has its reason beside the failure, and a refusal has it in its detail.
+        let beside = Trouble.Causes(in: object, message: failure["message"] as? String).map { RefusalReason(causes: $0, module: VoiceWire.mediaModule) }
+        return VoiceRefusal(code: code, reason: detail?["reason"] as? String, language: detail?["language"] as? String,
+                            told: beside ?? told(in: failure))
     }
 
     /// Decodes a refusal from a sample's or a transport's `{code, detail}` body.
@@ -372,6 +377,12 @@ struct VoiceRefusal: Error, Equatable {
         return VoiceRefusal(
             code: code, routingCode: detail?["routing_code"] as? String, reason: detail?["reason"] as? String,
             cardID: code == spendingLimitCode ? detail?["card_id"] as? String : nil,
-            retryAfterMs: (detail?["retry_after_ms"] as? NSNumber)?.intValue)
+            retryAfterMs: (detail?["retry_after_ms"] as? NSNumber)?.intValue, told: told(in: object))
+    }
+
+    /// The reason in a refusal's or a failed job's `{code, message, detail}`.
+    static func told(in object: [String: Any]) -> RefusalReason? {
+        Trouble.Causes(in: object["detail"] as? [String: Any], message: object["message"] as? String)
+            .map { RefusalReason(causes: $0, module: VoiceWire.mediaModule) }
     }
 }

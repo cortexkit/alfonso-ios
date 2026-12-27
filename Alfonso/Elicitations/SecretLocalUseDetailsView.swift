@@ -2,8 +2,8 @@ import UIKit
 
 /// Program facts and the agent's claims use separate blocks so neither lends authority to the other.
 @MainActor enum SecretLocalUseDetailsView {
-    static func view(use: SecretLocalUse, computer: String, includesAgentClaims: Bool) -> UIView {
-        var facts: [UIView] = [ApprovalUI.text("Computer: \(computer)")]
+    static func view(use: SecretLocalUse, computer: String?, includesAgentClaims: Bool) -> UIView {
+        var facts: [UIView] = [ApprovalUI.text(String(localized: .Elicitations.localUseComputer(computer: computer)))]
         facts += use.factLines.enumerated().map { index, line in
             if index == 1 { SecretLocalCommandText(command: use.command) }
             else { ApprovalUI.selectable(line) }
@@ -39,10 +39,12 @@ final class SecretLocalCommandText: UITextView {
 
     static func attributed(command: String) -> NSAttributedString {
         let body = AskPageFonts.body
-        let text = NSMutableAttributedString(string: "Command: ", attributes: [.font: body])
+        let sentence = SentenceAround { .Elicitations.localUseCommand(command: $0) }
+        let text = NSMutableAttributedString(string: sentence.before, attributes: [.font: body])
         text.append(NSAttributedString(string: command, attributes: [
             .font: UIFont.monospacedSystemFont(ofSize: body.pointSize, weight: .regular),
         ]))
+        text.append(NSAttributedString(string: sentence.after, attributes: [.font: body]))
         let paragraph = NSMutableParagraphStyle()
         paragraph.lineBreakMode = .byCharWrapping
         text.addAttributes([.paragraphStyle: paragraph, .foregroundColor: ApprovalUI.Palette.ink],

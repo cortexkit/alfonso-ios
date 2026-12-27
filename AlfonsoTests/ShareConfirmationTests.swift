@@ -99,4 +99,33 @@ struct ShareConfirmationTests {
         #expect(model.successLine == "Alfonso will send it to CKIOS when you open it")
         #expect(model.resultLine(for: "a1") == "Sends when you open Alfonso")
     }
+
+    /// A share to several says how many there are, and calls them Fonsos only when no room is among them.
+    @Test func linesForSeveralNameTheirNumber() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let targets = ShareTargets(agents: ["CKIOS", "WERNI"].map {
+            .init(agentId: $0, name: $0, computer: "c", computerName: "Studio", session: $0, harness: nil)
+        }, rooms: [.init(roomId: "r", title: "Planning", computer: "c", computerName: "Studio")], namesComputers: false)
+        try targets.save(to: root)
+        let fonsos = targets.agents.map(\.id)
+        for (picks, who) in [(fonsos, "2 Fonsos"), ([fonsos[0], targets.rooms[0].id], "2 destinations")] {
+            let model = ShareSheetModel(content: SharedContent(text: "Hello"), root: root)
+            for id in picks { model.toggle(id) }
+            #expect(model.sendingLine == "Sending to 2 destinations…")
+            let shares = model.plannedShares()
+            func finish(_ first: ShareSendResult, _ second: ShareSendResult) {
+                model.finish(shares, results: Dictionary(uniqueKeysWithValues: zip(shares.map(\.item.id), [first, second])))
+            }
+            finish(.sent, .sent)
+            #expect(model.successLine == "Sent to \(who)")
+            finish(.sent, .willSend)
+            #expect(model.successLine == "Sent or saved for \(who)")
+            finish(.willSend, .willSend)
+            #expect(model.successLine == "Alfonso will send it to \(who) when you open it")
+        }
+        let photos = ShareSheetModel(content: SharedContent(photos: [SharePhoto(file: "draft.jpg")]), root: root)
+        for id in fonsos { photos.toggle(id) }
+        #expect(photos.sendingLine == "Sending 1 photo to 2 destinations…")
+    }
 }

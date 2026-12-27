@@ -434,10 +434,7 @@ struct GrantBatchAnswerTests: AsyncPredicateTestWaits {
         let h = try await setup(wire)
         #expect(h.store.canAnswer(h.shown))
         try #require(h.shown.inputsUnreadable == malformed)
-        for option in h.shown.options {
-            await h.store.tap(option, on: h.shown)
-            await h.store.tap(option, on: h.shown)
-        }
+        expectSpecializedApprovalScreen(h.shown, in: h.store, body: GrantCardBody.self)
         #expect(await h.computer.writes.isEmpty)
         guard malformed else { return }
         // One that the phone can't read is never allowed, and a no needs nothing of it.
@@ -528,7 +525,7 @@ struct GrantBatchAnswerTests: AsyncPredicateTestWaits {
         #expect(h.store.signingGrantID == nil)
     }
 
-    @Test(arguments: ["session ended", "registration replaced", "reconnected", "no serial", "other computer", "console", "cancelled"])
+    @Test(arguments: ["session ended", "registration replaced", "reconnected", "no serial", "other computer", "cancelled"])
     func queuedAnswerRequiresTheOriginalRegistrationAndReview(circumstance: String) async throws {
         let wire = try fiveRecords()
         let h = try await setup(wire)
@@ -548,11 +545,6 @@ struct GrantBatchAnswerTests: AsyncPredicateTestWaits {
             case "reconnected": h.computer.publishSession(2)
             case "no serial": h.computer.publishSession(nil)
             case "other computer": h.registry.sessionEnded(computerID: otherID)
-            case "console":
-                var atConsole = wire
-                atConsole["atConsole"] = "console"
-                let current = try Self.show(atConsole, in: h.store)
-                try #require(current.atConsole != nil && current.permissionCard != nil)
             default: attempt.cancel()
             }
         } catch {

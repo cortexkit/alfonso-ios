@@ -83,11 +83,4 @@ struct SummarizerState: Decodable, Equatable, Sendable {
 
     /// Whether summarizing is held up because no model may write the summaries, which the person can change.
     var hasNoModel: Bool { cause?.code == "no_model" && (state == "paused" || state == "waiting") }
-
-    /// Why a pause came that passes by itself. Nothing failed then, although the pause has an end as after a failed run.
-    var pauseReason: String? {
-        guard state == "paused", let cause else { return nil }
-        return cause.code == "spending_placement_changed"
-            ? "The spending approval no longer covers this summary. The next one asks for the current cost." : cause.message
-    }
 }

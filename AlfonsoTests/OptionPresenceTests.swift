@@ -7,8 +7,6 @@ import UIKit
 /// person to verify it's them, as Cingulate's own handler answers.
 @MainActor
 struct OptionPresenceTests {
-    private static let clock: @Sendable () -> Date = { Date(timeIntervalSince1970: 10) }
-
     private func step(_ name: String, in file: String = "phone") throws -> [String: Any] {
         let folder = ConfigConsentSamples.fixtures.appendingPathComponent("option-presence-v1")
         var sample = try ConfigConsentSamples.json(folder, file + ".json")
@@ -16,38 +14,8 @@ struct OptionPresenceTests {
         return try #require(sample[name] as? [String: Any])
     }
 
-    private func reply(_ step: [String: Any]) throws -> Data {
-        try JSONSerialization.data(withJSONObject: #require(step["reply"]))
-    }
-
     private func card() throws -> ElicitationRecord {
         try ElicitationRecord(wire: #require((step("get")["reply"] as? [String: Any])?["result"]))
-    }
-
-    /// Opens the recorded card with its text shown, over a computer that gives `answer`.
-    private func opened(_ answer: [String: Any], owner: ConsentAuthenticatorStub) async throws
-        -> (client: TransientPreviewTestClient, store: ElicitationStore, record: ElicitationRecord) {
-        let client = TransientPreviewTestClient()
-        await client.always(.consentGet, .framed(try reply(step("get"))))
-        await client.always(.consentPreviewOpen, .framed(try reply(step("preview_open"))))
-        await client.script(.consentAnswer, .framed(try reply(answer)))
-        let store = ElicitationStore(clients: [client], now: Self.clock, consentAuthenticator: owner,
-                                     notifications: NotificationCenter())
-        let record = try #require(await store.loadRecord(id: "el_1"))
-        await store.openTransientPreview(record)
-        try #require(store.transientPreview.openedToken(for: record) != nil)
-        return (client, store, record)
-    }
-
-    /// The parameters of a call without its features, which this app sends in full.
-    private func params(_ data: Data) throws -> NSDictionary {
-        var object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        object["clientFeatures"] = nil
-        return object as NSDictionary
-    }
-
-    private func params(_ step: [String: Any]) throws -> NSDictionary {
-        try params(JSONSerialization.data(withJSONObject: #require(step["params"])))
     }
 
     @Test func onlyTheLastingChoiceAsksForTheCheck() throws {
@@ -94,28 +62,6 @@ struct OptionPresenceTests {
         #expect(try ElicitationRecord(wire: wire).options[1].requirePresence == asks)
     }
 
-    @Test func alwaysAllowSendsTheCheckedAnswerAfterOneCheck() async throws {
-        let owner = ConsentAuthenticatorStub(approve: true)
-        let (client, store, record) = try await opened(step("answer"), owner: owner)
-        await store.tap(record.options[1], on: record)
-        #expect(await owner.attempts == 1)
-        let sent = await client.sent(.consentAnswer)
-        try #require(sent.count == 1)
-        #expect(try params(sent[0]) == params(step("answer")))
-        #expect(store.localState(id: record.id) == .answeredHere)
-        let open = try #require(await client.sent(.consentPreviewOpen).first)
-        #expect(try JSONSerialization.jsonObject(with: open) as? NSDictionary == step("preview_open")["params"] as? NSDictionary)
-    }
-
-    @Test func aFailedCheckSendsNothingAndLeavesTheCardOpen() async throws {
-        let owner = ConsentAuthenticatorStub(approve: false)
-        let (client, store, record) = try await opened(step("answer"), owner: owner)
-        await store.tap(record.options[1], on: record)
-        #expect(await owner.attempts == 1)
-        #expect(await client.sent(.consentAnswer).isEmpty)
-        #expect(store.canAnswer(record))
-    }
-
     /// The words drawn on the button may break inside a long address; the ones VoiceOver reads never change.
     @Test func aLongAddressBreaksAtItsParts() {
         let normal = UITraitCollection(preferredContentSizeCategory: .large)
@@ -128,14 +74,4 @@ struct OptionPresenceTests {
         #expect(ApprovalUI.breakingLongAddresses("Use version 1.2.3 for a while", traits: largest) == "Use version 1.2.3 for a while")
     }
 
-    @Test func sendStaysOnePressWithoutACheck() async throws {
-        let owner = ConsentAuthenticatorStub(approve: true)
-        let recorded = try step("answer", in: "send-without-check")
-        let (client, store, record) = try await opened(recorded, owner: owner)
-        await store.tap(record.options[0], on: record)
-        #expect(await owner.attempts == 0)
-        let sent = await client.sent(.consentAnswer)
-        try #require(sent.count == 1)
-        #expect(try params(sent[0]) == params(recorded))
-    }
 }

@@ -159,7 +159,7 @@ extension CatalogInstalledVersion.UpdatePolicy {
             case "major": return String(localized: .Catalog.catReasonMajor)
             case "too_new":
                 guard let afterMs, let date = Self.date(afterMs) else { return String(localized: .Catalog.catReasonPerson) }
-                return String(localized: .Catalog.catReasonTooNew(date: date.formatted(date: .abbreviated, time: .shortened)))
+                return String(localized: .Catalog.catReasonTooNew(date: SentenceValues().dayAndTime(date, year: .always)))
             case "publisher": return String(localized: .Catalog.catReasonPublisher)
             case "asks": return String(localized: .Catalog.catReasonReviewsAccess)
             case "picks": return String(localized: .Catalog.catReasonChoices)

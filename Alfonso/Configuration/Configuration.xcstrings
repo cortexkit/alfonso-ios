@@ -1,0 +1,3892 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "cancel": {
+      "comment": "Button beside “Save”: asks whether the unsaved changes should be dropped. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "conn_on_computer": {
+      "comment": "Heading above the abilities of a Fonso: they work on this computer and not on the phone. An ability lets a Fonso read or change something on the computer, such as the calendar. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %(computer)@"
+          }
+        }
+      }
+    },
+    "flow_stops": {
+      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. What ends it, such as “After the first match”. A verb, “it stops”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stops"
+          }
+        }
+      }
+    },
+    "makeup_a_fonso": {
+      "comment": "Stands in place of a Fonso’s name that isn’t known, inside a sentence about a flow, such as “Paused by a Fonso”. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a Fonso"
+          }
+        }
+      }
+    },
+    "makeup_abilities_hint": {
+      "comment": "Below the heading above the abilities. A command. The phone asks for the face, the fingerprint or the passcode. An ability lets a Fonso read or change something on the computer, such as the calendar. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose what %(name)@ can access. To turn an ability on, verify it’s you."
+          }
+        }
+      }
+    },
+    "makeup_abilities_hint__the_fonso": {
+      "comment": "Below the heading above the abilities. A command. The phone asks for the face, the fingerprint or the passcode. An ability lets a Fonso read or change something on the computer, such as the calendar. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose what the Fonso can access. To turn an ability on, verify it’s you."
+          }
+        }
+      }
+    },
+    "makeup_ability_access_declined": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. Somebody said no on the computer. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ access was declined on %(computer)@."
+          }
+        }
+      }
+    },
+    "makeup_ability_choices_changed": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. The choices are, for example, the calendars it may read. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@’s choices changed on %(computer)@. The page shows the new list; choose again."
+          }
+        }
+      }
+    },
+    "makeup_ability_needs_access": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. The computer’s own system has to allow it. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ needs access on %(computer)@ first. Allow it there, then try again."
+          }
+        }
+      }
+    },
+    "makeup_ability_version": {
+      "comment": "Below the name of an ability, between middle dots. version: such as 1.4.0.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "version %(version)@"
+          }
+        }
+      }
+    },
+    "makeup_active": {
+      "comment": "Beside a flow or a group of flows: how many of them work right now. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld active"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld active"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_active_for": {
+      "comment": "Heading above the flows that work for a Fonso right now. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso. Shown in capitals. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active for %(name)@"
+          }
+        }
+      }
+    },
+    "makeup_active_for__the_fonso": {
+      "comment": "Heading above the flows that work for a Fonso right now. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso. Shown in capitals. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active for the Fonso"
+          }
+        }
+      }
+    },
+    "makeup_always": {
+      "comment": "On the page about a tool that a Fonso must have. The tool list is what the AI model sees at all times. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always in the tool list."
+          }
+        }
+      }
+    },
+    "makeup_at_most": {
+      "comment": "After “Save”: too many abilities were changed at once. A command. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Turn on or update at most %(count)lld abilities in one save."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Turn on or update at most %(count)lld abilities in one save."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_automatic": {
+      "comment": "Name of a group of flows that start by themselves. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic"
+          }
+        }
+      }
+    },
+    "makeup_automatic_hint": {
+      "comment": "Below “Automatic”, the name of a group of flows; “these” are the flows. CortexKit is a product’s name. A flow is an automation that works for a Fonso. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit sets these up for %(name)@."
+          }
+        }
+      }
+    },
+    "makeup_automatic_hint__the_fonso": {
+      "comment": "Below “Automatic”, the name of a group of flows; “these” are the flows. CortexKit is a product’s name. A flow is an automation that works for a Fonso. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit sets these up for the Fonso."
+          }
+        }
+      }
+    },
+    "makeup_available_to": {
+      "comment": "Heading above the flows that a Fonso could use. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso. Shown in capitals. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available to %(name)@"
+          }
+        }
+      }
+    },
+    "makeup_available_to__the_fonso": {
+      "comment": "Heading above the flows that a Fonso could use. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso. Shown in capitals. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available to the Fonso"
+          }
+        }
+      }
+    },
+    "makeup_back": {
+      "comment": "VoiceOver label of the arrow that closes the page. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "makeup_box_off": {
+      "comment": "VoiceOver’s state of the check box beside a tool, a flow or a plugin: it is off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "makeup_box_on": {
+      "comment": "VoiceOver’s state of the check box beside a tool, a flow or a plugin: it is on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        }
+      }
+    },
+    "makeup_box_partly": {
+      "comment": "VoiceOver’s state of the check box beside a mail account: only some of its mailboxes are ticked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partly on"
+          }
+        }
+      }
+    },
+    "makeup_built_in": {
+      "comment": "Where a worker’s role or a persona comes from: it is part of the product.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Built in"
+          }
+        }
+      }
+    },
+    "makeup_built_in_memory": {
+      "comment": "What decides how a Fonso’s memories are sorted: the pack that is part of the product. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Built-in memory"
+          }
+        }
+      }
+    },
+    "makeup_built_in_memory_text": {
+      "comment": "Below “Built-in memory”. Magic Context is a product’s name. A memory pack says which kinds of memories a project keeps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Context uses the built-in memory pack for software projects."
+          }
+        }
+      }
+    },
+    "makeup_busy": {
+      "comment": "After a change that didn’t work. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A service on %(computer)@ is starting or busy. Try again in a moment."
+          }
+        }
+      }
+    },
+    "makeup_can_act": {
+      "comment": "Below the name of an ability, after a middle dot; “it” is the ability. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It can read and make changes."
+          }
+        }
+      }
+    },
+    "makeup_can_read": {
+      "comment": "Below the name of an ability, after a middle dot; “it” is the ability. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It can read."
+          }
+        }
+      }
+    },
+    "makeup_capabilities": {
+      "comment": "First in a list with commas, such as “12 capabilities, 3 flows, 5 skills”: what a Fonso is made of. A Fonso is one of the person’s AI partners. A capability is a group of tools.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld capability"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld capabilities"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_changed": {
+      "comment": "After “Save”: something else has changed the Fonso in the meantime. “It” is the Fonso. The page says what a Fonso is made of: its tools, flows, skills, plugins and abilities. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What it is made of changed while you were changing it. Check your changes and save again."
+          }
+        }
+      }
+    },
+    "makeup_changes": {
+      "comment": "Beside the buttons “Cancel” and “Save”: how many changes aren’t saved yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld change"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld changes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_check_again": {
+      "comment": "Button that asks the computer again whether a change was saved. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again"
+          }
+        }
+      }
+    },
+    "makeup_checking_save": {
+      "comment": "The computer’s answer to “Save” was lost; the app looks what became of it. “It” is the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking whether it saved…"
+          }
+        }
+      }
+    },
+    "makeup_choose_at_least": {
+      "comment": "Above the button “Save”: an ability needs more choices before it can be turned on. noun: the computer’s own English word for them in the plural, such as calendars; it isn’t translated. If one is enough, another sentence says “at least one”. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Choose at least %(count)lld %(noun)@ first."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Choose at least %(count)lld %(noun)@ first."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_chosen": {
+      "comment": "Above a list of mail accounts and their mailboxes: how many rows are ticked. Accounts and mailboxes can’t be counted under one word, so there is none. One ticked row is shown by name instead, so the number is 0, or 2 and more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld chosen"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld chosen"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_collapsed": {
+      "comment": "VoiceOver’s state of a heading that opens and closes: what belongs to it is hidden.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapsed"
+          }
+        }
+      }
+    },
+    "makeup_computer_use_not_running": {
+      "comment": "Below an ability that can’t be changed. Browser and Computer Use is a product’s name. It runs on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browser and Computer Use isn’t running right now."
+          }
+        }
+      }
+    },
+    "makeup_connections_not_running": {
+      "comment": "Below a plugin that can’t be changed. Service Connections is a product’s name. It runs on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service Connections isn’t running right now."
+          }
+        }
+      }
+    },
+    "makeup_count_on": {
+      "comment": "Beside the heading above the abilities: how many are turned on, and how many there are, such as “2 of 5 on”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(on)lld of %(count)lld on"
+          }
+        }
+      }
+    },
+    "makeup_custom_flow_by": {
+      "comment": "Below the name of a flow: where it comes from. A flow is an automation that works for a Fonso. It isn’t from the Catalog. name: the Fonso who made it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom flow by %(name)@"
+          }
+        }
+      }
+    },
+    "makeup_custom_flow_by_you": {
+      "comment": "Below the name of a flow: where it comes from. A flow is an automation that works for a Fonso. The person made it; it isn’t from the Catalog.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom flow by you"
+          }
+        }
+      }
+    },
+    "makeup_direct_does": {
+      "comment": "Below the choice “Direct”: what it does. The tool list is what the AI model sees at all times.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puts the tools in the tool list."
+          }
+        }
+      }
+    },
+    "makeup_direct_means": {
+      "comment": "Below one of the three ways in which a Fonso gets a tool: what it means. A Fonso is one of the person’s AI partners. “Its” means the Fonso’s. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ sees the tools in its tool list."
+          }
+        }
+      }
+    },
+    "makeup_direct_means__the_fonso": {
+      "comment": "Below one of the three ways in which a Fonso gets a tool: what it means. A Fonso is one of the person’s AI partners. “Its” means the Fonso’s. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso sees the tools in its tool list."
+          }
+        }
+      }
+    },
+    "makeup_discard": {
+      "comment": "Title of the question before unsaved changes are dropped. The buttons are “Discard” and “Keep editing”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Discard %(count)lld change?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Discard %(count)lld changes?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_discard_yes": {
+      "comment": "Button below “Discard 2 changes?”: drops the unsaved changes. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard"
+          }
+        }
+      }
+    },
+    "makeup_ends_elsewhere": {
+      "comment": "Above the button “Save”; “this” is the saving. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "This also turns off a plugin on your other computers."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "This also turns off %(count)lld plugins on your other computers."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_everywhere": {
+      "comment": "Below a plugin whose permission counts on every computer of the person, not only on this one. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On all your computers"
+          }
+        }
+      }
+    },
+    "makeup_expanded": {
+      "comment": "VoiceOver’s state of a heading that opens and closes: what belongs to it shows below.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
+          }
+        }
+      }
+    },
+    "makeup_flow_count": {
+      "comment": "In a list with commas, such as “12 capabilities, 3 flows, 5 skills”: what a Fonso is made of. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld flow"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld flows"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_flow_details": {
+      "comment": "Link that opens the page about one flow. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flow details"
+          }
+        }
+      }
+    },
+    "makeup_flow_does": {
+      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. “It” is the flow; its purpose stands beside or below.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What it does"
+          }
+        }
+      }
+    },
+    "makeup_flow_expires": {
+      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. The day on which it ends by itself. A verb, “it expires”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expires"
+          }
+        }
+      }
+    },
+    "makeup_flow_last_run": {
+      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. When it ran last, and how that ended. A noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last run"
+          }
+        }
+      }
+    },
+    "makeup_flow_update": {
+      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. A newer version waits or is being installed. A noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update"
+          }
+        }
+      }
+    },
+    "makeup_flow_version": {
+      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. The number of the version that runs now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current version"
+          }
+        }
+      }
+    },
+    "makeup_flows_not_read": {
+      "comment": "Error in place of the flows of a Fonso. The button “Try again” stands below it. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flows could not be read yet."
+          }
+        }
+      }
+    },
+    "makeup_flows_not_shared": {
+      "comment": "In place of the flows of a Fonso: the computer doesn’t let this phone read them. “Its” means the computer’s. A flow is an automation that works for a Fonso. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn't share its flows with this phone."
+          }
+        }
+      }
+    },
+    "makeup_flows_not_shared__the_computer": {
+      "comment": "In place of the flows of a Fonso: the computer doesn’t let this phone read them. “Its” means the computer’s. A flow is an automation that works for a Fonso. Use this form for a computer whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer doesn't share its flows with this phone."
+          }
+        }
+      }
+    },
+    "makeup_flows_old": {
+      "comment": "Below the flows of a Fonso: they may be out of date. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing the last flows read. The latest refresh failed."
+          }
+        }
+      }
+    },
+    "makeup_from_persona": {
+      "comment": "Where a worker’s role comes from: the Fonso’s persona names it. “Its” means the Fonso’s. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From its persona"
+          }
+        }
+      }
+    },
+    "makeup_gone_changing": {
+      "comment": "Why an ability can’t be used. An ability lets a Fonso read or change something on the computer, such as the calendar. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ability is being replaced or removed on %(computer)@. Try again in a moment."
+          }
+        }
+      }
+    },
+    "makeup_gone_host": {
+      "comment": "Why an ability can’t be used. An ability lets a Fonso read or change something on the computer, such as the calendar. Browser and Computer Use is a product’s name. A build is one version of a program.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed abilities aren't available in this build of Browser and Computer Use."
+          }
+        }
+      }
+    },
+    "makeup_gone_host_text": {
+      "comment": "What the person can do about an ability that can’t be used. An ability lets a Fonso read or change something on the computer, such as the calendar. Browser and Computer Use is a product’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use a built-in ability, or update Browser and Computer Use."
+          }
+        }
+      }
+    },
+    "makeup_gone_limits": {
+      "comment": "Why an ability can’t be used. An ability lets a Fonso read or change something on the computer, such as the calendar. Browser and Computer Use is a product’s name. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browser and Computer Use can't enforce this ability's access limits on %(computer)@."
+          }
+        }
+      }
+    },
+    "makeup_gone_limits_text": {
+      "comment": "What the person can do about an ability that can’t be used. An ability lets a Fonso read or change something on the computer, such as the calendar. Browser and Computer Use is a product’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use this ability on a computer where Browser and Computer Use can enforce its access limits."
+          }
+        }
+      }
+    },
+    "makeup_gone_other": {
+      "comment": "Why an ability can’t be used. An ability lets a Fonso read or change something on the computer, such as the calendar. The reason isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This ability can't be used right now."
+          }
+        }
+      }
+    },
+    "makeup_gone_platform": {
+      "comment": "Why an ability can’t be used. An ability lets a Fonso read or change something on the computer, such as the calendar. The platform is the computer’s operating system. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The publisher doesn't list support for %(computer)@'s platform."
+          }
+        }
+      }
+    },
+    "makeup_gone_platform_text": {
+      "comment": "What the person can do about an ability that can’t be used. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use this ability on a computer that it supports."
+          }
+        }
+      }
+    },
+    "makeup_gone_withdrawn": {
+      "comment": "Why an ability can’t be used. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The publisher withdrew this version."
+          }
+        }
+      }
+    },
+    "makeup_gone_withdrawn_text": {
+      "comment": "What the person can do about an ability that can’t be used. An ability lets a Fonso read or change something on the computer, such as the calendar. “Fixed” means repaired. Catalog is the title of a page in this app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove it, or install a fixed version from the Catalog page."
+          }
+        }
+      }
+    },
+    "makeup_help": {
+      "comment": "Link that opens an explanation of the choices “Direct”, “Pinned” and “Search”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How tools work"
+          }
+        }
+      }
+    },
+    "makeup_help_note": {
+      "comment": "Below the explanation of the choices “Direct”, “Pinned” and “Search”. A worker is an AI helper that a Fonso starts for one piece of work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These choices don’t grant permission or change the tools workers can use."
+          }
+        }
+      }
+    },
+    "makeup_how": {
+      "comment": "Heading above the choices “Direct”, “Pinned” and “Search”: in which way a Fonso comes to a tool. “It” is the tool. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How %(name)@ gets it"
+          }
+        }
+      }
+    },
+    "makeup_how__the_fonso": {
+      "comment": "Heading above the choices “Direct”, “Pinned” and “Search”: in which way a Fonso comes to a tool. “It” is the tool. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How the Fonso gets it"
+          }
+        }
+      }
+    },
+    "makeup_install_part": {
+      "comment": "Button below a flow or a tool that needs a missing part: opens the page where it can be installed. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install…"
+          }
+        }
+      }
+    },
+    "makeup_is_moving": {
+      "comment": "After “Save”, or in its place: “it” is the Fonso, which can’t be changed during the move. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is moving to another computer. Make the change after the move."
+          }
+        }
+      }
+    },
+    "makeup_items_chosen": {
+      "comment": "Above a list of choices for an ability: how many are chosen. noun: the computer’s own English word for them in the plural, such as calendars; it isn’t translated. One chosen item is shown by name instead, so the number is 0, or 2 and more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld %(noun)@ chosen"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld %(noun)@ chosen"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_keep": {
+      "comment": "Button below a skill: saves the choice that counts now. A command. A skill is a written instruction that a Fonso can follow. choice: the name of one of the three choices for a skill, “Off”, “Search” or “Pinned”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep %(choice)@"
+          }
+        }
+      }
+    },
+    "makeup_keep_editing": {
+      "comment": "Button below “Discard 2 changes?”: closes the question and keeps the unsaved changes. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep editing"
+          }
+        }
+      }
+    },
+    "makeup_keep_for": {
+      "comment": "VoiceOver label of the button “Keep Off” below a skill. A command. choice: the name of one of the three choices for a skill, “Off”, “Search” or “Pinned”. skill: its name and where it comes from, such as “Meeting Notes, Shared folder”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep %(choice)@ for %(skill)@"
+          }
+        }
+      }
+    },
+    "makeup_leave": {
+      "comment": "Button below “Leave this page?”: closes the page. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave"
+          }
+        }
+      }
+    },
+    "makeup_leave_drops": {
+      "comment": "Follows the sentence below “Leave this page?”, if there are further changes that weren’t saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes that weren't sent are dropped."
+          }
+        }
+      }
+    },
+    "makeup_leave_text": {
+      "comment": "Below “Leave this page?”; “it” is the change. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ hasn't confirmed the last change, so it may still arrive."
+          }
+        }
+      }
+    },
+    "makeup_leave_title": {
+      "comment": "Title of a question: nobody knows yet whether the last change was saved. The buttons are “Leave” and “Stay”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave this page?"
+          }
+        }
+      }
+    },
+    "makeup_locked": {
+      "comment": "VoiceOver’s state of the check box beside a tool, a flow or a plugin: it can’t be changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked"
+          }
+        }
+      }
+    },
+    "makeup_mandatory": {
+      "comment": "Heading above the tools of a group, and how strongly a Fonso’s persona wants a flow. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. It must have them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mandatory"
+          }
+        }
+      }
+    },
+    "makeup_masons_do": {
+      "comment": "Below “Masons”: what they do. A worker is an AI helper that a Fonso starts for one piece of work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit files in their own copies of the project."
+          }
+        }
+      }
+    },
+    "makeup_may_finish": {
+      "comment": "Below an ability that was just turned off. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access is off. Work that was already started may still finish."
+          }
+        }
+      }
+    },
+    "makeup_memory": {
+      "comment": "Heading above the memory pack of a Fonso’s project. A memory pack says which kinds of memories a project keeps. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory profile"
+          }
+        }
+      }
+    },
+    "makeup_memory_from": {
+      "comment": "Name of the row with the memory pack: it comes from the Fonso’s project. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the project"
+          }
+        }
+      }
+    },
+    "makeup_memory_not_read": {
+      "comment": "Error in place of the memory pack of a Fonso’s project. A memory pack says which kinds of memories a project keeps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The memory pack can't be read right now."
+          }
+        }
+      }
+    },
+    "makeup_needs_part": {
+      "comment": "Below a tool or a flow that can’t be used. part: the name of a part of the software, such as Browser and Computer Use. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs %(part)@, which %(computer)@ doesn’t run."
+          }
+        }
+      }
+    },
+    "makeup_needs_setup": {
+      "comment": "State of a flow that can’t be used before the person has set it up. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs setup"
+          }
+        }
+      }
+    },
+    "makeup_no_abilities": {
+      "comment": "In place of the list of abilities. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No ability is installed yet."
+          }
+        }
+      }
+    },
+    "makeup_no_alone": {
+      "comment": "After “Save”: nothing on the page was saved. A command. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save this flow separately from other changes."
+          }
+        }
+      }
+    },
+    "makeup_no_change": {
+      "comment": "After “Save”: nothing on the page was saved. The reason isn’t known. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ refused the change. Nothing was saved."
+          }
+        }
+      }
+    },
+    "makeup_no_clash": {
+      "comment": "After “Save”: nothing on the page was saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two tools would have the same name. Nothing was saved."
+          }
+        }
+      }
+    },
+    "makeup_no_flow_now": {
+      "comment": "After “Save”: nothing on the page was saved. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This flow isn’t available right now."
+          }
+        }
+      }
+    },
+    "makeup_no_flow_refused": {
+      "comment": "After “Save”: nothing on the page was saved. Automations is the name of a part of the software on the computer. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automations refused to turn on this flow."
+          }
+        }
+      }
+    },
+    "makeup_no_flow_settings": {
+      "comment": "In place of the flows that a Fonso could use: there are none. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No flows in these settings."
+          }
+        }
+      }
+    },
+    "makeup_no_flow_there": {
+      "comment": "After “Save”: nothing on the page was saved. A command. Catalog is the title of a page in this app. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install this flow in the Catalog first."
+          }
+        }
+      }
+    },
+    "makeup_no_flows": {
+      "comment": "In place of the flows of a Fonso: there are none. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No flows reach this Fonso."
+          }
+        }
+      }
+    },
+    "makeup_no_item": {
+      "comment": "After “Save”: nothing on the page was saved. An item is a tool, a flow or a skill.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One of the items you changed can’t be changed. Nothing was saved."
+          }
+        }
+      }
+    },
+    "makeup_no_mason": {
+      "comment": "Below “Masons”: they can’t work. A role is a file that tells a worker how to work. Catalog is the title of a page in this app. A worker is an AI helper that a Fonso starts for one piece of work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This role failed its check, so no mason starts. Pick another role in the Catalog."
+          }
+        }
+      }
+    },
+    "makeup_no_module": {
+      "comment": "After “Save”: nothing on the page was saved. A module is a part of the software on the computer; the person chose it below “Served by”. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A module you picked doesn’t serve that on %(computer)@. Nothing was saved."
+          }
+        }
+      }
+    },
+    "makeup_no_pack": {
+      "comment": "In place of the memory pack of a Fonso’s project. A memory pack says which kinds of memories a project keeps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No memory pack for this kind of project"
+          }
+        }
+      }
+    },
+    "makeup_no_pack_text": {
+      "comment": "Below “No memory pack for this kind of project”. A memory pack says which kinds of memories a project keeps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved memories stay and can be searched. New ones are not saved until a pack for this kind of project is installed."
+          }
+        }
+      }
+    },
+    "makeup_no_pending": {
+      "comment": "After “Save”: nothing on the page was saved. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This flow is already waiting for setup."
+          }
+        }
+      }
+    },
+    "makeup_no_plugins": {
+      "comment": "In place of the list of plugins. Catalog is the title of a page in this app. A plugin connects a Fonso to a service, such as Notion. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No plugin is installed on %(computer)@ yet. Plugins come from the Catalog."
+          }
+        }
+      }
+    },
+    "makeup_no_project": {
+      "comment": "In place of the memory pack of a Fonso’s project. A Fonso is one of the person’s AI partners. A memory pack says which kinds of memories a project keeps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso has no project, so it has no project memory pack."
+          }
+        }
+      }
+    },
+    "makeup_no_right": {
+      "comment": "After “Save”: nothing on the page was saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only you can change this, from this app or a paired phone. Nothing was saved."
+          }
+        }
+      }
+    },
+    "makeup_no_skills": {
+      "comment": "In place of the list of skills: it is empty. A skill is a written instruction that a Fonso can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No skills are available."
+          }
+        }
+      }
+    },
+    "makeup_no_skills_now": {
+      "comment": "In place of the list of skills. A skill is a written instruction that a Fonso can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skills aren’t available right now."
+          }
+        }
+      }
+    },
+    "makeup_no_source": {
+      "comment": "After “Save”: nothing on the page was saved. The folder or package a skill comes from can’t be read. A skill is a written instruction that a Fonso can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The skill source is unavailable. Nothing was saved."
+          }
+        }
+      }
+    },
+    "makeup_no_way": {
+      "comment": "After “Save”: nothing on the page was saved. The ways are “Direct”, “Pinned” and “Search”; the item is a tool.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One of the ways you picked isn’t allowed for its item. Nothing was saved."
+          }
+        }
+      }
+    },
+    "makeup_not_active": {
+      "comment": "Heading above the flows that are paused or off. A flow is an automation that works for a Fonso. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not active"
+          }
+        }
+      }
+    },
+    "makeup_not_here": {
+      "comment": "Below a tool that nothing on the computer provides. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not available on %(computer)@."
+          }
+        }
+      }
+    },
+    "makeup_not_listable": {
+      "comment": "Below a part whose single tools the computer couldn’t name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t list these tools right now."
+          }
+        }
+      }
+    },
+    "makeup_not_offered": {
+      "comment": "Above the button “Save”: something that the person changed can’t be changed any more. title: its name, such as Files.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ isn't offered anymore. Take the change back, or choose something else."
+          }
+        }
+      }
+    },
+    "makeup_not_running": {
+      "comment": "Below a tool or a flow that can’t be used. part: the name of a part of the software on the computer, such as Browser and Computer Use.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(part)@ isn’t running right now."
+          }
+        }
+      }
+    },
+    "makeup_not_running__the_module": {
+      "comment": "Below a tool or a flow that can’t be used. Use this form for a part of the software on the computer whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The module isn’t running right now."
+          }
+        }
+      }
+    },
+    "makeup_not_saved": {
+      "comment": "After “Save”: it didn’t work, and the changes are still on the page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not saved. Your changes are still here."
+          }
+        }
+      }
+    },
+    "makeup_not_verified": {
+      "comment": "After “Save”: the phone asks for the face, the fingerprint or the passcode first, and that broke off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not saved. Your changes are still here. Verifying it’s you didn’t complete."
+          }
+        }
+      }
+    },
+    "makeup_off_everywhere": {
+      "comment": "Below a plugin that the person is turning off: that counts on every computer of theirs. “It turns off”. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turns off on all your computers"
+          }
+        }
+      }
+    },
+    "makeup_off_means": {
+      "comment": "Explains one of the three choices for a skill, above the list of skills. A skill is a written instruction that a Fonso can follow. Use the word for the choice “Off” letter for letter; it is shown in bold.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off hides a skill."
+          }
+        }
+      }
+    },
+    "makeup_on_demand": {
+      "comment": "Name of a group of flows that start when a Fonso wants them. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On demand"
+          }
+        }
+      }
+    },
+    "makeup_on_demand_hint": {
+      "comment": "Below “On demand”, the name of a group of flows. A flow is an automation that works for a Fonso. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ can use the same flow more than once."
+          }
+        }
+      }
+    },
+    "makeup_on_demand_hint__the_fonso": {
+      "comment": "Below “On demand”, the name of a group of flows. A flow is an automation that works for a Fonso. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso can use the same flow more than once."
+          }
+        }
+      }
+    },
+    "makeup_open_catalog": {
+      "comment": "Button below “No plugin is installed on Studio yet.” Catalog is the title of a page in this app. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the Catalog"
+          }
+        }
+      }
+    },
+    "makeup_optional": {
+      "comment": "Heading above the tools of a group, and how strongly a Fonso’s persona wants a flow. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. It may have them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional"
+          }
+        }
+      }
+    },
+    "makeup_other_flows": {
+      "comment": "Name of the group with all other flows. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other flows"
+          }
+        }
+      }
+    },
+    "makeup_other_tools": {
+      "comment": "Heading above the tools that belong to no other group. A tool is one thing that a Fonso can do. A Fonso is one of the person’s AI partners. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other tools"
+          }
+        }
+      }
+    },
+    "makeup_outside": {
+      "comment": "Heading above the tools of a group, and how strongly a Fonso’s persona wants a flow. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. It doesn’t name them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in the persona"
+          }
+        }
+      }
+    },
+    "makeup_pack_not_used": {
+      "comment": "In place of the memory pack of a Fonso’s project. A memory pack says which kinds of memories a project keeps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No memory pack in use"
+          }
+        }
+      }
+    },
+    "makeup_pack_software": {
+      "comment": "Name of a memory pack. A memory pack says which kinds of memories a project keeps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Software engineering"
+          }
+        }
+      }
+    },
+    "makeup_page_abilities": {
+      "comment": "Name of a tab. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abilities"
+          }
+        }
+      }
+    },
+    "makeup_page_flows": {
+      "comment": "Name of a tab. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flows"
+          }
+        }
+      }
+    },
+    "makeup_page_memory": {
+      "comment": "Name of a tab: how a Fonso remembers, not the memory of a device. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory"
+          }
+        }
+      }
+    },
+    "makeup_page_workers": {
+      "comment": "Name of a tab. A worker is an AI helper that a Fonso starts for one piece of work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workers"
+          }
+        }
+      }
+    },
+    "makeup_panel": {
+      "comment": "Name of a group of AI models that are asked for their opinion. Athena is a name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Athena panel"
+          }
+        }
+      }
+    },
+    "makeup_panel_does": {
+      "comment": "Below “Athena panel”: what it does. The models are AI models.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Several models give independent verdicts."
+          }
+        }
+      }
+    },
+    "makeup_people_chosen": {
+      "comment": "Above a list of people whose messages an ability may read: how many are chosen. One chosen person is shown by name instead, so the number is 0, or 2 and more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld people chosen"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld people chosen"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_persona_line": {
+      "comment": "Below the title of the page. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. persona: its name, such as SWE head.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(persona)@ persona"
+          }
+        }
+      }
+    },
+    "makeup_persona_preview": {
+      "comment": "Below the title of the page. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. The person only looks at it before hiring a new Fonso. persona: its name, such as SWE head.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(persona)@ persona · nothing is made until you hire"
+          }
+        }
+      }
+    },
+    "makeup_pick_limit": {
+      "comment": "Below a list of choices for an ability, after a tap that changed nothing. “One by one” because a whole mail account counts as one, however many mailboxes it has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "At most %(count)lld can be ticked one by one."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "At most %(count)lld can be ticked one by one."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_pick_not_followed": {
+      "comment": "Below a list of mail accounts and their mailboxes, after the person has taken the tick off one mailbox of a whole account. Until then every new mailbox of that account was allowed, too; now only the ticked ones are. noun: the computer’s own English word for them in the plural, such as mailboxes; it isn’t translated. name: the account, such as work@example.com.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New %(noun)@ in %(name)@ no longer come along."
+          }
+        }
+      }
+    },
+    "makeup_pick_not_followed_more": {
+      "comment": "Below a list of mail accounts and their mailboxes, after the person has taken the tick off one mailbox of a whole account. Until then every new mailbox of that account was allowed, too; now only the ticked ones are. noun: the computer’s own English word for them in the plural, such as mailboxes; it isn’t translated. name: the account, such as work@example.com. count: how many more the computer has and doesn’t list; one alone has a sentence of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "New %(noun)@ in %(name)@ no longer come along, and neither does the %(count)lld that isn't listed."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "New %(noun)@ in %(name)@ no longer come along, and neither do the %(count)lld that aren't listed."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_pick_not_followed_one": {
+      "comment": "Below a list of mail accounts and their mailboxes, after the person has taken the tick off one mailbox of a whole account. Until then every new mailbox of that account was allowed, too; now only the ticked ones are. noun: the computer’s own English word for them in the plural, such as mailboxes; it isn’t translated. name: the account, such as work@example.com. The computer has one more that it doesn’t list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New %(noun)@ in %(name)@ no longer come along, and neither does the one that isn't listed."
+          }
+        }
+      }
+    },
+    "makeup_pick_one": {
+      "comment": "Below a list of choices for an ability, after a tap that changed nothing: another one is ticked already, and no second one is allowed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only one can be ticked."
+          }
+        }
+      }
+    },
+    "makeup_pick_stays_out": {
+      "comment": "Below the name of a mailbox in the list of a mail account, such as Junk: ticking the whole account doesn’t tick this one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stays out unless you tick it"
+          }
+        }
+      }
+    },
+    "makeup_pick_unlisted": {
+      "comment": "Below the name of a mail account in a list: it has more mailboxes than the computer lists, and those can only be allowed together with the whole account. noun: the computer’s own English word for them; it isn’t translated. Here in the plural, such as mailboxes. count: how many; one alone has a sentence of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld more %(noun)@, only with the whole account."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld more %(noun)@, only with the whole account."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_pick_unlisted_one": {
+      "comment": "Below the name of a mail account in a list: it has more mailboxes than the computer lists, and those can only be allowed together with the whole account. noun: the computer’s own English word for them; it isn’t translated. Here it’s one, such as mailbox.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 more %(noun)@, only with the whole account."
+          }
+        }
+      }
+    },
+    "makeup_picked_for": {
+      "comment": "Where a worker’s role comes from: somebody has chosen it for the whole computer. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picked for %(computer)@"
+          }
+        }
+      }
+    },
+    "makeup_pinned_does": {
+      "comment": "Below the choice “Pinned”: what it does with some tools. The prompt is the text that the AI model always reads; “them” are the tools. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds one line to the prompt; %(name)@ calls them in a code program."
+          }
+        }
+      }
+    },
+    "makeup_pinned_does__the_fonso": {
+      "comment": "Below the choice “Pinned”: what it does with some tools. The prompt is the text that the AI model always reads; “them” are the tools. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds one line to the prompt; the Fonso calls them in a code program."
+          }
+        }
+      }
+    },
+    "makeup_pinned_means": {
+      "comment": "Below one of the three ways in which a Fonso gets a tool: what it means. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A short note tells %(name)@ how to call the tools from code."
+          }
+        }
+      }
+    },
+    "makeup_pinned_means__the_fonso": {
+      "comment": "Below one of the three ways in which a Fonso gets a tool: what it means. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A short note tells the Fonso how to call the tools from code."
+          }
+        }
+      }
+    },
+    "makeup_plugin_access_changed": {
+      "comment": "Below a plugin: what the person had allowed doesn’t count any more, for example because the plugin was updated. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This has changed in the meantime."
+          }
+        }
+      }
+    },
+    "makeup_plugin_changed": {
+      "comment": "Below a plugin that the person wanted to turn off: its permission is another one now. A command. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This permission changed. Review it again."
+          }
+        }
+      }
+    },
+    "makeup_plugin_counts_unknown": {
+      "comment": "Below the name of a plugin, in place of how many of its actions read and how many change something: the dashes say that the numbers aren’t known. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads – · Changes –"
+          }
+        }
+      }
+    },
+    "makeup_plugin_here_only_now": {
+      "comment": "Below a plugin that was meant to be turned on for all computers; “it” is the plugin. title: the plugin’s name, such as Notion. A plugin connects a Fonso to a service, such as Notion. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ would only count on %(computer)@ now, so it stays off. Save again if you want that."
+          }
+        }
+      }
+    },
+    "makeup_plugin_left_out": {
+      "comment": "On the sheet on which the person confirms several plugins: one of them can’t be among them. title: the plugin’s name, such as Notion. A plugin connects a Fonso to a service, such as Notion. reason: a whole sentence that says why.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ isn't part of this and stays off. %(reason)@"
+          }
+        }
+      }
+    },
+    "makeup_plugin_not_allowed": {
+      "comment": "Below a plugin: the person didn’t confirm it. title: the plugin’s name, such as Notion. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off, because this wasn't allowed."
+          }
+        }
+      }
+    },
+    "makeup_plugin_not_yet_off": {
+      "comment": "Below a plugin that the person has turned off: the computer hasn’t done it. title: the plugin’s name, such as Notion. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ is still on."
+          }
+        }
+      }
+    },
+    "makeup_plugin_only_so_far": {
+      "comment": "Below a plugin that was meant to be turned on for all computers. title: the plugin’s name, such as Notion. A plugin connects a Fonso to a service, such as Notion. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ is on, but only on %(computer)@ so far."
+          }
+        }
+      }
+    },
+    "makeup_plugin_to_send": {
+      "comment": "Below a plugin: the person has confirmed it, but the computer doesn’t have the answer yet. “It” is the answer. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've already allowed this. It only has to be sent."
+          }
+        }
+      }
+    },
+    "makeup_plugin_verify": {
+      "comment": "Below the name of a plugin that the person wants to turn on: the phone will ask for the face, the fingerprint or the passcode. computer: a name, such as Studio. plugin: its name, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verify it’s you before %(computer)@ can use %(plugin)@."
+          }
+        }
+      }
+    },
+    "makeup_plugins_hint": {
+      "comment": "Below the heading “Plugins”. A command. A plugin connects a Fonso to a service, such as Notion. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose which services %(name)@ can use."
+          }
+        }
+      }
+    },
+    "makeup_plugins_hint__the_fonso": {
+      "comment": "Below the heading “Plugins”. A command. A plugin connects a Fonso to a service, such as Notion. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose which services the Fonso can use."
+          }
+        }
+      }
+    },
+    "makeup_plugins_on": {
+      "comment": "Beside the heading “Plugins”: how many are on, and how many there are, such as “2 of 5”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(on)lld of %(count)lld"
+          }
+        }
+      }
+    },
+    "makeup_reach_reading": {
+      "comment": "While the phone fetches what can be chosen for an ability, such as the calendars. ability: its name, such as Calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading what %(ability)@ may reach…"
+          }
+        }
+      }
+    },
+    "makeup_reach_search": {
+      "comment": "Placeholder in the search field above a long list of choices, such as calendars. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "makeup_reader_calendar": {
+      "comment": "Name of an ability in sentences such as “Alfonso couldn’t verify the Calendar reader”: it reads the person’s calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar"
+          }
+        }
+      }
+    },
+    "makeup_reader_contacts": {
+      "comment": "Name of an ability in sentences such as “Alfonso couldn’t verify the Calendar reader”: it reads the person’s address book.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contacts"
+          }
+        }
+      }
+    },
+    "makeup_reader_mail": {
+      "comment": "Name of an ability in sentences such as “Alfonso couldn’t verify the Calendar reader”: it reads the person’s email.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail"
+          }
+        }
+      }
+    },
+    "makeup_reader_messages": {
+      "comment": "Name of an ability in sentences such as “Alfonso couldn’t verify the Calendar reader”: it reads the person’s text messages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages"
+          }
+        }
+      }
+    },
+    "makeup_reader_not_verified": {
+      "comment": "Below an ability that couldn’t be turned on. A reader is a small program on the computer that reads for it. Browser and Computer Use is a product’s name. feature: the ability’s name, such as Calendar. Alfonso is the name of this app. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso couldn’t verify the %(feature)@ reader on %(computer)@. Update Browser and Computer Use there."
+          }
+        }
+      }
+    },
+    "makeup_reader_other_version": {
+      "comment": "Below an ability that couldn’t be turned on. A reader is a small program on the computer that reads for it. Browser and Computer Use is a product’s name. feature: the ability’s name, such as Calendar. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The %(feature)@ reader and Browser and Computer Use are different versions on %(computer)@. Update Browser and Computer Use there."
+          }
+        }
+      }
+    },
+    "makeup_reader_reminders": {
+      "comment": "Name of an ability in sentences such as “Alfonso couldn’t verify the Calendar reader”: it reads the person’s reminders.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders"
+          }
+        }
+      }
+    },
+    "makeup_reading_flows": {
+      "comment": "While the phone fetches the flows of a Fonso. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading flows…"
+          }
+        }
+      }
+    },
+    "makeup_reads": {
+      "comment": "Below the name of an ability that is on: what it may read. “It reads”. names: a list, such as “Work, Family”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads: %(names)@"
+          }
+        }
+      }
+    },
+    "makeup_reads_nothing": {
+      "comment": "Below the name of an ability that is on, but for which nothing is chosen any more. “It reads”. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads nothing now."
+          }
+        }
+      }
+    },
+    "makeup_ready": {
+      "comment": "Heading above the flows that the Fonso’s persona recommends and that aren’t on yet. A flow is an automation that works for a Fonso. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready to add"
+          }
+        }
+      }
+    },
+    "makeup_recommended": {
+      "comment": "Heading above the tools of a group, and how strongly a Fonso’s persona wants a flow. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. It should have them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended"
+          }
+        }
+      }
+    },
+    "makeup_recommended_by_persona": {
+      "comment": "Below the name of a skill. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. persona: its name, such as SWE head.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended by %(persona)@"
+          }
+        }
+      }
+    },
+    "makeup_recommended_persona": {
+      "comment": "Below the name of a skill, when the persona’s name isn’t known. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended by the persona"
+          }
+        }
+      }
+    },
+    "makeup_reminder": {
+      "comment": "Below the name of a flow: where it comes from. A flow is an automation that works for a Fonso. It only reminds somebody of something; who made it isn’t known. A noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder"
+          }
+        }
+      }
+    },
+    "makeup_reminder_by": {
+      "comment": "Below the name of a flow: where it comes from. A flow is an automation that works for a Fonso. It only reminds somebody of something. name: the Fonso who made it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder set by %(name)@"
+          }
+        }
+      }
+    },
+    "makeup_reminder_by_you": {
+      "comment": "Below the name of a flow: where it comes from. A flow is an automation that works for a Fonso. It only reminds somebody of something, and the person made it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder set by you"
+          }
+        }
+      }
+    },
+    "makeup_required": {
+      "comment": "Below the name of a skill, when the persona’s name isn’t known. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Required by the persona"
+          }
+        }
+      }
+    },
+    "makeup_required_by_persona": {
+      "comment": "Below the name of a skill. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners. persona: its name, such as SWE head.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Required by %(persona)@"
+          }
+        }
+      }
+    },
+    "makeup_reset_to": {
+      "comment": "VoiceOver label of the arrow below a skill that brings back the choice it had at first. A command. skill: its name and where it comes from, such as “Meeting Notes, Shared folder”. choice: the name of one of the three choices for a skill, “Off”, “Search” or “Pinned”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset %(skill)@ to %(choice)@"
+          }
+        }
+      }
+    },
+    "makeup_resets": {
+      "comment": "Below the name of a skill: “Save” will bring back the choice it had at first. choice: the name of one of the three choices for a skill, “Off”, “Search” or “Pinned”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resets to the default, %(choice)@."
+          }
+        }
+      }
+    },
+    "makeup_rest_saved": {
+      "comment": "On the sheet on which the person confirms plugins, after the other changes on the page have been saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything else is saved."
+          }
+        }
+      }
+    },
+    "makeup_runs_elsewhere": {
+      "comment": "After “Save”, or in its place: “it” is the Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It runs on another computer now. Go back and open this page again to make the change."
+          }
+        }
+      }
+    },
+    "makeup_said_at": {
+      "comment": "On the page of a Fonso whose computer can’t be reached: how old the facts are. computer: a name, such as Studio. time: such as 14:05.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing what %(computer)@ said at %(time)@."
+          }
+        }
+      }
+    },
+    "makeup_save": {
+      "comment": "Button that sends the changes on the page to the computer. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "makeup_saved": {
+      "comment": "Above the place of the button “Save”: the changes have been saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        }
+      }
+    },
+    "makeup_saved_as_pinned": {
+      "comment": "Below the name of a skill: “Pinned” is the choice that is saved, although too many skills are pinned for it to count. The reason can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved as Pinned."
+          }
+        }
+      }
+    },
+    "makeup_saving": {
+      "comment": "On the button “Save” while the changes are sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving…"
+          }
+        }
+      }
+    },
+    "makeup_search_does": {
+      "comment": "Below the choice “Search”: what it does with some tools; “them” are the tools. knowhow is the name of a tool that looks things up.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaves them for knowhow to find."
+          }
+        }
+      }
+    },
+    "makeup_search_means": {
+      "comment": "Below one of the three ways in which a Fonso gets a tool: what it means. A Fonso is one of the person’s AI partners. “It” is the Fonso, “them” are the tools. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ looks up the tools when it needs them."
+          }
+        }
+      }
+    },
+    "makeup_search_means__the_fonso": {
+      "comment": "Below one of the three ways in which a Fonso gets a tool: what it means. A Fonso is one of the person’s AI partners. “It” is the Fonso, “them” are the tools. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso looks up the tools when it needs them."
+          }
+        }
+      }
+    },
+    "makeup_served_by": {
+      "comment": "Heading above a list of the computer’s services that can provide the same tool; one of them is chosen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Served by"
+          }
+        }
+      }
+    },
+    "makeup_set_up_later": {
+      "comment": "After “Save”: the flow isn’t on yet. “Save” is the name of the button. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turning this flow on is still waiting for setup. Press Save again to check."
+          }
+        }
+      }
+    },
+    "makeup_shortcut_added": {
+      "comment": "Below a skill whose choice was just changed. The prompt is the text that the AI model always reads; a pinned skill has a line in it, its shortcut. A skill is a written instruction that a Fonso can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting to add the shortcut to the prompt."
+          }
+        }
+      }
+    },
+    "makeup_shortcut_removed": {
+      "comment": "Below a skill whose choice was just changed. The prompt is the text that the AI model always reads; a pinned skill has a line in it, its shortcut. A skill is a written instruction that a Fonso can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting to remove the shortcut from the prompt."
+          }
+        }
+      }
+    },
+    "makeup_shortcut_unknown": {
+      "comment": "Below a skill whose choice was just changed. The prompt is the text that the AI model always reads; a pinned skill has a line in it, its shortcut. A skill is a written instruction that a Fonso can follow. “Its” means the skill’s.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t check whether the prompt has its shortcut."
+          }
+        }
+      }
+    },
+    "makeup_sidekicks_do": {
+      "comment": "Below “Sidekicks”: what they do. “Comments” are those in program code. A worker is an AI helper that a Fonso starts for one piece of work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look things up and review comments. They can’t change files."
+          }
+        }
+      }
+    },
+    "makeup_skill_count": {
+      "comment": "Last in a list with commas, such as “12 capabilities, 3 flows, 5 skills”: what a Fonso is made of. A Fonso is one of the person’s AI partners. count: the number, such as 5; “skill” or “skills” belongs to it. A skill is a written instruction that a Fonso can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ %#@skills@"
+          },
+          "substitutions": {
+            "skills": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "skill"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "skills"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "makeup_skill_from": {
+      "comment": "Heading on the page about a skill, above the folder or the package it comes from. A skill is a written instruction that a Fonso can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source"
+          }
+        }
+      }
+    },
+    "makeup_skill_locked": {
+      "comment": "VoiceOver label of the lock beside a skill whose choice can’t be changed. skill: its name and where it comes from, such as “Meeting Notes, Shared folder”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(skill)@, locked"
+          }
+        }
+      }
+    },
+    "makeup_skill_off": {
+      "comment": "One of the three choices for a skill; they stand side by side, so keep it short. The same word also stands in the sentence that explains it. A skill is a written instruction that a Fonso can follow. The Fonso doesn’t get it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "makeup_skill_pinned": {
+      "comment": "One of the three choices for a skill; they stand side by side, so keep it short. The same word also stands in the sentence that explains it. A skill is a written instruction that a Fonso can follow. The AI model always reads one line about it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinned"
+          }
+        }
+      }
+    },
+    "makeup_skill_pinned_means": {
+      "comment": "Explains one of the three choices for a skill, above the list of skills. A skill is a written instruction that a Fonso can follow. It follows the sentence about “Search”. The prompt is the text that the AI model always reads. Use the word for the choice “Pinned” letter for letter; it is shown in bold.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinned also puts a shortcut in the prompt."
+          }
+        }
+      }
+    },
+    "makeup_skill_search": {
+      "comment": "One of the three choices for a skill; they stand side by side, so keep it short. The same word also stands in the sentence that explains it. A skill is a written instruction that a Fonso can follow. The Fonso has to look it up. A noun, not a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "makeup_skill_search_means": {
+      "comment": "Explains one of the three choices for a skill, above the list of skills. A skill is a written instruction that a Fonso can follow. “It” is the skill. Use the word for the choice “Search” letter for letter; it is shown in bold. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search lets %(name)@ find it when needed."
+          }
+        }
+      }
+    },
+    "makeup_skill_search_means__the_fonso": {
+      "comment": "Explains one of the three choices for a skill, above the list of skills. A skill is a written instruction that a Fonso can follow. “It” is the skill. Use the word for the choice “Search” letter for letter; it is shown in bold. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search lets the Fonso find it when needed."
+          }
+        }
+      }
+    },
+    "makeup_skills_changed": {
+      "comment": "After “Save”: the list of skills is another one now. A skill is a written instruction that a Fonso can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skills changed. Review your choices again."
+          }
+        }
+      }
+    },
+    "makeup_source_other": {
+      "comment": "Where a skill comes from, below its name. A skill is a written instruction that a Fonso can follow. What kind of place it is isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill source"
+          }
+        }
+      }
+    },
+    "makeup_source_package": {
+      "comment": "Where a skill comes from, below its name. A skill is a written instruction that a Fonso can follow. Something that was installed from the Catalog.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Package"
+          }
+        }
+      }
+    },
+    "makeup_source_plugin": {
+      "comment": "Where a skill comes from, below its name. A skill is a written instruction that a Fonso can follow. A plugin brought it along. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plugin package"
+          }
+        }
+      }
+    },
+    "makeup_source_project": {
+      "comment": "Where a skill comes from, below its name. A skill is a written instruction that a Fonso can follow. The folder of the Fonso’s project. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project folder"
+          }
+        }
+      }
+    },
+    "makeup_source_shared": {
+      "comment": "Where a skill comes from, below its name. A skill is a written instruction that a Fonso can follow. A folder on the computer for all Fonsos. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared folder"
+          }
+        }
+      }
+    },
+    "makeup_state_unknown": {
+      "comment": "Below a plugin: the app doesn’t understand what the computer says about it. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status unknown"
+          }
+        }
+      }
+    },
+    "makeup_stay": {
+      "comment": "Button below “Leave this page?”: closes the question and stays on the page. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stay"
+          }
+        }
+      }
+    },
+    "makeup_stays_off_ability_cancelled": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off: the request was cancelled. Try again."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_ability_no_items": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. computer: a name, such as Studio. noun: the computer’s own English word for what is missing, such as calendar; it isn’t translated. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off: %(computer)@ has no %(noun)@ to choose from."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_ability_no_right": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. computer: a name, such as Studio. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off: %(computer)@ didn’t let this app change abilities."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_ability_no_source": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. “It” is the ability; for example, there is no calendar app. computer: a name, such as Studio. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off: what it reads isn’t on %(computer)@."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_ability_not_stored": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. Browser and Computer Use is a product’s name. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off: Browser and Computer Use couldn’t save the change. Try again."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_ability_not_taken": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. Browser and Computer Use is a product’s name. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off: Browser and Computer Use didn’t take the request."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_ability_nothing": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. computer: a name, such as Studio. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off: %(computer)@ has nothing to choose from."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_ability_offer": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. For example, a calendar was removed. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off: what you chose isn’t on offer any more. Choose again."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_ability_refused": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. Browser and Computer Use is a product’s name. The reason isn’t known. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off: Browser and Computer Use refused."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_ability_too_old": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. Browser and Computer Use is a product’s name. It’s an older version. computer: a name, such as Studio. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off: Browser and Computer Use on %(computer)@ can’t change abilities yet."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_fonso_unknown": {
+      "comment": "Below a plugin that couldn’t be switched. A plugin connects a Fonso to a service, such as Notion. title: its name, such as Notion. Service Connections is a product’s name. A Fonso is one of the person’s AI partners. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service Connections doesn’t know this Fonso yet, so %(title)@ stays off."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_fonsos_not_read": {
+      "comment": "Below a plugin that couldn’t be switched. A plugin connects a Fonso to a service, such as Notion. title: its name, such as Notion. Service Connections is a product’s name. A Fonso is one of the person’s AI partners. “Save” is the name of the button. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service Connections couldn’t read your Fonsos just now, so %(title)@ stays off. Save again to try once more."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_install_changed": {
+      "comment": "Below a plugin that couldn’t be switched. A plugin connects a Fonso to a service, such as Notion. title: its name, such as Notion. “It” is the plugin. “Save” is the name of the button. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ changed while you confirmed, so it stays off. Save again to confirm it as it is now."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_no_right": {
+      "comment": "Below a plugin that couldn’t be switched. A plugin connects a Fonso to a service, such as Notion. title: its name, such as Notion. computer: a name, such as Studio. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn’t let this app switch plugins, so %(title)@ stays off."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_not_installed": {
+      "comment": "Below a plugin or an ability that couldn’t be switched; “it” is the plugin or the ability. title: the name of a plugin or an ability, such as Notion or Calendar. computer: a name, such as Studio. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ isn’t installed on %(computer)@ any more, so it stays off."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_not_stored": {
+      "comment": "Below a plugin that couldn’t be switched. A plugin connects a Fonso to a service, such as Notion. title: its name, such as Notion. Service Connections is a product’s name. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service Connections couldn’t save the change, so %(title)@ stays off."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_reader": {
+      "comment": "Below an ability that couldn’t be switched, before the sentence that says why. feature: the ability’s name, such as Calendar. reason: a whole sentence, such as “Alfonso couldn’t verify the Calendar reader on Studio.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(feature)@ stays off. %(reason)@"
+          }
+        }
+      }
+    },
+    "makeup_stays_off_refused": {
+      "comment": "Below a plugin that couldn’t be switched. A plugin connects a Fonso to a service, such as Notion. title: its name, such as Notion. Service Connections is a product’s name. The reason isn’t known. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service Connections refused, so %(title)@ stays off."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_verify": {
+      "comment": "Below a plugin or an ability that couldn’t be switched. The phone asks for the face, the fingerprint or the passcode first, and that broke off. title: the name of a plugin or an ability, such as Notion or Calendar. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off. Verifying it’s you didn’t complete."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_verify_again": {
+      "comment": "Below a plugin or an ability that couldn’t be switched. The phone asks for the face, the fingerprint or the passcode first, and that broke off. “Save” is the name of the button. title: the name of a plugin or an ability, such as Notion or Calendar. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off. Verifying it’s you didn’t complete. Save again to try once more."
+          }
+        }
+      }
+    },
+    "makeup_stays_off_verify_retry": {
+      "comment": "Below a plugin or an ability that couldn’t be switched. The phone asks for the face, the fingerprint or the passcode first, and that broke off. title: the name of a plugin or an ability, such as Notion or Calendar. It was off, and the person wanted to turn it on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays off. Verifying it’s you didn’t complete. Try again."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_ability_cancelled": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays on: the request was cancelled. Try again."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_ability_no_items": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. computer: a name, such as Studio. noun: the computer’s own English word for what is missing, such as calendar; it isn’t translated. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays on: %(computer)@ has no %(noun)@ to choose from."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_ability_no_right": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. computer: a name, such as Studio. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays on: %(computer)@ didn’t let this app change abilities."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_ability_no_source": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. “It” is the ability; for example, there is no calendar app. computer: a name, such as Studio. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays on: what it reads isn’t on %(computer)@."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_ability_not_stored": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. Browser and Computer Use is a product’s name. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays on: Browser and Computer Use couldn’t save the change. Try again."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_ability_not_taken": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. Browser and Computer Use is a product’s name. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays on: Browser and Computer Use didn’t take the request."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_ability_nothing": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. computer: a name, such as Studio. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays on: %(computer)@ has nothing to choose from."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_ability_offer": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. For example, a calendar was removed. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays on: what you chose isn’t on offer any more. Choose again."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_ability_refused": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. Browser and Computer Use is a product’s name. The reason isn’t known. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays on: Browser and Computer Use refused."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_ability_too_old": {
+      "comment": "Below an ability that couldn’t be switched. An ability lets a Fonso read or change something on the computer, such as the calendar. title: the name of an ability, such as Calendar. Browser and Computer Use is a product’s name. It’s an older version. computer: a name, such as Studio. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays on: Browser and Computer Use on %(computer)@ can’t change abilities yet."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_fonso_unknown": {
+      "comment": "Below a plugin that couldn’t be switched. A plugin connects a Fonso to a service, such as Notion. title: its name, such as Notion. Service Connections is a product’s name. A Fonso is one of the person’s AI partners. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service Connections doesn’t know this Fonso yet, so %(title)@ stays on."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_fonsos_not_read": {
+      "comment": "Below a plugin that couldn’t be switched. A plugin connects a Fonso to a service, such as Notion. title: its name, such as Notion. Service Connections is a product’s name. A Fonso is one of the person’s AI partners. “Save” is the name of the button. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service Connections couldn’t read your Fonsos just now, so %(title)@ stays on. Save again to try once more."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_install_changed": {
+      "comment": "Below a plugin that couldn’t be switched. A plugin connects a Fonso to a service, such as Notion. title: its name, such as Notion. “It” is the plugin. “Save” is the name of the button. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ changed while you confirmed, so it stays on. Save again to confirm it as it is now."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_no_right": {
+      "comment": "Below a plugin that couldn’t be switched. A plugin connects a Fonso to a service, such as Notion. title: its name, such as Notion. computer: a name, such as Studio. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn’t let this app switch plugins, so %(title)@ stays on."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_not_installed": {
+      "comment": "Below a plugin or an ability that couldn’t be switched; “it” is the plugin or the ability. title: the name of a plugin or an ability, such as Notion or Calendar. computer: a name, such as Studio. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ isn’t installed on %(computer)@ any more, so it stays on."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_not_stored": {
+      "comment": "Below a plugin that couldn’t be switched. A plugin connects a Fonso to a service, such as Notion. title: its name, such as Notion. Service Connections is a product’s name. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service Connections couldn’t save the change, so %(title)@ stays on."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_reader": {
+      "comment": "Below an ability that couldn’t be switched, before the sentence that says why. feature: the ability’s name, such as Calendar. reason: a whole sentence, such as “Alfonso couldn’t verify the Calendar reader on Studio.”",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(feature)@ stays on. %(reason)@"
+          }
+        }
+      }
+    },
+    "makeup_stays_on_refused": {
+      "comment": "Below a plugin that couldn’t be switched. A plugin connects a Fonso to a service, such as Notion. title: its name, such as Notion. Service Connections is a product’s name. The reason isn’t known. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service Connections refused, so %(title)@ stays on."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_verify": {
+      "comment": "Below a plugin or an ability that couldn’t be switched. The phone asks for the face, the fingerprint or the passcode first, and that broke off. title: the name of a plugin or an ability, such as Notion or Calendar. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays on. Verifying it’s you didn’t complete."
+          }
+        }
+      }
+    },
+    "makeup_stays_on_verify_retry": {
+      "comment": "Below a plugin or an ability that couldn’t be switched. The phone asks for the face, the fingerprint or the passcode first, and that broke off. title: the name of a plugin or an ability, such as Notion or Calendar. It was on, and the person wanted to turn it off or change it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ stays on. Verifying it’s you didn’t complete. Try again."
+          }
+        }
+      }
+    },
+    "makeup_tab_plugins": {
+      "comment": "Name of a tab, and heading above the list of plugins. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plugins"
+          }
+        }
+      }
+    },
+    "makeup_tab_skills": {
+      "comment": "Name of a tab, and heading above the list of skills. A skill is a written instruction that a Fonso can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skills"
+          }
+        }
+      }
+    },
+    "makeup_tab_tools": {
+      "comment": "Name of a tab, and heading above a list of tools. A tool is one thing that a Fonso can do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tools"
+          }
+        }
+      }
+    },
+    "makeup_title": {
+      "comment": "Title of the page with a Fonso’s tools, flows, skills, plugins and abilities. A Fonso is one of the person’s AI partners. name: the Fonso’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What %(name)@ is made of"
+          }
+        }
+      }
+    },
+    "makeup_title__a_fonso": {
+      "comment": "Title of the page with a Fonso’s tools, flows, skills, plugins and abilities. A Fonso is one of the person’s AI partners. Use this form for a Fonso whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What a Fonso is made of"
+          }
+        }
+      }
+    },
+    "makeup_too_many_plugins": {
+      "comment": "After “Save”: more plugins were turned on than one save allows. Commands. A plugin connects a Fonso to a service, such as Notion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many at once. Untick some, save, then turn on the rest."
+          }
+        }
+      }
+    },
+    "makeup_too_old": {
+      "comment": "In place of “Save”: the computer’s software is too old for it. CortexKit is a product’s name. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This needs a newer CortexKit on %(computer)@."
+          }
+        }
+      }
+    },
+    "makeup_tool_unchecked": {
+      "comment": "Below the name of a single tool: the person has taken the check mark away, so the Fonso doesn’t get it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unchecked by you"
+          }
+        }
+      }
+    },
+    "makeup_two_same_names": {
+      "comment": "Two tools of different services have the same name. first, second: the names of the services, such as Browser and Computer Use. name, again: the tools’ common name, such as read_file. title: what the second tool belongs to, such as Files.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(first)@’s %(name)@ and %(second)@’s %(again)@ (%(title)@) can’t both be in the tool list. Uncheck one."
+          }
+        }
+      }
+    },
+    "makeup_unavailable": {
+      "comment": "Below the name of a skill that can’t be used; the reason can follow. A skill is a written instruction that a Fonso can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unavailable."
+          }
+        }
+      }
+    },
+    "makeup_uncheck_first": {
+      "comment": "Above the button “Save”: two tools have the same name, and one has to go first. name: such as read_file. A command, without a full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uncheck one %(name)@ first"
+          }
+        }
+      }
+    },
+    "makeup_unnamed_ability": {
+      "comment": "Stands in place of an ability’s name that isn’t known, in sentences such as “Ability stays off.” Write it like a name. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ability"
+          }
+        }
+      }
+    },
+    "makeup_unread": {
+      "comment": "In place of a list or a fact that the phone hasn’t got from the computer yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not read yet"
+          }
+        }
+      }
+    },
+    "makeup_use": {
+      "comment": "Button below a skill that can’t be pinned, because too many are: saves another choice instead. A command. A skill is a written instruction that a Fonso can follow. choice: the name of one of the three choices for a skill, “Off”, “Search” or “Pinned”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use %(choice)@"
+          }
+        }
+      }
+    },
+    "makeup_use_for": {
+      "comment": "VoiceOver label of the button “Use Search” below a skill. A command. choice: the name of one of the three choices for a skill, “Off”, “Search” or “Pinned”. skill: its name and where it comes from, such as “Meeting Notes, Shared folder”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use %(choice)@ for %(skill)@"
+          }
+        }
+      }
+    },
+    "makeup_wait_for_tools": {
+      "comment": "Above the button “Save”: the computer is still asking a part for its tools. part: its name, such as Files. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for %(part)@ to list its tools before saving these changes."
+          }
+        }
+      }
+    },
+    "makeup_way_direct": {
+      "comment": "One of the three ways in which a Fonso gets a tool; the choices stand side by side, so keep it short. A Fonso is one of the person’s AI partners. The tool is always in the AI model’s list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct"
+          }
+        }
+      }
+    },
+    "makeup_way_pinned": {
+      "comment": "One of the three ways in which a Fonso gets a tool; the choices stand side by side, so keep it short. A Fonso is one of the person’s AI partners. The AI model always reads one line about it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinned"
+          }
+        }
+      }
+    },
+    "makeup_way_search": {
+      "comment": "One of the three ways in which a Fonso gets a tool; the choices stand side by side, so keep it short. A Fonso is one of the person’s AI partners. The AI model has to look it up. A noun, not a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "makeup_why_disagree": {
+      "comment": "Why the choice for a skill can’t be changed or doesn’t count. A skill is a written instruction that a Fonso can follow. Two places on the computer say different things.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Older saved choices disagree. Choose again."
+          }
+        }
+      }
+    },
+    "makeup_why_limit": {
+      "comment": "Why the choice for a skill can’t be changed or doesn’t count. A skill is a written instruction that a Fonso can follow. Only some skills can be “Pinned”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The limit of pinned skills is reached."
+          }
+        }
+      }
+    },
+    "makeup_why_not_installed": {
+      "comment": "Why the choice for a skill can’t be changed or doesn’t count. A skill is a written instruction that a Fonso can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This skill isn’t installed."
+          }
+        }
+      }
+    },
+    "makeup_why_other": {
+      "comment": "Why the choice for a skill can’t be changed or doesn’t count. A skill is a written instruction that a Fonso can follow. The reason isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This choice can’t be changed now."
+          }
+        }
+      }
+    },
+    "makeup_why_permission": {
+      "comment": "Why the choice for a skill can’t be changed or doesn’t count. A skill is a written instruction that a Fonso can follow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permission is required."
+          }
+        }
+      }
+    },
+    "makeup_why_required": {
+      "comment": "Why the choice for a skill can’t be changed or doesn’t count. A skill is a written instruction that a Fonso can follow. A persona is the set of behaviour and settings from which a Fonso is made. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Required by this persona."
+          }
+        }
+      }
+    },
+    "makeup_why_source": {
+      "comment": "Why the choice for a skill can’t be changed or doesn’t count. A skill is a written instruction that a Fonso can follow. The folder or package it comes from can’t be read. Also stands after the name of the source and a colon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The source is unavailable."
+          }
+        }
+      }
+    },
+    "makeup_with_ability": {
+      "comment": "Below a flow that belongs to an ability and is turned on together with it. ability: its name, such as Mail. A flow is an automation that works for a Fonso. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comes with %(ability)@"
+          }
+        }
+      }
+    },
+    "makeup_workers": {
+      "comment": "Heading above the kinds of workers; “it” is the Fonso. A worker is an AI helper that a Fonso starts for one piece of work. A Fonso is one of the person’s AI partners. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workers it starts"
+          }
+        }
+      }
+    },
+    "pick_between": {
+      "comment": "Above the choices for an ability, such as the calendars it may read: how many the person can choose. A command. min, max: the smallest and the largest number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose %(min)lld to %(max)lld"
+          }
+        }
+      }
+    },
+    "pick_exactly": {
+      "comment": "Above the choices for an ability, such as the calendars it may read: how many the person can choose. A command. count: the exact number, such as 1.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose %(count)lld"
+          }
+        }
+      }
+    },
+    "pick_first_some": {
+      "comment": "Above the button “Save”: an ability needs a choice before it can be turned on. noun: the computer’s own English word for one of them, such as calendar; it isn’t translated. An ability lets a Fonso read or change something on the computer, such as the calendar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose at least one %(noun)@ first."
+          }
+        }
+      }
+    },
+    "pick_up_to": {
+      "comment": "Above the choices for an ability, such as the calendars it may read: how many the person can choose. A command. max: the largest number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose up to %(max)lld"
+          }
+        }
+      }
+    },
+    "pkg_runs": {
+      "comment": "Label before a fact about a flow. A flow is an automation that works for a Fonso. When it runs, such as “every day at 09:00”. A verb, “it runs”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runs"
+          }
+        }
+      }
+    },
+    "setup_computer_away": {
+      "comment": "Above the button “Save”: the computer can’t be reached, so nothing can be saved. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn’t answering."
+          }
+        }
+      }
+    },
+    "the_fonso": {
+      "comment": "Stands in place of a Fonso’s name that isn’t known, inside a sentence about a flow, such as “Turned off for the Fonso”. A Fonso is one of the person’s AI partners. A flow is an automation that works for a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the Fonso"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button that asks the computer for the flows once more. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "work_masons": {
+      "comment": "Name of a kind of worker; a name that the app gave it, keep it. A Mason writes code. A worker is an AI helper that a Fonso starts for one piece of work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masons"
+          }
+        }
+      }
+    },
+    "work_sidekicks": {
+      "comment": "Name of a kind of worker; a name that the app gave it, keep it. A Sidekick looks things up. A worker is an AI helper that a Fonso starts for one piece of work. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sidekicks"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -174,7 +174,7 @@ final class PageViewModel {
                 guard let self else { return }
                 let sentence = switch refusal {
                 case .fileTooLarge, .totalTooLarge: PageBundleRefusal.entryTooLarge.sentence(computer: self.computerName)
-                default: "The page \(self.computerName ?? "the computer") sent didn't pass the phone's checks."
+                default: String(localized: .Pages.webNotAccepted(computer: self.computerName))
                 }
                 self.phase = .refused(sentence)
             } catch {
@@ -224,11 +224,13 @@ final class PageViewModel {
         case 0:
             return nil
         case 1:
-            return "\(omitted[0].path) was left out: \(omitted[0].reason.phrase)."
+            return String(localized: .Pages.pageFileLeftOut(file: omitted[0].path, why: omitted[0].reason.phrase))
         default:
             let named = omitted.prefix(3).map { "\($0.path) (\($0.reason.phrase))" }.joined(separator: ", ")
-            let more = omitted.count > 3 ? ", and \(omitted.count - 3) more" : ""
-            return "\(omitted.count) files were left out: \(named)\(more)."
+            let count = String(omitted.count)
+            return omitted.count > 3
+                ? String(localized: .Pages.leftOutMore(count: count, files: named, more: String(omitted.count - 3)))
+                : String(localized: .Pages.leftOutMany(count: count, files: named))
         }
     }
 }

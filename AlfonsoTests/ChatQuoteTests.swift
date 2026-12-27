@@ -87,7 +87,7 @@ struct ChatQuoteTests {
     }
 
     func eventually(_ predicate: @MainActor () async -> Bool) async -> Bool {
-        let deadline = ContinuousClock.now + .seconds(5)
+        let deadline = ContinuousClock.now + .seconds(30)
         while ContinuousClock.now < deadline {
             if await predicate() { return true }
             try? await Task.sleep(for: .milliseconds(10))

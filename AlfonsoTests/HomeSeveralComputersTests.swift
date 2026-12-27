@@ -463,19 +463,25 @@ struct HomeSeveralComputersTests {
         let store = ElicitationStore(clients: [firstClient, secondClient], now: { filedAt })
         let reply = try JSONSerialization.data(withJSONObject: ["result": wire])
         await secondClient.script(.consentGet, .body(reply))
+        await secondClient.script(.consentGet, .body(reply))
         let page = ElicitationScreen(elicitationID: destination.elicitationID, store: store,
             verifiedComputerID: destination.verifiedComputerID, clock: { filedAt })
         try await AppearanceProbe.withWindow(in: scene, make: { page }) { window, _ in
             try #require(await WatchTestSupport.eventually {
                 window.layoutIfNeeded()
-                return page.view.subviews.contains { $0 is ElicitationCardView && !$0.bounds.isEmpty }
+                return page.view.subviews.contains { $0 is ApprovalPageView && !$0.bounds.isEmpty }
+                    && store.desk.showing.page?.id == destination.elicitationID
             })
-            let body = try #require(page.view.subviews.compactMap { $0 as? ElicitationCardView }.first)
             let expected = try card(1)
-            #expect(body.record == expected)
-            #expect(body.record.spendingMedia?.output == "one 10-second video")
+            #expect(store.desk.open == store.deskRequest(for: expected))
+            let isOrdinary = if case .consent? = store.desk.showing.page?.what?.kind { true } else { false }
+            #expect(isOrdinary)
+            #expect(store.record(id: destination.elicitationID, verifiedComputerID: destination.verifiedComputerID) == expected)
+            #expect(expected.spendingMedia?.output == "one 10-second video")
             #expect(await firstClient.calls(.consentGet).isEmpty)
-            #expect(await secondClient.calls(.consentGet).map { $0["elicitationId"] as? String } == ["el_1"])
+            // The route reads the kind first; the shared page checks it again before taking an answer.
+            try #require(await WatchTestSupport.eventually { await secondClient.calls(.consentGet).count >= 2 })
+            #expect(await secondClient.calls(.consentGet).map { $0["elicitationId"] as? String } == ["el_1", "el_1"])
             #expect(await firstClient.calls(.consentAnswer).isEmpty)
             #expect(await secondClient.calls(.consentAnswer).isEmpty)
         }

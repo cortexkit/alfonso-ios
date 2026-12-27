@@ -81,7 +81,8 @@ struct ServedTimeSamplesTests {
     private static func bench(_ file: String) async throws -> (ElicitationStore, ScriptedConsentClient, SteadyClock) {
         let client = ScriptedConsentClient(), steady = SteadyClock()
         await client.setList(try reply(file, "list"))
-        let store = ElicitationStore(clients: [client], dispatchNow: { steady.now })
+        await client.setGet(try reply(file, "get"))
+        let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 20) }, dispatchNow: { steady.now })
         await store.refresh()
         return (store, client, steady)
     }
@@ -97,13 +98,15 @@ struct ServedTimeSamplesTests {
 
         await client.setAnswer(try Self.reply(file, "answer"))
         let once = try #require(shown.options.first { $0.id == "allow_once" })
-        await store.tap(once, on: shown)
         steady.advance(seconds: 2)
         #expect(store.nowMillis(for: 0) == 22_000)
-        await store.tap(once, on: shown)
+        let approval = OpenApprovalForTest(shown, in: store)
+        defer { approval.close() }
+        approval.tap(once.id, on: try await approval.ready(once.id))
+        try #require(await WatchTestSupport.eventually { store.pending.isEmpty })
         #expect(await client.lastChoice() == "allow_once")
         #expect(store.nowMillis(for: 0) == 30_000)
-        #expect(store.localState(id: shown.id) == .answeredHere)
+        guard case .settled? = store.desk.showing.page?.state else { Issue.record("No settled page"); return }
     }
 
     @Test(arguments: ["phone-consent", "phone-tool-permission"])
@@ -111,7 +114,11 @@ struct ServedTimeSamplesTests {
         let (store, client, _) = try await Self.bench(file)
         let shown = try #require(store.pending.first)
         await client.setAnswer(try Self.reply(file, "conflict"))
-        await store.tap(try #require(shown.options.first { $0.effect.isDecline }), on: shown)
+        let decline = try #require(shown.options.first { $0.effect.isDecline })
+        let approval = OpenApprovalForTest(shown, in: store)
+        defer { approval.close() }
+        approval.tap(decline.id, on: try await approval.ready(decline.id))
+        try #require(await WatchTestSupport.eventually { store.pending.isEmpty })
         #expect(await client.lastChoice() == "deny")
         #expect(store.nowMillis(for: 0) == 40_000)
     }
@@ -239,9 +246,11 @@ struct ComputerTimeStoreTests {
         for time in served {
             var card = try SandboxEscapeSamples.pending()
             card["expiresAtMs"] = Self.filed + 300_000
+            card["expiresInMs"] = time.map { max(0, Self.filed + 300_000 - $0) }
             card["servedAtMs"] = time
             let client = ScriptedConsentClient()
             await client.setList(ConsentFixture.list([card]))
+            await client.setGet(ConsentFixture.data(card))
             clients.append(client)
         }
         let phone = Date(timeIntervalSince1970: Double(Self.filed) / 1_000)
@@ -250,7 +259,24 @@ struct ComputerTimeStoreTests {
         await store.refresh()
         #expect(store.pending.map(\.computer) == [0, 1, 2])
         #expect((0..<3).map { store.nowMillis(for: $0) } == [1_800_000_600_000, 1_799_999_400_000, 1_800_000_000_000])
-        for card in store.pending { await store.answerSandboxEscape(.decline, on: card) }
+        for card in store.pending {
+            let approval = OpenApprovalForTest(card, in: store)
+            defer { approval.close() }
+            let no = try #require(card.soleOrdinaryOption(effect: .decline))
+            if card.computer == 0 {
+                try #require(await WatchTestSupport.eventually {
+                    guard let page = store.desk.showing.page else { return false }
+                    if case .over = page.state { return true }
+                    if case let .settled(receipt) = page.state, case .expired = receipt.how { return true }
+                    return false
+                })
+                approval.tap(no.id, on: try #require(store.desk.showing.page))
+            } else {
+                approval.tap(no.id, on: try await approval.ready(no.id))
+                let client = clients[card.computer]
+                try #require(await WatchTestSupport.eventually { await client.answerCount() == 1 })
+            }
+        }
         // The first computer's card ended five minutes ago by its own clock.
         var answered: [Int] = []
         for client in clients { answered.append(await client.answerCount()) }
@@ -262,35 +288,50 @@ struct ComputerTimeStoreTests {
     @Test func aLaterTimeOnTheSameCardIsNoChange() async throws {
         var card = ConsentFixture.record()
         card["servedAtMs"] = 1_700_000_001_000
+        var options = try #require(card["options"] as? [[String: Any]])
+        let grant = try #require(options.firstIndex { $0["effect"] as? String == "grant" })
+        options[grant]["group"] = "danger"
+        card["options"] = options
         let client = ScriptedConsentClient()
         await client.setList(ConsentFixture.list([card]))
+        await client.setGet(ConsentFixture.data(card))
         let steady = SteadyClock()
-        let store = ElicitationStore(clients: [client], dispatchNow: { steady.now })
+        let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 1_700_000_001) }, dispatchNow: { steady.now })
         await store.refresh()
         let shown = try #require(store.pending.first)
-        await store.tap(try #require(shown.options.first { $0.effect.isGrant }), on: shown)
-        let armed = try #require(store.armed)
+        let approval = OpenApprovalForTest(shown, in: store)
+        defer { approval.close() }
+        let yes = try #require(shown.options.first { $0.effect.isGrant }).id
+        approval.tap(yes, on: try await approval.ready(yes))
+        try #require(await WatchTestSupport.eventually { store.desk.showing.page?.options.contains { $0.id == yes && $0.isArmed } == true })
+        let armed = try #require(store.desk.showing.page)
         steady.advance(seconds: 5)
         card["servedAtMs"] = 1_700_000_006_000
         await client.setList(ConsentFixture.list([card]))
         await store.refresh()
         #expect(store.nowMillis(for: 0) == 1_700_000_006_000)
         #expect(store.pending == [shown])
-        #expect(store.armed == armed)
+        #expect(store.desk.showing.page?.version == armed.version)
+        #expect(store.desk.showing.page?.options.contains { $0.id == yes && $0.isArmed } == true)
     }
 
     @Test func anAnswersReplySetsTheClock() async throws {
         let client = ScriptedConsentClient()
         await client.setList(ConsentFixture.list([ConsentFixture.record()]))
+        await client.setGet(ConsentFixture.data(ConsentFixture.record()))
         var settled = ConsentFixture.record(state: ElicitationWireKeys.stateAnswered, answeredChoice: "deny")
         settled["servedAtMs"] = 1_700_000_042_000
         await client.setAnswer(ConsentFixture.data(["ok": true, "alreadyAnswered": false, "elicitation": settled]))
         let steady = SteadyClock()
-        let store = ElicitationStore(clients: [client], dispatchNow: { steady.now })
+        let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 1_700_000_001) }, dispatchNow: { steady.now })
         await store.refresh()
         let shown = try #require(store.pending.first)
-        await store.tap(try #require(shown.options.first { $0.effect.isDecline }), on: shown)
-        #expect(store.localState(id: shown.id) == .answeredHere)
+        let decline = try #require(shown.options.first { $0.effect.isDecline })
+        let approval = OpenApprovalForTest(shown, in: store)
+        defer { approval.close() }
+        approval.tap(decline.id, on: try await approval.ready(decline.id))
+        try #require(await WatchTestSupport.eventually { store.pending.isEmpty })
+        guard case .settled? = store.desk.showing.page?.state else { Issue.record("No settled page"); return }
         #expect(store.nowMillis(for: 0) == 1_700_000_042_000)
     }
 }

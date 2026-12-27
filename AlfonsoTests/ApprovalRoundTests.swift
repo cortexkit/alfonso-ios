@@ -50,12 +50,17 @@ private actor RoundClient: ManagementClient {
     private var replies: [String: [Data]] = [:]
     private(set) var answers = 0
     private var answerRefusal: String?
+    private var answerGate: SecretTestGate?
 
     func refuseAnswer(_ code: String) { answerRefusal = code }
+    func holdAnswer(on gate: SecretTestGate) { answerGate = gate }
 
     func enqueue(_ method: String, _ data: Data) { replies[method, default: []].append(data) }
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
-        if method == "consent.answer" { answers += 1 }
+        if method == "consent.answer" {
+            answers += 1
+            if let answerGate { await answerGate.wait() }
+        }
         if method == "consent.answer", let code = answerRefusal {
             throw FedFailure.moduleError(code: code, message: "arbitrary network wording")
         }
@@ -129,20 +134,14 @@ struct ApprovalRoundTests {
         #expect(store.pending.isEmpty)
     }
 
-    @Test func reopeningClearsArmingAndSettledElsewhere() async throws {
-        // Arming is the generic two-tap path, which a settings-change approve
-        // never takes, so the round rule is shown on the same card served as
-        // a generic kind.
+    @Test func reopeningClearsSettledElsewhere() throws {
         let store = ElicitationStore(client: RoundClient())
-        let initial = try RoundSamples.record("phone-get", kind: "consent")
-        let reopened = try RoundSamples.record("phone-reopened", kind: "consent")
+        let initial = try RoundSamples.record("phone-get")
+        let reopened = try RoundSamples.record("phone-reopened")
         store.apply(page: ElicitationListPage(records: [initial], unreadable: []))
-        await store.tap(try #require(initial.option(id: "approve")), on: initial)
-        #expect(store.armed != nil)
         store.apply(page: ElicitationListPage(records: [], unreadable: []))
         #expect(store.isSettledElsewhere(initial.id))
         store.apply(page: ElicitationListPage(records: [reopened], unreadable: []))
-        #expect(store.armed == nil)
         #expect(!store.isSettledElsewhere(initial.id))
         #expect(store.canAnswer(reopened))
     }
@@ -167,27 +166,25 @@ struct ApprovalRoundTests {
         let card = try RoundSamples.record("phone-get")
         store.apply(page: ElicitationListPage(records: [card], unreadable: []))
         await client.enqueue("consent.answer", try RoundSamples.reply("approve"))
-        let approve = try #require(card.option(id: "approve"))
-        await store.tap(approve, on: card)
-        await store.tap(approve, on: card)
+        try #require(card.option(id: "approve") != nil)
+        expectSpecializedApprovalScreen(card, in: store, body: ConfigPlanCardView.self)
         #expect(await client.answers == 0)
-        #expect(store.armed == nil)
         #expect(store.canAnswer(card))
     }
 
     @Test func anOlderInFlightAnswerCannotSettleTheReopenedCard() async throws {
-        let client = ScriptedConsentClient()
-        let store = ElicitationStore(client: client)
-        let initial = try ElicitationRecord(wire: ConsentFixture.record())
-        var reopened = initial
-        reopened.round = 1
+        let client = RoundClient(), gate = SecretTestGate()
+        let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 10) })
+        let initial = try RoundSamples.record("phone-get")
+        let reopened = try RoundSamples.record("phone-reopened")
         store.apply(page: ElicitationListPage(records: [initial], unreadable: []))
-        await client.setAnswer(ConsentFixture.answered("deny"))
-        await client.holdNextAnswer()
-        let answer = Task { await store.tap(initial.options[1], on: initial) }
-        while await client.answerCount() == 0 { await Task.yield() }
+        await client.enqueue("consent.answer", try RoundSamples.reply("approve"))
+        await client.holdAnswer(on: gate)
+        let signed = try RoundSamples.signed()
+        let answer = Task { await store.answerConfigPlan(initial, signed: signed) }
+        await gate.waitUntilEntered()
         store.apply(page: ElicitationListPage(records: [reopened], unreadable: []))
-        await client.releaseAnswer()
+        await gate.release()
         await answer.value
         #expect(store.record(id: initial.id) == reopened)
         #expect(store.localState(id: initial.id) == .none)

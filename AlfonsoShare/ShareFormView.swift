@@ -9,25 +9,25 @@ final class ShareFormView: UIView, UITextViewDelegate {
     private let onSearch: (String) -> Void
     private let onDraft: (String) -> Void
     private var previews: [(card: PaperSurface, view: SharePreview)] = []
-    private let note = ShareNoteTextView(emptyValue: "Add a note")
-    private let draft = ShareNoteTextView(emptyValue: "Share text")
-    private let placeholder = PaperText.label("Add a note", color: .placeholderText)
+    private let note = ShareNoteTextView(emptyValue: String(localized: .AlfonsoShare.shareNote))
+    private let draft = ShareNoteTextView(emptyValue: String(localized: .AlfonsoShare.shareText))
+    private let placeholder = PaperText.label(String(localized: .AlfonsoShare.shareNote), color: .placeholderText)
     private var draftPlaceholder: UILabel?
     private lazy var noteCard = PaperSurface(style: .warm(radius: 18), content: note)
     private lazy var draftCard = PaperSurface(style: .warm(radius: 18), content: draft)
     private let progress = PaperText.label("", color: PaperPalette.inkSoft)
-    private let tooLong = PaperText.label("This is too long to send. Shorten the note, or share less text.", color: PaperPalette.brick)
+    private let tooLong = PaperText.label(String(localized: .AlfonsoShare.shareTooLong), color: PaperPalette.brick)
     private let attachmentError = PaperText.label("", color: PaperPalette.brick)
     private let restriction = PaperText.label("", color: PaperPalette.inkSoft)
     private let search = UITextField()
     private let searchContainer = UIView()
     private let searchIcon = ShareSearchIcon()
-    private let agents = ShareTargetSection("FONSOS")
-    private let rooms = ShareTargetSection("ROOMS")
+    private let agents = ShareTargetSection(String(localized: .AlfonsoShare.shareHeadingFonsos))
+    private let rooms = ShareTargetSection(String(localized: .AlfonsoShare.shareHeadingRooms))
     private let empty = PaperText.label("", color: PaperPalette.inkSoft)
-    private let unlistedTitle = PaperText.label("Open Alfonso once")
-    private let unlistedExplanation = PaperText.label("Alfonso lists your Fonsos and rooms here after it connects to the computer.", color: PaperPalette.inkSoft)
-    private let limit = PaperText.label("A share goes to at most \(ShareSheetModel.targetLimit) at once.", color: PaperPalette.inkSoft)
+    private let unlistedTitle = PaperText.label(String(localized: .AlfonsoShare.shareOpenOnce))
+    private let unlistedExplanation = PaperText.label(String(localized: .AlfonsoShare.shareOpenOnceWhy), color: PaperPalette.inkSoft)
+    private let limit = PaperText.label(String(localized: .AlfonsoShare.shareTargetLimit(count: ShareSheetModel.targetLimit)), color: PaperPalette.inkSoft)
     private var rowCache: [String: ShareTargetRow] = [:]
 
     init(content: SharedContent, picture: @escaping (String) -> UIImage?, onPick: @escaping (String) -> Void,
@@ -62,7 +62,7 @@ final class ShareFormView: UIView, UITextViewDelegate {
         searchContainer.backgroundColor = PaperPalette.hairline.withAlphaComponent(0.7)
         searchContainer.addSubview(searchIcon)
         searchContainer.addSubview(search)
-        search.placeholder = "Search"
+        search.placeholder = String(localized: .AlfonsoShare.shareSearch)
         search.accessibilityIdentifier = "share-search"
         search.textColor = PaperPalette.ink
         search.tintColor = PaperPalette.ink
@@ -127,7 +127,8 @@ final class ShareFormView: UIView, UITextViewDelegate {
         let roomList = model.rooms
         empty.isHidden = unlisted || !agentList.isEmpty || !roomList.isEmpty
         if !empty.isHidden {
-            empty.text = model.query.isEmpty ? "No Fonsos to share with yet." : "Nothing matches “\(model.query)”."
+            empty.text = model.query.isEmpty ? String(localized: .AlfonsoShare.shareNoFonsos)
+                : String(localized: .AlfonsoShare.shareNoMatch(query: model.query))
         }
         limit.isHidden = unlisted || (agentList.isEmpty && roomList.isEmpty) || !model.isAtTargetLimit
 
@@ -149,8 +150,9 @@ final class ShareFormView: UIView, UITextViewDelegate {
         agents.apply(agentList.map { agent in
             row(id: agent.id, title: agent.name, detail: model.namesComputers ? agent.computerName : nil, agentID: agent.agentId)
         })
+        let channel = String(localized: .AlfonsoShare.roomChannel)
         rooms.apply(roomList.map { room in
-            row(id: room.id, title: room.title, detail: model.namesComputers ? "Channel · \(room.computerName)" : "Channel", agentID: nil)
+            row(id: room.id, title: room.title, detail: model.namesComputers ? "\(channel) · \(room.computerName)" : channel, agentID: nil)
         })
         setNeedsLayout()
     }
@@ -257,7 +259,7 @@ final class ShareFormView: UIView, UITextViewDelegate {
         if let draftPlaceholder {
             label = draftPlaceholder
         } else {
-            label = PaperText.label("Share text", color: .placeholderText)
+            label = PaperText.label(String(localized: .AlfonsoShare.shareText), color: .placeholderText)
             label.isAccessibilityElement = false
             draft.addSubview(label)
             draftPlaceholder = label
@@ -304,7 +306,7 @@ private final class ShareSearchIcon: UIView {
         addSubview(image)
         image.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         isAccessibilityElement = true
-        accessibilityLabel = "Search"
+        accessibilityLabel = String(localized: .AlfonsoShare.shareSearchIcon)
         accessibilityTraits = .image
     }
 

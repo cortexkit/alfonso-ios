@@ -65,8 +65,8 @@ enum FlowRefusal {
 
 /// Why a pause, resume or uninstall has no usable answer.
 enum FlowCallFailure: Equatable, Sendable {
-    /// basal refused, with its code.
-    case refused(code: String)
+    /// basal refused, with its code. The causes only say why.
+    case refused(code: String, causes: Trouble.Causes? = nil)
     /// The request never reached the computer, so nothing changed.
     case notSent
     /// The reply was lost or couldn't be read: the request may have gone through.
@@ -77,7 +77,7 @@ enum FlowCallFailure: Equatable, Sendable {
     /// reply to a request that went through.
     init(_ error: any Error) {
         if let code = error.managementCode {
-            self = .refused(code: code)
+            self = .refused(code: code, causes: Trouble.Causes(refusal: error))
         } else if SendFailureDisposition(error) == .notEnqueued {
             self = .notSent
         } else {
@@ -89,7 +89,7 @@ enum FlowCallFailure: Equatable, Sendable {
 extension FlowActionLedger.Notice {
     func message(computerName: String?) -> String {
         switch self {
-        case let .refused(code): FlowRefusal.switchSentence(for: code, computerName: computerName)
+        case let .refused(code, _): FlowRefusal.switchSentence(for: code, computerName: computerName)
         case .notSent: String(localized: .Flows.flowSwitchNotSent(computer: computerName))
         case .unsure: String(localized: .Flows.flowSwitchUnsure)
         }
@@ -107,8 +107,8 @@ enum FlowUninstallOutcome: Equatable, Sendable {
     /// The flow was already removed, as it is when an earlier tap's reply was
     /// lost after it went through.
     case alreadyUninstalled
-    /// basal refused, with its code.
-    case refused(code: String)
+    /// basal refused, with its code. The causes only say why.
+    case refused(code: String, causes: Trouble.Causes? = nil)
     /// The request never reached the computer, so nothing changed.
     case notSent
     /// The reply was lost or couldn't be read: the flow may be removed.
@@ -129,7 +129,7 @@ enum FlowUninstallOutcome: Equatable, Sendable {
 
     init(failure error: any Error) {
         self = switch FlowCallFailure(error) {
-        case let .refused(code): .refused(code: code)
+        case let .refused(code, causes): .refused(code: code, causes: causes)
         case .notSent: .notSent
         case .unknown: .unknown
         }
@@ -161,7 +161,7 @@ enum FlowUninstallOutcome: Equatable, Sendable {
             String(localized: .Flows.flowUninstalled(computer: computerName))
         case .alreadyUninstalled:
             String(localized: .Flows.flowUninstalledBefore)
-        case let .refused(code):
+        case let .refused(code, _):
             FlowRefusal.sentence(for: code, computerName: computerName)
         case .notSent:
             String(localized: .Flows.flowUninstallNotSent(computer: computerName))

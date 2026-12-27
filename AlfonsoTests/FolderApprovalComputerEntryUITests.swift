@@ -167,7 +167,8 @@ struct FolderApprovalComputerEntryUITests {
     }
 
     private func label(_ text: String, in view: UIView) -> UILabel? {
-        if let label = view as? UILabel, label.text == text { return label }
+        // At the largest sizes a path has places where its lines may break.
+        if let label = view as? UILabel, [text, VisibleCodes.breakingAtSlashes(text)].contains(label.text) { return label }
         for child in view.subviews {
             if let result = label(text, in: child) { return result }
         }
@@ -175,7 +176,7 @@ struct FolderApprovalComputerEntryUITests {
     }
 
     private func rowGeometry(_ title: String, path: String, in page: FolderApprovalsPage) throws -> [CGRect] {
-        let path = try #require(label(path, in: page.view))
+        let path = try #require(label(VisibleCodes.folderPath(path), in: page.view))
         let words = try #require(path.superview)
         let title = try #require(label(title, in: words))
         return [title.convert(title.bounds, to: page.scroll), path.convert(path.bounds, to: page.scroll)]

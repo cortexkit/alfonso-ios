@@ -100,6 +100,33 @@ struct ChatNotReadableTests {
         #expect(fixture.chatReads == asked)
     }
 
+    /// The computer's own reason stands where the app's sentence stands, in the chat and on its Details page. Everything else about the
+    /// refusal stays: the chat goes from the screen and from the phone.
+    @Test func theComputersReasonTakesThePlaceOfTheSentence() async throws {
+        let shared = "This chat doesn’t allow the app to read its messages."
+        let fixture = try Fixture()
+        defer { fixture.close() }
+        try await fixture.open()
+        let sample = try RefusalSample("05-chat-read")
+        fixture.computer.refuse(sample.code, message: sample.message, detail: sample.detail)
+        fixture.computer.loseConnection()
+        fixture.chat.reopenList()
+        try #require(await ChatScreenSupport.eventually { fixture.chat.chatNotReadable })
+        #expect(await ChatScreenSupport.eventually { visibleLabels(in: fixture.chat.emptyStateView) == [shared] })
+        #expect(await ChatScreenSupport.eventually { fixture.chat.collectionView.isHidden && fixture.chat.heldMessages.isEmpty })
+        #expect(await WatchTestSupport.eventually(seconds: 20) { await !fixture.copies.has(fixture.key) })
+
+        let details = DetailsScreen(
+            route: DetailsRoute(computerKey: nil, harness: fixture.harness, session: fixture.session,
+                agentName: "Ada", tint: .neutral), client: fixture.computer, routeRegistry: fixture.registry,
+            sceneState: .foregroundInactive)
+        fixture.window.rootViewController = details
+        details.loadViewIfNeeded()
+        fixture.window.layoutIfNeeded()
+        #expect(await ChatScreenSupport.eventually { visibleLabels(in: details.view).contains(shared) })
+        #expect(!visibleLabels(in: details.view).contains(sentence))
+    }
+
     @Test func aFreshScreenCanReadAgain() async throws {
         let first = try Fixture()
         defer { first.close() }

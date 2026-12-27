@@ -264,39 +264,6 @@ struct ElicitationDecodingTests {
 
 @MainActor
 struct ElicitationAnsweringTests {
-    /// Two taps on the original control are not the same as a tap on the
-    /// original and a tap on the newly drawn confirmation.
-    @Test func aSecondTapMustComeFromTheButtonShowingConfirmation() async throws {
-        let client = ScriptedConsentClient()
-        await client.setAnswer(ConsentFixture.answered("transfer:chrome"))
-        let (store, record) = try await loadedStore(client, ConsentFixture.record())
-        let card = ElicitationCardView(store: store, record: record)
-        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
-        let previous = scene.keyWindow
-        let window = UIWindow(windowScene: scene)
-        defer { window.isHidden = true; previous?.makeKey() }
-        try await AppearanceProbe().show(ApprovalCardTestHost(card), in: window)
-        func button(_ label: String, in view: UIView) -> AskPageButton? {
-            if let button = view as? AskPageButton, button.accessibilityLabel == label { return button }
-            return view.subviews.lazy.compactMap { button(label, in: $0) }.first
-        }
-        let original = try #require(button("Allow", in: card))
-        original.sendActions(for: .touchUpInside)
-        original.sendActions(for: .touchUpInside)
-        try #require(await WatchTestSupport.eventually {
-            if button("Allow, Tap again to allow", in: card) != nil { return true }
-            return await client.answerCount() != 0
-        })
-        await WatchTestSupport.settle()
-        try #require(await client.answerCount() == 0)
-        let confirmation = try #require(button("Allow, Tap again to allow", in: card))
-        #expect(confirmation !== original)
-        #expect(confirmation.accessibilityActivate())
-        try #require(await WatchTestSupport.eventually { store.localState(id: record.id) == .answeredHere })
-        #expect(await client.answerCount() == 1)
-        #expect(await client.lastChoice() == "transfer:chrome")
-    }
-
     /// A card an older computer filed under `manifest_binding` is now a kind
     /// this build doesn't implement: it reads and declines, never allows.
     @Test func anOldRepositoryBindingCardIsReadAndDeclinedButNeverAllowed() async throws {
@@ -346,13 +313,14 @@ struct ElicitationAnsweringTests {
         let client = ScriptedConsentClient()
         await client.setAnswer(ConsentFixture.data(["ok": true, "alreadyAnswered": false, "elicitation": answered] as [String: Any]))
         await client.setList(ConsentFixture.list([wire]))
+        await client.setGet(ConsentFixture.data(wire))
         let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 1_794_355_300) })
         await store.refresh()
         let card = try #require(store.pending.first)
         #expect(card.kind == "manifest_binding" && card.isPending)
 
-        let view = ElicitationCardView(store: store, record: card, clock: { Date(timeIntervalSince1970: 1_794_355_300) })
-        view.refreshContent()
+        let phone = try ApprovalPageTests.Phone(card, at: 1_794_355_300_000)
+        let view = try #require(phone.view)
         func button(_ label: String, in view: UIView) -> AskPageButton? {
             if let button = view as? AskPageButton, button.accessibilityLabel == label { return button }
             return view.subviews.lazy.compactMap { button(label, in: $0) }.first
@@ -361,19 +329,19 @@ struct ElicitationAnsweringTests {
         #expect(declineButton.isEnabled)
         #expect(button("Allow", in: view) == nil)
 
-        let allow = try #require(card.option(id: "allow"))
-        #expect(!store.offersUnreadableDecline(allow, on: card))
-        await store.tap(allow, on: card)
-        await store.tap(allow, on: card)
-        #expect(await client.answers.isEmpty)
+        try phone.tap("allow")
+        try phone.tap("allow")
+        #expect(!phone.asked.contains { if case .answer = $0 { true } else { false } })
 
         let decline = try #require(card.option(id: "decline"))
-        #expect(store.offersUnreadableDecline(decline, on: card))
-        await store.tap(decline, on: card)
-        try #require(await WatchTestSupport.eventually { await client.answerCount() == 1 })
+        let approval = OpenApprovalForTest(card, in: store)
+        defer { approval.close() }
+        approval.tap(decline.id, on: try await approval.ready(decline.id))
+        try #require(await WatchTestSupport.eventually { store.pending.isEmpty })
         #expect(await client.answers.map(\.choice) == ["decline"])
         #expect(await client.answers.map(\.id) == ["el_1"])
-        #expect(store.localState(id: card.id) == .answeredHere)
+        guard case let .settled(receipt)? = store.desk.showing.page?.state else { Issue.record("No settled page"); return }
+        #expect(receipt.by == .thisPhone)
     }
 
     private func loadedStore(_ client: ScriptedConsentClient, _ record: [String: Any]) async throws
@@ -383,97 +351,6 @@ struct ElicitationAnsweringTests {
         await store.refresh()
         let loaded = try #require(store.pending.first)
         return (store, loaded)
-    }
-
-    /// An effect this build does not know is neutral: never drawn, worded or
-    /// treated as a grant, and still confirmed before it is sent.
-    @Test func anUnknownEffectNeverArmsAsAGrant() async throws {
-        let client = ScriptedConsentClient()
-        let (store, record) = try await loadedStore(
-            client, ConsentFixture.record(options: [ConsentFixture.unknownEffect, ConsentFixture.decline]))
-        let option = try #require(record.option(id: "allow_always"))
-
-        #expect(option.effect == .other("grant_forever"))
-        #expect(option.effect.isGrant == false)
-        #expect(ElicitationCardPresentation.optionStyle(option.effect) == .neutral)
-
-        await store.tap(option, on: record)
-        #expect(await client.answerCount() == 0, "an unfamiliar option is confirmed, not sent on one tap")
-        #expect(store.isArmed(choiceID: "allow_always", cardKey: record.id))
-        #expect(ElicitationCardPresentation.armedHint(option) != "Tap again to allow",
-            "an armed unknown option must not be described as granting permission")
-    }
-
-    /// Saying no goes out on the first tap.
-    @Test func aDeclineIsSentOnOneTap() async throws {
-        let client = ScriptedConsentClient()
-        await client.setAnswer(ConsentFixture.answered("deny"))
-        let (store, record) = try await loadedStore(client, ConsentFixture.record())
-
-        await store.tap(try #require(record.option(id: "deny")), on: record)
-
-        #expect(await client.answerCount() == 1)
-        #expect(await client.lastChoice() == "deny", "the option id is what is sent, never its label")
-        #expect(store.localState(id: record.id) == .answeredHere)
-        #expect(store.pending.isEmpty)
-    }
-
-    /// A grant is armed by the first tap and sent by the second.
-    @Test func aGrantIsSentOnlyOnTheSecondTap() async throws {
-        let client = ScriptedConsentClient()
-        await client.setAnswer(ConsentFixture.answered("transfer:chrome", execution: "executed"))
-        let (store, record) = try await loadedStore(client, ConsentFixture.record())
-        let grant = try #require(record.option(id: "transfer:chrome"))
-
-        await store.tap(grant, on: record)
-        #expect(await client.answerCount() == 0)
-        #expect(store.isArmed(choiceID: grant.id, cardKey: record.id))
-        #expect(ElicitationCardPresentation.armedHint(grant) == "Tap again to allow")
-
-        await store.tap(grant, on: record)
-        #expect(await client.answerCount() == 1)
-        let settled = try #require(store.record(id: record.id))
-        #expect(ElicitationCardPresentation.outcomeLine(settled, local: store.localState(id: record.id))
-            == "You chose: Allow")
-        #expect(ElicitationCardPresentation.executionLine(settled) == "Done")
-    }
-
-    /// A different choice already recorded comes back as a conflict carrying
-    /// that outcome, and the card shows it rather than an error or this
-    /// device's own choice.
-    @Test func aConflictReplyShowsTheRecordedOutcome() async throws {
-        typealias K = ElicitationWireKeys
-        let client = ScriptedConsentClient()
-        await client.setAnswer(ConsentFixture.data([
-            K.replyOK: false, K.replyCode: K.codeConflict,
-            K.replyRecord: ConsentFixture.record(state: "answered", answeredChoice: "deny"),
-        ]))
-        let (store, record) = try await loadedStore(client, ConsentFixture.record())
-        let grant = try #require(record.option(id: "transfer:chrome"))
-
-        await store.tap(grant, on: record)
-        await store.tap(grant, on: record)
-
-        #expect(store.failure == nil, "a conflict is an outcome, not a failure")
-        #expect(store.localState(id: record.id) == .alreadySettled)
-        let recorded = try #require(store.record(id: record.id))
-        #expect(ElicitationCardPresentation.outcomeLine(recorded, local: store.localState(id: record.id))
-            == "Already answered: Don't allow")
-    }
-
-    /// Sending the same choice again after it settled is success, shown the
-    /// same as a fresh answer.
-    @Test func theSameChoiceAgainIsSuccess() async throws {
-        let client = ScriptedConsentClient()
-        await client.setAnswer(ConsentFixture.answered("deny", again: true))
-        let (store, record) = try await loadedStore(client, ConsentFixture.record())
-
-        await store.tap(try #require(record.option(id: "deny")), on: record)
-
-        #expect(store.localState(id: record.id) == .answeredHere)
-        let settled = try #require(store.record(id: record.id))
-        #expect(ElicitationCardPresentation.outcomeLine(settled, local: store.localState(id: record.id))
-            == "You chose: Don't allow")
     }
 
     /// An unknown id is its own outcome, not an error.
@@ -495,28 +372,25 @@ struct ElicitationAnsweringTests {
     @Test func aSettleSeenDuringTheAnswerIsNotNewsFromElsewhere() async throws {
         let client = ScriptedConsentClient()
         await client.setAnswer(ConsentFixture.answered("deny"))
+        await client.setGet(ConsentFixture.data(ConsentFixture.record()))
         let (store, record) = try await loadedStore(client, ConsentFixture.record())
         await client.holdNextAnswer()
 
-        let answering = Task { await store.tap(try #require(record.option(id: "deny")), on: record) }
-        var waits = 0
-        while await client.answerCount() == 0, waits < 500 {
-            try await Task.sleep(for: .milliseconds(2))
-            waits += 1
-        }
-        #expect(await client.answerCount() == 1, "the answer never reached the wire")
+        let approval = OpenApprovalForTest(record, in: store)
+        defer { approval.close() }
+        approval.tap("deny", on: try await approval.ready("deny"))
+        try #require(await WatchTestSupport.eventually { await client.answerCount() == 1 })
 
         // The provider has recorded it and the next list read omits the card.
-        store.apply(page: ElicitationListPage(records: [], unreadable: []))
-        #expect(store.isSettledElsewhere(record.id) == false)
-        let settledCopy = try ElicitationRecord(wire: ConsentFixture.record(state: "answered", answeredChoice: "deny"))
-        #expect(ElicitationCardPresentation.outcomeLine(settledCopy, local: store.localState(id: record.id))
-            == "Sending your answer…")
+        await client.setList(ConsentFixture.list([]))
+        await store.refresh()
+        #expect(store.pending.isEmpty)
+        if case .settled? = store.desk.showing.page?.state { Issue.record("A missing row was mistaken for a receipt") }
 
         await client.releaseAnswer()
-        _ = try await answering.value
-        #expect(store.localState(id: record.id) == .answeredHere)
-        #expect(store.isSettledElsewhere(record.id) == false)
+        try #require(await WatchTestSupport.eventually { if case .settled? = store.desk.showing.page?.state { true } else { false } })
+        guard case let .settled(receipt)? = store.desk.showing.page?.state else { return }
+        #expect(receipt.by == .thisPhone)
     }
 
     /// The control for the test above: a card that leaves the list without this
@@ -535,27 +409,6 @@ struct ElicitationAnsweringTests {
 }
 
 struct ElicitationPresentationTests {
-    @Test func malformedGroupsAreNotPresentedAsOrdinaryOrDanger() throws {
-        for group: Any in ["", true, 1] {
-            var grant = ConsentFixture.grant
-            grant["group"] = group
-            let record = try ElicitationRecord(wire: ConsentFixture.record(options: [grant, ConsentFixture.decline]))
-            try #require(record.options.count == 2)
-            let groups = ElicitationCardPresentation.optionGroups(record)
-            #expect(groups.regular.map(\.id) == ["deny"])
-            #expect(groups.danger.isEmpty)
-        }
-    }
-
-    @Test func genericCardsStillPresentTheirReadableChoices() throws {
-        let record = try ElicitationRecord(wire: ConsentFixture.record(options: [
-            ConsentFixture.grant, ["effect": "grant"], ConsentFixture.decline,
-        ]))
-        let groups = ElicitationCardPresentation.optionGroups(record)
-        #expect(groups.regular.map(\.id) == ["transfer:chrome", "deny"])
-        #expect(groups.danger.isEmpty)
-    }
-
     private func record(_ wire: [String: Any]) throws -> ElicitationRecord {
         try ElicitationRecord(wire: wire)
     }
@@ -576,6 +429,20 @@ struct ElicitationPresentationTests {
         }
         #expect(try shown(title: sentence + " ") == [sentence])
         #expect(try shown(title: "Read the readings") == ["Read the readings", sentence])
+    }
+
+    /// Above a field, the title says what to type, so a short sentence below it doesn't take its place.
+    @MainActor @Test func aFieldKeepsItsTitle() {
+        func shown(isSealed: Bool) -> [String] {
+            let question = ApprovalQuestion(prompt: "It opens only for this command.", title: "Type a one-use password", isStructured: false, isSealed: isSealed)
+            #expect(question.headline(cardWidth: 370, traits: UITraitCollection()) == (isSealed ? question.title : question.prompt))
+            let prompt = ApprovalPrompt(question, traits: UITraitCollection())
+            prompt.frame.size = prompt.sizeThatFits(CGSize(width: 320, height: CGFloat.greatestFiniteMagnitude))
+            prompt.layoutIfNeeded()
+            return prompt.subviews.first?.subviews.compactMap { ($0 as? UILabel)?.text } ?? []
+        }
+        #expect(shown(isSealed: true) == ["Type a one-use password", "It opens only for this command."])
+        #expect(shown(isSealed: false) == ["It opens only for this command."])
     }
 
     /// The silence choice is shown by its label, never its decision word.
@@ -643,10 +510,6 @@ struct ElicitationPresentationTests {
         #expect(ElicitationCardPresentation.countdown(remainingMs: 39_001) == "40 s")
         #expect(ElicitationCardPresentation.countdown(remainingMs: 150_000) == "3 min")
         #expect(ElicitationCardPresentation.countdown(remainingMs: 3_900_000) == "1 h 5 min")
-        #expect(ElicitationCardPresentation.blockLine(blockUntilMs: 1_040_000, nowMs: 1_000_000)
-            == "Answer within 40 s to continue now")
-        #expect(ElicitationCardPresentation.blockLine(blockUntilMs: nil, nowMs: 1_000_000) == nil)
-        #expect(ElicitationCardPresentation.blockLine(blockUntilMs: 999_000, nowMs: 1_000_000) == nil)
         #expect(ElicitationCardPresentation.expiryLine(expiresAtMs: 999_000, nowMs: 1_000_000) == "Expired")
     }
 
@@ -655,8 +518,8 @@ struct ElicitationPresentationTests {
         let long = (1...200).map { "Line \($0) of the message." }.joined(separator: "\n")
         var wire = ConsentFixture.record()
         wire["preview"] = ["label": "Message", "text": long]
-        let view = ElicitationCardView(store: ElicitationStore(clients: [ScriptedConsentClient()]), record: try ElicitationRecord(wire: wire))
-        view.refreshContent()
+        let phone = try ApprovalPageTests.Phone(try ConsentFixture.data(wire))
+        let view = try #require(phone.view)
         func all(_ view: UIView) -> [UIView] { [view] + view.subviews.flatMap(all) }
         #expect(all(view).contains { ($0 as? UITextView)?.text == long || ($0 as? UILabel)?.text == long })
         #expect(!all(view).contains { $0.accessibilityLabel == "Show all" })
@@ -830,6 +693,7 @@ struct ReplacedCardTests {
     @Test func aReplacedCardKeepsAnAnswerThatIsOnItsWay() async throws {
         let client = ScriptedConsentClient()
         await client.setList(ConsentFixture.list([Self.card("el_1")]))
+        await client.setGet(ConsentFixture.data(Self.card("el_1")))
         let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 1_700_000_000) })
         await store.refresh()
         let older = try #require(store.pending.first)
@@ -837,17 +701,23 @@ struct ReplacedCardTests {
                                                     K.replyRecord: Self.card("el_1", state: K.stateWithdrawn)]))
         await client.holdNextAnswer()
         let decline = try #require(older.soleOrdinaryOption(effect: .decline))
-        let sending = Task { await store.tap(decline, on: older) }
+        let approval = OpenApprovalForTest(older, in: store)
+        defer { approval.close() }
+        approval.tap(decline.id, on: try await approval.ready(decline.id))
         try #require(await WatchTestSupport.eventually { await client.answerCount() == 1 })
 
         await client.setGet(ConsentFixture.data(Self.card("el_2", replaces: ["el_1"])))
         await store.loadRecord(id: ElicitationRecord.key("el_2", computer: 0))
         #expect(store.pending.map(\.elicitationID) == ["el_2"])
-        #expect(store.localState(id: older.id) == .settling && !store.isSettledElsewhere(older.id) && !store.canAnswer(older))
+        #expect(!store.canAnswer(older))
+        if case .settled? = store.desk.showing.page?.state { Issue.record("The new request was mistaken for an answer") }
 
         await client.releaseAnswer()
-        await sending.value
-        #expect(store.localState(id: older.id) == .alreadySettled)
+        try #require(await WatchTestSupport.eventually {
+            guard let page = store.desk.showing.page else { return false }
+            if case .sending = page.state { return false }
+            return page.options.isEmpty
+        })
         #expect(store.pending.map(\.elicitationID) == ["el_2"])
     }
 }

@@ -19,7 +19,7 @@ struct ChatApprovalSection: Sendable, Equatable {
 
 @MainActor
 final class ChatApprovalSectionView: UIView {
-    private static let heading = "Waiting for your approval"
+    private static let heading = String(localized: .Chat.approvalHeading)
 
     struct Layout {
         struct Button {

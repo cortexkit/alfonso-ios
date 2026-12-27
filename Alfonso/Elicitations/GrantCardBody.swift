@@ -128,9 +128,9 @@ final class GrantCardBody: UIView {
         let id = record.id
         if !record.isPending {
             if record.state == "answered" {
-                if record.answeredChoiceID == "decline" { return .outcome("Declined.") }
+                if record.answeredChoiceID == "decline" { return .outcome(String(localized: .Elicitations.permissionDeclined)) }
                 return .outcome(record.answeredOption?.effect.isGrant == true
-                    ? "Approved. Check Permissions to see where access is active." : ConfigPlanCard.noLongerPending)
+                    ? String(localized: .Elicitations.permissionApproved) : ConfigPlanCard.noLongerPending)
             }
             return .outcome(ElicitationCardPresentation.outcomeLine(record, local: .none) ?? ConfigPlanCard.noLongerPending)
         }
@@ -142,33 +142,31 @@ final class GrantCardBody: UIView {
         if store.isSettledElsewhere(id) || store.isLocallySettled(id) {
             return .outcome(failure ?? ConfigPlanCard.noLongerPending)
         }
-        if let line = ElicitationCardPresentation.consoleNotice(record) { return .disabled(line) }
         if let expiry = record.expiresAtMs, nowMs >= expiry { return .outcome(GrantReviewView.timeElapsed) }
-        guard isActive, store.currentGrant(for: record) != nil, store.signingGrantID == nil else { return .disabled("Waiting to confirm…") }
+        guard isActive, store.currentGrant(for: record) != nil, store.signingGrantID == nil else { return .disabled(String(localized: .Elicitations.waitingToConfirm)) }
         guard record.soleOrdinaryOption(effect: .decline)?.id == "decline" else {
-            return .disabled("This request can't be answered on this phone.")
+            return .disabled(String(localized: .Elicitations.requestUnanswerable))
         }
-        guard let card = record.permissionCard else { return .declineOnly(failure ?? "You can still decline.") }
+        guard let card = record.permissionCard else { return .declineOnly(failure ?? String(localized: .Elicitations.canStillDecline)) }
         guard store.namesOwnVault(card, on: record.computer) else {
-            return .declineOnly("This request names the vault of another computer, so you can only decline it.")
+            return .declineOnly(String(localized: .Elicitations.vaultOfAnotherComputer))
         }
         switch card.timeState(nowMs: nowMs) {
         case .open: break
-        case .deliveryOver: return .deadlinePassed(failure ?? "The delivery deadline has passed.")
+        case .deliveryOver: return .deadlinePassed(failure ?? String(localized: .Elicitations.signedDeliveryOver))
         case .permissionOver:
-            return .declineOnly(failure ?? (card.permissions.count <= 1 ? "This permission has expired."
-                : "One of these permissions has expired."))
-        case .checkClock: return .declineOnly(failure ?? "Check the date and time on this phone.")
+            return .declineOnly(failure ?? (String(localized: card.permissions.count <= 1
+                ? .Elicitations.signedPermissionOver : .Elicitations.permissionsOneOver)))
+        case .checkClock: return .declineOnly(failure ?? String(localized: .Elicitations.signedCheckClock))
         // The card itself still waits, but the vault's request on it has ended.
         case .requestOver: return .declineOnly(failure ?? GrantReviewView.timeElapsed)
-        case nil: return .declineOnly(failure ?? "You can still decline.")
+        case nil: return .declineOnly(failure ?? String(localized: .Elicitations.canStillDecline))
         }
-        let computerName = computerName ?? "the computer"
         if card.signsList, !record.signatureList {
             return .declineOnly([failure, SignatureList.updateLine(computer: computerName)].compactMap { $0 }.joined(separator: " "))
         }
         guard store.configPlanRegistration(record) != nil else {
-            return .declineOnly(failure ?? "This phone isn't set up to approve permissions on \(computerName) yet. You can still decline.")
+            return .declineOnly(failure ?? String(localized: .Elicitations.hereNotAccepted(computer: computerName)))
         }
         return failure.map(GrantReviewView.DisplayState.retry) ?? .pending
     }

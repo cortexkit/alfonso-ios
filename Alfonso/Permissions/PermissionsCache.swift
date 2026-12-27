@@ -32,7 +32,7 @@ struct SavedPermissionsInventory: Codable, Sendable {
             } else {
                 .listed(grants: safe, unreadableRows: missing)
             }
-            return PermissionModuleReading(module: reading.module, state: state, incomplete: reading.incomplete)
+            return PermissionModuleReading(module: reading.module, state: state, incomplete: reading.incomplete, reasons: reading.reasons)
         }
         guard omitted else { return (self, false) }
         return (Self(version: version, modules: kept, checkedAt: checkedAt, agentNames: agentNames,

@@ -154,7 +154,7 @@ final class AttachmentTrayChip: UIView {
     /// The prepared byte count; empty until the bytes exist. A document chip
     /// shows it under the name, and both kinds report it to VoiceOver.
     var detail: String {
-        if attachment.preparation == .failed { return "Could not prepare" }
+        if attachment.preparation == .failed { return String(localized: .Chat.attachmentFailed) }
         return attachment.preparedAttachment.map {
             AgentTranscriptDecoder.byteLabel(Int64($0.byteCount))
         } ?? ""
@@ -189,7 +189,7 @@ final class AttachmentTrayChip: UIView {
         translatesAutoresizingMaskIntoConstraints = false
         // Named for a reader who navigates by voice rather than by sight, where
         // an unlabelled glyph is unreachable.
-        removeButton.accessibilityLabel = "Remove \(attachment.filename)"
+        removeButton.accessibilityLabel = String(localized: .Chat.writingRemove(name: attachment.filename))
         removeButton.isEnabled = removalEnabled
         removeButton.addTarget(self, action: #selector(removeTapped), for: .touchUpInside)
         if attachment.isMediaTile {
@@ -226,8 +226,10 @@ final class AttachmentTrayChip: UIView {
 
         isAccessibilityElement = false
         thumbnailView.isAccessibilityElement = true
-        thumbnailView.accessibilityLabel = "\(attachment.libraryVideo == nil ? "Photo" : "Video"), \(attachment.filename)"
-        thumbnailView.accessibilityValue = attachment.isPreparing ? "Preparing" : detail
+        thumbnailView.accessibilityLabel = attachment.libraryVideo == nil
+            ? String(localized: .Chat.attachmentPhoto(name: attachment.filename))
+            : String(localized: .Chat.attachmentVideo(name: attachment.filename))
+        thumbnailView.accessibilityValue = attachment.isPreparing ? String(localized: .Chat.attachmentPreparing) : detail
         thumbnailView.accessibilityTraits = .button
         thumbnailView.isUserInteractionEnabled = true
         thumbnailView.addGestureRecognizer(UITapGestureRecognizer(
@@ -306,7 +308,7 @@ final class AttachmentTrayChip: UIView {
         removeButton.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
         removeButton.tintColor = .secondaryLabel
 
-        accessibilityValue = attachment.isPreparing ? "Preparing" : detail
+        accessibilityValue = attachment.isPreparing ? String(localized: .Chat.attachmentPreparing) : detail
         stack.axis = .horizontal
         stack.alignment = .center
         stack.spacing = 6

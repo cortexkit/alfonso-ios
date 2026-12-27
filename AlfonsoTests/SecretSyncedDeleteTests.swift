@@ -418,7 +418,7 @@ struct SecretSyncedDeleteTests {
             // Two versions and none chosen: no statement, no sheet, and
             // nothing more is sent.
             #expect(review == nil)
-            #expect(page.notice == "Your computers hold different versions of team-key, so nothing was deleted. "
+            #expect(page.notice?.text == "Your computers hold different versions of team-key, so nothing was deleted. "
                 + "Choose the one to keep on a computer first.")
             try await Self.expectSent(rig, steps, name)
             return
@@ -456,9 +456,9 @@ struct SecretSyncedDeleteTests {
         case "delete_refused_stale_set", "delete_refused_statement_outdated":
             // An outdated statement means the same to the person as a stale
             // set: review it again. The code itself is never shown.
-            #expect(page.notice == "team-key changed on another computer, so nothing was deleted. Review it again.")
+            #expect(page.notice?.text == "team-key changed on another computer, so nothing was deleted. Review it again.")
         default:
-            #expect(page.notice == "Deleted team-key.")
+            #expect(page.notice?.text == "Deleted team-key.")
             #expect(page.entries.isEmpty)
             try await Self.expectSent(rig, steps, name)
         }
@@ -529,7 +529,7 @@ struct SecretSyncedDeleteTests {
         await sending.release()
         await confirm.value
         #expect(page.deleting == nil)
-        #expect(page.notice == "Deleted team-key.")
+        #expect(page.notice?.text == "Deleted team-key.")
     }
 
     /// A synced statement that doesn't delete on every computer isn't one the
@@ -548,7 +548,7 @@ struct SecretSyncedDeleteTests {
         let rig = try await Self.rig(edited)
         let entry = try #require(rig.page.entries.first)
         #expect(await rig.page.reviewDelete(entry, on: rig.page.session) == nil)
-        #expect(rig.page.notice == "Couldn't reach Desk, so nothing was sent. Try again.")
+        #expect(rig.page.notice?.text == "Couldn't reach Desk, so nothing was sent. Try again.")
         #expect(rig.maker.signatures == 0)
         #expect(await rig.vault.calls.map(\.method) == Self.setUp + ["secret.delete"])
     }

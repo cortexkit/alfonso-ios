@@ -278,7 +278,7 @@ struct PermissionsDenyRevokeTests {
         let reads = await client.sinceVersions
         switch name {
         case "revoke-deny-check-declined", "revoke-deny-check-failed":
-            #expect(model.revokeNotices == [Self.notRemoved])
+            #expect(model.revokeNotices == [TroubleNote(Self.notRemoved)])
             let kept = try #require(row(id, in: model))
             #expect(model.ruleRemovalStatusLine(for: kept) == nil)
             #expect(model.canRevoke(kept))
@@ -309,7 +309,7 @@ struct PermissionsDenyRevokeTests {
         await client.answerRevoke(.reply(try DenyRevokeCorpus.envelope(result: try #require(sample["reply"]))))
         try await serve(try DenyRevokeCorpus.inventoryBefore(), on: client)
         await model.revoke(shown)
-        #expect(model.revokeNotices == [Self.notRemoved])
+        #expect(model.revokeNotices == [TroubleNote(Self.notRemoved)])
 
         try await serve(try DenyRevokeCorpus.inventoryBefore(), on: client)
         await model.reload()

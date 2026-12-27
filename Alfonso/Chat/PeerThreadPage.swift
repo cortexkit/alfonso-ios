@@ -5,6 +5,7 @@ final class PeerThreadPage: ChatSidePage {
     private let model: PeerThreadModel
     let ownName: String
     let otherName: String
+    private let knownOtherName: String?
     let focus: String
     let ownCreature: UIImage?
     let otherCreature: UIImage?
@@ -40,7 +41,8 @@ final class PeerThreadPage: ChatSidePage {
         let other = AgentCreatureDirectory.shared.entry(agentID: route.otherAgentID)
         model = PeerThreadModel(client: client, agent: route.agentID, other: route.otherAgentID)
         ownName = own?.name ?? route.agentName
-        otherName = other?.name ?? route.otherName
+        knownOtherName = other?.name ?? route.otherName
+        otherName = knownOtherName ?? String(localized: .Chat.anotherFonsoFirst)
         focus = route.messageID
         ownCreature = own?.creature
         otherCreature = other?.creature
@@ -55,15 +57,15 @@ final class PeerThreadPage: ChatSidePage {
     override func viewDidLoad() {
         super.viewDidLoad()
         bar = PaperPageTopBar(title: "\(ownName) ⇄ \(otherName)",
-            titleAccessibilityLabel: "\(ownName) and \(otherName)", trailing: .init(
-            title: otherCreature == nil ? otherName : "Open \(otherName)", image: otherCreature, perform: openAgent)) { [weak self] in
+            titleAccessibilityLabel: String(localized: .Chat.threadTwo(name: ownName, other: knownOtherName)), trailing: .init(
+            title: otherCreature == nil ? otherName : String(localized: .Chat.threadOpen(name: otherName)), image: otherCreature, perform: openAgent)) { [weak self] in
                 guard let self else { return }
                 if let navigator { navigator.close() }
                 else if let navigationController, navigationController.viewControllers.count > 1 { navigationController.popViewController(animated: true) }
                 else { dismiss(animated: true) }
             }
         if let bar {
-            let subtitle = PaperText.label("Their conversation", color: PaperPalette.inkSoft)
+            let subtitle = PaperText.label(String(localized: .Chat.threadSecond), color: PaperPalette.inkSoft)
             subtitle.font = .systemFont(ofSize: 13)
             subtitle.translatesAutoresizingMaskIntoConstraints = false
             bar.addSubview(subtitle)
@@ -177,7 +179,7 @@ final class PeerThreadPage: ChatSidePage {
                 let center = (height - 24) / 2
                 if let problem = content.problem { self.drawRetry(problem, in: view, width: width, center: center) }
                 else if content.hasRead, !content.loading {
-                    let text = ChatSideText(text: "No messages yet", font: PaperText.font(.body, category: category), color: AgentPagePalette.UIColors.inkSoft)
+                    let text = ChatSideText(text: String(localized: .Chat.threadEmpty), font: PaperText.font(.body, category: category), color: AgentPagePalette.UIColors.inkSoft)
                     text.add(to: view, x: 0, y: center - text.size(width).height / 2, width: width, alignment: .center)
                 } else {
                     let spinner = DiagnosticsRowStyle.spinner(side: DiagnosticsRowStyle.spinnerSide(category))
@@ -205,10 +207,10 @@ final class PeerThreadPage: ChatSidePage {
             })
         } else if content.hasEarlier {
             let font = PaperText.font(.footnote, category: category)
-            let size = PaperText.size("Load earlier messages", font: font, width: available)
+            let size = PaperText.size(String(localized: .Chat.threadEarlier), font: font, width: available)
             rows.append(.init(id: "earlier", height: size.height) { [weak self] in
                 let view = UIView()
-                let button = Self.plainButton("Load earlier messages", font: font) { self?.load() }
+                let button = Self.plainButton(String(localized: .Chat.threadEarlier), font: font) { self?.load() }
                 button.frame = CGRect(x: (width - size.width) / 2, y: 0, width: size.width, height: size.height)
                 view.addSubview(button)
                 return view
@@ -275,8 +277,8 @@ final class PeerThreadPage: ChatSidePage {
         let text = ChatSideText(text: problem.explanation, font: font, color: AgentPagePalette.UIColors.inkSoft)
         let y = center - retryHeight(problem, width: width) / 2
         let labelFrame = text.add(to: view, x: 16, y: y, width: width - 32, alignment: .center)
-        let button = Self.plainButton("Try again", font: font) { [weak self] in self?.load() }
-        let size = PaperText.size("Try again", font: font, width: width - 32)
+        let button = Self.plainButton(String(localized: .Chat.threadTryAgain), font: font) { [weak self] in self?.load() }
+        let size = PaperText.size(String(localized: .Chat.threadTryAgain), font: font, width: width - 32)
         button.frame = CGRect(x: (width - size.width) / 2, y: labelFrame.maxY + 8, width: size.width, height: size.height)
         view.addSubview(button)
     }

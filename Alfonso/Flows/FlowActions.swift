@@ -107,7 +107,7 @@ struct FlowActionLedger: Equatable {
     }
 
     enum Notice: Equatable, Sendable {
-        case refused(code: String)
+        case refused(code: String, causes: Trouble.Causes? = nil)
         case notSent
         /// The answer was lost, and no list has shown the wanted state.
         case unsure
@@ -144,9 +144,9 @@ struct FlowActionLedger: Equatable {
             underway[key] = nil
             moment += 1
             answers[key] = Counted(value: state, moment: moment)
-        case let .failed(.refused(code)):
+        case let .failed(.refused(code, causes)):
             underway[key] = nil
-            notices[key] = .refused(code: code)
+            notices[key] = .refused(code: code, causes: causes)
         case .failed(.notSent):
             underway[key] = nil
             notices[key] = .notSent
@@ -210,6 +210,8 @@ extension FlowSummary {
         row.state = state
         let paused = state == FlowState.disabled
         row.disabled = paused ? FlowDisable(by: "operator") : nil
+        // They were about the state before.
+        row.causes = nil
         let done: FlowAction = paused ? .pause : .resume
         if row.allowedActions?.remove(done) != nil { row.allowedActions?.insert(paused ? .resume : .pause) }
         return row

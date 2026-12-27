@@ -312,8 +312,8 @@ final class PermissionsFleetViewModel {
     }
 
     /// Why some rows are old: one note per module that is off, for the whole fleet or for the rows shown.
-    var lastReadNotes: [String] { inventories.flatMap { $0.model.lastReadNotes() } }
-    func lastReadNotes(for rows: [LocatedPermissionGrant]) -> [String] {
+    var lastReadNotes: [TroubleNote] { inventories.flatMap { $0.model.lastReadNotes() } }
+    func lastReadNotes(for rows: [LocatedPermissionGrant]) -> [TroubleNote] {
         inventories.flatMap { inventory in
             let shown = Set(rows.filter { $0.computerID == inventory.computer.id }.map(\.grant.module))
             return shown.isEmpty ? [] : inventory.model.lastReadNotes(for: shown)
@@ -326,7 +326,7 @@ final class PermissionsFleetViewModel {
     func isRuleRemovalPending(_ row: LocatedPermissionGrant) -> Bool {
         row.grant.isPlexusRule && (row.grant.revokePending || inventory(for: row)?.model.isRuleRemovalPending(row.grant) == true)
     }
-    func ruleRemovalStatusLine(for row: LocatedPermissionGrant) -> String? {
+    func ruleRemovalStatusLine(for row: LocatedPermissionGrant) -> TroubleNote? {
         inventory(for: row)?.model.ruleRemovalStatusLine(for: row.grant)
     }
     /// Who will have to ask again: "<Fonso> and its workers" for a grant the
@@ -373,21 +373,22 @@ final class PermissionsFleetViewModel {
     }
 
     /// Inventories that could not be read at all. Older saved rows carry their own check time.
-    var computerNotices: [String] {
+    var computerNotices: [TroubleNote] {
         inventories.compactMap { inventory in
             let model = inventory.model, name = inventory.computer.name
             guard model.modules == nil else { return nil }
             if let failure = model.loadFailure {
-                if failure == String(localized: .Permissions.permViewNotAllowedNoComputer) {
-                    return String(localized: .Permissions.permViewNotAllowed(computer: name))
+                let text = switch failure {
+                case String(localized: .Permissions.permViewNotAllowedNoComputer):
+                    String(localized: .Permissions.permViewNotAllowed(computer: name))
+                case String(localized: .Permissions.permServiceUnreachablePullNoComputer):
+                    String(localized: .Permissions.permServiceUnreachablePull(computer: name))
+                default: String(localized: .Permissions.permComputerSilent(computer: name))
                 }
-                if failure == String(localized: .Permissions.permServiceUnreachablePullNoComputer) {
-                    return String(localized: .Permissions.permServiceUnreachablePull(computer: name))
-                }
-                return String(localized: .Permissions.permComputerSilent(computer: name))
+                return PermissionNotes.note(text, model.loadCauses, after: PermissionNotes.lead(showsComputerNames ? name : nil), on: name)
             }
             if model.availability == .listUnavailable {
-                return String(localized: .Permissions.permNotViewable(computer: name))
+                return TroubleNote(String(localized: .Permissions.permNotViewable(computer: name)))
             }
             return nil
         }
@@ -413,12 +414,12 @@ final class PermissionsFleetViewModel {
         await inventories.first { $0.computer.id == computerID }?.model.dismissWentBack()
     }
 
-    var revokeNotices: [String] {
+    var revokeNotices: [TroubleNote] {
         inventories.flatMap { $0.model.revokeNotices }
     }
 
-    var unreadableModules: [String] {
-        inventories.flatMap { $0.model.unreadableModules.map(\.text) }
+    var unreadableModules: [TroubleNote] {
+        inventories.flatMap { $0.model.unreadableModules.map(\.note) }
     }
 
     var coverageLines: [String] {

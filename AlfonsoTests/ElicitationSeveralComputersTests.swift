@@ -85,12 +85,15 @@ import UserNotifications
     @Test func aCardIsAnsweredOnItsOwnComputer() async throws {
         let studio = CardComputer(cards: ["el_1"])
         let vm = CardComputer(cards: ["el_1"])
-        let store = ElicitationStore(clients: [studio, vm])
+        let store = ElicitationStore(clients: [studio, vm], now: { Date(timeIntervalSince1970: 1_700_000_001) })
         await store.refresh()
 
         let card = try #require(store.pending.first { $0.computer == 1 })
         let decline = try #require(card.options.first { $0.effect.isDecline })
-        await store.tap(decline, on: card)
+        let approval = OpenApprovalForTest(card, in: store)
+        defer { approval.close() }
+        approval.tap(decline.id, on: try await approval.ready())
+        try #require(await WatchTestSupport.eventually { store.pending.map(\.computer) == [0] })
         #expect(await vm.answered == ["el_1"])
         #expect(await studio.answered.isEmpty)
         #expect(store.pending.map(\.computer) == [0])
@@ -143,13 +146,16 @@ import UserNotifications
     @Test func aSharedCardIdOpensTheNewestPendingCard() async throws {
         let studio = CardComputer(cards: ["el_1"], createdAtMs: 1_000)
         let vm = CardComputer(cards: ["el_1"], createdAtMs: 2_000)
-        let store = ElicitationStore(clients: [studio, vm])
+        let store = ElicitationStore(clients: [studio, vm], now: { Date(timeIntervalSince1970: 3) })
         await store.refresh()
         #expect(store.record(id: "el_1")?.computer == 1)
 
         let newer = try #require(store.pending.first { $0.computer == 1 })
         let decline = try #require(newer.options.first { $0.effect.isDecline })
-        await store.tap(decline, on: newer)
+        let approval = OpenApprovalForTest(newer, in: store)
+        defer { approval.close() }
+        approval.tap(decline.id, on: try await approval.ready())
+        try #require(await WatchTestSupport.eventually { store.record(id: "el_1")?.computer == 0 })
         #expect(store.record(id: "el_1")?.computer == 0)
     }
 

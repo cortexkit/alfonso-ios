@@ -145,6 +145,26 @@ enum SignInsLayout {
         return MenuBox.column(rows, gap: 8, width: width - 8).inset(x: 4, width: width)
     }
 
+    /// The same with the computer's reason in the place of the sentence, if there is one.
+    static func note(_ note: TroubleNote, width: CGFloat, category: UIContentSizeCategory,
+                     link: (title: String, open: () -> Void)? = nil) -> MenuBox {
+        guard note.trouble() != nil else { return self.note(note.text, width: width, category: category, link: link) }
+        let font = detailFont(category)
+        let icon = MenuBox.icon("info.circle", size: font.pointSize, color: PaperPalette.inkSoft)
+        let inner = max(1, width - 8 - icon.size.width - 6)
+        let words = note.box(.footnote, PaperPalette.inkSoft, width: inner, category: category) {
+            .text($0, font, PaperPalette.inkSoft, width: inner, bodyLeading: true)
+        }
+        var rows = [MenuBox.positioned([(icon, CGPoint(x: 0, y: max(0, (font.lineHeight - icon.size.height) / 2))),
+                                        (words, CGPoint(x: icon.size.width + 6, y: 0))],
+                                       width: width - 8, height: max(icon.size.height, words.size.height))]
+        if let link {
+            rows.append(MenuBox.text(link.title, labelFont(category), PaperPalette.info, width: width - 8)
+                .action(link.title, perform: link.open))
+        }
+        return MenuBox.column(rows, gap: 8, width: width - 8).inset(x: 4, width: width)
+    }
+
     static func section(_ title: String, width: CGFloat, category: UIContentSizeCategory) -> MenuBox {
         MenuBox.section(title, width: width - 8, category: category, scales: true, header: true).inset(x: 4, width: width)
     }

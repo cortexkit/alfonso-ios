@@ -29,7 +29,8 @@ struct SignInCardAskerSamplesTests {
         }
         let asker = AskAsker.resolve(card, in: directory(Self.cedar, "Cedar"))
         #expect(asker.title == "Cedar asks" && asker.creature === picture)
-        #expect(ElicitationCardPresentation.moduleLine(card) == "From Service Connections")
+        let phone = try ApprovalPageTests.Phone(try #require(card.served?.json), fonsos: [Self.cedar: "Cedar"])
+        #expect(shownWords(on: phone).contains("From Service Connections"))
         #expect(AgentPagePresentation.consent(card, belongsTo: Self.cedar) && !AgentPagePresentation.consent(card, belongsTo: Self.birch))
         #expect(card.signIn?.provider == "google-workspace" && card.isPending)
     }
@@ -59,6 +60,13 @@ struct SignInCardAskerSamplesTests {
             #expect(asker.title == title && (asker.creature === picture) == (title == "Birch asks"))
             last = card
         }
-        #expect(steps.count == 2 && ElicitationCardPresentation.moduleLine(last) == nil)
+        let phone = try ApprovalPageTests.Phone(last)
+        #expect(steps.count == 2 && !shownWords(on: phone).contains { $0.hasPrefix("From ") })
+    }
+
+    private func shownWords(on phone: ApprovalPageTests.Phone) -> [String] {
+        phone.view.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
+        phone.view.layoutIfNeeded()
+        return UIKitComparison.visibleTexts(in: phone.view)
     }
 }

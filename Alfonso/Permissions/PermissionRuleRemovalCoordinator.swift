@@ -27,13 +27,13 @@ final class PermissionRuleRemovalCoordinator {
     }
 
     private enum Feedback {
-        case checking, pending(message: String?), unconfirmed
+        case checking, pending(PermissionPendingAnswer), unconfirmed
 
-        func line(for grant: PermissionGrant) -> String {
+        func note(for grant: PermissionGrant, on computer: String) -> TroubleNote {
             switch self {
-            case .checking: String(localized: .Permissions.permRuleChecking)
-            case .pending(let message): message ?? PermissionRuleRemovalCopy.pending(for: grant)
-            case .unconfirmed: String(localized: .Permissions.permRuleUnconfirmed)
+            case .checking: TroubleNote(String(localized: .Permissions.permRuleChecking))
+            case .pending(let answer): answer.note(for: grant, on: computer)
+            case .unconfirmed: TroubleNote(String(localized: .Permissions.permRuleUnconfirmed))
             }
         }
     }
@@ -42,13 +42,13 @@ final class PermissionRuleRemovalCoordinator {
         case preflight, sending
         case outstanding(effect: String)
         case terminal(Feedback)
-        case listedPending(message: String)
+        case listedPending(PermissionPendingAnswer)
 
         var feedback: Feedback? {
             switch self {
             case .preflight, .sending, .outstanding: .checking
             case .terminal(let feedback): feedback
-            case .listedPending(let message): .pending(message: message)
+            case .listedPending(let answer): .pending(answer)
             }
         }
 
@@ -63,10 +63,13 @@ final class PermissionRuleRemovalCoordinator {
     private struct Pending {
         let generation: UUID
         let grant: PermissionGrant
+        let computerName: String
         var phase: Phase = .preflight
         var latestRead: UUID?
         var isStandalone = false
         var isLookingUp = false
+
+        var note: TroubleNote? { phase.feedback?.note(for: grant, on: computerName) }
     }
 
     private var pending: [Key: Pending] = [:]
@@ -91,27 +94,34 @@ final class PermissionRuleRemovalCoordinator {
         return pending[key] != nil
     }
 
-    func statusLine(for grant: PermissionGrant, computerID: String) -> String? {
+    func statusLine(for grant: PermissionGrant, computerID: String) -> TroubleNote? {
         guard !isRetired, grant.isPlexusRule, grant.grantsAccess || grant.effect == "deny" else { return nil }
-        if grant.revokePending { return pendingMessage(for: grant, computerID: computerID) ?? PermissionRuleRemovalCopy.pending(for: grant) }
+        if grant.revokePending { return pendingNote(for: grant, computerID: computerID) ?? TroubleNote(PermissionRuleRemovalCopy.pending(for: grant)) }
         guard grant.isRecognizedPlexusRule else { return nil }
-        return pending[Key(computerID: computerID, module: grant.module, ruleID: grant.id)]?.phase.feedback?.line(for: grant)
+        let entry = pending[Key(computerID: computerID, module: grant.module, ruleID: grant.id)]
+        return entry.flatMap { entry in entry.phase.feedback?.note(for: grant, on: entry.computerName) }
     }
 
-    func pendingMessage(for grant: PermissionGrant, computerID: String) -> String? {
+    /// Nil if the answer to a removal said nothing about why it waits.
+    func pendingAnswer(for grant: PermissionGrant, computerID: String) -> PermissionPendingAnswer? {
         let key = Key(computerID: computerID, module: grant.module, ruleID: grant.id)
-        if case .pending(let message)? = pending[key]?.phase.feedback { return message }
-        return nil
+        guard case .pending(let answer)? = pending[key]?.phase.feedback, !answer.isEmpty else { return nil }
+        return answer
+    }
+
+    func pendingNote(for grant: PermissionGrant, computerID: String) -> TroubleNote? {
+        let key = Key(computerID: computerID, module: grant.module, ruleID: grant.id)
+        return pendingAnswer(for: grant, computerID: computerID)?.note(for: grant, on: pending[key]?.computerName)
     }
 
     /// Keeps the result visible when the provider could not list the row it belongs to. Only Plexus rules have these
     /// lines; an email removal reports through the page's revoke notice.
-    func standaloneStatusLines(computerID: String, excludingRuleIDs: Set<String>) -> [String] {
+    func standaloneStatusLines(computerID: String, excludingRuleIDs: Set<String>) -> [TroubleNote] {
         guard !isRetired else { return [] }
         return pending.filter { $0.key.computerID == computerID && $0.value.isStandalone && $0.value.grant.isPlexusRule
             && !excludingRuleIDs.contains($0.key.ruleID) }.values
             .sorted { $0.grant.id < $1.grant.id }
-            .compactMap { $0.phase.feedback?.line(for: $0.grant) }
+            .compactMap(\.note)
     }
 
     /// Removes a recognized Plexus rule or an email rule. The fresh read before sending asks for email scope only for
@@ -126,7 +136,7 @@ final class PermissionRuleRemovalCoordinator {
         let key = Key(computerID: computer.id, module: reviewed.module, ruleID: reviewed.id)
         guard pending[key] == nil else { return .alreadyPending }
         let generation = UUID()
-        pending[key] = Pending(generation: generation, grant: reviewed)
+        pending[key] = Pending(generation: generation, grant: reviewed, computerName: computer.name)
         defer { if pending[key]?.phase.canReadBack == false { pending.removeValue(forKey: key) } }
 
         let mayDispatch: @Sendable () -> Bool = { [active] in
@@ -149,7 +159,7 @@ final class PermissionRuleRemovalCoordinator {
         guard !isRetired else { return .unverifiable }
         if case let .failure(error) = attempt.result, error.unwrappingUndispatched is ManagementDispatchVeto { return .changed }
         switch attempt.result {
-        case .success(let outcome): recordOutcome(outcome, for: key)
+        case .success(let outcome): recordOutcome(outcome, attempt.causes, for: key)
         case .failure(let error) where SendFailureDisposition(error) == .notEnqueued:
             pending.removeValue(forKey: key)
         case .failure:
@@ -167,7 +177,7 @@ final class PermissionRuleRemovalCoordinator {
             pending.removeValue(forKey: key)
         case let .reply(body):
             let outcome = try? PermissionsReplyParser.revokeOutcome(from: body)
-            if case .outstanding = entry.phase { recordOutcome(outcome, for: key) }
+            if case .outstanding = entry.phase { recordOutcome(outcome, PermissionsReplyParser.revokeCauses(from: body), for: key) }
             else if case .refused = outcome { pending.removeValue(forKey: key) }
         case .indeterminate:
             if case .outstanding = entry.phase { markTerminal(.unconfirmed, for: key) }
@@ -175,10 +185,10 @@ final class PermissionRuleRemovalCoordinator {
         }
     }
 
-    private func recordOutcome(_ outcome: PermissionRevokeOutcome?, for key: Key) {
+    private func recordOutcome(_ outcome: PermissionRevokeOutcome?, _ causes: Trouble.Causes?, for key: Key) {
         switch outcome {
         case .refused: pending.removeValue(forKey: key)
-        case .pending(let message): markTerminal(.pending(message: message), for: key)
+        case .pending(let message): markTerminal(.pending(.init(message: message, causes: causes)), for: key)
         case .revoked, .stopping, .revokedMore, .alreadyGone: markTerminal(.checking, for: key)
         case .moduleUnreachable, .unknown, nil: markTerminal(.unconfirmed, for: key)
         }
@@ -257,9 +267,9 @@ final class PermissionRuleRemovalCoordinator {
             let isLastRead = modules.contains { $0.module == key.module && $0.lastReadAt != nil }
             if let grant = grants.first(where: { $0.id == key.ruleID }) {
                 guard grant.id.utf8.elementsEqual(key.ruleID.utf8) else { continue }
-                // A listed pending row has no message of its own. Keep the reply's line until the row settles.
-                if grant.revokePending, case .pending(let message?)? = entry.phase.feedback {
-                    pending[key]?.phase = .listedPending(message: message)
+                // A listed pending row doesn't say why it waits. Keep what the reply said until the row settles.
+                if grant.revokePending, case .pending(let answer)? = entry.phase.feedback, !answer.isEmpty {
+                    pending[key]?.phase = .listedPending(answer)
                     continue
                 }
                 // A still-present rule only settles the attempt once the transport will send nothing more.

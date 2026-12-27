@@ -23,6 +23,10 @@ struct AnswerHistoryLayout {
         .text(text, font(.footnote), PaperPalette.inkSoft, width: width)
     }
 
+    func note(_ note: TroubleNote) -> MenuBox {
+        note.box(.footnote, PaperPalette.inkSoft, width: width, category: category) { self.note($0) }
+    }
+
     /// One text of differently drawn parts, wrapped as a whole.
     static func runs(_ runs: [(text: String, font: UIFont, color: UIColor)], width: CGFloat) -> MenuBox {
         let paragraph = NSMutableParagraphStyle()

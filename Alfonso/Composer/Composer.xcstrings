@@ -1,0 +1,450 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "model_moved": {
+      "comment": "Error after the person picked another AI model for a Fonso, which has begun a new session, that is a new chat with its model, in the meantime. The list: of models. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso moved to a new session, so the model wasn't changed. Open the list again."
+          }
+        }
+      }
+    },
+    "model_needs_owner": {
+      "comment": "Error after somebody picked another AI model for a Fonso. computer: such as Studio. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the person who runs %(computer)@ can change a Fonso's model."
+          }
+        }
+      }
+    },
+    "model_needs_owner__the_computer": {
+      "comment": "Error after somebody picked another AI model for a Fonso. Use this form when the computer’s name is unknown. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the person who runs the computer can change a Fonso's model."
+          }
+        }
+      }
+    },
+    "model_not_changed": {
+      "comment": "After a lost answer: the app looked again, and the Fonso still runs the AI model from before. It: the model that the person wants. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model wasn't changed. Pick it again to retry."
+          }
+        }
+      }
+    },
+    "model_not_changed_by_computer": {
+      "comment": "Error after the person picked another AI model for a Fonso, if the computer’s reason isn’t known to the app. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer didn't change the model."
+          }
+        }
+      }
+    },
+    "model_not_from_phone": {
+      "comment": "Error after the person picked another AI model for a Fonso: this kind of Fonso takes a new model only on its computer. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso can't switch models from the phone."
+          }
+        }
+      }
+    },
+    "model_not_known_yet": {
+      "comment": "After a lost answer: the app looked again and still can’t tell. The panel is the one over the message field that shows the AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's not known yet whether the model changed. Open the panel again to check."
+          }
+        }
+      }
+    },
+    "model_not_sent": {
+      "comment": "Error after the person picked another AI model for a Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The phone couldn't reach the computer, so the model wasn't changed."
+          }
+        }
+      }
+    },
+    "model_refused": {
+      "comment": "Error after the person picked another AI model for a Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso can't run that model, so it keeps its current one."
+          }
+        }
+      }
+    },
+    "model_runner_cant_switch": {
+      "comment": "Error after the person picked another AI model for a Fonso. The runner is the program that runs the Fonso’s model. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso's runner can't switch models yet."
+          }
+        }
+      }
+    },
+    "model_speed_refused": {
+      "comment": "Error after the person picked another speed for a Fonso’s AI model, such as Fast. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That speed isn't available for this model, so the Fonso keeps its current one."
+          }
+        }
+      }
+    },
+    "model_unknown_dropped": {
+      "comment": "Error after the person picked another AI model for a Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection dropped, so it's not known whether the model changed."
+          }
+        }
+      }
+    },
+    "models_all_off": {
+      "comment": "Instead of a list of AI models: the settings on the computer switch off every model that the program could run. Them: the settings. computer: such as Studio. program: such as Claude Code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model settings on %(computer)@ leave no model for %(program)@. Change them there."
+          }
+        }
+      }
+    },
+    "models_all_off__the_computer": {
+      "comment": "Instead of a list of AI models: the settings on the computer switch off every model that the program could run. Them: the settings. program: such as Claude Code. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model settings on the computer leave no model for %(program)@. Change them there."
+          }
+        }
+      }
+    },
+    "models_no_sign_in": {
+      "comment": "Instead of a list of AI models. A sign-in or a key gives access to a company’s models. computer: such as Studio. program: a program that runs AI models, such as Claude Code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sign-in or key on %(computer)@ works with %(program)@. Add one there, or sign in again."
+          }
+        }
+      }
+    },
+    "models_no_sign_in__the_computer": {
+      "comment": "Instead of a list of AI models. A sign-in or a key gives access to a company’s models. program: a program that runs AI models, such as Claude Code. Use this form when the computer’s name is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sign-in or key on the computer works with %(program)@. Add one there, or sign in again."
+          }
+        }
+      }
+    },
+    "models_starting": {
+      "comment": "Instead of a list of AI models. program: a program that runs AI models, such as Claude Code; it has just started.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ is still starting. Its models show in a few minutes."
+          }
+        }
+      }
+    },
+    "panel_camera": {
+      "comment": "One of four tiles in the panel over the message field, to add something to the message: a photo taken now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera"
+          }
+        }
+      }
+    },
+    "panel_changing": {
+      "comment": "Below the model’s name in the panel over the message field, after a tap on another AI model, until the computer answers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changing the model…"
+          }
+        }
+      }
+    },
+    "panel_checking": {
+      "comment": "Below the name of the AI model in the panel over the message field, after the answer to a change got lost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking whether the model changed…"
+          }
+        }
+      }
+    },
+    "panel_close": {
+      "comment": "VoiceOver label of the picture in the panel over the message field; a tap closes the panel. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "panel_default_said": {
+      "comment": "VoiceOver label of the level that an AI model uses if nobody picks one. The levels say how much the model thinks. effort: the level’s name, such as high.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(effort)@, default"
+          }
+        }
+      }
+    },
+    "panel_draw": {
+      "comment": "One of four tiles in the panel over the message field, to add something to the message: a drawing made with the finger. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw"
+          }
+        }
+      }
+    },
+    "panel_fast": {
+      "comment": "One of the speeds that an AI model can run at, faster and more expensive than “Standard”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast"
+          }
+        }
+      }
+    },
+    "panel_file": {
+      "comment": "One of four tiles in the panel over the message field, to add something to the message: a file from the phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        }
+      }
+    },
+    "panel_from_next": {
+      "comment": "Below the name of the AI model in the panel over the message field, after the person picked another one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applies from the next message"
+          }
+        }
+      }
+    },
+    "panel_none": {
+      "comment": "Instead of the list of AI models, if there are none.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No models to choose from."
+          }
+        }
+      }
+    },
+    "panel_not_found": {
+      "comment": "Instead of the list of AI models, if the search finds none. query: what the person typed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No models match “%(query)@”."
+          }
+        }
+      }
+    },
+    "panel_opens_models": {
+      "comment": "VoiceOver hint of the row with the name of the AI model.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the list of models."
+          }
+        }
+      }
+    },
+    "panel_per_token": {
+      "comment": "Below the name of an AI model: each use is paid by the amount of text (tokens), not by a subscription. Other parts may stand beside it, between middle dots.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pay per token"
+          }
+        }
+      }
+    },
+    "panel_search": {
+      "comment": "In the empty search field above the list of AI models. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search models"
+          }
+        }
+      }
+    },
+    "picker_back": {
+      "comment": "VoiceOver label of the arrow and the title “Model”, which lead back from the list of AI models.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "picker_default": {
+      "comment": "Small, in grey, after the name of the level that an AI model uses if nobody picks one, such as “high default”. The levels say how much the model thinks.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "default"
+          }
+        }
+      }
+    },
+    "picker_model": {
+      "comment": "Title of the page with the list of AI models, beside the arrow that leads back. Means one AI model, such as GPT-6.1 Sol.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        }
+      }
+    },
+    "speed_standard": {
+      "comment": "One of the speeds that an AI model can run at, the slowest and cheapest one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        }
+      }
+    },
+    "speed_ultrafast": {
+      "comment": "One of the speeds that an AI model can run at, the fastest one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultrafast"
+          }
+        }
+      }
+    },
+    "writing_photo": {
+      "comment": "One of four tiles in the panel over the message field, to add something to the message: a photo from the phone’s library.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

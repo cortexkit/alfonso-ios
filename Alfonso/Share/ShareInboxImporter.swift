@@ -371,7 +371,7 @@ final class ShareInboxImporter {
         } catch {
             // Leave the item visible to the next import, rather than turning a
             // photo-only share into an apparently successful empty message.
-            onShareRefused("A shared photo couldn't be read. Open the share again to send it.")
+            onShareRefused(String(localized: .Share.sharePhotoNotRead))
             return
         }
         switch item.target {
@@ -382,7 +382,7 @@ final class ShareInboxImporter {
                 ShareInboxItem.remove(id: item.id, from: root)
                 SharePhoto.remove(share: item.id, root: root)
                 ShareFile.remove(share: item.id, root: root)
-                onShareRefused("A share couldn't be sent: its computer is no longer paired.")
+                onShareRefused(String(localized: .Share.shareUnpaired))
                 return
             }
             let files: [MessageAttachment]
@@ -394,7 +394,7 @@ final class ShareInboxImporter {
                     return MessageAttachment(mime: source.mime, filename: source.name, file: file, requestsPrompt: false)
                 }
             } catch {
-                onShareRefused("A shared file couldn't be read. Open the share again to send it.")
+                onShareRefused(String(localized: .Share.shareFileNotRead))
                 return
             }
             var record = SentMessage(id: item.id, text: item.text, sentAt: item.createdAt)
@@ -414,7 +414,7 @@ final class ShareInboxImporter {
             }
             guard let client = client(computer) else {
                 ShareInboxItem.remove(id: item.id, from: root)
-                onShareRefused("A share couldn't be posted: its computer is no longer paired.")
+                onShareRefused(String(localized: .Share.shareRoomUnpaired))
                 return
             }
             do {
@@ -430,7 +430,7 @@ final class ShareInboxImporter {
                 // under the same id, which the computer recognises.
                 guard problem.kind == .refused else { return }
                 ShareInboxItem.remove(id: item.id, from: root)
-                onShareRefused("A share couldn't be posted in the room. \(problem.explanation)")
+                onShareRefused("\(String(localized: .Share.shareRoomNotPosted)) \(problem.explanation)")
             }
         }
     }

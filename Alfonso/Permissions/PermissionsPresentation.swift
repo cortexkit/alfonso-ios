@@ -126,9 +126,9 @@ enum PermissionsPresentation {
         return String(localized: .Permissions.permCheckedDays(count: days))
     }
 
-    static func notChecked(_ date: Date, now: Date) -> String {
-        let time = clock(date)
-        guard let day = otherDay(date, now: now) else { return String(localized: .Permissions.permNotSince(time: time)) }
+    static func notChecked(_ date: Date, now: Date, locale: Locale = .current) -> String {
+        let time = clock(date, locale: locale)
+        guard let day = otherDay(date, now: now, locale: locale) else { return String(localized: .Permissions.permNotSince(time: time)) }
         return String(localized: .Permissions.permNotSinceDay(day: day, time: time))
     }
 
@@ -142,14 +142,12 @@ enum PermissionsPresentation {
             : String(localized: .Permissions.permOffRowsDay(day: day, time: time))
     }
 
-    static func clock(_ date: Date) -> String {
-        date.formatted(.dateTime.hour(.defaultDigits(amPM: .omitted)).minute())
-    }
+    static func clock(_ date: Date, locale: Locale = .current) -> String { SentenceValues(locale: locale).time(date) }
 
     /// The day of a time that isn't today's.
-    static func otherDay(_ date: Date, now: Date) -> String? {
+    static func otherDay(_ date: Date, now: Date, locale: Locale = .current) -> String? {
         Calendar.current.isDate(date, inSameDayAs: now) ? nil
-            : PermissionsViewModel.grantDate(Int64(date.timeIntervalSince1970 * 1_000), now: now)
+            : PermissionsViewModel.grantDate(Int64(date.timeIntervalSince1970 * 1_000), now: now, locale: locale)
     }
 
     static func ends(_ grant: PermissionGrant, now: Date, calendar: Calendar = .current) -> String? {
@@ -212,7 +210,7 @@ struct PermissionRowPresentation: Equatable {
     let canRevoke: Bool
     let revoking: Bool
     let revokeTitle: String
-    var rulePendingLine: String? = nil
+    var rulePendingLine: TroubleNote? = nil
     /// Why an allowing row doesn't count on its computer, or why a refusal can't be taken back here.
     var hold: String? = nil
     /// The refusal that `hold` names, which a tap on it leads to.

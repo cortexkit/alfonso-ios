@@ -9,15 +9,14 @@ enum TranscriptTimeStamp {
         for date: Date, now: Date = Date(), calendar: Calendar = .current,
         locale: Locale = .autoupdatingCurrent
     ) -> String {
-        var time = Date.FormatStyle(date: .omitted, time: .shortened, locale: locale, calendar: calendar)
-        time.timeZone = calendar.timeZone
-        let clock = date.formatted(time)
+        let values = SentenceValues(now: now, locale: locale, calendar: calendar)
+        let clock = values.time(date)
         if calendar.isDate(date, inSameDayAs: now) { return clock }
         var day = Date.FormatStyle(locale: locale, calendar: calendar)
         day.timeZone = calendar.timeZone
         let sameYear = calendar.component(.year, from: date) == calendar.component(.year, from: now)
         let dayText = sameYear
-            ? date.formatted(day.month(.abbreviated).day())
+            ? values.day(date, month: .abbreviated)
             : date.formatted(day.year(.twoDigits).month(.defaultDigits).day())
         return dayText + "\n" + clock
     }
@@ -229,8 +228,8 @@ final class TranscriptTimeReveal: NSObject, UIGestureRecognizerDelegate {
 /// past the message times: "Pull for details", then "Release for details" once letting go opens it.
 @MainActor
 final class TranscriptDetailsHint: UIView {
-    static let pullText = "Pull for details"
-    static let releaseText = "Release for details"
+    static let pullText = String(localized: .Chat.pullDetails)
+    static let releaseText = String(localized: .Chat.releaseDetails)
 
     private let icon = UIImageView(image: UIImage(systemName: "gauge.with.dots.needle.67percent"))
     let label = UILabel()

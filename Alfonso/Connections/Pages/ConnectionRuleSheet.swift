@@ -103,13 +103,14 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
             scheduleDismiss()
             return [header(layout)]
         }
-        let current: ConnectionMutationFeedback? = draft.requiresAccount
-            ? .failed(code: "email_rule_required", field: nil) : submissionFeedback
+        let sent = submissionFeedback
+        let refusedEmail = if case .failed("email_rule_required", _, _)? = sent { sent } else { nil as ConnectionMutationFeedback? }
+        let current = draft.requiresAccount ? refusedEmail ?? .failed(code: "email_rule_required", field: nil) : sent
         if didSave { scheduleDismiss() }
         let enabled = !isClosing && model.canEdit(.rulesAdd, in: draft.presentation)
         let computer = model.computerNames[draft.presentation.key.computerID]
         let status = current.flatMap { result in
-            ConnectionPageCopy.feedback(result, operation: .rulesAdd, computer: computer ?? "", draft: submitted)
+            ConnectionPageCopy.feedback(result, operation: .rulesAdd, computer: computer ?? "", draft: submitted, fonsos: model.fonsoNames)
         }
         let choices = model.addActions
         warmMenuAvatars()
@@ -118,28 +119,28 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
         if let connection = model.selectedConnection {
             boxes.append(layout.body(connection.displayTitle, weight: .semibold))
         }
-        if let computer { boxes.append(layout.body("On \(computer)", color: PaperPalette.inkSoft)) }
+        if let computer { boxes.append(layout.body(String(localized: .Connections.connOnComputer(computer: computer)), color: PaperPalette.inkSoft)) }
         boxes.append(effectChoices(draft.effect, layout: layout, enabled: enabled).inset(top: 8))
-        boxes += [layout.heading("Who", top: 16), whoMenu(draft, layout: layout, enabled: enabled)]
-        boxes += [layout.heading("What", top: 16), actionMenu(selected: selected, choices: choices, layout: layout, enabled: enabled)]
+        boxes += [layout.heading(String(localized: .Connections.connLabelWho), top: 16), whoMenu(draft, layout: layout, enabled: enabled)]
+        boxes += [layout.heading(String(localized: .Connections.connLabelWhat), top: 16), actionMenu(selected: selected, choices: choices, layout: layout, enabled: enabled)]
         let supported = selected?.supportedTargetKinds ?? []
         if draft.kind != nil || !supported.isEmpty {
-            boxes.append(layout.heading("To", top: 16))
+            boxes.append(layout.heading(String(localized: .Connections.connLabelTo), top: 16))
             if supported.count > 1 || draft.needsKindSelection && !supported.isEmpty {
                 boxes.append(kindMenu(draft, choices: supported, layout: layout, enabled: enabled))
             }
             if let kind = draft.kind {
                 if supported.count > 1 { boxes.append(.empty(8)) }
                 boxes.append(inputRow(draft, kind: kind, layout: layout, enabled: enabled).retainingView(for: "rule-input-row"))
-                if let status, status.underField { boxes.append(layout.note(status.line, color: PaperPalette.brick).inset(top: 6)) }
+                if let status, status.underField { boxes.append(layout.noted(status.note, color: PaperPalette.brick).inset(top: 6)) }
                 boxes.append(domainRow(draft, kind: kind, layout: layout, enabled: enabled && draft.canUseDomain))
             }
         }
         if let switchMessage { boxes.append(layout.note(switchMessage, color: PaperPalette.warning).inset(top: 6)) }
-        boxes.append(layout.heading("Rule", top: 16))
+        boxes.append(layout.heading(String(localized: .Connections.connRuleHeading), top: 16))
         if let preview = model.rulePreview(for: draftID) { boxes.append(layout.body(preview)) }
-        else if draft.who == nil { boxes.append(layout.body("Choose who this rule is for.", color: PaperPalette.inkSoft)) }
-        else if selected == nil { boxes.append(layout.body("Choose an action", color: PaperPalette.inkSoft)) }
+        else if draft.who == nil { boxes.append(layout.body(String(localized: .Connections.connMissingWho), color: PaperPalette.inkSoft)) }
+        else if selected == nil { boxes.append(layout.body(String(localized: .Connections.connChooseAction), color: PaperPalette.inkSoft)) }
         // A refusal about the typed value is shown under the field instead, so it isn't repeated here.
         if let status, !status.underField {
             boxes += layout.feedback(status, id: "connection-rule-feedback", refresh: { [weak self] in self?.model.refresh() })
@@ -158,11 +159,11 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
     }
 
     private func header(_ layout: ConnectionPageLayout, busy: Bool = false) -> MenuBox {
-        let close = PaperSheetBarView.Action(title: busy ? "Close" : "Cancel", symbol: "xmark") { [weak self] in self?.unsaved.close() }
+        let close = PaperSheetBarView.Action(title: busy ? String(localized: .Connections.verifyClose) : String(localized: .Connections.cancel), symbol: "xmark") { [weak self] in self?.unsaved.close() }
         let width = layout.width
-        let height = PaperSheetBarView.height(title: "Add a rule", width: width, category: layout.category, trailing: close)
+        let height = PaperSheetBarView.height(title: String(localized: .Connections.connSheetTitle), width: width, category: layout.category, trailing: close)
         return MenuBox(size: CGSize(width: width, height: height)) {
-            let header = PaperSheetBarView(title: "Add a rule", trailing: close)
+            let header = PaperSheetBarView(title: String(localized: .Connections.connSheetTitle), trailing: close)
             header.hairline.isHidden = true
             return header
         }
@@ -171,7 +172,7 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
     private func effectChoices(_ effect: ConnectionWire.RuleEffect, layout: ConnectionPageLayout, enabled: Bool) -> MenuBox {
         let stacked = layout.stacked
         let width = stacked ? layout.width : (layout.width - 6) / 2
-        let options: [(ConnectionWire.RuleEffect, String)] = [(.allow, "Allow"), (.deny, "Don't allow")]
+        let options: [(ConnectionWire.RuleEffect, String)] = [(.allow, String(localized: .Connections.connEffectAllow)), (.deny, String(localized: .Connections.connDenyChoice))]
         let boxes = options.map { choice, title in
             let style = PaperButton.Style(kind: effect == choice ? .primary : .quiet)
             let height = max(44, PaperButton.size(for: title, width: width, category: layout.category, style: style).height)
@@ -213,8 +214,8 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
                 self?.edit { $0.chooseWho(choice, in: $1) }
             }
         }
-        let title = draft.who.map { model.holderName(holder($0)) } ?? "Choose a Fonso"
-        return chooser(title, caption: "Who", options: options, id: "connection-rule-who", layout: layout, enabled: enabled,
+        let title = draft.who.map { model.holderName(holder($0)) } ?? String(localized: .Connections.connChooseFonso)
+        return chooser(title, caption: String(localized: .Connections.connLabelWho), options: options, id: "connection-rule-who", layout: layout, enabled: enabled,
                        placeholder: draft.who == nil)
     }
 
@@ -226,7 +227,7 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
                 self?.switchChoice { $0.chooseAction(policy.action, in: $1) }
             }
         }
-        return chooser(selected?.addTitle(excludingEmail: excludingEmail) ?? "Choose an action", caption: "What", options: options, id: "connection-rule-what",
+        return chooser(selected?.addTitle(excludingEmail: excludingEmail) ?? String(localized: .Connections.connChooseAction), caption: String(localized: .Connections.connLabelWhat), options: options, id: "connection-rule-what",
                        layout: layout, enabled: enabled, placeholder: selected == nil)
     }
 
@@ -237,7 +238,7 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
                 self?.switchChoice { $0.chooseTargetKind(kind, in: $1) }
             }
         }
-        return chooser(draft.kind?.fieldTitle ?? choices[0].fieldTitle, caption: "To", options: options, id: "connection-rule-kind",
+        return chooser(draft.kind?.fieldTitle ?? choices[0].fieldTitle, caption: String(localized: .Connections.connLabelTo), options: options, id: "connection-rule-kind",
                        layout: layout, enabled: enabled, placeholder: draft.needsKindSelection)
     }
 
@@ -286,9 +287,9 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
 
     private func addButton(_ layout: ConnectionPageLayout, enabled: Bool) -> MenuBox {
         let style = PaperButton.Style(kind: .primary)
-        let height = max(44, PaperButton.size(for: "Add rule", width: layout.width, category: layout.category, style: style).height)
+        let height = max(44, PaperButton.size(for: String(localized: .Connections.connRuleSubmit), width: layout.width, category: layout.category, style: style).height)
         return MenuBox(size: CGSize(width: layout.width, height: height)) { [weak self] in
-            let button = PaperButton("Add rule", style: style) { [weak self] in self?.submit() }
+            let button = PaperButton(String(localized: .Connections.connRuleSubmit), style: style) { [weak self] in self?.submit() }
             button.isEnabled = enabled
             button.accessibilityIdentifier = "connection-rule-submit"
             return button

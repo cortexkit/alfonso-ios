@@ -1,0 +1,2848 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "a_fonso_first": {
+      "comment": "In place of the name of a Fonso that isn’t known: who used a connection, or for whom a rule is. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso"
+          }
+        }
+      }
+    },
+    "cancel": {
+      "comment": "Button that closes the sheet for a new rule without adding it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "conn_access_waits": {
+      "comment": "Beside the button “Open the card”: a Fonso has asked for more access. It’s the request that waits. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waits for your answer"
+          }
+        }
+      }
+    },
+    "conn_access_waits_for": {
+      "comment": "Beside the button “Open the card”: a Fonso has asked for more access. It’s the request that waits. scopes: a list of what it asks for, in the service’s own words. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waits for your answer: %(scopes)@"
+          }
+        }
+      }
+    },
+    "conn_add_permission": {
+      "comment": "Below the list of what a sign-in lacks: where the person can add it. Alfonso is the name of this app. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add %#@permissions@ in Alfonso on %(computer)@."
+          },
+          "substitutions": {
+            "permissions": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "the permission"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "the permissions"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conn_any_fonso": {
+      "comment": "For whom a rule is: for every Fonso. Stands alone, or before a middle dot. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso"
+          }
+        }
+      }
+    },
+    "conn_asks_for_access": {
+      "comment": "Name of a switch on the page of a connection. If it is on, a Fonso can ask the person for access that the sign-in lacks. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask me when a Fonso needs more access"
+          }
+        }
+      }
+    },
+    "conn_asks_for_no_access": {
+      "comment": "Below the switch “Ask me when a Fonso needs more access” while it is off. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsos see only the tools that this sign-in allows."
+          }
+        }
+      }
+    },
+    "conn_because_expired": {
+      "comment": "Why one use of a connection was refused: the person didn’t answer in time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The approval expired"
+          }
+        }
+      }
+    },
+    "conn_because_person": {
+      "comment": "Why one use of a connection was refused: the person said no.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You declined"
+          }
+        }
+      }
+    },
+    "conn_because_rule": {
+      "comment": "Why one use of a connection was refused: a rule of the person’s forbids it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A rule says no"
+          }
+        }
+      }
+    },
+    "conn_because_setting": {
+      "comment": "Why one use of a connection was refused: the setting of this action is “Block”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocked by the setting"
+          }
+        }
+      }
+    },
+    "conn_because_withdrawn": {
+      "comment": "Why one use of a connection was refused: the Fonso took its question back. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The approval was withdrawn"
+          }
+        }
+      }
+    },
+    "conn_change_checking": {
+      "comment": "The computer’s answer to a change was lost; the app looks at the list again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking whether the change was saved…"
+          }
+        }
+      }
+    },
+    "conn_change_saved_unread": {
+      "comment": "The change counts, but the app couldn’t read the new list of settings and rules.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved. Couldn't refresh the list."
+          }
+        }
+      }
+    },
+    "conn_change_unconfirmed": {
+      "comment": "The computer’s answer to a change was lost, and the list didn’t tell either. The list is the one with the settings and rules.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't confirm the change. Check the latest list before trying again."
+          }
+        }
+      }
+    },
+    "conn_change_was_there": {
+      "comment": "After the person tried to add a rule that exists already.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That rule is already there."
+          }
+        }
+      }
+    },
+    "conn_choose_action": {
+      "comment": "On the sheet for a new rule: what is still missing, and the text of the button that opens the list of actions. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an action"
+          }
+        }
+      }
+    },
+    "conn_choose_fonso": {
+      "comment": "Text of the button that opens the list of those for whom a new rule can be. A command. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a Fonso"
+          }
+        }
+      }
+    },
+    "conn_clear_address": {
+      "comment": "On the sheet for a new rule. The person chose another action while an email address was typed in; the address has to go first. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear the address first."
+          }
+        }
+      }
+    },
+    "conn_clear_site": {
+      "comment": "On the sheet for a new rule. The person chose another action while a website was typed in; the website has to go first. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear the site first."
+          }
+        }
+      }
+    },
+    "conn_default": {
+      "comment": "Where the setting of an action comes from: the person hasn’t chosen one, so the usual one counts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default"
+          }
+        }
+      }
+    },
+    "conn_deny_choice": {
+      "comment": "One of the two choices for a new rule; the other is “Allow”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't allow"
+          }
+        }
+      }
+    },
+    "conn_domain_anyone": {
+      "comment": "Name of a switch below the field for an email address: the rule counts for all addresses with the same part after the @.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anyone at this domain"
+          }
+        }
+      }
+    },
+    "conn_domain_shared": {
+      "comment": "Below the field for an address. The person tried to allow a whole domain that belongs to a public mail service. domain: what was typed, such as gmail.com.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many people share %(domain)@, so only an exact address can be allowed."
+          }
+        }
+      }
+    },
+    "conn_domain_sub": {
+      "comment": "Name of a switch below the field for a website: the rule also counts for docs.example.com if example.com was typed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This domain and its subdomains"
+          }
+        }
+      }
+    },
+    "conn_done_heading": {
+      "comment": "Title of a list: what Fonsos have done through a connection, with the person’s account. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done in your name"
+          }
+        }
+      }
+    },
+    "conn_effect_allow": {
+      "comment": "A choice for one action of a connection, such as Send mail: Fonsos may do it without asking. A Fonso is one of the person’s AI partners. Also one of the two choices for a new rule.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow"
+          }
+        }
+      }
+    },
+    "conn_effect_ask": {
+      "comment": "A choice for one action of a connection, such as Send mail: the computer asks the person each time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask first"
+          }
+        }
+      }
+    },
+    "conn_effect_block": {
+      "comment": "A choice for one action of a connection, such as Send mail: Fonsos may not do it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Block"
+          }
+        }
+      }
+    },
+    "conn_ending_completed": {
+      "comment": "How one use of a connection ended, below the label “Outcome”: it worked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed"
+          }
+        }
+      }
+    },
+    "conn_ending_failed": {
+      "comment": "How one use of a connection ended, below the label “Outcome”: it didn’t work.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        }
+      }
+    },
+    "conn_ending_not_recorded": {
+      "comment": "How one use of a connection ended, below the label “Outcome”: the computer didn’t write down how.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No outcome recorded"
+          }
+        }
+      }
+    },
+    "conn_ending_not_sent": {
+      "comment": "How one use of a connection ended, below the label “Outcome”: nothing left the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sent"
+          }
+        }
+      }
+    },
+    "conn_entry_action": {
+      "comment": "Label on the page about one use of a connection. What was done, such as Send mail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action"
+          }
+        }
+      }
+    },
+    "conn_entry_outcome": {
+      "comment": "Label on the page about one use of a connection. How it ended, such as “Completed” or “Failed”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outcome"
+          }
+        }
+      }
+    },
+    "conn_entry_time": {
+      "comment": "Label on the page about one use of a connection. When it happened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "conn_entry_verdict": {
+      "comment": "Label on the page about one use of a connection. Whether it was allowed, such as “Allowed” or “Refused”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verdict"
+          }
+        }
+      }
+    },
+    "conn_entry_why": {
+      "comment": "Label on the page about one use of a connection. Why it was refused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why"
+          }
+        }
+      }
+    },
+    "conn_every_action": {
+      "comment": "What a rule is about: all that a connection can do. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every action"
+          }
+        }
+      }
+    },
+    "conn_every_except": {
+      "comment": "What a rule is about: all that a connection can do, but not sending email. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every action except sending email"
+          }
+        }
+      }
+    },
+    "conn_field_address": {
+      "comment": "Label of the field for an email address, and the choice of what a rule is about.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address"
+          }
+        }
+      }
+    },
+    "conn_field_site": {
+      "comment": "Label of the field for a website, and the choice of what a rule is about.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site"
+          }
+        }
+      }
+    },
+    "conn_from_card": {
+      "comment": "Below a rule: it came to be when the person answered a card. A card is a question that the person answers in the app. A date can follow after a middle dot.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your answer to a card"
+          }
+        }
+      }
+    },
+    "conn_gone": {
+      "comment": "In place of a connection that was removed from the computer. A connection is an account or a server that Fonsos may use, such as Gmail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This connection is no longer available."
+          }
+        }
+      }
+    },
+    "conn_history_empty": {
+      "comment": "In place of the empty list of what was done through a connection. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing yet. Each time a Fonso uses this connection, it shows here."
+          }
+        }
+      }
+    },
+    "conn_history_failed": {
+      "comment": "Error in place of the list of what was done through a connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load the history."
+          }
+        }
+      }
+    },
+    "conn_history_partial": {
+      "comment": "Below the list of what was done through a connection. An entry is one use of it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some entries couldn't be read."
+          }
+        }
+      }
+    },
+    "conn_label_code": {
+      "comment": "Label on the page about one use of a connection. A short code from the computer that names the reason, for support.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refusal code"
+          }
+        }
+      }
+    },
+    "conn_label_to": {
+      "comment": "Label: on the page about one use of a connection, the email address or the website it went to; on the sheet for a new rule, the address or website that the rule is about.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To"
+          }
+        }
+      }
+    },
+    "conn_label_what": {
+      "comment": "Label on the sheet for a new rule: the action that the rule is about.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What"
+          }
+        }
+      }
+    },
+    "conn_label_who": {
+      "comment": "Label: on the page about one use of a connection, who used it; on the sheet for a new rule, for whom the rule is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who"
+          }
+        }
+      }
+    },
+    "conn_mail_apart": {
+      "comment": "Below the heading “Rules”. “Allow” is the name of the setting on the same page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow doesn’t cover sending email. A rule that blocks every action also blocks sending email."
+          }
+        }
+      }
+    },
+    "conn_mail_rules": {
+      "comment": "Below the action that sends email: where its rules are. Permissions is the title of a page in this app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage email rules in Permissions."
+          }
+        }
+      }
+    },
+    "conn_missing_who": {
+      "comment": "On the sheet for a new rule, in place of the sentence that says what it will do: something is still missing. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose who this rule is for."
+          }
+        }
+      }
+    },
+    "conn_more_failed": {
+      "comment": "Error at the end of the list of what was done through a connection. An entry is one use of it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load more entries."
+          }
+        }
+      }
+    },
+    "conn_needs_permission_at": {
+      "comment": "Below the name of a connection: the sign-in works, but lacks what the plugin needs. provider: the company where it can be added, Google or Slack. A connection is an account or a server that Fonsos may use, such as Gmail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs permission at %(provider)@"
+          }
+        }
+      }
+    },
+    "conn_needs_signin": {
+      "comment": "State of a connection, below its name in the list. A connection is an account or a server that Fonsos may use, such as Gmail. Its account has been signed out. The computer’s name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs sign-in again"
+          }
+        }
+      }
+    },
+    "conn_needs_signin_on": {
+      "comment": "State of a connection, below its name in the list. A connection is an account or a server that Fonsos may use, such as Gmail. Its account has been signed out. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs sign-in again on %(computer)@"
+          }
+        }
+      }
+    },
+    "conn_no_computers": {
+      "comment": "In place of the list of connections: the phone has no computer to ask.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No computers are paired."
+          }
+        }
+      }
+    },
+    "conn_no_rules": {
+      "comment": "Below the heading “Rules”. A call is one use of the connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No rules. Every call follows the setting above."
+          }
+        }
+      }
+    },
+    "conn_none": {
+      "comment": "In place of the empty list of connections. Alfonso is the name of this app. A connection is an account or a server that Fonsos may use, such as Gmail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connections yet. Add one in Alfonso on the computer."
+          }
+        }
+      }
+    },
+    "conn_not_added": {
+      "comment": "Below the button “Add rule”, after the computer didn’t add the rule. The reason follows as a sentence of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not added."
+          }
+        }
+      }
+    },
+    "conn_not_added_verify": {
+      "comment": "After the person tried to add a rule. The phone asks for the face, the fingerprint or the passcode first, and that broke off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not added. Verifying it’s you didn’t complete."
+          }
+        }
+      }
+    },
+    "conn_not_changed": {
+      "comment": "Below a setting or a rule of a connection, after the computer didn’t change it. The reason follows as a sentence of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not changed."
+          }
+        }
+      }
+    },
+    "conn_not_changed_verify": {
+      "comment": "After the person tried to change a setting or a rule. The phone asks for the face, the fingerprint or the passcode first, and that broke off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not changed. Verifying it’s you didn’t complete."
+          }
+        }
+      }
+    },
+    "conn_note_cant_read": {
+      "comment": "Error below the list of connections. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the connections on %(computer)@."
+          }
+        }
+      }
+    },
+    "conn_note_offline": {
+      "comment": "Below the list of connections. “Its” means the computer’s. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn't answering. Its connections aren't shown."
+          }
+        }
+      }
+    },
+    "conn_ns_folder": {
+      "comment": "Warning on the page of a server, a program on the computer that gives Fonsos tools. A Fonso is one of the person’s AI partners. The working folder is the one in which it starts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server didn’t start. Its working folder is outside the folders it can write to."
+          }
+        }
+      }
+    },
+    "conn_ns_other": {
+      "comment": "Warning on the page of a server, a program on the computer that gives Fonsos tools. A Fonso is one of the person’s AI partners. The reason isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server didn’t start."
+          }
+        }
+      }
+    },
+    "conn_ns_sandbox": {
+      "comment": "Warning on the page of a server, a program on the computer that gives Fonsos tools. A Fonso is one of the person’s AI partners. The sandbox limits what it can reach. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ can’t use this server’s sandbox right now, so the server didn’t start."
+          }
+        }
+      }
+    },
+    "conn_offline_changes": {
+      "comment": "On the page of a connection whose computer can’t be reached. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ isn't answering. Changes are unavailable."
+          }
+        }
+      }
+    },
+    "conn_on_computer": {
+      "comment": "Below the name of a connection: on which computer it is. No full stop. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %(computer)@"
+          }
+        }
+      }
+    },
+    "conn_open_rule_sheet": {
+      "comment": "Button below the rules of a connection: opens the sheet for a new one. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a rule"
+          }
+        }
+      }
+    },
+    "conn_other_actions": {
+      "comment": "Name of the row whose setting counts for all actions that have none of their own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other actions"
+          }
+        }
+      }
+    },
+    "conn_other_add": {
+      "comment": "After the person tried to add a rule. The reason isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not added. Try again."
+          }
+        }
+      }
+    },
+    "conn_other_set": {
+      "comment": "After the person tried to change a setting or a rule. The reason isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not changed. Try again."
+          }
+        }
+      }
+    },
+    "conn_page_needs_signin": {
+      "comment": "State of a connection, on its own page. A connection is an account or a server that Fonsos may use, such as Gmail. Its account has been signed out. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs signing in on %(computer)@"
+          }
+        }
+      }
+    },
+    "conn_page_off": {
+      "comment": "State of a connection, on its own page. A connection is an account or a server that Fonsos may use, such as Gmail. The person has switched it off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "conn_policies_failed": {
+      "comment": "Error on the page of a connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load the settings and rules."
+          }
+        }
+      }
+    },
+    "conn_policies_partial": {
+      "comment": "Below the settings of a connection’s actions: the app doesn’t understand all that the computer sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some settings and rules couldn't be read."
+          }
+        }
+      }
+    },
+    "conn_reach_every_time": {
+      "comment": "What a rule is about: the action whatever the address or website is. No full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every time"
+          }
+        }
+      }
+    },
+    "conn_reached_addresses": {
+      "comment": "After the name of an action and a middle dot: to how many email addresses it went.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld address"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld addresses"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conn_reached_several": {
+      "comment": "After the name of an action and a middle dot: how many email addresses and websites it was about together.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld target"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld targets"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conn_reached_sites": {
+      "comment": "After the name of an action and a middle dot: to how many websites it went.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld site"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld sites"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conn_ref_action_gone": {
+      "comment": "After the person tried to change the setting of an action that the connection doesn’t have any more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This action is no longer available."
+          }
+        }
+      }
+    },
+    "conn_ref_addr": {
+      "comment": "Below the field for an email address: what was typed isn’t one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This isn't an address."
+          }
+        }
+      }
+    },
+    "conn_ref_cant_rules": {
+      "comment": "On the page of a connection: the computer doesn’t let this phone do it. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can't change rules on %(computer)@."
+          }
+        }
+      }
+    },
+    "conn_ref_cant_settings": {
+      "comment": "On the page of a connection: the computer doesn’t let this phone do it. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can't change settings on %(computer)@."
+          }
+        }
+      }
+    },
+    "conn_ref_mail_add": {
+      "comment": "After the person tried to add a rule. For sending email, a rule must say from which account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not added. This action needs a rule that names the sending account."
+          }
+        }
+      }
+    },
+    "conn_ref_mail_set": {
+      "comment": "After the person tried to change a setting or a rule. For sending email, a rule must say from which account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not changed. This action needs a rule that names the sending account."
+          }
+        }
+      }
+    },
+    "conn_ref_off_add": {
+      "comment": "After the person tried to add a rule. An action is something a connection can do, such as Send mail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not added. This action is unavailable."
+          }
+        }
+      }
+    },
+    "conn_ref_off_set": {
+      "comment": "After the person tried to change a setting or a rule. An action is something a connection can do, such as Send mail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not changed. This action is unavailable."
+          }
+        }
+      }
+    },
+    "conn_ref_rule_wrong": {
+      "comment": "After the person tried to add a rule: the computer didn’t accept it as it is. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the rule and try again."
+          }
+        }
+      }
+    },
+    "conn_ref_setting_wrong": {
+      "comment": "After the person tried to change a setting: the computer didn’t accept it as it is. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the setting and try again."
+          }
+        }
+      }
+    },
+    "conn_ref_site": {
+      "comment": "Below the field for a website: what was typed isn’t one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This isn't a site."
+          }
+        }
+      }
+    },
+    "conn_refresh": {
+      "comment": "Button that reads the list of settings and rules once more. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        }
+      }
+    },
+    "conn_rule_all_any_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: every Fonso may do it. connection: its name, such as Gmail. A connection is an account or a server that Fonsos may use, such as Gmail. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso may use every action on %(connection)@."
+          }
+        }
+      }
+    },
+    "conn_rule_all_may": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it. name: the Fonso’s name. connection: its name, such as Gmail. A connection is an account or a server that Fonsos may use, such as Gmail. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may use every action on %(connection)@."
+          }
+        }
+      }
+    },
+    "conn_rule_all_may__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it, and its name isn’t known. connection: its name, such as Gmail. A connection is an account or a server that Fonsos may use, such as Gmail. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may use every action on %(connection)@."
+          }
+        }
+      }
+    },
+    "conn_rule_all_may_not": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it. name: the Fonso’s name. connection: its name, such as Gmail. A connection is an account or a server that Fonsos may use, such as Gmail. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may not use every action on %(connection)@."
+          }
+        }
+      }
+    },
+    "conn_rule_all_may_not__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it, and its name isn’t known. connection: its name, such as Gmail. A connection is an account or a server that Fonsos may use, such as Gmail. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may not use every action on %(connection)@."
+          }
+        }
+      }
+    },
+    "conn_rule_all_no_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: no Fonso may do it. connection: its name, such as Gmail. A connection is an account or a server that Fonsos may use, such as Gmail. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonso may use every action on %(connection)@."
+          }
+        }
+      }
+    },
+    "conn_rule_allowed": {
+      "comment": "What a rule does, at the end of its row: it allows the action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed"
+          }
+        }
+      }
+    },
+    "conn_rule_but_mail_any_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: every Fonso may do it. connection: its name, such as Gmail. A connection is an account or a server that Fonsos may use, such as Gmail. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso may use every action on %(connection)@ except sending email."
+          }
+        }
+      }
+    },
+    "conn_rule_but_mail_may": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it. name: the Fonso’s name. connection: its name, such as Gmail. A connection is an account or a server that Fonsos may use, such as Gmail. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may use every action on %(connection)@ except sending email."
+          }
+        }
+      }
+    },
+    "conn_rule_but_mail_may__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it, and its name isn’t known. connection: its name, such as Gmail. A connection is an account or a server that Fonsos may use, such as Gmail. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may use every action on %(connection)@ except sending email."
+          }
+        }
+      }
+    },
+    "conn_rule_does_any_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: every Fonso may do it. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. target: an email address or a website, such as ada@example.com. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso may %(does)@ %(target)@."
+          }
+        }
+      }
+    },
+    "conn_rule_does_domain_any_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: every Fonso may do it. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. domain: the part of an email address after the @, such as example.com; all addresses there are meant. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso may %(does)@ anyone at %(domain)@."
+          }
+        }
+      }
+    },
+    "conn_rule_does_domain_may": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it. name: the Fonso’s name. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. domain: the part of an email address after the @, such as example.com; all addresses there are meant. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may %(does)@ anyone at %(domain)@."
+          }
+        }
+      }
+    },
+    "conn_rule_does_domain_may__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it, and its name isn’t known. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. domain: the part of an email address after the @, such as example.com; all addresses there are meant. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may %(does)@ anyone at %(domain)@."
+          }
+        }
+      }
+    },
+    "conn_rule_does_domain_may_not": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it. name: the Fonso’s name. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. domain: the part of an email address after the @, such as example.com; all addresses there are meant. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may not %(does)@ anyone at %(domain)@."
+          }
+        }
+      }
+    },
+    "conn_rule_does_domain_may_not__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it, and its name isn’t known. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. domain: the part of an email address after the @, such as example.com; all addresses there are meant. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may not %(does)@ anyone at %(domain)@."
+          }
+        }
+      }
+    },
+    "conn_rule_does_domain_no_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: no Fonso may do it. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. domain: the part of an email address after the @, such as example.com; all addresses there are meant. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonso may %(does)@ anyone at %(domain)@."
+          }
+        }
+      }
+    },
+    "conn_rule_does_may": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it. name: the Fonso’s name. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. target: an email address or a website, such as ada@example.com. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may %(does)@ %(target)@."
+          }
+        }
+      }
+    },
+    "conn_rule_does_may__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it, and its name isn’t known. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. target: an email address or a website, such as ada@example.com. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may %(does)@ %(target)@."
+          }
+        }
+      }
+    },
+    "conn_rule_does_may_not": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it. name: the Fonso’s name. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. target: an email address or a website, such as ada@example.com. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may not %(does)@ %(target)@."
+          }
+        }
+      }
+    },
+    "conn_rule_does_may_not__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it, and its name isn’t known. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. target: an email address or a website, such as ada@example.com. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may not %(does)@ %(target)@."
+          }
+        }
+      }
+    },
+    "conn_rule_does_no_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: no Fonso may do it. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. target: an email address or a website, such as ada@example.com. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonso may %(does)@ %(target)@."
+          }
+        }
+      }
+    },
+    "conn_rule_does_site_any_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: every Fonso may do it. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. site: a website, such as example.com; docs.example.com is a subdomain of it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso may %(does)@ %(site)@ and its subdomains."
+          }
+        }
+      }
+    },
+    "conn_rule_does_site_may": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it. name: the Fonso’s name. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. site: a website, such as example.com; docs.example.com is a subdomain of it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may %(does)@ %(site)@ and its subdomains."
+          }
+        }
+      }
+    },
+    "conn_rule_does_site_may__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it, and its name isn’t known. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. site: a website, such as example.com; docs.example.com is a subdomain of it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may %(does)@ %(site)@ and its subdomains."
+          }
+        }
+      }
+    },
+    "conn_rule_does_site_may_not": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it. name: the Fonso’s name. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. site: a website, such as example.com; docs.example.com is a subdomain of it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may not %(does)@ %(site)@ and its subdomains."
+          }
+        }
+      }
+    },
+    "conn_rule_does_site_may_not__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it, and its name isn’t known. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. site: a website, such as example.com; docs.example.com is a subdomain of it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may not %(does)@ %(site)@ and its subdomains."
+          }
+        }
+      }
+    },
+    "conn_rule_does_site_no_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: no Fonso may do it. does: what it does, in the computer’s own English words, such as “send mail to”; they aren’t translated. site: a website, such as example.com; docs.example.com is a subdomain of it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonso may %(does)@ %(site)@ and its subdomains."
+          }
+        }
+      }
+    },
+    "conn_rule_each_time_any_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: every Fonso may do it. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso may use “%(action)@” every time."
+          }
+        }
+      }
+    },
+    "conn_rule_each_time_may": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it. name: the Fonso’s name. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may use “%(action)@” every time."
+          }
+        }
+      }
+    },
+    "conn_rule_each_time_may__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it, and its name isn’t known. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may use “%(action)@” every time."
+          }
+        }
+      }
+    },
+    "conn_rule_each_time_may_not": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it. name: the Fonso’s name. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may not use “%(action)@” every time."
+          }
+        }
+      }
+    },
+    "conn_rule_each_time_may_not__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it, and its name isn’t known. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may not use “%(action)@” every time."
+          }
+        }
+      }
+    },
+    "conn_rule_each_time_no_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: no Fonso may do it. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonso may use “%(action)@” every time."
+          }
+        }
+      }
+    },
+    "conn_rule_heading": {
+      "comment": "Heading on the sheet for a new rule, above the sentence that says what it will do. One rule.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rule"
+          }
+        }
+      }
+    },
+    "conn_rule_not_allowed": {
+      "comment": "What a rule does, at the end of its row: it forbids the action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not allowed"
+          }
+        }
+      }
+    },
+    "conn_rule_submit": {
+      "comment": "Button at the end of the sheet for a new rule: adds it. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add rule"
+          }
+        }
+      }
+    },
+    "conn_rule_use_any_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: every Fonso may do it. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. target: an email address or a website, such as ada@example.com. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso may use “%(action)@” for %(target)@."
+          }
+        }
+      }
+    },
+    "conn_rule_use_domain_any_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: every Fonso may do it. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. domain: the part of an email address after the @, such as example.com; all addresses there are meant. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso may use “%(action)@” for anyone at %(domain)@."
+          }
+        }
+      }
+    },
+    "conn_rule_use_domain_may": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it. name: the Fonso’s name. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. domain: the part of an email address after the @, such as example.com; all addresses there are meant. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may use “%(action)@” for anyone at %(domain)@."
+          }
+        }
+      }
+    },
+    "conn_rule_use_domain_may__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it, and its name isn’t known. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. domain: the part of an email address after the @, such as example.com; all addresses there are meant. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may use “%(action)@” for anyone at %(domain)@."
+          }
+        }
+      }
+    },
+    "conn_rule_use_domain_may_not": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it. name: the Fonso’s name. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. domain: the part of an email address after the @, such as example.com; all addresses there are meant. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may not use “%(action)@” for anyone at %(domain)@."
+          }
+        }
+      }
+    },
+    "conn_rule_use_domain_may_not__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it, and its name isn’t known. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. domain: the part of an email address after the @, such as example.com; all addresses there are meant. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may not use “%(action)@” for anyone at %(domain)@."
+          }
+        }
+      }
+    },
+    "conn_rule_use_domain_no_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: no Fonso may do it. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. domain: the part of an email address after the @, such as example.com; all addresses there are meant. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonso may use “%(action)@” for anyone at %(domain)@."
+          }
+        }
+      }
+    },
+    "conn_rule_use_may": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it. name: the Fonso’s name. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. target: an email address or a website, such as ada@example.com. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may use “%(action)@” for %(target)@."
+          }
+        }
+      }
+    },
+    "conn_rule_use_may__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it, and its name isn’t known. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. target: an email address or a website, such as ada@example.com. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may use “%(action)@” for %(target)@."
+          }
+        }
+      }
+    },
+    "conn_rule_use_may_not": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it. name: the Fonso’s name. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. target: an email address or a website, such as ada@example.com. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may not use “%(action)@” for %(target)@."
+          }
+        }
+      }
+    },
+    "conn_rule_use_may_not__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it, and its name isn’t known. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. target: an email address or a website, such as ada@example.com. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may not use “%(action)@” for %(target)@."
+          }
+        }
+      }
+    },
+    "conn_rule_use_no_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: no Fonso may do it. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. target: an email address or a website, such as ada@example.com. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonso may use “%(action)@” for %(target)@."
+          }
+        }
+      }
+    },
+    "conn_rule_use_site_any_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: every Fonso may do it. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. site: a website, such as example.com; docs.example.com is a subdomain of it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any Fonso may use “%(action)@” for %(site)@ and its subdomains."
+          }
+        }
+      }
+    },
+    "conn_rule_use_site_may": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it. name: the Fonso’s name. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. site: a website, such as example.com; docs.example.com is a subdomain of it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may use “%(action)@” for %(site)@ and its subdomains."
+          }
+        }
+      }
+    },
+    "conn_rule_use_site_may__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may do it, and its name isn’t known. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. site: a website, such as example.com; docs.example.com is a subdomain of it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may use “%(action)@” for %(site)@ and its subdomains."
+          }
+        }
+      }
+    },
+    "conn_rule_use_site_may_not": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it. name: the Fonso’s name. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. site: a website, such as example.com; docs.example.com is a subdomain of it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ may not use “%(action)@” for %(site)@ and its subdomains."
+          }
+        }
+      }
+    },
+    "conn_rule_use_site_may_not__a_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: one Fonso may not do it, and its name isn’t known. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. site: a website, such as example.com; docs.example.com is a subdomain of it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fonso may not use “%(action)@” for %(site)@ and its subdomains."
+          }
+        }
+      }
+    },
+    "conn_rule_use_site_no_fonso": {
+      "comment": "The sentence under the heading “Rule”, which says what the new rule will do: no Fonso may do it. action: the name of an action as the computer sends it, such as Send mail; it isn’t translated. site: a website, such as example.com; docs.example.com is a subdomain of it. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonso may use “%(action)@” for %(site)@ and its subdomains."
+          }
+        }
+      }
+    },
+    "conn_rules_heading": {
+      "comment": "Heading above the rules of a connection. A rule allows or forbids an action for one address, website or Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rules"
+          }
+        }
+      }
+    },
+    "conn_rules_not_all": {
+      "comment": "Below the rules of a connection: the computer has more of them than it sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some rules aren't shown."
+          }
+        }
+      }
+    },
+    "conn_same_other": {
+      "comment": "Below an action: it has no setting of its own and follows that of the row “Other actions”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as other actions"
+          }
+        }
+      }
+    },
+    "conn_sandbox_can_read": {
+      "comment": "Label above what a server can read on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can read"
+          }
+        }
+      }
+    },
+    "conn_sandbox_can_read_text": {
+      "comment": "Below “Can read”: what a server can read on the computer. CortexKit is a product’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything except keys, logins and CortexKit’s data."
+          }
+        }
+      }
+    },
+    "conn_sandbox_can_write": {
+      "comment": "Label above the folders in which a server can change files.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can write to"
+          }
+        }
+      }
+    },
+    "conn_sandbox_change_note": {
+      "comment": "Below what a server may reach: the phone can’t change it, but the person can do it on the computer. A server is a program on the computer that gives Fonsos tools; the sandbox limits what it can reach. A Fonso is one of the person’s AI partners. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change the sandbox on %(computer)@."
+          }
+        }
+      }
+    },
+    "conn_sandbox_failed": {
+      "comment": "Error in place of what a server may reach. A server is a program on the computer that gives Fonsos tools; the sandbox limits what it can reach. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load the sandbox."
+          }
+        }
+      }
+    },
+    "conn_sandbox_folders_off": {
+      "comment": "What a server may do: change files only in some folders, and not use the internet. A server is a program on the computer that gives Fonsos tools; the sandbox limits what it can reach. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write to selected folders · internet off"
+          }
+        }
+      }
+    },
+    "conn_sandbox_folders_on": {
+      "comment": "What a server may do: change files only in some folders, and use the internet. A server is a program on the computer that gives Fonsos tools; the sandbox limits what it can reach. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write to selected folders · internet on"
+          }
+        }
+      }
+    },
+    "conn_sandbox_full": {
+      "comment": "A server isn’t limited; after the middle dot: it runs with the rights of the person’s own account on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sandbox · runs as you"
+          }
+        }
+      }
+    },
+    "conn_sandbox_full_detail": {
+      "comment": "Below “No sandbox · runs as you”. The program is the server; it may do all that the person may do on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The program can read and change files and use the internet with your permissions."
+          }
+        }
+      }
+    },
+    "conn_sandbox_full_system": {
+      "comment": "Below “No sandbox · runs as you”: this kind of computer has no way to limit a server. “It” is the program. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ doesn’t limit the program. It can read and change files and use the internet with your permissions."
+          }
+        }
+      }
+    },
+    "conn_sandbox_heading": {
+      "comment": "Heading above what a server may reach. A server is a program on the computer that gives Fonsos tools; the sandbox limits what it can reach. A Fonso is one of the person’s AI partners. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sandbox on %(computer)@"
+          }
+        }
+      }
+    },
+    "conn_sandbox_tmp_only": {
+      "comment": "Below “Can write to”. “Its” means the server’s. The package cache is where it keeps downloaded program parts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its temporary folder and package cache only."
+          }
+        }
+      }
+    },
+    "conn_sandbox_writes": {
+      "comment": "Below “Can write to”. “Its” means the server’s. folders: a list of folders, such as ~/Notes, ~/Work. The package cache is where it keeps downloaded program parts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(folders)@, its temporary folder and its package cache."
+          }
+        }
+      }
+    },
+    "conn_saving": {
+      "comment": "While a change is sent to the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving…"
+          }
+        }
+      }
+    },
+    "conn_see_all": {
+      "comment": "Button below the last uses of a connection: opens the whole list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See all"
+          }
+        }
+      }
+    },
+    "conn_setting_change": {
+      "comment": "Button in place of the setting of an action that can’t be used right now: opens the choices. A command, not a noun.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change"
+          }
+        }
+      }
+    },
+    "conn_sheet_title": {
+      "comment": "Title of the sheet for a new rule.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a rule"
+          }
+        }
+      }
+    },
+    "conn_sign_in_lacks": {
+      "comment": "Above a list of what is missing, such as “read your calendar”; the service sends that list. connection: its name, such as Gmail. A connection is an account or a server that Fonsos may use, such as Gmail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This sign-in doesn't allow %(connection)@ to:"
+          }
+        }
+      }
+    },
+    "conn_state_not_working": {
+      "comment": "State of a connection. A connection is an account or a server that Fonsos may use, such as Gmail. It doesn’t answer, or answers with errors.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not working right now"
+          }
+        }
+      }
+    },
+    "conn_state_off": {
+      "comment": "State of a connection, below its name in the list. A connection is an account or a server that Fonsos may use, such as Gmail. The person has switched it off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switched off"
+          }
+        }
+      }
+    },
+    "conn_state_setting_up": {
+      "comment": "State of a connection. A connection is an account or a server that Fonsos may use, such as Gmail. The computer is still preparing it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Being set up"
+          }
+        }
+      }
+    },
+    "conn_status_unknown": {
+      "comment": "State of a connection, below its name in the list. A connection is an account or a server that Fonsos may use, such as Gmail. The app doesn’t understand what the computer says.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status unknown"
+          }
+        }
+      }
+    },
+    "conn_subject_anyone_at": {
+      "comment": "What a rule is about, as the title of its row: all email addresses at one domain. domain: such as example.com.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anyone at %(domain)@"
+          }
+        }
+      }
+    },
+    "conn_subject_site_below": {
+      "comment": "What a rule is about, as the title of its row: a website and all below it, such as docs.example.com. site: such as example.com.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(site)@ and its subdomains"
+          }
+        }
+      }
+    },
+    "conn_target_by_rule": {
+      "comment": "An email address or a website, and after the middle dot why it was allowed or refused: a rule of the person’s covers it. target: such as ada@example.com.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(target)@ · by a rule"
+          }
+        }
+      }
+    },
+    "conn_target_unavailable": {
+      "comment": "In place of an address or a website that a connection was used for, or that a rule is about: the computer didn’t say it, or the app doesn’t understand it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target unavailable"
+          }
+        }
+      }
+    },
+    "conn_title_all": {
+      "comment": "Title of the page with all connections. A connection is an account or a server that Fonsos may use, such as Gmail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connections"
+          }
+        }
+      }
+    },
+    "conn_tool_changed": {
+      "comment": "Below the name of a tool that the person had approved before: the server now describes it differently. A tool is one thing that a server lets Fonsos do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This tool has changed."
+          }
+        }
+      }
+    },
+    "conn_tool_makes_changes": {
+      "comment": "Beside the name of a tool: it can change something. A verb, as in “it changes things”. A tool is one thing that a server lets Fonsos do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes"
+          }
+        }
+      }
+    },
+    "conn_tool_only_reads": {
+      "comment": "Beside the name of a tool: it only reads and changes nothing. A verb. A tool is one thing that a server lets Fonsos do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads"
+          }
+        }
+      }
+    },
+    "conn_tool_server_says": {
+      "comment": "Above a box with the server’s own words about a tool. A tool is one thing that a server lets Fonsos do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server says:"
+          }
+        }
+      }
+    },
+    "conn_tool_server_silent": {
+      "comment": "In place of the server’s words about a tool; “it” is the tool. A tool is one thing that a server lets Fonsos do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server says nothing about it."
+          }
+        }
+      }
+    },
+    "conn_tools_approve": {
+      "comment": "Button below the new tools of a server: from then on, Fonsos may use them. A command. A tool is one thing that a server lets Fonsos do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Approve %(count)lld tool"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Approve %(count)lld tools"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conn_tools_approve_checking": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. The computer’s answer was lost; the app looks at the list again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking whether the tools were approved…"
+          }
+        }
+      }
+    },
+    "conn_tools_approve_there": {
+      "comment": "Below the new tools of a server, when this phone can’t approve them. Alfonso is the name of this app. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve them in Alfonso on %(computer)@."
+          }
+        }
+      }
+    },
+    "conn_tools_approve_unsure": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. The computer’s answer was lost, and the list couldn’t be read either.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check whether the tools were approved."
+          }
+        }
+      }
+    },
+    "conn_tools_approved": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. It worked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approved."
+          }
+        }
+      }
+    },
+    "conn_tools_approving": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. While the answer is on its way.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approving…"
+          }
+        }
+      }
+    },
+    "conn_tools_changed": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. The server described them differently in the meantime.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These tools changed while you were looking. Please check them again."
+          }
+        }
+      }
+    },
+    "conn_tools_checking": {
+      "comment": "While the computer asks a server for its tools. A tool is one thing that a server lets Fonsos do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking for tools…"
+          }
+        }
+      }
+    },
+    "conn_tools_heading": {
+      "comment": "Heading above the tools of a server that the person hasn’t approved yet. A tool is one thing that a server lets Fonsos do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New tools"
+          }
+        }
+      }
+    },
+    "conn_tools_later": {
+      "comment": "Below the new tools of a server: there are more than the phone shows at once. “These” are the tools above.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld more tool is shown after you approve these."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld more tools are shown after you approve these."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conn_tools_need_approval": {
+      "comment": "Below the heading “New tools”. A tool is one thing that a server lets Fonsos do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Fonso can use these tools before you approve them."
+          }
+        }
+      }
+    },
+    "conn_tools_not_loaded": {
+      "comment": "Error in place of a server’s new tools. A tool is one thing that a server lets Fonsos do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load the tools."
+          }
+        }
+      }
+    },
+    "conn_tools_not_verified": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. The phone asks for the face, the fingerprint or the passcode first, and that broke off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not approved. Verifying it’s you didn’t complete."
+          }
+        }
+      }
+    },
+    "conn_tools_ref_gone": {
+      "comment": "After the person tapped “Approve” below the new tools of a server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not approved. The server no longer offers one of these tools."
+          }
+        }
+      }
+    },
+    "conn_tools_ref_keys": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not approved. One of these tools can return keys or passwords, so no Fonso gets it."
+          }
+        }
+      }
+    },
+    "conn_tools_ref_no_server": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. So there is nothing to approve. A connection is an account or a server that Fonsos may use, such as Gmail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not approved. The tools of this connection don't come from a server."
+          }
+        }
+      }
+    },
+    "conn_tools_ref_not_waiting": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. It was approved or refused elsewhere.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not approved. One of these tools no longer waits for your approval."
+          }
+        }
+      }
+    },
+    "conn_tools_ref_other": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. The reason isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not approved. Try again."
+          }
+        }
+      }
+    },
+    "conn_tools_ref_phone": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. The computer doesn’t let this phone do it. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not approved. This phone can't approve tools on %(computer)@."
+          }
+        }
+      }
+    },
+    "conn_tools_ref_program": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. The computer now runs another program for it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not approved. The program behind this server has changed."
+          }
+        }
+      }
+    },
+    "conn_tools_refresh": {
+      "comment": "Button that reads the list of tools once more. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        }
+      }
+    },
+    "conn_tools_still_wait": {
+      "comment": "After the person tapped “Approve” below the new tools of a server. Nothing was approved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No answer came, and the tools still wait. You can approve them again."
+          }
+        }
+      }
+    },
+    "conn_tools_unshown": {
+      "comment": "Below the new tools of a server: what the server says about them is too long for the phone. Alfonso is the name of this app. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld tool can't be shown in full on this phone, so it can't be approved here. Approve it in Alfonso on %(computer)@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld tools can't be shown in full on this phone, so they can't be approved here. Approve them in Alfonso on %(computer)@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conn_tools_waiting": {
+      "comment": "In the list of connections, below the name of a server. No full stop. A tool is one thing that a server lets Fonsos do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld new tool waits for your approval"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld new tools wait for your approval"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conn_tools_waiting_sentence": {
+      "comment": "On the page of a server, before its new tools are shown. A tool is one thing that a server lets Fonsos do. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld new tool waits for your approval."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld new tools wait for your approval."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conn_unavailable": {
+      "comment": "Below a rule: its action can’t be used right now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unavailable"
+          }
+        }
+      }
+    },
+    "conn_unavailable_allow": {
+      "comment": "Below an action that can’t be used right now. After the middle dot: its setting is still “Allow”, and would count again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unavailable · Saved setting: Allow"
+          }
+        }
+      }
+    },
+    "conn_unknown": {
+      "comment": "In place of a setting, a verdict or an outcome that the app doesn’t understand.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        }
+      }
+    },
+    "conn_unknown_source": {
+      "comment": "For whom a rule is, or who used a connection: the app doesn’t understand what the computer says.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown source"
+          }
+        }
+      }
+    },
+    "conn_unpaired": {
+      "comment": "In place of a connection whose computer isn’t paired with this phone any more. computer: a name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ is no longer paired."
+          }
+        }
+      }
+    },
+    "conn_verdict_allowed": {
+      "comment": "Whether one use of a connection was allowed: it was. Below the label “Verdict”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed"
+          }
+        }
+      }
+    },
+    "conn_verdict_refused": {
+      "comment": "Whether one use of a connection was allowed: it wasn’t. Also stands for the reason when that isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refused"
+          }
+        }
+      }
+    },
+    "conn_verdict_waits": {
+      "comment": "Whether one use of a connection was allowed: the person hasn’t answered yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for your answer"
+          }
+        }
+      }
+    },
+    "conn_what_fonsos": {
+      "comment": "Heading above the actions of a connection, each with its setting. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What Fonsos may do"
+          }
+        }
+      }
+    },
+    "conn_who_module": {
+      "comment": "For whom a rule is, or who used a connection: a part of the software on the computer, not a Fonso. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A module"
+          }
+        }
+      }
+    },
+    "conn_who_other_computer": {
+      "comment": "For whom a rule is, or who used a connection: a paired computer whose name isn’t known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another computer"
+          }
+        }
+      }
+    },
+    "conn_working_folder": {
+      "comment": "Label above the path of the folder in which a server starts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working folder"
+          }
+        }
+      }
+    },
+    "open_card": {
+      "comment": "Button that opens a Fonso’s question for more access. A card is a question that the person answers in the app. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the card"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button that asks the computer again for what couldn’t be read. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "verify_close": {
+      "comment": "Button that closes the sheet for a new rule while the rule is being saved; the saving goes on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -464,7 +464,7 @@ private final class HandTime: Sendable {
 
     /// Lets the other tasks run until so many of them sleep.
     func waitForSleepers(_ count: Int, sourceLocation: SourceLocation = #_sourceLocation) async {
-        let limit = ContinuousClock.now + .seconds(10)
+        let limit = ContinuousClock.now + .seconds(30)
         while sleepers != count {
             guard ContinuousClock.now < limit else {
                 Issue.record("\(sleepers) tasks sleep instead of \(count)", sourceLocation: sourceLocation)

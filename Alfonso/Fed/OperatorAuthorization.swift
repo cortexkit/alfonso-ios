@@ -9,18 +9,7 @@ enum OperatorAction: Sendable {
     case changePermissions
     case changeConfiguration
     case manageComputer
-    case approveConsent
     case saveCatalogKey
-
-    var authenticationReason: String {
-        switch self {
-        case .changePermissions: "Authorize this permission change in Alfonso."
-        case .changeConfiguration: "Authorize this configuration change in Alfonso."
-        case .manageComputer: "Authorize this computer management action in Alfonso."
-        case .approveConsent: "Approve the request shown in Alfonso"
-        case .saveCatalogKey: "Confirm that you want to save this key to the computer’s vault."
-        }
-    }
 }
 
 protocol OperatorAuthenticating: Sendable {

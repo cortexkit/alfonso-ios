@@ -47,15 +47,18 @@ struct AttentionSheetPageTests {
     @Test func approvalSheetInTheBellReceivesSceneState() async throws {
         let app = try #require(UIApplication.shared.delegate as? PushAppDelegate)
         let client = ScriptedConsentClient()
-        await client.setGet(ConsentFixture.data(ConsentFixture.record()))
+        var wire = ConsentFixture.record()
+        wire[ElicitationWireKeys.kind] = ElicitationWireKeys.kindSecretUse
+        await client.setGet(ConsentFixture.data(wire))
         let environment = app.environment
         let activity = UserActivityMonitor()
         let bell = AttentionSheetController(model: AttentionModel(), environment: environment,
                                             activity: activity, sceneState: .foregroundActive)
         var sleeps = 0
         var cancelled = 0
-        let page = ElicitationScreen(elicitationID: "eli_1", store: ElicitationStore(client: client),
-            clock: { Date(timeIntervalSince1970: 1_700_000_100) },
+        let clock: @Sendable () -> Date = { Date(timeIntervalSince1970: 1_700_000_100) }
+        let page = ElicitationScreen(elicitationID: "eli_1", store: ElicitationStore(client: client, now: clock),
+             clock: clock,
             underSheetHandle: true, sleep: { _ in
                 sleeps += 1
                 do { try await Task.sleep(for: .seconds(60)) }

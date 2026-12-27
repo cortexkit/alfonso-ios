@@ -63,7 +63,7 @@ enum AnswerHistoryWords {
 
     /// Who asked, and for whom when that's somebody else: "Cedar",
     /// "Cedar’s worker “Repair the import”" or "Credential Vault, for Cedar and Marble".
-    static func asker(_ entry: AnswerHistoryEntry, names: AnswerHistoryNames) -> String? {
+    static func asker(_ entry: AnswerHistoryEntry, names: AnswerHistoryNames, locale: Locale = .current) -> String? {
         if entry.kind == "history_deleted" { return nil }
         // Neither a quick session nor a Fonso on another computer is one of our Fonsos;
         // its own served label names it.
@@ -74,7 +74,7 @@ enum AnswerHistoryWords {
         let shown = entry.about.count > 3 ? 2 : entry.about.count
         var fonsos = entry.about.prefix(shown).map { names.agents[$0] ?? String(localized: .Permissions.answersAboutAFonso) }
         if shown < entry.about.count { fonsos.append(String(localized: .Permissions.answersAboutMore(count: entry.about.count - shown))) }
-        let whom = fonsos.formatted(.list(type: .and).locale(Locale(identifier: "en_US")))
+        let whom = fonsos.formatted(.list(type: .and).locale(SentenceValues(locale: locale).numbers))
         return asker.map { String(localized: .Permissions.answersAskedFor(asker: $0, fonsos: whom)) } ?? String(localized: .Permissions.answersFor(fonsos: whom))
     }
 
@@ -143,11 +143,12 @@ enum AnswerHistoryWords {
 
     // MARK: Times
 
-    static func time(_ date: Date) -> String { date.formatted(.dateTime.hour().minute()) }
+    static func time(_ date: Date, locale: Locale = .current) -> String { SentenceValues(locale: locale).time(date) }
 
     /// "24 December 2026, 13:47:09"
-    static func fullTime(_ date: Date) -> String {
-        "\(date.formatted(.dateTime.day().month(.wide).year())), \(date.formatted(.dateTime.hour().minute().second()))"
+    static func fullTime(_ date: Date, locale: Locale = .current) -> String {
+        let values = SentenceValues(locale: locale)
+        return "\(values.day(date, year: .always)), \(values.timeWithSeconds(date))"
     }
 
     /// "Today", "Yesterday", then "Monday, 21 December", with the year when it's another one.

@@ -11,12 +11,6 @@ struct ConfigurationPersona: Decodable, Equatable, Sendable {
 
     let title: String
     let source: Source?
-
-    var sourceLine: String? {
-        if source?.kind == "builtin" { return "Built in" }
-        let values = [source?.package, source?.version].compactMap { $0 }
-        return values.isEmpty ? nil : values.joined(separator: " ")
-    }
 }
 
 enum ConfigurationWire {
@@ -354,12 +348,10 @@ enum ConfigurationWire {
 
     enum Delivery: String, CaseIterable {
         case direct, pinned, search
-        var title: String { rawValue.capitalized }
     }
 
     enum SkillDelivery: String, Decodable, CaseIterable, Sendable {
         case off, search, pinned
-        var title: String { rawValue.capitalized }
     }
 
     struct ItemKey: Hashable, Sendable {
@@ -410,7 +402,6 @@ enum ConfigurationWire {
     struct MemoryPack: Decodable, Equatable, Sendable {
         let name: String
         let version: String?
-        var title: String { name == "@cortexkit/memory-swe" ? "Software engineering" : name }
         var detail: String { [name, version].compactMap { $0 }.joined(separator: " ") }
     }
 
@@ -729,8 +720,19 @@ enum ConfigurationWire {
         struct Section: Decodable, Equatable, Sendable {
             struct Option: Decodable, Equatable, Sendable {
                 let id: String
+                /// Says everything that a tick allows, also for an app that doesn't read `name`, `in` and `stays_out`.
                 let label: String
                 let detail: String?
+                /// What to show where the place in the list says the rest.
+                let name: String?
+                /// The id of the option that this one lies in, as a mailbox in its account.
+                let within: String?
+                /// A tick on that one doesn't mean this one.
+                let stays_out: Bool?
+                /// How many that lie in this one aren't in the list, because it would be too long.
+                let more: Int?
+
+                private enum CodingKeys: String, CodingKey { case id, label, detail, name, within = "in", stays_out, more }
             }
 
             let key: String

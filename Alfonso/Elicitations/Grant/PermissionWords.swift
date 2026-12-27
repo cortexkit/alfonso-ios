@@ -13,11 +13,11 @@ extension PermissionCard {
     /// The question of the card. The computers draw the same one, from the same facts.
     var title: String {
         switch decision {
-        case .install: "Install this?"
-        case .installAndUse: "Install and allow this access?"
+        case .install: String(localized: .Elicitations.permissionInstall)
+        case .installAndUse: String(localized: .Elicitations.permissionInstallUse)
         case .keepExisting:
-            rows.allSatisfy { $0.subject.kind == .bot } ? "Keep what your bots can do today?" : "Keep these permissions?"
-        case .use, nil: "Allow this access?"
+            String(localized: rows.allSatisfy { $0.subject.kind == .bot } ? .Elicitations.permissionKeepBots : .Elicitations.permissionKeep)
+        case .use, nil: String(localized: .Elicitations.permissionUse)
         }
     }
 
@@ -27,7 +27,7 @@ extension PermissionCard {
     /// served prompt, which nothing ties to what is signed.
     var attentionLine: String {
         let rows = rows
-        guard rows.count == 1, let row = rows.first else { return "\(title) \(rows.count) permissions." }
+        guard rows.count == 1, let row = rows.first else { return String(localized: .Elicitations.permissionMany(question: title, count: rows.count)) }
         let names = [row.holder.shownName, row.subject.shownName, row.resource?.label].compactMap(\.self)
         return "\(title) \(names.joined(separator: " · "))"
     }
@@ -78,7 +78,7 @@ extension SignedCard.Holder {
     var shownName: String {
         switch self {
         case let .fonso(name, _), let .project(name), let .package(name): name.shown
-        case .computer: "This computer"
+        case .computer: String(localized: .Elicitations.holderThisComputer)
         case let .automation(automation): automation.flowID
         }
     }
@@ -98,7 +98,7 @@ extension SignedCard.Holder {
 
 extension SignedCard.Subject {
     /// A secret's id is its name, and the page says what it is.
-    var shownName: String { kind == .secret ? "Secret \(name.id)" : name.shown }
+    var shownName: String { kind == .secret ? String(localized: .Elicitations.subjectNamedSecret(name: name.id)) : name.shown }
 }
 
 extension SignedCard.Record {
@@ -116,12 +116,12 @@ extension SignedCard.Holder {
         guard case .fonso = self else { return name.needsIDBesideName ? both : nil }
         let known = directory.namesByAgentID
         guard let own = known[name.id] else { return both }
-        guard own == called else { return "\(both) is \(DisplayLiteral.text(own)) on this phone" }
+        guard own == called else { return String(localized: .Elicitations.nameOnPhone(name: both, own: DisplayLiteral.text(own))) }
         return name.needsID || known.values.count(where: { $0 == own }) > 1 ? both : nil
     }
 }
 
 extension SignedCard.Computer {
     /// Always with its short id, so that nobody can call a computer like another one.
-    var label: String { "\(name ?? "Unknown computer") ‹\(shortID)›" }
+    var label: String { "\(name ?? String(localized: .Elicitations.computerUnknown)) ‹\(shortID)›" }
 }

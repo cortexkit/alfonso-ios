@@ -143,7 +143,7 @@ final class SharePickerController: UIViewController {
     }
 
     private func updateToolbar() {
-        navigationItem.title = model.showsSuccess ? nil : "Send to"
+        navigationItem.title = model.showsSuccess ? nil : String(localized: .AlfonsoShare.shareTitle)
         navigationItem.leftBarButtonItem = model.showsSuccess ? nil : cancelItem
         cancelButton.apply(category: traitCollection.preferredContentSizeCategory)
         sendButton.apply(finished: model.isFinished, sending: model.isSending, canSend: model.canSend,
@@ -176,7 +176,7 @@ final class ShareCancelControl: UIButton {
     init() {
         super.init(frame: CGRect(x: 0, y: 0, width: 36, height: 36))
         tintColor = PaperPalette.ink
-        accessibilityLabel = "Cancel"
+        accessibilityLabel = String(localized: .AlfonsoShare.cancel)
         translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([widthAnchor.constraint(equalToConstant: 36), heightAnchor.constraint(equalToConstant: 36)])
     }
@@ -233,10 +233,11 @@ final class ShareSendControl: UIButton {
     }
 
     func apply(finished: Bool, sending: Bool, canSend: Bool, category: UIContentSizeCategory) {
-        let title = finished ? "Done" : "Send"
+        let send = String(localized: .AlfonsoShare.shareSend), done = String(localized: .AlfonsoShare.doneCommand)
+        let title = finished ? done : send
         // The system toolbar caps title growth separately from the picker text.
         let font = PaperText.font(min(21, PaperText.font(.body, category: category).pointSize), weight: .semibold)
-        let titleWidth = ["Send", "Done"].map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
+        let titleWidth = [send, done].map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
         let scale = max(1, traitCollection.displayScale)
         let buttonWidth = ceil(titleWidth * scale) / scale + 12
         if buttonWidth != width.constant {

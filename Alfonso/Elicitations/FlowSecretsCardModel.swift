@@ -111,7 +111,7 @@ final class FlowSecretsCardModel {
     /// Signs and sends the approval of every secret on the card, then answers
     /// the card allow when the vault granted them all.
     func allow(
-        _ record: ElicitationRecord, store: ElicitationStore, computer: String, now: Date = Date()
+        _ record: ElicitationRecord, store: ElicitationStore, computer: String?, now: Date = Date()
     ) async {
         guard stage == .choosing, store.canAnswer(record) else { return }
         let nowMillis = Int64(now.timeIntervalSince1970 * 1000)
@@ -167,7 +167,7 @@ final class FlowSecretsCardModel {
             if connections.isEmpty {
                 reset(refusal: refusal, vault: session, computer: computer)
             } else {
-                reset(notice: FlowSecretsCard.connectionRefusalLine(code: refusal.code, refusal: refusal, computer: computer),
+                reset(notice: FlowSecretsCard.connectionRefusalLine(code: refusal.code, refusal: refusal, computer: computer ?? SecretUseCard.unnamedComputer),
                       vaultHold: session.remotePairingHold(for: refusal))
             }
         case let .unconfirmed(approval):
@@ -282,9 +282,9 @@ final class FlowSecretsCardModel {
         store.secretSession(forComputer: approvalComputer).forget(approval)
     }
 
-    private func reset(refusal: SecretRefusal, vault: SecretVaultSession, computer: String) {
+    private func reset(refusal: SecretRefusal, vault: SecretVaultSession, computer: String?) {
         let hold = vault.remotePairingHold(for: refusal)
-        reset(notice: hold?.text ?? SecretUseCard.vaultRefusalLine(refusal, computer: computer), vaultHold: hold)
+        reset(notice: hold?.text ?? SecretUseCard.vaultRefusalLine(refusal, computer: computer ?? SecretUseCard.unnamedComputer), vaultHold: hold)
     }
 
     private func reset(notice: String, vaultHold: RemotePairingVaultHold? = nil) {

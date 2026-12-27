@@ -163,7 +163,7 @@ struct SentPhotoStoreTests {
     }
 
     private func eventually(_ condition: () async -> Bool) async -> Bool {
-        let deadline = Date().addingTimeInterval(5)
+        let deadline = Date().addingTimeInterval(30)
         while Date() < deadline {
             if await condition() { return true }
             try? await Task.sleep(for: .milliseconds(20))

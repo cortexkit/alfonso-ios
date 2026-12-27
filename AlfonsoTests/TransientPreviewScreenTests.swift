@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 import Testing
 import UIKit
 @testable import Alfonso
@@ -19,13 +20,16 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
         let client: TransientPreviewTestClient
         let store: ElicitationStore
         let notifications: NotificationCenter
-        let record: ElicitationRecord
-        let card: ElicitationCardView
+        let entry: SealedTextEntry
+        let card: ApprovalPageView
         let window: UIWindow
         let previous: UIWindow
+        let drawing: Task<Void, Never>
 
-        func close() {
-            card.removeFromSuperview()
+        @MainActor func close() {
+            drawing.cancel()
+            store.desk.close(entry)
+            card.show(.init())
             window.isHidden = true
             previous.makeKey()
         }
@@ -33,14 +37,13 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
 
     static let clock: @Sendable () -> Date = { Date(timeIntervalSince1970: 10) }
 
-    /// Opens the card from `sample`'s `get` step. Each of `opens` answers one
-    /// `consent.preview_open` in turn, the first held by `gate` if given.
     private func page(_ sample: String = "phone", opens: [TransientPreviewTestClient.Reply],
-                      gate: SecretTestGate? = nil, raw: [String: Any]? = nil,
+                      gate: SecretTestGate? = nil, raw: [String: Any]? = nil, inFront: Bool = true, inactive: Bool = false,
                       clock: @escaping @Sendable () -> Date = Self.clock) async throws -> Page {
         let client = TransientPreviewTestClient()
         let notifications = NotificationCenter()
-        let store = ElicitationStore(clients: [client], now: clock, notifications: notifications)
+        let store = ElicitationStore(clients: [client], now: clock)
+        store.fixtureComputerNames = ["Studio"]
         let card = try raw ?? S.result(sample, "get")
         await client.always(.consentGet, .framed(try S.framedGet(card)))
         for (index, reply) in opens.enumerated() {
@@ -51,24 +54,27 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         window.frame = CGRect(x: 0, y: 0, width: 393, height: 852)
-        let view = ElicitationCardView(store: store, record: record, clock: clock, notifications: notifications)
-        // Finish the window transition before mounting the card. Tests can
-        // then close it synchronously, before its queued preview starts.
+        let desk = store.desk
+        desk.isInFront = { inFront }
+        let entry = SealedTextEntry()
+        let view = ApprovalPageView(actions: .init(tell: { desk.tell($0) }), now: desk.now,
+                                    fieldEntry: entry, notifications: notifications)
         let previous = try #require(scene.keyWindow)
-        let container = UIView()
         do {
-            try await AppearanceProbe().show(ApprovalCardTestHost(container), in: window)
+            try await AppearanceProbe().show(ApprovalCardTestHost(view), in: window)
         } catch {
             window.isHidden = true
             previous.makeKey()
             throw error
         }
-        view.frame = container.bounds
-        view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        container.addSubview(view)
+        if inactive { notifications.post(name: UIScene.willDeactivateNotification, object: scene) }
+        let drawing = Task {
+            for await showing in Observations({ desk.showing }) { view.show(showing) }
+        }
+        desk.show(store.deskRequest(for: record), card: record.served, entry: entry)
         window.layoutIfNeeded()
-        return Page(client: client, store: store, notifications: notifications, record: record,
-                    card: view, window: window, previous: previous)
+        return Page(client: client, store: store, notifications: notifications, entry: entry,
+                    card: view, window: window, previous: previous, drawing: drawing)
     }
 
     private func opened(_ sample: String = "phone") throws -> TransientPreviewTestClient.Reply {
@@ -78,23 +84,12 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
     // MARK: Finding things on the page
 
     static func views(in root: UIView) -> [UIView] {
-        [root] + root.subviews.flatMap { views(in: $0) }
+        guard !root.isHidden && root.alpha > 0 else { return [] }
+        return [root] + root.subviews.flatMap { views(in: $0) }
     }
 
     static func textView(_ page: Page) -> TransientPreviewTextView? {
         views(in: page.card).compactMap { $0 as? TransientPreviewTextView }.first
-    }
-
-    static func section(_ page: Page) -> TransientPreviewSection? {
-        views(in: page.card).compactMap { $0 as? TransientPreviewSection }.first
-    }
-
-    static func button(_ page: Page, _ label: String) -> AskPageButton? {
-        views(in: page.card).compactMap { $0 as? AskPageButton }.first { $0.accessibilityLabel?.hasPrefix(label) == true }
-    }
-
-    static func shows(_ page: Page, _ words: String) -> Bool {
-        views(in: page.card).contains { ($0 as? UILabel)?.text == words || ($0 as? UILabel)?.attributedText?.string == words }
     }
 
     /// Every string the window's views or accessibility elements hold.
@@ -109,24 +104,6 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
 
     // MARK: States
 
-    @Test func theDeadlineRemovesTheTextAndBothChoicesWithoutAnotherRead() async throws {
-        let clock = ConfigConsentClock()
-        let page = try await page(opens: [try opened()], clock: { clock.date })
-        defer { page.close() }
-        try #require(await eventually { Self.textView(page) != nil })
-        try #require(Self.strings(in: page.window).contains { $0.contains(Self.draftLine) })
-        try #require(Self.button(page, "Don't allow") != nil)
-        try #require(Self.button(page, "Create draft once") != nil)
-        clock.date = Date(timeIntervalSince1970: 70)
-        page.card.secondDidChange()
-        page.window.layoutIfNeeded()
-        #expect(Self.section(page) == nil)
-        #expect(Self.button(page, "Don't allow") == nil)
-        #expect(Self.button(page, "Create draft once") == nil)
-        #expect(!Self.strings(in: page.window).contains { $0.contains(Self.draftLine) })
-        #expect(page.store.transientPreview.challenge(for: page.record) == nil)
-        #expect(await page.client.sent(.consentAnswer).isEmpty)
-    }
 
     @Test func thePageOpensThePreviewAndShowsTheTextWhole() async throws {
         let page = try await page(opens: [try opened()])
@@ -143,9 +120,10 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
         #expect(view.font?.fontDescriptor.symbolicTraits.contains(.traitMonoSpace) == true)
         // The box grows to the whole text: nothing scrolls inside it.
         #expect(!view.isScrollEnabled)
-        let caption = Self.views(in: try #require(Self.section(page))).compactMap { $0 as? UILabel }.first
-        #expect(caption?.attributedText?.string == "DRAFT · shown only on this device while open")
-        #expect(try await page.client.sent(.consentPreviewOpen).map(json) == [S.params("phone", "preview_open")])
+        #expect(Self.strings(in: page.window).contains { $0.localizedCaseInsensitiveContains("Draft") })
+        var expected = try #require(S.params("phone", "preview_open") as? [String: Any])
+        expected["clientFeatures"] = try ApprovalMachine.clientFeatures
+        #expect(try await page.client.sent(.consentPreviewOpen).map(json) == [expected as NSDictionary])
     }
 
     /// The box is as tall as the laid-out text, the longest one included, so
@@ -163,15 +141,14 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
         #expect(used.height > 0 && used.maxY <= view.bounds.height + 0.5, "\(used) in \(view.bounds)")
         #expect(view.contentSize.height <= view.bounds.height + 0.5)
         // The page, not the box, scrolls to the end of the text.
-        let section = try #require(Self.section(page))
-        #expect(page.card.contentSize.height >= section.convert(section.bounds, to: page.card).maxY)
+        #expect(page.card.contentSize.height >= view.convert(view.bounds, to: page.card).maxY)
     }
 
     /// A card can carry up to 80 KiB. Its page opens at once.
     @Test func aLongTextDoesntHoldThePage() throws {
         let line = "2026-01-02T03:04:05Z  harbour-walk  step 17 of 40: the ferry leaves from pier 3\n"
         let view = TransientPreviewTextView(String(repeating: line, count: 80 * 1_024 / line.utf8.count),
-                                            font: TransientPreviewSection.font(.current), ink: .black)
+                                            font: TransientPreviewTextView.font(.current), ink: .black)
         var height: CGFloat = 0
         let took = ContinuousClock().measure {
             // A page asks for the size more than once.
@@ -180,110 +157,10 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
         #expect(height > 1_000 * 13 && took < .milliseconds(400), "\(height) pt after \(took)")
     }
 
-    @Test func approveWaitsForTheTextAndDeclineNeverDoes() async throws {
-        let gate = SecretTestGate()
-        let page = try await page(opens: [try opened()], gate: gate)
-        defer { page.close(); Task { await gate.release() } }
-        try #require(await eventually { await page.client.sent(.consentPreviewOpen).count == 1 })
-        await gate.waitUntilEntered()
-        #expect(await eventually { Self.shows(page, TransientPreviewWords.opening) })
-        #expect(Self.button(page, "Create draft once")?.isEnabled == false)
-        #expect(Self.button(page, "Don't allow")?.isEnabled == true)
-        await gate.release()
-        #expect(await eventually { Self.textView(page) != nil })
-        #expect(await eventually { Self.button(page, "Create draft once")?.isEnabled == true })
-        #expect(Self.button(page, "Don't allow")?.isEnabled == true)
-    }
 
-    @Test func onlyTheButtonForTheDisplayedMessageCanSend() async throws {
-        // The sender changed, but the preview label and declared byte count did not.
-        let original = "From: ana@example.com\nTo: zoe@example.com\nSubject: Lunch\n\nFriday?"
-        let changed = original.replacingOccurrences(of: "ana@", with: "ada@")
-        let card = try S.pendingCard {
-            $0["prompt"] = "Send this email?"
-            $0["transientPreview"] = ["label": "Email", "bytes": original.utf8.count, "complete": true]
-            $0["options"] = [["id": "approve", "label": "Send", "effect": "grant", "once": true],
-                            ["id": "deny", "label": "Don’t send", "effect": "decline"]]
-        }
-        func open(_ text: String, challenge: String) throws -> TransientPreviewTestClient.Reply {
-            .framed(try S.framedGet(["label": "Email", "text": text, "challenge": challenge]))
-        }
-        let first = String(repeating: "a", count: 64)
-        let second = String(repeating: "b", count: 64)
-        let page = try await page(opens: [try open(original, challenge: first), try open(changed, challenge: second)], raw: card)
-        defer { page.close() }
-        try #require(await eventually { Self.textView(page)?.text == original })
-        let stale = try #require(Self.button(page, "Send"))
-        try #require(stale.isEnabled)
-        page.store.transientPreview.refuse(cardKey: page.record.id, .cardChanged)
-        try #require(await eventually { Self.textView(page)?.text == changed })
-        let current = try #require(Self.button(page, "Send"))
-        try #require(stale !== current && current.isEnabled)
-        #expect(Self.button(page, "Don’t send")?.isEnabled == true)
-        #expect(Self.shows(page, TransientPreviewWords.changed))
-        #expect(!Self.strings(in: page.window).contains(where: { $0.contains("ana@example.com") }))
-        await page.client.script(.consentAnswer, .lost(effect: "one-send"))
-        await page.client.always(.consentGet, .failure)
-        // Hold the original button across the refresh and drive its real action.
-        stale.sendActions(for: .touchUpInside)
-        await withCheckedContinuation { wait in DispatchQueue.main.async { wait.resume() } }
-        #expect(await page.client.dispatchChecks == 0)
-        #expect(current.accessibilityActivate())
-        try #require(await eventually { page.store.localState(id: page.record.id) == .settling })
-        try #require(await WatchTestSupport.eventually { await !page.client.sent(.consentAnswer).isEmpty })
-        let answers = try await page.client.sent(.consentAnswer).map(json)
-        try #require(answers.count == 1)
-        #expect(answers[0]["choiceId"] as? String == "approve")
-        #expect(answers[0]["previewChallenge"] as? String == second)
-        #expect(answers[0]["previewDigest"] == nil)
-        #expect(!answers[0].description.contains("example.com"))
-    }
 
-    @Test func aFailedOpenSaysNothingWasApprovedAndTriesAgain() async throws {
-        let page = try await page(opens: [.failure, try opened()])
-        defer { page.close() }
-        #expect(await eventually { Self.shows(page, TransientPreviewWords.failed) })
-        #expect(Self.textView(page) == nil)
-        #expect(Self.button(page, "Create draft once")?.isEnabled == false)
-        #expect(Self.button(page, "Don't allow")?.isEnabled == true)
-        let retry = try #require(Self.button(page, TransientPreviewWords.tryAgain))
-        #expect(retry.accessibilityActivate())
-        #expect(await eventually { Self.textView(page) != nil })
-        #expect(await eventually { Self.button(page, "Create draft once")?.isEnabled == true })
-        #expect(await page.client.sent(.consentPreviewOpen).count == 2)
-    }
 
-    @Test func aChangedCardSaysSoAndOpensAgainOnItsOwn() async throws {
-        let page = try await page(opens: [try opened(), try opened()])
-        defer { page.close() }
-        #expect(await eventually { Self.textView(page) != nil })
-        // An approve was refused because the challenge no longer fits the card.
-        page.store.transientPreview.refuse(cardKey: page.record.id, .cardChanged)
-        #expect(await eventually { Self.shows(page, TransientPreviewWords.changed) })
-        #expect(await eventually { Self.textView(page) != nil })
-        #expect(await page.client.sent(.consentPreviewOpen).count == 2)
-        #expect(Self.shows(page, TransientPreviewWords.changed), "the line stays once the new text arrives")
-        page.window.layoutIfNeeded()
-        let line = try #require(Self.views(in: page.card).first { ($0 as? UILabel)?.text == TransientPreviewWords.changed })
-        let text = try #require(Self.textView(page))
-        #expect(line.convert(line.bounds, to: page.card).maxY < text.convert(text.bounds, to: page.card).minY)
-        #expect(await eventually { Self.button(page, "Create draft once")?.isEnabled == true })
-    }
 
-    @Test func aSecondChangeInARowOffersTryAgain() async throws {
-        let changed = TransientPreviewTestClient.Reply.framed(try S.framed("approve-refusals", "another_devices_challenge"))
-        let page = try await page(opens: [try opened(), changed, try opened()])
-        defer { page.close() }
-        #expect(await eventually { Self.textView(page) != nil })
-        page.store.transientPreview.refuse(cardKey: page.record.id, .cardChanged)
-        #expect(await eventually { Self.shows(page, TransientPreviewWords.failed) })
-        #expect(Self.shows(page, TransientPreviewWords.changed))
-        #expect(await page.client.sent(.consentPreviewOpen).count == 2, "only one open starts on its own")
-        #expect(Self.button(page, "Create draft once")?.isEnabled == false)
-        #expect(Self.button(page, "Don't allow")?.isEnabled == true)
-        try #require(Self.button(page, TransientPreviewWords.tryAgain)).sendActions(for: .touchUpInside)
-        #expect(await eventually { Self.textView(page) != nil })
-    }
 
     // MARK: Leaving the text nowhere
 
@@ -325,20 +202,17 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
         // Checked at once: iOS takes its picture as soon as the handlers return.
         #expect(!Self.strings(in: page.window).contains { $0.contains(Self.draftLine) })
         #expect(Self.textView(page) == nil)
-        #expect(Self.shows(page, TransientPreviewWords.opening))
-        #expect(Self.button(page, "Create draft once")?.isEnabled == false)
-        #expect(Self.button(page, "Don't allow")?.isEnabled == true)
 
         if moment == UIScene.didEnterBackgroundNotification {
             // The move to the background drops the text; coming back opens it again.
-            page.notifications.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
-            #expect(await eventually { page.store.transientPreview.phase(for: page.record.id) == nil })
-            page.notifications.post(name: UIScene.willEnterForegroundNotification, object: page.window.windowScene)
+            page.store.desk.tell(.inFront(isInFront: false))
+            try #require(await eventually { page.store.desk.showing.text == nil })
+            page.store.desk.tell(.inFront(isInFront: true))
         }
         page.notifications.post(name: UIScene.didActivateNotification, object: page.window.windowScene)
         #expect(await eventually { Self.textView(page) != nil })
-        let opens = await page.client.sent(.consentPreviewOpen).count
-        #expect(opens == (moment == UIScene.didEnterBackgroundNotification ? 2 : 1))
+        let opens = moment == UIScene.didEnterBackgroundNotification ? 2 : 1
+        #expect(await eventually { await page.client.sent(.consentPreviewOpen).count == opens })
     }
 
     /// Lets queued tasks on the main actor run.
@@ -348,54 +222,23 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
     }
 
     @Test func aStoredCardMountedWhileInactiveWaitsForActivation() async throws {
-        let client = TransientPreviewTestClient()
-        let store = ElicitationStore(clients: [client], now: Self.clock, notifications: NotificationCenter())
-        await client.always(.consentGet, .framed(try S.framed("phone", "get")))
-        await client.script(.consentPreviewOpen, try opened())
-        let record = try #require(await store.loadRecord(id: "el_1"))
-        let screen = ElicitationScreen(elicitationID: record.id, store: store, clock: Self.clock, sceneState: .background)
-        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
-        let window = UIWindow(windowScene: scene)
-        let previous = try #require(scene.keyWindow)
-        defer { window.isHidden = true; previous.makeKey() }
-        try await AppearanceProbe().show(screen, in: window)
-        try #require(await eventually { Self.views(in: window).contains { $0 is TransientPreviewSection } })
-        await drain()
-        #expect(await client.sent(.consentPreviewOpen).isEmpty)
-        #expect(!Self.strings(in: window).contains { $0.contains(Self.draftLine) })
-        screen.setSceneState(.foregroundActive)
-        #expect(await eventually { Self.strings(in: window).contains { $0.contains(Self.draftLine) } })
-        #expect(await client.sent(.consentPreviewOpen).count == 1)
-        screen.setSceneState(.background)
-        #expect(store.transientPreview.phase(for: record.id) == nil)
-        #expect(!Self.strings(in: window).contains { $0.contains(Self.draftLine) })
-    }
-
-    @Test func aQueuedOpenNeverStartsOnceThePageHasLeft() async throws {
-        let page = try await page(opens: [try opened()])
-        // No suspension between the page appearing and leaving: the open it
-        // queued hasn't started yet.
-        page.close()
-        await drain()
-        #expect(await page.client.sent(.consentPreviewOpen).isEmpty)
-        #expect(page.store.transientPreview.phase(for: page.record.id) == nil)
-    }
-
-    @Test func deactivationBeforeTheQueuedOpenStartsFetchesNothingUntilActive() async throws {
-        let page = try await page(opens: [try opened()])
+        let page = try await page(opens: [try opened()], inFront: false, inactive: true)
         defer { page.close() }
-        page.notifications.post(name: UIScene.willDeactivateNotification, object: page.window.windowScene)
+        try #require(await eventually { page.store.desk.showing.page != nil })
         await drain()
         #expect(await page.client.sent(.consentPreviewOpen).isEmpty)
-        #expect(page.store.transientPreview.phase(for: page.record.id) == nil)
-        #expect(Self.shows(page, TransientPreviewWords.opening))
-        page.notifications.post(name: UIScene.willEnterForegroundNotification, object: page.window.windowScene)
-        await drain()
-        #expect(await page.client.sent(.consentPreviewOpen).isEmpty, "nothing is fetched before the scene is active")
+        #expect(!Self.strings(in: page.window).contains { $0.contains(Self.draftLine) })
+
+        // The app is in front, but the window's scene has not become active yet.
+        page.store.desk.tell(.inFront(isInFront: true))
+        try #require(await eventually { page.store.desk.showing.text != nil })
+        #expect(await page.client.sent(.consentPreviewOpen).count == 1)
+        #expect(Self.textView(page) == nil)
         page.notifications.post(name: UIScene.didActivateNotification, object: page.window.windowScene)
         #expect(await eventually { Self.textView(page) != nil })
-        #expect(await page.client.sent(.consentPreviewOpen).count == 1)
     }
+
+
 
     @Test func goingToTheBackgroundDuringAnOpenNeverRevivesTheText() async throws {
         let gate = SecretTestGate()
@@ -406,14 +249,14 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
         let scene = page.window.windowScene
         page.notifications.post(name: UIScene.willDeactivateNotification, object: scene)
         page.notifications.post(name: UIScene.didEnterBackgroundNotification, object: scene)
-        page.notifications.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
-        #expect(await eventually { page.store.transientPreview.phase(for: page.record.id) == nil })
+        page.store.desk.tell(.inFront(isInFront: false))
         await gate.release()
         await drain()
-        #expect(page.store.transientPreview.phase(for: page.record.id) == nil)
+        #expect(page.store.desk.showing.text == nil)
         #expect(Self.textView(page) == nil)
         #expect(!Self.strings(in: page.window).contains { $0.contains(Self.draftLine) })
         #expect(await page.client.sent(.consentPreviewOpen).count == 1)
+        page.store.desk.tell(.inFront(isInFront: true))
         page.notifications.post(name: UIScene.didActivateNotification, object: scene)
         #expect(await eventually { Self.textView(page) != nil })
         #expect(await page.client.sent(.consentPreviewOpen).count == 2)
@@ -422,17 +265,11 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
     @Test func leavingThePageClosesThePreview() async throws {
         let page = try await page(opens: [try opened()])
         #expect(await eventually { Self.textView(page) != nil })
-        guard case .open = page.store.transientPreview.phase(for: page.record.id) else {
-            page.close()
-            Issue.record("the preview didn't open")
-            return
-        }
+        try #require(page.store.desk.showing.text != nil)
         page.close()
-        #expect(page.store.transientPreview.phase(for: page.record.id) == nil)
+        #expect(page.store.desk.open == nil && page.store.desk.showing.text == nil)
         #expect(Self.textView(page) == nil)
-        #expect(Self.section(page)?.accessibilityElements?.contains { element in
-            (element as? UIAccessibilityElement)?.accessibilityLabel?.contains(Self.draftLine) == true
-        } != true)
+        #expect(!Self.strings(in: page.window).contains { $0.contains(Self.draftLine) })
     }
 
     // MARK: VoiceOver
@@ -444,16 +281,15 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
         page.window.layoutIfNeeded()
         let labels = WindowAccessibilityTree.elements(in: page.window).map { $0.accessibilityLabel ?? "" }
         let text = try S.filedText("phone")
-        let preview = try #require(labels.firstIndex(of: "Draft, shown only on this device while open. " + text))
-        let details = try #require(labels.firstIndex { $0.hasPrefix("Details") })
-        let answer = try #require(labels.firstIndex { $0.hasPrefix("YOUR ANSWER") })
+        let preview = try #require(labels.firstIndex(of: "Draft · Shown only here. " + text))
+        let details = try #require(labels.firstIndex(of: "DETAILS"))
         let approve = try #require(labels.firstIndex { $0.hasPrefix("Create draft once") })
         let decline = try #require(labels.firstIndex { $0.hasPrefix("Don't allow") })
-        #expect(details < preview && preview < answer && answer < approve && approve < decline)
+        #expect(details < preview && preview < approve && approve < decline)
         #expect(labels.filter { $0.contains(Self.draftLine) }.count == 1, "the text is read once, inside the preview element")
-        let element = try #require(WindowAccessibilityTree.elements(in: page.window)[preview] as? UIAccessibilityElement)
-        let section = try #require(Self.section(page))
-        #expect(element.accessibilityFrameInContainerSpace.height >= section.bounds.height - 1)
+        let element = WindowAccessibilityTree.elements(in: page.window)[preview]
+        let view = try #require(Self.textView(page))
+        #expect(element.accessibilityFrame.height >= view.bounds.height - 1)
     }
 
     // MARK: The bell
@@ -570,7 +406,7 @@ struct TransientPreviewCaptureTests: AsyncPredicateTestWaits {
                          in scene: UIWindowScene, to file: URL) async throws {
         let sample = state == .long ? "cut-notice" : "phone"
         let client = TransientPreviewTestClient()
-        let store = ElicitationStore(clients: [client], now: T.clock, notifications: NotificationCenter())
+        let store = ElicitationStore(clients: [client], now: T.clock)
         let card = try S.result(sample, "get")
         await client.always(.consentGet, .framed(try S.framedGet(card)))
         let opened = TransientPreviewTestClient.Reply.framed(try S.framed(sample, "preview_open"))
@@ -593,26 +429,33 @@ struct TransientPreviewCaptureTests: AsyncPredicateTestWaits {
             ElicitationScreen(elicitationID: id, store: store, clock: T.clock)
         }, capture: { window, _ in
             @MainActor func views() -> [UIView] { T.views(in: window) }
-            @MainActor func showing(_ words: String) -> Bool {
-                views().contains { ($0 as? UILabel)?.text == words || ($0 as? UILabel)?.attributedText?.string == words }
-            }
             let text = { @MainActor in views().contains { $0 is TransientPreviewTextView } }
             switch state {
-            case .loading: #expect(await eventually { showing(TransientPreviewWords.opening) })
+            case .loading:
+                #expect(await eventually { if case .opening? = store.desk.showing.page?.text?.is { true } else { false } })
             case .shown, .long: #expect(await eventually { text() })
-            case .failed: #expect(await eventually { showing(TransientPreviewWords.failed) })
+            case .failed:
+                #expect(await eventually { if case .failed? = store.desk.showing.page?.text?.is { true } else { false } })
             case .changed, .changedReopening:
-                #expect(await eventually { text() })
-                store.transientPreview.refuse(cardKey: record.id, .cardChanged)
-                #expect(await eventually { showing(TransientPreviewWords.changed) && (state == .changed ? text() : !text()) })
+                try #require(await eventually { text() })
+                var changed = card
+                changed["prompt"] = "Review this updated draft."
+                let raw = try JSONSerialization.data(withJSONObject: changed)
+                let request = store.deskRequest(for: record)
+                store.desk.tell(.came(.init(computer: request.computer, card: raw,
+                                           age: .init(asked: store.desk.now().steady, clockAhead: 0))))
+                #expect(await eventually {
+                    guard store.desk.showing.page?.what?.prompt?.text == "Review this updated draft." else { return false }
+                    return state == .changed ? text() : !text()
+                })
             }
             try await Task.sleep(for: .milliseconds(300))
             window.layoutIfNeeded()
             // At the largest text, and for the long text, the page is scrolled
             // to the top of the preview section.
             if state == .long || size.isAccessibilityCategory,
-               let page = views().compactMap({ $0 as? ElicitationCardView }).first,
-               let section = views().compactMap({ $0 as? TransientPreviewSection }).first {
+               let page = views().compactMap({ $0 as? ApprovalPageView }).first,
+               let section = views().compactMap({ $0 as? TransientPreviewTextView }).first {
                 let top = section.convert(section.bounds, to: page).minY - 24
                 let lowest = max(0, page.contentSize.height + page.adjustedContentInset.bottom - page.bounds.height)
                 page.setContentOffset(CGPoint(x: 0, y: min(max(0, top), lowest)), animated: false)

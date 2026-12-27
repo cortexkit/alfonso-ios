@@ -2,6 +2,11 @@
 import Foundation
 
 nonisolated extension LocalizedStringResource.Asks {
+    static func answerElsewhere(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return answerElsewhereTheComputer }
+        return answerElsewhere(computer: computer)
+    }
+
     static func approvalAway(computer: String?) -> LocalizedStringResource {
         guard let computer else { return approvalAwayTheComputer }
         return approvalAway(computer: computer)

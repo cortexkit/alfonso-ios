@@ -477,8 +477,8 @@ final class ChatCallLineView: UIControl, ChatPooledLine {
         if case .note(let note, _) = row.trailing { words.append(note) }
         // A running call's time is the row's value, which changes every second.
         words += [row.facts?.duration == nil ? "" : time.text ?? "", details?.notSent == true ? ToolContextDetails.notSentWords : tokens.text ?? ""]
-        if seal?.isHidden == false { words.append("Stamped: to be dropped") }
-        if !row.rides.isEmpty { words.append("Came with the result: " + row.rides.joined(separator: "; ")) }
+        if seal?.isHidden == false { words.append(String(localized: .ChatLevels.callStamped)) }
+        if !row.rides.isEmpty { words.append(String(localized: .ChatLevels.callCameWith(notices: row.rides.joined(separator: "; ")))) }
         words += [row.body ?? ""] + (row.preview ?? [])
         let label = words.filter { !$0.isEmpty }.joined(separator: ", ")
         if accessibilityLabel != label { accessibilityLabel = label }
@@ -487,10 +487,14 @@ final class ChatCallLineView: UIControl, ChatPooledLine {
     }
 
     static func tokenWords(_ details: ToolContextDetails) -> String? {
-        if details.isDropped { return "dropped" }
-        if details.notSent { return "not sent" }
+        if details.isDropped { return String(localized: .ChatLevels.callDropped) }
+        if details.notSent { return String(localized: .ChatLevels.callNotSent) }
         guard let tokens = details.tokens, tokens >= 0 else { return nil }
-        return (details.isEstimated ? "~" : "") + ChatFold.thousands(UInt64(tokens)) + " tok"
+        return writtenTokens((details.isEstimated ? "~" : "") + ChatFold.thousands(UInt64(tokens)))
+    }
+
+    private static func writtenTokens(_ count: String) -> String {
+        String(localized: .ChatLevels.callTokens(count: count))
     }
 
     override func layoutSubviews() {
@@ -639,7 +643,10 @@ final class ChatCallLineView: UIControl, ChatPooledLine {
     }
 
     /// The widest facts the column holds; longer ones shrink to fit it.
-    private static let widestFacts = ["59 m 59 s", "~999,999 tok", "not sent"]
+    private static let widestFacts = [
+        String(localized: .ChatLevels.runningMinutes(minutes: "59", seconds: "59")), writtenTokens("~999,999"),
+        String(localized: .ChatLevels.callNotSent),
+    ]
 
     static func plan(for row: ChatFoldLine, width: CGFloat, size: UIContentSizeCategory) -> Plan {
         let fonts = fonts(at: size, row: row)
@@ -747,7 +754,7 @@ final class ChatCallLineView: UIControl, ChatPooledLine {
 extension ToolContextDetails {
     /// What VoiceOver says for a call the model was never sent, as the
     /// desktop says it.
-    static let notSentWords = "Not sent to the model"
+    static let notSentWords = String(localized: .ChatLevels.callNotSentSaid)
 }
 
 /// The desktop's marks for what Magic Context drops, drawn once.

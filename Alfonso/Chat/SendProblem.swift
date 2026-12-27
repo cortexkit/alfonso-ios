@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 import SubcFed
 
 /// A message refused because its request has more bytes than the computer takes.
@@ -27,15 +28,15 @@ struct MessageTooLong: Equatable {
     }
 
     func sentence(computerName: String?) -> String {
-        "This message has \(Self.size(bytes, rounding: .up)), and \(computerName ?? "the computer") takes up to "
-            + "\(Self.size(limit, rounding: .down)). Put the text into a file and attach it."
+        String(localized: .Chat.stopTooLongText(
+            size: Self.size(bytes, rounding: .up), computer: computerName, limit: Self.size(limit, rounding: .down)))
     }
 
     private static func size(_ bytes: Int, rounding: FloatingPointRoundingRule) -> String {
         let kilobytes = Int((Double(bytes) / 1_024).rounded(rounding))
-        guard kilobytes >= 1_024 else { return "\(kilobytes) KB" }
+        guard kilobytes >= 1_024 else { return String(localized: .Chat.sizeKb(count: String(kilobytes))) }
         let megabytes = (Double(bytes) / 1_048_576 * 10).rounded(rounding) / 10
-        return "\(megabytes.formatted(.number.locale(Locale(identifier: "en_US")))) MB"
+        return String(localized: .Chat.sizeMb(count: megabytes.formatted(.number.locale(SentenceValues().numbers))))
     }
 }
 
@@ -81,9 +82,10 @@ struct SendProblem: Codable, Equatable, Sendable {
 
     let kind: Kind
     let title: String
-    let explanation: String
+    /// The app's own words. They stand on the card unless ``told`` has a reason that can be read (``worded(on:now:languages:)``).
+    private(set) var explanation: String
     /// The technical wording behind the problem, shown only under Details.
-    let detail: String?
+    private(set) var detail: String?
     /// When the problem began. A waiting message is marked only once its
     /// problem has lasted `alertDelay`.
     let since: Date
@@ -100,6 +102,9 @@ struct SendProblem: Codable, Equatable, Sendable {
     /// whether the computer has a copy that doesn't start.
     var harness: String? = nil
     var isHarnessBroken: Bool? = nil
+    /// The computer's own reason, where it can say more than ``explanation``. It's kept with the message, not yet in words. A message
+    /// from an older version of the app has none.
+    var told: Told? = nil
 
     var isHostRefused: Bool { kind == .refused && reason == "host_refused" }
     var isSessionReleased: Bool { kind == .refused && reason == "session_released" }
@@ -151,30 +156,30 @@ extension SendProblem {
             return nil
         case .notSent:
             return waiting(
-                "Waiting for the Fonso",
-                "\(computerName ?? "The computer") couldn't pass the message to the Fonso yet. Your phone keeps trying.",
-                detail: "The computer replied that the message was not sent (not_sent).",
+                String(localized: .Chat.postWaitingFonso),
+                String(localized: .Chat.postNotPassed(computer: computerName)),
+                detail: String(localized: .Chat.detailNotSent),
                 since: now)
         case .notAuthorized:
             return runnerRefused(detail: "enqueue_not_authorized", since: now)
         case .notDelivered:
             return notDelivered(since: now)
-        case let .hostRefused(cause):
-            return hostRefused(cause: cause, since: now)
+        case let .hostRefused(cause, told):
+            return hostRefused(cause: cause, since: now).refused(because: told)
         case .agentMoving:
-            return moving(since: now, agentName: "The Fonso")
+            return moving(since: now)
         case .agentMoved, .agentHeldElsewhere:
-            return moved(since: now, agentName: "The Fonso", to: nil)
+            return moved(since: now)
         case .agentArchived:
-            return moved(since: now, agentName: "The Fonso", to: nil, archived: true)
-        case let .terminalFailure(code, _):
+            return moved(since: now, archived: true)
+        case let .terminalFailure(code, _, told):
             // A reply this phone couldn't read may still have been the computer
             // taking the message, so it is not called a refusal.
             if code == "unreadable_reply" {
-                return droppedMidSend(detail: "The computer's reply could not be read.", since: now, computerName: computerName)
+                return droppedMidSend(detail: String(localized: .Chat.detailUnreadable), since: now, computerName: computerName)
             }
             return forRefusalCode(
-                code, retryDetail: code, since: now, computerName: computerName)
+                code, retryDetail: code, since: now, computerName: computerName, told: told)
         }
     }
 
@@ -203,10 +208,11 @@ extension SendProblem {
             }
             return sessionReleased(since: now)
         }
+        let told = RefusalReason(error, from: ChatRouting.readerModule)
         if error.managementCode == "files_too_large" {
             return forRefusalCode(
                 "files_too_large", retryDetail: nil, since: now, computerName: computerName,
-                fileBudgetDetail: error.managementDetail, modelName: modelName)
+                fileBudgetDetail: error.managementDetail, modelName: modelName, told: told)
         }
         if error.managementCode == "runner_refused", case let .object(fields)? = error.managementDetail,
            case let .string(code)? = fields["runnerCode"], ["harness_not_installed", "harness_broken"].contains(code) {
@@ -228,12 +234,16 @@ extension SendProblem {
         if error.managementCode == "runner_refused", case let .object(fields)? = error.managementDetail,
            case let .string(code)? = fields["runnerCode"], fields["class"] != .string("transient") {
             if code == ChatRestoring.code, case let .string(reason)? = fields["cause"] {
-                return refused("Couldn't be sent", ChatRestoring(reason: reason).sentence(computerName: computerName),
-                               detail: detail, since: now)
+                return refused(String(localized: .Chat.stopTitle), ChatRestoring(reason: reason).sentence(computerName: computerName),
+                               detail: detail, since: now).refused(because: told)
             }
             func text(_ key: String) -> String? { if case let .string(value)? = fields[key] { value } else { nil } }
             if SpendingChanged.isTheReason(runnerCode: code, cause: text("cause")) {
                 return SendProblem(kind: .triesEnded, title: notDelivered(since: now).title, explanation: SpendingChanged.unsent, detail: detail,
+                                   since: now)
+            }
+            if code == MessageNotChecked.runnerCode {
+                return SendProblem(kind: .triesEnded, title: notDelivered(since: now).title, explanation: MessageNotChecked.unsent, detail: detail,
                                    since: now)
             }
             if let model = UnusableModel(runnerCode: code, provider: text("provider"), model: text("model")) {
@@ -241,8 +251,8 @@ extension SendProblem {
                                    explanation: model.sentence(computerName: computerName), detail: detail, since: now)
             }
             if code == ChatLoadProblem.notBackedUpCode {
-                return refused("Couldn't be sent", ChatLoadProblem.notBackedUp.sentence(computerName: computerName),
-                               detail: detail, since: now)
+                return refused(String(localized: .Chat.stopTitle), ChatLoadProblem.notBackedUp.sentence(computerName: computerName),
+                               detail: detail, since: now).refused(because: told)
             }
         }
         if let refusal = error.transientRunnerRefusal(on: route) {
@@ -251,9 +261,9 @@ extension SendProblem {
         let inner = error.unwrappingUndispatched
         if error.managementCode == "too_many_files" {
             return refused(
-                "Too many files",
+                String(localized: .Chat.stopTooManyFiles),
                 error.attachmentCountRefusal?.message
-                    ?? "This message has too many photos or files for this model. Remove some and send it again.",
+                    ?? String(localized: .Chat.stopTooManyFilesText),
                 detail: "too_many_files", since: now)
         }
         if let upload = inner as? AttachmentUploadError {
@@ -266,16 +276,20 @@ extension SendProblem {
         // within seconds.
         if inner is HandshakePacingError {
             return waiting(
-                "Reconnecting",
-                "Your phone is reconnecting to \(computerName ?? "the computer"). The message sends in a few seconds.",
+                String(localized: .Chat.postReconnecting),
+                String(localized: .Chat.postReconnectingText(computer: computerName)),
                 detail: detail, since: now)
         }
         if let size = MessageTooLong(error, text: text) {
-            return refused("Too long", size.sentence(computerName: computerName), detail: error.managementCode, since: now)
+            return refused(String(localized: .Chat.stopTooLongTitle), size.sentence(computerName: computerName), detail: error.managementCode, since: now)
         }
         if let code = error.managementCode {
             if passingRefusalCodes.contains(code) || (inner as? ChatUploadRefusal)?.waitingForPlacementProvider == true {
-                return computerNotReady(detail: detail, since: now, computerName: computerName)
+                if (inner as? ManagementCallError)?.computerIsComingBack == true {
+                    return waiting(String(localized: .Chat.postComingBack(computer: computerName)), String(localized: .Chat.postComingBackText),
+                                   detail: detail, since: now)
+                }
+                return computerNotReady(detail: detail, since: now, computerName: computerName).waits(because: told, .whenReady)
             }
             let transientRunner = if code == "runner_refused", case let .object(fields)? = error.managementDetail {
                 fields["class"] == .string("transient")
@@ -284,12 +298,12 @@ extension SendProblem {
             }
             if (code != "runner_refused" || transientRunner), ManagementCallError.isPermanentRefusal(error) {
                 return refused(
-                    "Couldn't be sent",
-                    "\(computerName ?? "The computer") doesn't allow this phone to send messages to this Fonso.",
-                    detail: code, since: now)
+                    String(localized: .Chat.stopTitle),
+                    String(localized: .Chat.stopNotAllowed(computer: computerName)),
+                    detail: code, since: now).refused(because: told)
             }
             return forRefusalCode(code, retryDetail: detail, since: now, computerName: computerName,
-                                  transientRunner: transientRunner, uploadRefusal: inner as? ChatUploadRefusal)
+                                  transientRunner: transientRunner, uploadRefusal: inner as? ChatUploadRefusal, told: told)
         }
         switch SendFailureDisposition(error) {
         case .notEnqueued:
@@ -297,8 +311,8 @@ extension SendProblem {
                 switch failure {
                 case .fedBodyTooLarge:
                     return refused(
-                        "Message too large",
-                        "This message is too large to send. Shorten it or remove an attachment.",
+                        String(localized: .Chat.stopTooLarge),
+                        String(localized: .Chat.stopTooLargeText),
                         detail: detail, since: now)
                 case .catalogTargetUnavailable:
                     // The computer's list of what this phone may call doesn't
@@ -312,14 +326,13 @@ extension SendProblem {
             }
             if phoneIsOnline == false {
                 return waiting(
-                    "No internet connection",
-                    "Your phone is offline. The message sends when you're back online.",
+                    String(localized: .Chat.postOffline),
+                    String(localized: .Chat.postOfflineText),
                     detail: detail, since: now)
             }
             return waiting(
-                "Can't reach \(computerName ?? "the computer")",
-                "Your phone can't connect to \(computerName ?? "the computer") right now. It keeps trying, and "
-                    + "the message sends when it gets through.",
+                String(localized: .Chat.cantReach(computer: computerName)),
+                String(localized: .Chat.postCantReachText(computer: computerName)),
                 detail: detail, since: now)
         case .unknown:
             return droppedMidSend(detail: detail, since: now, computerName: computerName)
@@ -327,16 +340,16 @@ extension SendProblem {
     }
 
     static func accountDeleted(since: Date) -> SendProblem {
-        SendProblem(kind: .refused, title: "Couldn't be sent",
-                    explanation: "This account was deleted.", detail: "account_deleted",
+        SendProblem(kind: .refused, title: String(localized: .Chat.stopTitle),
+                    explanation: String(localized: .Chat.refusalDeleted), detail: "account_deleted",
                     since: since, reason: "account_deleted")
     }
 
     /// For a message the person wanted to edit while it waited, when the app
     /// closed before its words were back in the message field.
     static func takenBack(since: Date) -> SendProblem {
-        SendProblem(kind: .refused, title: "Taken back",
-                    explanation: "The Fonso didn't get this message. Edit puts it back in the message field.", detail: nil,
+        SendProblem(kind: .refused, title: String(localized: .Chat.stopTakenBackTitle),
+                    explanation: String(localized: .Chat.stopTakenBackEdit), detail: nil,
                     since: since, reason: "taken_back")
     }
 
@@ -344,9 +357,8 @@ extension SendProblem {
     /// resend window. Chat Views returns the first receipt for the same id.
     static func droppedWhileSending(detail: String?, since now: Date) -> SendProblem {
         waiting(
-            "Connection dropped",
-            "The connection dropped while this message was sending. Your phone keeps trying, "
-                + "and the Fonso won't get it twice.",
+            String(localized: .Chat.postDropped),
+            String(localized: .Chat.postDroppedText),
             detail: detail, since: now)
     }
 
@@ -356,21 +368,21 @@ extension SendProblem {
     /// agent now.
     static func computerNotPaired(since now: Date) -> SendProblem {
         refused(
-            "Computer no longer paired",
-            "This message was for a computer that isn't paired with this phone anymore. "
-                + "Edit it to send it again, or delete it.",
-            detail: "Its computer isn't in this phone's paired computers.", since: now)
+            String(localized: .Chat.stopNotPaired),
+            String(localized: .Chat.stopNotPairedText),
+            detail: String(localized: .Chat.detailNotPaired), since: now)
     }
 
     /// For a message whose try was cut off when the app closed: the try may
     /// have reached the computer before it stopped.
     static func interruptedByClosing(since now: Date, computerName: String? = nil) -> SendProblem {
-        SendProblem(
+        let words: LocalizedStringResource = computerName.map { .Chat.stopClosedText(computer: $0, again: $0) }
+            ?? .Chat.stopClosedTextTheComputer
+        return SendProblem(
             kind: .uncertain,
-            title: "May not have arrived",
-            explanation: "The app closed while this message was sending, so \(computerName ?? "the computer") may "
-                + "already have it. It disappears from here when \(computerName ?? "the computer") shows it arrived.",
-            detail: "The app stopped during a send.",
+            title: String(localized: .Chat.stopMaybe),
+            explanation: String(localized: words),
+            detail: String(localized: .Chat.detailAppStopped),
             since: now)
     }
 
@@ -380,13 +392,13 @@ extension SendProblem {
     /// tell a repeat from a new message, so the reader edits it into a new
     /// message or deletes it.
     static func shareMayHaveArrived(since now: Date, computerName: String? = nil) -> SendProblem {
-        SendProblem(
+        let words: LocalizedStringResource = computerName.map { .Chat.stopShareText(computer: $0, again: $0, still: $0) }
+            ?? .Chat.stopShareTextTheComputer
+        return SendProblem(
             kind: .uncertain,
-            title: "May have arrived",
-            explanation: "The share sheet couldn't confirm this message reached \(computerName ?? "the computer"), so "
-                + "\(computerName ?? "the computer") may already have it. It disappears from here when \(computerName ?? "the computer") "
-                + "shows it arrived. To send it anyway, edit it to send it as a new message.",
-            detail: "The share sheet's share session ended without an answer that settles this share.",
+            title: String(localized: .Chat.stopShareMaybe),
+            explanation: String(localized: words),
+            detail: String(localized: .Chat.detailShareEnded),
             since: now)
     }
 
@@ -396,24 +408,24 @@ extension SendProblem {
         let explanation: String
         if let deleteAfterMs, deleteAfterMs > 0 {
             let end = Date(timeIntervalSince1970: Double(deleteAfterMs) / 1000)
-            explanation = "This chat is ending. It takes no new messages and is deleted at \(accountTime(end, now: since))."
+            explanation = String(localized: .Chat.stopReleasedAt(time: accountTime(end, now: since)))
         } else {
-            explanation = "This chat is ending. It takes no new messages."
+            explanation = String(localized: .Chat.stopReleased)
         }
-        return SendProblem(kind: .refused, title: "Couldn't be sent", explanation: explanation,
+        return SendProblem(kind: .refused, title: String(localized: .Chat.stopTitle), explanation: explanation,
                            detail: nil, since: since, reason: "session_released")
     }
 
     static func hostRefused(cause: String?, since: Date) -> SendProblem {
         let explanation: String
         switch cause {
-        case "attachment_unreadable": explanation = "The Fonso's host can't read a file in this message."
-        case "host_configuration_invalid": explanation = "The Fonso's host isn't set up correctly."
-        case "host_version_unsupported": explanation = "The Fonso's host runs a version that isn't supported."
-        case "host_policy_refused": explanation = "A policy on the Fonso's host doesn't allow this message."
+        case "attachment_unreadable": explanation = String(localized: .Chat.stopHostFile)
+        case "host_configuration_invalid": explanation = String(localized: .Chat.stopHostSetup)
+        case "host_version_unsupported": explanation = String(localized: .Chat.stopHostVersion)
+        case "host_policy_refused": explanation = String(localized: .Chat.stopHostPolicy)
         default: explanation = ""
         }
-        return SendProblem(kind: .refused, title: "Couldn't be sent", explanation: explanation,
+        return SendProblem(kind: .refused, title: String(localized: .Chat.stopTitle), explanation: explanation,
                            detail: nil, since: since, reason: "host_refused")
     }
 
@@ -422,15 +434,22 @@ extension SendProblem {
     /// once somebody has installed the program there. An older Chat Views
     /// doesn't name the program.
     private static func harnessMissing(_ harness: String?, broken: Bool, since: Date, computerName: String?) -> SendProblem {
-        let program = harness.flatMap(HarnessMoveWords.Harness.init(rawValue:))?.title ?? "its program"
-        let computer = computerName ?? "the computer"
-        let explanation = broken
-            ? "The copy of \(program) on \(computer) doesn't work. Install it again there, then send again."
-            : "This chat needs \(program), and \(computer) doesn't have it. Install it there, then send again."
+        let program = harness.flatMap(HarnessMoveWords.Harness.init(rawValue:))?.title
+        let title: LocalizedStringResource
+        let explanation: LocalizedStringResource
+        if broken {
+            title = .Chat.stopProgramStartsNot(program: program)
+            explanation = program.map { .Chat.stopProgramReinstall(program: $0, computer: computerName) }
+                ?? .Chat.stopProgramReinstallUnnamed(computer: computerName)
+        } else {
+            title = .Chat.stopProgramNotInstalled(program: program)
+            explanation = program.map { .Chat.stopProgramInstall(program: $0, computer: computerName) }
+                ?? .Chat.stopProgramInstallUnnamed(computer: computerName)
+        }
         return SendProblem(
-            kind: .triesEnded,
-            title: "\(program.prefix(1).uppercased())\(program.dropFirst()) \(broken ? "doesn't start" : "isn't installed")",
-            explanation: "\(explanation) Your message stays here.", detail: nil, since: since, reason: "harness_missing",
+            kind: .triesEnded, title: String(localized: title),
+            explanation: "\(String(localized: explanation)) \(String(localized: .Chat.stopStaysHere))",
+            detail: nil, since: since, reason: "harness_missing",
             harness: harness, isHarnessBroken: broken)
     }
 
@@ -438,16 +457,17 @@ extension SendProblem {
 
     /// How a message gets to a chat whose program, if it's named, somebody switched off.
     static func programOff(_ program: String?, computerName: String?) -> String {
-        "This chat needs \(program ?? "its program"), and it's switched off on \(computerName ?? "the computer"). "
-            + "Switch it on in Alfonso there, in the settings under Third-Party Harnesses, then send again."
+        let words: LocalizedStringResource = program.map { .Chat.stopProgramOff(program: $0, computer: computerName) }
+            ?? .Chat.stopProgramOffUnnamed(computer: computerName)
+        return String(localized: words)
     }
 
     /// The person switched the program off, so installing it again wouldn't help and isn't offered.
     private static func harnessOff(_ harness: String?, since: Date, computerName: String?) -> SendProblem {
         let program = harness.flatMap(HarnessMoveWords.Harness.init(rawValue:))?.title
         return SendProblem(
-            kind: .triesEnded, title: "\(program ?? "Its program") is switched off",
-            explanation: programOff(program, computerName: computerName) + " Your message stays here.",
+            kind: .triesEnded, title: String(localized: .Chat.stopProgramOffTitle(program: program)),
+            explanation: "\(programOff(program, computerName: computerName)) \(String(localized: .Chat.stopStaysHere))",
             detail: nil, since: since, reason: "harness_off")
     }
 
@@ -455,17 +475,17 @@ extension SendProblem {
     static let folderMissingCause = "workdir_missing"
 
     static func folderMissing(_ path: String?, since: Date, computerName: String?) -> SendProblem {
-        let computer = computerName ?? "the computer"
+        let folder = path.flatMap { PushPayloadReader.displayText($0, limit: 300) }
+        let words: LocalizedStringResource = folder.map { .Chat.stopFolderText(folder: $0, computer: computerName) }
+            ?? .Chat.stopFolderTextUnnamed(computer: computerName)
         return SendProblem(
-            kind: .triesEnded, title: "The chat's folder is gone",
-            explanation: "This chat works in \(path.flatMap { PushPayloadReader.displayText($0, limit: 300) } ?? "a folder") on \(computer), and that folder isn't there any more. "
-                + "Put it back, then send again. Your message stays here.",
+            kind: .triesEnded, title: String(localized: .Chat.stopFolderTitle), explanation: String(localized: words),
             detail: nil, since: since, reason: "folder_missing")
     }
 
-    static func notDelivered(since: Date, agentName: String = "the Fonso") -> SendProblem {
-        SendProblem(kind: .notDelivered, title: "Didn't reach \(agentName)",
-            explanation: "The message didn't reach \(agentName). Nothing ran. Send again sends the same words as a new message.",
+    static func notDelivered(since: Date, agentName: String? = nil) -> SendProblem {
+        SendProblem(kind: .notDelivered, title: String(localized: .Chat.stopNotReached(name: agentName)),
+            explanation: String(localized: .Chat.stopNotReachedText(name: agentName)),
             detail: nil, since: since)
     }
 
@@ -474,7 +494,7 @@ extension SendProblem {
         case .notDelivered: return .notDelivered(since: since, agentName: agentName)
         case .triesEnded where !isHarnessMissing && !isFolderMissing:
             return SendProblem(kind: kind, title: Self.notDelivered(since: since, agentName: agentName).title,
-                               explanation: explanation, detail: detail, since: since)
+                               explanation: explanation, detail: detail, since: since, told: told)
         case .agentMoving: return .moving(since: since, agentName: agentName)
         case .agentMoved:
             if isEndedMoveWait { return .endedMoveWait(since: since, agentName: agentName) }
@@ -484,29 +504,42 @@ extension SendProblem {
         }
     }
 
-    private static func moving(since: Date, agentName: String) -> SendProblem {
-        SendProblem(kind: .agentMoving, title: "Couldn't be sent",
-            explanation: "\(agentName) is moving to another computer. Send it again once the move finishes.",
+    private static func moving(since: Date, agentName: String? = nil) -> SendProblem {
+        SendProblem(kind: .agentMoving, title: String(localized: .Chat.stopTitle),
+            explanation: String(localized: .Chat.stopMovingText(name: agentName)),
             detail: nil, since: since)
     }
 
-    static func waitingForMove(since: Date, agentName: String = "The Fonso", move: AgentComputerMove? = nil) -> SendProblem {
-        let title = move.flatMap { $0.waits ? FonsoMoveWords.state($0) : nil } ?? "Waiting for the Fonso"
-        let what = move.map { FonsoMoveWords.sentence($0, of: agentName) } ?? "\(agentName) is moving."
+    static func waitingForMove(since: Date, agentName: String? = nil, move: AgentComputerMove? = nil) -> SendProblem {
+        let title = move.flatMap { $0.waits ? FonsoMoveWords.state($0) : nil } ?? String(localized: .Chat.postWaitingFonso)
+        let explanation = if let move, let agentName {
+            "\(FonsoMoveWords.sentence(move, of: agentName)) \(String(localized: .Chat.postAfterMove))"
+        } else {
+            String(localized: .Chat.postMoveText(name: agentName))
+        }
         return SendProblem(kind: .waitingForAgentMove, title: title,
-             explanation: "\(what) Your message goes out once the move is done.",
+             explanation: explanation,
              detail: nil, since: since)
     }
 
-    static func endedMoveWait(since: Date, agentName: String = "The Fonso") -> SendProblem {
-        SendProblem(kind: .agentMoved, title: "Couldn't be sent",
-              explanation: "\(agentName) moved to another computer.",
+    static func endedMoveWait(since: Date, agentName: String? = nil) -> SendProblem {
+        SendProblem(kind: .agentMoved, title: String(localized: .Chat.stopTitle),
+              explanation: moved(agentName: agentName),
               detail: nil, since: since, reason: "move_wait_ended")
     }
 
-    private static func moved(since: Date, agentName: String, to computerName: String?, archived: Bool = false) -> SendProblem {
-        SendProblem(kind: .agentMoved, title: "Couldn't be sent",
-             explanation: archived ? "\(agentName) is archived." : "\(agentName) moved to \(computerName ?? "another computer").",
+    /// Where a Fonso went, if the phone knows the computer's name.
+    static func moved(agentName: String?, to computerName: String? = nil) -> String {
+        let words: LocalizedStringResource = computerName.map { .Chat.stopMovedTo(name: agentName, computer: $0) }
+            ?? .Chat.stopMoved(name: agentName)
+        return String(localized: words)
+    }
+
+    private static func moved(
+        since: Date, agentName: String? = nil, to computerName: String? = nil, archived: Bool = false
+    ) -> SendProblem {
+        SendProblem(kind: .agentMoved, title: String(localized: .Chat.stopTitle),
+             explanation: archived ? String(localized: .Chat.stopArchived(name: agentName)) : moved(agentName: agentName, to: computerName),
              detail: nil, since: since, reason: archived ? "archive" : nil)
     }
 
@@ -520,19 +553,20 @@ extension SendProblem {
             return uploadInterrupted(detail: detail, since: now)
         case .tooLarge:
             return refused(
-                "File too large", upload.errorDescription ?? "An attachment is too large.",
+                String(localized: .Chat.stopFileTooLarge), upload.errorDescription ?? String(localized: .Chat.stopFileTooLargeText),
                 detail: detail, since: now)
         case let .rejected(code):
             return refused(
-                "Attachment not accepted",
-                upload.errorDescription(computerName: computerName) ?? "\(computerName ?? "The computer") refused an attachment.",
+                String(localized: .Chat.stopFiles),
+                upload.errorDescription(computerName: computerName) ?? String(localized: .Chat.stopFilesText(computer: computerName)),
                 detail: code, since: now)
         }
     }
 
     private static func forRefusalCode(
         _ code: String, retryDetail: String?, since now: Date, computerName: String?, transientRunner: Bool = false,
-        fileBudgetDetail: FedJSONValue? = nil, modelName: String? = nil, uploadRefusal: ChatUploadRefusal? = nil
+        fileBudgetDetail: FedJSONValue? = nil, modelName: String? = nil, uploadRefusal: ChatUploadRefusal? = nil,
+        told: RefusalReason? = nil
     ) -> SendProblem {
         if ChatUploadRefusal.retryableCodes.contains(code) {
             return uploadInterrupted(detail: retryDetail, since: now)
@@ -547,41 +581,40 @@ extension SendProblem {
                 nil
             }
             return refused(
-                "Files too large",
-                budget?.message(modelName: modelName) ?? "\(computerName ?? "The computer") refused this message.",
-                detail: code, since: now)
+                String(localized: .Chat.stopFilesTooLarge),
+                budget?.message(modelName: modelName) ?? String(localized: .Chat.stopUnknown(computer: computerName)),
+                detail: code, since: now).refused(because: budget == nil ? told : nil)
         case "upload_too_large", "disk_floor", "destination_unsafe", "upload_not_yours":
             let refusal = uploadRefusal ?? ChatUploadRefusal(code: code)
             return SendProblem(
-                kind: .refused, title: code == "upload_too_large" ? "File too large" : "Upload not accepted",
+                kind: .refused, title: code == "upload_too_large" ? String(localized: .Chat.stopFileTooLarge) : String(localized: .Chat.stopUploadTitle),
                 explanation: refusal.errorDescription(computerName: computerName)
-                    ?? "\(computerName ?? "The computer") refused this upload.",
+                    ?? String(localized: .Chat.stopUploadText(computer: computerName)),
                 detail: code, since: now, placementRetry: refusal.placementRetry)
         case "not_authorized", "enqueue_not_authorized":
-            return runnerRefused(detail: code, since: now)
+            return runnerRefused(detail: code, since: now).refused(because: told)
         case "carrier_op_not_permitted":
-            return notAuthorized(detail: code, since: now, computerName: computerName)
+            return notAuthorized(detail: code, since: now, computerName: computerName).refused(because: told)
         case "invalid_request":
             return refused(
-                "Couldn't be sent",
-                "\(computerName ?? "The computer") couldn't accept this message's words or attachments.",
-                detail: code, since: now)
+                String(localized: .Chat.stopTitle),
+                String(localized: .Chat.stopInvalid(computer: computerName)),
+                detail: code, since: now).refused(because: told)
         case let attachment where attachment.hasPrefix("attachment_"):
             return forUpload(.rejected(attachment), detail: retryDetail, since: now, computerName: computerName)
         case "client_message_id_conflict":
             // The computer already holds a different message under this one's
             // id. Editing sends it as a new message, under a new id.
             return refused(
-                "Couldn't be sent",
-                "\(computerName ?? "The computer") refused this message because it matches an earlier one with "
-                    + "different words or attachments. Edit it to send it as a new message.",
+                String(localized: .Chat.stopTitle),
+                String(localized: .Chat.stopConflict(computer: computerName)),
                 detail: code, since: now)
         case "runner_refused" where !transientRunner:
-            return runnerRefused(detail: code, since: now)
+            return runnerRefused(detail: code, since: now).refused(because: told)
         default:
             return refused(
-                "Couldn't be sent", "\(computerName ?? "The computer") refused this message.",
-                detail: code, since: now)
+                String(localized: .Chat.stopTitle), String(localized: .Chat.stopUnknown(computer: computerName)),
+                detail: code, since: now).refused(because: told)
         }
     }
 
@@ -589,15 +622,15 @@ extension SendProblem {
     /// session, so an authorization refusal that reaches the session is the
     /// session's plan or its runner turning the message away, not this phone.
     private static func runnerRefused(detail: String?, since now: Date) -> SendProblem {
-        refused("Couldn't be sent", "This Fonso's runner refused the message.", detail: detail, since: now)
+        refused(String(localized: .Chat.stopTitle), String(localized: .Chat.stopRunner), detail: detail, since: now)
     }
 
     /// The computer doesn't admit this phone's sends: its catalog for this
     /// phone lacks the send, or it refused the carrier operation.
     private static func notAuthorized(detail: String?, since now: Date, computerName: String?) -> SendProblem {
         refused(
-            "Couldn't be sent",
-            "\(computerName ?? "The computer") isn't set up to take messages from this phone.",
+            String(localized: .Chat.stopTitle),
+            String(localized: .Chat.stopNotSetUp(computer: computerName)),
             detail: detail, since: now)
     }
 
@@ -605,7 +638,7 @@ extension SendProblem {
     /// several tries or holds back a later message.
     func dated(_ since: Date) -> SendProblem {
         SendProblem(kind: kind, title: title, explanation: explanation, detail: detail, since: since,
-                    reason: reason, placementRetry: placementRetry, waitsForNamedTime: waitsForNamedTime)
+                    reason: reason, placementRetry: placementRetry, waitsForNamedTime: waitsForNamedTime, told: told)
     }
 
     private static func refusedForNow(
@@ -614,32 +647,40 @@ extension SendProblem {
         // Show the outbox's next attempt, not the account's reset or the time the card opens.
         let retryAt = refusal.retryAt(after: now)
         var problem = computerNotReady(detail: detail, since: now, computerName: computerName)
+        var promise = Told.Promise.whenReady
         if refusal.waitsWithoutEnd, let known = refusal.waitsFor(computerName: computerName) {
             problem = waiting(known.title, known.reason, detail: detail, since: now)
+            promise = .afterWait(runnerCode: refusal.runnerCode)
         } else if let triesEnd {
             let until = accountTime(triesEnd, now: now)
-            let keepsTrying = "The app keeps trying to send this message until \(until)."
+            func keepsTrying(_ why: String) -> String { String(localized: .Chat.postKeepsTrying(why: why, time: until)) }
             if let known = refusal.waitsFor(computerName: computerName) {
-                problem = waiting(known.title, "\(known.reason) \(keepsTrying)", detail: detail, since: now)
+                problem = waiting(known.title, keepsTrying(known.reason), detail: detail, since: now)
+                promise = .keepsTrying(until: triesEnd)
             } else if refusal.namedWait != nil, retryAt < triesEnd {
                 if let code = refusal.accountCode {
                     problem = accountWait(code: code, retryAt: retryAt, since: now, detail: detail)
+                    promise = .goesOut(at: retryAt)
                 }
             } else if let code = refusal.accountCode {
                 let explanation = switch code {
-                case "account_limit_exhausted": "The Fonso's account is at its usage limit. \(keepsTrying)"
-                case "concurrency_full": "The Fonso's account is busy with other replies. \(keepsTrying)"
-                default: "No account can take this message yet. The app keeps trying to send it until \(until)."
+                case "account_limit_exhausted": keepsTrying(String(localized: .Chat.postLimit))
+                case "concurrency_full": keepsTrying(String(localized: .Chat.postBusyAccount))
+                default: String(localized: .Chat.postNoAccountUntil(time: until))
                 }
-                problem = waiting("Waiting for an account", explanation, detail: detail, since: now)
+                problem = waiting(String(localized: .Chat.postWaitingAccount), explanation, detail: detail, since: now)
+                promise = .keepsTrying(until: triesEnd)
             } else {
                 problem = waiting(problem.title,
-                    "A service on \(computerName ?? "the computer") is starting or busy. \(keepsTrying)",
+                    keepsTrying(String(localized: .Chat.postBusy(computer: computerName))),
                     detail: detail, since: now)
+                promise = .keepsTrying(until: triesEnd)
             }
         } else if let code = refusal.accountCode {
             problem = accountWait(code: code, retryAt: retryAt, since: now, detail: detail)
+            promise = .goesOut(at: retryAt)
         }
+        problem = problem.waits(because: refusal.told, promise)
         problem.waitsForNamedTime = refusal.namedWait == nil ? nil : true
         return problem
     }
@@ -649,27 +690,22 @@ extension SendProblem {
     static func triesEnded(_ wait: RunnerRefusalWait, since now: Date, computerName: String?) -> SendProblem {
         let reason: String
         switch wait.runnerCode {
-        case "account_limit_exhausted": reason = "The Fonso's account is at its usage limit."
-        case "concurrency_full": reason = "The Fonso's account was busy with other replies."
-        case "account_selection_refused": reason = "No account could take this message."
+        case "account_limit_exhausted": reason = String(localized: .Chat.stopLimit)
+        case "concurrency_full": reason = String(localized: .Chat.stopBusyAccount)
+        case "account_selection_refused": reason = String(localized: .Chat.stopNoAccountNow)
         default:
             let modelList = wait.runnerCode == ModelListProblem.code ? ModelListProblem(cause: wait.cause) : nil
             reason = modelList?.unsent(computerName: computerName)
-                ?? "A service on \(computerName ?? "the computer") was starting or busy."
+                ?? String(localized: .Chat.stopBusy(computer: computerName))
         }
         return SendProblem(kind: .triesEnded, title: notDelivered(since: now).title, explanation: reason,
-                           detail: wait.runnerCode, since: now)
+                           detail: wait.runnerCode, since: now).refused(because: wait.told)
     }
 
     static func accountTime(_ date: Date, now: Date = Date(),
                             calendar: Calendar = .current, locale: Locale = .current) -> String {
-        let formatter = DateFormatter()
-        formatter.calendar = calendar
-        formatter.locale = locale
-        formatter.timeZone = calendar.timeZone
-        formatter.timeStyle = .short
-        if !calendar.isDate(date, inSameDayAs: now) { formatter.dateStyle = .medium }
-        return formatter.string(from: date)
+        let values = SentenceValues(now: now, locale: locale, calendar: calendar)
+        return calendar.isDate(date, inSameDayAs: now) ? values.time(date) : values.dayAndTime(date, year: .always)
     }
 
     /// iOS lets no app send while it's closed, so the time alone would promise
@@ -677,35 +713,35 @@ extension SendProblem {
     /// accepted and gave back later is watched only by its open chat.
     static func accountWait(code: String, retryAt: Date, since: Date, detail: String? = nil) -> SendProblem {
         let reason = switch code {
-        case "account_limit_exhausted": "The Fonso's account is at its usage limit."
-        case "concurrency_full": "The Fonso's account is busy with other replies."
-        default: "No account is free yet."
+        case "account_limit_exhausted": String(localized: .Chat.postLimit)
+        case "concurrency_full": String(localized: .Chat.postBusyAccount)
+        default: String(localized: .Chat.postNoAccountFree)
         }
-        let explanation = "\(reason) This message goes out at \(accountTime(retryAt, now: since)) if this chat is open then, or when you open it later."
-        return waiting("Waiting for an account", explanation, detail: detail, since: since)
+        let explanation = String(localized: .Chat.postGoesOutAt(why: reason, time: accountTime(retryAt, now: since)))
+        return waiting(String(localized: .Chat.postWaitingAccount), explanation, detail: detail, since: since)
     }
 
     static func computerNotReady(detail: String?, since now: Date, computerName: String?) -> SendProblem {
         waiting(
-            "\(computerName ?? "The computer") isn't ready",
-            "A service on \(computerName ?? "the computer") is starting or busy. The message sends when it's ready.",
+            String(localized: .Chat.postNotReady(computer: computerName)),
+            String(localized: .Chat.postNotReadyText(computer: computerName)),
             detail: detail, since: now)
     }
 
     private static func uploadInterrupted(detail: String?, since now: Date) -> SendProblem {
         waiting(
-            "Upload interrupted",
-            "Part of an attachment didn't arrive. Your phone sends it again.",
+            String(localized: .Chat.postUploadTitle),
+            String(localized: .Chat.postUploadText),
             detail: detail, since: now)
     }
 
     private static func droppedMidSend(detail: String?, since now: Date, computerName: String?) -> SendProblem {
-        SendProblem(
+        let words: LocalizedStringResource = computerName.map { .Chat.stopMaybeText(computer: $0, again: $0) }
+            ?? .Chat.stopMaybeTextTheComputer
+        return SendProblem(
             kind: .uncertain,
-            title: "May not have arrived",
-            explanation: "The connection dropped while this message was sending, so \(computerName ?? "the computer") "
-                + "may already have it. It disappears from here when \(computerName ?? "the computer") "
-                + "shows it arrived.",
+            title: String(localized: .Chat.stopMaybe),
+            explanation: String(localized: words),
             detail: detail, since: now)
     }
 
@@ -727,5 +763,74 @@ extension SendProblem {
     private static func technicalDetail(_ error: Error) -> String {
         if error.managementCode != nil { return shortError(error) }
         return FedManagementClient.reasonSentence(error.unwrappingUndispatched)
+    }
+}
+
+// MARK: The computer's own reason
+
+extension SendProblem {
+    /// Why the computer refused the message, and which of the app's words it leaves standing. The title, the kind and the buttons never
+    /// depend on it. Where the app's own sentence names a step that can be done here, such as putting a long text into a file, that
+    /// sentence stays and there's no `Told`.
+    struct Told: Codable, Equatable, Sendable {
+        let reason: RefusalReason
+        /// What happens to a message that waits. Nil for one that doesn't go out by itself.
+        let promise: Promise?
+
+        enum Promise: Codable, Equatable, Sendable {
+            case keepsTrying(until: Date)
+            case goesOut(at: Date)
+            case whenReady
+            /// Once the wait that the runner's code names is over.
+            case afterWait(runnerCode: String?)
+        }
+    }
+
+    fileprivate func refused(because reason: RefusalReason?) -> SendProblem { telling(reason, promise: nil) }
+
+    fileprivate func waits(because reason: RefusalReason?, _ promise: Told.Promise) -> SendProblem { telling(reason, promise: promise) }
+
+    private func telling(_ reason: RefusalReason?, promise: Told.Promise?) -> SendProblem {
+        var problem = self
+        problem.told = reason.map { Told(reason: $0, promise: promise) }
+        return problem
+    }
+
+    /// The problem as its card says it now. With a readable reason of the computer, its sentence stands where the app's own reason
+    /// stood, and what the app promises about the message stays after it, word for word.
+    func worded(on computer: String?, now: Date = Date(), languages: [String] = Bundle.main.preferredLocalizations) -> SendProblem {
+        guard let told, let trouble = told.reason.trouble(on: computer, changes: true, languages: languages) else { return self }
+        let text = CauseText(now: now), line = trouble.first
+        var sentences = [line.says]
+        // While the message waits, "Try again later" beside "goes out at 14:20" would send the person two ways. What only the person
+        // can do has to stand there.
+        if told.promise == nil || line.step?.isUpToThePerson == true, let help = line.help { sentences.append(help) }
+        if told.promise == nil { sentences += [trouble.reason?.says, line.doubt].compactMap(\.self) }
+        let why = sentences.map(text.string).joined(separator: " ")
+        var problem = self
+        problem.explanation = switch told.promise {
+        case nil: why
+        case let .keepsTrying(end)?: String(localized: .Chat.postKeepsTrying(why: why, time: Self.accountTime(end, now: now)))
+        case let .goesOut(time)?: String(localized: .Chat.postGoesOutAt(why: why, time: Self.accountTime(time, now: now)))
+        case .whenReady?: "\(why) \(String(localized: .Chat.postSendsWhenReady))"
+        case let .afterWait(runnerCode)?: "\(why) \(RunnerRefusal.goesOut(after: runnerCode))"
+        }
+        // The card has no button to copy, but its folded Details can be selected.
+        if trouble.unknownCode != nil || !(line.quotes + (trouble.reason?.quotes ?? [])).isEmpty {
+            problem.detail = [detail, trouble.details].compactMap(\.self).joined(separator: "\n")
+        }
+        return problem
+    }
+}
+
+private extension CauseWords.Step {
+    /// Whether a message can only go on once the person has done this: a sign-in, a key, or a yes. The others are ways out that the
+    /// person can take instead of waiting.
+    var isUpToThePerson: Bool {
+        switch self {
+        case .signInAgain, .openSignIns, .unlockVault, .replaceKey, .removeOneKey, .openPermissions, .openApprovals, .signInToCortexKit: true
+        case .openSettings, .openUpdates, .restartModule, .installProgram, .chooseModel, .raiseLimit, .openProvider, .updateApp,
+             .downloadModel, .openFonsos, .repairRoom, .openAutomations: false
+        }
     }
 }

@@ -157,7 +157,7 @@
         36
       ]
     ],
-    "label" : "596,7k",
+    "label" : "596.7k",
     "readingOrder" : 8,
     "traits" : 64
   },
@@ -229,7 +229,7 @@
         24
       ]
     ],
-    "label" : "77,5%",
+    "label" : "77.5%",
     "readingOrder" : 12,
     "traits" : 64
   },
@@ -355,7 +355,7 @@
         38
       ]
     ],
-    "label" : "Stable, May 28 23:15:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "label" : "Stable, May 28 23:15:40, 99%, Read 570.2k · Wrote 5.8k · New 20.6k · Out 381",
     "readingOrder" : 19,
     "traits" : 64
   },
@@ -373,7 +373,7 @@
         59
       ]
     ],
-    "label" : "Bust, May 28 23:14:40, 23%, Read 31,4k · Wrote 5,8k · New 20,6k · Out 381, Prompt got smaller",
+    "label" : "Bust, May 28 23:14:40, 23%, Read 31.4k · Wrote 5.8k · New 20.6k · Out 381, Prompt got smaller",
     "readingOrder" : 20,
     "traits" : 64
   },
@@ -391,7 +391,7 @@
         38
       ]
     ],
-    "label" : "Stable, May 28 23:13:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "label" : "Stable, May 28 23:13:40, 99%, Read 570.2k · Wrote 5.8k · New 20.6k · Out 381",
     "readingOrder" : 21,
     "traits" : 64
   },
@@ -409,7 +409,7 @@
         38
       ]
     ],
-    "label" : "Stable, May 28 23:12:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "label" : "Stable, May 28 23:12:40, 99%, Read 570.2k · Wrote 5.8k · New 20.6k · Out 381",
     "readingOrder" : 22,
     "traits" : 64
   },
@@ -427,7 +427,7 @@
         38
       ]
     ],
-    "label" : "Stable, May 28 23:11:40, 99%, Read 570,2k · Wrote 5,8k · New 20,6k · Out 381",
+    "label" : "Stable, May 28 23:11:40, 99%, Read 570.2k · Wrote 5.8k · New 20.6k · Out 381",
     "readingOrder" : 23,
     "traits" : 64
   }

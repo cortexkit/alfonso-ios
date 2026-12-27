@@ -17,18 +17,6 @@ final class AccountDeletionRequestFlow {
         case chooseWay
     }
 
-    /// Settings offers the request only in Debug builds until the account
-    /// service accepts deletion requests from every account. Until then it
-    /// accepts them only from a list of throwaway test accounts, which run in
-    /// the simulator on a Debug build; every other account gets a 404.
-    static var offeredInThisBuild: Bool {
-        #if DEBUG
-        true
-        #else
-        false
-        #endif
-    }
-
     /// Empty for an account without an address.
     let email: String
     private let accountID: String

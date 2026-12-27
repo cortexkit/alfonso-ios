@@ -17,7 +17,8 @@ enum EnqueueMessageOutcome: Equatable {
 
     /// Settled and final. Retrying cannot change the result — for a missing or
     /// deleted session, sending again would fail identically.
-    case terminalFailure(code: String, message: String?)
+    /// `told` is the computer's own reason. It's only for the message's card and decides nothing.
+    case terminalFailure(code: String, message: String?, told: RefusalReason? = nil)
 
     /// Provably never left the daemon, so sending again is safe and is the only
     /// way the message gets through.
@@ -28,7 +29,7 @@ enum EnqueueMessageOutcome: Equatable {
     case notDelivered
 
     /// The host refused these words and files for good, even under a new id.
-    case hostRefused(cause: String?)
+    case hostRefused(cause: String?, told: RefusalReason? = nil)
 
     /// This computer did not pass the message to the agent.
     case agentMoving
@@ -61,9 +62,11 @@ enum EnqueueMessageOutcome: Equatable {
             self = .delivered
             return
         }
+        let told = Trouble.Causes(in: object["detail"] as? [String: Any], message: object["error"] as? String)
+            .map { RefusalReason(causes: $0, module: ChatRouting.readerModule) }
         if code == "not_delivered" {
             self = object["reason"] as? String == "host_refused"
-                ? .hostRefused(cause: object["cause"] as? String) : .notDelivered
+                ? .hostRefused(cause: object["cause"] as? String, told: told) : .notDelivered
             return
         }
         if code == "not_sent" || object["terminal"] as? Bool == false {
@@ -72,7 +75,7 @@ enum EnqueueMessageOutcome: Equatable {
         }
         self = .terminalFailure(
             code: code ?? "unknown",
-            message: object["error"] as? String)
+            message: object["error"] as? String, told: told)
     }
 
     static func moveRefusal(_ error: any Error) -> Self? {

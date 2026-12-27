@@ -56,6 +56,8 @@ final class FlowsModel {
         var refusalCode: String?
         /// The latest read failed; `overview` is the one before it.
         var lastReadFailed = false
+        /// Why it failed, if the computer has said it.
+        var causes: Trouble.Causes?
         /// The actions whose operation the computer's catalog has.
         var serves: Set<FlowAction> = []
     }
@@ -297,8 +299,11 @@ final class FlowsModel {
             served[computer.id] = Served(unavailable: true, refusalCode: code)
             unfilteredOverviews[computer.id] = nil
             answeredComputers.remove(computer.id)
-        case .failed:
-            served[computer.id, default: Served()].lastReadFailed = true
+        case let .failed(causes):
+            var now = served[computer.id] ?? Served()
+            now.lastReadFailed = true
+            now.causes = causes
+            served[computer.id] = now
         }
     }
 
@@ -425,14 +430,14 @@ final class FlowsModel {
         } catch {
             log.error("flow.overview failed on \(computer.name, privacy: .public): \(String(describing: error), privacy: .public)")
             if FlowRefusal.isUnavailable(error) { return .unavailable(code: error.managementCode) }
-            return .failed
+            return .failed(Trouble.Causes(refusal: error))
         }
     }
 
     private enum Outcome: Sendable {
         case read(FlowOverview, serves: Set<FlowAction>)
         case unavailable(code: String?)
-        case failed
+        case failed(Trouble.Causes?)
     }
 }
 

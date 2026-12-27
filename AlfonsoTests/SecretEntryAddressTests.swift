@@ -88,6 +88,6 @@ struct SecretEntryAddressTests {
         (model.name, model.host, model.apiKey) = ("maps", "api.example.com", "0123456789abcdef")
         #expect(await !model.store())
         guard case let .failed(line, canRetry) = model.phase else { Issue.record("expected a refusal"); return }
-        #expect(line.hasPrefix(words) && !canRetry && !line.contains("secret_key_unusable"))
+        #expect(line.text.hasPrefix(words) && !canRetry && !line.text.contains("secret_key_unusable"))
     }
 }

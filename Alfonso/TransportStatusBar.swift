@@ -28,7 +28,7 @@ final class TransportStatusBar: UIView {
         antenna.preferredSymbolConfiguration = UIImage.SymbolConfiguration(textStyle: .caption2)
         antenna.contentMode = .scaleAspectFit
         antennaAccessibility.isAccessibilityElement = true
-        antennaAccessibility.accessibilityLabel = "Cellular Data"
+        antennaAccessibility.accessibilityLabel = String(localized: .Pairing.lineLabel)
         antennaAccessibility.accessibilityTraits = .image
         label.font = .preferredFont(forTextStyle: .caption2)
         label.adjustsFontForContentSizeCategory = true
@@ -38,7 +38,7 @@ final class TransportStatusBar: UIView {
         settingsButton.setImage(UIImage(systemName: "gearshape"), for: .normal)
         settingsButton.setPreferredSymbolConfiguration(.init(textStyle: .caption1), forImageIn: .normal)
         settingsButton.tintColor = .secondaryLabel
-        settingsButton.accessibilityLabel = "gearshape"
+        settingsButton.accessibilityLabel = String(localized: .Pairing.lineSettings)
         settingsButton.addAction(UIAction { _ in openConnectionSettings() }, for: .touchUpInside)
         accessibilityElements = [antennaAccessibility, label, settingsButton]
     }

@@ -42,12 +42,6 @@ struct SignatureList: Equatable, Sendable {
         let digest = Hex.lowercase(Data(SHA256.hash(data: record)))
         return Data(#"{"kind":"fleet-signature/v1","record_digest":"\#(digest)","signer":{"fingerprint":"\#(fingerprint)","key":"device"}}"#.utf8)
     }
-
-    /// Stands in Allow's place while a computer doesn't take a list. There is
-    /// no way back to one signature for each permission.
-    static func updateLine(computer: String?) -> String {
-        "Update CortexKit on \(computer ?? "the computer") to approve this here."
-    }
 }
 
 /// The one signature an answer to an automation's install card carries, made with this phone's consent key for that computer.
@@ -65,45 +59,5 @@ enum GrantAnswerSignature: Sendable {
             ["grantListSignature": ["signer": signer, "digests": list.digests,
                                     "signature_b64url": Base64URL.encode(der)] as [String: any Sendable]]
         }
-    }
-}
-
-/// What the system asks when it checks that it's the person: which card this
-/// one check approves, and how much is on it.
-enum GrantCheckReason {
-    /// Counts the permissions as the card's own button does.
-    static func permissions(_ card: PermissionCard) -> String {
-        // The same words as for a saved secret that is asked for in any other way.
-        if card.offersLengths { return SecretVaultSession.approveReason }
-        guard card.keepsExisting else { return "Approve these permissions" }
-        let count = card.rows.count
-        return count == 1 ? "Keep this permission?" : "Keep these permissions? (\(count) permissions)"
-    }
-
-    /// A choice on an ordinary card: the words on its button.
-    static func choice(_ option: ElicitationRecord.Option) -> String {
-        let label = DisplayLiteral.text(option.label)
-        return label.count <= limit ? label : label.prefix(limit - 1) + "…"
-    }
-
-    private static let limit = 200
-
-    /// `body.flow` is what every signed record and statement of the card
-    /// names; a card where one differs is unreadable. A saved key can also be
-    /// asked for with a statement, and then still reads "Saved key" on the card.
-    static func automation(_ body: FlowGrantsCardBody) -> String {
-        let connections = body.connections.filter {
-            if case .connect = $0.statement.entry { return true }
-            return false
-        }.count
-        let keys = body.items.count + body.connections.count - connections
-        let parts = [(keys, "key", "keys"), (connections, "connection", "connections")].compactMap { count, one, several in
-            count == 0 ? nil : "\(count) \(count == 1 ? one : several)"
-        }
-        let start = "Approve the automation "
-        let end = "? (\(parts.joined(separator: ", ")))"
-        let id = DisplayLiteral.text(body.flow.flowID)
-        let room = limit - start.count - end.count
-        return start + (id.count <= room ? id : id.prefix(room - 1) + "…") + end
     }
 }

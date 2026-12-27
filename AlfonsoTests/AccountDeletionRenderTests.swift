@@ -72,7 +72,7 @@ struct AccountDeletionRenderTests {
         let (client, _) = AccountDeletionVectors.client(gate: gate, cases: Array(repeating: renderRead, count: 6) + [cancel])
         let center = AccountDeletionCenter(calls: AccountDeletionCalls(transport: client, bearer: { "test-credential" }))
         await center.refresh()
-        try #require(center.presentation?.starts == "Deletion starts Wed 9 Dec at 20:40.")
+        try #require(center.presentation?.starts == "Deletion starts Wed, Dec 9 at 20:40.")
         return (client, gate, center)
     }
 
@@ -83,8 +83,8 @@ struct AccountDeletionRenderTests {
     }
 
     func settings(_ approval: DeviceApprovalScreenModel, center: AccountDeletionCenter? = nil,
-                  showsDeletionRequest: Bool = false) -> SettingsPage {
-        SettingsPage(content: .init(email: "person@example.com", phoneName: "Harbor",
+                  showsDeletionRequest: Bool = false, email: String = "person@example.com") -> SettingsPage {
+        SettingsPage(content: .init(email: email, phoneName: "Harbor",
                      build: appBuildPresentation(infoDictionary: Bundle.main.infoDictionary ?? [:]), storageTotal: "412 MB"),
                      phoneRemoval: RemoveThisPhoneRow(screen: approval, style: .settingsCard), accountDeletion: center,
                      showsDeletionRequest: showsDeletionRequest)

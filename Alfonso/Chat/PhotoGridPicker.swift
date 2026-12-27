@@ -248,7 +248,7 @@ struct PhotoGridSelection: Equatable {
     init(capacity: Int, maximumPhotos: Int = 4, fullMessage: String? = nil) {
         self.capacity = max(0, capacity)
         self.maximumPhotos = maximumPhotos
-        self.fullMessage = fullMessage ?? "This message already has \(maximumPhotos) photos."
+        self.fullMessage = fullMessage ?? String(localized: .Chat.photosFull(count: maximumPhotos))
     }
 
     mutating func toggle(_ identifier: String) -> Outcome {
@@ -276,9 +276,8 @@ struct PhotoGridSelection: Equatable {
     /// then the count that Add will bring in.
     var actionTitle: String {
         switch order.count {
-        case 0: "All Photos"
-        case 1: "Add 1 photo"
-        default: "Add \(order.count) photos"
+        case 0: String(localized: .Chat.photosAll)
+        default: String(localized: .Chat.photosAdd(count: order.count))
         }
     }
 
@@ -288,11 +287,9 @@ struct PhotoGridSelection: Equatable {
             return fullMessage
         }
         if capacity >= maximumPhotos {
-            return "A message can carry up to \(capacity) photos."
+            return String(localized: .Chat.photosLimit(count: capacity))
         }
-        return capacity == 1
-            ? "There is room for 1 more photo."
-            : "There is room for \(capacity) more photos."
+        return String(localized: .Chat.photosRoom(count: capacity))
     }
 }
 
@@ -405,7 +402,7 @@ final class PhotoGridCell: UICollectionViewCell {
         imageView.image = nil
         isDegraded = false
         accessibilityIdentifier = "photo-grid-cell-\(index)"
-        accessibilityLabel = "Photo \(index + 1)"
+        accessibilityLabel = String(localized: .Chat.photoNumber(number: String(index + 1)))
     }
 
     func show(_ image: UIImage?, degraded: Bool) {
@@ -421,7 +418,7 @@ final class PhotoGridCell: UICollectionViewCell {
     func setBadge(_ number: Int?) {
         badge.text = number.map(String.init)
         badge.isHidden = number == nil
-        accessibilityValue = number.map { "Selected, \($0)" }
+        accessibilityValue = number.map { String(localized: .Chat.photoSelected(number: String($0))) }
         if number == nil {
             accessibilityTraits.remove(.selected)
         } else {
@@ -462,7 +459,7 @@ final class PhotoGridViewController: UIViewController {
             withConfiguration: UIImage.SymbolConfiguration(pointSize: 15, weight: .semibold))
         configuration.cornerStyle = .capsule
         let button = UIButton(configuration: configuration)
-        button.accessibilityLabel = "Back"
+        button.accessibilityLabel = String(localized: .Chat.photosBack)
         button.accessibilityIdentifier = "photo-grid-back"
         return button
     }()
@@ -781,7 +778,7 @@ final class PhotoGridLimitedAccessRow: UICollectionReusableView {
 
     let note: UILabel = {
         let label = UILabel()
-        label.text = "Alfonso sees only the photos you choose."
+        label.text = String(localized: .Chat.photosOnlyChosen)
         label.font = .preferredFont(forTextStyle: .footnote)
         label.adjustsFontForContentSizeCategory = true
         label.textColor = .secondaryLabel
@@ -795,7 +792,7 @@ final class PhotoGridLimitedAccessRow: UICollectionReusableView {
         configuration.baseForegroundColor = .label
         configuration.contentInsets = NSDirectionalEdgeInsets(
             top: 0, leading: 14, bottom: 0, trailing: 14)
-        var title = AttributedString("Choose photos")
+        var title = AttributedString(String(localized: .Chat.photosChoose))
         title.font = .systemFont(ofSize: 15, weight: .semibold)
         configuration.attributedTitle = title
         let button = UIButton(configuration: configuration)

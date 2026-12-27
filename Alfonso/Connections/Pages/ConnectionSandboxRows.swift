@@ -7,7 +7,7 @@ struct ConnectionSandboxRows {
 
     func section(_ state: ConnectionSandboxState, retry: @escaping () -> Void) -> [MenuBox] {
         let name = VisibleCodes.display(computer)
-        let heading = layout.heading("Sandbox on \(name)")
+        let heading = layout.heading(String(localized: .Connections.connSandboxHeading(computer: name)))
         switch state {
         case .notOffered, .loading:
             return []
@@ -18,35 +18,35 @@ struct ConnectionSandboxRows {
             boxes.append(heading)
             guard let rows = accessRows(facts, computer: name) else { return boxes + failure(retry) }
             boxes.append(.scrollGroup(rows, width: layout.width, top: 0, style: .warm(radius: 22)))
-            boxes.append(layout.note("You can change the sandbox on \(name).").inset(top: 8))
+            boxes.append(layout.note(String(localized: .Connections.connSandboxChangeNote(computer: name))).inset(top: 8))
             return boxes
         }
     }
 
     private func failure(_ retry: @escaping () -> Void) -> [MenuBox] {
-        [layout.note("Couldn't load the sandbox."),
-         layout.link("Try again", id: "connection-sandbox-retry", perform: retry).inset(top: 8)]
+        [layout.note(String(localized: .Connections.connSandboxFailed)),
+         layout.link(String(localized: .Connections.tryAgain), id: "connection-sandbox-retry", perform: retry).inset(top: 8)]
     }
 
     private func accessRows(_ facts: ConnectionSandboxState.Facts, computer: String) -> [MenuBox]? {
         switch facts.access.effective {
         case "folders_internet", "folders_offline":
             let title = facts.access.effective == "folders_internet"
-                ? "Write to selected folders · internet on" : "Write to selected folders · internet off"
+                ? String(localized: .Connections.connSandboxFoldersOn) : String(localized: .Connections.connSandboxFoldersOff)
             let folders = facts.access.folders.map(VisibleCodes.folderPath).joined(separator: ", ")
             let writes = facts.access.folders.isEmpty
-                ? "Its temporary folder and package cache only."
-                : "\(folders), its temporary folder and its package cache."
+                ? String(localized: .Connections.connSandboxTmpOnly)
+                : String(localized: .Connections.connSandboxWrites(folders: folders))
             return [layout.padded(layout.body(title, width: layout.inside, weight: .semibold), divider: true),
-                    fact("Can read", "Everything except keys, logins and CortexKit’s data.", divider: true),
-                    fact("Can write to", writes, selectable: !facts.access.folders.isEmpty)]
+                    fact(String(localized: .Connections.connSandboxCanRead), String(localized: .Connections.connSandboxCanReadText), divider: true),
+                    fact(String(localized: .Connections.connSandboxCanWrite), writes, selectable: !facts.access.folders.isEmpty)]
         case "full":
             let windows = facts.accessChoices?.contains { $0.reason == "windows_runs_as_you" } == true
             let detail = windows
-                ? "\(computer) doesn’t limit the program. It can read and change files and use the internet with your permissions."
-                : "The program can read and change files and use the internet with your permissions."
+                ? String(localized: .Connections.connSandboxFullSystem(computer: computer))
+                : String(localized: .Connections.connSandboxFullDetail)
             return [layout.padded(.column([
-                layout.body("No sandbox · runs as you", width: layout.inside, weight: .semibold),
+                layout.body(String(localized: .Connections.connSandboxFull), width: layout.inside, weight: .semibold),
                 detailText(detail, width: layout.inside)
             ], gap: 4))]
         default:
@@ -75,18 +75,18 @@ struct ConnectionSandboxRows {
         let message: String
         switch facts.status.reason {
         case "cwd_outside_folders":
-            message = "The server didn’t start. Its working folder is outside the folders it can write to."
+            message = String(localized: .Connections.connNsFolder)
         case "access_unavailable", "sandbox_failed":
-            message = "\(computer) can’t use this server’s sandbox right now, so the server didn’t start."
+            message = String(localized: .Connections.connNsSandbox(computer: computer))
         default:
-            message = "The server didn’t start."
+            message = String(localized: .Connections.connNsOther)
         }
         let icon = MenuBox.icon("exclamationmark.triangle", size: 17, color: PaperPalette.warning)
         let inside = layout.width - 28
         let text = { (width: CGFloat) -> MenuBox in
             var lines = [detailText(message, width: width)]
             if facts.status.reason == "cwd_outside_folders", let folder = facts.access.workingFolder {
-                lines.append(.column([layout.note("Working folder", width: width),
+                lines.append(.column([layout.note(String(localized: .Connections.connWorkingFolder), width: width),
                                       detailText(VisibleCodes.folderPath(folder), width: width, selectable: true)], gap: 1))
             }
             return .column(lines, gap: 8)

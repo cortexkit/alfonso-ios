@@ -26,7 +26,7 @@ final class CompactContextHeaderView: UIView {
             tap.isEnabled = onTap != nil
             isAccessibilityElement = onTap != nil
             accessibilityTraits = onTap == nil ? [] : .button
-            accessibilityHint = onTap == nil ? nil : "Opens Details."
+            accessibilityHint = onTap == nil ? nil : String(localized: .SessionDiagnostics.contextOpensDetails)
         }
     }
     private lazy var tap = UITapGestureRecognizer(target: self, action: #selector(tapped))

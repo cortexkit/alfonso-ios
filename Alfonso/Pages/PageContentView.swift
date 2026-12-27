@@ -18,7 +18,7 @@ final class PageModePickerController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.accessibilityLabel = "Show"
+        view.accessibilityLabel = String(localized: .Pages.documentShow)
         view.accessibilityElements = [page, source]
         page.addAction(UIAction { [weak self] _ in self?.model.showPage() }, for: .touchUpInside)
         source.addAction(UIAction { [weak self] _ in self?.model.showSource() }, for: .touchUpInside)
@@ -42,7 +42,7 @@ final class PageModePickerController: UIViewController {
             return CGSize(width: min(max(1, width - 36), PaperText.drawingWidth(titleWidth, scale: scale) + 28),
                           height: PaperText.lineHeight(font) + 16)
         }
-        let pageSize = size("Page"), sourceSize = size("Source")
+        let pageSize = size(String(localized: .Pages.documentPage)), sourceSize = size(String(localized: .Pages.documentSource))
         let page = CGRect(origin: CGPoint(x: 18, y: 0), size: pageSize)
         let wraps = page.maxX + 8 + sourceSize.width + 18 > width
         let source = CGRect(origin: CGPoint(x: wraps ? 18 : page.maxX + 8, y: wraps ? page.maxY + 8 : 0), size: sourceSize)
@@ -69,7 +69,10 @@ final class PageModePickerController: UIViewController {
 
     private func configure() {
         let colors = AgentPagePalette.UIColors.self
-        for (button, title, selected) in [(page, "Page", selection == .page), (source, "Source", selection == .source)] {
+        for (button, title, selected) in [
+            (page, String(localized: .Pages.documentPage), selection == .page),
+            (source, String(localized: .Pages.documentSource), selection == .source),
+        ] {
             var config = UIButton.Configuration.plain()
             config.attributedTitle = AttributedString(title, attributes: AttributeContainer.font(font))
             config.baseForegroundColor = selected ? colors.ink : colors.inkSoft
@@ -120,7 +123,7 @@ final class PageContentController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         var configuration = UIButton.Configuration.plain()
-        configuration.attributedTitle = AttributedString("Run fully", attributes: AttributeContainer.font(Self.runFont))
+        configuration.attributedTitle = AttributedString(String(localized: .Pages.pageRunFully), attributes: AttributeContainer.font(Self.runFont))
         configuration.baseForegroundColor = AgentPagePalette.UIColors.ink
         configuration.contentInsets = .zero
         runFully.configuration = configuration
@@ -148,7 +151,7 @@ final class PageContentController: UIViewController {
             bottom = omitted.frame.minY - 10
         }
         if !lockdown.isHidden, let text = lockdown.text {
-            let action = runFully.isHidden ? CGSize.zero : PaperText.size("Run fully", font: Self.runFont, width: width)
+            let action = runFully.isHidden ? CGSize.zero : PaperText.size(String(localized: .Pages.pageRunFully), font: Self.runFont, width: width)
             let free = max(1, width - (action.width == 0 ? 0 : action.width + 12))
             let size = PaperText.size(text, font: AskPageFonts.meta, width: free)
             // The action and first text line share a baseline.
@@ -192,7 +195,7 @@ final class PageContentController: UIViewController {
     private func makeBody(_ next: Input) -> UIView? {
         switch next.phase {
         case .idle, .preparing:
-            return AskAttachmentMessage(loading: "Preparing the page on \(model.computerName ?? "the computer")", scalesSpinner: true)
+            return AskAttachmentMessage(loading: String(localized: .Pages.pagePreparing(computer: model.computerName)), scalesSpinner: true)
         case .ready:
             guard let loader = next.loader else { return nil }
             let page = PageWebView(loader: loader, allowsScripts: loader.manifest.allowsNetwork, lockdown: !next.runsFully,
@@ -200,16 +203,17 @@ final class PageContentController: UIViewController {
             web = page
             return page.view
         case .refused(let message):
-            return AskAttachmentMessage(symbol: "nosign", symbolLabel: "Stop", title: "This page can't be shown.", detail: message)
+            return AskAttachmentMessage(symbol: "nosign", symbolLabel: String(localized: .Pages.symbolStop),
+                                        title: String(localized: .Pages.pageCannotShow), detail: message)
         case .failed(let message):
-            return problem("Couldn't prepare this page.", detail: message)
+            return problem(String(localized: .Pages.pageNotPrepared), detail: message)
         case .stopped:
-            return problem("The page stopped.", detail: "Try again to show it again.")
+            return problem(String(localized: .Pages.pageStopped), detail: String(localized: .Pages.pageStoppedDo))
         }
     }
 
     private func problem(_ title: String, detail: String?) -> UIView {
-        AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: "Warning", title: title, detail: detail,
+        AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: String(localized: .Pages.symbolWarning), title: title, detail: detail,
                              retry: { [weak self] in self?.model.prepare() })
     }
 
@@ -246,7 +250,7 @@ final class PageConfirmationController: UIViewController {
     private let onConfirm: () -> Void
     private let scroll = UIScrollView()
     private var pieces: [(Text, UIView)] = []
-    private lazy var cancel = PaperButton("Cancel", style: .init(kind: .quiet)) { [weak self] in self?.cancelled() }
+    private lazy var cancel = PaperButton(String(localized: .Pages.cancel), style: .init(kind: .quiet)) { [weak self] in self?.cancelled() }
     private lazy var confirm = PaperButton(actionTitle, style: .init(kind: stacksActions ? .quiet : .primary)) { [weak self] in self?.confirmed() }
     private var measuredHeight: CGFloat = 280
     private var acted = false
@@ -255,9 +259,9 @@ final class PageConfirmationController: UIViewController {
     private static let sideInset: CGFloat = 24
     private var actionTitle: String {
         switch prompt {
-        case .runFully: "Run fully"
-        case .address: "Open"
-        case .misled(let link): "Open \(link.leads)"
+        case .runFully: String(localized: .Pages.pageRunFully)
+        case .address: String(localized: .Pages.pageOpen)
+        case .misled(let link): String(localized: .Pages.pageOpenSite(site: link.leads))
         }
     }
     /// The answer with the site's name needs the whole width, and neither of the two stands out.
@@ -298,26 +302,25 @@ final class PageConfirmationController: UIViewController {
         switch prompt {
         case .runFully:
             text = [
-                .init(value: "Run this page fully?", font: AskPageFonts.option, color: colors.ink, gap: 0),
-                .init(value: "This turns on 3D graphics, WebAssembly and faster scripts. These are the parts "
-                    + "of the browser most often used to attack phones, so run fully only pages you trust.",
+                .init(value: String(localized: .Pages.pageRunAsk), font: AskPageFonts.option, color: colors.ink, gap: 0),
+                .init(value: String(localized: .Pages.pageRunRisk),
                     font: .systemFont(ofSize: 15), color: colors.ink, gap: 16),
-                .init(value: "The phone remembers this for this page. If the page changes, it asks again.",
+                .init(value: String(localized: .Pages.pageRunRemembered),
                     font: AskPageFonts.meta, color: colors.inkSoft, gap: 16),
             ]
         case .address(let target):
             text = [
-                .init(value: "Open this address in your browser?", font: AskPageFonts.option, color: colors.ink, gap: 0),
+                .init(value: String(localized: .Pages.pageAddressAsk), font: AskPageFonts.option, color: colors.ink, gap: 0),
                 .init(value: target.displayHost, font: .systemFont(ofSize: 17, weight: .semibold), color: colors.ink, gap: 16),
                 .init(value: target.url.absoluteString, font: .monospacedSystemFont(ofSize: 13, weight: .regular),
                     color: colors.inkSoft, gap: 6, selectable: true),
-                .init(value: "The page asked to open it. Your browser opens it with your usual sign-ins.",
+                .init(value: String(localized: .Pages.pageAddressNote),
                     font: AskPageFonts.meta, color: colors.inkSoft, gap: 16),
             ]
         case .misled(let link):
             text = [
-                .init(value: "Open this link?", font: AskPageFonts.option, color: colors.ink, gap: 0),
-                .init(value: "This link says \(link.says), but it leads to \(link.leads).", font: .systemFont(ofSize: 15),
+                .init(value: String(localized: .Pages.pageLinkAsk), font: AskPageFonts.option, color: colors.ink, gap: 0),
+                .init(value: String(localized: .Pages.pageLinkDiffers(says: link.says, leads: link.leads)), font: .systemFont(ofSize: 15),
                     color: colors.ink, gap: 12),
                 .init(value: link.address, font: .monospacedSystemFont(ofSize: 13, weight: .regular), color: colors.inkSoft, gap: 10,
                     selectable: true),
@@ -367,7 +370,7 @@ final class PageConfirmationController: UIViewController {
             let height = label.height <= font.lineHeight ? ceil(font.lineHeight) : (ceil(label.height * scale) - 1) / scale
             return height + 30
         }
-        let cancelHeight = buttonHeight("Cancel")
+        let cancelHeight = buttonHeight(String(localized: .Pages.cancel))
         let confirmHeight = buttonHeight(actionTitle)
         let rowHeight = max(cancelHeight, confirmHeight)
         let rowTop = y + 20

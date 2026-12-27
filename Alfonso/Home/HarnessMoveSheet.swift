@@ -189,6 +189,7 @@ import UIKit
                                         pinOnly: choice.pinOnly, billing: choice.billing)
                     }
                     guard !Task.isCancelled else { return }
+                    picker?.refused = nil
                     picker?.placeholder = model.noChoices(for: harness, computer: computer)
                     picker?.configure(choices: choices, current: nil, names: [:])
                 } while await model.waitsForStart(of: harness, while: { picker != nil })
@@ -200,7 +201,9 @@ import UIKit
                 }, uniquingKeysWith: { first, _ in first })
                 picker.configure(choices: choices, current: nil, names: names)
             } catch {
-                if !Task.isCancelled { picker?.placeholder = String(localized: .Home.setupModelsFailed) }
+                guard !Task.isCancelled else { return }
+                picker?.placeholder = String(localized: .Home.setupModelsFailed)
+                picker?.refused = RefusedModelList(error, computer: computer)
             }
         }
     }

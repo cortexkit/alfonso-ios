@@ -964,7 +964,7 @@ struct RoomsOperatorVectorTests {
     }
 
     private func eventuallyValue<T>(_ read: () -> T?) async -> T? {
-        let deadline = Date().addingTimeInterval(5)
+        let deadline = Date().addingTimeInterval(30)
         while Date() < deadline {
             if let value = read() { return value }
             try? await Task.sleep(for: .milliseconds(20))

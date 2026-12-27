@@ -208,17 +208,6 @@ struct ShareInboxItem: Codable, Equatable, Sendable, Identifiable {
     }
 }
 
-enum ShareAttachmentRoomRestriction {
-    static func message(hasPhotos: Bool, hasFiles: Bool) -> String? {
-        switch (hasPhotos, hasFiles) {
-        case (false, false): nil
-        case (true, false): "Photos can be shared to Fonsos. Rooms accept text only."
-        case (false, true): "Files can be shared to Fonsos. Rooms accept text only."
-        case (true, true): "Photos and files can be shared to Fonsos. Rooms accept text only."
-        }
-    }
-}
-
 struct SharePhoto: Codable, Equatable, Sendable {
     let file: String
     static let maximumCount = 4

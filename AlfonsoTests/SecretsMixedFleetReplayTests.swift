@@ -494,7 +494,7 @@ extension SecretsMixedFleetReplayTests {
         #expect(page.entries.isEmpty)
         #expect(page.fleet == nil)
         #expect(await rig.vault(vault).calls(.secretList).count == before + 1, "\(name): the refused list was asked for again")
-        #expect(page.home.notice == String(format: SecretsHomeModel.wrongVaultLine, Rig.name(vault)), "\(name)")
+        #expect(page.home.notice == SecretsHomeModel.wrongVaultLine(Rig.name(vault)), "\(name)")
     }
 
     // MARK: Deletes
@@ -571,11 +571,11 @@ extension SecretsMixedFleetReplayTests {
                 "secret.home": 0, "secret.list": 0, "secret.delete": 1, "secret.revoke_grant": 0, "secret.deposit_keys": 1,
             ], "\(name)")
             #expect(await rig.sent(to: Samples.other(vault)).values.allSatisfy { $0 == 0 }, "\(name)")
-            #expect(page.notice == nil, "\(name): \(page.notice ?? "")")
+            #expect(page.notice == nil, "\(name): \(page.notice?.text ?? "")")
             #expect(page.deleting == nil)
             // The list leaves the screen until the person reads it again.
             #expect(page.phase == .needsRetry)
-            #expect(page.home.notice == String(format: SecretsHomeModel.wrongVaultLine, Rig.name(vault)))
+            #expect(page.home.notice == SecretsHomeModel.wrongVaultLine(Rig.name(vault)))
         }
     }
 }

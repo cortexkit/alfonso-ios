@@ -175,7 +175,7 @@ struct SpendingMediaCardTests {
         let expected = Self.expected(sample)
         #expect(card.spendingMediaMarked)
         #expect(!card.inputsUnreadable)
-        #expect(card.spendingScope == nil)
+        #expect(try ApprovalPageTests.Phone(card, at: 10_000).page?.what?.spending == nil)
         #expect(card.requirePresence == sample.recordedCheck)
         #expect(card.options.map(\.id) == ["allow_once", "deny"])
         #expect(media.agentID == "example-agent")
@@ -218,10 +218,14 @@ struct SpendingMediaCardTests {
         #expect(fresh != shown)
         #expect(fresh.spendingMedia?.maximumNanos == 1_680_000_001)
         #expect(!store.canAnswer(shown))
-        let allow = try #require(shown.option(id: "allow_once"))
-        await store.tap(allow, on: shown)
-        await store.tap(allow, on: shown)
-        #expect(await client.answers.isEmpty)
+        let phone = try ApprovalPageTests.Phone(shown, at: 10_000)
+        let oldPage = try #require(phone.page)
+        phone.tell(.came(.init(computer: "studio", card: try #require(fresh.served?.json), age: phone.age)))
+        let freshPage = try #require(phone.page)
+        #expect(freshPage.version != oldPage.version)
+        let before = phone.asked.count
+        phone.tellObsolete(.tap(.init(version: oldPage.version, choices: oldPage.choices, option: "allow_once")))
+        #expect(phone.asked.count == before)
     }
 
     // MARK: Words
@@ -560,11 +564,12 @@ struct SpendingMediaCardTests {
         served["scope"] = scope
         let card = try ElicitationRecord(wire: served)
         #expect(card.spendingMediaMarked && card.spendingMedia == nil)
-        #expect(card.spendingScope == nil)
+        #expect(try ApprovalPageTests.Phone(card, at: 10_000).page?.what?.spending == nil)
         // The same fields on an unmarked card are the ordinary card's.
         scope["spend_kind"] = nil
         served["scope"] = scope
-        #expect(try ElicitationRecord(wire: served).spendingScope != nil)
+        let ordinary = try ElicitationRecord(wire: served)
+        #expect(try ApprovalPageTests.Phone(ordinary, at: 10_000).page?.what?.spending != nil)
     }
 
     // MARK: The bell
@@ -641,11 +646,12 @@ struct SpendingMediaCardTests {
         #expect(card.spendingMedia == nil)
         #expect(!card.spendingMediaMarked)
         #expect(!card.inputsUnreadable)
-        #expect(card.spendingScope != nil)
         #expect(card.requirePresence)
         #expect(card.options.map(\.label) == ["Allow once", "Don't allow"])
         #expect(card.options.map(card.shownLabel) == ["Allow once", "Don't allow"])
-        #expect(ElicitationStore(clients: [SpendingMediaConsentClient()]).offersUnreadableDecline(try #require(card.option(id: "deny")), on: card))
+        let phone = try ApprovalPageTests.Phone(card, at: 10_000)
+        try #require(phone.page?.what?.spending != nil)
+        #expect(phone.page?.options.map(\.id) == ["allow_once", "deny"])
     }
 
     /// A card the tracker didn't mark as media (an older filing, or another

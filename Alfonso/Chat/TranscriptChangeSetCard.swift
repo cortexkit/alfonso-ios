@@ -25,9 +25,9 @@ final class TranscriptChangeSetCard: UIControl {
     /// Which change it is, as the desktop names it.
     static func changeLabel(_ changes: TranscriptSpokenMessage.Diff.Changes) -> String {
         switch changes {
-        case let .pullRequest(number, _): "Pull request #\(number)"
-        case let .commit(sha): "Commit \(sha.prefix(7))"
-        case let .range(base, head): "Changes \(base.prefix(7))\u{2026}\(head.prefix(7))"
+        case let .pullRequest(number, _): String(localized: .Chat.diffPullRequest(number: String(number)))
+        case let .commit(sha): String(localized: .Chat.diffCommit(commit: String(sha.prefix(7))))
+        case let .range(base, head): String(localized: .Chat.diffRange(from: String(base.prefix(7)), to: String(head.prefix(7))))
         }
     }
 
@@ -67,7 +67,7 @@ final class TranscriptChangeSetCard: UIControl {
         let hidden = diff.files.count - Self.shownFiles
         more.font = Self.pathFont
         more.textColor = PaperPalette.inkFaint
-        more.text = hidden > 0 ? "and \(hidden) more \(hidden == 1 ? "file" : "files")" : nil
+        more.text = hidden > 0 ? String(localized: .Chat.diffMoreFiles(number: String(hidden), count: hidden)) : nil
         more.isHidden = hidden <= 0
         for view in [icon, head, totals, rule, more] + rows.flatMap({ [$0.letter, $0.path, $0.totals] as [UIView] }) {
             view.isUserInteractionEnabled = false

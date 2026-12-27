@@ -72,9 +72,12 @@ enum ComponentSamples {
             let box = RichMeasuredBox(size: RichStyledView.measuredSize(text: text, width: width), state: .ready)
             return Measured(component: component, box: box, network: sample.network, prose: nil)
         }
-        guard var box = await OccipitalEngine.shared.measureComponent(tree: sample.tree, width: width, network: sample.network) else {
-            throw Failure.unmeasured("\(sample.name) at \(width)")
+        // On a busy computer a measurement can run out of its time. The app then draws the reply as plain text; a test asks again.
+        var measured: RichMeasuredBox?
+        for _ in 0..<3 where measured == nil {
+            measured = await OccipitalEngine.shared.measureComponent(tree: sample.tree, width: width, network: sample.network)
         }
+        guard var box = measured else { throw Failure.unmeasured("\(sample.name) at \(width)") }
         if let prose = sample.prose {
             let height = AgentTurnBodyView.height(for: prose, width: RichCalloutView.contentWidth(width))
             box.size.height = RichCalloutView.measuredHeight(withoutChildren: box.size.height, proseHeight: height)

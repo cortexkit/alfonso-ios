@@ -37,8 +37,8 @@ struct HeadModelChoice: Codable, Equatable, Sendable, Hashable {
     let model: String
     /// Offered only when the person picks it, never chosen automatically.
     let pinOnly: Bool
-    /// `subscription` or `per_token`. Open.
-    let billing: String
+    /// `subscription` or `per_token`. Open. Absent when routing doesn't know it, and then the picker says nothing about it.
+    let billing: String?
     /// The reasoning levels the model takes, such as `high` or `xhigh`.
     let variants: [String]
     /// The level used when none is picked; absent when routing names none.
@@ -52,7 +52,7 @@ struct HeadModelChoice: Codable, Equatable, Sendable, Hashable {
         case defaultVariant = "default_variant", serviceTiers = "service_tiers"
     }
 
-    init(provider: String, model: String, pinOnly: Bool = false, billing: String = "subscription",
+    init(provider: String, model: String, pinOnly: Bool = false, billing: String? = "subscription",
          variants: [String] = [], defaultVariant: String? = nil, serviceTiers: [String] = ["standard"]) {
         self.provider = provider
         self.model = model
@@ -68,7 +68,7 @@ struct HeadModelChoice: Codable, Equatable, Sendable, Hashable {
         provider = try container.decode(String.self, forKey: .provider)
         model = try container.decode(String.self, forKey: .model)
         pinOnly = try container.decodeIfPresent(Bool.self, forKey: .pinOnly) ?? false
-        billing = try container.decode(String.self, forKey: .billing)
+        billing = try container.decodeIfPresent(String.self, forKey: .billing)
         variants = try container.decodeIfPresent([String].self, forKey: .variants) ?? []
         defaultVariant = try container.decodeIfPresent(String.self, forKey: .defaultVariant)
         serviceTiers = try container.decodeIfPresent([String].self, forKey: .serviceTiers) ?? []
@@ -167,15 +167,6 @@ enum HeadServiceTier: Equatable, Hashable, Sendable {
         case .fast: "fast"
         case .ultrafast: "ultrafast"
         case let .other(wire): wire
-        }
-    }
-
-    var title: String {
-        switch self {
-        case .standard: "Standard"
-        case .fast: "Fast"
-        case .ultrafast: "Ultrafast"
-        case let .other(wire): wire.prefix(1).uppercased() + wire.dropFirst()
         }
     }
 

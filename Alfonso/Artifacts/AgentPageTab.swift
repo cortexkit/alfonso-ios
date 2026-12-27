@@ -1,3 +1,5 @@
+import Foundation
+
 /// The two views under an agent's asks on its page: its board, and the files
 /// and artifacts under review with it or made by it.
 enum AgentPageTab: String, CaseIterable, Identifiable {
@@ -13,8 +15,8 @@ enum AgentPageTab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .board: "Board"
-        case .artifacts: "Artifacts"
+        case .board: String(localized: .Artifacts.boardTab)
+        case .artifacts: String(localized: .Artifacts.artifactsTab)
         }
     }
 

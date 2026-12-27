@@ -17,7 +17,7 @@ final class ChatDetailSheet: UIViewController, UIPopoverPresentationControllerDe
     private let scroll = UIScrollView()
     private let body = UIStackView()
     private let sentence = ChatDetailUI.label(.subheadline)
-    private let reset = ChatDetailUI.textButton("Reset", style: .subheadline, id: "chat-detail.reset")
+    private let reset = ChatDetailUI.textButton(String(localized: .ChatLevels.detailReset), style: .subheadline, id: "chat-detail.reset")
     private let summary = UIStackView()
     private let widthRow = UIStackView()
     private let widthSetting = UIStackView()
@@ -134,7 +134,7 @@ final class ChatDetailSheet: UIViewController, UIPopoverPresentationControllerDe
         super.viewDidLoad()
         view.backgroundColor = PaperPalette.paper
 
-        heading.text = "Chat detail"
+        heading.text = String(localized: .ChatLevels.chatDetail)
         heading.accessibilityTraits.insert(.header)
         heading.accessibilityIdentifier = "chat-detail.title"
         heading.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
@@ -142,7 +142,7 @@ final class ChatDetailSheet: UIViewController, UIPopoverPresentationControllerDe
         header.isLayoutMarginsRelativeArrangement = true
 
         let intro = ChatDetailUI.label(.subheadline, color: PaperPalette.inkSoft, maximumPointSize: 27)
-        intro.text = "How much of \(agentName)'s work the chat shows."
+        intro.text = String(localized: .ChatLevels.chatDetailAbout(agent: agentName))
         reset.configuration?.background.backgroundColor = PaperPalette.card
         reset.configuration?.background.backgroundInsets = .init(top: 7, leading: 0, bottom: 7, trailing: 0)
         reset.configuration?.background.strokeColor = PaperPalette.hairline
@@ -237,18 +237,18 @@ final class ChatDetailSheet: UIViewController, UIPopoverPresentationControllerDe
         header.directionalLayoutMargins = .init(top: large ? 16 : 12, leading: 20, bottom: large ? 16 : 4, trailing: 12)
         summary.axis = large ? .vertical : .horizontal
         summary.alignment = large ? .leading : .center
-        reset.configuration?.attributedTitle = ChatDetailUI.title("Reset", font: ChatDetailUI.font(.subheadline, maximum: 27, traits: traitCollection))
+        reset.configuration?.attributedTitle = ChatDetailUI.title(String(localized: .ChatLevels.detailReset), font: ChatDetailUI.font(.subheadline, maximum: 27, traits: traitCollection))
         widthSetting.axis = large ? .vertical : .horizontal
         widthSetting.alignment = large ? .fill : .center
     }
 
     private func buildWidthRow() {
         let label = ChatDetailUI.label(.subheadline, weight: .semibold, maximumPointSize: 27)
-        label.text = "Width"
+        label.text = String(localized: .ChatLevels.detailWidth)
         label.accessibilityTraits.insert(.header)
         widthButtons = table.widths.map { width in
             let button = ChatDetailUI.textButton(width.label, style: .footnote, id: "chat-detail.width.\(width.id)")
-            button.accessibilityValue = "\(width.points.formatted()) pt"
+            button.accessibilityValue = String(localized: .ChatLevels.detailWidthPoints(points: SentenceValues().number(width.points, decimals: 0...2)))
             button.addAction(UIAction { [weak self] _ in
                 guard let self else { return }
                 levelStore.setWidth(width.id, forKey: levelKey)
@@ -273,7 +273,7 @@ final class ChatDetailSheet: UIViewController, UIPopoverPresentationControllerDe
 
     private func configureAdvancedButton() {
         var config = UIButton.Configuration.plain()
-        config.title = "Advanced"
+        config.title = String(localized: .ChatLevels.detailAdvanced)
         config.image = UIImage(systemName: advancedOpen ? "chevron.down" : "chevron.right")
         config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 11, weight: .semibold)
         config.imagePlacement = .trailing
@@ -283,7 +283,7 @@ final class ChatDetailSheet: UIViewController, UIPopoverPresentationControllerDe
         advancedButton.configuration = config
         advancedButton.contentHorizontalAlignment = .fill
         advancedButton.accessibilityIdentifier = "chat-detail.advanced"
-        advancedButton.accessibilityValue = advancedOpen ? "Expanded" : "Collapsed"
+        advancedButton.accessibilityValue = advancedOpen ? String(localized: .ChatLevels.detailExpanded) : String(localized: .ChatLevels.detailCollapsed)
         advancedButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
         advancedButton.addAction(UIAction { [weak self] _ in self?.toggleAdvanced() }, for: .touchUpInside)
     }
@@ -308,9 +308,9 @@ final class ChatDetailSheet: UIViewController, UIPopoverPresentationControllerDe
     private func updateAdvancedButton() {
         advancedButton.configuration?.image = UIImage(systemName: advancedOpen ? "chevron.down" : "chevron.right")
         advancedButton.configuration?.attributedTitle = ChatDetailUI.title(
-            "Advanced", font: ChatDetailUI.font(.headline, weight: .semibold, maximum: 28, traits: traitCollection)
+            String(localized: .ChatLevels.detailAdvanced), font: ChatDetailUI.font(.headline, weight: .semibold, maximum: 28, traits: traitCollection)
         )
-        advancedButton.accessibilityValue = advancedOpen ? "Expanded" : "Collapsed"
+        advancedButton.accessibilityValue = advancedOpen ? String(localized: .ChatLevels.detailExpanded) : String(localized: .ChatLevels.detailCollapsed)
     }
 
     private func fitPopover() {
@@ -358,7 +358,7 @@ final class ChatDetailSheet: UIViewController, UIPopoverPresentationControllerDe
                           textSize: traitCollection.preferredContentSizeCategory)
         guard state != shown else { return }
         shown = state
-        let detail = changed ? "changed by you." : level.sentence.replacingOccurrences(of: "{agent}", with: agentName)
+        let detail = changed ? String(localized: .ChatLevels.detailChanged) : level.sentence.replacingOccurrences(of: "{agent}", with: agentName)
         let font = ChatDetailUI.font(.subheadline, maximum: 27, traits: traitCollection)
         let titleFont = ChatDetailUI.font(.subheadline, weight: .semibold, maximum: 27, traits: traitCollection)
         let text = NSMutableAttributedString(string: "\(level.name): ", attributes: [.font: titleFont, .foregroundColor: PaperPalette.ink])

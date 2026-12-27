@@ -125,7 +125,7 @@ final class UserMessageBubbleView: UIView {
         let view = UIImageView(image: micImage)
         view.tintColor = AgentPagePalette.UIColors.inkSoft
         view.contentMode = .center
-        view.accessibilityLabel = "Spoken"
+        view.accessibilityLabel = String(localized: .Chat.messageSpoken)
         view.accessibilityIdentifier = "user-bubble-spoken-mark"
         view.isHidden = true
         return view
@@ -411,11 +411,11 @@ extension UserMessageBubbleView: UITextViewDelegate {
         suggestedActions: [UIMenuElement]
     ) -> UIMenu? {
         let copy = UIAction(
-            title: "Copy", image: UIImage(systemName: "doc.on.doc")
+            title: String(localized: .Chat.messageCopy), image: UIImage(systemName: "doc.on.doc")
         ) { [weak self] _ in
             self?.copyText()
         }
-        let select = UIAction(title: "Select All") { _ in
+        let select = UIAction(title: String(localized: .Chat.messageSelectAll)) { _ in
             textView.selectedRange = NSRange(
                 location: 0, length: textView.attributedText.length)
         }

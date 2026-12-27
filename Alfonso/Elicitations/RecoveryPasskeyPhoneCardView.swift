@@ -11,8 +11,8 @@ final class RecoveryPasskeyPhoneCardView: ApprovalCardBody {
 
     private enum ReadyFailure { case seal, decline, passkeyLeft }
 
-    private let computerName: (ElicitationRecord) -> String
-    private var computer: String { computerName(record) }
+    private let computerName: (ElicitationRecord) -> String?
+    private var computer: String? { computerName(record) }
     private let ownerCheck: DeviceOwnerCheck
     private let attempts: RecoveryPasskeyPhoneAttempts
     private let clock: () -> Date
@@ -30,7 +30,7 @@ final class RecoveryPasskeyPhoneCardView: ApprovalCardBody {
     private var readyFailure: ReadyFailure?
     private var countdown: String?
 
-    init(record: ElicitationRecord, computerName: @escaping (ElicitationRecord) -> String, ownerCheck: DeviceOwnerCheck = .current(),
+    init(record: ElicitationRecord, computerName: @escaping (ElicitationRecord) -> String?, ownerCheck: DeviceOwnerCheck = .current(),
          attempts: RecoveryPasskeyPhoneAttempts, clock: (() -> Date)?, authorize: @escaping (ElicitationRecord) -> Bool,
          canDecline: @escaping (ElicitationRecord) -> Bool, flow: @escaping (ElicitationRecord) -> RecoveryPasskeyPhoneFlow,
          presenter: @escaping () -> UIViewController?, close: @escaping () -> Void,
@@ -87,14 +87,14 @@ final class RecoveryPasskeyPhoneCardView: ApprovalCardBody {
             return
         }
         guard !exporting, let page = presenter(), page.presentedViewController == nil else { return }
-        let confirm = UIAlertController(title: "Leave without saving?", message: "\(computer) has to ask again.", preferredStyle: .alert)
-        confirm.addAction(UIAlertAction(title: "Leave", style: .destructive) { [weak self] _ in
+        let confirm = UIAlertController(title: String(localized: .Elicitations.recoveryLeaveTitle), message: String(localized: .Elicitations.recoveryLeaveText(computer: computer)), preferredStyle: .alert)
+        confirm.addAction(UIAlertAction(title: String(localized: .Elicitations.recoveryLeave), style: .destructive) { [weak self] _ in
             guard let self else { return }
             if let statement = self.statement { self.attempts.abandonRetry(statement) }
             self.removeExport()
             self.close()
         })
-        confirm.addAction(UIAlertAction(title: "Stay", style: .cancel))
+        confirm.addAction(UIAlertAction(title: String(localized: .Elicitations.recoveryStay), style: .cancel))
         page.present(confirm, animated: true)
     }
 
@@ -111,7 +111,7 @@ final class RecoveryPasskeyPhoneCardView: ApprovalCardBody {
             let expires = AskPageUI.caption(expiry, symbol: "clock", font: font(.caption1), color: Palette.amber)
             header[0] = traitCollection.preferredContentSizeCategory.isAccessibilityCategory
                 ? ApprovalUI.column([sender, expires], gap: 6) : AskPageLine(body: sender, trailing: expires, gap: 8)
-            header.append(ApprovalUI.text("\(computer) asks this phone to make the file that restores its vault if every computer is lost. A passkey on this phone locks the file. You keep the file in Files or iCloud Drive.", font(.body), Palette.inkSoft))
+            header.append(ApprovalUI.text(String(localized: .Elicitations.recoveryExplained(computer: computer)), font(.body), Palette.inkSoft))
         } else {
             countdown = statement.map { Copy.expiry($0.expiresAtMillis, now: clock()) }
         }
@@ -120,11 +120,11 @@ final class RecoveryPasskeyPhoneCardView: ApprovalCardBody {
 
     /// The file alone can't bring a lost vault back, so the saved screen says
     /// what else is needed. The desktop shows the same sentence when it saves one.
-    static let fileNotVault = "This file holds your recovery key, not your vault. If you lose every computer, you'll also need a vault backup. Until the desktop can restore it, keep a password file or the 24 words on paper too."
+    static let fileNotVault = String(localized: .Elicitations.recoveryFileNotVault)
 
     /// Shown after the approval is cancelled. It stays above Approve, because
     /// approving again makes another passkey. The desktop says the same.
-    static let passkeyLeft = "No file was made. Your passkey may still be saved."
+    static let passkeyLeft = String(localized: .Elicitations.recoveryPasskeyLeftNoname)
 
     private func content(_ stage: Stage) -> [UIView] {
         switch stage {
@@ -132,9 +132,9 @@ final class RecoveryPasskeyPhoneCardView: ApprovalCardBody {
         case .passkey, .approval, .sealing, .file, .notSaved:
             var result: [UIView] = [ApprovalUI.block(nil, steps(stage), gap: 14)]
             if stage == .file || stage == .notSaved {
-                var controls: [UIView] = [button("Save the file", symbol: "square.and.arrow.down") { $0.save() }]
+                var controls: [UIView] = [button(String(localized: .Elicitations.recoverySaveFile), symbol: "square.and.arrow.down") { $0.save() }]
                 if stage == .notSaved {
-                    controls.append(ApprovalUI.padded(ApprovalUI.text("Not saved yet. The file is only on this screen until you save it.",
+                    controls.append(ApprovalUI.padded(ApprovalUI.text(String(localized: .Elicitations.recoveryNotSavedYet),
                                                                     font(.footnote), Palette.inkSoft), horizontally: 4))
                 }
                 result.append(ApprovalUI.column(controls))
@@ -142,34 +142,34 @@ final class RecoveryPasskeyPhoneCardView: ApprovalCardBody {
             return result
         case .saved:
             return [ApprovalUI.block(nil, [
-                AskPageUI.caption("Saved. Keep it with your important files.", symbol: "checkmark.circle.fill",
+                AskPageUI.caption(String(localized: .Elicitations.recoverySavedTitle), symbol: "checkmark.circle.fill",
                                   font: font(.body, weight: .semibold), color: Palette.ink),
-                ApprovalUI.text("\(computer) shows that your phone made the file.", font(.body), Palette.inkSoft),
+                ApprovalUI.text(String(localized: .Elicitations.recoverySavedShown(computer: computer)), font(.body), Palette.inkSoft),
                 ApprovalUI.text(Self.fileNotVault, font(.body), Palette.ink),
             ]), done()]
         case .noPRF:
-            return [warning("This passkey can't lock a recovery file. \(computer) offers a password file instead."), done()]
+            return [warning(String(localized: .Elicitations.recoveryNoLock(computer: computer))), done()]
         case .expired:
-            return [warning("This request expired. Ask again on \(computer)."), done()]
+            return [warning(String(localized: .Elicitations.recoveryExpired(computer: computer))), done()]
         case .failed: return failure() + [done()]
         case .again:
-            return failure() + [retryAvailable ? button("Try again") { $0.retry() } : done()]
-        case .declining: return [ApprovalUI.progress("Checking…")]
+            return failure() + [retryAvailable ? button(String(localized: .Elicitations.tryAgain)) { $0.retry() } : done()]
+        case .declining: return [ApprovalUI.progress(String(localized: .Elicitations.approvalChecking))]
         }
     }
 
     private func requestRows() -> [UIView] {
         var rows: [UIView] = []
         if let statement, record.isPending {
-            let facts = ["Computer · \(computer)", "Recovery key · \(Copy.recoveryKey(statement.recoveryKeyID))",
-                         "Asked · \(Copy.asked(statement.issuedAtMillis))"]
+            let facts = [String(localized: .Elicitations.recoveryFactComputer(computer: computer)), String(localized: .Elicitations.recoveryFactKey(key: Copy.recoveryKey(statement.recoveryKeyID))),
+                         String(localized: .Elicitations.recoveryFactAsked(time: Copy.asked(statement.issuedAtMillis)))]
             rows.append(ApprovalUI.block(nil, facts.map { ApprovalUI.text($0, font(.body)) }))
         }
         let approval = statement.map { authorize(record) && attempts.available($0, now: nowMillis) } ?? false
         let decline = canDecline(record)
         var controls: [UIView] = []
         if approval {
-            controls.append(button("Approve", check: ownerCheck) { $0.approve() })
+            controls.append(button(String(localized: .Elicitations.actApprove), check: ownerCheck) { $0.approve() })
         }
         switch readyFailure {
         case .seal: rows += failure()
@@ -178,9 +178,9 @@ final class RecoveryPasskeyPhoneCardView: ApprovalCardBody {
         case nil:
             if !approval { rows += failure() }
         }
-        if decline { controls.append(button("Decline", symbol: "xmark.circle", primary: false) { $0.decline() }) }
+        if decline { controls.append(button(String(localized: .Elicitations.actDecline), symbol: "xmark.circle", primary: false) { $0.decline() }) }
         if approval {
-            controls.append(ApprovalUI.padded(ApprovalUI.text("You verify it’s you twice: once for the passkey, once to approve.",
+            controls.append(ApprovalUI.padded(ApprovalUI.text(String(localized: .Elicitations.recoveryTwice),
                                                              font(.footnote), Palette.inkSoft), horizontally: 4))
         }
         rows.append(controls.isEmpty ? done() : ApprovalUI.column(controls))
@@ -196,19 +196,19 @@ final class RecoveryPasskeyPhoneCardView: ApprovalCardBody {
             let icon = AskPageUI.symbol("checkmark.circle.fill", font: font, color: PaperPalette.moss)
             let mark = AskPageFixedView(icon, width: icon.image?.size.width ?? font.lineHeight, height: font.lineHeight)
             let label = ApprovalUI.text(text, font)
-            label.accessibilityValue = "Complete"
+            label.accessibilityValue = String(localized: .Elicitations.recoveryStepDone)
             return AskPageLine(leading: mark, body: label)
         }
-        var result = [step("Passkey", pending: stage == .passkey)]
-        if stage != .passkey { result.append(step("Approval", pending: stage == .approval)) }
+        var result = [step(String(localized: .Elicitations.recoveryStepPasskey), pending: stage == .passkey)]
+        if stage != .passkey { result.append(step(String(localized: .Elicitations.recoveryStepApproval), pending: stage == .approval)) }
         if stage != .passkey && stage != .approval {
-            result.append(step("Sealing the file on \(computer)", pending: stage == .sealing))
+            result.append(step(String(localized: .Elicitations.recoverySealing(computer: computer)), pending: stage == .sealing))
         }
         return result
     }
 
     private func failure() -> [UIView] {
-        [warning("Couldn't make the file")]
+        [warning(String(localized: .Elicitations.recoveryFailed))]
     }
 
     private func warning(_ text: String) -> UIView {
@@ -223,7 +223,7 @@ final class RecoveryPasskeyPhoneCardView: ApprovalCardBody {
         }
     }
 
-    private func done() -> UIView { button("Done") { $0.requestClose() } }
+    private func done() -> UIView { button(String(localized: .Elicitations.actDone)) { $0.requestClose() } }
 
     private func font(_ style: UIFont.TextStyle, weight: UIFont.Weight = .regular) -> UIFont {
         if style == .body {

@@ -263,7 +263,7 @@ private final class MentionSuggestionRow: UIControl {
         ])
         update(typed: typed, rule: rule, outsider: outsider)
         isAccessibilityElement = true
-        accessibilityLabel = target.kind == .everyone ? "Mention everyone in this room" : "Mention \(target.name)"
+        accessibilityLabel = target.kind == .everyone ? String(localized: .Mentions.writingMentionEverybody) : String(localized: .Mentions.writingMention(name: target.name))
         accessibilityHint = target.detail
         accessibilityTraits = .button
         accessibilityIdentifier = "mention-suggestion-\(target.name)"

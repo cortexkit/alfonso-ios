@@ -159,9 +159,9 @@ extension ChatTakeBack.Stay {
     /// What the person is told, unless the message itself says it.
     func words(agentName: String) -> String? {
         switch self {
-        case .delivered: "\(agentName) already has this message."
-        case .unavailable: "Couldn't take the message back. Try again."
-        case .unsupported: "\(agentName) can't give this message back."
+        case .delivered: String(localized: .Chat.takeBackLate(name: agentName))
+        case .unavailable: String(localized: .Chat.takeBackFailed)
+        case .unsupported: String(localized: .Chat.takeBackUnsupported(name: agentName))
         case .unknown: nil
         }
     }

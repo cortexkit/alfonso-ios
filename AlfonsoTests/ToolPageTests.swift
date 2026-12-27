@@ -382,7 +382,7 @@ struct ToolPageTests {
     @Test(arguments: ["read-picture", "read-picture-without-media"])
     func aPageThatDrawsThePictureItselfShowsItOnce(_ name: String) async throws {
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/aft-provider-views-read-picture-v1-pretag")
+            .appendingPathComponent("Fixtures/aft-provider-views-read-picture-v1")
         func read(_ path: String) throws -> Any {
             try JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent(path)), options: .fragmentsAllowed)
         }

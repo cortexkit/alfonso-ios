@@ -166,8 +166,9 @@ private actor SignInActionVault: ManagementClient {
         #expect(SignInsWords.stateLine(.signedOut) == "Signed out")
         #expect(SignInsWords.elsewhere(.signedOut, computer: "Work MacBook") == nil)
         #expect(SignInsWords.stateLine(.other("resting")) == "Not working")
-        #expect(SignInsDates.day(SignInsDates.date(ms: 1_704_067_200_000), timeZone: .gmt) == "1\u{00A0}Jan")
-        #expect(SignInsDates.moment(SignInsDates.date(ms: 1_700_000_000_000), timeZone: .gmt)
+        let british = Locale(identifier: "en_GB")
+        #expect(SignInsDates.day(SignInsDates.date(ms: 1_704_067_200_000), timeZone: .gmt, locale: british) == "1\u{00A0}Jan")
+        #expect(SignInsDates.moment(SignInsDates.date(ms: 1_700_000_000_000), timeZone: .gmt, locale: british)
             == "14 Nov 2023 at 22:13")
     }
 

@@ -23,7 +23,7 @@ struct TranscriptAskQuestion: Equatable {
         }
     }
 
-    var formDetail: String? { questionCount.map { $0 == 1 ? "1 question" : "\($0) questions" } }
+    var formDetail: String? { questionCount.map { String(localized: .Chat.askCardQuestions(count: $0)) } }
 
     private static func input(_ call: AgentToolCall) -> [String: Any]? {
         let projected = call.input.flatMap(ToolCallJSON.decode) as? [String: Any]
@@ -96,7 +96,7 @@ final class TranscriptAskCard: UIControl {
         layer.borderWidth = 0.5
         glyph.tintColor = AgentPagePalette.UIColors.inkFaint
         glyph.contentMode = .center
-        caption.text = "Asks you"
+        caption.text = String(localized: .Chat.askAsksYou)
         detail.text = question.formDetail
         for label in [caption, detail, statusLabel] {
             label.font = .systemFont(ofSize: 12)
@@ -145,27 +145,28 @@ final class TranscriptAskCard: UIControl {
         switch record {
         case .checking:
             askID = nil
-            status = "Checking…"
+            status = String(localized: .Chat.askChecking)
         case .notFiled:
             askID = nil
-            status = "This ask wasn't filed."
+            status = String(localized: .Chat.askNotFiled)
         case .closed:
             askID = nil
             // An older computer doesn't let the person read another Fonso's
             // question, so the phone can't know whether it's over.
-            status = recipient.map { "\($0.name ?? "The other Fonso") answers it, not you." } ?? "Closed"
+            status = recipient.map { String(localized: .Chat.askNotYours(name: $0.name)) } ?? String(localized: .Chat.askCardClosed)
         case .filed(let id):
             askID = id
             if isOpen {
                 waiting = true
-                status = "Waiting for your answer"
+                status = String(localized: .Chat.askWaitingYou)
             } else if let recipient, ask?.isPending == true {
-                status = "Waiting for \(recipient.name ?? "the other Fonso") to answer"
+                status = String(localized: .Chat.askWaitingFor(name: recipient.name))
             } else if let ask {
                 let isForm = question.questionCount != nil || AskForm.isForm(ask)
                 switch AskDetailView.terminalOutcome(ask) {
                 case .answered:
-                    let answered = recipient.map { "\($0.answerer ?? "Another Fonso") answered" } ?? "You answered"
+                    let answered = recipient.map { String(localized: .Chat.askCardAnswered(name: $0.answerer)) }
+                        ?? String(localized: .Chat.askYouAnswered)
                     if !isForm, let answer = ask.answer, let option = ask.options?.first(where: { $0.label == answer }) {
                         status = "\(answered) · \(option.label)"
                     } else {
@@ -180,10 +181,10 @@ final class TranscriptAskCard: UIControl {
                 case .cancelled, .dismissed:
                     status = AskDetailView.outcomeState(ask)
                 case .other:
-                    status = ask.state.flatMap { $0.lowercased() == "answered" ? nil : $0 } ?? "Resolved"
+                    status = ask.state.flatMap { $0.lowercased() == "answered" ? nil : $0 } ?? String(localized: .Chat.askResolved)
                 }
             } else {
-                status = "Checking…"
+                status = String(localized: .Chat.askChecking)
             }
         }
         statusLabel.text = status
@@ -193,22 +194,25 @@ final class TranscriptAskCard: UIControl {
         var settled = !waiting
         if case .checking = record { settled = false }
         if settled, case .filed = record, ask == nil || recipient != nil && ask?.isPending == true { settled = false }
-        let verb = settled ? "Asked" : "Asks"
         if let recipient {
             let line = AgentNameLine.write { names in
-                "\(verb) \(recipient.name.map { names.mark($0, as: recipient.id) } ?? "another Fonso")"
+                let name = recipient.name.map { names.mark($0, as: recipient.id) }
+                return String(localized: settled ? .Chat.askAsked(name: name) : .Chat.askAsks(name: name))
             }
             InlineCreature.show(line, in: caption, side: 14) { _ in recipient.creature }
         } else {
-            caption.text = verb + " you"
+            caption.text = String(localized: settled ? .Chat.askAskedYou : .Chat.askAsksYou)
         }
         glyph.alpha = settled ? 0.5 : 1
         let tappable = askID != nil && open != nil
         isUserInteractionEnabled = tappable
         accessibilityTraits = tappable ? .button : .staticText
         let ending = status.last.map { ".?!…".contains($0) } == true ? "" : "."
-        accessibilityLabel = "\(recipient.map { "Ask to \($0.name ?? "another Fonso")" } ?? "Ask"): \(question.text.trimmingCharacters(in: .whitespacesAndNewlines)) \(status)\(ending)"
-        accessibilityHint = tappable ? "Double-tap to open." : nil
+        let asked = question.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let spoken = recipient.map { String(localized: .Chat.askSaidTo(name: $0.name, question: asked)) }
+            ?? String(localized: .Chat.askSaid(question: asked))
+        accessibilityLabel = "\(spoken) \(status)\(ending)"
+        accessibilityHint = tappable ? String(localized: .Chat.askOpenHint) : nil
     }
 
     override func accessibilityActivate() -> Bool {

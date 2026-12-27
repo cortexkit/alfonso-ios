@@ -12,7 +12,7 @@ extension ConfigurationPage {
                     page.show([V.paragraph(W.skillsUnavailable)], footer: nil)
                     return
                 }
-                page.show([V.section("Source", rows: [V.row(source.label, lines: [reference])])], footer: nil)
+                page.show([V.section(String(localized: .Configuration.makeupSkillFrom), rows: [V.row(source.label, lines: [reference])])], footer: nil)
             }
         }
         page.onVisible = { [weak model] in model?.onChildChange = draw; draw() }
@@ -49,14 +49,14 @@ extension ConfigurationPage {
         let current = edit?.delivery ?? item.delivery
         if locked {
             // A mandatory tool that can't be served here isn't in the tool list, so say why instead.
-            let line = capabilityState(item) ?? "Always in the tool list."
+            let line = capabilityState(item) ?? String(localized: .Configuration.makeupAlways)
             content.append(V.label(line, style: .footnote, color: PaperPalette.inkSoft))
         } else if let delivery = Wire.Delivery(rawValue: current) {
             let explanation: String
             switch delivery {
-            case .direct: explanation = "Puts the tools in the tool list."
-            case .pinned: explanation = "Adds one line to the prompt; \(model.agent?.name ?? "the Fonso") calls them in a code program."
-            case .search: explanation = "Leaves them for knowhow to find."
+            case .direct: explanation = String(localized: .Configuration.makeupDirectDoes)
+            case .pinned: explanation = String(localized: .Configuration.makeupPinnedDoes(name: model.agent?.name))
+            case .search: explanation = String(localized: .Configuration.makeupSearchDoes)
             }
             let deliveries = item.deliveries.compactMap(Wire.Delivery.init(rawValue:))
             if canEdit, !deliveries.isEmpty {
@@ -64,7 +64,7 @@ extension ConfigurationPage {
                 control.selectedSegmentIndex = deliveries.firstIndex(of: delivery) ?? UISegmentedControl.noSegment
                 control.backgroundColor = PaperPalette.card
                 control.selectedSegmentTintColor = PaperPalette.amberWash
-                let title = "How \(model.agent?.name ?? "the Fonso") gets it"
+                let title = String(localized: .Configuration.makeupHow(name: model.agent?.name))
                 control.accessibilityLabel = title
                 control.addAction(UIAction { [weak model, weak control] _ in
                     guard let index = control?.selectedSegmentIndex, deliveries.indices.contains(index) else { return }
@@ -92,7 +92,7 @@ extension ConfigurationPage {
                     }
                 } : nil)
             }
-            content.append(V.section("Served by", rows: rows))
+            content.append(V.section(String(localized: .Configuration.makeupServedBy), rows: rows))
         }
         // After a Served by change these are the new module's tools, all
         // checked until the person unticks one; switching back shows the saved ones.
@@ -101,7 +101,7 @@ extension ConfigurationPage {
             let rows = tools.map { tool in
                 let checked = !unticked.contains(tool.name)
                 let known = Wire.Delivery(rawValue: current) != nil && Wire.ItemState(rawValue: item.state) != nil
-                return V.row(tool.name, lines: checked ? [] : ["unchecked by you"], checked: locked || !known ? nil : checked,
+                return V.row(tool.name, lines: checked ? [] : [String(localized: .Configuration.makeupToolUnchecked)], checked: locked || !known ? nil : checked,
                              disabled: !canEdit && !locked, toggle: canEdit ? { [weak model] in
                     model?.change(key) {
                         var tools = Set(unticked)
@@ -110,7 +110,7 @@ extension ConfigurationPage {
                     }
                 } : nil)
             }
-            content.append(V.section("Tools", rows: rows))
+            content.append(V.section(String(localized: .Configuration.makeupTabTools), rows: rows))
         }
         if let clash = model.nameClash, clash.keys.contains(key) {
             content.append(V.paragraph(clash.detail, color: PaperPalette.brick))

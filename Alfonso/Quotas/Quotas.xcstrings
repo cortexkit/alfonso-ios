@@ -671,6 +671,18 @@
         }
       }
     },
+    "quota_no_reading_yet": {
+      "comment": "Below an account’s name in place of its figures: they were never read. After a middle dot follows a sentence with the reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reading yet"
+          }
+        }
+      }
+    },
     "quota_of_left": {
       "comment": "Beside a limit that several accounts share out: how many accounts’ worth is left together, such as “2.2 of 5 left”. accounts: how many there are.",
       "extractionState": "manual",

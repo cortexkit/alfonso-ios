@@ -30,19 +30,29 @@ enum VaultAccessCardPresentation {
             code = NSRange(location: prefix.utf16.count, length: spelling.utf16.count)
         }
 
+        /// `sentence` gets a stand-in for the literal, which the page draws in letters of its own.
+        init(literal: VaultAccessLiteral, in sentence: (String) -> LocalizedStringResource) {
+            let around = SentenceAround(sentence)
+            self.init(around.before, literal: literal, around.after)
+        }
+
+        init(code: String, in sentence: (String) -> LocalizedStringResource) {
+            self.init(literal: VaultAccessLiteral(value: code), in: sentence)
+        }
+
         func expanded() -> Words {
             guard let literal else { return self }
             return Words(prefix, literal: literal, suffix, expanded: true)
         }
     }
 
-    static let grantsHeading = "It will be able to:"
-    static let noGrants = "It asks for no access. You can give it access later."
-    static let unreadable = "This request can't be read here, so it can't be approved."
-    static let expired = "This request has expired. Start it again where you began it."
-    static let alreadyAnswered = "This request was already answered."
-    static let unconfirmed = "Couldn't confirm the approval."
-    static let wrongComputer = "This request didn't come from the computer that holds your vault."
+    static let grantsHeading = String(localized: .Elicitations.accessCan)
+    static let noGrants = String(localized: .Elicitations.accessNothing)
+    static let unreadable = String(localized: .Elicitations.accessUnreadable)
+    static let expired = String(localized: .Elicitations.accessExpired)
+    static let alreadyAnswered = String(localized: .Elicitations.codeDecided)
+    static let unconfirmed = String(localized: .Elicitations.approvalUnconfirmed)
+    static let wrongComputer = String(localized: .Elicitations.accessWrongComputer)
 
     static func statement(_ record: ElicitationRecord) -> VaultAccessStatement? {
         record.inputsUnreadable || record.inputSupplied ? nil : record.vaultAccess
@@ -53,48 +63,48 @@ enum VaultAccessCardPresentation {
         case .enroll:
             if let displayName = statement.displayName {
                 if displayName.unicodeScalars.contains(where: { "‘’‚‛“”„‟".unicodeScalars.contains($0) }) {
-                    return Words("Add the plugin ", code: displayName, "?")
+                    return Words(code: displayName) { .Elicitations.accessAddCode(name: $0) }
                 }
-                return Words("Add the plugin “\(displayName)”?")
+                return Words(String(localized: .Elicitations.accessAdd(name: displayName)))
             }
-            return Words("Add the plugin ", code: statement.finalName ?? "", "?")
+            return Words(code: statement.finalName ?? "") { .Elicitations.accessAddCode(name: $0) }
         case .grant:
             if statement.principal.utf8.starts(with: "enrolled:".utf8) {
                 let plugin = String(decoding: statement.principal.utf8.dropFirst("enrolled:".utf8.count), as: UTF8.self)
-                return Words("Give the plugin ", code: plugin, " more access?")
+                return Words(code: plugin) { .Elicitations.accessGivePlugin(name: $0) }
             }
             let module = String(decoding: statement.principal.utf8.dropFirst("reserved:".utf8.count), as: UTF8.self)
-            if let name = ModuleNames.knownName(for: module) { return Words("Give \(name) more access?") }
-            return Words("Give the module ", code: module, " more access?")
+            if let name = ModuleNames.knownName(for: module) { return Words(String(localized: .Elicitations.accessGivePart(name: name))) }
+            return Words(code: module) { .Elicitations.accessGiveModule(name: $0) }
         }
     }
 
-    static func names(_ statement: VaultAccessStatement, computer: String) -> [Words] {
+    static func names(_ statement: VaultAccessStatement, computer: String?) -> [Words] {
         guard let final = statement.finalName else { return [] }
-        var lines = [Words("Its name on \(computer): ", code: final)]
+        var lines = [Words(code: final) { .Elicitations.accessItsName(computer: computer, name: $0) }]
         if let proposed = statement.proposedName, proposed != final {
-            lines.append(Words("It asked for the name ", code: proposed, "."))
+            lines.append(Words(code: proposed) { .Elicitations.accessAskedForName(name: $0) })
         }
         return lines
     }
 
     static func grant(_ grant: VaultAccessStatement.Grant) -> Words {
         switch (grant.selectorKind, grant.operation) {
-        case (.exact, .read): Words("Read ", code: grant.selector)
-        case (.exact, .list): Words("See that ", code: grant.selector, " exists, without reading it")
-        case (.category, .read): Words("Read every secret in ", code: grant.selector)
-        case (.category, .list): Words("See the secrets in ", code: grant.selector, ", without reading them")
+        case (.exact, .read): Words(code: grant.selector) { .Elicitations.accessReads(name: $0) }
+        case (.exact, .list): Words(code: grant.selector) { .Elicitations.accessSees(name: $0) }
+        case (.category, .read): Words(code: grant.selector) { .Elicitations.accessReadsGroup(name: $0) }
+        case (.category, .list): Words(code: grant.selector) { .Elicitations.accessSeesGroup(name: $0) }
         }
     }
 
     static func computer(_ statement: VaultAccessStatement, members: SecretVaultMembers, names: [String]) -> Words? {
         guard let member = statement.computer else { return nil }
         guard let index = members.computer(named: member), names.indices.contains(index), !names[index].isEmpty else {
-            return Words("On a computer this app doesn't know")
+            return Words(String(localized: .Elicitations.accessOnUnknown))
         }
         let name = VaultAccessLiteral(value: names[index], monospaced: false)
-        if !name.canExpand, name.spelling(expanded: false) == names[index] { return Words("On \(names[index])") }
-        return Words("On ", literal: name)
+        if !name.canExpand, name.spelling(expanded: false) == names[index] { return Words(String(localized: .Elicitations.approvalOn(computer: names[index]))) }
+        return Words(literal: name) { .Elicitations.approvalOn(computer: $0) }
     }
 
     static func expiry(_ millis: Int64, now: Date, calendar: Calendar = .current) -> String {
@@ -104,29 +114,29 @@ enum VaultAccessCardPresentation {
         format.timeZone = calendar.timeZone
         format.locale = Locale(identifier: "en_US_POSIX")
         format.dateFormat = calendar.isDate(date, inSameDayAs: now) ? "HH:mm" : "MMM d, HH:mm"
-        return "Open until \(format.string(from: date))"
+        return String(localized: .Elicitations.accessOpenUntil(time: format.string(from: date)))
     }
 
     static func approved(_ kind: VaultAccessStatement.Kind) -> String {
-        kind == .enroll ? "Approved. The plugin can sign in now." : "Approved. It can use this access now."
+        String(localized: kind == .enroll ? .Elicitations.accessAddedPlugin : .Elicitations.accessGiven)
     }
 
     static func outcome(_ outcome: VaultAccessOutcome, statement: VaultAccessStatement,
-                          computer: String = "the computer") -> Words? {
+                          computer: String? = nil) -> Words? {
         switch outcome {
         case .approved: Words(approved(statement.kind))
         case .couldNotConfirm: Words(unconfirmed)
         case .refused(.expired): Words(expired)
         case .refused(.alreadyDecided): Words(alreadyAnswered)
         case .refused(.statementChanged), .refused(.principalNotEnrolled), .refused(.notFound):
-            Words("Something changed on the computer since this card was made. Start it again where you began it.")
+            Words(String(localized: .Elicitations.codeChanged))
         case .refused(.enrollmentNameInUse), .refused(.enrollmentNameHasGrants):
-            statement.finalName.map { Words("Another plugin already has the name ", code: $0, ". Start it again with another name.") }
-                ?? Words("The computer didn't accept the approval, so nothing changed.")
-        case .refused(.phoneNotAttested): Words("Only a release build of Alfonso can approve this.")
-        case .refused: Words("The computer didn't accept the approval, so nothing changed.")
-        case .notSent: Words("The approval didn't reach the computer, so nothing changed. You can approve again.")
-        case .notAnswerable: Words("This request changed or closed while you were approving. Nothing was sent.")
+            statement.finalName.map { Words(code: $0) { .Elicitations.accessNameTaken(name: $0) } }
+                ?? Words(String(localized: .Elicitations.accessNotAccepted))
+        case .refused(.phoneNotAttested): Words(String(localized: .Elicitations.codeNotGenuine))
+        case .refused: Words(String(localized: .Elicitations.accessNotAccepted))
+        case .notSent: Words(String(localized: .Elicitations.accessNotSent))
+        case .notAnswerable: Words(String(localized: .Elicitations.accessRequestChanged))
         case .unprovenHome: Words(wrongComputer)
         case .signingFailed(.cancelled): nil
         case .signingFailed(.keyUnavailable(let state)): Words(state.sentence)
@@ -136,7 +146,7 @@ enum VaultAccessCardPresentation {
         }
     }
 
-    private static func registrationRefusal(_ refusal: SecretRefusal, computer: String) -> String {
-        SecretUseCard.vaultRefusalLine(refusal, computer: computer).replacingOccurrences(of: "Nothing was allowed.", with: "Nothing was approved.")
+    private static func registrationRefusal(_ refusal: SecretRefusal, computer: String?) -> String {
+        String(localized: .Elicitations.accessNothingApproved(why: refusal.sentence(computer: computer ?? SecretUseCard.unnamedComputer)))
     }
 }

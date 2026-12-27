@@ -11,15 +11,6 @@ struct PeerThreadMessage: Decodable, Equatable, Identifiable, Sendable {
     let readAt: Int64?
     let replyToId: String?
     let urgency: String?
-
-    var urgencyLabel: String? {
-        switch urgency {
-        case "urgent", "high": "Urgent"
-        case "normal": "Normal priority"
-        case "low": "Low priority"
-        default: nil
-        }
-    }
 }
 
 struct PeerThreadReply: Decodable, Equatable, Sendable {
@@ -68,13 +59,6 @@ extension ManagementClient {
 final class PeerThreadModel {
     enum Problem: Equatable {
         case refused, unavailable
-
-        var explanation: String {
-            switch self {
-            case .refused: "The computer didn’t allow this conversation to open."
-            case .unavailable: "Couldn’t load the conversation."
-            }
-        }
     }
 
     /// Oldest first.

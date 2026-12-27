@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import SwiftUI
+import SubcChatAskSupport
 import Testing
 import UIKit
 @testable import Alfonso
@@ -38,11 +39,13 @@ private actor PollClient: ManagementClient {
     private var waits: [String: [UUID: CheckedContinuation<Void, Error>]] = [:]
     private let cancelsHeldCalls: Bool
     private let servesNotices: Bool
+    private let consentRecord: Data?
     private var cancellations: [String: Int] = [:]
 
-    init(cancelsHeldCalls: Bool = false, servesNotices: Bool = false) {
+    init(cancelsHeldCalls: Bool = false, servesNotices: Bool = false, consentRecord: Data? = nil) {
         self.cancelsHeldCalls = cancelsHeldCalls
         self.servesNotices = servesNotices
+        self.consentRecord = consentRecord
     }
 
     func isOperationAvailable(_ method: String) async -> Bool {
@@ -112,7 +115,7 @@ private actor PollClient: ManagementClient {
         case FedOperation.consentListPending.rawValue:
             return ConsentFixture.list([ConsentFixture.record()])
         case FedOperation.consentGet.rawValue:
-            return ConsentFixture.data(ConsentFixture.record())
+            return consentRecord ?? ConsentFixture.data(ConsentFixture.record())
         case FedOperation.noticeList.rawValue:
             return Data("{\"notices\":[]}".utf8)
         case FedOperation.roomsListForUser.rawValue:
@@ -883,9 +886,13 @@ private actor PollClient: ManagementClient {
     }
 
     @Test func consentDetailPausesInBackgroundAndReadsOnReturn() async throws {
-        let client = PollClient()
+        // ElicitationScreen polls the saved-key page; ApprovalDesk reads ordinary approvals.
+        var wire = ConsentFixture.record()
+        wire[ElicitationWireKeys.kind] = ElicitationWireKeys.kindSecretUse
+        let client = PollClient(consentRecord: ConsentFixture.data(wire))
         let sleeper = PollSleeper()
-        let page = ElicitationScreen(elicitationID: "eli_1", store: ElicitationStore(client: client), sleep: { await sleeper.sleep($0) })
+        let store = ElicitationStore(client: client, now: { Date(timeIntervalSince1970: 1_700_000_100) })
+        let page = ElicitationScreen(elicitationID: "eli_1", store: store, sleep: { await sleeper.sleep($0) })
         let window = try mount(page)
         defer { unmount(window); sleeper.release() }
         try await requireEventually { sleeper.durations.count == 1 }

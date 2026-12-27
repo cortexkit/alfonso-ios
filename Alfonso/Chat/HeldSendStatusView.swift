@@ -21,7 +21,7 @@ final class HeldSendStatusView: UIView {
         label.textColor = presentation.isUnsent ? .systemRed : AgentPagePalette.UIColors.inkSoft
         addSubview(label)
         if presentation.hasAction {
-            button.setTitle("Send again", for: .normal)
+            button.setTitle(String(localized: .Chat.offerSendAgain), for: .normal)
             button.titleLabel?.font = .systemFont(ofSize: 13, weight: .semibold)
             button.tintColor = .systemRed
             button.accessibilityIdentifier = "held-send-again"

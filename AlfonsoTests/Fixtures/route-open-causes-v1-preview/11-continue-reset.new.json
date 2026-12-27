@@ -1,0 +1,1 @@
+{"result":{"detail":{"waiting_for":"saved_reset","causes":[{"code":"reset_in_progress","group":"wait"}]},"kind":"hold","routing_code":"account_pool_exhausted","until_ms":1798000005000}}

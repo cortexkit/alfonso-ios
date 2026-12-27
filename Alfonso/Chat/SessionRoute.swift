@@ -62,6 +62,8 @@ enum SessionRouteResolver {
 @MainActor @Observable
 final class ChatReadPresentation {
     var isDenied = false
+    /// The computer's own reason why the chat may not be read. It's set before ``isDenied``, which is what the pages go by.
+    var refusal: RefusalReason?
     private(set) var fallback: ModelFallbackRound?
     @ObservationIgnored private(set) var headRevision: UInt64 = 0
 
@@ -101,7 +103,7 @@ final class SessionRouteLifetime: @unchecked Sendable {
     var readRefusedAfterMove: Bool { lock.withLock { readMoved } }
     var chatNotReadable: Bool { lock.withLock { readDenied } }
 
-    @MainActor func refuseChatReads() async {
+    @MainActor func refuseChatReads(because reason: RefusalReason? = nil) async {
         let watches = lock.withLock {
             guard active, !readMoved, !readDenied else { return nil as [@Sendable () -> Void]? }
             readDenied = true
@@ -111,6 +113,7 @@ final class SessionRouteLifetime: @unchecked Sendable {
         }
         guard let watches else { return }
         for cancel in watches { cancel() }
+        readPresentation.refusal = reason
         readPresentation.isDenied = true
         readPresentation.acceptHead(nil)
         await onChatNotReadable?()
@@ -295,7 +298,8 @@ struct SessionRouteClient: ManagementClient {
 
     private func noteReadRefusal(_ error: any Error, method: String) async {
         switch ChatLoadProblem(error) {
-        case .chatNotReadable where isChatRead(method): await lifetime.refuseChatReads()
+        case .chatNotReadable where isChatRead(method):
+            await lifetime.refuseChatReads(because: RefusalReason(error, from: ChatRouting.readerModule))
         case .agentMoved where ModuleRoutedClient.sessionReadOperations.contains(method): await noteReadMoved()
         default: break
         }
@@ -368,9 +372,7 @@ private struct SessionRouteWatch: ManagementWatch {
     func cancel() async { await base.cancel() }
 }
 
-struct SessionRoutePending: LocalizedError {
-    var errorDescription: String? { "Looking for this chat. Retrying…" }
-}
+struct SessionRoutePending: Error {}
 
 enum SessionRouteRefusal {
 

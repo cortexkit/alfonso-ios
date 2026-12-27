@@ -16,7 +16,7 @@ struct ConnectionToolRows {
     func section(_ review: ConnectionToolReview, waiting: Int, approval: Approval,
                  feedback: ConnectionPageCopy.Feedback?, retry: @escaping () -> Void) -> [MenuBox] {
         guard waiting > 0 || !review.tools.isEmpty || review.unshown > 0 || feedback != nil else { return [] }
-        var boxes = [layout.heading("New tools")]
+        var boxes = [layout.heading(String(localized: .Connections.connToolsHeading))]
         let tools = review.shown
         if !tools.isEmpty {
             boxes.append(layout.note(ConnectionPageCopy.toolsNeedApproval).inset(bottom: 10))
@@ -24,7 +24,7 @@ struct ConnectionToolRows {
                 layout.group(tools.enumerated().map { index, tool in row(tool, divider: index < tools.count - 1) })
             })
         } else if waiting > 0 {
-            boxes.append(layout.note(ConnectionPageCopy.waitingTools(waiting) + "."))
+            boxes.append(layout.note(ConnectionPageCopy.waitingToolsSentence(waiting)))
         }
         if review.later > 0 { boxes.append(layout.note(ConnectionPageCopy.laterTools(review.later)).inset(top: 8)) }
         if review.unshown > 0 {
@@ -33,11 +33,11 @@ struct ConnectionToolRows {
         switch review.status {
         case .loading where tools.isEmpty && feedback?.spinning != true: boxes.append(layout.spinner().inset(top: 8))
         case .listing:
-            boxes.append(layout.note("Checking for tools…").inset(top: 8))
-            boxes.append(layout.link("Refresh", id: "connection-tools-retry", perform: retry).inset(top: 8))
+            boxes.append(layout.note(String(localized: .Connections.connToolsChecking)).inset(top: 8))
+            boxes.append(layout.link(String(localized: .Connections.connToolsRefresh), id: "connection-tools-retry", perform: retry).inset(top: 8))
         case .failed:
-            boxes.append(layout.note("Couldn't load the tools.").inset(top: 8))
-            boxes.append(layout.link("Try again", id: "connection-tools-retry", perform: retry).inset(top: 8))
+            boxes.append(layout.note(String(localized: .Connections.connToolsNotLoaded)).inset(top: 8))
+            boxes.append(layout.link(String(localized: .Connections.tryAgain), id: "connection-tools-retry", perform: retry).inset(top: 8))
         case .idle, .loading, .loaded, .unavailable: break
         }
         if let feedback {
@@ -54,21 +54,21 @@ struct ConnectionToolRows {
     }
 
     private func row(_ tool: ConnectionWire.WaitingTool, divider: Bool) -> MenuBox {
-        let kind = layout.note(tool.onlyReads ? "Reads" : "Changes")
+        let kind = layout.note(tool.onlyReads ? String(localized: .Connections.connToolOnlyReads) : String(localized: .Connections.connToolMakesChanges))
         let head = layout.pair(trailing: kind) { width in
             layout.body(ConnectionToolText.shown(name: tool.name), width: width, weight: .semibold)
         }
         var lines = [head]
-        if tool.hasChanged { lines.append(layout.note("This tool has changed.", width: layout.inside, color: PaperPalette.warning)) }
+        if tool.hasChanged { lines.append(layout.note(String(localized: .Connections.connToolChanged), width: layout.inside, color: PaperPalette.warning)) }
         if let words = tool.serverWords {
             // Set apart in a box of its own, so nothing the server writes can pass for the app's text.
             let inset: CGFloat = 12
             let text = literal(ConnectionToolText.shown(words: words), width: max(1, layout.inside - 2 * inset))
-            lines.append(layout.note("The server says:", width: layout.inside))
+            lines.append(layout.note(String(localized: .Connections.connToolServerSays), width: layout.inside))
             lines.append(text.inset(x: inset, top: 10, bottom: 10, width: layout.inside)
                 .card(.init(radius: 12, fill: PaperPalette.paper, border: .hairline, shadow: nil)))
         } else {
-            lines.append(layout.note("The server says nothing about it.", width: layout.inside))
+            lines.append(layout.note(String(localized: .Connections.connToolServerSilent), width: layout.inside))
         }
         return layout.padded(.column(lines, gap: 5, width: layout.inside), divider: divider)
     }
@@ -138,45 +138,50 @@ enum ConnectionToolText {
 }
 
 extension ConnectionPageCopy {
-    static let toolsNeedApproval = "No Fonso can use these tools before you approve them."
+    static let toolsNeedApproval = String(localized: .Connections.connToolsNeedApproval)
 
     static func waitingTools(_ count: Int) -> String {
-        count == 1 ? "1 new tool waits for your approval" : "\(count.formatted()) new tools wait for your approval"
+        String(localized: .Connections.connToolsWaiting(count: count))
+    }
+
+    static func waitingToolsSentence(_ count: Int) -> String {
+        String(localized: .Connections.connToolsWaitingSentence(count: count))
     }
 
     static func approveTools(_ count: Int) -> String {
-        count == 1 ? "Approve 1 tool" : "Approve \(count.formatted()) tools"
+        String(localized: .Connections.connToolsApprove(count: count))
     }
 
-    static func approveOnComputer(_ computer: String) -> String { "Approve them in Alfonso on \(computer)." }
+    static func approveOnComputer(_ computer: String) -> String { String(localized: .Connections.connToolsApproveThere(computer: computer)) }
 
     static func laterTools(_ count: Int) -> String {
-        count == 1 ? "1 more tool is shown after you approve these." : "\(count.formatted()) more tools are shown after you approve these."
+        String(localized: .Connections.connToolsLater(count: count))
     }
 
     static func unshownTools(_ count: Int, computer: String) -> String {
-        count == 1 ? "1 tool can't be shown in full on this phone, so it can't be approved here. Approve it in Alfonso on \(computer)."
-            : "\(count.formatted()) tools can't be shown in full on this phone, so they can't be approved here. Approve them in Alfonso on \(computer)."
+        String(localized: .Connections.connToolsUnshown(count: count, computer: computer))
     }
 
+    /// These sentences stand beside the button that approves the tools, so they say only what the app knows itself and never a reason
+    /// of the computer.
     static func toolFeedback(_ feedback: ConnectionMutationFeedback, computer: String) -> Feedback? {
         switch feedback {
-        case .saving: return .init(line: "Approving…", spinning: true)
-        case .checking: return .init(line: "Checking whether the tools were approved…", spinning: true)
-        case .unconfirmed: return .init(line: "Couldn't check whether the tools were approved.")
-        case .savedRefreshUnavailable: return .init(line: "Approved.")
-        case .toolsChanged: return .init(line: "These tools changed while you were looking. Please check them again.")
-        case .toolsStillWaiting: return .init(line: "No answer came, and the tools still wait. You can approve them again.")
-        case .declined, .checkUnavailable: return .init(line: "Not approved. \(VerificationWords.incomplete)")
-        case .failed(let code, _):
+        case .saving: return .init(line: String(localized: .Connections.connToolsApproving), spinning: true)
+        case .checking: return .init(line: String(localized: .Connections.connToolsApproveChecking), spinning: true)
+        case .unconfirmed: return .init(line: String(localized: .Connections.connToolsApproveUnsure))
+        case .savedRefreshUnavailable: return .init(line: String(localized: .Connections.connToolsApproved))
+        case .toolsChanged: return .init(line: String(localized: .Connections.connToolsChanged))
+        case .toolsStillWaiting: return .init(line: String(localized: .Connections.connToolsStillWait))
+        case .declined, .checkUnavailable: return .init(line: String(localized: .Connections.connToolsNotVerified))
+        case .failed(let code, _, _):
             let line: String = switch code {
-            case "caller_not_allowed": "Not approved. This phone can't approve tools on \(computer)."
-            case "local_server_needs_this_computer": "Not approved. The program behind this server has changed."
-            case "unknown_tool": "Not approved. The server no longer offers one of these tools."
-            case "tool_not_held": "Not approved. One of these tools no longer waits for your approval."
-            case "credential_returning_tool": "Not approved. One of these tools can return keys or passwords, so no Fonso gets it."
-            case "tools_not_from_server": "Not approved. The tools of this connection don't come from a server."
-            default: "Not approved. Try again."
+            case "caller_not_allowed": String(localized: .Connections.connToolsRefPhone(computer: computer))
+            case "local_server_needs_this_computer": String(localized: .Connections.connToolsRefProgram)
+            case "unknown_tool": String(localized: .Connections.connToolsRefGone)
+            case "tool_not_held": String(localized: .Connections.connToolsRefNotWaiting)
+            case "credential_returning_tool": String(localized: .Connections.connToolsRefKeys)
+            case "tools_not_from_server": String(localized: .Connections.connToolsRefNoServer)
+            default: String(localized: .Connections.connToolsRefOther)
             }
             return .init(line: line)
         case .saved, .unchanged, .removalUnverifiable, .removalChanged, .removalPending: return nil

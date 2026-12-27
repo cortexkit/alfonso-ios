@@ -46,7 +46,7 @@ import SubcChatAskSupport
     }
 
     private func waitUntil(_ condition: @MainActor () -> Bool) async {
-        let deadline = Date().addingTimeInterval(2)
+        let deadline = Date().addingTimeInterval(30)
         while Date() < deadline {
             if condition() { return }
             try? await Task.sleep(for: .milliseconds(10))

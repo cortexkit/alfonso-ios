@@ -253,14 +253,14 @@ enum HarnessMoveWords {
         default: (nil, nil) as (Int?, Int?)
         }
         guard let done = counts.0, let total = counts.1 else { return nil }
-        return String(localized: .Home.setupMoveProgress(done: done.formatted(), total: total.formatted()))
+        return String(localized: .Home.setupMoveProgress(done: SentenceValues().count(done), total: SentenceValues().count(total)))
     }
 
     /// A time today reads as the time alone; another day adds its date.
     private static func time(_ milliseconds: Int64, now: Date, calendar: Calendar) -> String {
         let until = Date(timeIntervalSince1970: Double(milliseconds) / 1_000)
-        return until.formatted(date: calendar.isDate(until, inSameDayAs: now) ? .omitted : .abbreviated,
-                               time: .shortened)
+        let values = SentenceValues(now: now, calendar: calendar)
+        return calendar.isDate(until, inSameDayAs: now) ? values.time(until) : values.dayAndTime(until, year: .always)
     }
 
     static func done(name: String, harness: String) -> String {

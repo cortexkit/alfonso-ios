@@ -54,10 +54,10 @@ enum WatchTestSupport {
     /// Waits until what VoiceOver finds in the window, and where, hasn't changed for a third of a second: a page that still
     /// moves isn't the page that a reference shows.
     @MainActor
-    static func stands(_ window: UIWindow) async -> Bool {
+    static func stands(_ window: UIWindow, seconds: Double = 15) async -> Bool {
         var last: [UIKitComparison.Element] = []
         var since = ContinuousClock.now
-        return await eventually {
+        return await eventually(seconds: seconds) {
             let now = UIKitComparison.accessibility(in: window)
             if now != last { (last, since) = (now, .now) }
             try? await Task.sleep(for: .milliseconds(30))

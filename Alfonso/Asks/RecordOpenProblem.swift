@@ -15,6 +15,8 @@ enum RecordOpenProblem {
         case unreachable(computerName: String?)
         case unconfirmed(computerName: String?)
         case gone(computerName: String?)
+        /// This version of the app can't show the record.
+        case notShown(computerName: String?)
 
         var isUnreachable: Bool {
             if case .unreachable = self { return true }
@@ -41,6 +43,12 @@ enum RecordOpenProblem {
         case .approval: String(localized: .Asks.approvalUnconfirmed)
         }
     }
+
+    static func notShownTitle(_ record: Record) -> String {
+        record == .ask ? String(localized: .Asks.askNotShown) : String(localized: .Asks.approvalNotShown)
+    }
+
+    static func notShownDetail(_ name: String?) -> String { String(localized: .Asks.answerElsewhere(computer: name)) }
 
     static func goneTitle(_ record: Record) -> String {
         record == .ask ? String(localized: .Asks.askGone) : String(localized: .Asks.approvalGone)

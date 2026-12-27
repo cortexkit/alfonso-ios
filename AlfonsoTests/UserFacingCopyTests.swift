@@ -107,6 +107,20 @@ struct UserFacingCopyTests {
         #expect(offenders.isEmpty, "Call it the chat, not a session: \(offenders.joined(separator: "; "))")
     }
 
+    /// A number written with the region's rules, as Foundation does without being told otherwise, reads "1,8 of 3 left" in an English
+    /// sentence on an iPhone set to Germany. `SentenceValues` writes the numbers of a sentence.
+    @Test func numbersInSentencesFollowTheSentencesLanguage() throws {
+        let plain = /\.formatted\(\)|\.formatted\(\.(number|percent|currency|byteCount)/
+        var offenders: [String] = []
+        for file in try Self.sourceFiles() where file.lastPathComponent != "SentenceValues.swift" {
+            for (line, text) in try String(contentsOf: file, encoding: .utf8).split(separator: "\n", omittingEmptySubsequences: false).enumerated()
+            where text.contains(plain) && !text.contains(".numbers") && !text.contains("en_US") {
+                offenders.append("\(file.lastPathComponent):\(line + 1)")
+            }
+        }
+        #expect(offenders.isEmpty, "Write it with SentenceValues: \(offenders.joined(separator: ", "))")
+    }
+
     /// Screens whose failure line once had a Details control that revealed the
     /// wire code, each with a sentence the scan must find to prove it read the
     /// file. The sentence above the old control already says what happened and
@@ -196,11 +210,11 @@ struct UserFacingCopyTests {
     /// them to another. The desktop app words these the same way. The plural names every computer at once, so no single
     /// computer is being called "yours", which is what the scan exists to stop.
     static let everyComputerCopy: [(path: String, text: String)] = [
-        (path: "Alfonso/Secrets/SecretsScreen.swift", text: #"Delete \(…) on all your computers?"#),
+        (path: "Alfonso/Secrets/SecretsScreen.swift", text: "Delete %(name)@ on all your computers?"),
         (path: "Alfonso/Secrets/SecretsViewModel.swift",
-         text: #"Your computers hold different versions of \(…), so nothing was deleted. "#),
+         text: "Your computers hold different versions of %(name)@, so nothing was deleted. Choose the one to keep on a computer first."),
         (path: "Alfonso/Secrets/SecretPresentation.swift",
-         text: " They're on all your computers, and a Fonso needs your approval before it can use one."),
+         text: "Secrets are API keys, website logins and sudo passwords your Fonsos can use without ever seeing them. They're on all your computers, and a Fonso needs your approval before it can use one."),
         (path: "Alfonso/Configuration/ConfigurationWords.swift", text: "On all your computers"),
         (path: "Alfonso/Configuration/ConfigurationWords.swift", text: "Turns off on all your computers"),
         (path: "Alfonso/Permissions/Signing/PermissionSigningSheet.swift", text: "On all your computers"),
@@ -213,7 +227,7 @@ struct UserFacingCopyTests {
         (path: "Alfonso/Home/ComputerMoveWords.swift", text: "Sharing between your computers is off, so %(name)@ can’t move."),
         (path: "Alfonso/SignIns/SignInsWords.swift", text: "Share with all your computers"),
         (path: "Alfonso/SignIns/SignInsWords.swift",
-         text: #"Sharing between your computers is off on \(…), so this stays there."#),
+         text: "Sharing between your computers is off on %(computer)@, so this stays there."),
     ]
 
     @Test func theScanCatchesPossessiveComputerCopy() {
@@ -350,9 +364,9 @@ struct UserFacingCopyTests {
         #expect(try literals(in: "SendProblem.swift")
             .contains("Your phone is offline. The message sends when you're back online."))
         #expect(try literals(in: "ElicitationCardPresentation.swift")
-            .contains("This request doesn’t accept an answer from this device."))
-        #expect(try literals(in: "FedManagementClient.swift")
-            .contains(#"\(…) is still starting up."#))
+            .contains("Approved. Update the app to see what happened next."))
+        #expect(try literals(in: "ConnectionWording.swift")
+            .contains("%(computer)@ is still starting up."))
     }
 
     // MARK: - Scanner
@@ -391,7 +405,7 @@ struct UserFacingCopyTests {
         try stringLiterals(in: String(contentsOf: file, encoding: .utf8)) + catalogLiterals(in: file)
     }
 
-    /// Only what the file takes from its area's catalog.
+    /// Only what the file takes from the catalogs.
     static func catalogLiterals(in file: URL) throws -> [Literal] {
         let source = try String(contentsOf: file, encoding: .utf8)
         return try catalogCopy(for: file).flatMap { entry -> [Literal] in
@@ -441,16 +455,25 @@ struct UserFacingCopyTests {
         let strings: [String: Entry]
     }
 
+    /// The catalogs that the file names, as in `.Shared.cancel`. Most files name only the one of their area.
     private static func catalogCopy(for file: URL) throws -> [(symbol: String, references: [String], values: [String])] {
-        func words(of folder: URL) -> URL { folder.appendingPathComponent("\(folder.lastPathComponent).xcstrings") }
-        // An area's subfolders share the catalog at the top of the area.
-        var directory = file.deletingLastPathComponent()
-        while !FileManager.default.fileExists(atPath: words(of: directory).path) {
-            directory = directory.deletingLastPathComponent()
-            guard directory.path.hasPrefix(repositoryRoot.path + "/") else { return [] }
+        let source = try String(contentsOf: file, encoding: .utf8)
+        let names = try NSRegularExpression(pattern: #"\.\s*([A-Z]\w*)\s*\.\s*[a-z]"#)
+        let tables = Set(names.matches(in: source, range: NSRange(source.startIndex..., in: source)).compactMap { match in
+            Range(match.range(at: 1), in: source).map { String(source[$0]) }
+        })
+        return try tables.sorted().flatMap { table -> [(symbol: String, references: [String], values: [String])] in
+            let folders = ["Alfonso/\(table)", table].map { repositoryRoot.appendingPathComponent($0) }
+            guard let folder = folders.first(where: {
+                FileManager.default.fileExists(atPath: $0.appendingPathComponent("\(table).xcstrings").path)
+            }) else { return [] }
+            return try catalogCopy(in: folder)
         }
+    }
+
+    private static func catalogCopy(in directory: URL) throws -> [(symbol: String, references: [String], values: [String])] {
         let table = directory.lastPathComponent
-        let catalog = words(of: directory)
+        let catalog = directory.appendingPathComponent("\(table).xcstrings")
         let decoded = try JSONDecoder().decode(CatalogCopy.self, from: Data(contentsOf: catalog))
         let sistersURL = directory.appendingPathComponent("\(table)+Sisters.swift")
         let sisters = FileManager.default.fileExists(atPath: sistersURL.path) ? try String(contentsOf: sistersURL, encoding: .utf8) : ""

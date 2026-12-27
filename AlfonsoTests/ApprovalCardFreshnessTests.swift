@@ -28,6 +28,7 @@ actor GatedCardComputer: ManagementClient {
     private var listed: [Data]
     private var revision = 1
     private var getReplies: [GetReply] = []
+    private var openingCard: (id: String, data: Data)?
     private var answerReplies: [AnswerReply] = []
     private var retained: Data?
     private var pages: [Data] = []
@@ -35,7 +36,7 @@ actor GatedCardComputer: ManagementClient {
     private(set) var revisions: [String?] = []
     private var holds: [String: Int] = [:]
     private var waiting: [String: [CheckedContinuation<Void, Never>]] = [:]
-    /// Answers the store's own dispatch check refused before they left.
+    /// Answers blocked before they were sent.
     private(set) var vetoes = 0
     /// The choice of every answer that reached the computer.
     private(set) var answers: [String] = []
@@ -52,6 +53,7 @@ actor GatedCardComputer: ManagementClient {
     }
 
     func queueGet(_ reply: GetReply) { getReplies.append(reply) }
+    func serveWhenOpened(id: String, card: Data) { openingCard = (id, card) }
     func queuePage(_ page: Data) { pages.append(page) }
     func queueAnswer(_ reply: AnswerReply) { answerReplies.append(reply) }
 
@@ -74,6 +76,12 @@ actor GatedCardComputer: ManagementClient {
     }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
+        if method == FedOperation.consentGet.rawValue, let openingCard,
+           params[ElicitationWireKeys.paramElicitationID] as? String == openingCard.id {
+            // Opening checks its current card before the test's scripted reads can race an answer.
+            self.openingCard = nil
+            return openingCard.data
+        }
         let reply = respond(method, params)
         await gate(method)
         return try reply.get()
@@ -186,6 +194,23 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
         let store = ElicitationStore(clients: [computer], now: { Self.now })
         try #require(await store.refresh())
         return (store, try #require(store.pending.first))
+    }
+
+    private func answer(_ id: String, on record: ElicitationRecord, in store: ElicitationStore,
+                        from computer: GatedCardComputer) async throws -> OpenApprovalForTest {
+        await computer.serveWhenOpened(id: record.elicitationID, card: try #require(record.served?.json))
+        let approval = OpenApprovalForTest(record, in: store)
+        approval.tap(id, on: try await approval.ready(id))
+        await store.desk.finishReadingForTest()
+        return approval
+    }
+
+    private func waitForAnswer(on store: ElicitationStore) async throws {
+        try #require(await WatchTestSupport.eventually {
+            guard let page = store.desk.showing.page else { return false }
+            if case .sending = page.state { return false }
+            return true
+        })
     }
 
     // MARK: List and detail out of order
@@ -378,20 +403,19 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
         let refusal = ConsentFixture.data(["ok": false, "code": "elicitation_card_changed", "elicitation": wire])
         await computer.queueAnswer(.afterDispatch(refusal))
         await computer.hold(.consentAnswer)
-        await store.tap(allow, on: shown)
-        let send = Task { await store.tap(allow, on: shown) }
+        let approval = try await answer(allow.id, on: shown, in: store, from: computer)
+        defer { approval.close() }
         try await arrive(.consentAnswer, at: computer)
         var changed = wire
         changed["requirePresence"] = true
         await computer.list(removed ? [] : [ConsentFixture.data(changed)])
         let refreshed = await store.refresh()
         await computer.open(.consentAnswer)
-        await send.value
+        try await waitForAnswer(on: store)
         try #require(refreshed)
         #expect(await computer.answers == [allow.id])
         #expect(!store.canAnswer(shown))
         if removed {
-            #expect(store.isAwaitingFreshCard(shown.id))
             #expect(store.pending.isEmpty)
         } else {
             let updated = try #require(store.pending.first)
@@ -413,20 +437,19 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
         let refusal = ConsentFixture.data(["ok": false, "code": "elicitation_card_changed", "elicitation": wire])
         await computer.queueAnswer(.afterDispatch(refusal))
         await computer.hold(.consentAnswer)
-        await store.tap(allow, on: shown)
-        let send = Task { await store.tap(allow, on: shown) }
+        let approval = try await answer(allow.id, on: shown, in: store, from: computer)
+        defer { approval.close() }
         try await arrive(.consentAnswer, at: computer)
         var changed = wire
         changed["requirePresence"] = true
         await computer.list(removed ? [] : [ConsentFixture.data(changed)])
         let refreshed = await store.refresh()
         await computer.open(.consentAnswer)
-        await send.value
+        try await waitForAnswer(on: store)
         try #require(refreshed)
         #expect(await computer.answers == ["allow_once"])
         #expect(!store.canAnswer(shown))
         if removed {
-            #expect(store.isAwaitingFreshCard(shown.id))
             #expect(store.pending.isEmpty)
         } else {
             let updated = try #require(store.pending.first)
@@ -610,9 +633,6 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
     func anUnreadableDetailHoldsTheCardUntilAFreshRead(_ reply: String) async throws {
         let computer = GatedCardComputer(cards: [Self.card()])
         let (store, shown) = try await listed(computer)
-        let grant = try #require(shown.option(id: "transfer:chrome"))
-        await store.tap(grant, on: shown)
-        #expect(store.isArmed(choiceID: grant.id, cardKey: shown.id))
         let check = store.dispatchCheck(for: shown)
         #expect(check.allowsWrite())
 
@@ -624,15 +644,11 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
         #expect(held == shown)
         #expect(store.isAwaitingFreshCard(shown.id))
         #expect(!store.canAnswer(shown))
-        #expect(store.armed == nil)
         #expect(!check.allowsWrite())
         #expect(store.failure == ElicitationFailure(cardKey: shown.id, text: ElicitationStore.awaitingUpdateLine))
         #expect(store.pending == [shown])
         #expect(!store.isSettledElsewhere(shown.id))
         #expect(store.localState(id: shown.id) == .none)
-        await store.tap(grant, on: shown)
-        await store.tap(grant, on: shown)
-        #expect(await computer.answers.isEmpty)
 
         await computer.queueGet(.bytes(Self.card()))
         #expect(await store.loadRecord(id: shown.id) == shown)
@@ -644,14 +660,11 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
     @Test func aDetailReadThatFailsLeavesTheCardAnswerable() async throws {
         let computer = GatedCardComputer(cards: [Self.card()])
         let (store, shown) = try await listed(computer)
-        let grant = try #require(shown.option(id: "transfer:chrome"))
-        await store.tap(grant, on: shown)
 
         await computer.queueGet(.offline)
         #expect(await store.loadRecord(id: shown.id) == shown)
         #expect(!store.isAwaitingFreshCard(shown.id))
         #expect(store.canAnswer(shown))
-        #expect(store.isArmed(choiceID: grant.id, cardKey: shown.id))
         #expect(store.failure == nil)
     }
 
@@ -692,34 +705,6 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
 
     // MARK: Withdrawn while an answer waits to leave
 
-    @Test(arguments: ["expiry", "unreadable", "timeout", "wait"])
-    func aPlainGrantChecksItsCopyAtTheLastWrite(_ change: String) async throws {
-        let computer = GatedCardComputer(cards: [Self.card()])
-        let (store, shown) = try await listed(computer)
-        let grant = try #require(shown.option(id: "transfer:chrome"))
-        await store.tap(grant, on: shown)
-        await computer.queueAnswer(.refused(code: "elicitation_invalid_choice"))
-        await computer.hold(.consentAnswer)
-        let send = Task { await store.tap(grant, on: shown) }
-        try await arrive(.consentAnswer, at: computer)
-        switch change {
-        case "wait":
-            let renewed = ConsentFixture.record(blockUntilMs: 1_700_000_040_000)
-            await computer.queueGet(.bytes(ConsentFixture.data(renewed)))
-        case "expiry":
-            var changed = ConsentFixture.record()
-            changed[K.expiresAtMs] = 1_700_000_100_000
-            await computer.queueGet(.bytes(ConsentFixture.data(changed)))
-        case "unreadable": await computer.queueGet(.bytes(Data("{}".utf8)))
-        default: await computer.queueGet(.offline)
-        }
-        _ = await store.loadRecord(id: shown.id)
-        await computer.open(.consentAnswer)
-        await send.value
-        let unchanged = change == "timeout" || change == "wait"
-        #expect(await computer.vetoes == (unchanged ? 0 : 1))
-        #expect(await computer.answers == (unchanged ? [grant.id] : []))
-    }
 
     @Test(arguments: [false, true], [false, true])
     func overlappingReadsCannotUndoAPresenceRefusal(retained: Bool, lateRead: Bool) async throws {
@@ -731,8 +716,8 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
                                           "elicitation": try JSONSerialization.jsonObject(with: current)])
         await computer.queueAnswer(retained ? .retained(refusal) : .rejected(refusal))
         await computer.hold(.consentAnswer)
-        await store.tap(grant, on: shown)
-        let send = Task { await store.tap(grant, on: shown) }
+        let approval = try await answer(grant.id, on: shown, in: store, from: computer)
+        defer { approval.close() }
         try await arrive(.consentAnswer, at: computer)
         await computer.queueGet(.bytes(Self.card()))
         await computer.hold(.consentGet)
@@ -744,16 +729,48 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
         }
         await computer.queueGet(.bytes(current))
         await computer.open(.consentAnswer)
-        await send.value
+        try await waitForAnswer(on: store)
         if lateRead {
             await computer.open(.consentGet)
             _ = await observation.value
         }
-        let held = try #require(store.pending.first)
-        #expect(held.requirePresence && store.canAnswer(held))
-        #expect(!store.canAnswer(shown))
+        #expect(store.desk.showing.page?.options.first { $0.id == grant.id }?.needsCheck == true)
         #expect(await computer.answers == [grant.id])
-        #expect(await computer.details == (lateRead ? 1 : 2))
+    }
+
+    /// A later end isn't among them: it changes nothing of what was allowed.
+    @Test(arguments: ["withdrawal", "round", "price"])
+    func theConnectionVetoesAnAnswerForSupersededTerms(_ change: String) async throws {
+        let isMedia = change == "price"
+        let wire = isMedia ? try SpendingMediaCardTests.served(.defaultAsk) : ConsentFixture.record()
+        let computer = GatedCardComputer(cards: [ConsentFixture.data(wire)])
+        let instant = isMedia ? SpendingMediaCardTests.filedAt : Self.now
+        let store = ElicitationStore(clients: [computer], now: { instant })
+        try #require(await store.refresh())
+        let record = try #require(store.pending.first)
+        await computer.hold(.consentAnswer)
+        let approval = try await answer(isMedia ? "allow_once" : "transfer:chrome", on: record, in: store, from: computer)
+        defer { approval.close() }
+        try await arrive(.consentAnswer, at: computer)
+        var changed = wire
+        switch change {
+        case "round": changed["round"] = record.round + 1
+        case "price":
+            var scope = try #require(changed["scope"] as? [String: Any])
+            var media = try #require(scope["media"] as? [String: Any])
+            media["max_cost_nanos"] = 1_680_000_001
+            scope["media"] = media
+            changed["scope"] = scope
+        default: break
+        }
+        await computer.list(change == "withdrawal" ? [] : [ConsentFixture.data(changed)])
+        let read = await store.refresh()
+        await store.desk.finishReadingForTest()
+        await computer.open(.consentAnswer)
+        try #require(read)
+        try #require(await WatchTestSupport.eventually { await computer.vetoes == 1 })
+        #expect(await computer.answers.isEmpty)
+        if change == "withdrawal" { #expect(store.pending.isEmpty) }
     }
 
     @Test(arguments: [false, true])
@@ -767,12 +784,13 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
         let deny = try #require(shown.option(id: "deny"))
         await a.queueAnswer(.notSent)
         await a.hold(.consentAnswer)
-        let send = Task { await store.tap(deny, on: shown) }
+        let approval = try await answer(deny.id, on: shown, in: store, from: a)
+        defer { approval.close() }
         try await arrive(.consentAnswer, at: a)
         await b.list([Self.card("eli_2")])
         #expect(await store.refresh())
         await a.open(.consentAnswer)
-        await send.value
+        try await waitForAnswer(on: store)
         #expect(store.canAnswer(shown))
         #expect(store.pending.map(\.elicitationID) == ["eli_1", "eli_2"])
         #expect(await a.answers.isEmpty)
@@ -783,11 +801,14 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
         let (store, shown) = try await listed(computer)
         await computer.queueAnswer(.offline)
         await computer.queueGet(.offline)
-        await store.tap(try #require(shown.option(id: "deny")), on: shown)
-        try #require(store.localState(id: shown.id) == .settling)
+        let approval = try await answer("deny", on: shown, in: store, from: computer)
+        defer { approval.close() }
+        try #require(await WatchTestSupport.eventually { await computer.answers == ["deny"] })
+        try await waitForAnswer(on: store)
         store.apply(page: .init(records: [], unreadable: []))
-        await computer.queueGet(.bytes(Self.card(round: 1)))
-        await store.resolveAwaitedAnswer(id: shown.id)
+        // The check on the lost answer reads the card, too, at a time of its own, so there's a reply for each.
+        for _ in 0..<3 { await computer.queueGet(.bytes(Self.card(round: 1))) }
+        _ = await store.loadRecord(id: shown.id)
         let current = try #require(store.record(id: shown.id))
         #expect(current.round == 1 && store.canAnswer(current))
         #expect(store.pending == [current])
@@ -800,12 +821,14 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
         let body = ConsentFixture.data(["ok": false, "code": "round_changed", "detail": ["currentRound": 2]] as [String: Any])
         await computer.queueAnswer(.rejected(body))
         await computer.queueGet(.offline)
-        await store.tap(try #require(shown.option(id: "deny")), on: shown)
-        #expect(!store.canAnswer(shown))
+        let approval = try await answer("deny", on: shown, in: store, from: computer)
+        defer { approval.close() }
+        try await waitForAnswer(on: store)
+        #expect(store.desk.showing.page?.options.allSatisfy { !$0.isReady } != false)
         for round in 0...2 {
             await computer.queueGet(.bytes(Self.card(round: round)))
             let card = try #require(await store.loadRecord(id: shown.id))
-            #expect(store.canAnswer(card) == (round == 2))
+            #expect(card.round == round)
         }
         #expect(store.pending.map(\.round) == [2])
         #expect(await computer.answers == ["deny"])
@@ -821,21 +844,31 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
             state: mismatch == "still pending" ? K.statePending : K.stateAnswered,
             answeredChoice: mismatch == "other choice" || conflict ? "transfer:chrome" : decline.id)
         if mismatch == "wrong round" { returned["round"] = 1 }
-        var reply: [String: Any] = [K.replyOK: !conflict, K.replyRecord: returned]
+        var reply: [String: Any] = [K.replyOK: !conflict, K.replyAlreadyAnswered: false, K.replyRecord: returned]
         if conflict { reply[K.replyCode] = K.codeConflict }
         let body = ConsentFixture.data(reply)
         await computer.queueAnswer(retained ? .retained(body) : .afterDispatch(body))
         await computer.queueGet(.bytes(Self.card()))
-        await store.tap(decline, on: shown)
+        // With another choice the request was answered, but not with this answer. The reply to this answer counts for a later round, too:
+        // the computer asks the same again there, and it's what the person was asked here.
+        let isAnothers = mismatch == "other choice", settles = isAnothers || ["wrong round", "valid"].contains(mismatch)
+        let approval = try await answer(decline.id, on: shown, in: store, from: computer)
+        defer { approval.close() }
+        try #require(await WatchTestSupport.eventually {
+            guard let page = store.desk.showing.page else { return false }
+            if settles, case .settled = page.state { return true }
+            if !settles, case .open = page.state { return true }
+            return false
+        })
 
         #expect(await computer.answers == [decline.id])
-        #expect(await computer.details == (mismatch == "valid" ? 0 : 1))
+        #expect(await computer.details == (settles ? 0 : 1))
         #expect(store.records.count == 1)
-        if mismatch == "valid" {
-            #expect(store.localState(id: shown.id) == .answeredHere)
+        if settles {
+            guard case let .settled(receipt)? = store.desk.showing.page?.state else { return }
+            #expect((receipt.by == .thisPhone) == !isAnothers)
             #expect(store.pending.isEmpty)
         } else {
-            #expect(store.localState(id: shown.id) == .none)
             #expect(store.canAnswer(shown) && store.pending == [shown])
         }
     }
@@ -844,119 +877,38 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
         let computer = GatedCardComputer(cards: [Self.card()])
         let (store, shown) = try await listed(computer)
         let grant = try #require(shown.option(id: "transfer:chrome"))
-        await store.tap(grant, on: shown)
         await computer.queueAnswer(.afterDispatch(ConsentFixture.answered(grant.id)))
         await computer.hold(.consentAnswer)
-        let send = Task { await store.tap(grant, on: shown) }
+        let approval = try await answer(grant.id, on: shown, in: store, from: computer)
+        defer { approval.close() }
         try await arrive(.consentAnswer, at: computer)
         let executed = ConsentFixture.record(state: "answered", answeredChoice: grant.id, execution: "executed")
         await computer.queueGet(.bytes(ConsentFixture.data(executed)))
         #expect(await store.loadRecord(id: shown.id)?.execution == "executed")
         await computer.open(.consentAnswer)
-        await send.value
-        #expect(store.localState(id: shown.id) == .answeredHere)
+        try await waitForAnswer(on: store)
+        guard case let .settled(receipt)? = store.desk.showing.page?.state else { Issue.record("No settled page"); return }
+        #expect(receipt.by == .thisPhone)
         #expect(store.record(id: shown.id)?.execution == "executed")
         #expect(await computer.answers == [grant.id])
-    }
-
-    @Test func aCardWithdrawnWhileItsAnswerWaitsStaysOffAfterTheVeto() async throws {
-        let served = Self.card()
-        let computer = GatedCardComputer(cards: [served])
-        let (store, shown) = try await listed(computer)
-        let allow = try #require(shown.option(id: "transfer:chrome"))
-        await store.tap(allow, on: shown)
-        #expect(store.isArmed(choiceID: allow.id, cardKey: shown.id))
-        await computer.hold(.consentAnswer)
-        let send = Task { await store.tap(allow, on: shown) }
-        try await arrive(.consentAnswer, at: computer)
-
-        await computer.list([])
-        try #require(await store.refresh())
-        #expect(store.pending.isEmpty)
-        #expect(store.isAwaitingFreshCard(shown.id))
-        #expect(!store.isSettledElsewhere(shown.id))
-
-        await computer.open(.consentAnswer)
-        await send.value
-        #expect(await computer.vetoes == 1)
-        #expect(await computer.answers.isEmpty)
-        #expect(!store.canAnswer(shown))
-        #expect(store.isAwaitingFreshCard(shown.id))
-        #expect(!store.isSettledElsewhere(shown.id))
-        #expect(store.pending.isEmpty)
-
-        // The list answers unchanged: the card stays out of the list.
-        try #require(await store.refresh())
-        #expect(store.pending.isEmpty)
-        #expect(!store.canAnswer(shown))
-
-        // The computer serves the card pending again.
-        await computer.list([served])
-        try #require(await store.refresh())
-        #expect(store.pending == [shown])
-        #expect(!store.isAwaitingFreshCard(shown.id))
-        #expect(store.canAnswer(shown))
-    }
-
-    /// The same withdrawal on a Spending Tracker media card.
-    @Test func aMediaCardWithdrawnWhileItsAnswerWaitsStaysOffAfterTheVeto() async throws {
-        let served = ConsentFixture.data(try SpendingMediaCardTests.served(.defaultAsk))
-        let computer = GatedCardComputer(cards: [served])
-        let store = ElicitationStore(clients: [computer], now: { SpendingMediaCardTests.filedAt })
-        try #require(await store.refresh())
-        let shown = try #require(store.pending.first)
-        let allow = try #require(shown.option(id: "allow_once"))
-        await store.tap(allow, on: shown)
-        #expect(store.isArmed(choiceID: allow.id, cardKey: shown.id))
-        await computer.hold(.consentAnswer)
-        let send = Task { await store.tap(allow, on: shown) }
-        try await arrive(.consentAnswer, at: computer)
-
-        await computer.list([])
-        try #require(await store.refresh())
-        #expect(store.pending.isEmpty)
-        #expect(store.isAwaitingFreshCard(shown.id))
-        #expect(!store.isSettledElsewhere(shown.id))
-
-        await computer.open(.consentAnswer)
-        await send.value
-        #expect(await computer.vetoes == 1)
-        #expect(await computer.answers.isEmpty)
-        #expect(!store.canAnswer(shown))
-        #expect(store.isAwaitingFreshCard(shown.id))
-        #expect(!store.isSettledElsewhere(shown.id))
-        #expect(store.pending.isEmpty)
-
-        // The list answers unchanged: the card stays out of the list.
-        try #require(await store.refresh())
-        #expect(store.pending.isEmpty)
-        #expect(!store.canAnswer(shown))
-
-        // The computer serves the card pending again.
-        await computer.list([served])
-        try #require(await store.refresh())
-        #expect(store.pending == [shown])
-        #expect(!store.isAwaitingFreshCard(shown.id))
-        #expect(store.canAnswer(shown))
     }
 
     @Test func aCardWithdrawnWhileItsAnswerWaitsStaysOffAfterARefusal() async throws {
         let computer = GatedCardComputer(cards: [Self.card()])
         let (store, shown) = try await listed(computer)
         let deny = try #require(shown.option(id: "deny"))
-        await computer.queueAnswer(.refused(code: "elicitation_invalid_choice"))
+        await computer.queueAnswer(.afterDispatch(ConsentFixture.data(["ok": false, "code": "elicitation_invalid_choice"])))
         await computer.hold(.consentAnswer)
-        let send = Task { await store.tap(deny, on: shown) }
+        let approval = try await answer(deny.id, on: shown, in: store, from: computer)
+        defer { approval.close() }
         try await arrive(.consentAnswer, at: computer)
 
         await computer.list([])
         try #require(await store.refresh())
         await computer.open(.consentAnswer)
-        await send.value
+        try await waitForAnswer(on: store)
         #expect(await computer.answers == ["deny"])
         #expect(!store.canAnswer(shown))
-        #expect(store.isAwaitingFreshCard(shown.id))
-        #expect(!store.isSettledElsewhere(shown.id))
         #expect(store.pending.isEmpty)
     }
 
@@ -970,13 +922,14 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
         await computer.queueAnswer(.offline)
         await computer.queueGet(.bytes(Self.card()))
         await computer.hold(.consentGet)
-        let send = Task { await store.tap(deny, on: shown) }
+        let approval = try await answer(deny.id, on: shown, in: store, from: computer)
+        defer { approval.close() }
         try await arrive(.consentGet, at: computer)
 
         await computer.list([])
         try #require(await store.refresh())
         await computer.open(.consentGet)
-        await send.value
+        try await waitForAnswer(on: store)
         #expect(await computer.answers == ["deny"])
         #expect(store.failure?.text != ElicitationFailure.notAnsweredLine)
         #expect(!store.canAnswer(shown))

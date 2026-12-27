@@ -107,7 +107,7 @@ extension ConnectionsModel {
     func approvalWasRefused(_ result: ConnectionMutationFeedback, key: ConnectionKey, id: UUID) {
         var result = result
         var listChanged = result == .toolsChanged
-        if case .failed(let code, _) = result {
+        if case .failed(let code, _, _) = result {
             switch code {
             case "tool_revision_changed":
                 result = .toolsChanged

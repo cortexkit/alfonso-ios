@@ -82,8 +82,8 @@ extension PermissionCard {
 
     func secretAsker(_ lookup: (String) -> AgentCreatureDirectory.Entry?) -> AskAsker {
         let agent = secretAgent(lookup)
-        guard case .known = agent.identity else { return AskAsker(title: "A Fonso asks", creature: nil, tint: .neutral) }
-        return AskAsker(title: "\(agent.title) asks", creature: agent.creature, tint: agent.tint)
+        guard case .known = agent.identity else { return AskAsker(title: String(localized: .Elicitations.whoAFonsoAsks), creature: nil, tint: .neutral) }
+        return AskAsker(title: String(localized: .Elicitations.whoAsks(name: agent.title)), creature: agent.creature, tint: agent.tint)
     }
 }
 

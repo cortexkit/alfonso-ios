@@ -66,6 +66,15 @@ struct VoiceTranscriptionFailure: Error, Equatable {
     var hasApprovalCard = false
     /// The code of the language that an engine has heard and doesn't know.
     var language: String? = nil
+    /// The computer's own reason. The message bar and its card only say it.
+    var told: RefusalReason? = nil
+
+    /// The failure without the computer's reason, to compare it with a known one: whether another engine tries goes by the code.
+    var untold: Self {
+        var failure = self
+        failure.told = nil
+        return failure
+    }
 
     var serviceCause: VoiceServiceCause? {
         VoiceServiceCause.read(code: code, reason: reason, hasApprovalCard: hasApprovalCard)
@@ -82,51 +91,50 @@ struct VoiceTranscriptionFailure: Error, Equatable {
 /// What the message bar says when a recording could not become text. Chosen
 /// from the failure's code and reason: a server's own message is never shown.
 enum VoiceFailureWording {
-    static let generic = "Couldn't turn the recording into text."
-    static let speechPermission =
-        "Speech recognition is off for Alfonso. You can turn it on in Settings."
+    static let generic = String(localized: .Voice.voiceGeneric)
+    static let speechPermission = String(localized: .Voice.voiceSpeechOff)
 
     static func strip(for failure: VoiceTranscriptionFailure) -> VoiceStripState {
         let short: String
         switch failure.serviceCause {
-        case .spendingLimit: short = "Spending limit reached."
-        case .catalogWithdrawn: short = "AI model list no longer trusted."
-        case .catalogUnchecked: short = "Couldn't check the AI model list."
-        case .localOnly: short = "Your voice stays on your devices."
+        case .spendingLimit: short = String(localized: .Voice.voiceSpendingLimit)
+        case .catalogWithdrawn: short = String(localized: .Voice.voiceModelListWithdrawn)
+        case .catalogUnchecked: short = String(localized: .Voice.voiceModelListUnchecked)
+        case .localOnly: short = String(localized: .Voice.voiceStaysOnDevices)
         case nil:
-            guard let language = unknownLanguage(failure) else { return .failed(sentence: sentence(for: failure)) }
-            short = "The speech model doesn't know \(language)."
+            guard failure.code == languageNotSupported else { return .failed(sentence: sentence(for: failure), told: failure.told) }
+            short = String(localized: .Voice.voiceLanguageUnknown(language: languageName(failure)))
         }
-        return .failed(sentence: short, accessibilitySentence: sentence(for: failure))
+        return .failed(sentence: short, accessibilitySentence: sentence(for: failure), told: failure.told)
     }
 
     static func sentence(for failure: VoiceTranscriptionFailure) -> String {
         switch failure.serviceCause {
         case let .spendingLimit(hasApprovalCard):
-            let sentence = "Not turned into text: a spending limit was reached."
-            return hasApprovalCard ? sentence + " Approve the card, then try again." : sentence
+            return hasApprovalCard ? String(localized: .Voice.voiceSpokenSpendCard) : String(localized: .Voice.voiceSpokenSpend)
         case .catalogWithdrawn:
-            return "Not turned into text: CortexKit no longer trusts its list of AI models."
+            return String(localized: .Voice.voiceSpokenWithdrawn)
         case .catalogUnchecked:
-            return "Not turned into text: CortexKit can't check its list of AI models right now. Try again in a moment."
+            return String(localized: .Voice.voiceSpokenUnchecked)
         case .localOnly:
-            return "Not turned into text: a setting keeps your voice on your devices."
+            return String(localized: .Voice.voiceSpokenStaysOnDevices)
         case nil:
             break
         }
         if failure.code == "no_route", failure.reason == "missing_capability" {
-            return "No transcription engine can handle this recording."
+            return String(localized: .Voice.voiceNoEngineForThis)
         }
-        if let language = unknownLanguage(failure) {
-            return "Not turned into text: the speech model doesn't know \(language)."
+        if failure.code == languageNotSupported {
+            return String(localized: .Voice.voiceSpokenLanguageUnknown(language: languageName(failure)))
         }
-        return failure == .speechPermissionDenied ? speechPermission : generic
+        return failure.untold == .speechPermissionDenied ? speechPermission : generic
     }
 
-    private static func unknownLanguage(_ failure: VoiceTranscriptionFailure) -> String? {
-        guard failure.code == "language_not_supported" else { return nil }
-        // The app is in English, so the name is, too.
-        return failure.language.flatMap { Locale(identifier: "en").localizedString(forLanguageCode: $0) } ?? "this language"
+    private static let languageNotSupported = "language_not_supported"
+
+    /// Nil when the engine didn't say which language it heard, or iOS has no name for its code.
+    private static func languageName(_ failure: VoiceTranscriptionFailure) -> String? {
+        failure.language.flatMap { Locale.current.localizedString(forLanguageCode: $0) }
     }
 }
 
@@ -327,15 +335,21 @@ final class VoiceTranscriber: @unchecked Sendable {
                     job.recovery.withLock { $0 = .ready(clientJobID: clientJobID) }
                     // The setting became stricter meanwhile, and the
                     // recording may still be turned into text here.
-                    if refusal.serviceCause == .localOnly { return try await onPhone(job) }
+                    if refusal.serviceCause == .localOnly {
+                        do { return try await onPhone(job) } catch var failure as VoiceTranscriptionFailure
+                            where failure == .onDeviceUnavailable {
+                            failure.told = refusal.told
+                            throw failure
+                        }
+                    }
                     if case .spendingLimit = refusal.serviceCause {
-                        throw VoiceTranscriptionFailure(code: refusal.code, hasApprovalCard: refusal.cardID != nil)
+                        throw VoiceTranscriptionFailure(code: refusal.code, hasApprovalCard: refusal.cardID != nil, told: refusal.told)
                     }
                     if refusal.serviceCause != nil {
-                        throw VoiceTranscriptionFailure(code: refusal.code, reason: refusal.reason)
+                        throw VoiceTranscriptionFailure(code: refusal.code, reason: refusal.reason, told: refusal.told)
                     }
                     guard refusal.routingCode == "unknown_decision", !reselected else {
-                        throw VoiceTranscriptionFailure(code: refusal.code)
+                        throw VoiceTranscriptionFailure(code: refusal.code, told: refusal.told)
                     }
                     // Routing no longer knows the decision: it expired between the
                     // choice and the submit. Nothing was stored for this job id, so
@@ -351,9 +365,9 @@ final class VoiceTranscriber: @unchecked Sendable {
                         // For example, the model was removed since the choice. Nothing was stored, so another engine may take it.
                         job.recovery.withLock { $0 = .ready(clientJobID: Self.newClientJobID()) }
                         throw EngineOnComputerFailed(engine: place.choice.name, reason: VoiceTranscriptionFailure(
-                            code: refusal.code, language: refusal.language))
+                            code: refusal.code, language: refusal.language, told: refusal.told))
                     }
-                    throw VoiceTranscriptionFailure(code: refusal.code)
+                    throw VoiceTranscriptionFailure(code: refusal.code, told: refusal.told)
                 } catch {
                     if error.provedNotSent { job.recovery.withLock { $0 = .ready(clientJobID: clientJobID) } }
                     throw error
@@ -420,8 +434,8 @@ final class VoiceTranscriber: @unchecked Sendable {
         let text: String
         do {
             text = try await poll(jobID: jobID, over: place.transport, didEnd: didEnd)
-        } catch let failure as VoiceTranscriptionFailure where place.choice.runsOnComputer && failure != .noSpeech {
-            if failure == .timedOut {
+        } catch let failure as VoiceTranscriptionFailure where place.choice.runsOnComputer && failure.untold != .noSpeech {
+            if failure.untold == .timedOut {
                 didEnd()
                 Self.cancel(jobID, over: place.transport)
             }
@@ -519,7 +533,7 @@ final class VoiceTranscriber: @unchecked Sendable {
             return choice
         } catch let refusal as VoiceRefusal {
             if Self.notExposedCodes.contains(refusal.code) { return nil }
-            throw VoiceTranscriptionFailure(code: refusal.code, reason: refusal.reason)
+            throw VoiceTranscriptionFailure(code: refusal.code, reason: refusal.reason, told: refusal.told)
         } catch let error where Self.isNotExposed(error) {
             return nil
         }
@@ -574,7 +588,7 @@ final class VoiceTranscriber: @unchecked Sendable {
                 offset = received
             } catch {
                 if error.isCancellation { throw CancellationError() }
-                if let refusal = refusal(from: error) { throw VoiceTranscriptionFailure(code: refusal.code) }
+                if let refusal = refusal(from: error) { throw VoiceTranscriptionFailure(code: refusal.code, told: refusal.told) }
                 // The piece's fate is unknown: ask how much arrived and carry
                 // on from there under the same upload id.
                 uncertain += 1
@@ -632,10 +646,10 @@ final class VoiceTranscriber: @unchecked Sendable {
                           !transcript.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                     else { didEnd(); throw VoiceTranscriptionFailure.noSpeech }
                     return transcript.text
-                case let .failed(code, reason, language):
+                case let .failed(code, reason, language, told):
                     didEnd()
                     let cause = VoiceServiceCause.read(code: code, reason: reason)
-                    throw VoiceTranscriptionFailure(code: code, reason: cause == nil ? nil : reason, language: language)
+                    throw VoiceTranscriptionFailure(code: code, reason: cause == nil ? nil : reason, language: language, told: told)
                 }
             }
             throw VoiceTranscriptionFailure.timedOut
@@ -728,7 +742,7 @@ final class VoiceTranscriber: @unchecked Sendable {
         if let refusal = error as? VoiceRefusal { return refusal }
         if let tracked = error as? ManagementTrackedCallError { return refusal(from: tracked.underlying) }
         guard let code = error.managementCode else { return nil }
-        var refusal = VoiceRefusal(code: code)
+        var refusal = VoiceRefusal(code: code, told: RefusalReason(error, from: VoiceWire.mediaModule))
         if case let .object(detail)? = error.managementDetail {
             if case let .string(routing)? = detail["routing_code"] { refusal.routingCode = routing }
             if case let .string(reason)? = detail["reason"] { refusal.reason = reason }

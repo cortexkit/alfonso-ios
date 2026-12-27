@@ -28,7 +28,7 @@ struct CardAuditPreviewTests {
                     computerNames: ["Studio"], directory: AgentCreatureDirectory(), clock: { date })
                 let draw = CardAuditImages(output: output, scheme: scheme)
                 let name = "\(card.rawValue)-\(scheme == .dark ? "dark" : "light")"
-                try await draw.save(name, height: card == .maxExplanation ? 2_500 : 1_460, prepare: { window in
+                try await draw.save(name, height: card == .maxExplanation ? 3_400 : 2_200, prepare: { window in
                     try await prepareBasalPage(card, record: record, window: window)
                 }, controller: screen)
             }
@@ -52,25 +52,19 @@ struct CardAuditPreviewTests {
             return
         }
 
-        // Leave Details folded on the long page so its full explanation and choices fit in the snapshot.
-        if card == .maxExplanation {
-            let more = try #require(basalElement("Show all", in: window))
-            try #require(more.accessibilityActivate())
-        } else {
-            let more = try #require(basalElement("Details", in: window))
-            try #require(more.accessibilityActivate())
-        }
         try await Task.sleep(for: .milliseconds(700))
         window.layoutIfNeeded()
         let decline = try #require(basalElement("Decline", in: window))
         #expect(viewport.contains(decline.accessibilityFrame), "The answer choices must fit below the card details")
         if card == .maxExplanation {
-            try #require(basalElement("Show less", in: window) != nil)
+            #expect(basalElement("Show all", in: window) == nil)
             let explanation = try #require(basalElement(BasalFlowCardSamples.explanation, in: window))
             let frame = explanation.accessibilityFrame
             #expect(frame.height > 1_000 && viewport.contains(frame), "The complete explanation must fit in the capture")
         } else if card == .agentUpdate {
-            #expect(basalElement("Everything else is the same as version 1, which you approved.", in: window) != nil)
+            #expect(SecretUseSamples.accessibilityLabels(in: window).contains {
+                $0.hasPrefix("Everything else is the same as ") && $0.contains("version 1, which you approved")
+            })
         }
     }
 
@@ -293,17 +287,10 @@ struct CardAuditPreviewTests {
             let screen = ElicitationScreen(elicitationID: record.id, store: store,
                 computerNames: ["Studio"], directory: SecretUseSamples.directory(), clock: { date }, factsExpanded: true)
             try await draw.save(name, height: height, controller: screen)
-            if name == "approval-flow", let grant = record.options.first(where: { $0.effect.isGrant }) {
-                let armedStore = ElicitationStore(clients: [fixture.vault], now: { date })
-                armedStore.apply(page: ElicitationListPage(records: [record], unreadable: []))
-                await armedStore.tap(grant, on: record)
-                try #require(armedStore.isArmed(choiceID: grant.id, cardKey: record.id))
-                try await draw.save("approval-flow-armed", height: height, controller: ApprovalCardTestHost(
-                    ElicitationCardView(store: armedStore, record: record, clock: { date }, factsExpanded: true),
-                    asker: AskAsker.resolve(record, in: .shared)))
-                try await draw.save("approval-flow-folded", height: 960, controller: ApprovalCardTestHost(
-                    ElicitationCardView(store: store, record: record, clock: { date }),
-                    asker: AskAsker.resolve(record, in: .shared)))
+            if name == "approval-flow" {
+                try await draw.save("approval-flow-folded", height: 960, controller: ElicitationScreen(
+                    elicitationID: record.id, store: store, computerNames: ["Studio"],
+                    directory: SecretUseSamples.directory(), clock: { date }))
             } else if name == "approval-settings" {
                 let client = ConfigConsentClient()
                 let (registry, _) = try ConfigConsentKeyTests.registry()
@@ -323,11 +310,11 @@ struct CardAuditPreviewTests {
             try await draw.save("approval-\(kind)", height: 1_380, controller: screen)
         }
         try draw.sheet("approval-secret-contact", names: ["approval-secret-use"])
-        try draw.sheet("approval-flow-contact", names: ["approval-flow", "approval-flow-armed", "approval-flow-secrets"])
+        try draw.sheet("approval-flow-contact", names: ["approval-flow", "approval-flow-folded", "approval-flow-secrets"])
         try draw.sheet("approval-settings-contact", names: ["approval-settings-pending", "approval-settings"])
         try draw.sheet("approval-sudo-contact", names: ["approval-sudo-typed", "approval-sudo-vault"])
         try draw.sheet("approval-ssh-contact", names: ["approval-ssh-agent", "approval-ssh-passphrase", "approval-ssh-vault"])
-        try draw.sheet("approval-contact", names: ["approval-secret-use", "approval-flow", "approval-flow-armed",
+        try draw.sheet("approval-contact", names: ["approval-secret-use", "approval-flow",
             "approval-flow-folded", "approval-flow-secrets", "approval-settings-pending", "approval-settings"])
         try draw.sheet("local-approval-contact", names: ["approval-sudo-typed", "approval-sudo-vault",
             "approval-ssh-agent", "approval-ssh-passphrase", "approval-ssh-vault"])
@@ -425,7 +412,7 @@ private final class CardAuditImages {
 
     private func capture(_ name: String, height: CGFloat, controller: UIViewController,
                          prepare: ((UIWindow) async throws -> Void)? = nil) async throws {
-        try #require(height > 0 && height <= 2_500, "Unexpected height for \(name): \(height)")
+        try #require(height > 0 && height <= 3_500, "Unexpected height for \(name): \(height)")
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let previous = scene.keyWindow
         let window = UIWindow(windowScene: scene)
@@ -438,11 +425,10 @@ private final class CardAuditImages {
         try await Task.sleep(for: .milliseconds(350))
         window.layoutIfNeeded()
         try await prepare?(window)
-        var drewHierarchy = false
-        let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
-            drewHierarchy = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { context in
+            // A window much taller than the screen can't always be drawn from the screen.
+            if !window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) { window.layer.render(in: context.cgContext) }
         }
-        try #require(drewHierarchy, "Could not capture \(name)")
         try write(name, image: image)
     }
 

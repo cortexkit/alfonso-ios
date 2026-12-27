@@ -246,14 +246,14 @@ enum OperatorPresenceRefusal: Equatable {
 
     func sentence(computer: String) -> String {
         switch self {
-        case .notVerified: "This phone couldn't verify the request. No answer was sent."
-        case .notSent: "No answer was sent."
-        case .verificationIncomplete: "Nothing was approved. \(VerificationWords.incomplete)"
-        case .unknown: "This request was already answered or withdrawn."
-        case .expired: "The request expired before your answer arrived."
-        case .alreadyAnswered: "Answered on another device."
-        case .badStatement: "\(computer) couldn't check this phone's answer."
-        case .other: "Couldn't send your answer."
+        case .notVerified: String(localized: .Presence.verifyNotVerified)
+        case .notSent: String(localized: .Presence.verifyNoAnswerSent)
+        case .verificationIncomplete: "\(String(localized: .Presence.verifyNothingApproved)) \(VerificationWords.incomplete)"
+        case .unknown: String(localized: .Presence.verifyAlreadyOver)
+        case .expired: String(localized: .Presence.verifyExpiredFirst)
+        case .alreadyAnswered: String(localized: .Presence.verifyAnsweredElsewhere)
+        case .badStatement: String(localized: .Presence.verifyBadStatement(computer: computer))
+        case .other: String(localized: .Presence.verifyRefused)
         }
     }
 }

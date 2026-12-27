@@ -35,6 +35,8 @@ final class SettingsPage: SettingsPermissionsReaderPage {
     private let phoneRemoval: UIViewController
     private let accountDeletion: AccountDeletionCenter?
     private let showsDeletionRequest: Bool
+    /// The name that Fonsos use and the vault's recovery are kept on the person's computers, so they wait for the first one.
+    private let hasComputer: Bool
     private let followsAccountEmail: Bool
     private let accountEmail = AccountEmailStore()
     private let diagnosticsVisibility: DiagnosticsVisibility
@@ -57,8 +59,8 @@ final class SettingsPage: SettingsPermissionsReaderPage {
         self.init(content: content, phoneRemoval: removal, access: .live, sceneState: sceneState,
                   followsAccountEmail: true, navigator: navigator, readStorage: { await StorageUsage.totalSize() },
                   accountDeletion: environment.accountDeletion,
-                  showsDeletionRequest: AccountDeletionRequestFlow.offeredInThisBuild
-                      && environment.accountDeletion != nil && DeviceTokenStore().load() != nil,
+                  showsDeletionRequest: environment.accountDeletion != nil && DeviceTokenStore().load() != nil,
+                  hasComputer: !environment.computerClients.isEmpty,
                   diagnosticsVisibility: environment.diagnosticsVisibility)
         #if DEBUG
         clientIdentityAtConstruction = ObjectIdentifier(environment.managementClient as AnyObject)
@@ -70,13 +72,14 @@ final class SettingsPage: SettingsPermissionsReaderPage {
          clock: MenuPageClock = MenuPageClock(),
          followsAccountEmail: Bool = false, navigator: ScreenNavigator? = nil,
          readStorage: (@MainActor () async -> String)? = nil, accountDeletion: AccountDeletionCenter? = nil,
-         showsDeletionRequest: Bool = false, diagnosticsVisibility: DiagnosticsVisibility = .shared,
+         showsDeletionRequest: Bool = false, hasComputer: Bool = true, diagnosticsVisibility: DiagnosticsVisibility = .shared,
          openWeb: @escaping (URL) -> Void = { UIApplication.shared.open($0) }) {
         self.content = content
         self.openWeb = openWeb
         self.phoneRemoval = phoneRemoval
         self.accountDeletion = accountDeletion
         self.showsDeletionRequest = showsDeletionRequest
+        self.hasComputer = hasComputer
         self.followsAccountEmail = followsAccountEmail
         self.diagnosticsVisibility = diagnosticsVisibility
         self.navigator = navigator
@@ -187,9 +190,11 @@ final class SettingsPage: SettingsPermissionsReaderPage {
             row(String(localized: .Settings.setLook), "circle.lefthalf.filled", route: .lookAndFeel),
             row(String(localized: .Settings.appPermissionsTitle), "hand.raised", value: permissionValue, route: .appPermissions),
             row(String(localized: .Settings.setStorage), "internaldrive", value: content.storageTotal, route: .storage),
-            row(String(localized: .Settings.vaultRecoveryRow), "key.horizontal.fill", route: .vaultRecovery),
-            row(String(localized: .Settings.setDiagnostics), "stethoscope", route: .settings(.diagnostics)),
         ]
+        if hasComputer {
+            rows.append(row(String(localized: .Settings.vaultRecoveryRow), "key.horizontal.fill", route: .vaultRecovery))
+        }
+        rows.append(row(String(localized: .Settings.setDiagnostics), "stethoscope", route: .settings(.diagnostics)))
         if diagnosticsVisibility.canOpenExperiments {
             rows.append(row(String(localized: .Settings.experimentsTitle), "flask", route: .settings(.experiments)))
         }
@@ -199,9 +204,10 @@ final class SettingsPage: SettingsPermissionsReaderPage {
         }
         rows.append(row(String(localized: .Settings.setLicenses), "doc.text", route: .settings(.licenses)))
         let list = SettingsRows.group(rows, width: width, ruleInset: SettingsRows.inset + SettingsRows.iconColumn)
-        return [accountCard(width: width, category: category), .empty(SettingsRows.cardGap),
-                personalizationCard(width: width, category: category), .empty(SettingsRows.cardGap), list,
-                .empty(SettingsRows.cardGap), removalCard(width: width, category: category), version(width: width, category: category)]
+        var boxes = [accountCard(width: width, category: category), .empty(SettingsRows.cardGap)]
+        if hasComputer { boxes += [personalizationCard(width: width, category: category), .empty(SettingsRows.cardGap)] }
+        return boxes + [list, .empty(SettingsRows.cardGap), removalCard(width: width, category: category),
+                        version(width: width, category: category)]
     }
 
     private func personalizationCard(width: CGFloat, category: UIContentSizeCategory) -> MenuBox {
@@ -245,7 +251,8 @@ final class SettingsPage: SettingsPermissionsReaderPage {
     }
 
     private func removalCard(width: CGFloat, category: UIContentSizeCategory) -> MenuBox {
-        let offersDeletion = showsDeletionRequest && !content.email.isEmpty && accountDeletion?.pending == nil
+        // An account without an email address has it, too: the page lets the person prove it with the way they sign in.
+        let offersDeletion = showsDeletionRequest && accountDeletion?.pending == nil
         let height = (phoneRemoval as? RemoveThisPhoneRow)?.measure(width: width, category: category, inGroup: offersDeletion)
             ?? max(51, phoneRemoval.preferredContentSize.height)
         let removal = MenuBox(size: CGSize(width: width, height: height)) { [phoneRemoval] in

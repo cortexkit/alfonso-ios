@@ -425,9 +425,6 @@ extension ElicitationRecord {
 }
 
 extension SpendingMediaCard {
-    static let approveLabel = "Approve once"
-    static let denyLabel = "Deny"
-
     /// The words the media card uses for one of its two exact choices, which
     /// keep their ids and effects; nil for any other option.
     static func label(for option: ElicitationRecord.Option) -> String? {

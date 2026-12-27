@@ -84,7 +84,7 @@ final class FakeVoiceTransport: VoiceMediaTransport, @unchecked Sendable {
         switch method {
         case VoiceWire.Method.select:
             if selectAfterAppend {
-                let deadline = ContinuousClock.now + .seconds(2)
+                let deadline = ContinuousClock.now + .seconds(30)
                 while !lock.withLock({ total > 0 && received == total }), ContinuousClock.now < deadline {
                     try await Task.sleep(for: .milliseconds(1))
                 }

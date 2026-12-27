@@ -51,6 +51,10 @@ struct ChatSideReferenceTests {
                     window.makeKeyAndVisible()
                     window.layoutIfNeeded()
                     present?()
+                    if present != nil {
+                        // A popover takes no taps until it stands.
+                        try #require(await WatchTestSupport.eventually { root.presentedViewController?.isBeingPresented == false })
+                    }
                     let delay = state == .peerFocused ? 350 : state == .peerLong ? 1900 : 520
                     try await Task.sleep(for: .milliseconds(delay))
                     if state == .problemExpanded {

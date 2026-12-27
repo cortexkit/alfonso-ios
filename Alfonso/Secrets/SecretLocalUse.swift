@@ -150,32 +150,6 @@ struct SecretLocalUse: Equatable, Sendable {
         return words
     }
 
-    var factLines: [String] {
-        var lines = ["Program: \(program)", "Command: \(command)", "Target: \(target.display)", "Folder: \(workdir)"]
-        if let key { lines += ["Key: \(key.credentialID)", key.fingerprint] }
-        if isGitOverSSH { lines.append("git over ssh") }
-        if case let .sudo(user) = target { lines.append("Runs as \(user), outside AFT's sandbox.") }
-        return lines
-    }
-
-    var agentLines: [String] {
-        var lines: [String] = []
-        if let purpose { lines.append("The Fonso says: \(purpose)") }
-        if let expects { lines.append("The Fonso expects: \(expects)") }
-        switch undoable {
-        case "yes": lines.append("The Fonso says this can be undone.")
-        case "no": lines.append("The Fonso says this can't be undone.")
-        case "unknown": lines.append("The Fonso says it doesn't know whether this can be undone.")
-        default: break
-        }
-        return lines
-    }
-
-    func title(computer: String) -> String {
-        program == "sudo" ? "Use the sudo password on \(computer)?"
-            : "Log in to \(target.display) with the ssh key?"
-    }
-
     static func text(_ object: [String: Any], _ field: String, cap: Int) throws(SecretReplyFault) -> String {
         guard let text = object[field] as? String, !text.isEmpty, text.utf8.count <= cap,
               isSingleLineText(text)

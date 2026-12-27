@@ -34,7 +34,7 @@ final class ConfigPlanCardModel {
     /// answerable, which offers neither. `computer` is the name the app shows
     /// for the computer that filed the card.
     func approveBlocker(_ record: ElicitationRecord, store: ElicitationStore,
-                        computer: String = "the computer") -> String? {
+                        computer: String? = nil) -> String? {
         guard let plan = record.configPlan, record.option(id: ConfigPlanCard.approveChoice) != nil
         else { return ConfigPlanCard.unreadable }
         guard ConfigPlanCard.isFullyShown(plan) else { return ConfigPlanCard.declineOnlyLine }
@@ -48,7 +48,7 @@ final class ConfigPlanCardModel {
             && approveBlocker(record, store: store) == nil
     }
 
-    func approve(_ record: ElicitationRecord, store: ElicitationStore, computer: String = "the computer") async {
+    func approve(_ record: ElicitationRecord, store: ElicitationStore, computer: String? = nil) async {
         guard offersApprove(record, store: store), let shown = ConfigPlanCard.binding(record),
               let plan = record.configPlan else { return }
         stage = .approving

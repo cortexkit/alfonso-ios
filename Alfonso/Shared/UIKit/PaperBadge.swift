@@ -12,7 +12,8 @@ final class PaperCountPill: UILabel {
         textAlignment = .center
         textColor = kind == .mentions ? PaperPalette.onAmber : PaperPalette.inkSoft
         backgroundColor = kind == .mentions ? PaperPalette.amber : PaperPalette.bubble
-        accessibilityLabel = kind == .mentions ? "\(count) mentions" : "\(count) unread"
+        accessibilityLabel = kind == .mentions
+            ? String(localized: .Shared.countMentions(count: count)) : String(localized: .Shared.countUnread(count: count))
         isHidden = count <= 0
     }
 

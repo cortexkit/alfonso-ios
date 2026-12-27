@@ -77,16 +77,15 @@ enum AttachmentUploadError: Error, Equatable, LocalizedError {
         case let .tooLarge(size, maximum):
             // Both numbers, so the reader can tell how far over they are rather than
             // guessing at a smaller photograph and trying again.
-            return "That file is \(Self.megabytes(size)) and the limit is "
-                + "\(Self.megabytes(maximum))."
+            return String(localized: .Chat.uploadTooLarge(size: Self.megabytes(size), limit: Self.megabytes(maximum)))
         case .expired:
             // Says what to do, because the remedy is simply to repeat the action:
             // the staged copy was cleared and a fresh attempt starts over.
-            return "The upload took too long and was cleared. Try sending it again."
+            return String(localized: .Chat.uploadTooLong)
         case .incomplete:
             // The offsets are omitted deliberately. Which byte ranges are missing is
             // a fact for a log, and the reader's only action is the same either way.
-            return "Some of the file did not arrive. Try sending it again."
+            return String(localized: .Chat.uploadIncomplete)
         case let .rejected(reason):
             return Self.sentence(forCode: reason, computerName: computerName)
         }
@@ -100,25 +99,25 @@ enum AttachmentUploadError: Error, Equatable, LocalizedError {
     private static func sentence(forCode code: String, computerName: String?) -> String {
         switch code {
         case "attachment_digest_mismatch":
-            return "The file arrived damaged. Try sending it again."
+            return String(localized: .Chat.uploadDamaged)
         case "attachment_expired":
-            return "The upload took too long and was cleared. Try sending it again."
+            return String(localized: .Chat.uploadTooLong)
         case "attachment_unknown":
-            return "\(computerName ?? "The computer") no longer has this upload. Try sending it again."
+            return String(localized: .Chat.uploadLost(computer: computerName))
         case "attachment_too_large":
-            return "\(computerName ?? "The computer") refused the file as too large."
+            return String(localized: .Chat.uploadRefusedSize(computer: computerName))
         default:
             return code.isEmpty
-                ? "\(computerName ?? "The computer") refused the file."
-                : "\(computerName ?? "The computer") refused the file (\(code))."
+                ? String(localized: .Chat.uploadRefused(computer: computerName))
+                : String(localized: .Chat.uploadRefusedCode(computer: computerName, code: code))
         }
     }
 
     /// A byte count in a unit that stays meaningful below a megabyte.
     private static func megabytes(_ bytes: Int) -> String {
         bytes >= 1_000_000
-            ? String(format: "%.1f MB", Double(bytes) / 1_000_000)
-            : "\(max(1, bytes / 1_000)) KB"
+            ? String(localized: .Chat.sizeMb(count: String(format: "%.1f", Double(bytes) / 1_000_000)))
+            : String(localized: .Chat.sizeKb(count: String(max(1, bytes / 1_000))))
     }
 }
 

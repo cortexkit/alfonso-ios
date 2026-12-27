@@ -61,7 +61,7 @@ struct TheirConversationTests: AsyncPredicateTestWaits {
             let route = try #require(routes.first)
             #expect(routes.count == 1)
             #expect(route == PeerThreadRoute(computerKey: client.computerID, agentID: Self.a, otherAgentID: Self.b,
-                agentName: "CKIOS", otherName: scenario == .stoppedWithTemplate ? "Another Fonso" : "ALF"))
+                agentName: "CKIOS", otherName: scenario == .stoppedWithTemplate ? nil : "ALF"))
         case .stoppedWithoutTemplate, .unidentifiedChat, .nonPeerTemplate:
             #expect(routes.isEmpty)
             #expect(sheets.count == 1)

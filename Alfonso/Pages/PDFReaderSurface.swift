@@ -10,8 +10,8 @@ import UIKit
 /// them: bytes that don't are read as whatever the rest of `DocumentReading`
 /// makes of them, so a mislabelled picture or text file isn't parsed as a PDF.
 enum PDFReading {
-    static let unreadableTitle = "This PDF couldn't be opened."
-    static let lockedTitle = "This PDF needs a password."
+    static let unreadableTitle = String(localized: .Pages.pdfUnreadable)
+    static let lockedTitle = String(localized: .Pages.pdfPassword)
 
     /// `application/pdf`, in any letter case, with or without parameters.
     static func isDeclared(mime: String) -> Bool {
@@ -161,7 +161,7 @@ final class PDFReaderSurface: UIView, PDFViewDelegate {
 
     /// The notice for a PDF with no bytes to open, shown without a surface.
     static func unreadableNotice() -> AskAttachmentMessage {
-        AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: "Warning", title: PDFReading.unreadableTitle)
+        AskAttachmentMessage(symbol: "exclamationmark.triangle", symbolLabel: String(localized: .Pages.symbolWarning), title: PDFReading.unreadableTitle)
     }
 
     /// Whether the pages are at the scale that fits them to the width.
@@ -200,7 +200,7 @@ final class PDFReaderSurface: UIView, PDFViewDelegate {
             install(Self.unreadableNotice())
         case .locked:
             phase = .locked
-            install(AskAttachmentMessage(symbol: "lock", symbolLabel: "Locked", title: PDFReading.lockedTitle))
+            install(AskAttachmentMessage(symbol: "lock", symbolLabel: String(localized: .Pages.symbolLocked), title: PDFReading.lockedTitle))
         }
     }
 

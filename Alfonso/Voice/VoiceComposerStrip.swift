@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 /// What the message bar shows in place of its text while a voice message is
@@ -8,22 +9,28 @@ enum VoiceStripState: Equatable {
     /// from the button, so releasing there cancels.
     case recording(elapsed: TimeInterval, cancelArmed: Bool)
     case transcribing
-    /// The recording couldn't become text; Try again and Discard are offered.
-    case failed(sentence: String, accessibilitySentence: String? = nil)
+    /// The recording couldn't become text; Try again and Discard are offered. The sentence only says that, and `told` is the
+    /// computer's own reason, which is too long for the strip.
+    case failed(sentence: String, accessibilitySentence: String? = nil, told: RefusalReason? = nil)
     /// The recording ended before the person let go; Use it and Discard are
     /// offered.
     case stopped
     /// A plain sentence pointing to Settings, such as when the microphone is off.
     case notice(sentence: String)
 
-    static let transcribingSentence = "Turning it into text…"
-    static let releaseToCancel = "Release to cancel"
-    static let stoppedSentence = "The recording stopped."
+    static let transcribingSentence = String(localized: .Voice.voiceWorking)
+    static let releaseToCancel = String(localized: .Voice.voiceReleaseCancel)
+    static let stoppedSentence = String(localized: .Voice.voiceRecordingStopped)
 
     static func timer(_ elapsed: TimeInterval) -> String {
         let seconds = max(0, Int(elapsed.rounded(.down)))
         return String(format: "%d:%02d", seconds / 60, seconds % 60)
     }
+}
+
+extension RefusalReason {
+    /// Why a recording wasn't turned into text. It names no computer, because another one than the Fonso's may have tried.
+    var voiceTrouble: Trouble? { trouble(on: nil, changes: true) }
 }
 
 /// The recording strip that stands in the message bar's capsule in place of
@@ -205,26 +212,37 @@ final class VoiceComposerStrip: UIView {
                 levelBars.isHidden = false
                 timer.textColor = AgentPagePalette.UIColors.ink
             }
-            accessibilityLabel = cancelArmed ? VoiceStripState.releaseToCancel : "Recording, \(timer.text ?? "")"
+            accessibilityLabel = cancelArmed
+                ? VoiceStripState.releaseToCancel : String(localized: .Voice.voiceSpokenRecording(time: timer.text ?? ""))
         case .transcribing:
             spinner.startAnimating()
             label.isHidden = false
             label.text = VoiceStripState.transcribingSentence
-            setQuiet("Cancel")
+            setQuiet(String(localized: .Voice.voiceCancel))
             accessibilityLabel = label.text
-        case let .failed(sentence, accessibilitySentence):
-            showSentence(sentence, accessibilitySentence: accessibilitySentence)
-            setQuiet("Discard")
-            setFilled("Try again")
+        case let .failed(sentence, accessibilitySentence, told):
+            showSentence(sentence, accessibilitySentence: spokenReason(told).map { "\(sentence) \($0)" } ?? accessibilitySentence)
+            setQuiet(String(localized: .Voice.voiceDiscard))
+            setFilled(String(localized: .Voice.voiceTryAgain))
         case .stopped:
             showSentence(VoiceStripState.stoppedSentence)
-            setQuiet("Discard")
-            setFilled("Use it")
+            setQuiet(String(localized: .Voice.voiceDiscard))
+            setFilled(String(localized: .Voice.voiceUseRecording))
         case let .notice(sentence):
             showSentence(sentence)
-            setQuiet("OK")
-            setFilled("Settings")
+            setQuiet(String(localized: .Voice.voiceNoticeOk))
+            setFilled(String(localized: .Voice.voiceMicSettings))
         }
+    }
+
+    /// Whether another place of the page shows the computer's reason. If none does, VoiceOver reads it here.
+    var isReasonShownElsewhere = false {
+        didSet { if isReasonShownElsewhere != oldValue, case .failed = state { apply(state) } }
+    }
+
+    private func spokenReason(_ told: RefusalReason?) -> String? {
+        guard !isReasonShownElsewhere, let trouble = told?.voiceTrouble else { return nil }
+        return [trouble.first.says, trouble.first.help].compactMap(\.self).map { CauseText().string($0) }.joined(separator: " ")
     }
 
     /// A sentence beside actions: secondary ink, and two lines when it needs them.

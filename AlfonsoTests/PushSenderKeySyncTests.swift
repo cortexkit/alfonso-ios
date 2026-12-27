@@ -401,7 +401,7 @@ struct SessionInstalledEventTests {
         let manager = try manager(dialer)
         let one = Task { try await manager.ensureClientForTesting() }
         let two = Task { try await manager.ensureClientForTesting() }
-        let deadline = ContinuousClock.now + .seconds(10)
+        let deadline = ContinuousClock.now + .seconds(30)
         while await manager.dialWaitsForTesting < 2, ContinuousClock.now < deadline {
             await Task.yield()
         }

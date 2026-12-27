@@ -298,6 +298,10 @@ final class AskRecordProblem: UIView {
             title = RecordOpenProblem.goneTitle(record)
             message = RecordOpenProblem.goneDetail(name, record)
             icon = "questionmark.circle"
+        case let .notShown(name):
+            title = RecordOpenProblem.notShownTitle(record)
+            message = RecordOpenProblem.notShownDetail(name)
+            icon = "exclamationmark.triangle"
         case let .unreachable(name):
             title = RecordOpenProblem.unreachableTitle(name)
             message = RecordOpenProblem.unreachableDetail(name, record)

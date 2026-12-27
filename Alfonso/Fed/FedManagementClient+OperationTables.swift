@@ -199,6 +199,8 @@ extension FedManagementClient {
         FedOperation.fleetStatus.rawValue, FedOperation.fleetStatusWatch.rawValue,
         FedOperation.dndSet.rawValue, FedOperation.dndClear.rawValue,
         FedOperation.agentDetails.rawValue,
+        // The rules that all Alfonso apps share read these answers themselves.
+        FedOperation.workerControl.rawValue, FedOperation.workerControlState.rawValue,
         FedOperation.agentSwitchHarness.rawValue,
         FedOperation.agentSwitchHarnessCancel.rawValue,
         FedOperation.agentSwitchStatus.rawValue,
@@ -447,6 +449,8 @@ extension FedManagementClient {
         FedOperation.pushSenderKeyAck.rawValue,
         FedOperation.pushSecretsRead.rawValue,
         FedOperation.agentDetails.rawValue,
+        // They take exactly {worker, action} and {worker}, and refuse any other member.
+        FedOperation.workerControl.rawValue, FedOperation.workerControlState.rawValue,
         // Board reads select by agent ID alone. Injecting the phone's session
         // would give prefrontal a second, conflicting selector.
         FedOperation.boardState.rawValue,

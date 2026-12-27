@@ -30,11 +30,12 @@ final class SendBubbleDiagnostics {
     }
 
     var report: String {
-        guard let latest else { return "No message sent on this launch." }
-        let latency = latest.milliseconds.map { String(format: "%.1f ms", $0) }
-            ?? "waiting for bubble"
-        let size = latest.storeBytes.map { "\($0) bytes" } ?? "unavailable"
-        return "Latest send tap → bubble visible: \(latency)\nSession sent-store file: \(size)"
+        guard let latest else { return String(localized: .Chat.sendNone) }
+        let latency = latest.milliseconds.map { String(localized: .Chat.countdownMilliseconds(count: String(format: "%.1f", $0))) }
+            ?? String(localized: .Chat.sendWaiting)
+        let size = latest.storeBytes.map { String(localized: .Chat.sendBytes(number: String($0), count: $0)) }
+            ?? String(localized: .Chat.sendNoSize)
+        return "\(String(localized: .Chat.sendLatency(time: latency)))\n\(String(localized: .Chat.sendStore(size: size)))"
     }
 }
 

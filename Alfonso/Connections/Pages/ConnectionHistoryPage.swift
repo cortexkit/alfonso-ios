@@ -16,7 +16,7 @@ final class ConnectionHistoryPage: ConnectionsPaperPage, UIScrollViewDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setBar("Done in your name")
+        setBar(String(localized: .Connections.connDoneHeading))
         scroll.delegate = self
     }
 
@@ -89,24 +89,24 @@ final class ConnectionEntryPage: ConnectionsPaperPage {
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let layout = ConnectionPageLayout(width: width, category: category)
         guard let entry = model.latestEntry(openedEntry, in: presentation) else {
-            setBar("Done in your name")
+            setBar(String(localized: .Connections.connDoneHeading))
             return unavailableHistory(layout, in: presentation, retryID: "connection-entry-retry")
         }
         setBar(entry.title)
         let agent: AgentFleetAvatarRow? = if case .agent(let id) = entry.holder { model.agent(id) } else { nil }
         var facts: [(caption: String, value: String, color: UIColor, icon: MenuBox?)] = [
-            ("Time", entry.time(relativeTo: now), PaperPalette.ink, nil),
-            ("Who", model.holderName(entry.holder), PaperPalette.ink, layout.holderIcon(entry.holder, agent: agent)),
-            ("Action", entry.title, PaperPalette.ink, nil),
+            (String(localized: .Connections.connEntryTime), entry.time(relativeTo: now), PaperPalette.ink, nil),
+            (String(localized: .Connections.connLabelWho), model.holderName(entry.holder), PaperPalette.ink, layout.holderIcon(entry.holder, agent: agent)),
+            (String(localized: .Connections.connEntryAction), entry.title, PaperPalette.ink, nil),
         ]
         for target in entry.targets {
-            let value = target.value ?? "Target unavailable"
-            facts.append(("To", target.ruleID == nil ? value : "\(value) · by a rule", PaperPalette.ink, nil))
+            let value = target.value ?? String(localized: .Connections.connTargetUnavailable)
+            facts.append((String(localized: .Connections.connLabelTo), target.ruleID == nil ? value : String(localized: .Connections.connTargetByRule(target: value)), PaperPalette.ink, nil))
         }
-        facts.append(("Verdict", entry.verdictTitle, entry.verdictColor, nil))
-        facts.append(("Outcome", entry.outcomeTitle, PaperPalette.ink, nil))
-        if let reason = entry.refusalReason { facts.append(("Why", reason, PaperPalette.brick, nil)) }
-        if entry.verdict == .refused, let code = entry.reasonCode { facts.append(("Refusal code", code, PaperPalette.ink, nil)) }
+        facts.append((String(localized: .Connections.connEntryVerdict), entry.verdictTitle, entry.verdictColor, nil))
+        facts.append((String(localized: .Connections.connEntryOutcome), entry.outcomeTitle, PaperPalette.ink, nil))
+        if let reason = entry.refusalReason { facts.append((String(localized: .Connections.connEntryWhy), reason, PaperPalette.brick, nil)) }
+        if entry.verdict == .refused, let code = entry.reasonCode { facts.append((String(localized: .Connections.connLabelCode), code, PaperPalette.ink, nil)) }
         return [layout.group(facts.enumerated().map { index, fact in
             layout.padded(layout.leading(fact.icon, width: layout.inside) { width in
                 .column([layout.note(fact.caption, width: width), layout.body(fact.value, width: width, color: fact.color)], gap: 4)
@@ -131,7 +131,7 @@ private extension ConnectionsPaperPage {
         case .offline: message = ConnectionPageCopy.overviewOffline(computer)
         case .unreadable, .unavailable: message = ConnectionPageCopy.overviewUnreadable(computer)
         }
-        return [layout.note(message), layout.link("Try again", id: retryID) { [weak self] in
+        return [layout.note(message), layout.link(String(localized: .Connections.tryAgain), id: retryID) { [weak self] in
             guard let self, self.model.isCurrentVisit(presentation), self.model.presentation == nil else { return }
             self.model.refresh()
         }.inset(top: 8)]

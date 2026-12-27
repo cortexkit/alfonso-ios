@@ -37,7 +37,7 @@ extension ToolPageBlock.Plan {
             let change = fields["change"]?.string
             changedFile(path, beside: paths, added: added, removed: removed)
             if change == "move", let old = fields["from"]?.string {
-                line("Moved from \(old)", top: y + RichLayout.gapXS, style: .footnote, color: RichPalette.inkSoft)
+                line(String(localized: .RichUI.cardMoved(old: old)), top: y + RichLayout.gapXS, style: .footnote, color: RichPalette.inkSoft)
             }
             guard remaining > 0 else { continue }
             var diff = ToolDiff(hunks: hunks, lineLimit: remaining, singleSided: change == "new" || change == "delete")
@@ -53,14 +53,14 @@ extension ToolPageBlock.Plan {
                     let body = ToolPageSource(lines)
                     place(.source(body), top: next, width: width, height: body.height)
                 }
-                if remaining == 0, omitted > 0 { line("\(omitted) more lines not shown", style: .footnote, color: RichPalette.inkSoft) }
+                if remaining == 0, omitted > 0 { line(String(localized: .RichUI.cardMoreLines(omitted: String(omitted), count: omitted)), style: .footnote, color: RichPalette.inkSoft) }
             } else if change != "delete", width >= 2 * 320 + RichLayout.gapM, !diff.hunks.isEmpty {
                 let (before, after) = diff.columns()
                 let column = (width - RichLayout.gapM) / 2
                 let right = column + RichLayout.gapM
                 let titles = next
-                line("Before", top: titles, space: column, style: .footnote, color: RichPalette.inkSoft)
-                line("After", x: right, top: titles, space: column, style: .footnote, color: RichPalette.inkSoft)
+                line(String(localized: .RichUI.diffBefore), top: titles, space: column, style: .footnote, color: RichPalette.inkSoft)
+                line(String(localized: .RichUI.diffAfter), x: right, top: titles, space: column, style: .footnote, color: RichPalette.inkSoft)
                 let start = y + RichLayout.gapS
                 place(.diff(before), top: start, width: column, height: ToolDiffView.height(for: before))
                 place(.diff(after), x: right, top: start, width: column, height: ToolDiffView.height(for: after))

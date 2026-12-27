@@ -5,9 +5,9 @@ enum DetailsTab: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .team: "Team"
-        case .setup: "Setup"
-        case .context: "Context"
+        case .team: String(localized: .SessionDiagnostics.tabTeam)
+        case .setup: String(localized: .SessionDiagnostics.tabSetup)
+        case .context: String(localized: .SessionDiagnostics.tabContext)
         }
     }
 }
@@ -75,16 +75,16 @@ struct DetailsTeam: Equatable {
             let row = rows[link.agentId]
             let name = Self.text(link.name) ?? Self.text(row?.displayName)
             let workspace = Self.text(row?.workspace?.name)
-            let role = workspace.map { "Workspace head of the \($0) workspace" }
+            let role = workspace.map { String(localized: .SessionDiagnostics.setupRoleHeadOfWorkspace(workspace: $0)) }
             supervisor = name.map { Member(id: link.agentId, name: $0, detail: isWorkspaceHead ? nil : role) }
         } else if let supervisorID {
             let row = rows[supervisorID]
             if let name = Self.text(row?.displayName) {
-                let role = (Self.text(row?.project?.name) ?? projectName).map { "Head of \($0)" }
+                let role = (Self.text(row?.project?.name) ?? projectName).map { String(localized: .SessionDiagnostics.teamHeadOf(project: $0)) }
                 supervisor = Member(id: supervisorID, name: name, detail: role)
             }
         } else if details != nil, isWorkspaceHead || (seat == nil && projectID != nil) {
-            supervisor = Member(id: nil, name: "You")
+            supervisor = Member(id: nil, name: String(localized: .SessionDiagnostics.teamReportsToYou))
         }
 
         if isWorkspaceHead {
@@ -95,8 +95,8 @@ struct DetailsTeam: Equatable {
             reports = links.compactMap { link in
                 guard let name = Self.text(link.name) else { return nil }
                 let row = rows[link.agentId]
-                let role = if row?.seat == "workspace_head" { "Workspace head" }
-                else if row?.seat == nil, let project = Self.text(row?.project?.name) { "Head of \(project)" }
+                let role = if row?.seat == "workspace_head" { String(localized: .SessionDiagnostics.teamWorkspaceHead) }
+                else if row?.seat == nil, let project = Self.text(row?.project?.name) { String(localized: .SessionDiagnostics.teamHeadOf(project: project)) }
                 else { nil as String? }
                 return Member(id: link.agentId, name: name, detail: role)
             }
@@ -105,7 +105,7 @@ struct DetailsTeam: Equatable {
             projectHeadID = headID
             let head = headID == current.id ? current : rows[headID]
             if let name = Self.text(head?.displayName) {
-                project.append(.init(id: headID, name: name, detail: "Head"))
+                project.append(.init(id: headID, name: name, detail: String(localized: .SessionDiagnostics.teamHead)))
             }
             project += fleet.compactMap { row in
                 guard row.id != headID, row.seat == nil, row.project?.id == projectID,
@@ -125,7 +125,7 @@ struct DetailsTeam: Equatable {
     }
 
     static func changeSupervisorNote(computerName: String?) -> String {
-        if let computerName = text(computerName) { return "Change it on \(computerName)." }
-        return "Change it on its computer."
+        if let computerName = text(computerName) { return String(localized: .SessionDiagnostics.setupChangeOn(computer: computerName)) }
+        return String(localized: .SessionDiagnostics.setupChangeOnIts)
     }
 }

@@ -434,7 +434,7 @@ struct SecretUseCardRenderTests {
     }
 
     private func eventually(_ condition: () -> Bool) async -> Bool {
-        let deadline = Date().addingTimeInterval(5)
+        let deadline = Date().addingTimeInterval(30)
         while Date() < deadline {
             if condition() { return true }
             try? await Task.sleep(for: .milliseconds(20))

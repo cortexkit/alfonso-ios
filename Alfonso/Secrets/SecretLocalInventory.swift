@@ -30,7 +30,6 @@ struct SecretLocalProgramScope: Equatable, Sendable {
     }
 
     var aadFields: [Data] { (["sudo", "sudo_password", String(users.count)] + users).map { Data($0.utf8) } }
-    var useLines: [String] { users.map { "For sudo as \($0)" } }
 
     static let root = try! Self(users: ["root"])
 }
@@ -51,8 +50,6 @@ struct SecretLocalGrant: Equatable, Sendable {
         self.program = program
         self.use = use
     }
-
-    var line: String { program == "sudo" ? "Run sudo as \(target.display)" : "Log in to \(target.display) with ssh" }
 }
 
 /// Enrolled signing keys are separate from stored secrets, and appear only when listed by the vault.

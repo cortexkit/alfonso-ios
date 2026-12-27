@@ -1,0 +1,90 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "copied": {
+      "comment": "In the place of the button “Copy details” for a moment after a tap.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied"
+          }
+        }
+      }
+    },
+    "copy_details": {
+      "comment": "Button beside a fault that this version of the app doesn’t know. It copies the technical details, in English, so that the person can send them to somebody who helps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy details"
+          }
+        }
+      }
+    },
+    "open_approvals": {
+      "comment": "Button below a reason why something didn’t work. It opens the list behind the bell, whose first part is called “Approvals”: requests that wait for the person’s yes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open approvals"
+          }
+        }
+      }
+    },
+    "open_permissions": {
+      "comment": "Button below a reason why something didn’t work. It opens the page “Permissions”, where the person sees and changes what Fonsos and services may do.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Permissions"
+          }
+        }
+      }
+    },
+    "open_provider_page": {
+      "extractionState": "manual",
+      "comment": "Button below a reason why something didn’t work, such as a used-up balance. It opens the web page of the AI provider where the person sees their account and pays, in the browser.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the provider’s page"
+          }
+        }
+      }
+    },
+    "open_sign_ins": {
+      "comment": "Button below a reason why something didn’t work. It opens the page with all sign-ins and keys of the person’s computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open sign-ins"
+          }
+        }
+      }
+    },
+    "try_again": {
+      "comment": "Button below a reason why something didn’t work. It repeats what just failed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

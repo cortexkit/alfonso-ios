@@ -260,7 +260,7 @@ import UIKit
         await studio.respond(.connectionsOverview, .body(ConnectionsFixture.overview([])))
         await model.reload()
         #expect(!model.isEmpty)
-        #expect(model.issues == ["Home isn’t answering.", "Some sign-ins, keys or services couldn’t be read on Studio."])
+        #expect(model.issues.map(\.text) == ["Home isn’t answering.", "Some sign-ins, keys or services couldn’t be read on Studio."])
 
         for client in [home, studio] {
             await client.respond(.connectorsList, .body(ConnectionsFixture.data(["rows": []])))

@@ -27,6 +27,8 @@ struct ManagementCallError: LocalizedError {
     var detail: FedJSONValue? = nil
     var moduleSource: ManagementModuleSource? = nil
     var malformedReply = false
+    /// Whether the computer refused because somebody is putting a backup back on it. That can take hours, and then it answers again.
+    var computerIsComingBack = false
     var errorDescription: String? { message }
 
     static func decodeDetail(_ object: Any?) -> FedJSONValue? {
@@ -990,9 +992,6 @@ extension ManagementClient {
 /// The server refused an answer because its option was removed. Unlike a
 /// transport failure, this means the ask is still open. Store the reply's
 /// current request as bytes so the error can cross concurrency boundaries.
-struct AskOptionRemovedError: LocalizedError {
+struct AskOptionRemovedError: Error {
     let requestData: Data
-    var errorDescription: String? {
-        "The Fonso changed this question. Pick from the current options."
-    }
 }

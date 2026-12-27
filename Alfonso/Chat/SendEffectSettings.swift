@@ -113,15 +113,15 @@ struct SendEffectDiagnosticsSection {
         var duration: (String, TimeInterval, Bool, @escaping (TimeInterval) -> Void) -> MenuBox
     }
 
-    static let title = "Send effect"
-    static let switchTitle = "Send effect"
-    static let colourTitle = "Colour behind the glass"
+    static let title = String(localized: .Chat.sendEffectTitle)
+    static let switchTitle = String(localized: .Chat.sendEffectSwitch)
+    static let colourTitle = String(localized: .Chat.sendEffectColour)
     static let colourChoices: [(SendEffectSettings.Colour, String)] = [
-        (.ours, "Our grey, as it is"),
-        (.clearGlass, "Our grey, with clearer glass"),
-        (.deeperTint, "A deeper grey that fades to ours"),
+        (.ours, String(localized: .Chat.sendEffectOurs)),
+        (.clearGlass, String(localized: .Chat.sendEffectClear)),
+        (.deeperTint, String(localized: .Chat.sendEffectDeeper)),
     ]
-    static let landingTimeTitle = "Landing time"
+    static let landingTimeTitle = String(localized: .Chat.sendEffectLanding)
 
     var settings = SendEffectSettings.shared
     /// Called after every change, for the page to draw the section again.

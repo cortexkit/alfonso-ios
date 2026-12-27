@@ -153,6 +153,10 @@ struct QuotasPresentationTests {
     @Test func namesReadAsCkQuotaNamesThem() {
         #expect(QuotasPresentation.providerName("kimi-for-coding") == "Kimi For Coding")
         #expect(QuotasPresentation.providerName("claude-console") == "Claude Console")
+        #expect(QuotasPresentation.providerName("openai-platform") == "OpenAI Platform")
+        #expect(QuotasPresentation.providerName("opencodego") == "OpenCode Go")
+        #expect(["codex", "claude", "cursor", "deepseek", "ollama", "antigravity"].map(QuotasPresentation.providerName)
+            == ["Codex", "Claude", "Cursor", "DeepSeek", "Ollama", "Antigravity"])
         #expect(QuotasPresentation.accountName(Self.entry(email: "a@b.c", account: "x")) == "a@b.c")
         #expect(QuotasPresentation.accountName(Self.entry(account: "819c167d-1ebc-4f00-9a00-7197a98a207e")) == "819c167d")
         #expect(QuotasPresentation.accountName(Self.entry(account: "user_01M0")) == "user_01M0")
@@ -255,7 +259,7 @@ struct QuotaAccountsTests {
     }
 
     private func recorded(_ name: String) throws -> [QuotaEntry] {
-        let body = try Data(contentsOf: SignedSample.fixtures.appendingPathComponent("quota-wire-v6-pretag2/usage-get-\(name).json"))
+        let body = try Data(contentsOf: SignedSample.fixtures.appendingPathComponent("quota-wire-v6/usage-get-\(name).json"))
         return try JSONDecoder().decode(QuotaReading.self, from: QuotaPersonSamples.served(body)).entries
     }
 

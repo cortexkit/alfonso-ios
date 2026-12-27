@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 @MainActor
@@ -145,7 +146,7 @@ enum ConfigurationViews {
         let button = UIButton(configuration: appearance, primaryAction: UIAction { _ in action() })
         button.contentHorizontalAlignment = .leading
         button.accessibilityLabel = title
-        button.accessibilityValue = open ? "Expanded" : "Collapsed"
+        button.accessibilityValue = open ? String(localized: .Configuration.makeupExpanded) : String(localized: .Configuration.makeupCollapsed)
         return button
     }
 
@@ -158,9 +159,9 @@ enum ConfigurationViews {
     /// sizes the check box, value and chevron share one line above the full-width text.
     static func row(
         _ title: String?, lines: [String] = [], state: String? = nil,
-        checked: Bool? = nil, round: Bool = false, locked: Bool = false, disabled: Bool = false,
+        checked: Bool? = nil, mark: TickList.Mark? = nil, round: Bool = false, locked: Bool = false, disabled: Bool = false,
         muted: Bool = false, value: String? = nil, tint: UIColor = PaperPalette.ink, showLock: Bool = false,
-        toggle: (() -> Void)? = nil, open: (() -> Void)? = nil
+        isExpanded: Bool? = nil, toggle: (() -> Void)? = nil, open: (() -> Void)? = nil
     ) -> UIView {
         let main = stack([], gap: 3)
         if let title {
@@ -169,10 +170,10 @@ enum ConfigurationViews {
         for line in lines where !line.isEmpty { main.addArrangedSubview(label(line, style: .footnote, color: PaperPalette.inkSoft)) }
         if let state { main.addArrangedSubview(label(state, style: .caption1, color: muted ? PaperPalette.brick : PaperPalette.inkSoft)) }
         let large = UITraitCollection.current.preferredContentSizeCategory.isAccessibilityCategory
-        let control: UIButton? = if let checked {
-            checkBox(title, checked: checked, round: round, locked: locked, disabled: disabled, toggle: toggle, top: !large)
+        let control: UIButton? = if let mark = mark ?? checked.map({ $0 ? .on : .off }) {
+            checkBox(title, mark: mark, round: round, locked: locked, disabled: disabled, toggle: toggle, top: !large)
         } else if showLock {
-            checkBox(title, checked: false, round: false, locked: true, disabled: disabled, toggle: nil, top: !large)
+            checkBox(title, mark: .off, round: false, locked: true, disabled: disabled, toggle: nil, top: !large)
         } else {
             nil
         }
@@ -185,7 +186,7 @@ enum ConfigurationViews {
         let arrow = open.map { _ in
             // At accessibility sizes the chevron keeps a fixed size on the line above the text.
             let size = large ? UIImage.SymbolConfiguration(pointSize: 18) : UIImage.SymbolConfiguration(textStyle: .caption1)
-            let arrow = UIImageView(image: UIImage(systemName: "chevron.right", withConfiguration: size))
+            let arrow = UIImageView(image: UIImage(systemName: isExpanded == true ? "chevron.down" : "chevron.right", withConfiguration: size))
             arrow.contentMode = .center
             arrow.tintColor = PaperPalette.inkFaint
             arrow.setContentHuggingPriority(.required, for: .horizontal)
@@ -193,8 +194,9 @@ enum ConfigurationViews {
             return arrow
         }
         let description = ([title].compactMap { $0 } + lines + [state].compactMap { $0 }).joined(separator: ", ")
+        let spokenValue = value ?? isExpanded.map { String(localized: $0 ? .Configuration.makeupExpanded : .Configuration.makeupCollapsed) }
         if large, control != nil || trailing != nil || arrow != nil {
-            return stacked(main, control: control, value: trailing, arrow: arrow, description: description, open: open)
+            return stacked(main, control: control, value: trailing, arrow: arrow, description: description, spokenValue: spokenValue, open: open)
         }
 
         var columns: [UIView] = control.map { [$0] } ?? []
@@ -213,7 +215,7 @@ enum ConfigurationViews {
                 action.topAnchor.constraint(equalTo: padded.topAnchor), action.bottomAnchor.constraint(equalTo: padded.bottomAnchor),
                 action.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
             ])
-            describe(action, description, value: value, open: open)
+            describe(action, description, value: spokenValue, open: open)
             columns.append(action)
         } else {
             columns.append(padded)
@@ -223,17 +225,21 @@ enum ConfigurationViews {
         return row
     }
 
-    private static func checkBox(_ title: String?, checked: Bool, round: Bool, locked: Bool, disabled: Bool,
+    private static func checkBox(_ title: String?, mark: TickList.Mark, round: Bool, locked: Bool, disabled: Bool,
                                  toggle: (() -> Void)?, top: Bool) -> UIButton {
+        let checked = mark.isTicked
         let symbol: String
         if locked { symbol = "lock.fill" }
+        else if mark == .partly { symbol = round ? "circle" : "minus.square.fill" }
         else if round { symbol = checked ? "largecircle.fill.circle" : "circle" }
         else { symbol = checked ? "checkmark.square.fill" : "square" }
         let control = UIButton(type: .system)
         // At accessibility sizes the box keeps a fixed size on the line above the text.
         let size = top ? UIImage.SymbolConfiguration(textStyle: .subheadline) : UIImage.SymbolConfiguration(pointSize: 26)
         control.setImage(UIImage(systemName: symbol, withConfiguration: size), for: .normal)
-        control.tintColor = checked && !locked && !disabled ? PaperPalette.amber : PaperPalette.inkFaint
+        // Paler where the tick comes from the row that this one lies in.
+        let amber = mark == .through ? PaperPalette.amber.withAlphaComponent(0.45) : PaperPalette.amber
+        control.tintColor = mark != .off && !locked && !disabled ? amber : PaperPalette.inkFaint
         control.widthAnchor.constraint(equalToConstant: 44).isActive = true
         control.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
         if top {
@@ -241,7 +247,8 @@ enum ConfigurationViews {
             control.contentEdgeInsets = UIEdgeInsets(top: 12, left: 0, bottom: 0, right: 0)
         }
         control.accessibilityLabel = title
-        control.accessibilityValue = locked ? "Locked" : (checked ? "On" : "Off")
+        control.accessibilityValue = String(localized: locked ? .Configuration.makeupLocked : mark == .partly ? .Configuration.makeupBoxPartly
+            : checked ? .Configuration.makeupBoxOn : .Configuration.makeupBoxOff)
         if checked { control.accessibilityTraits.insert(.selected) }
         if let toggle, !disabled, !locked { control.addAction(UIAction { _ in toggle() }, for: .touchUpInside) }
         else { control.isEnabled = false }
@@ -259,7 +266,7 @@ enum ConfigurationViews {
     /// The accessibility-size row. The whole row opens the item, while the check box above the text
     /// still takes its own taps.
     private static func stacked(_ main: UIStackView, control: UIButton?, value: UILabel?, arrow: UIImageView?,
-                                description: String, open: (() -> Void)?) -> UIView {
+                                description: String, spokenValue: String?, open: (() -> Void)?) -> UIView {
         let space = UIView()
         space.isUserInteractionEnabled = false
         let top = PassThroughStack(arrangedSubviews: [control, value, space, arrow].compactMap { $0 })
@@ -284,7 +291,7 @@ enum ConfigurationViews {
                 action.leadingAnchor.constraint(equalTo: row.leadingAnchor), action.trailingAnchor.constraint(equalTo: row.trailingAnchor),
                 action.topAnchor.constraint(equalTo: row.topAnchor), action.bottomAnchor.constraint(equalTo: row.bottomAnchor),
             ])
-            describe(action, description, value: value?.text, open: open)
+            describe(action, description, value: spokenValue, open: open)
             main.accessibilityElementsHidden = true
             value?.isAccessibilityElement = false
         }

@@ -99,7 +99,7 @@ final class OperatorPresencePrompt {
     private static func displayName(_ label: String?, fallback: String, request: OperatorPresenceRequest?) -> String {
         if let label { return label }
         let name = fallback.trimmingCharacters(in: .whitespacesAndNewlines)
-        return name.isEmpty ? (request?.broadcastComputerName ?? "Unnamed computer") : name
+        return name.isEmpty ? (request?.broadcastComputerName ?? String(localized: .Presence.hireUnnamedComputer)) : name
     }
 
     var canClose: Bool {
@@ -477,11 +477,12 @@ final class OperatorPresenceService {
                 updateDeadlines()
                 return
             }
-            let message = switch reason {
-            case "expired": "The request expired."
+            let message: String? = switch reason {
+            case "expired": String(localized: .Presence.verifyExpired)
             // A cancellation and an answer on a different device both withdraw the request.
-            case "withdrawn": prompt.request.isShared ? "This request is no longer open." : "The request was withdrawn."
-            default: nil as String?
+            case "withdrawn": prompt.request.isShared
+                ? String(localized: .Presence.verifyNoLongerOpen) : String(localized: .Presence.verifyWithdrawn)
+            default: nil
             }
             finish(prompt, toast: message)
         }
@@ -612,7 +613,7 @@ final class OperatorPresenceService {
         }
         if queue.contains(where: expired) {
             removePrompts(where: expired)
-            toast("The request expired.")
+            toast(String(localized: .Presence.verifyExpired))
         }
         // Each kind of deadline needs a sleeper on its own clock. Waking for one
         // checks every request against both.

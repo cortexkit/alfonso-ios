@@ -1,0 +1,306 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "file_not_received": {
+      "comment": "Notice in the message field about a file that somebody tried to add to a message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso cannot receive files right now."
+          }
+        }
+      }
+    },
+    "file_too_large_to_send": {
+      "comment": "Notice in the message field about a file that somebody tried to add to a message. Encoded: packed for sending, which makes a file about a third larger. limit: a size, such as 5 MB.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file is too large to send. The limit is about %(limit)@ once encoded."
+          }
+        }
+      }
+    },
+    "file_type_not_read": {
+      "comment": "Notice in the message field about a file that somebody tried to add to a message. type: the technical name of a file type, such as image/heic.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso cannot read %(type)@ files."
+          }
+        }
+      }
+    },
+    "files_too_many": {
+      "comment": "Notice in the message field about a file that somebody tried to add to a message. The message already has as many as it may have.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "A message can carry %(count)lld file. Remove one to add another."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "A message can carry %(count)lld files. Remove one to add another."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "share_app_will_send": {
+      "comment": "Line under a recipient's name on the page “Send to”, after something was shared from another app. Alfonso is this app's name. The app sends it when it is opened the next time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso will send it"
+          }
+        }
+      }
+    },
+    "share_could_not_send": {
+      "comment": "Line under a recipient's name on the page “Send to”, after something was shared from another app. Alfonso is this app's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't send"
+          }
+        }
+      }
+    },
+    "share_file_not_read": {
+      "comment": "Short notice at the edge of the screen in the app, about something that was sent from another app through iOS's share sheet. The share: what the person picked in the other app; it has to be shared once more from there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A shared file couldn't be read. Open the share again to send it."
+          }
+        }
+      }
+    },
+    "share_line_sent": {
+      "comment": "Line under a recipient's name on the page “Send to”, after something was shared from another app. Alfonso is this app's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent"
+          }
+        }
+      }
+    },
+    "share_may_have_arrived": {
+      "comment": "Line under a recipient's name on the page “Send to”, after something was shared from another app. Alfonso is this app's name. The connection broke before the answer came.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "May have arrived; check in Alfonso"
+          }
+        }
+      }
+    },
+    "share_not_delivered": {
+      "comment": "Line under a recipient's name on the page “Send to”, after something was shared from another app. Alfonso is this app's name. The reason follows as a sentence of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't be sent."
+          }
+        }
+      }
+    },
+    "share_photo_not_read": {
+      "comment": "Short notice at the edge of the screen in the app, about something that was sent from another app through iOS's share sheet. The share: what the person picked in the other app; it has to be shared once more from there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A shared photo couldn't be read. Open the share again to send it."
+          }
+        }
+      }
+    },
+    "share_refused_details": {
+      "comment": "Second sentence after “Couldn't be sent.” on the page “Send to”, after something was shared from another app. The app and the programs on the computer may not fit together.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer couldn't use the details of this share."
+          }
+        }
+      }
+    },
+    "share_refused_no_place": {
+      "comment": "Second sentence after “Couldn't be sent.” on the page “Send to”, after something was shared from another app. The Fonso or room it was meant for is gone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The destination is no longer available."
+          }
+        }
+      }
+    },
+    "share_refused_not_allowed": {
+      "comment": "Second sentence after “Couldn't be sent.” on the page “Send to”, after something was shared from another app. The destination is a Fonso or a room.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone isn't allowed to share with that destination."
+          }
+        }
+      }
+    },
+    "share_refused_other": {
+      "comment": "Second sentence after “Couldn't be sent.” on the page “Send to”, after something was shared from another app. Nothing more is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer didn't accept this share."
+          }
+        }
+      }
+    },
+    "share_refused_too_long": {
+      "comment": "Second sentence after “Couldn't be sent.” on the page “Send to”, after something was shared from another app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The message is too long."
+          }
+        }
+      }
+    },
+    "share_room_not_posted": {
+      "comment": "Short notice at the edge of the screen in the app, about something that was sent from another app through iOS's share sheet. A room is a group conversation. The reason follows as a sentence of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A share couldn't be posted in the room."
+          }
+        }
+      }
+    },
+    "share_room_unpaired": {
+      "comment": "Short notice at the edge of the screen in the app, about something that was sent from another app through iOS's share sheet. It was meant for a room, a group conversation, on a computer that this phone may no longer reach.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A share couldn't be posted: its computer is no longer paired."
+          }
+        }
+      }
+    },
+    "share_rooms_files": {
+      "comment": "Notice when something is shared from another app to a room, a group conversation of several Fonsos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files can be shared to Fonsos. Rooms accept text only."
+          }
+        }
+      }
+    },
+    "share_rooms_photos": {
+      "comment": "Notice when something is shared from another app to a room, a group conversation of several Fonsos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos can be shared to Fonsos. Rooms accept text only."
+          }
+        }
+      }
+    },
+    "share_rooms_words": {
+      "comment": "Notice when something is shared from another app to a room, a group conversation of several Fonsos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos and files can be shared to Fonsos. Rooms accept text only."
+          }
+        }
+      }
+    },
+    "share_unpaired": {
+      "comment": "Short notice at the edge of the screen in the app, about something that was sent from another app through iOS's share sheet. It was meant for a Fonso on a computer that this phone may no longer reach.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A share couldn't be sent: its computer is no longer paired."
+          }
+        }
+      }
+    },
+    "size_kb": {
+      "comment": "A size in kilobytes, as in “The limit is about 500 KB once encoded.” count: a whole number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ KB"
+          }
+        }
+      }
+    },
+    "size_mb": {
+      "comment": "A size in megabytes, as in “The limit is about 5 MB once encoded.” count: a whole number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ MB"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

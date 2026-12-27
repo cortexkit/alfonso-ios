@@ -4,7 +4,7 @@ import Foundation
 /// reads, not a stop acknowledgement, remain the authority for run outcomes.
 @MainActor
 final class SessionStop {
-    static let unavailableMessage = "This Fonso can't be stopped from the phone."
+    static let unavailableMessage = String(localized: .Chat.stopNotFromPhone)
     private let client: any ManagementClient
     private let route: SessionRoute?
     private let session: String

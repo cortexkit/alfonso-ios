@@ -42,7 +42,7 @@ final class ToolReaderBar: UIStackView {
 
         let done = UIButton(type: .system)
         var configuration = UIButton.Configuration.filled()
-        configuration.title = "Done"
+        configuration.title = String(localized: .Chat.stepReaderDone)
         configuration.baseBackgroundColor = AgentPagePalette.UIColors.ink
         configuration.baseForegroundColor = AgentPagePalette.UIColors.paper
         configuration.cornerStyle = .capsule
